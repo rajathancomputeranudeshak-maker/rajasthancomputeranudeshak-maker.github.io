@@ -1,262 +1,753 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz & Flashcards | Anudeshak OS</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .quiz-container { background: var(--card-bg); padding: 35px; border-radius: 15px; border: 1px solid var(--border-color); box-shadow: var(--shadow); max-width: 700px; margin: 0 auto; backdrop-filter: blur(10px); text-align: center; }
-        
-        /* Tab Buttons */
-        .tab-controls { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; }
-        .tab-btn { background: var(--bg-color); color: var(--text-muted); border: 1px solid var(--border-color); padding: 10px 25px; border-radius: 30px; cursor: pointer; font-weight: 700; transition: 0.3s; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
-        .tab-btn.active { background: rgba(0, 242, 254, 0.15); color: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px rgba(0, 242, 254, 0.3); }
-
-        /* 3D Flashcard CSS */
-        .flashcard-section { display: none; perspective: 1000px; }
-        .flashcard-section.active { display: block; }
-        .flashcard { width: 100%; height: 250px; position: relative; transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer; margin-bottom: 25px; }
-        .flashcard.flipped { transform: rotateY(180deg); }
-        .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; border-radius: 15px; border: 2px solid var(--accent); box-shadow: 0 10px 30px rgba(0,242,254,0.1); }
-        .card-front { background: linear-gradient(135deg, rgba(17,24,39,0.9), rgba(7,9,15,1)); color: var(--text-main); font-size: 22px; font-weight: 600; }
-        .card-back { background: linear-gradient(135deg, rgba(0,242,254,0.1), rgba(16,185,129,0.1)); color: #10b981; transform: rotateY(180deg); font-size: 20px; font-weight: bold; border-color: #10b981; }
-        .fc-controls button { background: var(--sidebar-bg); color: var(--text-main); border: 1px solid var(--border-color); padding: 10px 20px; border-radius: 8px; margin: 0 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        .fc-controls button:hover { background: var(--accent); color: #000; }
-
-        /* MCQ Quiz CSS */
-        .mcq-section { display: none; }
-        .mcq-section.active { display: block; }
-        .timer-box { font-size: 24px; font-weight: 800; color: #ef4444; margin-bottom: 20px; text-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
-        .question-text { font-size: 20px; font-weight: 600; color: var(--text-main); margin-bottom: 25px; line-height: 1.5; }
-        .option-btn { background: rgba(0,0,0,0.3); color: var(--text-muted); border: 1px solid var(--border-color); padding: 15px; margin: 8px 0; width: 100%; border-radius: 10px; cursor: pointer; transition: 0.3s; font-size: 16px; font-weight: 500; text-align: left; }
-        .option-btn:hover { background: rgba(0, 242, 254, 0.1); color: var(--accent); border-color: var(--accent); transform: translateX(5px); }
-        .option-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-        .result-text { margin-top: 20px; font-weight: 800; font-size: 18px; min-height: 25px; }
-        .score-board { font-size: 18px; color: var(--accent); font-weight: bold; margin-bottom: 15px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>राजस्थान GK - सम्पूर्ण परीक्षा पोर्टल</title>
+<style>
+:root {
+--bg-color: #f8fafc;
+--text-color: #0f172a;
+--card-bg: #ffffff;
+--primary: #2563eb;
+--primary-hover: #1d4ed8;
+--secondary: #64748b;
+--correct: #16a34a;
+--wrong: #dc2626;
+--bookmark: #9333ea;
+--border: #e2e8f0;
+--btn-text: #ffffff;
+--shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+.dark-mode {
+--bg-color: #0f172a;
+--text-color: #f1f5f9;
+--card-bg: #1e293b;
+--primary: #3b82f6;
+--primary-hover: #60a5fa;
+--secondary: #94a3b8;
+--correct: #22c55e;
+--wrong: #ef4444;
+--bookmark: #a855f7;
+--border: #334155;
+--btn-text: #ffffff;
+--shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+-webkit-tap-highlight-color: transparent;
+}
+body {
+background-color: var(--bg-color);
+color: var(--text-color);
+transition: background-color 0.3s, color 0.3s;
+height: 100vh;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+}
+/* Screens */
+.screen {
+display: none;
+height: 100%;
+width: 100%;
+}
+.screen.active {
+display: flex;
+}
+/* Header */
+header {
+background: var(--card-bg);
+padding: 15px 25px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid var(--border);
+box-shadow: var(--shadow);
+z-index: 10;
+}
+.header-title {
+font-size: 1.5rem;
+font-weight: 700;
+color: var(--primary);
+}
+.timer-box {
+font-size: 1.25rem;
+font-weight: bold;
+color: var(--wrong);
+background: rgba(220, 38, 38, 0.1);
+padding: 5px 15px;
+border-radius: 20px;
+border: 1px solid var(--wrong);
+}
+.theme-toggle {
+background: none;
+border: none;
+font-size: 1.5rem;
+cursor: pointer;
+color: var(--text-color);
+}
+/* Setup Screen */
+#setup-screen {
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 20px;
+overflow-y: auto;
+}
+.setup-box {
+background: var(--card-bg);
+padding: 40px;
+border-radius: 12px;
+box-shadow: var(--shadow);
+width: 100%;
+max-width: 500px;
+text-align: center;
+border: 1px solid var(--border);
+}
+.setup-box h1 { margin-bottom: 20px; color: var(--primary); font-size: 2rem; }
+.setup-box p { margin-bottom: 30px; color: var(--secondary); font-size: 1.1rem; }
+.time-select {
+width: 100%;
+padding: 15px;
+margin-bottom: 30px;
+border: 2px solid var(--border);
+border-radius: 8px;
+font-size: 1.1rem;
+background: var(--bg-color);
+color: var(--text-color);
+outline: none;
+cursor: pointer;
+}
+.time-select:focus { border-color: var(--primary); }
+.btn {
+padding: 12px 25px;
+border: none;
+border-radius: 8px;
+font-size: 1.1rem;
+cursor: pointer;
+font-weight: 600;
+transition: all 0.2s;
+color: var(--btn-text);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+}
+.btn-primary { background: var(--primary); width: 100%; padding: 15px; font-size: 1.2rem; }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+/* Exam Screen */
+.app-container { flex-direction: column; }
+.progress-container { width: 100%; background: var(--border); height: 6px; }
+.progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s ease; }
+.main-content {
+display: flex;
+flex: 1;
+overflow: hidden;
+}
+.question-section {
+flex: 3;
+padding: 30px;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+}
+.question-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 25px;
+}
+.question-number { font-size: 1.2rem; font-weight: 600; color: var(--secondary); }
+.btn-bookmark { background: var(--card-bg); color: var(--text-color); border: 2px solid var(--border); padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; }
+.btn-bookmark.active { background: var(--bookmark); color: white; border-color: var(--bookmark); }
+.question-text {
+font-size: 1.5rem;
+font-weight: 600;
+margin-bottom: 30px;
+line-height: 1.4;
+}
+.options-grid { display: flex; flex-direction: column; gap: 15px; margin-bottom: 40px; }
+.option-btn {
+background: var(--card-bg);
+color: var(--text-color);
+border: 2px solid var(--border);
+padding: 18px 20px;
+border-radius: 10px;
+font-size: 1.15rem;
+cursor: pointer;
+text-align: left;
+transition: all 0.2s;
+display: flex;
+align-items: center;
+}
+.option-btn:hover { border-color: var(--primary); background: rgba(37, 99, 235, 0.05); }
+.option-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.1); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2); }
+.actions-bar {
+display: flex;
+justify-content: space-between;
+gap: 15px;
+margin-top: auto;
+padding-top: 20px;
+border-top: 1px solid var(--border);
+}
+.btn-action { background: var(--secondary); flex: 1; max-width: 200px; }
+.btn-action:hover { opacity: 0.9; }
+.btn-submit { background: var(--correct); flex: 1; max-width: 200px; }
+.btn-submit:hover { opacity: 0.9; }
+/* Palette Section */
+.palette-section {
+flex: 1;
+background: var(--card-bg);
+border-left: 1px solid var(--border);
+padding: 25px;
+display: flex;
+flex-direction: column;
+overflow-y: auto;
+}
+.palette-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; text-align: center; }
+.palette-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; font-size: 0.9rem; justify-content: center; }
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.legend-color { width: 15px; height: 15px; border-radius: 3px; border: 1px solid var(--border); }
+.palette-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(45px, 1fr));
+gap: 10px;
+}
+.palette-btn {
+width: 100%;
+aspect-ratio: 1;
+border: 2px solid var(--border);
+background: var(--bg-color);
+color: var(--text-color);
+border-radius: 8px;
+cursor: pointer;
+font-weight: bold;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.2s;
+font-size: 1rem;
+}
+.palette-btn:hover { filter: brightness(0.9); }
+.palette-btn.answered { background: var(--correct); color: white; border-color: var(--correct); }
+.palette-btn.bookmarked { background: var(--bookmark); color: white; border-color: var(--bookmark); }
+.palette-btn.active { border: 3px solid var(--primary); transform: scale(1.1); box-shadow: 0 0 10px rgba(37,99,235,0.3); }
+/* Result Screen */
+#result-screen {
+flex-direction: column;
+align-items: center;
+padding: 40px 20px;
+overflow-y: auto;
+}
+.result-box {
+background: var(--card-bg);
+padding: 40px;
+border-radius: 12px;
+width: 100%;
+max-width: 800px;
+text-align: center;
+box-shadow: var(--shadow);
+border: 1px solid var(--border);
+}
+.result-title { font-size: 2.5rem; color: var(--primary); margin-bottom: 30px; }
+.score-circle {
+width: 180px;
+height: 180px;
+border-radius: 50%;
+border: 12px solid var(--primary);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+margin: 0 auto 40px auto;
+background: var(--bg-color);
+}
+.score-circle span { font-size: 3rem; font-weight: bold; color: var(--text-color); }
+.score-circle small { font-size: 1rem; color: var(--secondary); }
+.stat-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+margin-bottom: 40px;
+}
+.stat-card {
+padding: 25px;
+border-radius: 10px;
+background: var(--bg-color);
+border: 1px solid var(--border);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+.stat-val { font-size: 2.5rem; font-weight: bold; margin-bottom: 5px; }
+.stat-label { font-size: 1.1rem; font-weight: 600; }
+.c-green { color: var(--correct); border-bottom: 4px solid var(--correct); }
+.c-red { color: var(--wrong); border-bottom: 4px solid var(--wrong); }
+.c-gray { color: var(--secondary); border-bottom: 4px solid var(--secondary); }
+.result-actions { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.btn-review { background: var(--primary); }
+.btn-print { background: var(--secondary); }
+.btn-restart { background: var(--correct); }
+/* Review Screen */
+#review-screen {
+flex-direction: column;
+padding: 20px;
+overflow-y: hidden;
+}
+.review-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 20px;
+background: var(--card-bg);
+border-radius: 10px;
+margin-bottom: 20px;
+box-shadow: var(--shadow);
+border: 1px solid var(--border);
+}
+.review-container {
+flex: 1;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 20px;
+padding-right: 10px;
+}
+.review-box {
+background: var(--card-bg);
+padding: 25px;
+border-radius: 10px;
+border: 1px solid var(--border);
+box-shadow: var(--shadow);
+}
+.review-q-text { font-size: 1.2rem; font-weight: 600; margin-bottom: 15px; }
+.review-opt {
+padding: 12px 15px;
+border: 2px solid var(--border);
+border-radius: 8px;
+margin-bottom: 10px;
+background: var(--bg-color);
+display: flex;
+justify-content: space-between;
+}
+.review-opt.is-correct { border-color: var(--correct); background: rgba(22, 163, 74, 0.1); font-weight: bold; }
+.review-opt.is-wrong { border-color: var(--wrong); background: rgba(220, 38, 38, 0.1); }
+.status-badge { font-size: 0.9rem; padding: 3px 8px; border-radius: 4px; color: white; }
+.bg-correct { background: var(--correct); }
+.bg-wrong { background: var(--wrong); }
+.bg-skipped { background: var(--secondary); }
+@media (max-width: 900px) {
+.main-content { flex-direction: column; }
+.question-section { flex: 2; padding: 20px; }
+.palette-section { flex: 1; border-left: none; border-top: 1px solid var(--border); max-height: 35vh; }
+.stat-grid { grid-template-columns: 1fr; }
+.actions-bar { flex-wrap: wrap; }
+.btn-action, .btn-submit { max-width: 100%; flex: 1 1 45%; }
+}
+@media print {
+body { overflow: auto; height: auto; background: white; color: black; }
+header, .review-header button { display: none; }
+#result-screen, #review-screen { display: block !important; padding: 0; }
+.result-box { box-shadow: none; border: none; }
+.review-box { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 15px; }
+.review-container { overflow: visible; height: auto; }
+.result-actions { display: none; }
+}
+</style>
 </head>
 <body>
-    <div class="app-container">
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header"><h2><i class="fa-solid fa-microchip"></i> Anudeshak OS</h2></div>
-            
-            <div class="user-game-profile" style="padding: 0 20px 20px; text-align: center; border-bottom: 1px solid var(--border-color); margin-bottom: 20px;">
-                <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-hover)); margin: 0 auto 10px; display: flex; justify-content: center; align-items: center; font-size: 24px; color: var(--bg-color); box-shadow: 0 0 15px var(--accent);"><i class="fa-solid fa-user-astronaut"></i></div>
-                <h4 style="color: var(--text-main); font-size: 16px;">Aspirant</h4>
-                <div style="color: var(--accent); font-size: 12px; font-weight: bold; margin: 5px 0;" id="user-level">Level 1: Noob</div>
-                <div style="background: var(--bg-color); height: 8px; border-radius: 4px; overflow: hidden; margin-top: 5px; border: 1px solid var(--border-color);"><div id="xp-progress" style="background: var(--accent); height: 100%; width: 0%; transition: 0.5s;"></div></div>
-                <div style="font-size: 10px; color: var(--text-muted); margin-top: 5px;"><span id="user-xp">0</span> / 100 XP</div>
-            </div>
-
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a></li>
-                <li><a href="typing.html" class="nav-item"><i class="fa-solid fa-keyboard"></i> Typing Tool</a></li>
-                <li><a href="tracker.html" class="nav-item"><i class="fa-solid fa-calendar-check"></i> Tracker</a></li>
-                <li><a href="focus.html" class="nav-item"><i class="fa-solid fa-stopwatch"></i> Focus Mode</a></li>
-                <li><a href="quiz.html" class="nav-item active"><i class="fa-solid fa-brain"></i> Flashcards & Quiz</a></li>
-                <li><a href="notes.html" class="nav-item"><i class="fa-solid fa-book"></i> Smart Notes</a></li>
-                <li><a href="todo.html" class="nav-item"><i class="fa-solid fa-list-check"></i> To-Do</a></li>
-                <li><a href="#" class="nav-item" id="contact-link"><i class="fa-solid fa-user-gear"></i> Developer</a></li>
-            </ul>
-        </aside>
-
-        <main class="main-content">
-            <nav class="top-navbar">
-                <button class="menu-btn" id="menu-btn"><i class="fa-solid fa-bars"></i></button>
-                <div style="color: var(--text-muted); font-weight: 500;"><i class="fa-solid fa-brain"></i> <span>Memory Engine</span></div>
-                <div class="nav-actions"><button class="theme-toggle" id="theme-toggle"><i class="fa-solid fa-moon"></i></button></div>
-            </nav>
-
-            <div class="dashboard-content">
-                <div class="welcome-section" style="text-align: center;">
-                    <h1 style="background: linear-gradient(to right, #00f2fe, #4facfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Knowledge Test 🧠</h1>
-                    <p>फ्लैशकार्ड्स से रटें, और MCQ क्विज़ (नेगेटिव मार्किंग के साथ) देकर XP कमाएं!</p>
-                </div>
-
-                <div class="quiz-container">
-                    
-                    <div class="tab-controls">
-                        <button class="tab-btn active" onclick="switchTab('flashcards', this)">Flashcards 🃏</button>
-                        <button class="tab-btn" onclick="switchTab('mcq', this)">MCQ Quiz ⏱️</button>
-                    </div>
-
-                    <div class="flashcard-section active" id="flashcards-view">
-                        <div class="flashcard" id="fc-card" onclick="flipCard()">
-                            <div class="card-face card-front" id="fc-question">Click to flip!</div>
-                            <div class="card-face card-back" id="fc-answer">This is the answer!</div>
-                        </div>
-                        <div class="fc-controls">
-                            <button onclick="prevCard()"><i class="fa-solid fa-arrow-left"></i> Prev</button>
-                            <span style="margin: 0 15px; font-weight: bold; color: var(--text-muted);" id="fc-counter">1 / 5</span>
-                            <button onclick="nextCard()">Next <i class="fa-solid fa-arrow-right"></i></button>
-                        </div>
-                        <p style="margin-top: 15px; font-size: 12px; color: var(--text-muted);">कार्ड को पलटने के लिए उस पर क्लिक करें।</p>
-                    </div>
-
-                    <div class="mcq-section" id="mcq-view">
-                        <div class="score-board">Score: <span id="current-score">0</span> | Negative: -0.33</div>
-                        <div class="timer-box" id="timer">10s</div>
-                        <div class="question-text" id="question">प्रश्न लोड हो रहा है...</div>
-                        <div id="options-box"></div>
-                        <div class="result-text" id="result"></div>
-                    </div>
-
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <div class="contact-modal" id="contactModal">
-        <div class="contact-box glass-box">
-            <div class="contact-header"><h3><i class="fa-solid fa-address-book"></i> Developer</h3><i class="fa-solid fa-xmark close-modal" id="close-modal-btn"></i></div>
-            <div class="contact-body">
-                <div class="credit-badge"><i class="fa-solid fa-shield-cat"></i> Designed by: <span style="font-weight: 700; color: #fff;">Vishal Vaishnav</span></div>
-                <div class="contact-links-list">
-                    <a href="https://wa.me/916367180391" target="_blank" class="contact-link-item" style="border-left-color: #25D366;"><i class="fa-brands fa-whatsapp" style="color: #25D366;"></i> 6367180391 <span class="muted-text">WhatsApp</span></a>
-                    <a href="https://www.instagram.com/vishalvaishnav7023?igsh=YmRueDdjN28wMTd3" target="_blank" class="contact-link-item" style="border-left-color: #E1306C;"><i class="fa-brands fa-instagram" style="color: #E1306C;"></i> vishalvaishnav7023 <span class="muted-text">Instagram</span></a>
-                    <a href="https://chetakfpo.github.io/chetakfpo/" target="_blank" class="contact-link-item" style="border-left-color: #ff9f43;"><i class="fa-solid fa-building-flag" style="color: #ff9f43;"></i> Chetak FPO <span class="muted-text">Live Project</span></a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-    <script>
-        // --- DATA SET (CS & Web Dev) ---
-        const qaData = [
-            { q: "वेब पेज को इंटरैक्टिव कौन सी भाषा बनाती है?", options: ["HTML", "CSS", "JavaScript", "SQL"], a: "JavaScript" },
-            { q: "OSI Model में कुल कितनी Layers होती हैं?", options: ["5 Layers", "7 Layers", "9 Layers", "4 Layers"], a: "7 Layers" },
-            { q: "HTTP का डिफ़ॉल्ट Port Number क्या है?", options: ["21", "25", "80", "443"], a: "80" },
-            { q: "CSS का फुल फॉर्म क्या है?", options: ["Computer Style Sheet", "Cascading Style Sheet", "Creative Style System", "Color Style Sheet"], a: "Cascading Style Sheet" },
-            { q: "Data Manipulation Language (DML) का उदाहरण कौन सा है?", options: ["CREATE", "DROP", "UPDATE", "ALTER"], a: "UPDATE" }
-        ];
-
-        // --- TAB SWITCH LOGIC ---
-        function switchTab(tab, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            
-            document.getElementById('flashcards-view').classList.remove('active');
-            document.getElementById('mcq-view').classList.remove('active');
-            
-            if(tab === 'flashcards') {
-                document.getElementById('flashcards-view').classList.add('active');
-            } else {
-                document.getElementById('mcq-view').classList.add('active');
-                if(currentQIndex === 0 && score === 0) loadQuestion(); // Start MCQ only when tab is opened
-            }
-        }
-
-        // --- FLASHCARDS LOGIC ---
-        let fcIndex = 0;
-        const fcCard = document.getElementById('fc-card');
-        const fcQuestion = document.getElementById('fc-question');
-        const fcAnswer = document.getElementById('fc-answer');
-        const fcCounter = document.getElementById('fc-counter');
-
-        function loadFlashcard() {
-            fcCard.classList.remove('flipped');
-            setTimeout(() => {
-                fcQuestion.innerText = qaData[fcIndex].q;
-                fcAnswer.innerText = qaData[fcIndex].a;
-                fcCounter.innerText = `${fcIndex + 1} / ${qaData.length}`;
-            }, 150);
-        }
-
-        function flipCard() { fcCard.classList.toggle('flipped'); }
-        function nextCard() { if(fcIndex < qaData.length - 1) { fcIndex++; loadFlashcard(); } }
-        function prevCard() { if(fcIndex > 0) { fcIndex--; loadFlashcard(); } }
-        loadFlashcard(); // Init
-
-        // --- MCQ QUIZ LOGIC (With Negative Marking & XP) ---
-        let currentQIndex = 0; 
-        let score = 0; 
-        let timeLeft = 10; 
-        let timerInterval;
-
-        function startTimer() { 
-            timeLeft = 10; 
-            document.getElementById('timer').innerText = `${timeLeft}s`; 
-            clearInterval(timerInterval); 
-            
-            timerInterval = setInterval(() => { 
-                timeLeft--; 
-                document.getElementById('timer').innerText = `${timeLeft}s`; 
-                if (timeLeft <= 0) { 
-                    clearInterval(timerInterval); 
-                    handleTimeout(); 
-                } 
-            }, 1000); 
-        }
-
-        function handleTimeout() { 
-            let resultText = document.getElementById('result'); 
-            resultText.innerHTML = `⏳ Time Up! <span style="color:#10b981;">Correct: ${qaData[currentQIndex].a}</span>`; 
-            resultText.style.color = "#f59e0b"; 
-            score -= 0.33; // Negative Marking for leaving blank / Timeout
-            document.getElementById('current-score').innerText = score.toFixed(2);
-            disableOptions(); 
-            setTimeout(() => { currentQIndex++; loadQuestion(); }, 2500); 
-        }
-
-        function disableOptions() { document.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true); }
-
-        function loadQuestion() { 
-            if(currentQIndex >= qaData.length) { 
-                let finalScore = score.toFixed(2);
-                document.getElementById('question').innerText = `क्विज़ खत्म! 🎉 आपका फाइनल स्कोर: ${finalScore} / ${qaData.length}`; 
-                document.getElementById('options-box').innerHTML = ""; 
-                document.getElementById('result').innerText = ""; 
-                document.getElementById('timer').style.display = "none"; 
-                clearInterval(timerInterval); 
-                
-                // Add XP based on score
-                if(typeof addXP === "function" && score > 0) {
-                    let earnedXP = Math.floor(score * 10);
-                    addXP(earnedXP);
-                    document.getElementById('result').innerHTML = `<span style="color:var(--accent);">बधाई हो! आपको +${earnedXP} XP मिले।</span>`;
-                }
-                return; 
-            } 
-            
-            document.getElementById('question').innerText = `Q${currentQIndex + 1}: ${qaData[currentQIndex].q}`; 
-            document.getElementById('options-box').innerHTML = ""; 
-            document.getElementById('result').innerText = ""; 
-            startTimer(); 
-            
-            qaData[currentQIndex].options.forEach(opt => { 
-                let btn = document.createElement('button'); 
-                btn.innerText = opt; 
-                btn.className = 'option-btn'; 
-                btn.onclick = () => checkAnswer(opt, btn); 
-                document.getElementById('options-box').appendChild(btn); 
-            }); 
-        }
-
-        function checkAnswer(selectedOption, btn) { 
-            clearInterval(timerInterval); 
-            disableOptions(); 
-            let correctOption = qaData[currentQIndex].a; 
-            let resultText = document.getElementById('result'); 
-            
-            if(selectedOption === correctOption) { 
-                btn.style.borderColor = "#10b981";
-                btn.style.color = "#10b981";
-                resultText.innerText = "✅ सही जवाब!"; 
-                resultText.style.color = "#10b981"; 
-                score += 1; 
-            } else { 
-                btn.style.borderColor = "#ef4444";
-                btn.style.color = "#ef4444";
-                resultText.innerHTML = `❌ गलत! नेगेटिव मार्किंग (-0.33)<br>सही जवाब: <span style="color:#10b981;">${correctOption}</span>`; 
-                resultText.style.color = "#ef4444"; 
-                score -= 0.33; 
-            } 
-            document.getElementById('current-score').innerText = score.toFixed(2);
-            setTimeout(() => { currentQIndex++; loadQuestion(); }, 2500); 
-        }
-    </script>
+<header>
+<div class="header-title">राजस्थान GK महा-परीक्षा</div>
+<div class="timer-box" id="timer-display" style="display:none;">00:00</div>
+<button class="theme-toggle" onclick="toggleTheme()" title="डार्क मोड">🌙</button>
+</header>
+<div class="progress-container" id="progress-container" style="display:none;">
+<div class="progress-bar" id="progress-bar"></div>
+</div>
+<!-- 1. Setup Screen -->
+<div id="setup-screen" class="screen active">
+<div class="setup-box">
+<h1>परीक्षा निर्देश</h1>
+<p>संपूर्ण राजस्थान GK (दुर्ग, संत, मंदिर, महल, युद्ध, सभ्यताएं आदि)। सभी प्रश्न अनिवार्य हैं।</p>
+<select id="time-selector" class="time-select">
+<option value="30">30 मिनट</option>
+<option value="60">60 मिनट</option>
+<option value="90">90 मिनट</option>
+<option value="120">120 मिनट</option>
+</select>
+<button class="btn btn-primary" onclick="startExam()">परीक्षा प्रारंभ करें 🚀</button>
+</div>
+</div>
+<!-- 2. Exam Screen -->
+<div id="exam-screen" class="screen app-container">
+<div class="main-content">
+<div class="question-section">
+<div class="question-header">
+<div class="question-number" id="q-counter">प्रश्न 1 / 500</div>
+<button class="btn btn-bookmark" id="bookmark-btn" onclick="toggleBookmark()">🔖 बुकमार्क</button>
+</div>
+<div class="question-text" id="q-text">प्रश्न यहाँ प्रदर्शित होगा?</div>
+<div class="options-grid" id="options-container">
+<!-- Options injected via JS -->
+</div>
+<div class="actions-bar">
+<button class="btn btn-action" onclick="prevQuestion()">◀ पिछला</button>
+<button class="btn btn-action" onclick="nextQuestion()">अगला ▶</button>
+<button class="btn btn-submit" onclick="confirmSubmit()">टेस्ट जमा करें ✔</button>
+</div>
+</div>
+<div class="palette-section">
+<div class="palette-title">प्रश्न पैलेट</div>
+<div class="palette-legend">
+<div class="legend-item"><div class="legend-color" style="background:var(--bg-color);"></div> शेष</div>
+<div class="legend-item"><div class="legend-color" style="background:var(--correct);"></div> उत्तरित</div>
+<div class="legend-item"><div class="legend-color" style="background:var(--bookmark);"></div> बुकमार्क</div>
+</div>
+<div class="palette-grid" id="palette-grid">
+<!-- Grid injected via JS -->
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Result Screen -->
+<div id="result-screen" class="screen">
+<div class="result-box">
+<h1 class="result-title">अंतिम परिणाम</h1>
+<div class="score-circle">
+<span id="res-percentage">0%</span>
+<small>स्कोर</small>
+</div>
+<div class="stat-grid">
+<div class="stat-card c-green">
+<div class="stat-val" id="res-correct">0</div>
+<div class="stat-label">सही उत्तर</div>
+</div>
+<div class="stat-card c-red">
+<div class="stat-val" id="res-wrong">0</div>
+<div class="stat-label">गलत उत्तर</div>
+</div>
+<div class="stat-card c-gray">
+<div class="stat-val" id="res-skipped">0</div>
+<div class="stat-label">छोड़े गए</div>
+</div>
+</div>
+<div class="result-actions">
+<button class="btn btn-review" onclick="showReview()">गलत उत्तरों की समीक्षा करें</button>
+<button class="btn btn-print" onclick="window.print()">परिणाम प्रिंट करें 🖨️</button>
+<button class="btn btn-restart" onclick="location.reload()">पुनः प्रारंभ करें 🔄</button>
+</div>
+</div>
+</div>
+<!-- 4. Review Screen -->
+<div id="review-screen" class="screen">
+<div class="review-header">
+<h2>प्रदर्शन विश्लेषण (समीक्षा)</h2>
+<button class="btn btn-primary" onclick="backToResult()">◀ वापस परिणाम पर</button>
+</div>
+<div class="review-container" id="review-container">
+<!-- Review items injected via JS -->
+</div>
+</div>
+<script>
+// RAW DATA EXACTLY FROM PDF
+const rawData = {
+"दुर्ग (निर्माण/समय)": [
+["भटनेर दुर्ग (हनु.)", "295 ई."], ["चितौडगढ़ किला", "7वी शताब्दी"], ["अचलगढ़ / आबू दुर्ग", "900 ई."], ["सिवाणा (बालोतरा)", "954 ई."], ["जूना दूर्ग (बाड़मेर)", "1002 ई."], ["बयाना दुर्ग", "1040 ई."], ["बाला किला", "1049 ई."], ["गागरोन दुर्ग", "11 वीं शताब्दी"], ["तारागढ़ (अजमेर)", "1113 ई."], ["नागौर का किला", "1154 ई."], ["जैसलमेर / सोनार", "1155 ई."], ["तारागढ़ किला", "1354 ई."], ["कुम्भलगढ़ किला", "1448-1458 ई."], ["मेहरानगढ़ किला", "1459 ई."], ["सोजत दुर्ग (पाली)", "1460 ई."], ["नीमराना दुर्ग", "1464 ई."], ["फतेहपुर दुर्ग", "1516 ई."], ["खींवसर का किला", "1523 ई."], ["किलोण दुर्ग (बाड़मेर)", "1552 ई."], ["पोकरण किला", "1550 ई."], ["बालाकोट दुर्ग", "1558 ई."], ["मैग्जीन दुर्ग", "1570 इ."], ["जूनागढ़ किला (बीका.)", "1589-94 ई."], ["आमेर किला", "1592 ई."], ["चौमू किला", "1595 ई."], ["भाद्राजूण किला", "16 वीं शताब्दी"], ["अजबगढ़ किला", "1635 ई."], ["वैर किला", "1726 ई."], ["डींग", "1730 ई."], ["भरतपुर का किला", "1733 ई."], ["नाहरगढ़ किला", "1734 ई."], ["चुरू का किला", "1739 ई."], ["माधोराजपुरा किला", "1750 ई."], ["भोपालगढ़ का किला", "1770 ई."], ["अमीरगढ़ / असीरगढ़", "17 वीं शताब्दी"], ["लक्ष्मणगढ़ दुर्ग", "1805 ई."], ["तिजारा दुर्ग", "1836 ई."], ["झालावाड़ किला", "1838-1854"]
+],
+"प्रमुख संत (जन्म)": [
+["संत रैदास जी", "1388 ई."], ["संत धन्ना जी", "1415 ई."], ["संत पीपा जी", "1425 इ."], ["संत जाम्भोजी", "1451 ई."], ["संत हरिदास जी", "1455 ई."], ["संत जसनाथ जी", "1482 ई."], ["संत मीरां बाई", "1498 ई."], ["संत राना बाई", "1504 ई."], ["संत लालदास जी", "1540 ई."], ["संत दादू", "1544 ई."], ["संत सुन्दरदास जी", "1596 ई."], ["बालनंदाचार्य", "1635 ई."], ["संत रज्जब जी", "1689 ई"], ["भक्त कवि दुर्लभ जी", "1696 ई"], ["संत चरणदास जी", "1703 ई."], ["संत मावजी", "1714 ई."], ["संत रामचरणदास जी", "1719 ई"], ["संत आचार्य भीक्षु/भीखण जी", "1726ई."], ["भूरी बाई", "1892ई."], ["आचार्य महाश्रवण", "1962 ई."]
+],
+"प्रमुख लोक देवता & देवियाँ (जन्म)": [
+["गोगा जी", "1003 वि.स."], ["तेजा जी", "1073/74 ई."], ["पाबूजी", "1239 ई."], ["देवनारायण जी", "1243 ई."], ["बिग्गा जी", "1301 ई."], ["मल्लीनाथ जी", "1358 ई."], ["रामदेव जी", "14 वीं शताब्दी"], ["मेहाजी", "14 वीं शताब्दी"], ["हड़बू जी", "15 वीं शताब्दी"], ["कल्ला जी राठौड़", "1544 ई."], ["तल्लीनाथ जी", "1544 ई."], ["हरिराम जी", "1602 ई."], ["करणी माता", "1387 ई. / 1444 वि.स."], ["आई माता", "1415 ई."]
+],
+"महल (समय)": [
+["सामोद महल (जयपुर)", "1550 ई."], ["राजमहल / सिटी पैलेस", "1559 ई."], ["तालाब शाही महल", "1622 ई."], ["राईका बाग पैलेस (जोध.)", "1663-64 ई."], ["सिटी पैलेस (जयपुर)", "1729-32 के मध्य"], ["जगमन्दिर महल (कोटा)", "1743-45 ई."], ["जननिवास", "1746 ई."], ["डीग के महल", "1755-63 ई."], ["खेतड़ी महल (झुझुनूं)", "1760ई./1817 वि.सं."], ["अलवर पैलेस/सिटी पैलेस", "1793 ई"], ["हवा महल", "1799 ई"], ["अल्बर्ट हॉल (जयपुर)", "1835-1880 ई."], ["सिलीसेढ़ पैलेस (अलवर)", "1845 ई."], ["बादल महल (जैस.)", "1884 ई."], ["जसवंत थड़ा (जोध)", "1899 ई."], ["सरिस्का पैलेस (अलवर)", "1902 ई."], ["विजय मंदिर पैलेस", "1918 ई."], ["उम्मेद भवन पैलेस (जोध.)", "1929 ई."], ["सरदारसमंद पैलेस (पाली)", "1933 ई."]
+],
+"मंदिर (समय)": [
+["शीतलेश्वर महादेव मंदिर", "689 ई."], ["कालिका माता मंदिर", "7 वीं शताब्दी"], ["चन्द्रभागा मंदिर", "7 वीं शताब्दी"], ["एकलिंगनाथ मंदिर", "734 ई."], ["कन्सुआ शिव मंदिर", "8 वीं शताब्दी"], ["हर्षद माता मंदिर", "8 वीं शताब्दी"], ["सूर्य मंदिर", "8वीं शताब्दी"], ["महावीर मंदिर", "8वीं शताब्दी"], ["गरीबनाथ शिव मंदिर", "843 ई."], ["कामेश्वर मंदिर", "850 ई."], ["रणछोड्राय जी का मंदिर", "850 ई."], ["जैन अम्बिका मंदिर", "861 ई."], ["हर्ष नाथ मंदिर (सीकर)", "973 ई./ 1030 वि.सं."], ["बाड़ोली शिव मंदिर", "9 वीं शताब्दी"], ["आहड़ के जैन मंदिर", "10 वीं शताब्दी"], ["अम्बिका माता मंदिर (सलूम्बर)", "10 वीं शताब्दी"], ["भण्डदेवरा के शिव मंदिर", "10 वीं शताब्दी (त्रिशावर्मन-जीर्णोद्वार 1162 ई.)"], ["गड़गच्च देवालय", "10 वीं शताब्दी"], ["सात सहेली मंदिर", "10 वीं शताब्दी"], ["नीलकंठेश्वर महादेव मंदिर", "1010 ई."], ["सेवाड़ी जैन मंदिर", "1010-20 ई."], ["समीधेश्वर मंदिर", "1011 से 1055 ई (पुनर्निर्माण मोकल 1428 ई.)"], ["विमलवसाही जैन मंदिर", "1031 ई."], ["मंडलीश्वर महादेव मंदिर", "1059 ई."], ["मंडलेश्वर महादेव मंदिर", "1079 ई."], ["सतबीस देवरी मंदिर", "11 वीं शताब्दी"], ["सोमनाथ महादेव मंदिर", "1152 ई."], ["किराडू के मंदिर", "11वीं-12वीं शताब्दी"], ["दिलवाड़ा जैन मंदिर", "11-15वीं शताब्दी"], ["वराह मंदिर", "12वीं शताब्दी"], ["अर्थना के जैन मंदिर", "11-12 वीं शताब्दी"], ["महानालेश्वर मंदिर", "12 वीं शताब्दी से 13 वीं शताब्दी के आस-पास"], ["देव सोमनाथ मंदिर", "12 शताब्दी"], ["उण्डेश्वर मंदिर", "1125 ई."], ["लूणवसाही जैन मंदिर", "1230 ई."], ["पार्श्वनाथ व ऋषभदेव मंदिर", "1416 ई."], ["लक्ष्मीनाथ मंदिर", "1437 ई."], ["आदिनाथ चौमुखा मंदिर", "1439 ई."], ["ब्रह्मा मंदिर (1)", "14वीं शताब्दी"], ["कल्याणराय का मंदिर", "1537 ई."], ["भांडाशाह जैन मंदिर", "1544 ई."], ["पार्श्वनाथ चौमुखा मंदिर", "15वी शताब्दी"], ["जगत शिरोमणि मंदिर", "1599 ई. शुरू 1608 पूर्ण"], ["केशवराय जी का मन्दिर", "1601ई."], ["लोद्रवा का पार्श्वनाथ मंदिर", "1618 ई."], ["सोमनाथ मंदिर (2)", "1631 ई."], ["जगदीश मंदिर", "1651 ई."], ["खाटू श्याम मंदिर", "नींव 1720 ई."], ["बेणेश्वर धाम", "1727 ई."], ["गोविन्द देव जी मंदिर", "1735 ई."], ["विश्व का प्रथम कल्की मंदिर", "1739 ई."], ["मोती डूंगरी गणेश मंदिर", "1761ई."], ["कुंज बिहारी मंदिर", "1779 ई."], ["फूलेश्वर शिवालय मंदिर", "1780 ई."], ["महामंदिर", "1805 ई."], ["बैकुण्ठनाथ / रमावैकुण्ठ मंदिर", "1820 ई."], ["रंगनाथ जी मंदिर", "1844 ई."], ["गंगा मंदिर", "1845 ई. (मूर्ति स्थापित 1937-ब्रजेन्द्र सिंह)"], ["राज रतनबिहारी मंदिर", "1846-51 ई."], ["राजेश्वर शिवालय", "1864 ई."], ["सोनी जी की नसियां", "1864-65 ई."], ["अमरसागर जैन मंदिर", "1871 ई."], ["राज रणछोड़जी का मंदिर", "1905 ई."], ["गुरुद्वारा बुडढा जोहड़", "1954ई."], ["ब्रह्मा मंदिर (2)", "1984ई."], ["तिरुपति बालाजी मंदिर", "उद्घाटन 1994"]
+],
+"प्रमुख हवेलियाँ, छतरियां & स्मारक (समय)": [
+["बच्छावतों की हवेली", "1593 ई."], ["पटवों की हवेली", "1805 ई."], ["सामिल सिंह की हवेली", "1825 ई."], ["कन्हैयालाल बागला की हवेली", "1880 ई."], ["नथमल की हवेली", "1884-85 इ."], ["गुसाईयों की छतरी", "16वीं शताब्दी"], ["84 खम्भों की छतरी", "1683 ई.-1695 ई."], ["80 खम्भों की छतरी / मूसी महारानी की छतरी", "1815 ई."], ["रामदत्त गोयनका की छतरी", "1888 ई."], ["जसवंत थड़ा", "1899 ई."], ["थानेदार नाथुसिंह की छतरी", "1932 ई."], ["अढ़ाई दिन का झोपड़ा", "1200 ई. से 1235 ई."], ["जन्तर मन्तर", "1724-34 ई."], ["होप सर्कस (अलवर)", "1939-40 ई."], ["गडरा का शहीद स्मारक", "1965 ई."], ["दिवेर का विजय स्मारक", "उद्घाटन 11 जनवरी 2012"]
+],
+"प्रमुख अभयारण्य / राष्ट्रीय उद्यान (दर्जा वर्ष)": [
+["रणथम्भौर राष्ट्रीय उद्यान", "1955 ई."], ["सरिस्का अभ्यारण्य", "1955 ई."], ["दर्रा अभयारण्य", "1955 ई."], ["वन बिहार अभयारण्य", "1955 ई."], ["रामसागर अभयारण्य", "1955 ई."], ["सवाई माधोपुर अभ्यारण्य", "1955 इ."], ["केसर बाग वन्य जीव अभयारण्य", "1955 ई."], ["जयसमंद अभयारण्य", "1955 ई."], ["केवलादेव घना पक्षी बिहार अभयारण्य", "1956 ई."], ["माउंट आबू वन्य जीव अभयारण्य", "1966 ई."], ["कुंभलगढ़ अभयारण्य", "1971 ई."], ["जवाहर सागर अभयारण्य", "1975 ई."], ["भैंसराड़गढ़ अभयारण्य", "1979 ई."], ["सीतामाता अभयारण्य", "1979 ई."], ["राष्ट्रीय मरू उद्यान", "1981 ई."], ["नाहरगढ़ अभयारण्य", "1982 ई."], ["जमवारामगढ़ अभयारण्य", "1982 ई."], ["रावली टॉडगढ अभयारण्य", "1983ई."], ["फुलवारी की नाल अभयारण्य", "1983ई."], ["शेरगढ़ अभयारण्य", "1983ई."], ["कैला देवी अभयारण्य", "1983 ई."], ["सवाई मानसिंह अभयारण्य", "1984 इ."], ["बंध बारेठा अभयारण्य", "1985 ई."], ["सज्जनगढ़ अभयारण्य", "1987 ई."], ["बस्सी अभयारण्य", "1988 ई."], ["मुकन्दरा हिल्स राष्ट्रीय उद्यान", "2012 ई."]
+],
+"प्रमुख शिलालेख (समय)": [
+["घोसुण्डी शिलालेख", "द्वितीय शताब्दी ई. पू."], ["नांदसा यूप-स्तम्भ लेख", "225 ई."], ["बड़वा स्तम्भ लेख", "238-39 ई."], ["गंगधार का लेख", "423 ई."], ["भ्रमरमाता का लेख", "490 ई."], ["सांगोली शिलालेख", "646 ई."], ["अपराजित शिलालेख", "661 इ."], ["चितौड़ का मानमोरी लेख", "713 ई."], ["कणसवा/ कंसुआ लेख", "738 ई."], ["चाकसू प्रशस्ति", "813 ई."], ["बुचकला शिलालेख", "815 ई."], ["मण्डोर शिलालेख", "837 ई."], ["घटियाला शिलालेख", "861 ई."], ["सारणेश्वर प्रशस्ति", "953 ई."], ["ओसियां का लेख", "956 ई."], ["चितौड़ का लेख", "971 ई."], ["एकलिंगजी नाथ प्रशस्ति", "971 ई."], ["हर्शनाथ मंदिर प्रशस्ति", "973 ई."], ["आहड़ का देवकुलिका लेख", "977 ई."], ["आहड़ शक्तिकुमार लेख", "977 ई."], ["जालौर लेख", "1118 ई."], ["चितौड़ कुमारपाल शिलालेख", "1150 ई."], ["किराडू का लेख", "1152 ई."], ["बिजौलिया शिलालेख", "1170 ई."], ["नादेसमां लेख", "1220 ई."], ["लूणवसाही प्रशस्ति", "1230 ई."], ["बीठू गाँव का लेख", "1273 ई."], ["चीरवा शिलालेख", "1273 ई."], ["रसिया की छतरी लेख", "1274 ई."], ["चितौड़ के पार्श्वनाथ मंदिर लेख", "1278 ई."], ["अचलेश्वर का लेख", "1285 ई."], ["श्रृंगी ऋषि लेख", "1428 ई."], ["देलवाड़ा लेख", "1434 ई."], ["रणकपुर प्रशस्ति", "1439 ई."], ["कुम्भलगढ़ शिलालेख", "1460 ई."], ["रायमल की प्रशस्ति", "1488 ई."], ["बीकानेर की रायसिंह प्रशस्ति", "1594 ई."], ["आमेर का लेख", "1612 ई."], ["मांडल की जगन्नाथ कछवाहा छतरी का लेख", "1613 ई."], ["जगन्नाथ राय प्रशस्ति", "1652 ई."], ["त्रिमुखी बावड़ी लेख", "1675 ई."], ["राजप्रशस्ति", "1676 ई."]
+],
+"प्रजामण्डल (समय)": [
+["राजपूताना मध्य भारत सभा", "1918 ई."], ["राजस्थान सेवा संघ", "1919 ई."], ["प्रथम चरण", "1927 से पूर्व"], ["अखिल भारतीय देशी राज्य लोकपरिषद", "1927 ई."], ["दूसरा चरण", "1927-1938 ई."], ["जयपुर प्रजामण्डल", "1931 ई./ दूसरी बार 1936-37 ई."], ["बूंदी प्रजामण्डल", "1931 ई."], ["हाड़ौती प्रजामण्डल", "1934 ई."], ["मारवाड़ प्रजामण्डल", "1934 ई."], ["सिरोही प्रजामण्डल", "1934/1939 ई. (दूसरी बार)"], ["बीकानेर प्रजामण्डल", "1936 ई."], ["तीसरा चरण", "1938-1947 ई."], ["मेवाड़ प्रजामण्डल", "1938 ई."], ["अलवर प्रजामण्डल", "1938 ई."], ["भरतपूर प्रजामण्डल", "1938 ई."], ["शाहपुरा प्रजामण्डल", "1938 ई."], ["धौलपुर प्रजामण्डल", "1938 ई."], ["करौली प्रजामण्डल", "1938 ई."], ["कोटा प्रजामण्डल", "1939 ई."], ["किशनगढ़ प्रजामण्डल", "1939 ई."], ["डूंगरपुर प्रजामण्डल", "1944 ई."], ["बांसवाड़ा प्रजामण्डल", "1945 ई."], ["जैसलमेर प्रजामण्डल", "1945 ई."], ["प्रतापगढ़ प्रजामण्डल", "1945 ई."], ["झालावाड़ प्रजामण्डल", "1946 ई."]
+],
+"इतिहासकार / क्रांतिकारी (काल/जन्म)": [
+["कर्नल जेम्स टॉड", "1782-1835 ई."], ["दयालदास", "1798-1891 ई."], ["महाकवि सूर्यमल्ल मिश्रण", "1815-1868 ई."], ["महामहोपाध्याय कविराज श्यामलदास", "1838-1893 ई."], ["डॉ. गौरीशंकर हीराचन्द ओझा", "1863-1947 ई."], ["मुहणोत नैणसी", "1610 ई."], ["अमरचन्द बाठिया", "1791 ई."], ["जॉर्ज अब्राहम ग्रियर्सन", "7 जनवरी 1851 ई."], ["गोविन्द गिरि", "1858 ई."], ["हरविलास शारदा", "3 जून 1867"], ["ठक्कर बापा", "29 नव. 1869"], ["केसरीसिंह बाहरठ", "21 नव. 1872"], ["अर्जुन लाल सेठी", "9 सित. 1880"], ["विजय सिंह पथिक", "1882"], ["जोरावर सिंह बारहठ", "1883"], ["सेठ दामोदर दास राठी", "1884"], ["पं. झाबरमल शर्मा", "1888"], ["जमनालाल बजाज", "1889"], ["आनन्द राज सुरणा", "28 सित. 1891"], ["हरिभाऊ उपाध्याय", "9 मार्च 1893"], ["प्रतापसिंह बारहठ", "24 मई 1893"], ["बलवंतसिंह मेहता", "8 फर. 1893"], ["बाबा हरीशचन्द शास्त्री", "1893 ई."], ["लादूराम जोशी", "1895 ई."], ["मोहन सिंह मेहता", "20 अप्रेल 1895"], ["मास्टर प्यरेलाल गुप्ता", "1896"], ["हीरालाल शास्त्री", "1899"], ["सागरमल गोपा", "1900"], ["सरदार हरलाल सिंह", "1901"], ["गोकुललाल असावा", "2 अक्टु. 1901"], ["शौकत उस्मानी", "21 दिस. 1901"], ["संत लाडाराम", "1902"], ["घासीराम चौधरी", "1903"], ["दशरथ शर्मा", "1903"], ["मुकुट बिहारीलाल भार्गव", "30 जून 1903"], ["भोगीलाल पांड्या", "15 मार्च 1904"], ["रमेश स्वामी", "1904"], ["पं. अभिन्न हरि", "27 सित. 1905"], ["कैप्टन दुर्गाप्रसाद चौधरी", "18 दिस. 1905"], ["टीकाराम पालीवाल", "24 अप्रेल 1907"], ["मास्टर आदित्येन्द्र", "24 जून 1907"], ["अचलेश्वर प्रसाद", "1908"], ["सिद्धराज ढड्डा", "12 फर. 1908"], ["दामोदर लाल व्यास", "9 नव. 1909"], ["नृसिंह कच्छवाहा", "1911"], ["पं. ताड़केश्वर शर्मा", "2 अक्टु. 1911"], ["अब्दुल शेर गफ्फार बख्श", "1912"], ["छगनराज चौपासनीवाला", "26 मई 1912"], ["रामकरण जोशी", "2 अक्टु. 1912"], ["डॉ. नरेन्द्र सिंह", "18 मार्च 1914"], ["आचार्य तुलसी", "20 अक्टु. 1914"], ["नरोत्तमलाल जोशी", "1916"], ["लक्ष्मी कुमारी चूण्डावत", "1916"], ["मोहनलाल सुखाड़िया", "31 जुलाई 1916"], ["सुमनेश जोशी", "3 सित. 1916"], ["मथुरादास माथुर", "1918"], ["मेजर पीरू सिंह शेखावत", "20 मई 1918"], ["हरिदेव जोशी", "17 दिस. 1921"], ["कृपाल सिंह शेखावत", "1922"], ["भैंरोसिंह शेखावत", "1923"], ["चौधरी रणमल सिंह डोरवाल", "1923"], ["नानक जी भील", "2 अप्रेल 1923"], ["मेजर शैतानसिंह भाटी", "1 दिस. 1924"], ["कैलाश सांखला", "30 जनवरी 1925"], ["डॉ पी. के सेठी", "28 नव. 1927"], ["कपूर्रचन्द्र कुलिश", "20 मार्च 1928"], ["कोमल कोठारी", "1929"], ["नारायणसिंह माणकलाव", "17 सित. 1942"], ["दलवीर भण्डारी", "10 अक्टुबर 1947"], ["अशोक गहलोत", "3 मई 1951"], ["जगदीप धनकड़", "18 मई 1951"], ["राजेन्द्र सिंह", "6 अगस्त 1959"], ["आचार्य महाश्रमण", "13 मई 1962"]
+],
+"प्रमुख युद्ध (सन्)": [
+["आबू का युद्ध", "1178 ई."], ["तुमुल का युद्ध", "1182 ई."], ["तराइन का प्रथम युद्ध", "1191 ई."], ["तराइन का दूसरा युद्ध", "1192 ई."], ["रणथम्भौर का युद्ध", "1301 ई."], ["चितौड़ का युद्ध", "26 अगस्त 1303 ई."], ["सिवाना का युद्ध", "1308 इ."], ["जालौर का युद्ध", "1311 ई."], ["सारंगपुर का युद्ध", "1437 ई."], ["दाड़िमपुर का युद्ध", "1473 ई."], ["खतौली का युद्ध", "1517 ई."], ["बाड़ी का युद्ध", "1518 ई."], ["गागरोण का युद्ध", "1519 ई."], ["ढोसी का युद्ध", "1526 ई."], ["बयाना का युद्ध", "16 फरवरी 1527 ई."], ["खानवा का युद्ध", "17 मार्च 1527 ई."], ["सेवकी गांव का युद्ध", "1529 ई."], ["चितौड़ का दूसरा युद्ध", "1534 ई."], ["मावली का युद्ध", "1540 ई."], ["पाहेबा का युद्ध", "1541 ई."], ["गिरि-सुमेल / जैतारण", "5 जनवरी 1544 ई."], ["हरमाड़ा का युद्ध", "1557 ई."], ["चितौड़ का तीसरा युद्ध", "1567-68 ई."], ["हल्दीघाटी का युद्ध", "18 जून 1576 इ."], ["कुम्भलगढ़ का युद्ध", "1578 ई."], ["दिवेर का युद्ध", "1582 ई."], ["दत्ताणी का युद्ध", "1583 ई."], ["मतीरे की राड़", "1644 ई."], ["दौराई का युद्ध", "1659 ई."], ["पिलसूद का युद्ध", "1715 ई."], ["मन्दसौर का युद्ध", "1733 ई."], ["मुकुन्दरा का युद्ध", "1735 ई."], ["गंगवाना का युद्ध", "1741 ई."], ["राजमहल का युद्ध", "1747 ई."], ["बगरू का युद्ध", "1748 ई."], ["मानपुरा का युद्ध", "1748 ई."], ["भटवाड़ा का युद्ध", "1761 ई."], ["मावण्डा का युद्ध", "1767 ई."], ["तूंगा का युद्ध", "28 जुलाई 1787 ई."], ["पाटन का युद्ध", "20 जुलाई 1790 ई."], ["मेड़ता / डंगा का युद्ध", "10 सितम्बर 1790 ई."], ["लासवाड़ी का युद्ध", "1 नवम्बर 1803 ई."], ["चम्बल का युद्ध", "8 जनवरी 1804 ई."], ["डीग का युद्ध", "1804 ई."], ["भरतपुर का युद्ध", "1805 ई."], ["गिंगोली का युद्ध", "1807 ई."], ["माँगरोल का युद्ध", "1821 ई."], ["कोठारी का युद्ध", "9 अगस्त 1858 ई."]
+],
+"प्रमुख किसान आन्दोलन (सन्)": [
+["जैसलमेर किसान आंदोलन", "1896"], ["बिजौलिया किसान आंदोलन", "1897"], ["बेंगू किसान आंदोलन", "1921"], ["बरड़ किसान आंदोलन", "1922"], ["मारवाड़ किसान आंदोलन", "1922"], ["अलवर किसान आंदोलन", "1924"], ["भरतपुर किसान आंदोलन", "1931"]
+],
+"बाघ परियोजनाएं / मृगवन (दर्जा वर्ष)": [
+["रणथम्भौर बाघ परियोजना", "1973 ई."], ["सरिस्का बाघ परियोजना", "1978 ई."], ["मुकुन्दरा हिल्स बाघ परियोजना", "2013 ई."], ["रामगढ़ विषधारी बाघ परियोजना", "2022 ई."], ["धौलपुर-करौली बाघ परियोजना", "2023 ई."], ["दुर्ग मृगवन", "1969 ई."], ["सज्जनगढ़ मृगवन", "1984 ई."], ["पुष्कर मृगवन", "1985 ई."], ["माचिया सफारी मृगवन", "1985 ई."], ["अशोक विहार मृगवन", "1986 ई."], ["संजय उद्यान मृगवन", "1986 ई."], ["अमृतादेवी विश्नोई मृगवन", "1994 ई."]
+],
+"उद्योग (वर्ष)": [
+["सूती वस्त्र उद्योग", "1818 ई. असफल, 1854 सफल"], ["ऊनी उद्योग", "1876 ई."], ["दे मेवाड़ शुगर मिल", "1932 ई."], ["राजस्थान स्टेट गंगानगर शुगर मिल्स", "1 जुलाई 1956 ई."], ["वनस्पति घी उद्योग", "1964 ई."], ["केशोरायपाटन शुगर मिल", "1965 ई."], ["राजस्थान में प्रथम सीमेंट कारखाना", "1915 ई०"], ["एसोसिएट सीमेंट कंपनी", "1915 ई."], ["जे. के. सीमेंट (उदयपुर)", "1970 ई."], ["जे. के. सीमेंट", "1974 ई."], ["जे. के. लक्ष्मी सीमेंट", "1982 ई."], ["मंगलम सीमेंट", "1982 ई."], ["जे.के. व्हाइट सीमेंट", "1984 (नागौर)"], ["भारत का प्रथम सफेद सीमेंट कारखाना", "1984 ई."], ["श्रीराम सीमेंट (कोटा)", "1985"], ["चेतक सीमेंट", "1987 ई."], ["राजस्थान सफेद सीमेंट कारखाना", "1988 ई."], ["आदित्य बिरला सीमेंट लिमिटेड", "1995"], ["बिनानी सीमेंट लिमिटेड", "1997 ई."], ["राजस्थान राज्य सहकारी बुनकर संघ", "26 अगस्त 1957 ई."], ["राजस्थान लघु उद्योग निगम", "3 जून 1961 ई."], ["राजस्थान राज्य हथकरघा निगम लिमिटेड", "मार्च 1984 ई."], ["राजस्थान राज्य वित्त निगम", "17 जनवरी 1955 ई."], ["गैर कृषि विकास अभिकरण", "नवम्बर 1995 ई."], ["दिल्ली-मुम्बई इण्डस्ट्रीयल कॉरीडोर", "फरवरी 2014"], ["राजस्थान खादी एवं ग्रामोद्योग बोर्ड", "1955 ई."]
+],
+"प्रमुख संधियाँ & क्रांति (सन्)": [
+["अलवर (संधि)", "10 जुलाई 1811 ई."], ["करौली (संधि)", "9 नव. 1817 ई."], ["टोंक (संधि)", "17 नव. 1817 ई."], ["कोटा (संधि)", "26 दिस. 1817 ई."], ["जोधपुर (संधि)", "6 जनवरी 1818 ई."], ["उदयपुर (संधि)", "13 जनवरी 1818 ई."], ["बूंदी (संधि)", "10 फरवरी 1818 ई."], ["बीकानेर (संधि)", "9 मार्च 1818 ई."], ["किशनगढ़ (संधि)", "26 मार्च 1818 ई."], ["जयपुर (संधि)", "2 अप्रेल 1818 ई."], ["जैसलमेर (संधि)", "22 दिस. 1818 ई."], ["नसीराबाद की क्रांति", "28 मई 1857"], ["नीमच की क्रांति", "3 जून 1857"], ["देवली छावनी", "5 जून 1857"], ["कोटा की क्रांन्ति", "15 अक्टूबर 1857"], ["कुआडा का युद्ध", "9 अगस्त 1852 ई."], ["बिथोड़ा युद्ध", "8 सितम्बर 1857 ई."], ["चेलावास/काला गौरों का युद्ध", "18 सितम्बर 1857 ई."]
+],
+"प्रमुख सभ्यताऐं (उत्खनन/समय)": [
+["नगरी (उत्खनन)", "1904"], ["बैराठ सभ्यता (उत्खनन)", "1936-37/1962-63"], ["रैंठ (टोंक) (उत्खनन)", "1938-40"], ["रंगमहल सभ्यता (उत्खनन)", "1952"], ["हड़प्पा सभ्यता (उत्खनन)", "1953-54"], ["आहड़ सभ्यता (उत्खनन)", "1961-62"], ["कालीबंगा सभ्यता (उत्खनन)", "1961-69"], ["नोह (भरतपुर) (उत्खनन)", "1963-67"], ["बागौर भीलवाड़ा (उत्खनन)", "1967-69"], ["गणेश्वर सभ्यता (उत्खनन)", "1978"], ["सुनारी (सीकर) (उत्खनन)", "1980"], ["बालाथल (उदयपुर) (उत्खनन)", "1993"], ["बागोर सभ्यता (समय)", "2800 ई. पू. - 5000"], ["बालाथल (समय)", "3000-1500 ई. पू."], ["गिलुण्ड (समय)", "3000-1700 इ. पू."], ["जोधपुरा संस्कृति (समय)", "2800-22000 ई. पू."], ["गणेश्वर (समय)", "2800-2000 ई. पू."], ["कालीबंगा (समय)", "2500-1500 ई. पू."], ["आहड़ (समय)", "2000-1200 ई. पू."], ["बैराठ सभ्यता (समय)", "1450-350 ई. पू"], ["नोह सभ्यता (समय)", "1100 - 800 ई. पू."], ["नगरी सभ्यता (समय)", "300-600 ई. पू."], ["सुनारी सभ्यता (समय)", "600-200 ई. पू."], ["तिलवाड़ा सभ्यता (समय)", "500 - 200 ई.पू"], ["रेढ़ सभ्यता (समय)", "तीसरी सदी ई. पू.- दूसरी सदी ई. तक"], ["नलियासर सभ्यता (समय)", "तीसरी सदी ई. पू. - 10वीं शताब्दी"], ["नगर (समय)", "दूसरी शताब्दी ई. पू. - 3-4 शताब्दी ई. तक"], ["रंगमहल सभ्यता (समय)", "प्रथम से तृतीय शताब्दी ई."], ["भीनमाल सभ्यता (समय)", "छठी से 10वीं शताब्दी"]
+]
+};
+// App State
+let questions = [];
+let currentQuestion = 0;
+let answers = {};
+let bookmarks = new Set();
+let timerInterval;
+let timeRemaining = 0;
+let isSubmitted = false;
+// Initialization
+window.onload = () => {
+const savedState = localStorage.getItem('rajGK_exam_state');
+if(savedState) {
+if(confirm("आपकी एक अपूर्ण परीक्षा सहेजी गई है। क्या आप वहीं से जारी रखना चाहते हैं?")) {
+const state = JSON.parse(savedState);
+questions = state.questions;
+answers = state.answers;
+bookmarks = new Set(state.bookmarks);
+timeRemaining = state.timeRemaining;
+currentQuestion = state.currentQuestion;
+resumeExam();
+return;
+} else {
+localStorage.removeItem('rajGK_exam_state');
+}
+}
+// Check Theme
+if(localStorage.getItem('theme') === 'dark') {
+document.body.classList.add('dark-mode');
+}
+};
+function toggleTheme() {
+document.body.classList.toggle('dark-mode');
+localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+}
+// Build questions exactly from PDF data
+function generateQuestions() {
+questions = [];
+for(let category in rawData) {
+let catMatch = category.match(/((.*?))/);
+let catType = catMatch ? catMatch[1] : "विवरण";
+let items = rawData[category];
+let allOptions = items.map(i => i[1]);
+items.forEach((item, index) => {
+let qText = ${item[0]} का सम्बन्धित ${catType} क्या है?;
+let correct = item[1];
+let dists = allOptions.filter(o => o !== correct);
+dists.sort(() => 0.5 - Math.random());
+dists = [...new Set(dists)].slice(0, 3);
+while(dists.length < 3) {
+dists.push("विकल्प " + Math.random().toString(36).substring(7));
+}
+let opts = [correct, ...dists];
+opts.sort(() => 0.5 - Math.random());
+questions.push({
+id: category + "_" + index,
+text: qText,
+options: opts,
+answerIndex: opts.indexOf(correct)
+});
+});
+}
+questions.sort(() => 0.5 - Math.random());
+}
+function startExam() {
+generateQuestions();
+timeRemaining = parseInt(document.getElementById('time-selector').value) * 60;
+currentQuestion = 0;
+answers = {};
+bookmarks.clear();
+isSubmitted = false;
+document.getElementById('setup-screen').classList.remove('active');
+document.getElementById('exam-screen').classList.add('active');
+document.getElementById('timer-display').style.display = 'block';
+document.getElementById('progress-container').style.display = 'block';
+initPalette();
+renderQuestion();
+startTimer();
+saveState();
+}
+function resumeExam() {
+document.getElementById('setup-screen').classList.remove('active');
+document.getElementById('exam-screen').classList.add('active');
+document.getElementById('timer-display').style.display = 'block';
+document.getElementById('progress-container').style.display = 'block';
+initPalette();
+renderQuestion();
+startTimer();
+}
+function startTimer() {
+updateTimerDisplay();
+timerInterval = setInterval(() => {
+timeRemaining--;
+updateTimerDisplay();
+if(timeRemaining % 5 === 0) saveState();
+if(timeRemaining <= 0) {
+clearInterval(timerInterval);
+alert("समय समाप्त! आपका टेस्ट स्वतः जमा किया जा रहा है।");
+confirmSubmit(true);
+}
+}, 1000);
+}
+function updateTimerDisplay() {
+let m = Math.floor(timeRemaining / 60);
+let s = timeRemaining % 60;
+document.getElementById('timer-display').innerText = ${m}:${s < 10 ? '0' : ''}${s};
+}
+function saveState() {
+if(isSubmitted) { localStorage.removeItem('rajGK_exam_state'); return; }
+localStorage.setItem('rajGK_exam_state', JSON.stringify({
+questions, answers, bookmarks: Array.from(bookmarks), timeRemaining, currentQuestion
+}));
+}
+function initPalette() {
+const grid = document.getElementById('palette-grid');
+grid.innerHTML = '';
+questions.forEach((, idx) => {
+let btn = document.createElement('button');
+btn.className = 'palette-btn';
+btn.id = 'pal' + idx;
+btn.innerText = idx + 1;
+btn.onclick = () => jumpToQuestion(idx);
+grid.appendChild(btn);
+});
+updatePalette();
+}
+function updatePalette() {
+questions.forEach((, idx) => {
+let btn = document.getElementById('pal' + idx);
+if(!btn) return;
+btn.className = 'palette-btn';
+if(idx === currentQuestion) btn.classList.add('active');
+if(bookmarks.has(idx)) btn.classList.add('bookmarked');
+else if(answers[idx] !== undefined) btn.classList.add('answered');
+});
+}
+function renderQuestion() {
+if(currentQuestion < 0) currentQuestion = 0;
+if(currentQuestion >= questions.length) currentQuestion = questions.length - 1;
+let q = questions[currentQuestion];
+document.getElementById('q-counter').innerText = प्रश्न ${currentQuestion + 1} / ${questions.length};
+document.getElementById('q-text').innerText = q.text;
+const optsContainer = document.getElementById('options-container');
+optsContainer.innerHTML = '';
+q.options.forEach((opt, idx) => {
+let btn = document.createElement('button');
+btn.className = 'option-btn';
+if(answers[currentQuestion] === idx) btn.classList.add('selected');
+btn.innerText = opt;
+btn.onclick = () => selectOption(idx);
+optsContainer.appendChild(btn);
+});
+let bBtn = document.getElementById('bookmark-btn');
+if(bookmarks.has(currentQuestion)) {
+bBtn.classList.add('active');
+bBtn.innerText = '🔖 बुकमार्क किया गया';
+} else {
+bBtn.classList.remove('active');
+bBtn.innerText = '🔖 बुकमार्क';
+}
+document.getElementById('progress-bar').style.width = ${((Object.keys(answers).length) / questions.length) * 100}%;
+updatePalette();
+document.getElementById('pal_' + currentQuestion).scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+function selectOption(idx) {
+answers[currentQuestion] = idx;
+renderQuestion();
+saveState();
+}
+function nextQuestion() {
+if(currentQuestion < questions.length - 1) {
+currentQuestion++;
+renderQuestion();
+}
+}
+function prevQuestion() {
+if(currentQuestion > 0) {
+currentQuestion--;
+renderQuestion();
+}
+}
+function jumpToQuestion(idx) {
+currentQuestion = idx;
+renderQuestion();
+}
+function toggleBookmark() {
+if(bookmarks.has(currentQuestion)) bookmarks.delete(currentQuestion);
+else bookmarks.add(currentQuestion);
+renderQuestion();
+saveState();
+}
+function confirmSubmit(force = false) {
+if(force || confirm("क्या आप निश्चित रूप से टेस्ट जमा करना चाहते हैं?")) {
+isSubmitted = true;
+clearInterval(timerInterval);
+saveState(); // clears it
+showResult();
+}
+}
+function showResult() {
+document.getElementById('exam-screen').classList.remove('active');
+document.getElementById('timer-display').style.display = 'none';
+document.getElementById('progress-container').style.display = 'none';
+document.getElementById('result-screen').classList.add('active');
+let correct = 0, wrong = 0, skipped = 0;
+questions.forEach((q, idx) => {
+if(answers[idx] === undefined) skipped++;
+else if(answers[idx] === q.answerIndex) correct++;
+else wrong++;
+});
+let pct = ((correct / questions.length) * 100).toFixed(2);
+document.getElementById('res-percentage').innerText = pct + '%';
+document.getElementById('res-correct').innerText = correct;
+document.getElementById('res-wrong').innerText = wrong;
+document.getElementById('res-skipped').innerText = skipped;
+}
+function showReview() {
+document.getElementById('result-screen').classList.remove('active');
+document.getElementById('review-screen').classList.add('active');
+const container = document.getElementById('review-container');
+container.innerHTML = '';
+questions.forEach((q, idx) => {
+let div = document.createElement('div');
+div.className = 'review-box';
+let userAnsIdx = answers[idx];
+let statusHtml = '';
+if(userAnsIdx === undefined) statusHtml = '<span class="status-badge bg-skipped">छोड़ा गया</span>';
+else if(userAnsIdx === q.answerIndex) statusHtml = '<span class="status-badge bg-correct">सही</span>';
+else statusHtml = '<span class="status-badge bg-wrong">गलत</span>';
+let html = <div class="review-q-text">प्र. ${idx + 1}: ${q.text} ${statusHtml}</div>;
+q.options.forEach((opt, oIdx) => {
+let cls = 'review-opt';
+if(oIdx === q.answerIndex) cls += ' is-correct';
+else if(userAnsIdx === oIdx) cls += ' is-wrong';
+html += <div class="${cls}">${opt} ${oIdx === q.answerIndex ? '✔' : (userAnsIdx === oIdx ? '✘' : '')}</div>;
+});
+div.innerHTML = html;
+container.appendChild(div);
+});
+}
+function backToResult() {
+document.getElementById('review-screen').classList.remove('active');
+document.getElementById('result-screen').classList.add('active');
+}
+</script>
 </body>
 </html>
