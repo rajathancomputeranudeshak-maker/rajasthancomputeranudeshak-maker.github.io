@@ -10,7 +10,7 @@
     '<div class="hstat"><b>' + window.BANK.length + '</b><span>प्रश्न बैंक</span></div>' +
     '<div class="hstat"><b>' + topic.length + '</b><span>टॉपिक टेस्ट</span></div>' +
     '<div class="hstat"><b>' + mocks.length + '</b><span>फुल मॉक टेस्ट</span></div>' +
-    '<div class="hstat"><b>' + ((window.PYQ_LINKS || []).length + pyqTests.length) + '</b><span>PYQ पेपर/टेस्ट</span></div>';
+    '<div class="hstat"><b>' + pyqTests.length + '</b><span>PYQ ऑनलाइन टेस्ट</span></div>';
 
   function cats(elId, groups) {
     var html = '';

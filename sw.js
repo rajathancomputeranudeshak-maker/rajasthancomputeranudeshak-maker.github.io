@@ -1,14 +1,14 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v3';
+var CACHE = 'ssca-test-series-v4';
 var PRECACHE = [
   './', 'index.html', 'tests.html', 'test.html', 'pyq.html', 'analysis.html', 'syllabus.html', 'progress.html', '404.html',
   'manifest.webmanifest', 'favicon.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg',
-  'assets/css/style.css?v=3',
-  'assets/js/common.js?v=3', 'assets/js/cards.js?v=3', 'assets/js/home.js?v=3', 'assets/js/tests.js?v=3',
-  'assets/js/attempt.js?v=3', 'assets/js/pyq.js?v=3', 'assets/js/analysis.js?v=3', 'assets/js/syllabus.js?v=3', 'assets/js/progress.js?v=3',
-  'data/questions-gk.js?v=3', 'data/questions-computer.js?v=3', 'data/rajasthan-gk-dates.js?v=3',
-  'data/pyq.js?v=3', 'data/tests.js?v=3'
+  'assets/css/style.css?v=4',
+  'assets/js/common.js?v=4', 'assets/js/cards.js?v=4', 'assets/js/home.js?v=4', 'assets/js/tests.js?v=4',
+  'assets/js/attempt.js?v=4', 'assets/js/pyq.js?v=4', 'assets/js/analysis.js?v=4', 'assets/js/syllabus.js?v=4', 'assets/js/progress.js?v=4',
+  'data/questions-gk.js?v=4', 'data/questions-computer.js?v=4', 'data/questions-wave1-gk.js?v=4', 'data/questions-wave1-computer.js?v=4', 'data/rajasthan-gk-dates.js?v=4',
+  'data/pyq.js?v=4', 'data/tests.js?v=4'
 ];
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }).then(function () { return self.skipWaiting(); }));

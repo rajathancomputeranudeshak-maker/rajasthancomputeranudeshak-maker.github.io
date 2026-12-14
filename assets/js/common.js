@@ -5,6 +5,7 @@
   window.SUBJECTS = {
     history:    { label: 'राजस्थान इतिहास', group: 'gk' },
     geography:  { label: 'राजस्थान भूगोल', group: 'gk' },
+    district:   { label: 'जिला विशेष', group: 'gk' },
     culture:    { label: 'कला एवं संस्कृति', group: 'gk' },
     polity:     { label: 'राजनीति एवं प्रशासन', group: 'gk' },
     economy:    { label: 'अर्थव्यवस्था एवं योजनाएँ', group: 'gk' },
@@ -89,6 +90,7 @@
   var bank = [];
   (window.QUESTIONS_GK || []).forEach(function (q) { bank.push(q); });
   (window.QUESTIONS_COMPUTER || []).forEach(function (q) { bank.push(q); });
+  (window.QUESTIONS_WAVE1 || []).forEach(function (q) { bank.push(q); });
   dateQuestions().forEach(function (q) { bank.push(q); });
   (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
 
@@ -177,7 +179,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=3').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=4').catch(function () {});
     });
   }
 })();

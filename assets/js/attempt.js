@@ -226,7 +226,7 @@
       '<div class="stat"><b>' + window.fmtTime(timeTaken) + '</b><span>लिया गया समय</span></div>' +
       '</div>' +
       '<div class="btn-row" style="margin-bottom:20px">' +
-      (wrongIds.length ? '<a class="btn saffron" href="test.html?id=wrong-retry">गलत प्रश्न फिर से अभ्यास करें (' + window.Store.wrongIds().length + ')</a>' : '') +
+      (wrongIds.length ? '<a class="btn saffron" href="test.html?id=wrong-retry">गलत प्रश्न फिर से अभ्यास करें (' + wrongIds.length + ')</a>' : '') +
       '<a class="btn" href="test.html?id=' + encodeURIComponent(test.id) + '">यह टेस्ट फिर दें</a>' +
       '<a class="btn ghost" href="tests.html">और टेस्ट देखें</a>' +
       '<a class="btn ghost" href="progress.html">मेरी प्रगति</a></div>' +
