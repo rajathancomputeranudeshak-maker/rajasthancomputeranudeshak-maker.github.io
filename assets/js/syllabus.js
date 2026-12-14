@@ -2,8 +2,8 @@
   'use strict';
   function row(subject, desc) {
     var n = (window.TESTS || []).filter(function (t) { return t.type === 'topic' && t.subject === subject; }).length;
-    var pyq = (window.QUESTIONS_PYQ || []).filter(function (q) { return q.subject === subject; }).length;
-    var bank = (window.BANK || []).filter(function (q) { return q.subject === subject; }).length;
+    var pyq = window.QUESTIONS_PYQ ? window.QUESTIONS_PYQ.filter(function (q) { return q.subject === subject; }).length : ((window.BANK_INDEX && window.BANK_INDEX.pyqBySubject[subject]) || 0);
+    var bank = window.subjectCount ? window.subjectCount(subject) : 0;
     return '<div class="syl-topic"><span><b>' + window.esc(window.subjectLabel(subject)) + '</b>' +
       (desc ? '<br><span style="color:var(--muted);font-size:14px">' + window.esc(desc) + '</span>' : '') +
       '<br><span style="color:var(--muted);font-size:13.5px">' + bank + ' प्रश्न बैंक में • ' + pyq + ' असली PYQ</span></span>' +

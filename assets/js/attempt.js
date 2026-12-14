@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   var app = document.getElementById('app');
+  function init() {
   var id = new URLSearchParams(location.search).get('id') || '';
   var test = null;
 
@@ -97,7 +98,7 @@
       '<div class="qcard"><div class="qnum">प्रश्न ' + (cur + 1) + ' / ' + questions.length +
       ' • ' + window.esc(window.subjectLabel(q.subject)) +
       (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
-      '<p class="qtext">' + window.esc(q.q) + '</p>' +
+      '<p class="qtext">' + window.esc(q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
       '<div class="opts">' + q.options.map(function (o, i) {
         return '<button type="button" class="opt' + (answers[cur] === i ? ' sel' : '') + '" data-i="' + i + '">' +
           '<span class="letter">' + LETTERS[i] + '</span><span>' + window.esc(o) + '</span></button>';
@@ -217,7 +218,7 @@
         : answers[i] === q.answer ? '<span class="verdict ok">सही</span>' : '<span class="verdict no">गलत</span>';
       return '<div class="sol"><div class="qnum">प्रश्न ' + (i + 1) + ' • ' + window.esc(window.subjectLabel(q.subject)) + ' ' + verdict +
         (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
-        '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' +
+        '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
         '<div class="opts">' + q.options.map(function (o, oi) {
           var cls = 'opt' + (oi === q.answer ? ' correct' : (oi === answers[i] ? ' wrong' : ''));
           return '<div class="' + cls + '"><span class="letter">' + LETTERS[oi] + '</span><span>' + window.esc(o) + '</span></div>';
@@ -292,4 +293,13 @@
   }
 
   showIntro();
+  }
+  if (window.bankLoaded && !window.bankLoaded()) {
+    app.innerHTML = '<div class="empty"><h2>प्रश्न लोड हो रहे हैं…</h2><p>धीमे नेटवर्क पर कुछ सेकंड लग सकते हैं। पहली बार के बाद टेस्ट offline भी चलेगा।</p></div>';
+    window.loadBank().then(init).catch(function () {
+      app.innerHTML = '<div class="empty"><h2>प्रश्न लोड नहीं हुए</h2><p>इंटरनेट जाँचकर पेज फिर खोलें।</p></div>';
+    });
+  } else {
+    init();
+  }
 })();

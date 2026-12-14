@@ -25,6 +25,8 @@
         ? '50 प्रश्न, PYQ भार के हिसाब से सभी विषयों से। ईमानदारी से दें — यही आपका स्तर तय करेगा।'
         : kind === 'sprint'
           ? '20 hard सवाल, 15 मिनट। रिवीजन due + कमज़ोर विषय। तेज़ और सटीक — यही sprint का नियम है।'
+          : kind.indexOf('drill') === 0
+          ? 'Hard-mode drill: 20 hard सवाल, 15 मिनट, नेगेटिव मार्किंग −1/3।'
           : kind === 'revision'
           ? 'आपके गलत हुए प्रश्न, स्पेस्ड रिवीजन के नियम से। सही करने पर अंतराल बढ़ेगा।'
           : 'आपके कमज़ोर और भारी विषयों से बना व्यक्तिगत टेस्ट।'
@@ -119,6 +121,14 @@
     (sprintDone ? ' <b>आज का sprint पूरा हो चुका है — फिर से देकर स्कोर सुधारें।</b>' : '') + '</p></div>' +
     '<button class="btn" id="sprint-btn" type="button">आज का Sprint शुरू करें (20 प्रश्न • 15 मिनट)</button></div>';
 
+  /* Hard-mode Paper II drills */
+  html += '<h2 class="sec">4.5 Hard-Mode Drills — Paper II Special</h2>' +
+    '<p class="sub">20 hard सवाल, 15 मिनट, −1/3 नेगेटिव। रोज़ नया सेट (date-seeded)।</p>' +
+    '<div class="panel"><div class="drill-btns">' +
+    Object.keys(Coach.DRILLS).map(function (k) {
+      return '<button class="btn" type="button" data-drill="' + k + '">' + Coach.DRILLS[k].label + '</button>';
+    }).join('') + '</div></div>';
+
   /* Heatmap + 7 day focus */
   html += '<h2 class="sec">5. विषय हीटमैप और अगले 7 दिन का फोकस</h2>' +
     '<p class="sub">रंग = आपकी सटीकता (लाल कमज़ोर, हरा मज़बूत), क्रम = PYQ भार। किसी विषय पर क्लिक करके उसके टेस्ट दें।</p>' +
@@ -165,22 +175,23 @@
   var typingHist = Coach.typingHistory();
   var bestWpm = typingHist.reduce(function (a, t) { return Math.max(a, t.wpm || 0); }, 0);
   html += '<h2 class="sec" id="typing">8. टाइपिंग अभ्यास (सूचना सहायक qualifying)</h2>' +
-    '<p class="sub">लक्ष्य: हिंदी + English दोनों में <b>20 WPM</b>। हिंदी यहाँ <b>Unicode/Mangal</b> (InScript/मोबाइल हिंदी कीबोर्ड) में है — Kruti Dev 010 layout अभी उपलब्ध नहीं है, उसे fake नहीं दिखाया गया है।' +
+    '<p class="sub">लक्ष्य: हिंदी + English दोनों में <b>20 WPM</b>। हिंदी के दो mode हैं: <b>Unicode/Mangal</b> (InScript/मोबाइल हिंदी कीबोर्ड) और <b>Kruti Dev 010 (Remington)</b> — Kruti mode में English keyboard की keys असली Remington layout से हिंदी अक्षर बनाएँगी (d=क, k=ा, f=ि पहले, Z=रेफ़ बाद में)।' +
     (bestWpm ? ' आपका सर्वश्रेष्ठ: <b>' + bestWpm + ' WPM</b>।' : '') + '</p>' +
     '<div class="panel">' +
     '<div class="coach-form">' +
-    '<label>भाषा<select class="sel" id="ty-lang"><option value="en">English</option><option value="hi">हिंदी</option></select></label>' +
+    '<label>भाषा<select class="sel" id="ty-lang"><option value="en">English</option><option value="hi">हिंदी (Unicode/Mangal)</option><option value="kruti">हिंदी (Kruti Dev 010 Remington)</option></select></label>' +
     '<label>समय<select class="sel" id="ty-min"><option value="1">1 मिनट</option><option value="2">2 मिनट</option><option value="5">5 मिनट</option></select></label>' +
     '<label style="display:flex;gap:7px;align-items:center;font-weight:700;font-size:14px;color:var(--muted)"><input type="checkbox" id="ty-nobs" style="width:19px;height:19px;accent-color:var(--teal)"> Backspace-Off mode (असली परीक्षा जैसा)</label>' +
     '<button class="btn saffron" id="ty-start" type="button">टाइपिंग शुरू करें</button>' +
     '<span class="timer" id="ty-timer" hidden>--:--</span>' +
     '<span id="ty-live" style="font-weight:700"></span></div>' +
+    '<div id="ty-kruti-hint" class="kruti-hint" hidden></div>' +
     '<div class="typing-passage" id="ty-passage">शुरू करने के लिए ऊपर बटन दबाएँ। पैसेज यहाँ आएगा, नीचे बॉक्स में टाइप करें।</div>' +
     '<textarea id="ty-input" class="typing-input" rows="4" placeholder="यहाँ टाइप करें…" disabled></textarea>' +
     '<div id="ty-result" style="margin-top:12px"></div>' +
     (typingHist.length ? '<h3>हाल के प्रयास</h3><table class="analysis"><tr><th>तारीख़</th><th>भाषा</th><th>WPM</th><th>सटीकता</th></tr>' +
       typingHist.slice().reverse().slice(0, 8).map(function (t) {
-        return '<tr><td>' + new Date(t.at).toLocaleDateString('hi-IN') + '</td><td>' + (t.lang === 'hi' ? 'हिंदी' : 'English') +
+        return '<tr><td>' + new Date(t.at).toLocaleDateString('hi-IN') + '</td><td>' + (t.lang === 'kruti' ? 'हिंदी (Kruti Dev)' : t.lang === 'hi' ? 'हिंदी' : 'English') +
           '</td><td>' + t.wpm + '</td><td>' + (t.grossWpm == null ? '—' : t.grossWpm) + '</td><td>' + t.accuracy + '%</td></tr>';
       }).join('') + '</table>' : '') +
     '</div>';
@@ -311,22 +322,41 @@
   }
 
   /* ---------- Actions ---------- */
-  function startAdaptive(n) {
-    var qs = Coach.adaptiveQuestions(window.BANK, track, attempts, Coach.seen(), n,
-      'adaptive:' + today + ':' + attempts.length, Date.now());
-    launchDynamic('adaptive', 'Personal Adaptive टेस्ट (' + n + ' प्रश्न)', qs, n, negForTrack());
+  function withBank(btn, fn) {
+    if (window.bankLoaded()) { fn(); return; }
+    var old = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'प्रश्न लोड हो रहे हैं…'; }
+    window.loadBank().then(fn).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = old; }
+      alert('प्रश्न लोड नहीं हुए — इंटरनेट जाँचकर फिर कोशिश करें।');
+    });
   }
-  function startRevision() {
-    var ids = Coach.dueIds(50);
-    var qs = ids.map(function (id) { return window.BANK_BY_ID[id]; }).filter(Boolean);
-    if (!qs.length) return;
-    launchDynamic('revision', 'स्पेस्ड रिवीजन सेट', qs, qs.length, 0);
+  function startAdaptive(n, btn) {
+    withBank(btn, function () {
+      var qs = Coach.adaptiveQuestions(window.BANK, track, attempts, Coach.seen(), n,
+        'adaptive:' + today + ':' + attempts.length, Date.now());
+      launchDynamic('adaptive', 'Personal Adaptive टेस्ट (' + n + ' प्रश्न)', qs, n, negForTrack());
+    });
+  }
+  function startRevision(btn) {
+    withBank(btn, function () {
+      var ids = Coach.dueIds(50);
+      var qs = ids.map(function (id) { return window.BANK_BY_ID[id]; }).filter(Boolean);
+      if (!qs.length) return;
+      launchDynamic('revision', 'स्पेस्ड रिवीजन सेट', qs, qs.length, 0);
+    });
+  }
+  function startDrill(type, btn) {
+    withBank(btn, function () {
+      var qs = Coach.drillQuestions(window.BANK, type, 20, 'drill:' + type + ':' + today);
+      launchDynamic('drill-' + type, Coach.DRILLS[type].label + ' — ' + today, qs, 15, 0.3333);
+    });
   }
   function bindActions() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-act]'), function (b) {
       b.addEventListener('click', function () {
-        if (b.getAttribute('data-act') === 'adaptive') startAdaptive(parseInt(b.getAttribute('data-n'), 10) || 25);
-        if (b.getAttribute('data-act') === 'revision') startRevision();
+        if (b.getAttribute('data-act') === 'adaptive') startAdaptive(parseInt(b.getAttribute('data-n'), 10) || 25, b);
+        if (b.getAttribute('data-act') === 'revision') startRevision(b);
       });
     });
     bindNoteJumps();
@@ -335,18 +365,27 @@
   bindActions();
 
   document.getElementById('diag-btn').addEventListener('click', function () {
-    var qs = Coach.diagnosticQuestions(window.BANK, track, 50, 'diagnostic:' + today + ':' + attempts.length);
-    launchDynamic('diagnostic', 'डायग्नोस्टिक टेस्ट — आपका स्तर जानें', qs, 50, negForTrack());
+    var btn = this;
+    withBank(btn, function () {
+      var qs = Coach.diagnosticQuestions(window.BANK, track, 50, 'diagnostic:' + today + ':' + attempts.length);
+      launchDynamic('diagnostic', 'डायग्नोस्टिक टेस्ट — आपका स्तर जानें', qs, 50, negForTrack());
+    });
   });
-  document.getElementById('adapt-25').addEventListener('click', function () { startAdaptive(25); });
-  document.getElementById('adapt-50').addEventListener('click', function () { startAdaptive(50); });
+  document.getElementById('adapt-25').addEventListener('click', function () { startAdaptive(25, this); });
+  document.getElementById('adapt-50').addEventListener('click', function () { startAdaptive(50, this); });
   var sprintBtn = document.getElementById('sprint-btn');
   if (sprintBtn) sprintBtn.addEventListener('click', function () {
-    var qs = Coach.sprintQuestions(window.BANK, track, attempts, Coach.revisionQueue(), today, 20);
-    launchDynamic('sprint', 'Daily Rapid Revision Sprint — ' + today, qs, 15, negForTrack());
+    var btn = this;
+    withBank(btn, function () {
+      var qs = Coach.sprintQuestions(window.BANK, track, attempts, Coach.revisionQueue(), today, 20);
+      launchDynamic('sprint', 'Daily Rapid Revision Sprint — ' + today, qs, 15, negForTrack());
+    });
   });
   var revBtn = document.getElementById('rev-btn');
-  if (revBtn) revBtn.addEventListener('click', startRevision);
+  if (revBtn) revBtn.addEventListener('click', function () { startRevision(this); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-drill]'), function (b) {
+    b.addEventListener('click', function () { startDrill(b.getAttribute('data-drill'), b); });
+  });
   document.getElementById('cf-save').addEventListener('click', function () {
     Coach.saveProfile({
       track: document.getElementById('cf-track').value,
@@ -388,10 +427,10 @@
   document.getElementById('ty-start').addEventListener('click', function () {
     var lang = document.getElementById('ty-lang').value;
     var mins = parseInt(document.getElementById('ty-min').value, 10);
-    var list = PASSAGES[lang];
+    var list = PASSAGES[lang === 'kruti' ? 'hi' : lang];
     var passage = list[Math.floor(Math.random() * list.length)];
     while (passage.length < 900) passage += ' ' + list[Math.floor(Math.random() * list.length)];
-    ty = { lang: lang, mins: mins, passage: passage, startedAt: Date.now(), timer: null, noBackspace: document.getElementById('ty-nobs').checked };
+    ty = { lang: lang, mins: mins, passage: passage, startedAt: Date.now(), timer: null, noBackspace: document.getElementById('ty-nobs').checked, pendingI: false };
     document.getElementById('ty-passage').textContent = passage;
     var input = document.getElementById('ty-input');
     input.value = ''; input.disabled = false; input.focus();
@@ -407,9 +446,32 @@
       if (remain <= 0) finishTyping();
     }, 500);
   });
+  function renderKrutiHint() {
+    var el = document.getElementById('ty-kruti-hint');
+    if (!el) return;
+    var on = document.getElementById('ty-lang').value === 'kruti';
+    el.hidden = !on;
+    if (on) {
+      el.innerHTML = '<b>Kruti Dev 010 (Remington) layout:</b> ' +
+        'd=क k=ा f=ि(पहले) h=ी s=े S=ै q=ु w=ू a=ं j=र l=स g=ह ;=य e=म r=त t=ज y=ल u=न i=प o=व p=च x=ग c=ब v=अ b=इ n=द m=उ ' +
+        '[k=ख /k=ध Fk=थ Hk=भ ?k=घ &gt;k=झ .k=ण \'k=श \"k=ष | Z=रेफ़(बाद में) z=्र ~=् A=। K=ज्ञ J=श्र {k=क्ष' +
+        '<br><small>English keyboard पर टाइप करें — अक्षर हिंदी बनेंगे। ऊ जैसे कुछ अक्षरों के लिए असली Kruti में Alt-code लगता है; यहाँ ऊ उपलब्ध नहीं है।</small>';
+    }
+  }
+  document.getElementById('ty-lang').addEventListener('change', renderKrutiHint);
+  renderKrutiHint();
   document.getElementById('ty-input').addEventListener('paste', function (e) { e.preventDefault(); });
   document.getElementById('ty-input').addEventListener('keydown', function (e) {
-    if (ty && ty.noBackspace && (e.key === 'Backspace' || e.key === 'Delete')) e.preventDefault();
+    if (!ty) return;
+    if (ty.noBackspace && (e.key === 'Backspace' || e.key === 'Delete')) { e.preventDefault(); return; }
+    if (ty.lang === 'kruti' && e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      var input = document.getElementById('ty-input');
+      var st = Coach.krutiApply(input.value, e.key, ty.pendingI);
+      ty.pendingI = st.pendingI;
+      input.value = st.text;
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
   });
   function finishTyping() {
     if (!ty) return;

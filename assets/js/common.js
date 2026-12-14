@@ -86,18 +86,58 @@
     return out;
   }
 
-  /* --- Assemble full bank --- */
-  var bank = [];
-  (window.QUESTIONS_GK || []).forEach(function (q) { bank.push(q); });
-  (window.QUESTIONS_COMPUTER || []).forEach(function (q) { bank.push(q); });
-  (window.QUESTIONS_WAVE1 || []).forEach(function (q) { bank.push(q); });
-  (window.QUESTIONS_WAVE2 || []).forEach(function (q) { bank.push(q); });
-  dateQuestions().forEach(function (q) { bank.push(q); });
-  (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
+  /* --- Assemble full bank (chunks may be lazy-loaded; see loadBank) --- */
+  function buildBank() {
+    var bank = [];
+    (window.QUESTIONS_GK || []).forEach(function (q) { bank.push(q); });
+    (window.QUESTIONS_COMPUTER || []).forEach(function (q) { bank.push(q); });
+    (window.QUESTIONS_WAVE1 || []).forEach(function (q) { bank.push(q); });
+    (window.QUESTIONS_WAVE2 || []).forEach(function (q) { bank.push(q); });
+    dateQuestions().forEach(function (q) { bank.push(q); });
+    (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
+    window.BANK = bank;
+    window.BANK_BY_ID = {};
+    bank.forEach(function (q) { window.BANK_BY_ID[q.id] = q; });
+    return bank;
+  }
+  buildBank();
 
-  window.BANK = bank;
-  window.BANK_BY_ID = {};
-  bank.forEach(function (q) { window.BANK_BY_ID[q.id] = q; });
+  /* Lazy-load question-bank chunks on demand (fast first paint on slow networks).
+     Order matters: wave GK files define the array, computer files concat onto it. */
+  var BANK_CHUNKS = [
+    'data/questions-gk.js', 'data/questions-computer.js',
+    'data/questions-wave1-gk.js', 'data/questions-wave1-computer.js',
+    'data/questions-wave2-gk.js', 'data/questions-wave2-ability.js', 'data/questions-wave2-computer.js',
+    'data/rajasthan-gk-dates.js', 'data/pyq.js'
+  ];
+  var bankPromise = null;
+  window.bankLoaded = function () {
+    return !!(window.QUESTIONS_WAVE2 && window.QUESTIONS_PYQ);
+  };
+  window.loadBank = function () {
+    if (window.bankLoaded()) return Promise.resolve(window.BANK);
+    if (bankPromise) return bankPromise;
+    bankPromise = BANK_CHUNKS.reduce(function (chain, src) {
+      return chain.then(function () {
+        return new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = src + '?v=10';
+          s.onload = resolve;
+          s.onerror = function () { reject(new Error('load failed: ' + src)); };
+          document.head.appendChild(s);
+        });
+      });
+    }, Promise.resolve()).then(function () { return buildBank(); });
+    return bankPromise;
+  };
+  window.bankTotal = function () {
+    return window.bankLoaded() ? window.BANK.length
+      : (window.BANK_INDEX ? window.BANK_INDEX.total : window.BANK.length);
+  };
+  window.subjectCount = function (s) {
+    if (window.bankLoaded()) return window.BANK.filter(function (q) { return q.subject === s; }).length;
+    return (window.BANK_INDEX && window.BANK_INDEX.bySubject[s]) || 0;
+  };
 
   /* --- Storage: attempts + wrong notebook --- */
   var KEY = 'ssca_attempts_v1', WKEY = 'ssca_wrong_v1', SKEY = 'ssca_skipped_v1';
@@ -146,6 +186,48 @@
   };
   window.subjectLabel = function (s) { return (window.SUBJECTS[s] || {}).label || s; };
 
+
+  /* --- Progress backup export/import (all ssca_* keys) --- */
+  var BACKUP_KEYS = ['ssca_attempts_v1', 'ssca_wrong_v1', 'ssca_skipped_v1', 'ssca_prefs_v1',
+    'ssca_coach_profile_v1', 'ssca_coach_diagnostic_v1', 'ssca_revision_v1', 'ssca_seen_v1',
+    'ssca_mission_v1', 'ssca_typing_v1', 'ssca_revision_done_v1', 'ssca_last_backup_v1'];
+  window.Backup = {
+    keys: BACKUP_KEYS,
+    exportData: function () {
+      var data = {};
+      BACKUP_KEYS.forEach(function (k) {
+        var v = read(k, null);
+        if (v != null) data[k] = v;
+      });
+      write('ssca_last_backup_v1', Date.now());
+      return { app: 'suchna-sahayak-anudeshak-test-series', version: 1, exportedAt: new Date().toISOString(), data: data };
+    },
+    importData: function (obj) {
+      if (!obj || obj.app !== 'suchna-sahayak-anudeshak-test-series' || !obj.data) {
+        throw new Error('invalid backup file');
+      }
+      var current = {};
+      BACKUP_KEYS.forEach(function (k) { var v = read(k, null); if (v != null) current[k] = v; });
+      var imported = {};
+      BACKUP_KEYS.forEach(function (k) { if (obj.data[k] != null) imported[k] = obj.data[k]; });
+      var merged = (window.Coach && window.Coach.mergeBackup)
+        ? window.Coach.mergeBackup(current, imported)
+        : Object.assign({}, imported, current);
+      Object.keys(merged).forEach(function (k) { write(k, merged[k]); });
+      return merged;
+    },
+    lastBackup: function () { return read('ssca_last_backup_v1', 0) || 0; }
+  };
+
+  /* Best-score label that stays honest when a test's question count changed */
+  window.bestLabel = function (best, test) {
+    if (!best) return '';
+    var base = best.score + '/' + best.maxScore + ' (' + best.percent + '%)';
+    if (test && best.maxScore !== test.marks) {
+      base += ' — पुराने ' + best.maxScore + '-अंक संस्करण में; अब टेस्ट ' + test.marks + ' अंक का है';
+    }
+    return base;
+  };
 
   /* --- Preferences: theme, font size, UI language (persisted) --- */
   var PKEY = 'ssca_prefs_v1';
@@ -260,7 +342,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=9').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=10').catch(function () {});
     });
   }
 })();

@@ -299,3 +299,24 @@ table.analysis th,table.analysis td{font-size:calc(15px*var(--fs))}
   .nb-entry .expl{background:#f2f2f2}
   a{color:#000;text-decoration:none}
 }
+
+/* Blueprint Update 2: figures, drills, kruti hint, heatmap */
+.qfig{margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.qfig figcaption{font-weight:700;margin-bottom:10px}
+.fig-svg{width:100%;height:auto;max-height:320px;color:var(--text)}
+.fig-pie{max-width:280px;display:block;margin:0 auto}
+.fig-venn{max-width:420px;display:block;margin:0 auto}
+.fig-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:14px}
+.fig-leg{display:inline-flex;align-items:center;gap:6px}
+.fig-leg i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.fig-matrix td,.fig-matrix th{text-align:center;font-size:18px;padding:10px 14px}
+.fig-shapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fig-shape{border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:2px}
+.fc-step{border:2px solid var(--teal,#0e7490);padding:10px 22px;font-weight:700;text-align:center;background:var(--surface)}
+.fc-oval{border-radius:999px}.fc-diamond{transform:rotate(0);border-radius:4px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);padding:22px 40px}
+.fc-para{transform:skewX(-12deg)}.fc-arrow{font-size:20px;color:var(--muted)}
+.drill-btns{display:flex;flex-wrap:wrap;gap:10px}
+.kruti-hint{border:1px dashed var(--border);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:14.5px;line-height:1.7}
+table.heatmap td.hm{text-align:center;font-weight:700;min-width:52px}
+table.heatmap td.hm-0{color:var(--muted);font-weight:400}

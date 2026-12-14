@@ -79,9 +79,19 @@
     function rawFor(papers) { // papers: {pyqPaper: multiplier}
       var c = {};
       subjects.forEach(function (s) { c[s] = 1; });
-      (bank || []).forEach(function (q) {
-        if (q.pyqPaper && papers[q.pyqPaper] && c[q.subject] != null) c[q.subject] += papers[q.pyqPaper];
-      });
+      var hasPyq = (bank || []).some(function (q) { return q.pyqPaper; });
+      if (hasPyq) {
+        bank.forEach(function (q) {
+          if (q.pyqPaper && papers[q.pyqPaper] && c[q.subject] != null) c[q.subject] += papers[q.pyqPaper];
+        });
+      } else if (root.BANK_INDEX && root.BANK_INDEX.pyqByPaper) {
+        Object.keys(papers).forEach(function (paper) {
+          var counts = root.BANK_INDEX.pyqByPaper[paper] || {};
+          Object.keys(counts).forEach(function (s) {
+            if (c[s] != null) c[s] += counts[s] * papers[paper];
+          });
+        });
+      }
       var total = 0;
       subjects.forEach(function (s) { total += c[s]; });
       var w = {};
@@ -521,6 +531,150 @@
     };
   }
 
+
+  /* --- Hard-mode Paper II drills (pure) --- */
+  var DRILLS = {
+    code:    { label: 'Code-Output Drill', subjects: ['programming'], keys: ['output', 'code', 'printf', 'cout', 'loop', 'function', 'pointer', 'array', 'string', 'class', 'object', 'java', 'python', 'c++', 'program'] },
+    sql:     { label: 'SQL Drill', subjects: ['dbms'], keys: ['sql', 'query', 'select', 'join', 'table', 'normal', 'key', 'transaction', 'index'] },
+    os:      { label: 'OS Scheduling Drill', subjects: ['os'], keys: ['schedul', 'process', 'page', 'memory', 'deadlock', 'semaphore', 'cpu', 'turnaround', 'waiting', 'cache', 'pipeline'] },
+    subnet:  { label: 'Subnetting Drill', subjects: ['networks'], keys: ['subnet', 'ip', 'cidr', 'host', 'network address', 'mask', 'tcp', 'udp', 'protocol', 'osi'] },
+    dsa:     { label: 'DSA Drill', subjects: ['dsa'], keys: ['complexity', 'tree', 'graph', 'sort', 'stack', 'queue', 'linked', 'hash', 'search', 'heap', 'recursion'] }
+  };
+  function drillQuestions(bank, type, n, seedStr) {
+    var d = DRILLS[type] || DRILLS.code;
+    n = n || 20;
+    var pool = (bank || []).filter(function (q) {
+      return q.source === 'practice' && d.subjects.indexOf(q.subject) !== -1;
+    });
+    function score(q) {
+      var hay = ((q.q || '') + ' ' + (q.topic || '') + ' ' + (q.subtopic || '')).toLowerCase();
+      var s = q.difficulty === 'hard' ? 3 : q.difficulty === 'medium' ? 1 : 0;
+      d.keys.forEach(function (k) { if (hay.indexOf(k) !== -1) s += 2; });
+      return s;
+    }
+    var ranked = shuffled(pool, (seedStr || type) + ':drill')
+      .map(function (q) { return { q: q, s: score(q) }; })
+      .sort(function (a, b) { return b.s - a.s; });
+    // Take from top-scoring band so drills stay on-topic but vary by seed/day
+    var band = ranked.slice(0, Math.max(n * 3, n));
+    return shuffled(band.map(function (x) { return x.q; }), (seedStr || type) + ':pick').slice(0, n);
+  }
+
+  /* --- Kruti Dev 010 (Remington) keyboard mapping -> Unicode Devanagari ---
+     Key positions per standard Kruti Dev 010 / Remington chart.
+     f = ि typed BEFORE consonant; Z = reph typed AFTER; half + k(ा) = full letter. */
+  var KRUTI_MAP = {
+    '`': 'ँ', '~': '्', '1': '1', '!': '!', '2': '2', '@': '/', '3': '3', '#': 'रु',
+    '4': '4', '$': '+', '5': '5', '%': ':', '6': '6', '^': '‘', '7': '7', '&': '’',
+    '8': '8', '*': 'द्ध', '9': '9', '(': 'त्र', '0': '0', ')': 'ऋ', '-': ';', '_': '.',
+    '=': 'ृ', '+': '़',
+    'q': 'ु', 'Q': 'फ', 'w': 'ू', 'W': 'ॅ', 'e': 'म', 'E': 'म्', 'r': 'त', 'R': 'त्',
+    't': 'ज', 'T': 'ज्', 'y': 'ल', 'Y': 'ल्', 'u': 'न', 'U': 'न्', 'i': 'प', 'I': 'प्',
+    'o': 'व', 'O': 'व्', 'p': 'च', 'P': 'च्', '[': 'ख्', '{': 'क्ष्', ']': ',', '}': 'द्व',
+    '\\': '?', '|': 'द्य',
+    'a': 'ं', 'A': '।', 's': 'े', 'S': 'ै', 'd': 'क', 'D': 'क्', 'g': 'ह', 'G': 'ळ',
+    'h': 'ी', 'H': 'भ्', 'j': 'र', 'J': 'श्र', 'k': 'ा', 'K': 'ज्ञ', 'l': 'स', 'L': 'स्',
+    ';': 'य', ':': 'रू', "'": 'श्', '"': 'ष्',
+    'z': '्र', 'x': 'ग', 'X': 'ग्', 'c': 'ब', 'C': 'ब्', 'v': 'अ', 'V': 'ट',
+    'b': 'इ', 'B': 'ठ', 'n': 'द', 'N': 'छ', 'm': 'उ', 'M': 'ड', ',': 'ए', '<': 'ढ',
+    '.': 'ण्', '>': 'झ्', '/': 'ध्', '?': 'घ्', ' ': ' '
+  };
+  var KRUTI_HALF_FULL = { 'ख्': 'ख', 'घ्': 'घ', 'झ्': 'झ', 'ण्': 'ण', 'थ्': 'थ', 'ध्': 'ध', 'भ्': 'भ', 'श्': 'श', 'ष्': 'ष', 'क्ष्': 'क्ष' };
+  /* Pure sequence converter: keys string -> {text, pendingI} given prior text.
+     Used by typing UI per keystroke and by tests for whole words. */
+  function krutiApply(text, key, pendingI) {
+    text = text || '';
+    if (key === 'f') return { text: text, pendingI: true };        // ि before consonant
+    if (key === 'F') {                                              // थ्
+      return { text: text + 'थ्' + (pendingI ? 'ि' : ''), pendingI: false };
+    }
+    if (key === 'Z') {                                              // reph after consonant
+      if (text.slice(-1) === 'इ') return { text: text.slice(0, -1) + 'ई', pendingI: false };
+      var m = text.match(/^(.*?)([क-ह](?:्[क-ह])?)([ािीुूेैोौृंँः]*)$/);
+      if (m && m[2]) {
+        // reph goes before the last consonant (or its conjunct), after earlier letters
+        var cluster = m[2], head = m[1];
+        if (cluster.length > 1 && cluster[1] !== '्') { head += cluster[0]; cluster = cluster.slice(1); }
+        return { text: head + 'र्' + cluster + m[3], pendingI: false };
+      }
+      return { text: text + 'र्', pendingI: false };
+    }
+    var ch = KRUTI_MAP[key];
+    if (ch == null) return { text: text, pendingI: pendingI };
+    if (key === 'k') {                                              // ा: half->full, else matra
+      var halves = Object.keys(KRUTI_HALF_FULL);
+      for (var i = 0; i < halves.length; i++) {
+        if (text.slice(-halves[i].length) === halves[i]) {
+          return { text: text.slice(0, -halves[i].length) + KRUTI_HALF_FULL[halves[i]], pendingI: false };
+        }
+      }
+    }
+    if ((key === 's' || key === 'S') && text.slice(-1) === 'ा') {   // ा+े=ो, ा+ै=ौ
+      return { text: text.slice(0, -1) + (key === 's' ? 'ो' : 'ौ'), pendingI: false };
+    }
+    var out = text + ch;
+    if (pendingI && /[क-ह]/.test(ch.slice(-1))) out += 'ि';
+    return { text: out, pendingI: false };
+  }
+  function krutiConvert(keys) {
+    var st = { text: '', pendingI: false };
+    String(keys || '').split('').forEach(function (k) { st = krutiApply(st.text, k, st.pendingI); });
+    return st.text;
+  }
+
+  /* --- Progress backup merge (pure): current + imported -> merged, no data loss --- */
+  function mergeBackup(current, imported) {
+    current = current || {}; imported = imported || {};
+    var out = {};
+    var keys = {};
+    Object.keys(current).forEach(function (k) { keys[k] = 1; });
+    Object.keys(imported).forEach(function (k) { keys[k] = 1; });
+    function unionArr(a, b, keyFn) {
+      var seen = {}, res = [];
+      (a || []).concat(b || []).forEach(function (x) {
+        var k = keyFn(x);
+        if (!seen[k]) { seen[k] = 1; res.push(x); }
+      });
+      return res;
+    }
+    Object.keys(keys).forEach(function (k) {
+      var a = current[k], b = imported[k];
+      if (b == null) { out[k] = a; return; }
+      if (a == null) { out[k] = b; return; }
+      if (k === 'ssca_attempts_v1') {
+        out[k] = unionArr(a, b, function (x) { return x.testId + '|' + x.at + '|' + x.score; })
+          .sort(function (x, y) { return x.at - y.at; });
+      } else if (k === 'ssca_wrong_v1' || k === 'ssca_skipped_v1') {
+        out[k] = unionArr(a, b, function (x) { return x; });
+      } else if (k === 'ssca_typing_v1') {
+        out[k] = unionArr(a, b, function (x) { return x.at + '|' + x.lang + '|' + x.wpm; })
+          .sort(function (x, y) { return x.at - y.at; }).slice(-100);
+      } else if (k === 'ssca_revision_v1') {
+        out[k] = {};
+        Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
+          var x = a[id], y = b[id];
+          if (!x) out[k][id] = y;
+          else if (!y) out[k][id] = x;
+          else out[k][id] = (y.stage || 0) > (x.stage || 0) ? y : x;
+        });
+      } else if (k === 'ssca_seen_v1') {
+        out[k] = {};
+        Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
+          out[k][id] = Math.max(a[id] || 0, b[id] || 0);
+        });
+      } else if (k === 'ssca_revision_done_v1' || k === 'ssca_last_backup_v1') {
+        out[k] = Math.max(+a || 0, +b || 0);
+      } else if (k === 'ssca_coach_diagnostic_v1') {
+        out[k] = (b.at || 0) > (a.at || 0) ? b : a;
+      } else if (k === 'ssca_mission_v1') {
+        out[k] = (b.date || '') > (a.date || '') ? b : a;
+      } else {
+        out[k] = a; // profile/prefs: keep current device settings
+      }
+    });
+    return out;
+  }
+
   /* --- Storage wrappers --- */
   var Coach = {
     KEYS: KEYS, INTERVALS: INTERVALS, TRACK_SUBJECTS: TRACK_SUBJECTS, PHASES: PHASES,
@@ -532,6 +686,9 @@
     readiness: readiness, phaseForDay: phaseForDay, planDay: planDay, generateMission: generateMission,
     negativeAnalysis: negativeAnalysis, bridgeQuestions: bridgeQuestions,
     sprintQuestions: sprintQuestions, errorNotebook: errorNotebook, typingVerdict: typingVerdict,
+    DRILLS: DRILLS, drillQuestions: drillQuestions,
+    KRUTI_MAP: KRUTI_MAP, krutiApply: krutiApply, krutiConvert: krutiConvert,
+    mergeBackup: mergeBackup,
 
     profile: function () { return read(KEYS.profile, null); },
     saveProfile: function (p) { write(KEYS.profile, p); },

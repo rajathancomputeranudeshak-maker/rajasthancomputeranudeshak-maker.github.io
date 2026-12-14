@@ -1,14 +1,15 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v9';
+var CACHE = 'ssca-test-series-v10';
 var PRECACHE = [
   './', 'index.html', 'coach.html', 'tests.html', 'test.html', 'pyq.html', 'analysis.html', 'syllabus.html', 'progress.html', '404.html',
   'manifest.webmanifest', 'favicon.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg',
-  'assets/css/style.css?v=9',
-  'assets/js/common.js?v=9', 'assets/js/cards.js?v=9', 'assets/js/home.js?v=9', 'assets/js/tests.js?v=9',
-  'assets/js/attempt.js?v=9', 'assets/js/pyq.js?v=9', 'assets/js/analysis.js?v=9', 'assets/js/syllabus.js?v=9', 'assets/js/progress.js?v=9', 'assets/js/coach-core.js?v=9', 'assets/js/coach.js?v=9',
-  'data/questions-gk.js?v=9', 'data/questions-computer.js?v=9', 'data/questions-wave1-gk.js?v=9', 'data/questions-wave1-computer.js?v=9', 'data/questions-wave2-gk.js?v=9', 'data/questions-wave2-ability.js?v=9', 'data/questions-wave2-computer.js?v=9', 'data/rajasthan-gk-dates.js?v=9',
-  'data/pyq.js?v=9', 'data/tests.js?v=9', 'data/notes.js?v=9'
+  'assets/css/style.css?v=10',
+  'assets/js/common.js?v=10', 'assets/js/cards.js?v=10', 'assets/js/home.js?v=10', 'assets/js/tests.js?v=10',
+  'assets/js/attempt.js?v=10', 'assets/js/pyq.js?v=10', 'assets/js/analysis.js?v=10', 'assets/js/syllabus.js?v=10', 'assets/js/progress.js?v=10', 'assets/js/coach-core.js?v=10', 'assets/js/coach.js?v=10', 'assets/js/figure.js?v=10',
+  'data/bank-index.js?v=10', 'data/pyq-links.js?v=10', 'data/tests.js?v=10', 'data/notes.js?v=10'
+  /* Question-bank chunks are NOT precached (fast install on slow networks);
+     they are runtime-cached on first loadBank() so tests then work offline. */
 ];
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }).then(function () { return self.skipWaiting(); }));

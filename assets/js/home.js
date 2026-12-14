@@ -7,7 +7,7 @@
 
   document.getElementById('hero-stats').innerHTML =
     '<div class="hstat"><b>' + tests.length + '</b><span>कुल टेस्ट</span></div>' +
-    '<div class="hstat"><b>' + window.BANK.length + '</b><span>प्रश्न बैंक</span></div>' +
+    '<div class="hstat"><b>' + window.bankTotal() + '</b><span>प्रश्न बैंक</span></div>' +
     '<div class="hstat"><b>' + topic.length + '</b><span>टॉपिक टेस्ट</span></div>' +
     '<div class="hstat"><b>' + mocks.length + '</b><span>फुल मॉक टेस्ट</span></div>' +
     '<div class="hstat"><b>' + pyqTests.length + '</b><span>PYQ ऑनलाइन टेस्ट</span></div>';
@@ -17,7 +17,7 @@
     Object.keys(window.SUBJECTS).forEach(function (s) {
       if (groups.indexOf(window.SUBJECTS[s].group) === -1) return;
       var ts = topic.filter(function (t) { return t.subject === s; });
-      var qs = window.BANK.filter(function (q) { return q.subject === s; }).length;
+      var qs = window.subjectCount(s);
       if (!ts.length) return;
       html += '<a class="cat-card" href="tests.html?subject=' + s + '"><h3>' + window.esc(window.SUBJECTS[s].label) + '</h3>' +
         '<p>' + ts.length + ' टेस्ट • ' + qs + ' प्रश्न</p></a>';
@@ -77,12 +77,40 @@
     (done ? ' आज का sprint पूरा हो चुका है।' : ' रोज़ का सबसे तेज़ अभ्यास।') + '</p></div>' +
     '<button class="btn" id="home-sprint-btn" type="button">Sprint शुरू करें</button></div>';
   document.getElementById('home-sprint-btn').addEventListener('click', function () {
-    var prof = window.Coach.profile();
-    var track = prof ? prof.track : 'both';
-    var qs = window.Coach.sprintQuestions(window.BANK, track, window.Store.attempts(),
-      window.Coach.revisionQueue(), today, 20);
-    window.launchCoachTest('sprint', 'Daily Rapid Revision Sprint — ' + today, qs, 15,
-      track === 'suchna' ? 0 : 0.3333,
-      '20 hard सवाल, 15 मिनट। रिवीजन due + कमज़ोर विषय।');
+    var btn = this; btn.disabled = true; btn.textContent = 'प्रश्न लोड हो रहे हैं…';
+    window.loadBank().then(function () {
+      var prof = window.Coach.profile();
+      var track = prof ? prof.track : 'both';
+      var qs = window.Coach.sprintQuestions(window.BANK, track, window.Store.attempts(),
+        window.Coach.revisionQueue(), today, 20);
+      window.launchCoachTest('sprint', 'Daily Rapid Revision Sprint — ' + today, qs, 15,
+        track === 'suchna' ? 0 : 0.3333,
+        '20 hard सवाल, 15 मिनट। रिवीजन due + कमज़ोर विषय।');
+    });
+  });
+})();
+
+/* Hard-mode Paper II drills CTA (homepage) */
+(function () {
+  'use strict';
+  var el = document.getElementById('drill-cta');
+  if (!el || !window.Coach || !window.Coach.DRILLS) return;
+  var today = window.Coach.dateKey();
+  el.innerHTML = '<div class="sprint-banner drill-banner"><div style="flex:1;min-width:240px">' +
+    '<h3>🔥 Hard-Mode Drills — Computer Anudeshak Paper II</h3>' +
+    '<p>20 hard सवाल, 15 मिनट, −1/3 नेगेटिव। Code-output, SQL, OS scheduling, subnetting, DSA — रोज़ नया सेट।</p></div>' +
+    '<div class="drill-btns">' + Object.keys(window.Coach.DRILLS).map(function (k) {
+      return '<button class="btn small" type="button" data-drill="' + k + '">' + window.Coach.DRILLS[k].label + '</button>';
+    }).join('') + '</div></div>';
+  Array.prototype.forEach.call(el.querySelectorAll('[data-drill]'), function (b) {
+    b.addEventListener('click', function () {
+      var type = b.getAttribute('data-drill');
+      b.disabled = true; b.textContent = 'लोड हो रहा है…';
+      window.loadBank().then(function () {
+        var qs = window.Coach.drillQuestions(window.BANK, type, 20, 'drill:' + type + ':' + today);
+        window.launchCoachTest('drill-' + type, window.Coach.DRILLS[type].label + ' — ' + today, qs, 15, 0.3333,
+          'Hard-mode drill: 20 hard सवाल, 15 मिनट, नेगेटिव मार्किंग −1/3।');
+      });
+    });
   });
 })();

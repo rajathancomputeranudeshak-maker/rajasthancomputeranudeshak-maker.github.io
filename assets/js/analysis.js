@@ -4,9 +4,14 @@
   var pyq = window.QUESTIONS_PYQ || [];
   function counts(paper) {
     var c = {}, total = 0;
-    pyq.forEach(function (q) {
-      if (q.pyqPaper === paper) { c[q.subject] = (c[q.subject] || 0) + 1; total++; }
-    });
+    if (pyq.length) {
+      pyq.forEach(function (q) {
+        if (q.pyqPaper === paper) { c[q.subject] = (c[q.subject] || 0) + 1; total++; }
+      });
+    } else if (window.BANK_INDEX && window.BANK_INDEX.pyqByPaper[paper]) {
+      c = Object.assign({}, window.BANK_INDEX.pyqByPaper[paper]);
+      Object.keys(c).forEach(function (s) { total += c[s]; });
+    }
     return { c: c, total: total };
   }
   function heat(n, max) {
@@ -64,9 +69,48 @@
       '</td><td>' + Math.round(100 * su.c[s] / Math.max(1, su.total)) + '%</td><td>' + topicLinks(s) + '</td></tr>';
   }).join('');
 
-  document.getElementById('analysis-root').innerHTML =
+
+  /* Visual PYQ weightage heatmap: subject x paper, colour = real PYQ count */
+  function heatmapHtml() {
+    var papers = [p1a, p1b, p2a, p2b, su];
+    var subjects = [];
+    papers.forEach(function (p) {
+      Object.keys(p.c).forEach(function (s) { if (subjects.indexOf(s) === -1) subjects.push(s); });
+    });
+    subjects.sort(function (a, b) {
+      var ta = papers.reduce(function (x, p) { return x + (p.c[a] || 0); }, 0);
+      var tb = papers.reduce(function (x, p) { return x + (p.c[b] || 0); }, 0);
+      return tb - ta;
+    });
+    var max = 0;
+    subjects.forEach(function (s) { papers.forEach(function (p) { max = Math.max(max, p.c[s] || 0); }); });
+    function cell(n) {
+      if (!n) return '<td class="hm hm-0">0</td>';
+      var a = 0.15 + 0.75 * n / Math.max(1, max);
+      return '<td class="hm" style="background:rgba(224,123,31,' + a.toFixed(2) + ');color:' +
+        (a > 0.55 ? '#fff' : 'inherit') + '">' + n + '</td>';
+    }
+    var rows = subjects.map(function (s) {
+      var tot = papers.reduce(function (x, p) { return x + (p.c[s] || 0); }, 0);
+      return '<tr><td><b>' + window.esc(window.subjectLabel(s)) + '</b></td>' +
+        papers.map(function (p) { return cell(p.c[s] || 0); }).join('') +
+        '<td><b>' + tot + '</b></td><td>' + topicLinks(s) + '</td></tr>';
+    }).join('');
+    var suComp = ['fundamentals','office','programming','dsa','os','networks','security','dbms','sad','web','itdev','reasoning']
+      .reduce(function (x, s) { return x + (su.c[s] || 0); }, 0);
+    return '<h2 class="sec">PYQ Weightage Heatmap — असली पेपरों का डेटा</h2>' +
+      '<p class="sub">रंग जितना गहरा, उस विषय से उतने ज़्यादा असली PYQ। कुल ' +
+      papers.reduce(function (x, p) { return x + p.total; }, 0) + ' सत्यापित PYQ पर आधारित। ' +
+      'सूचना सहायक 2023 में Computer + Reasoning = ' + suComp + '/' + su.total +
+      ' (' + Math.round(100 * suComp / Math.max(1, su.total)) + '%) — GK से ज़्यादा computer/reasoning पर ध्यान दें।</p>' +
+      '<div style="overflow-x:auto"><table class="analysis heatmap"><thead><tr><th>विषय</th>' +
+      papers.map(function (p) { return '<th>' + p.label + '<br>(' + p.total + ')</th>'; }).join('') +
+      '<th>कुल</th><th>अभ्यास</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  document.getElementById('analysis-root').innerHTML = heatmapHtml() +
     compareTable('कंप्यूटर अनुदेशक Paper I — 2022 vs 2026',
-      '2022 Paper I के अभी <b>' + p1a.total + '/100</b> सत्यापित प्रश्न उपलब्ध हैं (आंशिक — बाकी आधिकारिक PDF से जुड़ेंगे), इसलिए 2022 के आँकड़े कम दिखेंगे। 2026 Paper I के ' + p1b.total + '/100 प्रश्न हैं (आकृति वाले और हटाए गए प्रश्न छोड़कर)।',
+      '2022 Paper I के <b>' + p1a.total + '/95 valid</b> और 2026 Paper I के <b>' + p1b.total + '/98 valid</b> सत्यापित प्रश्न हैं (बचे हुए आकृति वाले प्रश्न और हटाए गए/bonus छोड़कर)।',
       p1a, p1b, gkSubjects) +
     compareTable('कंप्यूटर अनुदेशक Paper II — 2022 vs 2026',
       'दोनों पेपर लगभग पूरे हैं: 2022 के ' + p2a.total + ' प्रश्न (4 हटाए गए/bonus छोड़े गए) और 2026 के पूरे ' + p2b.total + ' प्रश्न। Mental Ability के प्रश्न Pedagogy में गिने गए हैं।',
@@ -76,7 +120,7 @@
     '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>#</th><th>विषय</th><th>कुल PYQ</th><th>भार</th><th>अभ्यास</th></tr></thead><tbody>' +
     priority + '</tbody></table></div>' +
     '<h2 class="sec">सूचना सहायक 2023 — विषय-वार भार</h2>' +
-    '<p class="sub">असली पेपर (परीक्षा 21 Jan 2024) के ' + su.total + '/150 प्रश्नों का विश्लेषण (7 हटाए गए/bonus और 16 आकृति/ग्राफ वाले प्रश्न छोड़े गए)।</p>' +
+    '<p class="sub">असली पेपर (परीक्षा 21 Jan 2024) के ' + su.total + '/143 valid प्रश्नों का विश्लेषण (7 हटाए गए/bonus और 16 आकृति/ग्राफ वाले प्रश्न छोड़े गए)।</p>' +
     '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>विषय</th><th>प्रश्न</th><th>हिस्सा</th><th>अभ्यास</th></tr></thead><tbody>' +
     suRows + '</tbody></table></div>';
 })();

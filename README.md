@@ -8,7 +8,7 @@
 ## क्या है
 
 - **295 टेस्ट**: 243 टॉपिक टेस्ट + 27 फुल मॉक टेस्ट + 25 PYQ टेस्ट (5 असली पेपर + 20 विषय-वार PYQ सेट)
-- **10,823 प्रश्नों का बैंक** (10,311 अभ्यास + 512 असली PYQ): राजस्थान GK (इतिहास, भूगोल, कला-संस्कृति, राजनीति, अर्थव्यवस्था), सामान्य विज्ञान, तर्कशक्ति, गणित/DI, और RPSC/RSSB स्तर के कंप्यूटर प्रश्न — हर प्रश्न के साथ हिंदी व्याख्या
+- **10,825 प्रश्नों का बैंक** (10,311 अभ्यास + 514 असली PYQ): राजस्थान GK (इतिहास, भूगोल, कला-संस्कृति, राजनीति, अर्थव्यवस्था), सामान्य विज्ञान, तर्कशक्ति, गणित/DI, और RPSC/RSSB स्तर के कंप्यूटर प्रश्न — हर प्रश्न के साथ हिंदी व्याख्या
 - **PYQ ऑनलाइन टेस्ट**: कंप्यूटर अनुदेशक 2026 Paper I (88/100) + Paper II (100/100), 2022 Paper I (46/100 सत्यापित) + Paper II (96, हटाए गए प्रश्न छोड़कर), सूचना सहायक 2023 (127/150) — हर प्रश्न शब्दशः असली पेपर से, जवाब अंतिम उत्तर कुंजी से मिलाया हुआ, हिंदी व्याख्या सहित। AI/अभ्यास प्रश्न PYQ में कभी नहीं मिलाए जाते
 - **2022 vs 2026 Analysis पेज**: विषय-वार प्रश्न गिनती, weightage और प्राथमिकता — आँकड़े असली PYQ डेटा से गिने जाते हैं
 - **चयन कोच (Selection Coach)** (`coach.html`): 50 प्रश्न डायग्नोस्टिक टेस्ट, Exam Readiness Score (पारदर्शी सूत्र, कोई फेक रैंक नहीं), रोज़ का Adaptive मिशन, Personal Adaptive टेस्ट, स्पेस्ड रिवीजन (1/3/7/21/45 दिन), विषय हीटमैप, 180 दिन का प्लान, भारी विषयों के टॉपिक नोट्स और हिंदी/English टाइपिंग अभ्यास (20 WPM लक्ष्य)
@@ -43,3 +43,10 @@ assets/           CSS + JS
 यह एक स्वतंत्र अभ्यास वेबसाइट है; इसका RSSB/RPSC या राजस्थान सरकार से कोई संबंध नहीं है।
 
 बनाया गया: **Vishal Vaishnav**
+
+## Blueprint Update 2 (cache v10)
+- Figure PYQ support (bar/pie/table/matrix/Venn/flowchart SVG rendering); 2026 Paper I के 2 graph PYQ (Q2 bar, Q70 pie) जुड़े — अब 92/98 valid, कुल 514 PYQ. बचे 18 figure प्रश्न image-only data के कारण ईमानदारी से छोड़े गए।
+- Kruti Dev 010 (Remington) typing mode + Unicode/Mangal + English, backspace-off, net WPM।
+- Speed: question bank lazy-load (पहली paint हल्की, bank सिर्फ़ test/coach action पर), bank-index counts, PYQ links अलग file।
+- Progress backup export/import (JSON merge) + 7-दिन reminder।
+- Hard-mode Paper II drills (code/SQL/OS/subnet/DSA), PYQ weightage heatmap, stale best-score label fix।

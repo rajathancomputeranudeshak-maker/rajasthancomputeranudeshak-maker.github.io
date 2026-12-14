@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   var app = document.getElementById('progress-app');
+  function render() {
   var attempts = window.Store.attempts();
   var wrong = window.Store.wrongIds().filter(function (id) { return window.BANK_BY_ID[id]; });
   var skippedIds = (window.Store.skippedIds ? window.Store.skippedIds() : []).filter(function (id) { return window.BANK_BY_ID[id]; });
@@ -23,7 +24,7 @@
       (e.kind === 'wrong' ? '<span class="verdict no">गलत हुआ था</span>' : '<span class="verdict skip">छोड़ा था</span>') +
       ' ' + status +
       (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
-      '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' +
+       '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
       '<p><b>सही उत्तर: ' + LETTERS[q.answer] + '. ' + window.esc(q.options[q.answer]) + '</b></p>' +
       '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
   }
@@ -46,9 +47,46 @@
       '</div></div><div id="nb-list">' + notebook.entries.map(nbEntryHtml).join('') + '</div>';
   }
 
-  app.innerHTML = '<div class="empty"><h3>अभी कोई टेस्ट नहीं दिया है</h3>' +
+  var lastB = window.Backup ? window.Backup.lastBackup() : 0;
+  var backupStale = attempts.length && (!lastB || Date.now() - lastB > 7 * 86400000);
+  var backupHtml = '<div class="panel no-print" style="margin-bottom:18px"><h3>प्रगति बैकअप (Backup / Restore)</h3>' +
+    '<p>आपकी प्रगति सिर्फ़ इसी browser में save है। बैकअप file download करके रखें — नया phone/browser हो तो वही file import करने से attempts, गलती रजिस्टर, revision और coach profile वापस आ जाएँगे (merge होता है, पुराना data नहीं मिटता)।</p>' +
+    (backupStale ? '<p><b>⚠️ ' + (lastB ? 'पिछला बैकअप 7 दिन से पुराना है' : 'अभी तक कोई बैकअप नहीं लिया') + ' — आज ही बैकअप लें।</b></p>' : '') +
+    (lastB ? '<p class="sub">पिछला बैकअप: ' + new Date(lastB).toLocaleString('hi-IN') + '</p>' : '') +
+    '<div class="btn-row"><button class="btn saffron" id="backup-export" type="button">⬇ बैकअप Download करें</button>' +
+    '<label class="btn ghost" for="backup-file" style="cursor:pointer">⬆ बैकअप Import करें</label>' +
+    '<input type="file" id="backup-file" accept="application/json,.json" hidden></div>' +
+    '<p id="backup-msg" class="sub"></p></div>';
+  function bindBackup() {
+    var ex = document.getElementById('backup-export');
+    if (ex) ex.addEventListener('click', function () {
+      var blob = new Blob([JSON.stringify(window.Backup.exportData(), null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'suchna-anudeshak-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      document.getElementById('backup-msg').textContent = 'बैकअप download हो गया। इसे सुरक्षित रखें।';
+    });
+    var fi = document.getElementById('backup-file');
+    if (fi) fi.addEventListener('change', function () {
+      var file = fi.files && fi.files[0];
+      if (!file) return;
+      file.text().then(function (txt) {
+        try {
+          window.Backup.importData(JSON.parse(txt));
+          document.getElementById('backup-msg').textContent = 'बैकअप import हो गया — पेज refresh हो रहा है…';
+          setTimeout(function () { location.reload(); }, 600);
+        } catch (e) {
+          document.getElementById('backup-msg').textContent = 'यह सही बैकअप file नहीं है।';
+        }
+      });
+    });
+  }
+  app.innerHTML = backupHtml + '<div class="empty"><h3>अभी कोई टेस्ट नहीं दिया है</h3>' +
       '<p>पहला टॉपिक टेस्ट दें — स्कोर, कमज़ोर विषय और गलत प्रश्न यहाँ दिखने लगेंगे।</p>' +
       '<p><a class="btn" href="tests.html">टेस्ट शुरू करें</a></p></div>';
+    bindBackup();
     return;
   }
 
@@ -91,7 +129,7 @@
       (e.kind === 'wrong' ? '<span class="verdict no">गलत हुआ था</span>' : '<span class="verdict skip">छोड़ा था</span>') +
       ' ' + status +
       (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
-      '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' +
+       '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
       '<p><b>सही उत्तर: ' + LETTERS[q.answer] + '. ' + window.esc(q.options[q.answer]) + '</b></p>' +
       '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
   }
@@ -114,7 +152,43 @@
       '</div></div><div id="nb-list">' + notebook.entries.map(nbEntryHtml).join('') + '</div>';
   }
 
-  app.innerHTML =
+  var lastB = window.Backup ? window.Backup.lastBackup() : 0;
+  var backupStale = attempts.length && (!lastB || Date.now() - lastB > 7 * 86400000);
+  var backupHtml = '<div class="panel no-print" style="margin-bottom:18px"><h3>प्रगति बैकअप (Backup / Restore)</h3>' +
+    '<p>आपकी प्रगति सिर्फ़ इसी browser में save है। बैकअप file download करके रखें — नया phone/browser हो तो वही file import करने से attempts, गलती रजिस्टर, revision और coach profile वापस आ जाएँगे (merge होता है, पुराना data नहीं मिटता)।</p>' +
+    (backupStale ? '<p><b>⚠️ ' + (lastB ? 'पिछला बैकअप 7 दिन से पुराना है' : 'अभी तक कोई बैकअप नहीं लिया') + ' — आज ही बैकअप लें।</b></p>' : '') +
+    (lastB ? '<p class="sub">पिछला बैकअप: ' + new Date(lastB).toLocaleString('hi-IN') + '</p>' : '') +
+    '<div class="btn-row"><button class="btn saffron" id="backup-export" type="button">⬇ बैकअप Download करें</button>' +
+    '<label class="btn ghost" for="backup-file" style="cursor:pointer">⬆ बैकअप Import करें</label>' +
+    '<input type="file" id="backup-file" accept="application/json,.json" hidden></div>' +
+    '<p id="backup-msg" class="sub"></p></div>';
+  function bindBackup() {
+    var ex = document.getElementById('backup-export');
+    if (ex) ex.addEventListener('click', function () {
+      var blob = new Blob([JSON.stringify(window.Backup.exportData(), null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'suchna-anudeshak-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      document.getElementById('backup-msg').textContent = 'बैकअप download हो गया। इसे सुरक्षित रखें।';
+    });
+    var fi = document.getElementById('backup-file');
+    if (fi) fi.addEventListener('change', function () {
+      var file = fi.files && fi.files[0];
+      if (!file) return;
+      file.text().then(function (txt) {
+        try {
+          window.Backup.importData(JSON.parse(txt));
+          document.getElementById('backup-msg').textContent = 'बैकअप import हो गया — पेज refresh हो रहा है…';
+          setTimeout(function () { location.reload(); }, 600);
+        } catch (e) {
+          document.getElementById('backup-msg').textContent = 'यह सही बैकअप file नहीं है।';
+        }
+      });
+    });
+  }
+  app.innerHTML = backupHtml +
     '<div class="stat-grid">' +
     '<div class="stat"><b>' + attempts.length + '</b><span>कुल प्रयास</span></div>' +
     '<div class="stat"><b>' + Object.keys(testsDone).length + '</b><span>अलग टेस्ट दिए</span></div>' +
@@ -141,8 +215,17 @@
   });
   var nbPrint = document.getElementById('nb-print');
   if (nbPrint) nbPrint.addEventListener('click', function () { window.print(); });
+  bindBackup();
   var clearBtn = document.getElementById('clear-wrong');
   if (clearBtn) clearBtn.addEventListener('click', function () {
     if (confirm('गलत प्रश्नों की नोटबुक साफ़ कर दें?')) { window.Store.clearWrong(); location.reload(); }
   });
+  }
+  var needBank = (window.Store.wrongIds().length || (window.Store.skippedIds ? window.Store.skippedIds().length : 0)) > 0;
+  if (needBank && window.bankLoaded && !window.bankLoaded()) {
+    app.innerHTML = '<div class="empty"><h3>गलती रजिस्टर लोड हो रहा है…</h3></div>';
+    window.loadBank().then(render).catch(render);
+  } else {
+    render();
+  }
 })();
