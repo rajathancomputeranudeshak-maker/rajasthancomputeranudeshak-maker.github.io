@@ -1,165 +1,91 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Anudeshak OS study tracker — roz ki padhai aur consistency ko heatmap mein dekhein.">
-    <meta name="theme-color" content="#07090f">
-    <link rel="canonical" href="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/tracker.html">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Anudeshak OS">
-    <meta property="og:title" content="Consistency Heatmap | Anudeshak OS">
-    <meta property="og:description" content="Anudeshak OS study tracker — roz ki padhai aur consistency ko heatmap mein dekhein.">
-    <meta property="og:url" content="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/tracker.html">
-    <meta name="twitter:card" content="summary">
-    <title>Consistency Heatmap | Anudeshak OS</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/main.css">
-    <style>
-        .tracker-container { background: var(--card-bg); padding: 35px; border-radius: 15px; border: 1px solid var(--border-color); box-shadow: var(--shadow); backdrop-filter: blur(10px); }
-        .tracker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; gap: 15px; }
-        .tracker-header h3 { color: var(--text-main); font-size: 20px; font-weight: 700; }
-        
-        .stats-badge { background: rgba(0, 242, 254, 0.1); color: var(--accent); padding: 10px 20px; border-radius: 20px; font-weight: 800; border: 1px solid var(--accent); box-shadow: 0 0 15px rgba(0, 242, 254, 0.2); }
-        
-        /* GitHub Style Heatmap Grid */
-        .tracker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(28px, 1fr)); gap: 6px; margin-top: 20px; }
-        .day-box { 
-            width: 100%; aspect-ratio: 1; border-radius: 4px; cursor: pointer; transition: 0.2s; 
-            display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: transparent;
-            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .day-box:hover { transform: scale(1.2); z-index: 10; border-color: var(--accent); color: #fff; }
-        
-        /* Heatmap Intensity Levels */
-        .level-1 { background: rgba(16, 185, 129, 0.3); border-color: rgba(16, 185, 129, 0.4); }
-        .level-2 { background: rgba(16, 185, 129, 0.6); border-color: rgba(16, 185, 129, 0.7); }
-        .level-3 { background: rgba(16, 185, 129, 0.85); border-color: rgba(16, 185, 129, 0.9); }
-        .level-4 { background: #39d353; border-color: #39d353; box-shadow: 0 0 10px rgba(57, 211, 83, 0.6); }
-
-        /* Legend */
-        .heatmap-legend { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 25px; font-size: 12px; color: var(--text-muted); font-weight: 600; }
-        .legend-box { width: 15px; height: 15px; border-radius: 3px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Anudeshak OS Tracker — real date-based study heatmap, streak, weekly summary aur daily check-in.">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/tracker.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anudeshak OS">
+  <meta property="og:title" content="Study Tracker | Anudeshak OS v2">
+  <meta property="og:description" content="Date-based heatmap aur real streak — consistency yahin dikhti hai.">
+  <meta property="og:url" content="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/tracker.html">
+  <meta name="twitter:card" content="summary">
+  <title>Study Tracker | Anudeshak OS v2</title>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body data-page="tracker">
-    <div class="app-container">
-        <div id="sidebar-root"></div>
+<body data-page="tracker" data-title="Study Tracker" data-icon="fa-calendar-check">
+  <div class="bg-fx" aria-hidden="true"></div>
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <main class="main">
+      <div id="topbar-root"></div>
+      <div class="content" id="tracker-app">
+        <div class="page-head">
+          <h1>Study <span class="grad-text">Tracker</span></h1>
+          <p>Har din ki real activity — questions, focus, tasks, typing — ek heatmap mein. Streak consecutive dinon ki hai, total ki nahi.</p>
+        </div>
 
-        <main class="main-content">
-            <nav class="top-navbar">
-                <button class="menu-btn" id="menu-btn" aria-label="Menu kholo" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-                <div style="color: var(--text-muted); font-weight: 500;"><i class="fa-solid fa-calendar-days"></i> <span>Heatmap Graph</span></div>
-                <div class="nav-actions"><button class="theme-toggle" id="theme-toggle" aria-label="Light ya dark theme badlo"><i class="fa-solid fa-moon"></i></button></div>
-            </nav>
+        <div class="grid grid-4">
+          <div class="card stat-card"><span class="stat-icon amber"><i class="fa-solid fa-fire" aria-hidden="true"></i></span>
+            <div><div class="stat-val" id="stat-streak">0 din</div><div class="stat-label">Current Streak</div></div></div>
+          <div class="card stat-card"><span class="stat-icon pink"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
+            <div><div class="stat-val" id="stat-longest">0 din</div><div class="stat-label">Longest Streak</div></div></div>
+          <div class="card stat-card"><span class="stat-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+            <div><div class="stat-val" id="stat-active">0</div><div class="stat-label">Active Days</div>
+            <div class="stat-sub" id="stat-active-sub"></div></div></div>
+          <div class="card stat-card"><span class="stat-icon violet"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+            <div><div class="stat-val" id="stat-questions">0</div><div class="stat-label">Questions Solved</div>
+            <div class="stat-sub">Total focus: <span id="stat-focus">0 min</span></div></div></div>
+        </div>
 
-            <div class="dashboard-content">
-                <div class="welcome-section" style="text-align: center;">
-                    <h1 style="background: linear-gradient(to right, #39d353, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Consistency Heatmap 📅</h1>
-                    <p>अपनी पढ़ाई की इंटेंसिटी (Intensity) दर्ज करें। बॉक्स पर बार-बार क्लिक करके रंग गाढ़ा करें।</p>
-                </div>
-
-                <div class="tracker-container">
-                    <div class="tracker-header">
-                        <h3>153 Days Master Plan</h3>
-                        <div class="stats-badge" id="completed-count">Active Days: 0 / 153</div>
-                    </div>
-                    
-                    <div class="tracker-grid" id="trackerGrid"></div>
-                    
-                    <div class="heatmap-legend">
-                        Less
-                        <div class="legend-box" style="background: rgba(255, 255, 255, 0.05);"></div>
-                        <div class="legend-box level-1"></div>
-                        <div class="legend-box level-2"></div>
-                        <div class="legend-box level-3"></div>
-                        <div class="legend-box level-4"></div>
-                        More
-                    </div>
-
-                    <div style="text-align: center; margin-top: 30px;">
-                        <button onclick="resetTracker()" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid #ef4444; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s;">Reset Heatmap</button>
-                    </div>
-                </div>
+        <section class="card" style="margin-top:18px" aria-labelledby="today-heading">
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+            <div style="flex:1;min-width:240px">
+              <h2 id="today-heading" style="font-size:18px;margin-bottom:10px"><i class="fa-solid fa-sun" aria-hidden="true" style="color:var(--amber)"></i> Aaj Ki Activity</h2>
+              <div id="today-summary" style="display:flex;gap:8px;flex-wrap:wrap"></div>
             </div>
-        </main>
-    </div>
-    <div id="contact-modal-root"></div>
+            <button class="btn btn-primary" id="checkin-btn" type="button">
+              <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Aaj ki padhai mark karo</button>
+          </div>
+          <p class="tiny muted" style="margin-top:12px">Offline kitab se padha ho to check-in kar do (+10 XP). Practice/focus/tasks apne aap count hote hain.</p>
+        </section>
 
-    <script src="assets/js/layout.js"></script>
-    <script src="assets/js/site-config.js"></script>
-    <script src="assets/js/app.js"></script>
-    <script>
-        const totalDays = 153; 
-        const grid = document.getElementById('trackerGrid'); 
-        const countDisplay = document.getElementById('completed-count');
-        
-        // Data Migration: Old boolean format to New Heatmap (0-4) format
-        let oldTracker = JSON.parse(localStorage.getItem('anudeshak_tracker'));
-        let heatData = JSON.parse(localStorage.getItem('anudeshak_heatmap'));
-        
-        if (!heatData && oldTracker) {
-            heatData = oldTracker.map(val => val ? 4 : 0); // Migrate old data to Level 4
-            localStorage.setItem('anudeshak_heatmap', JSON.stringify(heatData));
-        } else if (!heatData) {
-            heatData = Array(totalDays).fill(0);
-        }
+        <section class="card" style="margin-top:18px" aria-labelledby="heatmap-heading">
+          <div class="section-head" style="margin-top:0">
+            <h2 id="heatmap-heading"><i class="fa-solid fa-grip" aria-hidden="true"></i> Pichhle 26 Hafte</h2>
+            <p>Har cell = ek din. Hover/tap par details.</p>
+          </div>
+          <p class="muted small" id="legacy-note" style="display:none;margin-bottom:14px;line-height:1.65"></p>
+          <div class="heatmap-scroll"><div class="heatmap" id="heatmap"></div></div>
+          <div class="heat-legend">
+            Kam
+            <span class="heat-cell"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span>
+            <span class="heat-cell l3"></span><span class="heat-cell l4"></span>
+            Zyada
+          </div>
+        </section>
 
-        function updateCountAndSync() { 
-            // Save heatmap data
-            localStorage.setItem('anudeshak_heatmap', JSON.stringify(heatData));
-            
-            // Sync with old tracker format so app.js dashboard logic works perfectly
-            let boolArray = heatData.map(val => val > 0);
-            localStorage.setItem('anudeshak_tracker', JSON.stringify(boolArray));
-
-            // Update UI
-            const activeDays = boolArray.filter(day => day).length; 
-            countDisplay.innerText = `Active Days: ${activeDays} / ${totalDays}`; 
-        }
-
-        function toggleDay(index) { 
-            // Cycle through levels: 0 -> 1 -> 2 -> 3 -> 4 -> 0
-            heatData[index] = (heatData[index] + 1) % 5; 
-            
-            // Gamification XP Reward
-            if(heatData[index] === 1 && typeof addXP === "function") {
-                addXP(10); // Reward for making a day active
-            }
-            
-            updateCountAndSync();
-            createGrid(); // Re-render
-        }
-
-        function createGrid() { 
-            grid.innerHTML = ''; 
-            for (let i = 0; i < totalDays; i++) { 
-                let box = document.createElement('div'); 
-                box.className = 'day-box'; 
-                box.innerText = i + 1; 
-                
-                // Add intensity color classes
-                if (heatData[i] === 1) box.classList.add('level-1');
-                if (heatData[i] === 2) box.classList.add('level-2');
-                if (heatData[i] === 3) box.classList.add('level-3');
-                if (heatData[i] === 4) box.classList.add('level-4');
-                
-                box.onclick = () => toggleDay(i); 
-                grid.appendChild(box); 
-            } 
-            updateCountAndSync(); 
-        }
-
-        function resetTracker() { 
-            if(confirm("सावधान! क्या आप सच में अपनी पूरी प्रोग्रेस रिसेट करना चाहते हैं?")) { 
-                heatData = Array(totalDays).fill(0); 
-                updateCountAndSync(); 
-                createGrid(); 
-            } 
-        }
-
-        createGrid(); // Initialize
-    </script>
+        <section class="card" style="margin-top:18px" aria-labelledby="weekly-heading">
+          <div class="section-head" style="margin-top:0">
+            <h2 id="weekly-heading"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Weekly Summary</h2>
+            <p>Pichhle 8 hafte ke activity points</p>
+          </div>
+          <div id="week-summary"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="contact-modal-root"></div>
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/tracker.js"></script>
 </body>
 </html>

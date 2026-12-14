@@ -1,22 +1,31 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#07090f">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <title>Page nahi mila | Anudeshak OS</title>
-    <link rel="stylesheet" href="assets/css/main.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#060913">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Page nahi mila | Anudeshak OS</title>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
-    <main class="dashboard-content" style="min-height: 100vh; display: grid; place-items: center; text-align: center;">
-        <section>
-            <p style="color: var(--accent); font-weight: 800; letter-spacing: 2px;">404</p>
-            <h1 style="font-size: clamp(32px, 7vw, 56px); margin: 12px 0;">Ye page nahi mila</h1>
-            <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 24px;">Link purana ho sakta hai. Dashboard se apni padhai dobara shuru karo.</p>
-            <p><a href="index.html" style="color: var(--accent); font-weight: 800;">Dashboard par jao →</a></p>
-        </section>
-    </main>
+  <div class="bg-fx" aria-hidden="true"></div>
+  <main class="content" style="min-height:100dvh;display:grid;place-items:center;text-align:center">
+    <section class="card" style="max-width:520px;padding:44px 34px">
+      <span class="brand-logo" style="margin:0 auto 20px;width:64px;height:64px;font-size:28px">
+        <i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
+      <p class="grad-text" style="font-weight:900;letter-spacing:3px;font-size:15px">404</p>
+      <h1 style="font-size:clamp(30px,6vw,44px);font-weight:800;margin:10px 0">Ye page nahi mila</h1>
+      <p class="muted" style="line-height:1.7;margin-bottom:26px">Link purana ho sakta hai ya page move ho gaya hai. Dashboard se apni padhai dobara shuru karo.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard par jao</a>
+        <a class="btn btn-ghost" href="quiz.html"><i class="fa-solid fa-brain" aria-hidden="true"></i> Practice karo</a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

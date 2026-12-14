@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Anudeshak OS">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset=".55" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#e879f9"/>
+    </linearGradient>
+    <radialGradient id="bg" cx=".3" cy=".2" r="1.1">
+      <stop offset="0" stop-color="#16213f"/>
+      <stop offset="1" stop-color="#060913"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="136" y="136" width="240" height="240" rx="56" fill="none" stroke="url(#g)" stroke-width="30"/>
+  <path d="M196 316 256 196l60 120M222 276h68" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 84v52M256 84v52M316 84v52M196 376v52M256 376v52M316 376v52M84 196h52M84 256h52M84 316h52M376 196h52M376 256h52M376 316h52" stroke="url(#g)" stroke-width="26" stroke-linecap="round"/>
+</svg>

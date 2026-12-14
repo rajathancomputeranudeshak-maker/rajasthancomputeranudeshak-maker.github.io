@@ -3,6 +3,11 @@
 // Format: 'YYYY-MM-DD'
 window.ANUDESHAK_CONFIG = {
   siteName: 'Anudeshak OS',
+  version: '2.0',
   examName: 'Rajasthan Basic Computer Instructor',
   examDate: null,
+  // Exam pattern used for mock-test scoring (verify with official RSSB notification).
+  negativeMarking: 1 / 3,
+  paperQuestions: 100,
+  paperMinutes: 120,
 };

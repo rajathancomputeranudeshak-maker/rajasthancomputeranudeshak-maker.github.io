@@ -1,223 +1,107 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Anudeshak OS focus mode — Pomodoro timer aur ambient sounds ke saath gehri padhai karein.">
-    <meta name="theme-color" content="#07090f">
-    <link rel="canonical" href="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/focus.html">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Anudeshak OS">
-    <meta property="og:title" content="Focus Mode | Anudeshak OS">
-    <meta property="og:description" content="Anudeshak OS focus mode — Pomodoro timer aur ambient sounds ke saath gehri padhai karein.">
-    <meta property="og:url" content="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/focus.html">
-    <meta name="twitter:card" content="summary">
-    <title>Focus Mode | Anudeshak OS</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/main.css">
-    <style>
-        .focus-container { text-align: center; background: var(--card-bg); padding: 40px 30px; border-radius: 15px; border: 1px solid var(--border-color); box-shadow: var(--shadow); max-width: 550px; margin: 0 auto; backdrop-filter: blur(10px); }
-        
-        /* Audio Player Controls */
-        .audio-controls { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
-        .audio-btn { background: rgba(0,0,0,0.4); color: var(--text-muted); border: 1px solid var(--border-color); padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: 600; transition: 0.3s; display: flex; align-items: center; gap: 8px; font-size: 14px; }
-        .audio-btn:hover { border-color: var(--accent); color: var(--text-main); }
-        .audio-btn.active { background: rgba(0, 242, 254, 0.15); color: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px rgba(0, 242, 254, 0.3); }
-
-        .timer-circle { width: 260px; height: 260px; margin: 0 auto 30px; border-radius: 50%; border: 6px solid rgba(0, 242, 254, 0.1); display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: inset 0 0 40px rgba(0, 242, 254, 0.05), 0 0 30px rgba(0, 0, 0, 0.5); position: relative; transition: 0.5s ease; background: radial-gradient(circle, rgba(17,24,39,0.8) 0%, rgba(7,9,15,1) 100%); }
-        .timer-display { font-size: 70px; font-weight: 800; color: var(--text-main); letter-spacing: 2px; text-shadow: 0 0 20px rgba(0,242,254,0.4); transition: 0.3s; }
-        .session-type { font-size: 14px; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-weight: bold; margin-bottom: -10px; }
-        
-        .timer-controls button { margin: 8px; padding: 15px 30px; font-size: 16px; border-radius: 30px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; color: #fff; min-width: 130px; text-transform: uppercase; letter-spacing: 1px; }
-        .btn-start { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3); } 
-        .btn-start:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.5); }
-        .btn-pause { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3); } 
-        .btn-pause:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.5); }
-        .btn-reset { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3); } 
-        .btn-reset:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(239, 68, 68, 0.5); }
-        
-        .status-text { margin-bottom: 25px; color: var(--text-muted); font-size: 16px; font-weight: 500; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Anudeshak OS Focus Mode — Pomodoro presets, task-linked sessions, ambient sound aur focus log ke saath gehri padhai.">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/focus.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anudeshak OS">
+  <meta property="og:title" content="Focus Mode | Anudeshak OS v2">
+  <meta property="og:description" content="Pomodoro focus timer, ambient sound aur session log — bina distraction padhai.">
+  <meta property="og:url" content="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/focus.html">
+  <meta name="twitter:card" content="summary">
+  <title>Focus Mode | Anudeshak OS v2</title>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body data-page="focus">
-    <div class="app-container">
-        <div id="sidebar-root"></div>
+<body data-page="focus" data-title="Focus Mode" data-icon="fa-stopwatch">
+  <div class="bg-fx" aria-hidden="true"></div>
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <main class="main">
+      <div id="topbar-root"></div>
+      <div class="content" id="focus-app">
+        <div class="page-head" style="text-align:center">
+          <h1>Deep <span class="grad-text">Focus Mode</span></h1>
+          <p style="margin-left:auto;margin-right:auto">Kitab kholo, background sound chalao, aur duniya ko mute kar do.</p>
+        </div>
 
-        <main class="main-content">
-            <nav class="top-navbar">
-                <button class="menu-btn" id="menu-btn" aria-label="Menu kholo" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-                <div style="color: var(--text-muted); font-weight: 500;"><i class="fa-solid fa-headphones"></i> <span>Pomodoro + Lo-Fi</span></div>
-                <div class="nav-actions"><button class="theme-toggle" id="theme-toggle" aria-label="Light ya dark theme badlo"><i class="fa-solid fa-moon"></i></button></div>
-            </nav>
-
-            <div class="dashboard-content">
-                <div class="welcome-section" style="text-align: center;">
-                    <h1 style="background: linear-gradient(to right, #8b5cf6, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Deep Focus Mode 🎧</h1>
-                    <p>किताबें खोलें, बैकग्राउंड म्यूजिक प्ले करें, और दुनिया को म्यूट कर दें।</p>
-                </div>
-
-                <div class="focus-container">
-                    
-                    <div class="audio-controls">
-                        <button class="audio-btn" onclick="toggleAudio('rain', this)"><i class="fa-solid fa-cloud-rain"></i> Rain</button>
-                        <button class="audio-btn" onclick="toggleAudio('cafe', this)"><i class="fa-solid fa-mug-hot"></i> Cafe</button>
-                        <button class="audio-btn" onclick="toggleAudio('lofi', this)"><i class="fa-solid fa-music"></i> Lo-Fi Beats</button>
-                    </div>
-
-                    <div class="status-text" id="statusText">रेडी टू फोकस?</div>
-                    
-                    <div class="timer-circle" id="timerCircle">
-                        <div class="session-type" id="sessionType">Focus</div>
-                        <div class="timer-display" id="timeDisplay">25:00</div>
-                    </div>
-                    
-                    <div class="timer-controls">
-                        <button class="btn-start" onclick="startTimer()"><i class="fa-solid fa-play"></i> Start</button>
-                        <button class="btn-pause" onclick="pauseTimer()"><i class="fa-solid fa-pause"></i> Pause</button>
-                        <button class="btn-reset" onclick="resetTimer()"><i class="fa-solid fa-rotate-right"></i> Reset</button>
-                    </div>
-                </div>
+        <div class="grid grid-2" style="align-items:start">
+          <section class="card" style="text-align:center">
+            <div>
+              <span class="label">Focus duration</span>
+              <div class="seg" id="preset-seg" role="group" aria-label="Focus duration presets">
+                <button type="button" data-value="15">15 min</button>
+                <button type="button" data-value="25" class="active">25 min</button>
+                <button type="button" data-value="50">50 min</button>
+                <button type="button" data-value="90">90 min</button>
+                <button type="button" data-value="custom">Custom</button>
+              </div>
             </div>
-        </main>
-    </div>
+            <div id="custom-wrap" style="display:none;margin-top:16px">
+              <label class="label" for="custom-min">Custom minutes (1–240)</label>
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                <input class="input" id="custom-min" type="number" min="1" max="240" value="40" style="max-width:150px">
+                <button class="btn btn-ghost" id="custom-apply" type="button">Set karo</button>
+              </div>
+            </div>
 
-    <audio id="audio-rain" loop src="https://assets.mixkit.co/sfx/preview/mixkit-light-rain-loop-2393.mp3"></audio>
-    <audio id="audio-cafe" loop src="https://assets.mixkit.co/sfx/preview/mixkit-restaurant-crowd-talking-ambient-443.mp3"></audio>
-    <audio id="audio-lofi" loop src="https://assets.mixkit.co/sfx/preview/mixkit-hazy-after-hours-132.mp3"></audio>
-    <div id="contact-modal-root"></div>
+            <div class="field" style="text-align:left;margin-top:20px">
+              <label class="label" for="task-name">Is session mein kya padhoge? (optional)</label>
+              <input class="input" id="task-name" type="text" list="task-suggestions" placeholder="Jaise: DBMS normalization revision">
+              <datalist id="task-suggestions"></datalist>
+            </div>
 
-    <script src="assets/js/layout.js"></script>
-    <script src="assets/js/site-config.js"></script>
-    <script src="assets/js/app.js"></script>
-    <script>
-        // --- Ambient Audio Logic ---
-        let currentAudio = null;
-        function toggleAudio(type, btn) {
-            const allBtns = document.querySelectorAll('.audio-btn');
-            const allAudios = document.querySelectorAll('audio');
-            
-            // Pause all audios
-            allAudios.forEach(a => a.pause());
-            
-            // If clicking the already active button, just turn it off
-            if (btn.classList.contains('active')) {
-                btn.classList.remove('active');
-                currentAudio = null;
-                return;
-            }
+            <p class="muted" id="focus-status" style="font-weight:600;margin:8px 0 4px">Ready? Kitab kholo, phone side mein rakho.</p>
+            <div class="focus-ring-wrap" id="focus-ring"></div>
 
-            // Remove active from all, add to clicked
-            allBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            <div class="btn-row" style="justify-content:center;margin-top:10px">
+              <button class="btn btn-green" id="start-btn" type="button"><i class="fa-solid fa-play" aria-hidden="true"></i> Start</button>
+              <button class="btn btn-ghost" id="skip-btn" type="button"><i class="fa-solid fa-forward" aria-hidden="true"></i> Skip phase</button>
+              <button class="btn btn-danger" id="reset-btn" type="button"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Reset</button>
+            </div>
 
-            // Play selected
-            const audioToPlay = document.getElementById(`audio-${type}`);
-            if(audioToPlay) {
-                audioToPlay.volume = 0.5; // Set volume to 50% so it's not too loud
-                audioToPlay.play();
-                currentAudio = audioToPlay;
-            }
-        }
+            <div style="margin-top:24px">
+              <span class="label">Ambient sound (offline generated)</span>
+              <div class="btn-row" style="justify-content:center">
+                <button class="btn btn-ghost btn-sm" type="button" data-ambient="rain"><i class="fa-solid fa-cloud-rain" aria-hidden="true"></i> Rain</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-ambient="ocean"><i class="fa-solid fa-water" aria-hidden="true"></i> Ocean</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-ambient="brown"><i class="fa-solid fa-wind" aria-hidden="true"></i> Brown Noise</button>
+              </div>
+              <p class="tiny muted" style="margin-top:10px">Dobara dabane se band ho jayega. Session complete par +2 XP per minute milta hai.</p>
+            </div>
+          </section>
 
-        // --- Timer Logic ---
-        let focusTime = 25 * 60; // 25 Minutes
-        let breakTime = 5 * 60;  // 5 Minutes
-        let timeLeft = focusTime;
-        let timerInterval;
-        let isRunning = false;
-        let isFocusMode = true;
-        
-        const timeDisplay = document.getElementById('timeDisplay');
-        const statusText = document.getElementById('statusText');
-        const timerCircle = document.getElementById('timerCircle');
-        const sessionType = document.getElementById('sessionType');
-
-        function updateDisplay() {
-            let minutes = Math.floor(timeLeft / 60);
-            let seconds = timeLeft % 60;
-            timeDisplay.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-        }
-
-        function startTimer() {
-            if (!isRunning) {
-                isRunning = true;
-                statusText.innerText = isFocusMode ? "डिस्ट्रैक्शन फ्री पढ़ाई जारी है..." : "5 मिनट का ब्रेक लें। रिलैक्स!";
-                statusText.style.color = isFocusMode ? "#10b981" : "#00f2fe";
-                timerCircle.style.borderColor = isFocusMode ? "rgba(16, 185, 129, 0.5)" : "rgba(0, 242, 254, 0.5)";
-                timerCircle.style.boxShadow = isFocusMode ? "0 0 40px rgba(16, 185, 129, 0.2)" : "0 0 40px rgba(0, 242, 254, 0.2)";
-                timeDisplay.style.color = isFocusMode ? "#10b981" : "#00f2fe";
-                
-                timerInterval = setInterval(() => {
-                    if (timeLeft > 0) {
-                        timeLeft--;
-                        updateDisplay();
-                    } else {
-                        // Timer Finished!
-                        clearInterval(timerInterval);
-                        isRunning = false;
-                        
-                        if (isFocusMode) {
-                            // Focus Session Complete! Reward XP & Save Stats
-                            let currentSessions = parseInt(localStorage.getItem('anudeshak_focus') || '0');
-                            localStorage.setItem('anudeshak_focus', currentSessions + 1);
-                            
-                            if(typeof addXP === "function") {
-                                addXP(50); // 50 XP for 25 mins of study!
-                            }
-                            
-                            alert("फोकस सेशन कम्पलीट! शानदार काम कमांडर। आपको +50 XP मिले! 🔥 अब 5 मिनट का ब्रेक लें।");
-                            
-                            // Switch to Break Mode
-                            isFocusMode = false;
-                            timeLeft = breakTime;
-                            sessionType.innerText = "Break";
-                            sessionType.style.color = "#00f2fe";
-                        } else {
-                            // Break Complete
-                            alert("ब्रेक खत्म! वापस किताबों की तरफ लौटें।");
-                            isFocusMode = true;
-                            timeLeft = focusTime;
-                            sessionType.innerText = "Focus";
-                            sessionType.style.color = "var(--accent)";
-                        }
-                        
-                        updateDisplay();
-                        resetTimer(); // Reset UI state
-                    }
-                }, 1000);
-            }
-        }
-
-        function pauseTimer() {
-            if (isRunning) {
-                clearInterval(timerInterval);
-                isRunning = false;
-                statusText.innerText = "टाइमर पॉज्ड है। जल्दी वापस आएं!";
-                statusText.style.color = "#f59e0b";
-                timerCircle.style.borderColor = "rgba(245, 158, 11, 0.5)";
-                timerCircle.style.boxShadow = "0 0 40px rgba(245, 158, 11, 0.2)";
-                timeDisplay.style.color = "#f59e0b";
-            }
-        }
-
-        function resetTimer() {
-            clearInterval(timerInterval);
-            isRunning = false;
-            isFocusMode = true;
-            timeLeft = focusTime;
-            updateDisplay();
-            
-            sessionType.innerText = "Focus";
-            sessionType.style.color = "var(--accent)";
-            statusText.innerText = "रेडी टू फोकस?";
-            statusText.style.color = "var(--text-muted)";
-            timerCircle.style.borderColor = "rgba(0, 242, 254, 0.1)";
-            timerCircle.style.boxShadow = "inset 0 0 40px rgba(0, 242, 254, 0.05), 0 0 30px rgba(0, 0, 0, 0.5)";
-            timeDisplay.style.color = "var(--text-main)";
-        }
-
-        updateDisplay(); // Initial call
-    </script>
+          <div>
+            <div class="grid" style="grid-template-columns:1fr;gap:18px">
+              <div class="card stat-card"><span class="stat-icon green"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i></span>
+                <div><div class="stat-val" id="focus-today">0 min</div><div class="stat-label">Aaj Ka Focus</div></div></div>
+              <div class="card stat-card"><span class="stat-icon"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></span>
+                <div><div class="stat-val" id="focus-total">0 min</div><div class="stat-label">Total Focus</div></div></div>
+              <div class="card stat-card"><span class="stat-icon violet"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                <div><div class="stat-val" id="focus-sessions">0</div><div class="stat-label">Sessions Complete</div></div></div>
+            </div>
+            <section class="card" style="margin-top:18px" aria-labelledby="focus-log-heading">
+              <div class="section-head" style="margin-top:0">
+                <h2 id="focus-log-heading"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Session Log</h2>
+              </div>
+              <div id="focus-log"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="contact-modal-root"></div>
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/focus.js"></script>
 </body>
 </html>

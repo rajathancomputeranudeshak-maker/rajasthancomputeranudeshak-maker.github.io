@@ -1,74 +1,184 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Anudeshak OS — Rajasthan Basic Computer Instructor aspirants ke liye dashboard, syllabus, quiz, typing, focus aur study tracker.">
-    <meta name="theme-color" content="#07090f">
-    <link rel="canonical" href="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Anudeshak OS">
-    <meta property="og:title" content="Anudeshak OS | Command Center">
-    <meta property="og:description" content="Anudeshak OS — Rajasthan Basic Computer Instructor aspirants ke liye dashboard, syllabus, quiz, typing, focus aur study tracker.">
-    <meta property="og:url" content="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/">
-    <meta name="twitter:card" content="summary">
-    <title>Anudeshak OS | Command Center</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/main.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Anudeshak OS v2 — Rajasthan Basic Computer Instructor aspirants ke liye complete study system: syllabus, practice engine, mock test, typing, focus, tracker aur notes.">
+  <meta name="theme-color" content="#060913">
+  <link rel="canonical" href="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anudeshak OS">
+  <meta property="og:title" content="Anudeshak OS v2 | Command Center">
+  <meta property="og:description" content="Rajasthan Computer Instructor ki taiyari ka complete system — syllabus, practice, mock, galti analysis aur revision, sab ek jagah.">
+  <meta property="og:url" content="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/">
+  <meta name="twitter:card" content="summary">
+  <title>Anudeshak OS v2 | Command Center</title>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body data-page="index">
-    <div id="particles-js"></div>
+<body data-page="index" data-title="Command Center" data-icon="fa-house">
+  <div class="bg-fx" aria-hidden="true"></div>
+  <div class="app">
+    <div id="sidebar-root"></div>
+    <main class="main">
+      <div id="topbar-root"></div>
+      <div class="content" id="dashboard">
 
-    <div class="app-container">
-        <div id="sidebar-root"></div>
-
-        <main class="main-content">
-            <nav class="top-navbar">
-                <button class="menu-btn" id="menu-btn" aria-label="Menu kholo" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-                <div style="color: var(--text-muted); font-weight: 500;"><i class="fa-solid fa-bolt"></i> <span id="streak-freeze-status">Streak Freeze: Active 🧊</span></div>
-                <div class="nav-actions">
-                    <button class="theme-toggle" id="theme-toggle" aria-label="Light ya dark theme badlo"><i class="fa-solid fa-moon"></i></button>
-                </div>
-            </nav>
-
-            <div class="dashboard-content">
-                <div class="welcome-section">
-                    <h1 id="dynamic-greeting">वेलकम बैक, एस्पिरेंट! 🚀</h1>
-                    <p>तैयारी को गेम बनाओ। XP कमाओ और अपनी रैंक बढ़ाओ।</p>
-                </div>
-                
-                <div class="quote-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
-                    <i class="fa-solid fa-quote-left"></i>
-                    <p id="daily-quote">सफलता पहले से की गई तैयारी पर निर्भर करती है।</p>
-                </div>
-
-                <div class="stats-grid">
-                    <div class="stat-card" data-tilt data-tilt-scale="1.05">
-                        <div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div>
-                        <div class="stat-info"><h3 id="countdown-timer">--</h3><p id="countdown-label">Exam Countdown</p><label class="exam-date-label" for="exam-date-input">Apni target date set karo</label><input class="exam-date-input" id="exam-date-input" type="date"></div>
-                    </div>
-                    <div class="stat-card" data-tilt data-tilt-scale="1.05">
-                        <div class="stat-icon" style="color: #10b981; background: rgba(16, 185, 129, 0.1);"><i class="fa-solid fa-fire"></i></div>
-                        <div class="stat-info"><h3 id="dash-streak">0 Days</h3><p>Active Study Days</p></div>
-                    </div>
-                    <div class="stat-card" data-tilt data-tilt-scale="1.05">
-                        <div class="stat-icon" style="color: #f59e0b; background: rgba(245, 158, 11, 0.1);"><i class="fa-solid fa-keyboard"></i></div>
-                        <div class="stat-info"><h3 id="dash-wpm">0 WPM</h3><p>Typing Speed</p></div>
-                    </div>
-                    <div class="stat-card" data-tilt data-tilt-scale="1.05">
-                        <div class="stat-icon" style="color: #8b5cf6; background: rgba(139, 92, 246, 0.1);"><i class="fa-solid fa-bullseye"></i></div>
-                        <div class="stat-info"><h3 id="dash-focus">0</h3><p>Focus Sessions</p></div>
-                    </div>
-                </div>
+        <section class="hero">
+          <div class="hero-grid">
+            <div>
+              <span class="chip accent"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Anudeshak OS v2 · Rajasthan Computer Instructor</span>
+              <h1 id="greeting" style="margin-top:16px">वेलकम बैक, एस्पिरेंट!</h1>
+              <p id="quote">सफलता पहले से की गई तैयारी पर निर्भर करती है।</p>
+              <p class="small" id="hero-level-line" style="margin-top:14px;font-weight:700;color:var(--accent)"></p>
+              <div class="btn-row" style="margin-top:20px;position:relative;z-index:1">
+                <a class="btn btn-primary" href="quiz.html?mode=daily"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> Daily Challenge</a>
+                <a class="btn btn-ghost" href="quiz.html?mode=mock"><i class="fa-solid fa-file-pen" aria-hidden="true"></i> Mock Test do</a>
+              </div>
             </div>
-        </main>
-    </div>
-    <div id="contact-modal-root"></div>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-    <script src="assets/js/layout.js"></script>
-    <script src="assets/js/site-config.js"></script>
-    <script src="assets/js/app.js"></script>
+            <div id="hero-ring" aria-label="Level progress"></div>
+          </div>
+        </section>
+
+        <div class="grid grid-3" style="margin-top:18px">
+          <div class="card stat-card">
+            <span class="stat-icon amber"><i class="fa-solid fa-fire" aria-hidden="true"></i></span>
+            <div><div class="stat-val" id="stat-streak">0 din</div>
+            <div class="stat-label">Study Streak</div>
+            <div class="stat-sub" id="stat-streak-sub">Longest streak: 0 din</div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+            <div><div class="stat-val" id="stat-syllabus">0%</div>
+            <div class="stat-label">Syllabus Progress</div>
+            <div class="stat-sub" id="stat-syllabus-sub">0 / 22 topics complete</div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon violet"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+            <div><div class="stat-val" id="stat-accuracy">—</div>
+            <div class="stat-label">Quiz Accuracy</div>
+            <div class="stat-sub" id="stat-accuracy-sub">Pehla test do, accuracy yahan dikhegi</div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon green"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i></span>
+            <div><div class="stat-val" id="stat-focus">0 min</div>
+            <div class="stat-label">Aaj Ka Focus</div>
+            <div class="stat-sub" id="stat-focus-sub">Total 0 min</div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon pink"><i class="fa-solid fa-keyboard" aria-hidden="true"></i></span>
+            <div><div class="stat-val" id="stat-wpm">0 WPM</div>
+            <div class="stat-label">Typing Speed</div>
+            <div class="stat-sub" id="stat-wpm-sub">Pehla typing test do</div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+            <div><div class="stat-val" id="stat-active">0</div>
+            <div class="stat-label">Active Study Days</div>
+            <div class="stat-sub" id="stat-active-sub">Aaj se shuru karo</div></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:18px">
+          <section class="card" aria-labelledby="mission-heading">
+            <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+              <div style="flex:1;min-width:240px">
+                <h2 id="mission-heading" style="font-size:19px;margin-bottom:6px"><i class="fa-solid fa-crosshairs" aria-hidden="true" style="color:var(--accent)"></i> Aaj Ka Mission</h2>
+                <p class="muted small">Roz ke 5 chhote targets — yahi rank banate hain.</p>
+                <div id="mission-list" style="margin-top:8px"></div>
+              </div>
+              <div id="mission-ring" aria-label="Mission progress"></div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="countdown-heading">
+            <h2 id="countdown-heading" style="font-size:19px;margin-bottom:14px"><i class="fa-solid fa-hourglass-half" aria-hidden="true" style="color:var(--accent)"></i> Exam Countdown</h2>
+            <div class="stat-val" id="countdown-val" style="font-size:40px">Date TBA</div>
+            <p class="muted small" id="countdown-label" style="margin:8px 0 18px;line-height:1.65">Official exam date ka intezaar hai</p>
+            <label class="label" for="exam-date-input">Apni target date set karo</label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <input class="input" id="exam-date-input" type="date" style="flex:1;min-width:170px">
+              <button class="btn btn-ghost" id="countdown-clear" type="button" style="display:none">Clear</button>
+            </div>
+            <p class="tiny muted" style="margin-top:12px;line-height:1.65">Official date announce hote hi yahan real countdown chalega. Tab tak apni target date se plan banao — koi guessed date nahi dikhayi jati.</p>
+          </section>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:18px">
+          <section class="card" aria-labelledby="week-heading">
+            <div class="section-head" style="margin-top:0">
+              <h2 id="week-heading"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Pichhle 7 Din</h2>
+              <p id="week-total"></p>
+            </div>
+            <div class="week-chart" id="week-chart"></div>
+            <p class="tiny muted" style="margin-top:10px">Points = questions + focus + tasks + typing, tumhari real activity se.</p>
+          </section>
+
+          <section class="card" aria-labelledby="continue-heading">
+            <div class="section-head" style="margin-top:0">
+              <h2 id="continue-heading"><i class="fa-solid fa-play" aria-hidden="true"></i> Continue Studying</h2>
+            </div>
+            <div id="continue-body"></div>
+          </section>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:18px">
+          <section class="card" aria-labelledby="weak-heading">
+            <div class="section-head" style="margin-top:0">
+              <h2 id="weak-heading"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Sabse Kamzor Topic</h2>
+            </div>
+            <div id="weak-body"></div>
+          </section>
+
+          <section class="card" aria-labelledby="recent-heading">
+            <div class="section-head" style="margin-top:0">
+              <h2 id="recent-heading"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Recent Attempts</h2>
+              <a class="btn btn-ghost btn-sm" href="quiz.html">Practice Engine</a>
+            </div>
+            <div id="recent-list"></div>
+          </section>
+        </div>
+
+        <div class="section-head">
+          <h2><i class="fa-solid fa-grip" aria-hidden="true"></i> Quick Actions</h2>
+        </div>
+        <div class="quick-grid">
+          <a class="quick-action" href="syllabus.html"><i class="fa-solid fa-list-check" aria-hidden="true"></i>Syllabus<small>22 topics, status aur revision due</small></a>
+          <a class="quick-action" href="quiz.html"><i class="fa-solid fa-brain" aria-hidden="true"></i>Practice<small>Topic-wise sawal, explanations ke saath</small></a>
+          <a class="quick-action" href="quiz.html?mode=mock"><i class="fa-solid fa-file-pen" aria-hidden="true"></i>Mock Test<small>25/50/100 sawal, −1/3 negative marking</small></a>
+          <a class="quick-action" href="quiz.html?mode=wrong"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Galti Notebook<small>Galat sawalon ki revision</small></a>
+          <a class="quick-action" href="typing.html"><i class="fa-solid fa-keyboard" aria-hidden="true"></i>Typing<small>English + Hindi speed test</small></a>
+          <a class="quick-action" href="focus.html"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i>Focus<small>Pomodoro + ambient sound</small></a>
+          <a class="quick-action" href="tracker.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Tracker<small>Heatmap aur streak</small></a>
+          <a class="quick-action" href="notes.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Notes<small>Search, tags aur pin ke saath</small></a>
+        </div>
+
+        <section class="card" style="margin-top:26px" aria-labelledby="data-heading">
+          <div class="section-head" style="margin-top:0">
+            <h2 id="data-heading"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Data Safety</h2>
+            <p>Progress isi browser mein save hota hai — backup zaroor rakho.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-export" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> Backup download karo</button>
+            <button class="btn btn-ghost" id="btn-import" type="button"><i class="fa-solid fa-upload" aria-hidden="true"></i> Backup restore karo</button>
+            <input type="file" id="import-file" accept="application/json,.json" hidden>
+            <button class="btn btn-ghost" id="btn-install" type="button" style="display:none"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> App install karo</button>
+            <button class="btn btn-danger" id="btn-reset" type="button"><i class="fa-solid fa-trash" aria-hidden="true"></i> Sab reset karo</button>
+          </div>
+          <p class="tiny muted" style="margin-top:14px;line-height:1.7">Backup file mein XP, syllabus, quiz history, wrong notebook, notes, tasks aur saari progress hoti hai. Dusre phone/browser par restore karke wahi se continue kar sakte ho. Website offline bhi chalti hai (PWA).</p>
+        </section>
+
+        <p class="disclaimer">Anudeshak OS ek independent study project hai, Rajasthan Staff Selection Board (RSSB) se affiliated nahi hai. Exam date, pattern aur syllabus ke liye hamesha official RSSB notification ko final maano. Yahan ke sawal practice questions hain, previous-year paper nahi.</p>
+      </div>
+    </main>
+  </div>
+  <div id="contact-modal-root"></div>
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
