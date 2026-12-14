@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rajasthan Basic Computer Instructor syllabus — Paper I aur Paper II ke sabhi topics ek jagah, progress tracking ke saath.">
+    <meta name="theme-color" content="#07090f">
+    <link rel="canonical" href="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/syllabus.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Anudeshak OS">
+    <meta property="og:title" content="Syllabus | Anudeshak OS">
+    <meta property="og:description" content="Rajasthan Basic Computer Instructor ke Paper I aur Paper II ka topic-wise syllabus aur progress tracker.">
+    <meta property="og:url" content="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/syllabus.html">
+    <meta name="twitter:card" content="summary">
+    <title>Syllabus | Anudeshak OS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        .syllabus-summary { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 15px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 28px; }
+        .syllabus-summary-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+        .syllabus-percent { color: var(--accent); font-size: 34px; font-weight: 800; }
+        .syllabus-progress { height: 12px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 999px; overflow: hidden; margin-top: 16px; }
+        .syllabus-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-hover)); transition: width .4s ease; }
+        .paper-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+        .paper-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 15px; padding: 24px; box-shadow: var(--shadow); }
+        .paper-card h2 { margin-bottom: 8px; }
+        .paper-card .paper-meta { color: var(--text-muted); margin-bottom: 18px; line-height: 1.6; }
+        .topic-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .topic-list label { display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; border: 1px solid var(--border-color); border-radius: 10px; cursor: pointer; line-height: 1.5; }
+        .topic-list label:hover { border-color: var(--accent); }
+        .topic-list input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex: 0 0 auto; }
+        .topic-list input:checked + span { color: var(--text-muted); text-decoration: line-through; }
+        .syllabus-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+        .syllabus-actions a, .syllabus-actions button { border: 1px solid var(--accent); border-radius: 10px; padding: 11px 16px; font-weight: 700; text-decoration: none; cursor: pointer; }
+        .syllabus-actions a { background: var(--accent); color: #000; }
+        .syllabus-actions button { background: transparent; color: var(--text-main); }
+        .official-note { color: var(--text-muted); line-height: 1.7; margin-top: 24px; }
+    </style>
+</head>
+<body data-page="syllabus">
+    <div class="app-container">
+        <div id="sidebar-root"></div>
+        <main class="main-content">
+            <nav class="top-navbar">
+                <button class="menu-btn" id="menu-btn" aria-label="Menu kholo" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+                <div style="color: var(--text-muted); font-weight: 500;"><i class="fa-solid fa-list-check" aria-hidden="true"></i> <span>Complete Syllabus Map</span></div>
+                <div class="nav-actions"><button class="theme-toggle" id="theme-toggle" aria-label="Light ya dark theme badlo"><i class="fa-solid fa-moon" aria-hidden="true"></i></button></div>
+            </nav>
+
+            <div class="dashboard-content">
+                <div class="welcome-section">
+                    <h1>Rajasthan Computer Instructor Syllabus</h1>
+                    <p>Paper I aur Paper II ke topics ko ek-ek karke complete karo. Tick kiya hua progress isi browser mein save rahega.</p>
+                </div>
+
+                <section class="syllabus-summary" aria-labelledby="progress-heading">
+                    <div class="syllabus-summary-row">
+                        <div>
+                            <h2 id="progress-heading">Tumhari syllabus progress</h2>
+                            <p style="color: var(--text-muted); margin-top: 6px;"><span id="completed-count">0</span> / <span id="total-count">0</span> topics complete</p>
+                        </div>
+                        <div class="syllabus-percent" id="syllabus-percent">0%</div>
+                    </div>
+                    <div class="syllabus-progress" aria-hidden="true"><div class="syllabus-progress-fill" id="syllabus-progress-fill"></div></div>
+                    <div class="syllabus-actions">
+                        <a href="quiz.html">Rajasthan GK practice shuru karo</a>
+                        <button type="button" id="reset-syllabus">Progress reset karo</button>
+                    </div>
+                </section>
+
+                <div class="paper-grid">
+                    <section class="paper-card" aria-labelledby="paper-one-heading">
+                        <h2 id="paper-one-heading">Paper I</h2>
+                        <p class="paper-meta">100 questions · 100 marks · 2 hours<br>Rajasthan GK aur General Ability</p>
+                        <ul class="topic-list" data-paper="paper1">
+                            <li><label><input type="checkbox" value="rajasthan-art-culture"><span>Rajasthan Art &amp; Culture</span></label></li>
+                            <li><label><input type="checkbox" value="rajasthan-history"><span>Rajasthan History</span></label></li>
+                            <li><label><input type="checkbox" value="rajasthan-geography"><span>Rajasthan Geography</span></label></li>
+                            <li><label><input type="checkbox" value="general-science"><span>General Science</span></label></li>
+                            <li><label><input type="checkbox" value="rajasthan-current-affairs"><span>Rajasthan Current Affairs</span></label></li>
+                            <li><label><input type="checkbox" value="logical-reasoning"><span>Logical Reasoning &amp; Analytical Ability</span></label></li>
+                            <li><label><input type="checkbox" value="decision-making"><span>Decision Making &amp; Problem Solving</span></label></li>
+                            <li><label><input type="checkbox" value="mental-ability"><span>General Mental Ability</span></label></li>
+                            <li><label><input type="checkbox" value="basic-numeracy"><span>Basic Numeracy (Class X level)</span></label></li>
+                            <li><label><input type="checkbox" value="data-interpretation"><span>Data Interpretation &amp; Data Sufficiency</span></label></li>
+                        </ul>
+                    </section>
+
+                    <section class="paper-card" aria-labelledby="paper-two-heading">
+                        <h2 id="paper-two-heading">Paper II — Basic Computer Instructor</h2>
+                        <p class="paper-meta">100 questions · 100 marks · 2 hours<br>Pedagogy, Mental Ability aur Computer Subject</p>
+                        <ul class="topic-list" data-paper="paper2">
+                            <li><label><input type="checkbox" value="pedagogy"><span>Pedagogy</span></label></li>
+                            <li><label><input type="checkbox" value="paper2-mental-ability"><span>Mental Ability &amp; IT Developments</span></label></li>
+                            <li><label><input type="checkbox" value="computer-fundamentals"><span>Fundamentals of Computer</span></label></li>
+                            <li><label><input type="checkbox" value="data-processing"><span>Data Processing — MS Word, Excel, PowerPoint, Access</span></label></li>
+                            <li><label><input type="checkbox" value="programming-fundamentals"><span>Programming Fundamentals — C, C++, Java, .NET, Python, AI, ML, Blockchain, OOP</span></label></li>
+                            <li><label><input type="checkbox" value="dsa"><span>Data Structures &amp; Algorithms</span></label></li>
+                            <li><label><input type="checkbox" value="computer-organization-os"><span>Computer Organization &amp; Operating System</span></label></li>
+                            <li><label><input type="checkbox" value="networks"><span>Communication &amp; Network Concepts</span></label></li>
+                            <li><label><input type="checkbox" value="network-security"><span>Network Security</span></label></li>
+                            <li><label><input type="checkbox" value="dbms"><span>Database Management System</span></label></li>
+                            <li><label><input type="checkbox" value="system-analysis-design"><span>System Analysis &amp; Design</span></label></li>
+                            <li><label><input type="checkbox" value="internet-web-iot"><span>Internet, Web, HTML, XML, Multimedia, E-commerce &amp; IoT Applications</span></label></li>
+                        </ul>
+                    </section>
+                </div>
+
+                <p class="official-note">Ye page study planning ke liye hai. Exam pattern, dates aur syllabus mein koi bhi badlav ho to hamesha Rajasthan Staff Selection Board ki official notification ko hi final maano. Ye website RSSB se affiliated nahi hai.</p>
+            </div>
+        </main>
+    </div>
+    <div id="contact-modal-root"></div>
+
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/site-config.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        const syllabusKey = 'anudeshak_syllabus_progress';
+        const checkboxes = Array.from(document.querySelectorAll('.topic-list input[type="checkbox"]'));
+        let savedProgress = {};
+        try { savedProgress = JSON.parse(localStorage.getItem(syllabusKey)) || {}; } catch (error) { savedProgress = {}; }
+
+        function updateSyllabusProgress() {
+            const completed = checkboxes.filter((checkbox) => checkbox.checked).length;
+            const percent = checkboxes.length ? Math.round((completed / checkboxes.length) * 100) : 0;
+            document.getElementById('completed-count').textContent = completed;
+            document.getElementById('total-count').textContent = checkboxes.length;
+            document.getElementById('syllabus-percent').textContent = percent + '%';
+            document.getElementById('syllabus-progress-fill').style.width = percent + '%';
+        }
+
+        checkboxes.forEach((checkbox) => {
+            checkbox.checked = Boolean(savedProgress[checkbox.value]);
+            checkbox.addEventListener('change', () => {
+                savedProgress[checkbox.value] = checkbox.checked;
+                localStorage.setItem(syllabusKey, JSON.stringify(savedProgress));
+                updateSyllabusProgress();
+            });
+        });
+
+        document.getElementById('reset-syllabus').addEventListener('click', () => {
+            if (!confirm('Kya tum syllabus progress reset karna chahte ho?')) return;
+            savedProgress = {};
+            checkboxes.forEach((checkbox) => { checkbox.checked = false; });
+            localStorage.removeItem(syllabusKey);
+            updateSyllabusProgress();
+        });
+
+        updateSyllabusProgress();
+    </script>
+</body>
+</html>

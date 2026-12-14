@@ -3,9 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anudeshak OS typing practice — speed aur accuracy ke saath computer exam ki taiyari karein.">
+    <meta name="theme-color" content="#07090f">
+    <link rel="canonical" href="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/typing.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Anudeshak OS">
+    <meta property="og:title" content="Typing Engine | Anudeshak OS">
+    <meta property="og:description" content="Anudeshak OS typing practice — speed aur accuracy ke saath computer exam ki taiyari karein.">
+    <meta property="og:url" content="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/typing.html">
+    <meta name="twitter:card" content="summary">
     <title>Typing Engine | Anudeshak OS</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/main.css">
     <style>
         .typing-container { background: var(--card-bg); padding: 35px; border-radius: 15px; border: 1px solid var(--border-color); box-shadow: var(--shadow); max-width: 900px; margin: 0 auto; backdrop-filter: blur(10px); }
         .time-selectors { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
@@ -28,26 +38,15 @@
         .reset-btn:hover { background: var(--text-main); box-shadow: 0 0 20px rgba(255,255,255,0.4); }
     </style>
 </head>
-<body>
+<body data-page="typing">
     <div class="app-container">
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header"><h2><i class="fa-solid fa-microchip"></i> Anudeshak OS</h2></div>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a></li>
-                <li><a href="typing.html" class="nav-item active"><i class="fa-solid fa-keyboard"></i> Typing Tool</a></li>
-                <li><a href="tracker.html" class="nav-item"><i class="fa-solid fa-calendar-check"></i> Tracker</a></li>
-                <li><a href="focus.html" class="nav-item"><i class="fa-solid fa-stopwatch"></i> Focus Mode</a></li>
-                <li><a href="quiz.html" class="nav-item"><i class="fa-solid fa-brain"></i> Flashcards & Quiz</a></li>
-                <li><a href="notes.html" class="nav-item"><i class="fa-solid fa-book"></i> Smart Notes</a></li>
-                <li><a href="todo.html" class="nav-item"><i class="fa-solid fa-list-check"></i> To-Do</a></li>
-            </ul>
-        </aside>
+        <div id="sidebar-root"></div>
 
         <main class="main-content">
             <nav class="top-navbar">
-                <button class="menu-btn" id="menu-btn"><i class="fa-solid fa-bars"></i></button>
+                <button class="menu-btn" id="menu-btn" aria-label="Menu kholo" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
                 <div style="color: var(--text-muted); font-weight: 500;"><i class="fa-solid fa-keyboard"></i> <span>Pro Typing Engine</span></div>
-                <div class="nav-actions"><button class="theme-toggle" id="theme-toggle"><i class="fa-solid fa-moon"></i></button></div>
+                <div class="nav-actions"><button class="theme-toggle" id="theme-toggle" aria-label="Light ya dark theme badlo"><i class="fa-solid fa-moon"></i></button></div>
             </nav>
 
             <div class="dashboard-content">
@@ -79,7 +78,9 @@
 
     <audio id="type-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-mechanical-keyboard-single-keystroke-2568.mp3" preload="auto"></audio>
 
-    <script src="script.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/site-config.js"></script>
+    <script src="assets/js/app.js"></script>
     <script>
         // Data categorized by length
         const texts1Min = [

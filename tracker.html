@@ -3,9 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anudeshak OS study tracker — roz ki padhai aur consistency ko heatmap mein dekhein.">
+    <meta name="theme-color" content="#07090f">
+    <link rel="canonical" href="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/tracker.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Anudeshak OS">
+    <meta property="og:title" content="Consistency Heatmap | Anudeshak OS">
+    <meta property="og:description" content="Anudeshak OS study tracker — roz ki padhai aur consistency ko heatmap mein dekhein.">
+    <meta property="og:url" content="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/tracker.html">
+    <meta name="twitter:card" content="summary">
     <title>Consistency Heatmap | Anudeshak OS</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/main.css">
     <style>
         .tracker-container { background: var(--card-bg); padding: 35px; border-radius: 15px; border: 1px solid var(--border-color); box-shadow: var(--shadow); backdrop-filter: blur(10px); }
         .tracker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; gap: 15px; }
@@ -33,36 +43,15 @@
         .legend-box { width: 15px; height: 15px; border-radius: 3px; }
     </style>
 </head>
-<body>
+<body data-page="tracker">
     <div class="app-container">
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header"><h2><i class="fa-solid fa-microchip"></i> Anudeshak OS</h2></div>
-            
-            <div class="user-game-profile" style="padding: 0 20px 20px; text-align: center; border-bottom: 1px solid var(--border-color); margin-bottom: 20px;">
-                <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-hover)); margin: 0 auto 10px; display: flex; justify-content: center; align-items: center; font-size: 24px; color: var(--bg-color); box-shadow: 0 0 15px var(--accent);"><i class="fa-solid fa-user-astronaut"></i></div>
-                <h4 style="color: var(--text-main); font-size: 16px;">Aspirant</h4>
-                <div style="color: var(--accent); font-size: 12px; font-weight: bold; margin: 5px 0;" id="user-level">Level 1: Noob</div>
-                <div style="background: var(--bg-color); height: 8px; border-radius: 4px; overflow: hidden; margin-top: 5px; border: 1px solid var(--border-color);"><div id="xp-progress" style="background: var(--accent); height: 100%; width: 0%; transition: 0.5s;"></div></div>
-                <div style="font-size: 10px; color: var(--text-muted); margin-top: 5px;"><span id="user-xp">0</span> / 100 XP</div>
-            </div>
-
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</a></li>
-                <li><a href="typing.html" class="nav-item"><i class="fa-solid fa-keyboard"></i> Typing Tool</a></li>
-                <li><a href="tracker.html" class="nav-item active"><i class="fa-solid fa-calendar-check"></i> Tracker</a></li>
-                <li><a href="focus.html" class="nav-item"><i class="fa-solid fa-stopwatch"></i> Focus Mode</a></li>
-                <li><a href="quiz.html" class="nav-item"><i class="fa-solid fa-brain"></i> Flashcards & Quiz</a></li>
-                <li><a href="notes.html" class="nav-item"><i class="fa-solid fa-book"></i> Smart Notes</a></li>
-                <li><a href="todo.html" class="nav-item"><i class="fa-solid fa-list-check"></i> To-Do</a></li>
-                <li><a href="#" class="nav-item" id="contact-link"><i class="fa-solid fa-user-gear"></i> Developer</a></li>
-            </ul>
-        </aside>
+        <div id="sidebar-root"></div>
 
         <main class="main-content">
             <nav class="top-navbar">
-                <button class="menu-btn" id="menu-btn"><i class="fa-solid fa-bars"></i></button>
+                <button class="menu-btn" id="menu-btn" aria-label="Menu kholo" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
                 <div style="color: var(--text-muted); font-weight: 500;"><i class="fa-solid fa-calendar-days"></i> <span>Heatmap Graph</span></div>
-                <div class="nav-actions"><button class="theme-toggle" id="theme-toggle"><i class="fa-solid fa-moon"></i></button></div>
+                <div class="nav-actions"><button class="theme-toggle" id="theme-toggle" aria-label="Light ya dark theme badlo"><i class="fa-solid fa-moon"></i></button></div>
             </nav>
 
             <div class="dashboard-content">
@@ -96,22 +85,11 @@
             </div>
         </main>
     </div>
+    <div id="contact-modal-root"></div>
 
-    <div class="contact-modal" id="contactModal">
-        <div class="contact-box glass-box">
-            <div class="contact-header"><h3><i class="fa-solid fa-address-book"></i> Developer</h3><i class="fa-solid fa-xmark close-modal" id="close-modal-btn"></i></div>
-            <div class="contact-body">
-                <div class="credit-badge"><i class="fa-solid fa-shield-cat"></i> Designed by: <span style="font-weight: 700; color: #fff;">Vishal Vaishnav</span></div>
-                <div class="contact-links-list">
-                    <a href="https://wa.me/916367180391" target="_blank" class="contact-link-item" style="border-left-color: #25D366;"><i class="fa-brands fa-whatsapp" style="color: #25D366;"></i> 6367180391 <span class="muted-text">WhatsApp</span></a>
-                    <a href="https://www.instagram.com/vishalvaishnav7023?igsh=YmRueDdjN28wMTd3" target="_blank" class="contact-link-item" style="border-left-color: #E1306C;"><i class="fa-brands fa-instagram" style="color: #E1306C;"></i> vishalvaishnav7023 <span class="muted-text">Instagram</span></a>
-                    <a href="https://chetakfpo.github.io/chetakfpo/" target="_blank" class="contact-link-item" style="border-left-color: #ff9f43;"><i class="fa-solid fa-building-flag" style="color: #ff9f43;"></i> Chetak FPO <span class="muted-text">Live Project</span></a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/site-config.js"></script>
+    <script src="assets/js/app.js"></script>
     <script>
         const totalDays = 153; 
         const grid = document.getElementById('trackerGrid'); 
@@ -132,7 +110,7 @@
             // Save heatmap data
             localStorage.setItem('anudeshak_heatmap', JSON.stringify(heatData));
             
-            // Sync with old tracker format so script.js dashboard logic works perfectly
+            // Sync with old tracker format so app.js dashboard logic works perfectly
             let boolArray = heatData.map(val => val > 0);
             localStorage.setItem('anudeshak_tracker', JSON.stringify(boolArray));
 
