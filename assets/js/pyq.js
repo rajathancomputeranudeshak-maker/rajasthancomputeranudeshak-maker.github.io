@@ -1,0 +1,26 @@
+(function () {
+  'use strict';
+  var pyqTests = (window.TESTS || []).filter(function (t) { return t.type === 'pyq'; });
+  if (pyqTests.length) {
+    document.getElementById('pyq-tests').innerHTML =
+      '<h2 class="sec">PYQ ऑनलाइन टेस्ट</h2><p class="sub">सत्यापित पिछले प्रश्नों पर आधारित टेस्ट — हर प्रश्न पर परीक्षा और वर्ष लिखा है।</p>' +
+      '<div class="test-grid">' + pyqTests.map(window.testCard).join('') + '</div>';
+  }
+  function card(p) {
+    return '<article class="tcard"><div class="tags"><span class="tag pyq">PYQ ' + window.esc(p.year) + '</span>' +
+      '<span class="tag">' + window.EXAM_LABEL[p.exam] + '</span>' +
+      (p.paper ? '<span class="tag topic">' + window.esc(p.paper) + '</span>' : '') +
+      '<span class="tag topic">' + (p.official ? 'आधिकारिक स्रोत' : 'सत्यापित संग्रह पृष्ठ') + '</span></div>' +
+      '<h3>' + window.esc(p.title) + '</h3>' +
+      (p.note ? '<p style="margin:0;color:var(--muted);font-size:14.5px">' + window.esc(p.note) + '</p>' : '') +
+      '<div class="spacer"></div>' +
+      '<a class="btn" href="' + window.esc(p.url) + '" target="_blank" rel="noopener noreferrer">पेपर खोलें / डाउनलोड करें ↗</a></article>';
+  }
+  var links = window.PYQ_LINKS || [];
+  document.getElementById('pyq-suchna').innerHTML =
+    links.filter(function (p) { return p.exam === 'suchna'; }).map(card).join('') ||
+    '<div class="empty">लिंक शीघ्र जोड़े जाएँगे।</div>';
+  document.getElementById('pyq-anudeshak').innerHTML =
+    links.filter(function (p) { return p.exam === 'anudeshak'; }).map(card).join('') ||
+    '<div class="empty">लिंक शीघ्र जोड़े जाएँगे।</div>';
+})();

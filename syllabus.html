@@ -1,78 +1,61 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Rajasthan Basic Computer Instructor syllabus — Paper I aur Paper II ke 22 topics, status tracking, revision reminders aur topic practice links ke saath.">
-  <meta name="theme-color" content="#060913">
-  <link rel="canonical" href="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/syllabus.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Anudeshak OS">
-  <meta property="og:title" content="Syllabus Tracker | Anudeshak OS v2">
-  <meta property="og:description" content="Paper I + Paper II ke 22 topics — status, progress rings, revision due aur direct practice.">
-  <meta property="og:url" content="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/syllabus.html">
-  <meta name="twitter:card" content="summary">
-  <title>Syllabus Tracker | Anudeshak OS v2</title>
-  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सिलेबस | सूचना सहायक + कंप्यूटर अनुदेशक</title>
+<meta name="description" content="राजस्थान सूचना सहायक और बेसिक कंप्यूटर अनुदेशक का सिलेबस और परीक्षा पैटर्न, हर विषय के टॉपिक टेस्ट के लिंक के साथ।">
+<link rel="canonical" href="https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/syllabus.html">
+<meta name="theme-color" content="#0b4f8a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body data-page="syllabus" data-title="Syllabus Tracker" data-icon="fa-list-check">
-  <div class="bg-fx" aria-hidden="true"></div>
-  <div class="app">
-    <div id="sidebar-root"></div>
-    <main class="main">
-      <div id="topbar-root"></div>
-      <div class="content" id="syllabus-app">
-        <div class="page-head">
-          <h1>Syllabus <span class="grad-text">Tracker</span></h1>
-          <p>Har topic ka status set karo — Not started, In progress, Done ya Revision. 7 din se purane done topics ke liye revision reminder apne aap aayega.</p>
-        </div>
-
-        <section class="card" aria-labelledby="progress-heading">
-          <h2 id="progress-heading" style="font-size:19px;margin-bottom:18px"><i class="fa-solid fa-chart-pie" aria-hidden="true" style="color:var(--accent)"></i> Tumhari Progress</h2>
-          <div class="rings-row">
-            <div id="ring-paper1"></div>
-            <div id="ring-overall"></div>
-            <div id="ring-paper2"></div>
-          </div>
-          <p class="muted" id="syllabus-summary-text" style="text-align:center;margin-top:18px;font-weight:600"></p>
-          <div class="btn-row" style="justify-content:center;margin-top:16px">
-            <a class="btn btn-primary" href="quiz.html"><i class="fa-solid fa-brain" aria-hidden="true"></i> Practice shuru karo</a>
-            <button class="btn btn-danger" id="reset-syllabus" type="button"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Progress reset</button>
-          </div>
-        </section>
-
-        <section class="card" id="revision-due" style="display:none;margin-top:18px;border-color:rgba(167,139,250,.5)" aria-labelledby="revision-heading">
-          <h2 id="revision-heading" style="font-size:18px;margin-bottom:8px"><i class="fa-solid fa-rotate-right" aria-hidden="true" style="color:var(--violet)"></i> Revision Due Hai</h2>
-          <p class="muted small" style="margin-bottom:10px">Ye topics 7+ din pehle complete hue the. Bhoolne se pehle revise kar lo.</p>
-          <div id="revision-due-list"></div>
-        </section>
-
-        <div class="grid grid-2" style="margin-top:18px;align-items:start">
-          <section class="card" aria-labelledby="paper1-heading">
-            <h2 id="paper1-heading" style="font-size:20px">Paper I</h2>
-            <p class="muted small" style="margin:8px 0 18px;line-height:1.65">100 questions · 100 marks · 2 hours<br>Rajasthan GK aur General Ability</p>
-            <div id="topics-paper1"></div>
-          </section>
-          <section class="card" aria-labelledby="paper2-heading">
-            <h2 id="paper2-heading" style="font-size:20px">Paper II — Basic Computer Instructor</h2>
-            <p class="muted small" style="margin:8px 0 18px;line-height:1.65">100 questions · 100 marks · 2 hours<br>Pedagogy, Mental Ability aur Computer Subject</p>
-            <div id="topics-paper2"></div>
-          </section>
-        </div>
-
-        <p class="disclaimer">Ye page study planning ke liye hai. Exam pattern, dates aur syllabus mein koi badlav ho to hamesha Rajasthan Staff Selection Board ki official notification ko hi final maano. Ye website RSSB se affiliated nahi hai. Topic complete karne par +25 XP milta hai.</p>
-      </div>
-    </main>
+<body>
+<header class="site" id="site-header"></header>
+<main>
+  <div class="wrap">
+    <h2 class="sec" style="margin-top:0">सिलेबस और परीक्षा पैटर्न</h2>
+    <p class="sub">पिछली भर्ती अधिसूचनाओं के अनुसार। हर विषय के सामने उसी विषय के टॉपिक टेस्ट का लिंक है।</p>
+    <div class="two-col">
+      <section class="panel" id="suchna">
+        <h3>सूचना सहायक (Informatics Assistant)</h3>
+        <ul class="pattern">
+          <li><span>चरण I: लिखित परीक्षा</span><b>150 प्रश्न • 100 अंक • 3 घंटे</b></li>
+          <li><span>चरण II: टाइपिंग टेस्ट</span><b>हिंदी + English, 20 WPM (qualifying)</b></li>
+          <li><span>नेगेटिव मार्किंग</span><b>गलत उत्तर पर नहीं*</b></li>
+        </ul>
+        <p style="font-size:14px;color:var(--muted)">* OMR में प्रश्न न करने पर पाँचवाँ विकल्प (E) भरना अनिवार्य रहा है; खाली छोड़ने पर कटौती का नियम रहा है। अंतिम नियम नई अधिसूचना में देखें।</p>
+        <h4>लिखित परीक्षा के विषय</h4>
+        <div id="syl-suchna"></div>
+      </section>
+      <section class="panel" id="anudeshak">
+        <h3>बेसिक कंप्यूटर अनुदेशक (Basic Computer Instructor)</h3>
+        <ul class="pattern">
+          <li><span>Paper I</span><b>100 प्रश्न • 100 अंक • 2 घंटे</b></li>
+          <li><span>Paper II</span><b>100 प्रश्न • 100 अंक • 2 घंटे</b></li>
+          <li><span>नेगेटिव मार्किंग</span><b>गलत उत्तर पर −1/3 अंक</b></li>
+        </ul>
+        <h4>Paper I — राजस्थान GK + General Ability</h4>
+        <div id="syl-anu-1"></div>
+        <h4>Paper II — Pedagogy, Mental Ability + Computer</h4>
+        <div id="syl-anu-2"></div>
+      </section>
+    </div>
+    <div class="note">यह सारांश तैयारी के लिए है। विषयों का पूरा विवरण और कोई भी बदलाव RSSB की आधिकारिक अधिसूचना/सिलेबस PDF से ही मान्य होगा।</div>
   </div>
-  <div id="contact-modal-root"></div>
-  <script src="assets/js/site-config.js"></script>
-  <script src="assets/js/core.js"></script>
-  <script src="assets/js/layout.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script src="assets/js/syllabus.js"></script>
+</main>
+<footer class="site" id="site-footer"></footer>
+<script src="data/questions-gk.js"></script>
+<script src="data/questions-computer.js"></script>
+<script src="data/rajasthan-gk-dates.js"></script>
+<script src="data/pyq.js"></script>
+<script src="data/tests.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/cards.js"></script>
+<script src="assets/js/syllabus.js"></script>
 </body>
 </html>

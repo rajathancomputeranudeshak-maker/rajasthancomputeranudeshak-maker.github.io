@@ -1,0 +1,28 @@
+/* Test card renderer shared by home/tests/progress */
+(function () {
+  'use strict';
+  var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', both: 'दोनों भर्तियाँ' };
+  var TYPE_LABEL = { topic: 'टॉपिक टेस्ट', mock: 'फुल मॉक', pyq: 'PYQ टेस्ट' };
+
+  window.testCard = function (t) {
+    var best = window.Store.bestFor(t.id);
+    var attempts = window.Store.attemptsFor(t.id).length;
+    var neg = t.negative > 0 ? '−' + (Math.round(t.negative * 100) / 100) + ' / गलत' : 'नेगेटिव नहीं';
+    return '<article class="tcard">' +
+      '<div class="tags"><span class="tag ' + t.type + '">' + TYPE_LABEL[t.type] + '</span>' +
+      '<span class="tag">' + EXAM_LABEL[t.exam] + '</span>' +
+      (t.subject ? '<span class="tag topic">' + window.esc(window.subjectLabel(t.subject)) + '</span>' : '') +
+      (t.paper ? '<span class="tag topic">' + window.esc(t.paper) + '</span>' : '') + '</div>' +
+      '<h3>' + window.esc(t.title) + '</h3>' +
+      '<div class="meta"><span><b>' + t.qids.length + '</b> प्रश्न</span>' +
+      '<span><b>' + t.marks + '</b> अंक</span>' +
+      '<span><b>' + t.minutes + '</b> मिनट</span>' +
+      '<span>' + neg + '</span></div>' +
+      (best ? '<div class="best">सर्वश्रेष्ठ स्कोर: ' + best.score + '/' + best.maxScore + ' (' + best.percent + '%) • ' + attempts + ' प्रयास</div>' : '') +
+      '<div class="spacer"></div>' +
+      '<a class="btn' + (t.type === 'mock' ? ' saffron' : '') + '" href="test.html?id=' + encodeURIComponent(t.id) + '">' +
+      (attempts ? 'फिर से टेस्ट दें' : 'टेस्ट शुरू करें') + '</a></article>';
+  };
+  window.EXAM_LABEL = EXAM_LABEL;
+  window.TYPE_LABEL = TYPE_LABEL;
+})();

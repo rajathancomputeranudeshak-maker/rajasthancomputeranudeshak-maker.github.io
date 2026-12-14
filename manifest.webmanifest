@@ -1,53 +1,21 @@
 {
-  "background_color": "#060913",
-  "categories": [
-    "education",
-    "productivity"
-  ],
-  "description": "Rajasthan Basic Computer Instructor aspirants ke liye complete study system: syllabus, practice engine, mock test, typing, focus, tracker aur notes.",
-  "display": "standalone",
-  "icons": [
-    {
-      "src": "assets/icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "assets/icons/icon-maskable.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
-    },
-    {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ],
+  "name": "सूचना सहायक • कंप्यूटर अनुदेशक टेस्ट सीरीज़",
+  "short_name": "SS-CA Tests",
+  "description": "राजस्थान सूचना सहायक और बेसिक कंप्यूटर अनुदेशक के लिए टॉपिक टेस्ट, फुल मॉक और PYQ।",
   "lang": "hi",
-  "name": "Anudeshak OS — Rajasthan Computer Instructor",
-  "orientation": "portrait-primary",
-  "scope": ".",
-  "short_name": "Anudeshak OS",
-  "shortcuts": [
-    {
-      "description": "Aaj ke 20 mixed sawal",
-      "name": "Daily Challenge",
-      "url": "quiz.html?mode=daily"
-    },
-    {
-      "description": "Exam-pattern mock test",
-      "name": "Mock Test",
-      "url": "quiz.html?mode=mock"
-    },
-    {
-      "description": "22 topics ka progress tracker",
-      "name": "Syllabus",
-      "url": "syllabus.html"
-    }
-  ],
   "start_url": ".",
-  "theme_color": "#060913"
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b4f8a",
+  "icons": [
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "टेस्ट सीरीज़", "url": "tests.html" },
+    { "name": "PYQ पेपर", "url": "pyq.html" },
+    { "name": "मेरी प्रगति", "url": "progress.html" }
+  ]
 }

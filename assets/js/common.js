@@ -1,0 +1,181 @@
+/* Common: subject metadata, question bank assembly, storage, header/footer */
+(function () {
+  'use strict';
+
+  window.SUBJECTS = {
+    history:    { label: 'राजस्थान इतिहास', group: 'gk' },
+    geography:  { label: 'राजस्थान भूगोल', group: 'gk' },
+    culture:    { label: 'कला एवं संस्कृति', group: 'gk' },
+    polity:     { label: 'राजनीति एवं प्रशासन', group: 'gk' },
+    economy:    { label: 'अर्थव्यवस्था एवं योजनाएँ', group: 'gk' },
+    science:    { label: 'सामान्य विज्ञान', group: 'ability' },
+    reasoning:  { label: 'तर्कशक्ति (Reasoning)', group: 'ability' },
+    numeracy:   { label: 'गणित एवं DI', group: 'ability' },
+    fundamentals:{ label: 'Computer Fundamentals', group: 'computer' },
+    office:     { label: 'MS Office / Data Processing', group: 'computer' },
+    programming:{ label: 'Programming (C/C++/Java/Python)', group: 'computer' },
+    dsa:        { label: 'Data Structures & Algorithms', group: 'computer' },
+    os:         { label: 'OS & Computer Organization', group: 'computer' },
+    networks:   { label: 'Computer Networks', group: 'computer' },
+    security:   { label: 'Network Security', group: 'computer' },
+    dbms:       { label: 'DBMS', group: 'computer' },
+    sad:        { label: 'System Analysis & Design', group: 'computer' },
+    web:        { label: 'Internet, Web & IoT', group: 'computer' },
+    itdev:      { label: 'IT Developments & Mental Ability', group: 'computer' },
+    pedagogy:   { label: 'शिक्षाशास्त्र (Pedagogy)', group: 'pedagogy' }
+  };
+
+  /* --- Build date-fact MCQs from RAJASTHAN_GK_DATES (deterministic options) --- */
+  var DATE_SUBJECT = {
+    'दुर्ग (निर्माण/समय)': 'culture',
+    'प्रमुख संत (जन्म)': 'culture',
+    'प्रमुख लोक देवता & देवियाँ (जन्म)': 'culture',
+    'महल (समय)': 'culture',
+    'मंदिर (समय)': 'culture',
+    'प्रमुख हवेलियाँ, छतरियां & स्मारक (समय)': 'culture',
+    'प्रमुख अभयारण्य / राष्ट्रीय उद्यान (दर्जा वर्ष)': 'geography',
+    'प्रमुख शिलालेख (समय)': 'history',
+    'प्रजामण्डल (समय)': 'history',
+    'इतिहासकार / क्रांतिकारी (काल/जन्म)': 'history',
+    'प्रमुख युद्ध (सन्)': 'history',
+    'प्रमुख किसान आन्दोलन (सन्)': 'history',
+    'बाघ परियोजनाएं / मृगवन (दर्जा वर्ष)': 'geography',
+    'उद्योग (वर्ष)': 'economy',
+    'प्रमुख संधियाँ & क्रांति (सन्)': 'history',
+    'प्रमुख सभ्यताऐं (उत्खनन/समय)': 'history'
+  };
+
+  function hash(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  function dateQuestions() {
+    var out = [], n = 0;
+    var data = window.RAJASTHAN_GK_DATES || {};
+    Object.keys(data).forEach(function (cat) {
+      var facts = data[cat];
+      var years = [];
+      facts.forEach(function (f) { if (years.indexOf(f[1]) === -1) years.push(f[1]); });
+      facts.forEach(function (f, idx) {
+        n++;
+        var seed = hash(cat + '|' + f[0]);
+        var distract = [];
+        var pool = years.filter(function (y) { return y !== f[1]; });
+        for (var k = 0; k < pool.length && distract.length < 3; k++) {
+          var pick = pool[(seed + k * 7) % pool.length];
+          if (distract.indexOf(pick) === -1) distract.push(pick);
+        }
+        var options = distract.slice();
+        var pos = seed % 4;
+        options.splice(pos, 0, f[1]);
+        out.push({
+          id: 'date-' + ('00' + n).slice(-3) + '-' + idx,
+          subject: DATE_SUBJECT[cat] || 'history',
+          topic: cat, subtopic: 'महत्वपूर्ण तिथियाँ',
+          exam: ['suchna', 'anudeshak'], difficulty: 'medium',
+          q: '‘' + f[0] + '’ से संबंधित सही समय/वर्ष कौन-सा है? (' + cat + ')',
+          options: options, answer: pos,
+          explanation: f[0] + ' — ' + f[1] + '।',
+          source: 'practice'
+        });
+      });
+    });
+    return out;
+  }
+
+  /* --- Assemble full bank --- */
+  var bank = [];
+  (window.QUESTIONS_GK || []).forEach(function (q) { bank.push(q); });
+  (window.QUESTIONS_COMPUTER || []).forEach(function (q) { bank.push(q); });
+  dateQuestions().forEach(function (q) { bank.push(q); });
+  (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
+
+  window.BANK = bank;
+  window.BANK_BY_ID = {};
+  bank.forEach(function (q) { window.BANK_BY_ID[q.id] = q; });
+
+  /* --- Storage: attempts + wrong notebook --- */
+  var KEY = 'ssca_attempts_v1', WKEY = 'ssca_wrong_v1';
+  function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  window.Store = {
+    attempts: function () { return read(KEY, []); },
+    addAttempt: function (a) { var all = read(KEY, []); all.push(a); write(KEY, all); },
+    bestFor: function (testId) {
+      var best = null;
+      read(KEY, []).forEach(function (a) {
+        if (a.testId === testId && (best === null || a.percent > best.percent)) best = a;
+      });
+      return best;
+    },
+    attemptsFor: function (testId) { return read(KEY, []).filter(function (a) { return a.testId === testId; }); },
+    wrongIds: function () { return read(WKEY, []); },
+    addWrong: function (ids) {
+      var cur = read(WKEY, []);
+      ids.forEach(function (id) { if (cur.indexOf(id) === -1) cur.push(id); });
+      write(WKEY, cur);
+    },
+    removeWrong: function (ids) { write(WKEY, read(WKEY, []).filter(function (id) { return ids.indexOf(id) === -1; })); },
+    clearWrong: function () { write(WKEY, []); }
+  };
+
+  window.esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  window.fmtTime = function (sec) {
+    sec = Math.max(0, Math.round(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    function p(x) { return (x < 10 ? '0' : '') + x; }
+    return h > 0 ? h + ':' + p(m) + ':' + p(s) : p(m) + ':' + p(s);
+  };
+  window.subjectLabel = function (s) { return (window.SUBJECTS[s] || {}).label || s; };
+
+  /* --- Header / footer --- */
+  var page = (location.pathname.split('/').pop() || 'index.html');
+  function navLink(href, label) {
+    return '<a href="' + href + '"' + (page === href ? ' class="active"' : '') + '>' + label + '</a>';
+  }
+  var header = document.getElementById('site-header');
+  if (header) {
+    header.innerHTML =
+      '<div class="wrap"><div class="header-in">' +
+      '<a class="logo" href="index.html"><span class="logo-mark">टे</span><span><b>सूचना सहायक • कंप्यूटर अनुदेशक</b><span>टेस्ट सीरीज़ — सिर्फ़ दो भर्तियाँ, पूरा सिलेबस</span></span></a>' +
+      '</div><nav class="main" aria-label="मुख्य नेविगेशन">' +
+      navLink('index.html', 'होम') +
+      navLink('tests.html', 'टेस्ट सीरीज़') +
+      navLink('pyq.html', 'PYQ (पिछले पेपर)') +
+      navLink('syllabus.html', 'सिलेबस') +
+      navLink('progress.html', 'मेरी प्रगति') +
+      '</nav></div>';
+  }
+  var footer = document.getElementById('site-footer');
+  if (footer) {
+    footer.innerHTML =
+      '<div class="wrap"><div class="foot-grid">' +
+      '<div><h4>सूचना सहायक • कंप्यूटर अनुदेशक टेस्ट सीरीज़</h4>' +
+      '<p>राजस्थान की सिर्फ़ दो भर्तियों — सूचना सहायक (Informatics Assistant) और बेसिक कंप्यूटर अनुदेशक — के सिलेबस पर आधारित टॉपिक टेस्ट, फुल मॉक टेस्ट और पिछले वर्षों के पेपर (PYQ)।</p></div>' +
+      '<div><h4>टेस्ट</h4><ul>' +
+      '<li><a href="tests.html?exam=suchna">सूचना सहायक टेस्ट</a></li>' +
+      '<li><a href="tests.html?exam=anudeshak">कंप्यूटर अनुदेशक टेस्ट</a></li>' +
+      '<li><a href="tests.html?type=mock">फुल मॉक टेस्ट</a></li>' +
+      '<li><a href="pyq.html">PYQ पेपर</a></li></ul></div>' +
+      '<div><h4>संपर्क</h4><ul>' +
+      '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
+      '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
+      '<li>Instagram: <a href="https://www.instagram.com/vishalvaishnav7023" target="_blank" rel="noopener noreferrer">vishalvaishnav7023</a></li>' +
+      '</ul></div></div>' +
+      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। अभ्यास प्रश्न सिलेबस-आधारित हैं; PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
+      '</div>';
+  }
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();

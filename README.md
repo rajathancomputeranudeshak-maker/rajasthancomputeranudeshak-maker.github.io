@@ -1,118 +1,40 @@
-# Anudeshak OS v2
+# सूचना सहायक • कंप्यूटर अनुदेशक टेस्ट सीरीज़
 
-Rajasthan Basic Computer Instructor aspirants ke liye ek free, Hindi-first study system. Goal sirf notes ya quiz nahi — pura study loop ek jagah:
+राजस्थान की सिर्फ़ दो भर्तियों के लिए टेस्ट-सीरीज़ वेबसाइट:
 
-**Syllabus → Seekho → Practice karo → Mock do → Galti samjho → Revision karo → Progress dekho**
+1. **सूचना सहायक (Informatics Assistant, RSSB)** — एक लिखित पेपर (150 प्रश्न, 100 अंक, 3 घंटे) + हिंदी/English टाइपिंग टेस्ट (20 WPM, qualifying)
+2. **बेसिक कंप्यूटर अनुदेशक (Basic Computer Instructor, RSSB)** — Paper I (राजस्थान GK + General Ability) और Paper II (Pedagogy + Mental Ability + Computer), प्रत्येक 100 प्रश्न / 100 अंक / 2 घंटे, गलत उत्तर पर −1/3 अंक
 
-> Ye ek independent study project hai. Ye Rajasthan Staff Selection Board (RSSB) se affiliated nahi hai. Exam dates, pattern aur syllabus ke liye hamesha official notification ko final maano. Yahan ke sawal **practice questions** hain, previous-year paper nahi.
+## क्या है
 
-## v2 mein kya hai
+- **66 टेस्ट**: 57 टॉपिक टेस्ट + 9 फुल मॉक टेस्ट (अनुदेशक Paper I ×3, Paper II ×3, सूचना सहायक ×3)
+- **1,401 प्रश्नों का बैंक**: राजस्थान GK (इतिहास, भूगोल, कला-संस्कृति, राजनीति, अर्थव्यवस्था), सामान्य विज्ञान, तर्कशक्ति, गणित/DI, और RPSC/RSSB स्तर के कंप्यूटर प्रश्न — हर प्रश्न के साथ हिंदी व्याख्या
+- **PYQ पेज**: पिछले वर्षों के आधिकारिक पेपर और उत्तर कुंजी के सत्यापित लिंक (स्रोत सहित)। अभ्यास प्रश्नों को PYQ नहीं बताया गया है
+- परीक्षा जैसा टेस्ट इंटरफ़ेस: टाइमर, प्रश्न पैलेट, Review चिह्न, नेगेटिव मार्किंग, विषय-वार विश्लेषण, पूरे हल
+- मेरी प्रगति: प्रयास इतिहास, औसत स्कोर, कमज़ोर विषय, गलत प्रश्न नोटबुक (localStorage, बिना लॉगिन)
+- PWA/offline समर्थन, मोबाइल-फर्स्ट हिंदी इंटरफ़ेस
 
-### Command Center (Dashboard)
-- Level/XP ring, rank, real consecutive streak
-- Syllabus %, quiz accuracy, focus minutes, typing WPM, active days
-- Aaj ka Mission (5 daily targets, real activity se auto-check)
-- Pichhle 7 din ka activity chart
-- Continue Studying (adhoora test resume, galti notebook, agla topic, revision due)
-- Sabse kamzor topic — apne attempts ke data se
-- Exam countdown: official date na ho to **Date TBA** + personal target date
-- **Data Safety:** pura progress JSON backup download/restore, reset option
+## संरचना
 
-### Practice Engine (`quiz.html`)
-- **Topic Practice:** Paper/topic/category chuno, 10–50 sawal, optional timer, instant feedback + explanation
-- **Daily Challenge:** date-seeded 20 mixed sawal, pehli completion par +20 XP bonus
-- **Wrong-Question Notebook:** galat sawal auto-collect, retry mein sahi karne par hat jata hai
-- **Bookmarks:** test ke dauraan save kiye sawalon ki practice
-- **Mock Test:** 25/50/100 sawal, exam-scaled timer (100 = 120 min), palette, mark-for-review, submit confirmation
-- Scoring exam pattern par: sahi **+1**, galat **−1/3**, skipped 0
-- Result: score, accuracy, time/sawal, topic-wise breakdown, apne pichhle attempts se tulna, review, print/export
-- Attempt history + mock score trend
-- Adhoora test auto-save aur resume; keyboard shortcuts (1–4/A–D, arrows, M, B)
-- Question bank: **479 Rajasthan GK facts** (16 categories, generated MCQs) + **166 computer-subject MCQs** with explanations (Fundamentals, MS Office, Programming, DSA, OS, Networks, Security, DBMS, System Analysis, Web/IoT, Pedagogy)
-
-### Syllabus Tracker
-- Paper I (10) + Paper II (12) = 22 topics
-- Per-topic status: Not started / In progress / Done / Revision
-- Overall + paper-wise progress rings, topic se direct practice link
-- 7+ din purane done topics ke liye revision-due reminders
-
-### Study Tools
-- **Typing:** English + Hindi passages, 1/3/5 min, live WPM/accuracy, best score + history
-- **Focus:** Pomodoro presets (15/25/50/90/custom), task-linked sessions, offline-generated ambient sound (rain/ocean/brown noise), session log
-- **Tracker:** real date-based 26-week heatmap, current/longest streak, weekly summary, daily check-in
-- **Notes:** search, tags, pin, autosave, export/import
-- **To-Do:** priority, due date, filters, optional daily reset, history
-
-### Platform
-- Premium dark-first design + light theme, mobile bottom navigation
-- **PWA:** installable, offline kaam karta hai (service worker, relative paths — GitHub Pages subpath safe)
-- Vanilla HTML/CSS/JS, koi build step nahi
-- Progress browser ke `localStorage` mein; v1 data (XP, syllabus ticks, notes, tasks, tracker) migrate hota hai, delete nahi
-
-## Project structure
-
-```text
-.
-├── index.html                  # Command Center dashboard
-├── syllabus.html               # 22-topic syllabus tracker
-├── quiz.html                   # Practice Engine + Mock Test
-├── typing.html                 # English/Hindi typing
-├── focus.html                  # Pomodoro focus
-├── tracker.html                # Heatmap + streak
-├── notes.html                  # Smart notes
-├── todo.html                   # Daily targets
-├── 404.html
-├── manifest.webmanifest        # PWA manifest
-├── sw.js                       # Service worker (offline)
-├── assets/
-│   ├── css/main.css            # v2 design system
-│   ├── icons/                  # PWA icons (SVG)
-│   └── js/
-│       ├── core.js             # Storage, activity, streak, XP, syllabus data, backup
-│       ├── layout.js           # Sidebar + topbar + bottom nav + developer modal
-│       ├── app.js              # Shell + dashboard
-│       ├── quiz.js             # Practice/mock engine
-│       ├── syllabus.js / typing.js / focus.js / tracker.js / notes.js / todo.js
-│       └── site-config.js      # Site/exam settings
-├── data/
-│   ├── rajasthan-gk-dates.js    # 479 GK facts, 16 categories
-│   └── computer-questions.js   # 166 computer MCQs with explanations
-├── favicon.svg
-├── robots.txt
-└── sitemap.xml
+```
+index.html        होम — दोनों भर्ती कार्ड, श्रेणियाँ, मॉक
+tests.html        टेस्ट सूची (भर्ती/प्रकार/विषय फ़िल्टर + खोज)
+test.html         टेस्ट प्रयास + परिणाम/विश्लेषण/हल
+pyq.html          पिछले पेपर (PYQ) लिंक
+syllabus.html     दोनों भर्तियों का सिलेबस + पैटर्न
+progress.html     मेरी प्रगति + गलत प्रश्न नोटबुक
+data/             प्रश्न बैंक, टेस्ट कैटलॉग, PYQ लिंक
+assets/           CSS + JS
 ```
 
-## Local mein chalana
+स्थानीय रूप से चलाने के लिए: `python3 -m http.server` और ब्राउज़र में खोलें। कोई build step नहीं है।
 
-Koi build step nahi hai:
+## सामग्री नियम
 
-```bash
-python3 -m http.server 8000
-```
+- अभ्यास प्रश्न मूल (original) और सिलेबस-आधारित हैं; PYQ केवल वही हैं जिनका स्रोत स्पष्ट लिखा है।
+- समय-संवेदनशील current-affairs प्रश्न अभ्यास बैंक में नहीं रखे गए हैं।
+- परीक्षा पैटर्न पिछली अधिसूचनाओं पर आधारित है; अंतिम जानकारी के लिए RSSB की आधिकारिक अधिसूचना देखें।
 
-Phir browser mein `http://localhost:8000` kholo. (Service worker/PWA ke liye http(s) server zaroori hai, `file://` par offline feature nahi chalega.)
+यह एक स्वतंत्र अभ्यास वेबसाइट है; इसका RSSB/RPSC या राजस्थान सरकार से कोई संबंध नहीं है।
 
-## Exam date update karna
-
-Official exam date announce hone par `assets/js/site-config.js` mein `examDate` ko `YYYY-MM-DD` format mein set karo. Date confirm na ho to `null` hi rakho — purani ya guessed date countdown mein mat dikhao. Students dashboard se apni personal target date bhi set kar sakte hain.
-
-## Content quality
-
-Naya question ya note add karte samay:
-
-- Source verify karo; sirf unambiguous, ek-sahi-jawab wale sawal rakho
-- Duplicate check karo
-- Explanation likho (Hinglish, aspirant-friendly)
-- Topic aur difficulty tag karo
-- Practice question ko PYQ mat batao
-- Galti mile to use chhupao mat, correction karo
-
-## Roadmap
-
-1. ~~Foundation~~ · 2. ~~Practice engine~~ · 3. ~~Computer subject bank~~ · 4. ~~Mock tests~~ · 5. ~~Study OS tools~~ · 6. ~~PWA/offline~~
-7. **Content depth:** har topic ke notes, aur zyada verified MCQs, current-affairs updates
-8. **Accounts:** multi-device progress ki zarurat padne par login/backend
-
-## Developer
-
-Designed and maintained by **Vishal Vaishnav**.
+बनाया गया: **Vishal Vaishnav**
