@@ -91,6 +91,7 @@
   (window.QUESTIONS_GK || []).forEach(function (q) { bank.push(q); });
   (window.QUESTIONS_COMPUTER || []).forEach(function (q) { bank.push(q); });
   (window.QUESTIONS_WAVE1 || []).forEach(function (q) { bank.push(q); });
+  (window.QUESTIONS_WAVE2 || []).forEach(function (q) { bank.push(q); });
   dateQuestions().forEach(function (q) { bank.push(q); });
   (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
 
@@ -181,7 +182,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=6').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=7').catch(function () {});
     });
   }
 })();
