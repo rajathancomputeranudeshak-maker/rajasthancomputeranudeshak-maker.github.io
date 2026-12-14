@@ -100,7 +100,7 @@
   bank.forEach(function (q) { window.BANK_BY_ID[q.id] = q; });
 
   /* --- Storage: attempts + wrong notebook --- */
-  var KEY = 'ssca_attempts_v1', WKEY = 'ssca_wrong_v1';
+  var KEY = 'ssca_attempts_v1', WKEY = 'ssca_wrong_v1', SKEY = 'ssca_skipped_v1';
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
@@ -122,7 +122,15 @@
       write(WKEY, cur);
     },
     removeWrong: function (ids) { write(WKEY, read(WKEY, []).filter(function (id) { return ids.indexOf(id) === -1; })); },
-    clearWrong: function () { write(WKEY, []); }
+    clearWrong: function () { write(WKEY, []); },
+    skippedIds: function () { return read(SKEY, []); },
+    addSkipped: function (ids) {
+      var cur = read(SKEY, []);
+      ids.forEach(function (id) { if (cur.indexOf(id) === -1) cur.push(id); });
+      write(SKEY, cur);
+    },
+    removeSkipped: function (ids) { write(SKEY, read(SKEY, []).filter(function (id) { return ids.indexOf(id) === -1; })); },
+    clearSkipped: function () { write(SKEY, []); }
   };
 
   window.esc = function (s) {
@@ -138,6 +146,59 @@
   };
   window.subjectLabel = function (s) { return (window.SUBJECTS[s] || {}).label || s; };
 
+
+  /* --- Preferences: theme, font size, UI language (persisted) --- */
+  var PKEY = 'ssca_prefs_v1';
+  var prefs = read(PKEY, {}) || {};
+  prefs.theme = prefs.theme === 'dark' ? 'dark' : 'light';
+  prefs.font = [0.92, 1, 1.14].indexOf(prefs.font) !== -1 ? prefs.font : 1;
+  prefs.lang = prefs.lang === 'en' ? 'en' : 'hi';
+  window.Prefs = {
+    get: function () { return prefs; },
+    set: function (patch) {
+      Object.keys(patch).forEach(function (k) { prefs[k] = patch[k]; });
+      write(PKEY, prefs); applyPrefs();
+    }
+  };
+  function applyPrefs() {
+    var r = document.documentElement;
+    r.setAttribute('data-theme', prefs.theme);
+    r.setAttribute('lang', prefs.lang === 'en' ? 'en' : 'hi');
+    r.style.setProperty('--fs', prefs.font);
+  }
+  applyPrefs();
+
+  /* UI labels only — questions/notes stay Hindi (technical terms already English) */
+  var I18N = {
+    home: ['होम', 'Home'], coach: ['चयन कोच', 'Selection Coach'],
+    tests: ['टेस्ट सीरीज़', 'Test Series'], pyq: ['PYQ (पिछले पेपर)', 'PYQ Papers'],
+    analysis: ['2022 vs 2026 Analysis', '2022 vs 2026 Analysis'],
+    syllabus: ['सिलेबस', 'Syllabus'], progress: ['मेरी प्रगति', 'My Progress'],
+    tagline: ['टेस्ट सीरीज़ — सिर्फ़ दो भर्तियाँ, पूरा सिलेबस', 'Test Series — only two recruitments, full syllabus'],
+    notebook: ['गलती रजिस्टर', 'Error Notebook'],
+    loading: ['लोड हो रहा है…', 'Loading…']
+  };
+  window.t = function (key) {
+    var e = I18N[key]; if (!e) return key;
+    return prefs.lang === 'en' ? e[1] : e[0];
+  };
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    var e = I18N[el.getAttribute('data-i18n')];
+    if (e) el.textContent = prefs.lang === 'en' ? e[1] : e[0];
+  });
+
+  /* Shared dynamic-test launcher (coach / sprint / bridge) */
+  window.launchCoachTest = function (kind, title, questions, minutes, negative, note) {
+    var test = {
+      id: 'coach-' + kind, title: title, type: 'coach', exam: 'both', subject: null,
+      paper: 'चयन कोच', qids: questions.map(function (q) { return q.id; }),
+      marks: questions.length, minutes: minutes, negative: negative, perQ: 1,
+      coachKind: kind, note: note || ''
+    };
+    try { sessionStorage.setItem('ssca_dynamic_test', JSON.stringify(test)); } catch (e) {}
+    location.href = 'test.html?id=coach-' + kind;
+  };
+
   /* --- Header / footer --- */
   var page = (location.pathname.split('/').pop() || 'index.html');
   function navLink(href, label) {
@@ -147,16 +208,33 @@
   if (header) {
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
-      '<a class="logo" href="index.html"><span class="logo-mark">टे</span><span><b>सूचना सहायक • कंप्यूटर अनुदेशक</b><span>टेस्ट सीरीज़ — सिर्फ़ दो भर्तियाँ, पूरा सिलेबस</span></span></a>' +
-      '</div><nav class="main" aria-label="मुख्य नेविगेशन">' +
-      navLink('index.html', 'होम') +
-      navLink('coach.html', 'चयन कोच') +
-      navLink('tests.html', 'टेस्ट सीरीज़') +
-      navLink('pyq.html', 'PYQ (पिछले पेपर)') +
-      navLink('analysis.html', '2022 vs 2026 Analysis') +
-      navLink('syllabus.html', 'सिलेबस') +
-      navLink('progress.html', 'मेरी प्रगति') +
+      '<a class="logo" href="index.html"><span class="logo-mark">टे</span><span><b>सूचना सहायक • कंप्यूटर अनुदेशक</b><span>' + window.t('tagline') + '</span></span></a>' +
+      '<div class="pref-bar" role="group" aria-label="Display settings">' +
+      '<button type="button" class="pref-btn" id="pref-theme" title="Dark / Light mode">' + (prefs.theme === 'dark' ? '☀ Light' : '🌙 Dark') + '</button>' +
+      '<button type="button" class="pref-btn" id="pref-font-down" title="Font छोटा">A−</button>' +
+      '<button type="button" class="pref-btn" id="pref-font-up" title="Font बड़ा">A+</button>' +
+      '<button type="button" class="pref-btn" id="pref-lang" title="UI language (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी' : 'English UI') + '</button>' +
+      '</div></div><nav class="main" aria-label="मुख्य नेविगेशन">' +
+      navLink('index.html', window.t('home')) +
+      navLink('coach.html', window.t('coach')) +
+      navLink('tests.html', window.t('tests')) +
+      navLink('pyq.html', window.t('pyq')) +
+      navLink('analysis.html', window.t('analysis')) +
+      navLink('syllabus.html', window.t('syllabus')) +
+      navLink('progress.html', window.t('progress')) +
       '</nav></div>';
+    document.getElementById('pref-theme').addEventListener('click', function () {
+      window.Prefs.set({ theme: prefs.theme === 'dark' ? 'light' : 'dark' }); location.reload();
+    });
+    document.getElementById('pref-font-up').addEventListener('click', function () {
+      window.Prefs.set({ font: prefs.font < 1 ? 1 : 1.14 });
+    });
+    document.getElementById('pref-font-down').addEventListener('click', function () {
+      window.Prefs.set({ font: prefs.font > 1 ? 1 : 0.92 });
+    });
+    document.getElementById('pref-lang').addEventListener('click', function () {
+      window.Prefs.set({ lang: prefs.lang === 'en' ? 'hi' : 'en' }); location.reload();
+    });
   }
   var footer = document.getElementById('site-footer');
   if (footer) {
@@ -182,7 +260,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=7').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=9').catch(function () {});
     });
   }
 })();

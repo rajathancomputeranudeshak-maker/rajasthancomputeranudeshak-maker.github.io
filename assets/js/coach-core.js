@@ -391,6 +391,136 @@
     return 'PYQ भार ' + Math.round(p.weight * 100) + '%, आपकी सटीकता ' + p.scorePct + '%';
   }
 
+
+  /* --- Smart Negative Marking Analyzer (pure) --- */
+  function negativeAnalysis(questions, answers, perQ, negative) {
+    var correct = 0, wrong = 0, skipped = 0, bySubject = {};
+    (questions || []).forEach(function (q, i) {
+      var s = bySubject[q.subject] || (bySubject[q.subject] = { total: 0, correct: 0, wrong: 0, skipped: 0, loss: 0 });
+      s.total++;
+      if (answers[i] === -1 || answers[i] == null) { skipped++; s.skipped++; }
+      else if (answers[i] === q.answer) { correct++; s.correct++; }
+      else { wrong++; s.wrong++; s.loss = Math.round((s.loss + (negative || 0)) * 100) / 100; }
+    });
+    var r2 = function (x) { return Math.round(x * 100) / 100; };
+    var score = r2(correct * perQ - wrong * (negative || 0));
+    var scoreIfSkippedWrong = r2(correct * perQ);
+    var attempted = correct + wrong;
+    return {
+      correct: correct, wrong: wrong, skipped: skipped, attempted: attempted,
+      score: score, marksLost: r2(wrong * (negative || 0)),
+      scoreIfSkippedWrong: scoreIfSkippedWrong,
+      gainIfSkipped: r2(scoreIfSkippedWrong - score),
+      accuracy: attempted ? Math.round(correct / attempted * 1000) / 10 : 0,
+      wrongShareOfAttempted: attempted ? Math.round(wrong / attempted * 1000) / 10 : 0,
+      tukkaVerdict: !(negative > 0) ? 'no-negative'
+        : wrong === 0 ? 'clean'
+        : (correct / Math.max(1, attempted)) >= 0.65 ? 'controlled' : 'costly',
+      bySubject: bySubject
+    };
+  }
+
+  /* --- PYQ-to-Practice Bridge: 5 hard practice Qs on same concept (pure) --- */
+  function bridgeQuestions(bank, pyq, n, seedStr) {
+    n = n || 5;
+    var practice = (bank || []).filter(function (q) { return q.source === 'practice' && q.id !== pyq.id; });
+    var tiers = [
+      practice.filter(function (q) { return q.subject === pyq.subject && q.subtopic && pyq.subtopic && q.subtopic === pyq.subtopic; }),
+      practice.filter(function (q) { return q.subject === pyq.subject && q.topic && pyq.topic && q.topic === pyq.topic; }),
+      practice.filter(function (q) { return q.subject === pyq.subject; }),
+      practice
+    ];
+    var out = [], used = {};
+    var diffRank = { hard: 0, medium: 1, easy: 2 };
+    tiers.forEach(function (tier) {
+      if (out.length >= n) return;
+      var sorted = shuffled(tier, (seedStr || pyq.id) + ':bridge')
+        .sort(function (a, b) { return (diffRank[a.difficulty] == null ? 1 : diffRank[a.difficulty]) - (diffRank[b.difficulty] == null ? 1 : diffRank[b.difficulty]); });
+      sorted.forEach(function (q) {
+        if (out.length < n && !used[q.id]) { used[q.id] = 1; out.push(q); }
+      });
+    });
+    return out;
+  }
+
+  /* --- 15-min Daily Rapid Revision Sprint: 20 hard Qs, date-seeded (pure) ---
+     Weak ranking uses attempts BEFORE today so the same day always gives the
+     same sprint. Revision-due questions come first (max 8). */
+  function sprintQuestions(bank, track, attempts, queue, today, n) {
+    n = n || 20; today = today || dateKey();
+    var byId = {};
+    (bank || []).forEach(function (q) { byId[q.id] = q; });
+    var out = [], used = {};
+    dueList(queue || {}, today).slice(0, 8).forEach(function (id) {
+      if (byId[id] && !used[id]) { used[id] = 1; out.push(byId[id]); }
+    });
+    var past = (attempts || []).filter(function (a) { return dateKey(a.at) < today; });
+    var weights = subjectWeights(bank, track || 'both');
+    var prio = priorityList(weights, subjectStats(past));
+    var seed = 'sprint:' + today + ':' + (track || 'both');
+    var subjects = prio.map(function (p) { return p.subject; });
+    var guard = 0;
+    while (out.length < n && guard++ < 40) {
+      var progressed = false;
+      for (var i = 0; i < subjects.length && out.length < n; i++) {
+        var s = subjects[i];
+        var pool = (bank || []).filter(function (q) {
+          return q.subject === s && q.source === 'practice' && !used[q.id] && q.difficulty === 'hard';
+        });
+        if (!pool.length) pool = (bank || []).filter(function (q) {
+          return q.subject === s && q.source === 'practice' && !used[q.id] && q.difficulty !== 'easy';
+        });
+        if (!pool.length) continue;
+        var pick = shuffled(pool, seed + ':' + s + ':' + guard)[0];
+        used[pick.id] = 1; out.push(pick); progressed = true;
+      }
+      if (!progressed) break;
+    }
+    if (out.length < n) {
+      shuffled((bank || []).filter(function (q) { return q.source === 'practice' && !used[q.id]; }), seed + ':fill')
+        .forEach(function (q) { if (out.length < n) { used[q.id] = 1; out.push(q); } });
+    }
+    return shuffled(out, seed + ':order');
+  }
+
+  /* --- Auto Error Notebook aggregation (pure) --- */
+  function errorNotebook(wrongIds, skippedIds, queue, bankById, today) {
+    today = today || dateKey();
+    var seen = {}, entries = [];
+    function add(id, kind) {
+      if (seen[id] || !bankById[id]) return;
+      seen[id] = 1;
+      var item = (queue || {})[id];
+      entries.push({
+        q: bankById[id], kind: kind,
+        stage: item ? (item.stage || 0) : null,
+        due: item ? item.due : null,
+        dueToday: !!(item && item.due <= today),
+        lapses: item ? (item.lapses || 0) : 0
+      });
+    }
+    (wrongIds || []).forEach(function (id) { add(id, 'wrong'); });
+    (skippedIds || []).forEach(function (id) { add(id, 'skipped'); });
+    Object.keys(queue || {}).forEach(function (id) { add(id, 'wrong'); });
+    var bySubject = {};
+    entries.forEach(function (e) { bySubject[e.q.subject] = (bySubject[e.q.subject] || 0) + 1; });
+    return { entries: entries, bySubject: bySubject,
+      wrongCount: entries.filter(function (e) { return e.kind === 'wrong'; }).length,
+      skippedCount: entries.filter(function (e) { return e.kind === 'skipped'; }).length,
+      dueCount: entries.filter(function (e) { return e.dueToday; }).length };
+  }
+
+  /* --- Typing benchmark verdict (pure) --- */
+  function typingVerdict(netWpm, accuracy) {
+    return {
+      pass: netWpm >= 20,
+      gap: Math.max(0, 20 - netWpm),
+      note: netWpm >= 20
+        ? (accuracy >= 95 ? '20 WPM लक्ष्य पूरा, सटीकता भी मज़बूत है।' : 'गति लक्ष्य पर है, अब सटीकता 95%+ पर ध्यान दें।')
+        : '20 WPM से ' + (20 - netWpm) + ' WPM पीछे हैं — पहले सटीकता, गति अपने आप बढ़ेगी।'
+    };
+  }
+
   /* --- Storage wrappers --- */
   var Coach = {
     KEYS: KEYS, INTERVALS: INTERVALS, TRACK_SUBJECTS: TRACK_SUBJECTS, PHASES: PHASES,
@@ -400,6 +530,8 @@
     adaptiveQuestions: adaptiveQuestions, difficultyMix: difficultyMix, recentAccuracy: recentAccuracy,
     dueList: dueList, applyResultToQueue: applyResultToQueue,
     readiness: readiness, phaseForDay: phaseForDay, planDay: planDay, generateMission: generateMission,
+    negativeAnalysis: negativeAnalysis, bridgeQuestions: bridgeQuestions,
+    sprintQuestions: sprintQuestions, errorNotebook: errorNotebook, typingVerdict: typingVerdict,
 
     profile: function () { return read(KEYS.profile, null); },
     saveProfile: function (p) { write(KEYS.profile, p); },

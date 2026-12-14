@@ -23,7 +23,9 @@
       coachKind: kind,
       note: kind === 'diagnostic'
         ? '50 प्रश्न, PYQ भार के हिसाब से सभी विषयों से। ईमानदारी से दें — यही आपका स्तर तय करेगा।'
-        : kind === 'revision'
+        : kind === 'sprint'
+          ? '20 hard सवाल, 15 मिनट। रिवीजन due + कमज़ोर विषय। तेज़ और सटीक — यही sprint का नियम है।'
+          : kind === 'revision'
           ? 'आपके गलत हुए प्रश्न, स्पेस्ड रिवीजन के नियम से। सही करने पर अंतराल बढ़ेगा।'
           : 'आपके कमज़ोर और भारी विषयों से बना व्यक्तिगत टेस्ट।'
     };
@@ -107,6 +109,16 @@
     '>रिवीजन सेट शुरू करें' + (due ? ' (' + Math.min(due, 50) + ' प्रश्न)' : '') + '</button></div></div>' +
     '</div>';
 
+  /* Daily Rapid Revision Sprint */
+  var sprintDone = attempts.some(function (a) {
+    return a.testId === 'coach-sprint' && Coach.dateKey(a.at) === today;
+  });
+  html += '<div class="sprint-banner" id="sprint"><div style="flex:1;min-width:240px">' +
+    '<h3>⚡ 15-Minute Daily Rapid Revision Sprint</h3>' +
+    '<p>आज के 20 hard सवाल — रिवीजन due + आपके कमज़ोर विषयों से। हर दिन नया sprint, पूरे दिन वही सवाल।' +
+    (sprintDone ? ' <b>आज का sprint पूरा हो चुका है — फिर से देकर स्कोर सुधारें।</b>' : '') + '</p></div>' +
+    '<button class="btn" id="sprint-btn" type="button">आज का Sprint शुरू करें (20 प्रश्न • 15 मिनट)</button></div>';
+
   /* Heatmap + 7 day focus */
   html += '<h2 class="sec">5. विषय हीटमैप और अगले 7 दिन का फोकस</h2>' +
     '<p class="sub">रंग = आपकी सटीकता (लाल कमज़ोर, हरा मज़बूत), क्रम = PYQ भार। किसी विषय पर क्लिक करके उसके टेस्ट दें।</p>' +
@@ -153,12 +165,13 @@
   var typingHist = Coach.typingHistory();
   var bestWpm = typingHist.reduce(function (a, t) { return Math.max(a, t.wpm || 0); }, 0);
   html += '<h2 class="sec" id="typing">8. टाइपिंग अभ्यास (सूचना सहायक qualifying)</h2>' +
-    '<p class="sub">लक्ष्य: हिंदी + English दोनों में <b>20 WPM</b>। हिंदी के लिए Unicode (InScript/मोबाइल हिंदी कीबोर्ड) से टाइप करें।' +
+    '<p class="sub">लक्ष्य: हिंदी + English दोनों में <b>20 WPM</b>। हिंदी यहाँ <b>Unicode/Mangal</b> (InScript/मोबाइल हिंदी कीबोर्ड) में है — Kruti Dev 010 layout अभी उपलब्ध नहीं है, उसे fake नहीं दिखाया गया है।' +
     (bestWpm ? ' आपका सर्वश्रेष्ठ: <b>' + bestWpm + ' WPM</b>।' : '') + '</p>' +
     '<div class="panel">' +
     '<div class="coach-form">' +
     '<label>भाषा<select class="sel" id="ty-lang"><option value="en">English</option><option value="hi">हिंदी</option></select></label>' +
     '<label>समय<select class="sel" id="ty-min"><option value="1">1 मिनट</option><option value="2">2 मिनट</option><option value="5">5 मिनट</option></select></label>' +
+    '<label style="display:flex;gap:7px;align-items:center;font-weight:700;font-size:14px;color:var(--muted)"><input type="checkbox" id="ty-nobs" style="width:19px;height:19px;accent-color:var(--teal)"> Backspace-Off mode (असली परीक्षा जैसा)</label>' +
     '<button class="btn saffron" id="ty-start" type="button">टाइपिंग शुरू करें</button>' +
     '<span class="timer" id="ty-timer" hidden>--:--</span>' +
     '<span id="ty-live" style="font-weight:700"></span></div>' +
@@ -168,7 +181,7 @@
     (typingHist.length ? '<h3>हाल के प्रयास</h3><table class="analysis"><tr><th>तारीख़</th><th>भाषा</th><th>WPM</th><th>सटीकता</th></tr>' +
       typingHist.slice().reverse().slice(0, 8).map(function (t) {
         return '<tr><td>' + new Date(t.at).toLocaleDateString('hi-IN') + '</td><td>' + (t.lang === 'hi' ? 'हिंदी' : 'English') +
-          '</td><td>' + t.wpm + '</td><td>' + t.accuracy + '%</td></tr>';
+          '</td><td>' + t.wpm + '</td><td>' + (t.grossWpm == null ? '—' : t.grossWpm) + '</td><td>' + t.accuracy + '%</td></tr>';
       }).join('') + '</table>' : '') +
     '</div>';
 
@@ -327,6 +340,11 @@
   });
   document.getElementById('adapt-25').addEventListener('click', function () { startAdaptive(25); });
   document.getElementById('adapt-50').addEventListener('click', function () { startAdaptive(50); });
+  var sprintBtn = document.getElementById('sprint-btn');
+  if (sprintBtn) sprintBtn.addEventListener('click', function () {
+    var qs = Coach.sprintQuestions(window.BANK, track, attempts, Coach.revisionQueue(), today, 20);
+    launchDynamic('sprint', 'Daily Rapid Revision Sprint — ' + today, qs, 15, negForTrack());
+  });
   var revBtn = document.getElementById('rev-btn');
   if (revBtn) revBtn.addEventListener('click', startRevision);
   document.getElementById('cf-save').addEventListener('click', function () {
@@ -362,6 +380,7 @@
     var mins = Math.max(1, (Date.now() - ty.startedAt) / 1000) / 60;
     return {
       wpm: Math.round((correct / 5) / mins),
+      grossWpm: Math.round((typed.length / 5) / mins),
       acc: typed.length ? Math.round(100 * correct / typed.length) : 100,
       correct: correct, typed: typed.length
     };
@@ -372,7 +391,7 @@
     var list = PASSAGES[lang];
     var passage = list[Math.floor(Math.random() * list.length)];
     while (passage.length < 900) passage += ' ' + list[Math.floor(Math.random() * list.length)];
-    ty = { lang: lang, mins: mins, passage: passage, startedAt: Date.now(), timer: null };
+    ty = { lang: lang, mins: mins, passage: passage, startedAt: Date.now(), timer: null, noBackspace: document.getElementById('ty-nobs').checked };
     document.getElementById('ty-passage').textContent = passage;
     var input = document.getElementById('ty-input');
     input.value = ''; input.disabled = false; input.focus();
@@ -384,24 +403,29 @@
       var remain = mins * 60 - Math.floor((Date.now() - ty.startedAt) / 1000);
       timerEl.textContent = window.fmtTime(remain);
       var s = tyStats();
-      document.getElementById('ty-live').textContent = s.wpm + ' WPM • सटीकता ' + s.acc + '%';
+      document.getElementById('ty-live').textContent = 'Net ' + s.wpm + ' WPM • Gross ' + s.grossWpm + ' WPM • सटीकता ' + s.acc + '%';
       if (remain <= 0) finishTyping();
     }, 500);
   });
   document.getElementById('ty-input').addEventListener('paste', function (e) { e.preventDefault(); });
+  document.getElementById('ty-input').addEventListener('keydown', function (e) {
+    if (ty && ty.noBackspace && (e.key === 'Backspace' || e.key === 'Delete')) e.preventDefault();
+  });
   function finishTyping() {
     if (!ty) return;
     clearInterval(ty.timer);
     var s = tyStats();
-    var rec = { at: Date.now(), lang: ty.lang, wpm: s.wpm, accuracy: s.acc, minutes: ty.mins };
+    var rec = { at: Date.now(), lang: ty.lang, wpm: s.wpm, grossWpm: s.grossWpm, accuracy: s.acc, minutes: ty.mins, noBackspace: !!ty.noBackspace };
     Coach.addTyping(rec);
     document.getElementById('ty-input').disabled = true;
     document.getElementById('ty-timer').hidden = true;
     document.getElementById('ty-live').textContent = '';
+    var verdict = Coach.typingVerdict(s.wpm, s.acc);
     document.getElementById('ty-result').innerHTML =
-      '<div class="note"><b>परिणाम: ' + s.wpm + ' WPM, सटीकता ' + s.acc + '%</b> — लक्ष्य 20 WPM ' +
-      (s.wpm >= 20 ? 'पूरा हुआ! इसी गति को बनाए रखें।' : 'से ' + (20 - s.wpm) + ' WPM पीछे हैं। रोज़ अभ्यास से गति बढ़ेगी।') +
-      ' <a href="coach.html">कोच पर वापस</a></div>';
+      '<div class="note"><b>परिणाम: Net ' + s.wpm + ' WPM • Gross ' + s.grossWpm + ' WPM • सटीकता ' + s.acc + '%</b>' +
+      (rec.noBackspace ? ' (Backspace-Off mode)' : '') +
+      '<br>20 WPM qualifying benchmark: ' + (verdict.pass ? '✅ पास स्तर' : '❌ अभी ' + verdict.gap + ' WPM पीछे') +
+      ' — ' + verdict.note + '</div>';
     ty = null;
     renderMission();
   }

@@ -61,3 +61,28 @@
     }
   }
 })();
+
+/* Daily Sprint CTA (homepage) */
+(function () {
+  'use strict';
+  var el = document.getElementById('sprint-cta');
+  if (!el || !window.Coach) return;
+  var today = window.Coach.dateKey();
+  var done = window.Store.attempts().some(function (a) {
+    return a.testId === 'coach-sprint' && window.Coach.dateKey(a.at) === today;
+  });
+  el.innerHTML = '<div class="sprint-banner"><div style="flex:1;min-width:240px">' +
+    '<h3>⚡ आज का 15-Minute Rapid Revision Sprint</h3>' +
+    '<p>20 hard सवाल — रिवीजन due + आपके कमज़ोर विषय।' +
+    (done ? ' आज का sprint पूरा हो चुका है।' : ' रोज़ का सबसे तेज़ अभ्यास।') + '</p></div>' +
+    '<button class="btn" id="home-sprint-btn" type="button">Sprint शुरू करें</button></div>';
+  document.getElementById('home-sprint-btn').addEventListener('click', function () {
+    var prof = window.Coach.profile();
+    var track = prof ? prof.track : 'both';
+    var qs = window.Coach.sprintQuestions(window.BANK, track, window.Store.attempts(),
+      window.Coach.revisionQueue(), today, 20);
+    window.launchCoachTest('sprint', 'Daily Rapid Revision Sprint — ' + today, qs, 15,
+      track === 'suchna' ? 0 : 0.3333,
+      '20 hard सवाल, 15 मिनट। रिवीजन due + कमज़ोर विषय।');
+  });
+})();

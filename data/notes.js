@@ -316,3 +316,187 @@ window.NOTES = {
     ]
   }
 };
+
+/* Blueprint Update 1: remaining subjects ke notes */
+Object.assign(window.NOTES, {
+  polity: { title: 'राजनीति एवं प्रशासन — One-Liner', sections: [
+    { h: 'राज्यपाल व मुख्यमंत्री', points: [
+      'राज्यपाल की नियुक्ति राष्ट्रपति करता है (अनुच्छेद 155), कार्यकाल 5 वर्ष, पद पर रहते हुए प्रसादपर्यंत।',
+      'मुख्यमंत्री विधानसभा में बहुमत दल का नेता; मंत्रिपरिषद विधानसभा के प्रति सामूहिक रूप से उत्तरदायी (164)।',
+      'राजस्थान विधानसभा 200 सीटें; विधान परिषद नहीं है।',
+      'धन विधेयक केवल विधानसभा में, राज्यपाल की पूर्व अनुमति से।']},
+    { h: 'पंचायती राज व नगरीय निकाय', points: [
+      '73वाँ संशोधन (1992) पंचायती राज, 74वाँ नगरीय निकाय; 11वीं अनुसूची में 29 विषय।',
+      'राजस्थान में त्रिस्तरीय: ग्राम पंचायत → पंचायत समिति → जिला परिषद।',
+      'पंचायती राज का शुभारंभ 2 अक्टूबर 1959, नागौर (पं. नेहरू) से — राजस्थान पहला राज्य।',
+      'राज्य निर्वाचन आयोग पंचायत/नगर निकाय चुनाव कराता है; राज्य वित्त आयोग हर 5 वर्ष।']},
+    { h: 'न्यायपालिका व आयोग', points: [
+      'राजस्थान उच्च न्यायालय जोधपुर में, जयपुर खंडपीठ।',
+      'RPSC अध्यक्ष/सदस्यों की नियुक्ति राज्यपाल, हटाना राष्ट्रपति (सर्वोच्च न्यायालय जाँच के बाद)।',
+      'लोकायुक्त भ्रष्टाचार शिकायतों की जाँच करता है; राज्य मानवाधिकार आयोग जयपुर में।',
+      'अनुच्छेद 356 राष्ट्रपति शासन; 352 राष्ट्रीय आपात; 360 वित्तीय आपात।']},
+    { h: 'परीक्षा ट्रिक', points: [
+      'संशोधन याद रखें: 42वाँ = लघु संविधान, 52वाँ = दल-बदल, 61वाँ = मतदान आयु 18, 86वाँ = शिक्षा अधिकार।',
+      'राजस्थान से लोकसभा 25, राज्यसभा 10 सीटें — बार-बार पूछा जाता है।']}
+  ]},
+  economy: { title: 'अर्थव्यवस्था एवं योजनाएँ — One-Liner', sections: [
+    { h: 'कृषि व सिंचाई', points: [
+      'इंदिरा गांधी नहर (राजस्थान नहर) सतलुज-व्यास संगम हरिके बैराज से; पश्चिमी राजस्थान की जीवनरेखा।',
+      'माही बजाज सागर, जाखम, बीसलपुर (बनास नदी, टोंक — जयपुर पेयजल) प्रमुख परियोजनाएँ।',
+      'राजस्थान बाजरा, सरसों, ग्वार उत्पादन में अग्रणी; कृषि मुख्यतः वर्षा-आधारित (मानसून निर्भर)।',
+      'खरीफ: बाजरा, ज्वार, मक्का, मूंगफली; रबी: गेहूँ, सरसों, चना, जौ।']},
+    { h: 'उद्योग व खनिज', points: [
+      'राजस्थान सीमेंट, संगमरमर (मकराना), जस्ता (जावर), तांबा (खेतड़ी), सीसा-जस्ता में प्रसिद्ध।',
+      'सांभर झील नमक उत्पादन; डेगाना टंगस्टन; जालोर ग्रेनाइट।',
+      'RIICO औद्योगिक क्षेत्र विकसित करता है; RFC लघु उद्योग ऋण; RAJSICO हस्तशिल्प/लघु उद्योग।',
+      'भिवाड़ी, अलवर, जयपुर, कोटा प्रमुख औद्योगिक केंद्र; कोटा रसायन/उर्वरक।']},
+    { h: 'योजनाएँ (स्थायी तथ्य)', points: [
+      'योजना के नाम/राशि बदलती रहती है — परीक्षा से पहले नवीनतम बजट/योजना राशि आधिकारिक स्रोत से जाँचें।',
+      'मनरेगा: ग्रामीण परिवार को 100 दिन रोज़गार गारंटी (केंद्र प्रायोजित)।',
+      'मुख्यमंत्री चिरंजीवी/आयुष्मान जैसी स्वास्थ्य योजनाएँ नकदरहित इलाज से जुड़ी हैं — वर्तमान स्वरूप जाँचें।',
+      'सौर ऊर्जा में राजस्थान अग्रणी; भड़ला (जोधपुर) बड़ा सौर पार्क।']},
+    { h: 'परीक्षा ट्रिक', points: [
+      'नदी-परियोजना जोड़ी पक्की करें: चंबल-कोटा बैराज, माही-बजाज सागर, बनास-बीसलपुर, सतलुज-इंदिरा गांधी नहर।',
+      'खनिज-स्थान: जावर-जस्ता, खेतड़ी-तांबा, मकराना-संगमरमर, सांभर-नमक, डेगाना-टंगस्टन।']}
+  ]},
+  science: { title: 'सामान्य विज्ञान — ट्रिक्स', sections: [
+    { h: 'भौतिकी', points: [
+      'SI मात्रक: बल-न्यूटन, कार्य/ऊर्जा-जूल, शक्ति-वॉट, दाब-पास्कल, आवृत्ति-हर्ट्ज़।',
+      'v = u + at, s = ut + ½at², v² = u² + 2as — तीन समीकरण पक्के करें।',
+      'ओम नियम V = IR; श्रेणी में R जुड़ता है, समांतर में 1/R जुड़ता है।',
+      'प्रकाश की चाल निर्वात में 3×10⁸ m/s; ध्वनि की चाल वायु में ~343 m/s, माध्यम चाहिए।']},
+    { h: 'रसायन', points: [
+      'pH < 7 अम्लीय, = 7 उदासीन, > 7 क्षारीय; मानव रक्त pH ~7.4।',
+      'धोने का सोडा Na₂CO₃, खाने का सोडा NaHCO₃, प्लास्टर ऑफ पेरिस CaSO₄·½H₂O।',
+      'सबसे हल्की धातु लीथियम, सबसे भारी प्राकृतिक तत्व यूरेनियम; द्रव धातु पारा।',
+      'जंग लगना ऑक्सीकरण है; गैल्वनीकरण में जस्ते की परत चढ़ाई जाती है।']},
+    { h: 'जीव विज्ञान', points: [
+      'कोशिका का पावरहाउस माइटोकॉन्ड्रिया; प्रोटीन संश्लेषण राइबोसोम; प्रकाश संश्लेषण क्लोरोप्लास्ट।',
+      'विटामिन: A-दृष्टि, C-स्कर्वी, D-रिकेट्स (धूप), B12-रक्ताल्पता, K-रक्त जमना।',
+      'इंसुलिन अग्नाशय से, थायरॉक्सिन थायरॉयड से; रक्त समूह खोज लैंडस्टीनर।',
+      'DNA दोहरी कुंडली वॉटसन-क्रिक; मानव गुणसूत्र 46 (23 जोड़े)।']},
+    { h: 'परीक्षा ट्रिक', points: [
+      'रोग-कारक: मलेरिया-प्लाज्मोडियम (मादा एनाफिलीज़), टीबी-बैक्टीरिया, डेंगू-वायरस (एडीज़)।',
+      'मात्रक व आविष्कारक वाले सवाल सबसे ज़्यादा आते हैं — सूची बनाकर दोहराएँ।']}
+  ]},
+  dsa: { title: 'Data Structures & Algorithms — ट्रिक्स', sections: [
+    { h: 'Complexity', points: [
+      'Binary Search O(log n), Linear Search O(n), Bubble/Selection/Insertion O(n²), Merge/Quick (avg) O(n log n)।',
+      'Stack LIFO (push/pop), Queue FIFO (enqueue/dequeue); Circular Queue में जगह बर्बाद नहीं होती।',
+      'Linked List में insertion/deletion O(1) (node पता हो तो), access O(n); Array में access O(1)।',
+      'Hashing में average search O(1); collision: chaining या open addressing से सुलझता है।']},
+    { h: 'Tree व Graph', points: [
+      'BST में inorder traversal sorted क्रम देता है; height h वाले binary tree में अधिकतम 2^(h+1)−1 node।',
+      'Traversal: Preorder (Root-L-R), Inorder (L-Root-R), Postorder (L-R-Root)।',
+      'BFS queue से, DFS stack/recursion से; Dijkstra shortest path (negative weight नहीं)।',
+      'AVL/Red-Black balanced BST हैं — search O(log n) गारंटी।']},
+    { h: 'Sorting व Searching', points: [
+      'Merge Sort stable + O(n) extra space; Quick Sort in-place, worst O(n²) (pivot खराब हो तो)।',
+      'Heap Sort O(n log n), heapify O(n); Counting/Radix तुलना-आधारित नहीं हैं।',
+      'Binary Search के लिए data sorted होना अनिवार्य है — सबसे आम trap।',
+      'Recursion में base case न हो तो stack overflow।']},
+    { h: 'परीक्षा ट्रिक', points: [
+      'Postfix/Prefix conversion और stack से expression evaluation हर बार आता है — अभ्यास करें।',
+      'n node वाले tree में edges = n−1; complete graph edges = n(n−1)/2।']}
+  ]},
+  security: { title: 'Network Security — One-Liner', sections: [
+    { h: 'मूल अवधारणाएँ', points: [
+      'CIA Triad: Confidentiality, Integrity, Availability — सुरक्षा के तीन स्तंभ।',
+      'Symmetric encryption एक ही key (AES, DES); Asymmetric में public-private key pair (RSA)।',
+      'Hashing one-way है (SHA-256); password plain text में कभी store नहीं, salted hash में।',
+      'Digital Signature authenticity + non-repudiation देता है; private key से sign, public से verify।']},
+    { h: 'हमले (Attacks)', points: [
+      'Phishing: फर्जी ईमेल/साइट से जानकारी चुराना; Ransomware: data lock कर फिरौती।',
+      'DoS/DDoS: सेवा बंद करने के लिए भारी traffic; MITM: बीच में बैठकर सुनना/बदलना।',
+      'SQL Injection: input में SQL घुसाना — parameterized query से बचाव।',
+      'Malware प्रकार: Virus (host चाहिए), Worm (स्वयं फैलता है), Trojan (भेष बदलकर), Spyware।']},
+    { h: 'सुरक्षा उपाय', points: [
+      'Firewall network traffic filter करता है; IDS घुसपैठ पहचानता, IPS रोकता भी है।',
+      'HTTPS = HTTP + TLS encryption; VPN encrypted tunnel बनाता है।',
+      '2FA/MFA: password + OTP/biometric — दो अलग कारक।',
+      'Backup 3-2-1 नियम: 3 copy, 2 media, 1 offsite।']},
+    { h: 'परीक्षा ट्रिक', points: [
+      'Port याद रखें: HTTP 80, HTTPS 443, FTP 21, SSH 22, SMTP 25, DNS 53।',
+      'Encryption बनाम Hashing: encryption reversible, hashing नहीं — trap सवाल।']}
+  ]},
+  sad: { title: 'System Analysis & Design — One-Liner', sections: [
+    { h: 'SDLC मॉडल', points: [
+      'Waterfall: क्रमिक चरण, बदलाव कठिन; Spiral: risk-driven; Agile: छोटे iteration, ग्राहक सहयोग।',
+      'Prototype मॉडल में पहले नमूना बनाकर feedback लेते हैं — requirements अस्पष्ट हों तो उपयोगी।',
+      'SDLC चरण: Planning → Analysis → Design → Development → Testing → Deployment → Maintenance।',
+      'Feasibility: Technical, Economic, Operational, Legal — चारों जाँचें।']},
+    { h: 'DFD व ER Diagram', points: [
+      'DFD में process (गोला), data flow (तीर), data store, external entity (आयत)।',
+      'Context Diagram = Level-0 DFD, पूरा system एक process।',
+      'ER Diagram: Entity (आयत), Attribute (अंडाकार), Relationship (हीरा)।',
+      'Data Dictionary सभी data elements की परिभाषा रखता है।']},
+    { h: 'Testing व Maintenance', points: [
+      'Unit → Integration → System → Acceptance testing क्रम।',
+      'Black Box: अंदर का code देखे बिना; White Box: code path जाँचकर।',
+      'Alpha testing developer स्थल पर, Beta असली users के पास।',
+      'Maintenance प्रकार: Corrective, Adaptive, Perfective, Preventive।']},
+    { h: 'परीक्षा ट्रिक', points: [
+      'Coupling कम + Cohesion ज़्यादा = अच्छा design — उल्टा trap आता है।',
+      'CASE tools SDLC को automate करते हैं; UML object-oriented modeling की भाषा है।']}
+  ]},
+  web: { title: 'Internet, Web & IoT — One-Liner', sections: [
+    { h: 'Web मूलभूत', points: [
+      'HTTP stateless protocol है; cookie/session से state बनाए रखते हैं।',
+      'URL के भाग: protocol://domain/path?query — DNS domain को IP में बदलता है।',
+      'HTML structure, CSS presentation, JavaScript behavior — तीनों की भूमिका अलग।',
+      'GET data माँगता है, POST भेजता है; 404 Not Found, 500 Server Error।']},
+    { h: 'Internet सेवाएँ', points: [
+      'IPv4 32-bit, IPv6 128-bit; MAC address 48-bit, NIC पर स्थायी।',
+      'Email protocol: SMTP भेजना, POP3/IMAP प्राप्त करना।',
+      'Cloud मॉडल: SaaS (software), PaaS (platform), IaaS (infrastructure)।',
+      'Browser rendering engine HTML/CSS को पेज में बदलता है।']},
+    { h: 'IoT', points: [
+      'IoT = sensors + connectivity + data processing; स्मार्ट मीटर, कृषि sensor उदाहरण।',
+      'RFID radio wave से पहचान; NFC बहुत कम दूरी (कुछ cm) संपर्क।',
+      'MQTT हल्का messaging protocol — IoT devices में आम।',
+      'Edge computing data को source के पास process करता है, latency घटती है।']},
+    { h: 'परीक्षा ट्रिक', points: [
+      'WWW के आविष्कारक Tim Berners-Lee; पहला web browser WorldWideWeb।',
+      'Static बनाम Dynamic website: dynamic database से content बनाता है।']}
+  ]},
+  pedagogy: { title: 'शिक्षाशास्त्र (Pedagogy) — ट्रिक्स', sections: [
+    { h: 'अधिगम सिद्धांत', points: [
+      'पावलोव: शास्त्रीय अनुबंधन (कुत्ता-घंटी); स्किनर: क्रियाप्रसूत अनुबंधन (पुरस्कार/दंड)।',
+      'थॉर्नडाइक: प्रयत्न-त्रुटि, तत्परता/अभ्यास/प्रभाव के नियम।',
+      'पियाजे: संज्ञानात्मक विकास चरण; वायगोत्स्की: ZPD व सामाजिक अधिगम।',
+      'ब्लूम taxonomy: Remember → Understand → Apply → Analyze → Evaluate → Create।']},
+    { h: 'बाल विकास', points: [
+      'विकास क्रम: शैशव → बाल्यावस्था → किशोरावस्था; विकास सिर से पैर (cephalocaudal) दिशा में।',
+      'व्यक्तिगत भिन्नता: हर बच्चा अलग गति से सीखता है — शिक्षण उसी अनुसार।',
+      'खेल-आधारित अधिगम छोटे बच्चों के लिए सबसे प्रभावी।',
+      'समावेशी शिक्षा: विशेष आवश्यकता वाले बच्चे सामान्य कक्षा में, उचित सहायता के साथ।']},
+    { h: 'शिक्षण विधियाँ व मूल्यांकन', points: [
+      'CCE: सतत व व्यापक मूल्यांकन; Formative सीखने के दौरान, Summative अंत में।',
+      'ICT शिक्षण: कंप्यूटर/प्रोजेक्टर से दृश्य-श्रव्य अनुभव, अमूर्त concept स्पष्ट।',
+      'Lesson plan के भाग: उद्देश्य, पूर्व ज्ञान, प्रस्तुतीकरण, मूल्यांकन, गृहकार्य।',
+      'प्रश्न कौशल: खुले प्रश्न सोच बढ़ाते हैं, बंद प्रश्न तथ्य जाँचते हैं।']},
+    { h: 'परीक्षा ट्रिक', points: [
+      'सिद्धांत-नाम जोड़ी पक्की करें: पावलोव-कुत्ता, स्किनर-बॉक्स, कोहलर-सूझ (चिंपैंजी), गार्डनर-बहु बुद्धि।',
+      'NEP 2020: 5+3+3+4 संरचना — वर्तमान प्रश्नों में आम।']}
+  ]},
+  district: { title: 'जिला विशेष — One-Liner', sections: [
+    { h: 'प्रसिद्ध जिले', points: [
+      'जयपुर: गुलाबी शहर, हवा महल, आमेर किला, जंतर-मंतर (UNESCO)।',
+      'जोधपुर: नीला शहर, मेहरानगढ़ किला, उम्मेद भवन।',
+      'उदयपुर: झीलों का शहर, सिटी पैलेस, पिछोला झील।',
+      'जैसलमेर: स्वर्ण नगरी, सोनार किला, थार मरुस्थल, सम सैंड ड्यून्स।']},
+    { h: 'ऐतिहासिक स्थान', points: [
+      'चित्तौड़गढ़: विजय स्तंभ (राणा कुंभा), कीर्ति स्तंभ, पद्मिनी महल।',
+      'अजमेर: ख्वाजा मोइनुद्दीन चिश्ती दरगाह, अढ़ाई दिन का झोपड़ा, आनासागर।',
+      'बीकानेर: जूनागढ़ किला, करणी माता मंदिर (देशनोक, चूहों का मंदिर)।',
+      'कोटा: चंबल नदी, कोटा बैराज, शिक्षा नगरी।']},
+    { h: 'विशेष पहचान', points: [
+      'मकराना (नागौर): सफेद संगमरमर, ताजमहल में प्रयुक्त।',
+      'सांभर (जयपुर): खारी झील, नमक उत्पादन।',
+      'रणथंभौर (सवाई माधोपुर): बाघ अभयारण्य; केवलादेव (भरतपुर): पक्षी विहार (UNESCO)।',
+      'माउंट आबू (सिरोही): राजस्थान का एकमात्र हिल स्टेशन, दिलवाड़ा जैन मंदिर।']},
+    { h: 'परीक्षा ट्रिक', points: [
+      'जिला-उपनाम जोड़ी सबसे ज़्यादा पूछी जाती है: गुलाबी-जयपुर, नीला-जोधपुर, स्वर्ण-जैसलमेर, झील-उदयपुर।',
+      'नए जिलों की संख्या/सीमा बदल सकती है — ज़िला-गणना वाले तथ्य नवीनतम अधिसूचना से जाँचें।']}
+  ]}
+});

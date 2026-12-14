@@ -170,12 +170,12 @@
     clearInterval(timerInt);
     document.getElementById('attempt-head').hidden = true;
     var timeTaken = Math.min(test.minutes * 60, Math.floor((Date.now() - startedAt) / 1000));
-    var correct = 0, wrong = 0, skipped = 0, wrongIds = [], rightIds = [];
+    var correct = 0, wrong = 0, skipped = 0, wrongIds = [], rightIds = [], skippedIds = [];
     var bySubject = {};
     questions.forEach(function (q, i) {
       var s = bySubject[q.subject] || (bySubject[q.subject] = { total: 0, correct: 0, wrong: 0, skipped: 0 });
       s.total++;
-      if (answers[i] === -1) { skipped++; s.skipped++; }
+      if (answers[i] === -1) { skipped++; s.skipped++; skippedIds.push(q.id); }
       else if (answers[i] === q.answer) { correct++; s.correct++; rightIds.push(q.id); }
       else { wrong++; s.wrong++; wrongIds.push(q.id); }
     });
@@ -198,6 +198,10 @@
       window.Store.addWrong(wrongIds);
       window.Store.removeWrong(rightIds);
     }
+    if (window.Store.addSkipped) {
+      window.Store.addSkipped(skippedIds);
+      window.Store.removeSkipped(rightIds.concat(wrongIds));
+    }
 
     var rows = Object.keys(bySubject).sort(function (a, b) {
       return (bySubject[a].correct / bySubject[a].total) - (bySubject[b].correct / bySubject[b].total);
@@ -218,8 +222,40 @@
           var cls = 'opt' + (oi === q.answer ? ' correct' : (oi === answers[i] ? ' wrong' : ''));
           return '<div class="' + cls + '"><span class="letter">' + LETTERS[oi] + '</span><span>' + window.esc(o) + '</span></div>';
         }).join('') + '</div>' +
-        '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
+        '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div>' +
+        (q.source && q.source !== 'practice'
+          ? '<button type="button" class="btn small bridge-btn" data-bridge="' + window.esc(q.id) + '">इसी concept पर 5 hard practice सवाल हल करो →</button>'
+          : '') + '</div>';
     }).join('');
+
+
+    var negHtml = '';
+    if (window.Coach && window.Coach.negativeAnalysis) {
+      var na = window.Coach.negativeAnalysis(questions, answers, perQ, test.negative || 0);
+      var lossRows = Object.keys(na.bySubject).filter(function (s) { return na.bySubject[s].wrong > 0; })
+        .sort(function (a, b) { return na.bySubject[b].loss - na.bySubject[a].loss; })
+        .map(function (s) {
+          return '<tr><td>' + window.esc(window.subjectLabel(s)) + '</td><td>' + na.bySubject[s].wrong +
+            '</td><td>−' + na.bySubject[s].loss + '</td></tr>';
+        }).join('');
+      var verdictText = na.tukkaVerdict === 'no-negative'
+        ? 'इस टेस्ट में नेगेटिव मार्किंग नहीं है, इसलिए गलत सवालों से अंक नहीं कटे। फिर भी सटीकता ' + na.accuracy + '% है — असली Anudeshak पेपर में यही आदत महंगी पड़ेगी।'
+        : na.tukkaVerdict === 'clean'
+          ? 'एक भी गलत उत्तर नहीं — नेगेटिव मार्किंग से शून्य नुकसान। यही exam temperament चाहिए।'
+          : na.tukkaVerdict === 'controlled'
+            ? 'तुक्के काबू में हैं, लेकिन ' + na.wrong + ' गलत सवालों ने ' + na.marksLost + ' अंक खाए। संदेह वाले सवाल छोड़ना सीखें तो स्कोर और बढ़ेगा।'
+            : 'तुक्के महंगे पड़े: प्रयास किए सवालों में ' + na.wrongShareOfAttempted + '% गलत हुए। अगर ये ' + na.wrong + ' सवाल छोड़ देते, तो स्कोर ' + na.scoreIfSkippedWrong + ' होता — यानी ' + na.gainIfSkipped + ' अंक ज़्यादा। नियम: 50% से कम पक्का हो तो Anudeshak में सवाल छोड़ें।';
+      negHtml = '<div class="panel neg-panel' + (na.wrong === 0 ? ' clean' : '') + '" style="margin-bottom:20px">' +
+        '<h3>Smart Negative Marking Analyzer</h3>' +
+        '<div class="neg-grid">' +
+        '<div class="stat"><b>−' + na.marksLost + '</b><span>गलत सवालों से कटे अंक</span></div>' +
+        '<div class="stat"><b>' + na.scoreIfSkippedWrong + '</b><span>गलत सवाल छोड़ देते तो स्कोर</span></div>' +
+        '<div class="stat"><b>' + na.wrong + ' गलत / ' + na.skipped + ' छोड़े</b><span>तुक्का बनाम संयम</span></div>' +
+        '<div class="stat"><b>' + na.accuracy + '%</b><span>प्रयास किए सवालों की सटीकता</span></div>' +
+        '</div><p>' + verdictText + '</p>' +
+        (lossRows ? '<table class="analysis"><tr><th>विषय</th><th>गलत</th><th>कटे अंक</th></tr>' + lossRows + '</table>' : '') +
+        '</div>';
+    }
 
     app.innerHTML =
       '<div class="score-hero"><div>' + (auto ? 'समय समाप्त — टेस्ट जमा हो गया' : 'टेस्ट पूर्ण') + '</div>' +
@@ -237,10 +273,21 @@
       '<a class="btn" href="test.html?id=' + encodeURIComponent(test.id) + '">यह टेस्ट फिर दें</a>' +
       '<a class="btn ghost" href="tests.html">और टेस्ट देखें</a>' +
       '<a class="btn ghost" href="progress.html">मेरी प्रगति</a>' +
-      '<a class="btn ghost" href="coach.html">चयन कोच</a></div>' +
+      '<a class="btn ghost" href="coach.html">चयन कोच</a>' +
+      '<a class="btn ghost" href="progress.html#notebook">गलती रजिस्टर</a></div>' + negHtml +
       '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का टॉपिक टेस्ट दें।</p>' +
       '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>' +
       '<h2 class="sec">सभी प्रश्नों के हल</h2>' + solutions;
+    Array.prototype.forEach.call(app.querySelectorAll('[data-bridge]'), function (b) {
+      b.addEventListener('click', function () {
+        var pyq = window.BANK_BY_ID[b.getAttribute('data-bridge')];
+        if (!pyq || !window.Coach) return;
+        var qs = window.Coach.bridgeQuestions(window.BANK, pyq, 5);
+        if (!qs.length) return;
+        window.launchCoachTest('bridge', 'PYQ Concept Drill — ' + window.subjectLabel(pyq.subject),
+          qs, 5, 0.3333, 'PYQ के concept पर 5 hard practice सवाल (ये PYQ नहीं, अभ्यास प्रश्न हैं)। नेगेटिव मार्किंग −1/3।');
+      });
+    });
     window.scrollTo(0, 0);
   }
 

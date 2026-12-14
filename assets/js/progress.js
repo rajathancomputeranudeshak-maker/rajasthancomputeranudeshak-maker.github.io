@@ -3,9 +3,50 @@
   var app = document.getElementById('progress-app');
   var attempts = window.Store.attempts();
   var wrong = window.Store.wrongIds().filter(function (id) { return window.BANK_BY_ID[id]; });
+  var skippedIds = (window.Store.skippedIds ? window.Store.skippedIds() : []).filter(function (id) { return window.BANK_BY_ID[id]; });
+  var queue = window.Coach ? window.Coach.revisionQueue() : {};
+  var notebook = window.Coach
+    ? window.Coach.errorNotebook(wrong, skippedIds, queue, window.BANK_BY_ID)
+    : { entries: [], bySubject: {}, wrongCount: wrong.length, skippedCount: skippedIds.length, dueCount: 0 };
 
-  if (!attempts.length && !wrong.length) {
-    app.innerHTML = '<div class="empty"><h3>अभी कोई टेस्ट नहीं दिया है</h3>' +
+  if (!attempts.length && !wrong.length && !skippedIds.length) {
+  
+  /* --- Auto Error Notebook (गलती रजिस्टर) --- */
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  function nbEntryHtml(e) {
+    var q = e.q;
+    var status = e.dueToday ? '<span class="verdict no">आज रिवीजन due</span>'
+      : e.due ? '<span class="verdict skip">रिवीजन: ' + e.due + ' (stage ' + ((e.stage || 0) + 1) + '/5)</span>'
+      : '<span class="verdict skip">रिवीजन कतार में नहीं</span>';
+    return '<div class="nb-entry" data-subject="' + q.subject + '">' +
+      '<div class="qnum">' + window.esc(window.subjectLabel(q.subject)) + ' • ' +
+      (e.kind === 'wrong' ? '<span class="verdict no">गलत हुआ था</span>' : '<span class="verdict skip">छोड़ा था</span>') +
+      ' ' + status +
+      (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
+      '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' +
+      '<p><b>सही उत्तर: ' + LETTERS[q.answer] + '. ' + window.esc(q.options[q.answer]) + '</b></p>' +
+      '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
+  }
+  var nbHtml = '<h2 class="sec" id="notebook">गलती रजिस्टर (Auto Error Notebook)</h2>' +
+    '<p class="sub">आपके हर गलत और छोड़े हुए सवाल का personal register — सही उत्तर, व्याख्या और spaced revision (1, 3, 7, 21, 45 दिन) की स्थिति के साथ। सही करते जाने पर सवाल रजिस्टर से हटते जाएँगे।</p>';
+  if (!notebook.entries.length) {
+    nbHtml += '<div class="empty"><h3>रजिस्टर खाली है</h3><p>टेस्ट दें — गलत/छोड़े सवाल अपने आप यहाँ जुड़ जाएँगे।</p></div>';
+  } else {
+    nbHtml += '<div class="stat-grid">' +
+      '<div class="stat"><b>' + notebook.wrongCount + '</b><span>गलत सवाल</span></div>' +
+      '<div class="stat"><b>' + notebook.skippedCount + '</b><span>छोड़े सवाल</span></div>' +
+      '<div class="stat"><b>' + notebook.dueCount + '</b><span>आज रिवीजन due</span></div></div>' +
+      '<div class="filters no-print"><div class="filter-row"><span class="flabel">विषय</span>' +
+      '<select class="sel" id="nb-filter"><option value="">सभी विषय (' + notebook.entries.length + ')</option>' +
+      Object.keys(notebook.bySubject).sort().map(function (s) {
+        return '<option value="' + s + '">' + window.esc(window.subjectLabel(s)) + ' (' + notebook.bySubject[s] + ')</option>';
+      }).join('') + '</select>' +
+      '<button class="btn small" id="nb-print" type="button">🖨 Print / PDF</button>' +
+      (wrong.length ? '<a class="btn saffron small" href="test.html?id=wrong-retry">गलत सवालों का अभ्यास (' + wrong.length + ')</a>' : '') +
+      '</div></div><div id="nb-list">' + notebook.entries.map(nbEntryHtml).join('') + '</div>';
+  }
+
+  app.innerHTML = '<div class="empty"><h3>अभी कोई टेस्ट नहीं दिया है</h3>' +
       '<p>पहला टॉपिक टेस्ट दें — स्कोर, कमज़ोर विषय और गलत प्रश्न यहाँ दिखने लगेंगे।</p>' +
       '<p><a class="btn" href="tests.html">टेस्ट शुरू करें</a></p></div>';
     return;
@@ -37,6 +78,42 @@
       '<td>' + a.score + '/' + a.maxScore + '</td><td>' + a.percent + '%</td><td>' + a.accuracy + '%</td></tr>';
   }).join('');
 
+
+  /* --- Auto Error Notebook (गलती रजिस्टर) --- */
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  function nbEntryHtml(e) {
+    var q = e.q;
+    var status = e.dueToday ? '<span class="verdict no">आज रिवीजन due</span>'
+      : e.due ? '<span class="verdict skip">रिवीजन: ' + e.due + ' (stage ' + ((e.stage || 0) + 1) + '/5)</span>'
+      : '<span class="verdict skip">रिवीजन कतार में नहीं</span>';
+    return '<div class="nb-entry" data-subject="' + q.subject + '">' +
+      '<div class="qnum">' + window.esc(window.subjectLabel(q.subject)) + ' • ' +
+      (e.kind === 'wrong' ? '<span class="verdict no">गलत हुआ था</span>' : '<span class="verdict skip">छोड़ा था</span>') +
+      ' ' + status +
+      (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
+      '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' +
+      '<p><b>सही उत्तर: ' + LETTERS[q.answer] + '. ' + window.esc(q.options[q.answer]) + '</b></p>' +
+      '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
+  }
+  var nbHtml = '<h2 class="sec" id="notebook">गलती रजिस्टर (Auto Error Notebook)</h2>' +
+    '<p class="sub">आपके हर गलत और छोड़े हुए सवाल का personal register — सही उत्तर, व्याख्या और spaced revision (1, 3, 7, 21, 45 दिन) की स्थिति के साथ। सही करते जाने पर सवाल रजिस्टर से हटते जाएँगे।</p>';
+  if (!notebook.entries.length) {
+    nbHtml += '<div class="empty"><h3>रजिस्टर खाली है</h3><p>टेस्ट दें — गलत/छोड़े सवाल अपने आप यहाँ जुड़ जाएँगे।</p></div>';
+  } else {
+    nbHtml += '<div class="stat-grid">' +
+      '<div class="stat"><b>' + notebook.wrongCount + '</b><span>गलत सवाल</span></div>' +
+      '<div class="stat"><b>' + notebook.skippedCount + '</b><span>छोड़े सवाल</span></div>' +
+      '<div class="stat"><b>' + notebook.dueCount + '</b><span>आज रिवीजन due</span></div></div>' +
+      '<div class="filters no-print"><div class="filter-row"><span class="flabel">विषय</span>' +
+      '<select class="sel" id="nb-filter"><option value="">सभी विषय (' + notebook.entries.length + ')</option>' +
+      Object.keys(notebook.bySubject).sort().map(function (s) {
+        return '<option value="' + s + '">' + window.esc(window.subjectLabel(s)) + ' (' + notebook.bySubject[s] + ')</option>';
+      }).join('') + '</select>' +
+      '<button class="btn small" id="nb-print" type="button">🖨 Print / PDF</button>' +
+      (wrong.length ? '<a class="btn saffron small" href="test.html?id=wrong-retry">गलत सवालों का अभ्यास (' + wrong.length + ')</a>' : '') +
+      '</div></div><div id="nb-list">' + notebook.entries.map(nbEntryHtml).join('') + '</div>';
+  }
+
   app.innerHTML =
     '<div class="stat-grid">' +
     '<div class="stat"><b>' + attempts.length + '</b><span>कुल प्रयास</span></div>' +
@@ -53,8 +130,17 @@
     (weakRows ? '<h2 class="sec">विषय-वार प्रदर्शन</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर।</p>' +
       '<table class="analysis"><tr><th>विषय</th><th>सही</th><th></th><th>%</th><th></th></tr>' + weakRows + '</table>' : '') +
     (history ? '<h2 class="sec">हाल के प्रयास</h2>' +
-      '<table class="analysis"><tr><th>तारीख़</th><th>टेस्ट</th><th>स्कोर</th><th>%</th><th>सटीकता</th></tr>' + history + '</table>' : '');
+      '<table class="analysis"><tr><th>तारीख़</th><th>टेस्ट</th><th>स्कोर</th><th>%</th><th>सटीकता</th></tr>' + history + '</table>' : '') + nbHtml;
 
+  var nbFilter = document.getElementById('nb-filter');
+  if (nbFilter) nbFilter.addEventListener('change', function () {
+    var v = nbFilter.value;
+    Array.prototype.forEach.call(document.querySelectorAll('.nb-entry'), function (el) {
+      el.style.display = (!v || el.getAttribute('data-subject') === v) ? '' : 'none';
+    });
+  });
+  var nbPrint = document.getElementById('nb-print');
+  if (nbPrint) nbPrint.addEventListener('click', function () { window.print(); });
   var clearBtn = document.getElementById('clear-wrong');
   if (clearBtn) clearBtn.addEventListener('click', function () {
     if (confirm('गलत प्रश्नों की नोटबुक साफ़ कर दें?')) { window.Store.clearWrong(); location.reload(); }
