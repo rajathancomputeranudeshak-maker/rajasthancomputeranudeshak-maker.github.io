@@ -1,0 +1,408 @@
+/* Selection Coach page UI */
+(function () {
+  'use strict';
+  var app = document.getElementById('coach-app');
+  var Coach = window.Coach;
+  var today = Coach.dateKey();
+  var profile = Coach.profile();
+  var attempts = window.Store.attempts();
+  var track = profile ? profile.track : 'both';
+  var weights = Coach.subjectWeights(window.BANK, track);
+  var stats = Coach.subjectStats(attempts);
+  var prio = Coach.priorityList(weights, stats);
+  var ready = Coach.readiness(window.BANK, track, attempts, Coach.revisionQueue(), Coach.revisionDone());
+  var due = Coach.dueCount();
+  var diag = Coach.diagnostic();
+  var TRACK_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', both: 'दोनों भर्तियाँ' };
+
+  function launchDynamic(kind, title, questions, minutes, negative) {
+    var test = {
+      id: 'coach-' + kind, title: title, type: 'coach', exam: track, subject: null,
+      paper: 'चयन कोच', qids: questions.map(function (q) { return q.id; }),
+      marks: questions.length, minutes: minutes, negative: negative, perQ: 1,
+      coachKind: kind,
+      note: kind === 'diagnostic'
+        ? '50 प्रश्न, PYQ भार के हिसाब से सभी विषयों से। ईमानदारी से दें — यही आपका स्तर तय करेगा।'
+        : kind === 'revision'
+          ? 'आपके गलत हुए प्रश्न, स्पेस्ड रिवीजन के नियम से। सही करने पर अंतराल बढ़ेगा।'
+          : 'आपके कमज़ोर और भारी विषयों से बना व्यक्तिगत टेस्ट।'
+    };
+    try { sessionStorage.setItem('ssca_dynamic_test', JSON.stringify(test)); } catch (e) {}
+    location.href = 'test.html?id=coach-' + kind;
+  }
+  function negForTrack() { return track === 'suchna' ? 0 : 0.3333; }
+
+  /* ---------- Hero stats ---------- */
+  var day = profile ? Coach.planDay(profile, today) : 0;
+  document.getElementById('coach-hero-stats').innerHTML =
+    '<div class="hero-stats">' +
+    '<div class="hstat"><b>' + ready.total + '/100</b><span>Readiness Score</span></div>' +
+    '<div class="hstat"><b>' + ready.level + '</b><span>वर्तमान स्तर</span></div>' +
+    (profile ? '<div class="hstat"><b>दिन ' + day + '/180</b><span>' + Coach.phaseForDay(day).name + '</span></div>' : '') +
+    '<div class="hstat"><b>' + due + '</b><span>रिवीजन due प्रश्न</span></div>' +
+    '</div>';
+
+  /* ---------- Sections ---------- */
+  var html = '';
+
+  /* Setup + Diagnostic */
+  html += '<h2 class="sec">1. आपकी तैयारी की सेटिंग</h2>' +
+    '<div class="panel"><div class="coach-form">' +
+    '<label>लक्ष्य भर्ती<select class="sel" id="cf-track">' +
+    ['suchna', 'anudeshak', 'both'].map(function (t) {
+      return '<option value="' + t + '"' + (track === t ? ' selected' : '') + '>' + TRACK_LABEL[t] + '</option>';
+    }).join('') + '</select></label>' +
+    '<label>रोज़ पढ़ाई के घंटे<select class="sel" id="cf-hours">' +
+    [2, 4, 6].map(function (h) {
+      return '<option value="' + h + '"' + (profile && profile.hours === h ? ' selected' : '') + '>' + h + ' घंटे</option>';
+    }).join('') + '</select></label>' +
+    '<label>180 दिन प्लान की शुरुआत<input type="date" class="sel" id="cf-start" value="' +
+    (profile ? profile.startDate : today) + '"></label>' +
+    '<button class="btn" id="cf-save" type="button">सेटिंग सेव करें</button>' +
+    '</div>' +
+    '<hr class="coach-hr">' +
+    (diag
+      ? '<p><b>डायग्नोस्टिक टेस्ट</b> दिया जा चुका है (' + new Date(diag.at).toLocaleDateString('hi-IN') + ')। स्तर फिर जाँचना हो तो दोबारा दें।</p>'
+      : '<p><b>पहला कदम — डायग्नोस्टिक टेस्ट (50 प्रश्न):</b> PYQ भार के हिसाब से सभी विषयों से प्रश्न आएँगे। इससे पता चलेगा कौन-सा विषय कमज़ोर, मध्यम या मज़बूत है, और कोच उसी हिसाब से रोज़ का मिशन बनाएगा।</p>') +
+    '<div class="btn-row"><button class="btn saffron" id="diag-btn" type="button">' +
+    (diag ? 'डायग्नोस्टिक फिर दें' : 'डायग्नोस्टिक टेस्ट शुरू करें (50 प्रश्न)') + '</button></div>' +
+    (diag ? '<div id="diag-map" style="margin-top:16px"></div>' : '') +
+    '</div>';
+
+  /* Readiness */
+  var ringPct = ready.total;
+  html += '<h2 class="sec">2. Exam Readiness Score</h2>' +
+    '<p class="sub">यह स्कोर सिर्फ़ आपके असली डेटा से बनता है — कोई फेक रैंक या percentile नहीं। सूत्र नीचे खुला दिया है।</p>' +
+    '<div class="panel coach-ready">' +
+    '<div class="ring" style="--p:' + ringPct + '"><div class="ring-in"><b>' + ready.total + '</b><span>/ 100</span><small>' + ready.level + '</small></div></div>' +
+    '<div class="ready-parts">' +
+    ready.parts.map(function (p) {
+      return '<div class="ready-part"><div class="ready-head"><b>' + p.label + '</b><span>' +
+        Math.round(p.score) + '/100 • भार ' + p.weight + '%</span></div>' +
+        '<div class="bar"><i style="width:' + Math.min(100, p.score) + '%"></i></div>' +
+        '<small>' + window.esc(p.note) + '</small></div>';
+    }).join('') +
+    '<p class="sub" style="margin-top:10px">स्तर: 0–24 शुरुआत • 25–49 तैयारी • 50–74 मज़बूत • 75–100 Selection Zone। सिलेबस का ' +
+    ready.attemptedShare + '% हिस्सा शुरू, ' + ready.masteredShare + '% पक्का (70%+ सटीकता)।</p>' +
+    '</div></div>';
+
+  /* Mission */
+  var mission = Coach.generateMission({ profile: profile || { track: track, hours: 4, startDate: today }, weights: weights, stats: stats, dueCount: due, today: today });
+  html += '<h2 class="sec">3. आज का मिशन — दिन ' + mission.day + ' (' + mission.phase.name + ')</h2>' +
+    '<p class="sub">' + mission.phase.goal + '। मिशन आपके कमज़ोर + भारी विषयों और due रिवीजन से बना है।</p>' +
+    '<div class="panel"><div id="mission-list"></div></div>';
+
+  /* Adaptive + Revision */
+  html += '<h2 class="sec">4. Personal Adaptive टेस्ट और रिवीजन</h2>' +
+    '<div class="two-col">' +
+    '<div class="panel"><h3>Personal Adaptive टेस्ट</h3>' +
+    '<p>हर बार नया टेस्ट — आपके कमज़ोर और PYQ-भारी विषयों से ज़्यादा प्रश्न, हाल की सटीकता के हिसाब से कठिनाई, और हाल में देखे प्रश्न दोहराए नहीं जाते।</p>' +
+    '<div class="btn-row"><button class="btn saffron" id="adapt-25" type="button">25 प्रश्न का टेस्ट</button>' +
+    '<button class="btn" id="adapt-50" type="button">50 प्रश्न का टेस्ट</button></div></div>' +
+    '<div class="panel"><h3>स्पेस्ड रिवीजन (गलती नोटबुक 2.0)</h3>' +
+    '<p>गलत प्रश्न 1, 3, 7, 21, 45 दिन के अंतराल पर दोहराए जाते हैं। सही करने पर अंतराल बढ़ता है, गलत पर फिर से शुरू।</p>' +
+    '<p><b>' + due + ' प्रश्न</b> आज due हैं • कुल कतार में ' + Object.keys(Coach.revisionQueue()).length +
+    ' • पक्के हुए (graduate) ' + Coach.revisionDone() + '</p>' +
+    '<div class="btn-row"><button class="btn saffron" id="rev-btn" type="button"' + (due ? '' : ' disabled') +
+    '>रिवीजन सेट शुरू करें' + (due ? ' (' + Math.min(due, 50) + ' प्रश्न)' : '') + '</button></div></div>' +
+    '</div>';
+
+  /* Heatmap + 7 day focus */
+  html += '<h2 class="sec">5. विषय हीटमैप और अगले 7 दिन का फोकस</h2>' +
+    '<p class="sub">रंग = आपकी सटीकता (लाल कमज़ोर, हरा मज़बूत), क्रम = PYQ भार। किसी विषय पर क्लिक करके उसके टेस्ट दें।</p>' +
+    '<div class="heat-grid">' +
+    Object.keys(weights).sort(function (a, b) { return weights[b] - weights[a]; }).map(function (s) {
+      var d = stats[s];
+      var pct = d && d.total >= 5 ? Math.round(d.scorePct * 100) : null;
+      var cls = pct === null ? 'heat-none' : pct < 40 ? 'heat-weak' : pct < 70 ? 'heat-mid' : 'heat-strong';
+      return '<a class="heat ' + cls + '" href="tests.html?subject=' + s + '"><b>' + window.esc(window.subjectLabel(s)) + '</b>' +
+        '<span>PYQ भार ' + Math.round(weights[s] * 100) + '%</span>' +
+        '<span>' + (pct === null ? 'अभी शुरू नहीं' : 'सटीकता ' + pct + '% (' + d.total + ' प्रश्न)') + '</span></a>';
+    }).join('') + '</div>' +
+    '<div class="panel" style="margin-top:14px"><h3>अगले 7 दिन इन विषयों पर सबसे ज़्यादा ध्यान दें</h3>' +
+    '<ol class="focus-list">' +
+    prio.slice(0, 7).map(function (p) {
+      return '<li><b>' + window.esc(window.subjectLabel(p.subject)) + '</b> — ' +
+        (p.covered ? 'सटीकता ' + p.scorePct + '%' : 'अभी शुरू नहीं हुआ') +
+        ', PYQ भार ' + Math.round(p.weight * 100) + '% ' +
+        '<a href="tests.html?subject=' + p.subject + '">टेस्ट दें</a>' +
+        (window.NOTES && window.NOTES[p.subject] ? ' • <a href="#notes" data-note="' + p.subject + '" class="note-jump">नोट्स पढ़ें</a>' : '') +
+        '</li>';
+    }).join('') + '</ol></div>';
+
+  /* 180 day plan */
+  html += '<h2 class="sec">6. 180 दिन का प्लान</h2>' +
+    '<div class="plan-bar"><i style="width:' + Math.round(100 * (profile ? day : 0) / 180) + '%"></i></div>' +
+    '<div class="phase-grid">' +
+    Coach.PHASES.map(function (ph) {
+      var active = profile && day >= ph.from && day <= ph.to;
+      return '<div class="panel phase' + (active ? ' active' : '') + '"><b>दिन ' + ph.from + '–' + ph.to + '</b>' +
+        '<h3>' + ph.name + '</h3><p>' + ph.goal + '</p>' +
+        (active ? '<span class="tag pyq">आप यहाँ हैं — दिन ' + day + '</span>' : '') + '</div>';
+    }).join('') + '</div>' +
+    '<div class="panel" style="margin-top:14px"><h3>आने वाले 7 दिन</h3><div id="next7"></div>' +
+    '<p class="sub">हर 7वें दिन साप्ताहिक मॉक, हर 30वें दिन मासिक फुल मॉक मिशन में अपने आप जुड़ता है।</p></div>';
+
+  /* Notes */
+  html += '<h2 class="sec" id="notes">7. टॉपिक नोट्स (भारी विषय पहले)</h2>' +
+    '<p class="sub">छोटे, परीक्षा-बिंदु नोट्स — पहले पढ़ें, फिर उसी विषय का टेस्ट दें।</p>' +
+    '<div class="filters"><div class="filter-row" id="note-chips"></div></div>' +
+    '<div class="panel" id="note-view"></div>';
+
+  /* Typing */
+  var typingHist = Coach.typingHistory();
+  var bestWpm = typingHist.reduce(function (a, t) { return Math.max(a, t.wpm || 0); }, 0);
+  html += '<h2 class="sec" id="typing">8. टाइपिंग अभ्यास (सूचना सहायक qualifying)</h2>' +
+    '<p class="sub">लक्ष्य: हिंदी + English दोनों में <b>20 WPM</b>। हिंदी के लिए Unicode (InScript/मोबाइल हिंदी कीबोर्ड) से टाइप करें।' +
+    (bestWpm ? ' आपका सर्वश्रेष्ठ: <b>' + bestWpm + ' WPM</b>।' : '') + '</p>' +
+    '<div class="panel">' +
+    '<div class="coach-form">' +
+    '<label>भाषा<select class="sel" id="ty-lang"><option value="en">English</option><option value="hi">हिंदी</option></select></label>' +
+    '<label>समय<select class="sel" id="ty-min"><option value="1">1 मिनट</option><option value="2">2 मिनट</option><option value="5">5 मिनट</option></select></label>' +
+    '<button class="btn saffron" id="ty-start" type="button">टाइपिंग शुरू करें</button>' +
+    '<span class="timer" id="ty-timer" hidden>--:--</span>' +
+    '<span id="ty-live" style="font-weight:700"></span></div>' +
+    '<div class="typing-passage" id="ty-passage">शुरू करने के लिए ऊपर बटन दबाएँ। पैसेज यहाँ आएगा, नीचे बॉक्स में टाइप करें।</div>' +
+    '<textarea id="ty-input" class="typing-input" rows="4" placeholder="यहाँ टाइप करें…" disabled></textarea>' +
+    '<div id="ty-result" style="margin-top:12px"></div>' +
+    (typingHist.length ? '<h3>हाल के प्रयास</h3><table class="analysis"><tr><th>तारीख़</th><th>भाषा</th><th>WPM</th><th>सटीकता</th></tr>' +
+      typingHist.slice().reverse().slice(0, 8).map(function (t) {
+        return '<tr><td>' + new Date(t.at).toLocaleDateString('hi-IN') + '</td><td>' + (t.lang === 'hi' ? 'हिंदी' : 'English') +
+          '</td><td>' + t.wpm + '</td><td>' + t.accuracy + '%</td></tr>';
+      }).join('') + '</table>' : '') +
+    '</div>';
+
+  app.innerHTML = html;
+
+  /* ---------- Diagnostic level map ---------- */
+  if (diag) {
+    var dstats = Coach.subjectStats([{ bySubject: diag.bySubject }]);
+    document.getElementById('diag-map').innerHTML =
+      '<h3>डायग्नोस्टिक स्तर मानचित्र</h3><div class="heat-grid">' +
+      Object.keys(weights).sort(function (a, b) { return weights[b] - weights[a]; }).map(function (s) {
+        var d = dstats[s];
+        if (!d) return '';
+        var pct = Math.round(d.scorePct * 100);
+        var cls = pct < 40 ? 'heat-weak' : pct < 70 ? 'heat-mid' : 'heat-strong';
+        var lvl = pct < 40 ? 'कमज़ोर' : pct < 70 ? 'मध्यम' : 'मज़बूत';
+        return '<div class="heat ' + cls + '"><b>' + window.esc(window.subjectLabel(s)) + '</b>' +
+          '<span>' + lvl + ' • ' + d.correct + '/' + d.total + ' सही</span></div>';
+      }).join('') + '</div>';
+  }
+
+  /* ---------- Mission rendering + auto-complete ---------- */
+  var mState = Coach.missionState();
+  if (mState.date !== today) mState = { date: today, done: {} };
+  function attemptedToday(pred) {
+    return attempts.some(function (a) { return Coach.dateKey(a.at) === today && pred(a); });
+  }
+  function missionDone(item) {
+    if (mState.done[item.id]) return true;
+    if (item.kind === 'adaptive') return attemptedToday(function (a) { return a.testId === 'coach-adaptive'; });
+    if (item.kind === 'revision') return attemptedToday(function (a) { return a.testId === 'coach-revision' || a.testId === 'wrong-retry'; });
+    if (item.kind === 'typing') return Coach.typingHistory().some(function (t) { return Coach.dateKey(t.at) === today; });
+    if (item.kind === 'mock') return attemptedToday(function (a) {
+      var t = (window.TESTS || []).filter(function (x) { return x.id === a.testId; })[0];
+      return t && t.type === 'mock';
+    });
+    if (item.kind === 'study') return attemptedToday(function (a) {
+      return a.bySubject && a.bySubject[item.subject] && a.bySubject[item.subject].total >= 10;
+    });
+    return false;
+  }
+  function missionAction(item) {
+    if (item.kind === 'study') {
+      var note = window.NOTES && window.NOTES[item.subject];
+      return (note ? '<a class="btn small ghost note-jump" href="#notes" data-note="' + item.subject + '">नोट्स</a> ' : '') +
+        '<a class="btn small" href="tests.html?subject=' + item.subject + '">टॉपिक टेस्ट</a>';
+    }
+    if (item.kind === 'adaptive') return '<button class="btn small saffron" data-act="adaptive" data-n="' + item.n + '" type="button">शुरू करें</button>';
+    if (item.kind === 'revision') return '<button class="btn small saffron" data-act="revision" type="button">शुरू करें</button>';
+    if (item.kind === 'typing') return '<a class="btn small" href="#typing">टाइपिंग करें</a>';
+    if (item.kind === 'mock') return '<a class="btn small saffron" href="tests.html?type=mock">मॉक चुनें</a>';
+    return '';
+  }
+  function renderMission() {
+    var doneCount = 0;
+    var rows = mission.items.map(function (item) {
+      var done = missionDone(item);
+      if (done) doneCount++;
+      var title = item.kind === 'study'
+        ? item.title + ': ' + window.subjectLabel(item.subject)
+        : item.title;
+      return '<div class="mission-item' + (done ? ' done' : '') + '">' +
+        '<label class="mission-check"><input type="checkbox" data-mid="' + item.id + '"' + (done ? ' checked' : '') + '>' +
+        '<span><b>' + window.esc(title) + '</b><br><small>' + window.esc(item.detail) + ' • ' + window.esc(item.reason) + '</small></span></label>' +
+        '<span class="mission-act">' + missionAction(item) + '</span></div>';
+    }).join('');
+    document.getElementById('mission-list').innerHTML =
+      '<p><b>आज का मिशन: ' + doneCount + '/' + mission.items.length + ' पूर्ण</b></p>' + rows +
+      '<p class="sub" style="margin-top:10px">टेस्ट/टाइपिंग पूरे होते ही मिशन अपने आप टिक हो जाता है; पढ़ाई ब्लॉक खुद टिक करें।</p>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mid]'), function (cb) {
+      cb.addEventListener('change', function () {
+        mState.done[cb.getAttribute('data-mid')] = cb.checked;
+        Coach.saveMissionState(mState);
+        renderMission();
+      });
+    });
+    bindActions();
+  }
+
+  /* ---------- Next 7 days ---------- */
+  (function () {
+    var prof = profile || { track: track, hours: 4, startDate: today };
+    var rows = '';
+    for (var i = 0; i < 7; i++) {
+      var dKey = Coach.addDays(today, i);
+      var m = Coach.generateMission({ profile: prof, weights: weights, stats: stats, dueCount: i === 0 ? due : 0, today: dKey });
+      var studies = m.items.filter(function (x) { return x.kind === 'study'; })
+        .map(function (x) { return window.subjectLabel(x.subject); }).join(' + ');
+      var extra = m.items.filter(function (x) { return x.kind === 'mock'; }).length ? ' • <b>मॉक टेस्ट</b>' : '';
+      rows += '<tr><td>' + (i === 0 ? 'आज' : dKey) + '<br><small>दिन ' + m.day + '</small></td><td>' +
+        window.esc(studies) + extra + '</td><td>' + m.phase.name + '</td></tr>';
+    }
+    document.getElementById('next7').innerHTML =
+      '<table class="analysis"><tr><th>दिन</th><th>पढ़ाई फोकस</th><th>चरण</th></tr>' + rows + '</table>';
+  })();
+
+  /* ---------- Notes ---------- */
+  var noteSubjects = Object.keys(window.NOTES || {});
+  var currentNote = noteSubjects[0];
+  function renderNotes() {
+    document.getElementById('note-chips').innerHTML = noteSubjects.map(function (s) {
+      return '<button type="button" class="chip' + (s === currentNote ? ' on' : '') + '" data-note-chip="' + s + '">' +
+        window.esc(window.subjectLabel(s)) + '</button>';
+    }).join('');
+    var note = window.NOTES[currentNote];
+    var pyqSet = (window.TESTS || []).filter(function (t) { return t.id.indexOf('pyq-topic-' + currentNote) === 0; })[0];
+    document.getElementById('note-view').innerHTML =
+      '<h3>' + window.esc(note.title) + '</h3>' +
+      note.sections.map(function (sec) {
+        return '<h4 class="note-h">' + window.esc(sec.h) + '</h4><ul class="note-points">' +
+          sec.points.map(function (p) { return '<li>' + window.esc(p) + '</li>'; }).join('') + '</ul>';
+      }).join('') +
+      '<div class="btn-row" style="margin-top:14px"><a class="btn" href="tests.html?subject=' + currentNote + '">इस विषय के टेस्ट दें</a>' +
+      (pyqSet ? '<a class="btn ghost" href="test.html?id=' + encodeURIComponent(pyqSet.id) + '">PYQ सेट दें</a>' : '') + '</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-note-chip]'), function (b) {
+      b.addEventListener('click', function () { currentNote = b.getAttribute('data-note-chip'); renderNotes(); });
+    });
+  }
+  renderNotes();
+  function bindNoteJumps() {
+    Array.prototype.forEach.call(document.querySelectorAll('.note-jump'), function (a) {
+      a.addEventListener('click', function () {
+        currentNote = a.getAttribute('data-note');
+        renderNotes();
+      });
+    });
+  }
+
+  /* ---------- Actions ---------- */
+  function startAdaptive(n) {
+    var qs = Coach.adaptiveQuestions(window.BANK, track, attempts, Coach.seen(), n,
+      'adaptive:' + today + ':' + attempts.length, Date.now());
+    launchDynamic('adaptive', 'Personal Adaptive टेस्ट (' + n + ' प्रश्न)', qs, n, negForTrack());
+  }
+  function startRevision() {
+    var ids = Coach.dueIds(50);
+    var qs = ids.map(function (id) { return window.BANK_BY_ID[id]; }).filter(Boolean);
+    if (!qs.length) return;
+    launchDynamic('revision', 'स्पेस्ड रिवीजन सेट', qs, qs.length, 0);
+  }
+  function bindActions() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-act]'), function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('data-act') === 'adaptive') startAdaptive(parseInt(b.getAttribute('data-n'), 10) || 25);
+        if (b.getAttribute('data-act') === 'revision') startRevision();
+      });
+    });
+    bindNoteJumps();
+  }
+  renderMission();
+  bindActions();
+
+  document.getElementById('diag-btn').addEventListener('click', function () {
+    var qs = Coach.diagnosticQuestions(window.BANK, track, 50, 'diagnostic:' + today + ':' + attempts.length);
+    launchDynamic('diagnostic', 'डायग्नोस्टिक टेस्ट — आपका स्तर जानें', qs, 50, negForTrack());
+  });
+  document.getElementById('adapt-25').addEventListener('click', function () { startAdaptive(25); });
+  document.getElementById('adapt-50').addEventListener('click', function () { startAdaptive(50); });
+  var revBtn = document.getElementById('rev-btn');
+  if (revBtn) revBtn.addEventListener('click', startRevision);
+  document.getElementById('cf-save').addEventListener('click', function () {
+    Coach.saveProfile({
+      track: document.getElementById('cf-track').value,
+      hours: parseInt(document.getElementById('cf-hours').value, 10),
+      startDate: document.getElementById('cf-start').value || today
+    });
+    location.reload();
+  });
+
+  /* ---------- Typing module ---------- */
+  var PASSAGES = {
+    en: [
+      'The Rajasthan Public Service Commission conducts examinations for various posts in the state government. Candidates must prepare systematically, revise regularly and practice previous year questions to understand the pattern of the examination and improve speed and accuracy.',
+      'A computer is an electronic device that accepts data, processes it according to instructions and produces useful information. Understanding fundamentals, operating systems, networks and databases is essential for every aspirant of computer instructor and informatics assistant examinations.',
+      'Regular practice is the key to success in typing tests. Keep your eyes on the passage, maintain correct posture and focus on accuracy first. Speed will increase gradually with daily practice of Hindi and English typing for at least twenty minutes.'
+    ],
+    hi: [
+      'राजस्थान लोक सेवा आयोग राज्य सरकार के विभिन्न पदों के लिए परीक्षाएँ आयोजित करता है। अभ्यर्थियों को व्यवस्थित तैयारी करनी चाहिए, नियमित दोहराव करना चाहिए और पिछले वर्षों के प्रश्नों का अभ्यास करके परीक्षा का पैटर्न समझना चाहिए।',
+      'कंप्यूटर एक इलेक्ट्रॉनिक उपकरण है जो डेटा स्वीकार करता है, निर्देशों के अनुसार उसका प्रसंस्करण करता है और उपयोगी सूचना देता है। कंप्यूटर अनुदेशक और सूचना सहायक परीक्षा के हर अभ्यर्थी के लिए मूलभूत जानकारी आवश्यक है।',
+      'टाइपिंग परीक्षा में सफलता की कुंजी नियमित अभ्यास है। आँखें पैसेज पर रखें, सही मुद्रा बनाएँ और पहले सटीकता पर ध्यान दें। हिंदी और अंग्रेज़ी टाइपिंग के रोज़ के अभ्यास से गति धीरे-धीरे बढ़ती जाएगी।'
+    ]
+  };
+  var ty = null;
+  function tyStats() {
+    if (!ty) return { wpm: 0, acc: 100, correct: 0 };
+    var typed = document.getElementById('ty-input').value;
+    var correct = 0;
+    for (var i = 0; i < typed.length && i < ty.passage.length; i++) {
+      if (typed[i] === ty.passage[i]) correct++;
+    }
+    var mins = Math.max(1, (Date.now() - ty.startedAt) / 1000) / 60;
+    return {
+      wpm: Math.round((correct / 5) / mins),
+      acc: typed.length ? Math.round(100 * correct / typed.length) : 100,
+      correct: correct, typed: typed.length
+    };
+  }
+  document.getElementById('ty-start').addEventListener('click', function () {
+    var lang = document.getElementById('ty-lang').value;
+    var mins = parseInt(document.getElementById('ty-min').value, 10);
+    var list = PASSAGES[lang];
+    var passage = list[Math.floor(Math.random() * list.length)];
+    while (passage.length < 900) passage += ' ' + list[Math.floor(Math.random() * list.length)];
+    ty = { lang: lang, mins: mins, passage: passage, startedAt: Date.now(), timer: null };
+    document.getElementById('ty-passage').textContent = passage;
+    var input = document.getElementById('ty-input');
+    input.value = ''; input.disabled = false; input.focus();
+    document.getElementById('ty-result').innerHTML = '';
+    var timerEl = document.getElementById('ty-timer');
+    timerEl.hidden = false;
+    clearInterval(ty.timer);
+    ty.timer = setInterval(function () {
+      var remain = mins * 60 - Math.floor((Date.now() - ty.startedAt) / 1000);
+      timerEl.textContent = window.fmtTime(remain);
+      var s = tyStats();
+      document.getElementById('ty-live').textContent = s.wpm + ' WPM • सटीकता ' + s.acc + '%';
+      if (remain <= 0) finishTyping();
+    }, 500);
+  });
+  document.getElementById('ty-input').addEventListener('paste', function (e) { e.preventDefault(); });
+  function finishTyping() {
+    if (!ty) return;
+    clearInterval(ty.timer);
+    var s = tyStats();
+    var rec = { at: Date.now(), lang: ty.lang, wpm: s.wpm, accuracy: s.acc, minutes: ty.mins };
+    Coach.addTyping(rec);
+    document.getElementById('ty-input').disabled = true;
+    document.getElementById('ty-timer').hidden = true;
+    document.getElementById('ty-live').textContent = '';
+    document.getElementById('ty-result').innerHTML =
+      '<div class="note"><b>परिणाम: ' + s.wpm + ' WPM, सटीकता ' + s.acc + '%</b> — लक्ष्य 20 WPM ' +
+      (s.wpm >= 20 ? 'पूरा हुआ! इसी गति को बनाए रखें।' : 'से ' + (20 - s.wpm) + ' WPM पीछे हैं। रोज़ अभ्यास से गति बढ़ेगी।') +
+      ' <a href="coach.html">कोच पर वापस</a></div>';
+    ty = null;
+    renderMission();
+  }
+})();

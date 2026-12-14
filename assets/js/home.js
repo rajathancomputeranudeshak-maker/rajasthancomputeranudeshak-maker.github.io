@@ -35,4 +35,29 @@
   }
   pyqHtml += '<p style="margin-top:14px"><a class="btn ghost" href="pyq.html">सभी PYQ पेपर देखें →</a></p>';
   document.getElementById('pyq-highlight').innerHTML = pyqHtml;
+
+  /* Selection Coach banner */
+  var banner = document.getElementById('coach-banner');
+  if (banner && window.Coach) {
+    var prof = window.Coach.profile();
+    var diag = window.Coach.diagnostic();
+    if (prof || diag) {
+      var track = prof ? prof.track : 'both';
+      var ready = window.Coach.readiness(window.BANK, track, window.Store.attempts(),
+        window.Coach.revisionQueue(), window.Coach.revisionDone());
+      var due = window.Coach.dueCount();
+      var day = prof ? window.Coach.planDay(prof, window.Coach.dateKey()) : 1;
+      banner.innerHTML = '<div class="coach-banner"><div class="ring small" style="--p:' + ready.total + '">' +
+        '<div class="ring-in"><b>' + ready.total + '</b><span>/100</span></div></div>' +
+        '<div class="coach-banner-txt"><h3>चयन कोच — ' + ready.level + '</h3>' +
+        '<p>180 दिन प्लान का दिन ' + day + ' • आज का मिशन तैयार है' +
+        (due ? ' • <b>' + due + ' प्रश्न रिवीजन due</b>' : ' • रिवीजन बाकी नहीं') + '</p></div>' +
+        '<a class="btn saffron" href="coach.html">आज का मिशन देखें</a></div>';
+    } else {
+      banner.innerHTML = '<div class="coach-banner"><div class="coach-banner-txt">' +
+        '<h3>चयन कोच — Zero से Selection तक का निजी कोच</h3>' +
+        '<p>50 प्रश्न का डायग्नोस्टिक टेस्ट दें, कोच आपके कमज़ोर विषय पहचानकर रोज़ का मिशन, Adaptive टेस्ट और 180 दिन का प्लान बनाएगा।</p></div>' +
+        '<a class="btn saffron" href="coach.html">Selection Coach शुरू करें</a></div>';
+    }
+  }
 })();

@@ -4,7 +4,10 @@
   var id = new URLSearchParams(location.search).get('id') || '';
   var test = null;
 
-  if (id === 'wrong-retry') {
+  if (id.indexOf('coach-') === 0) {
+    try { test = JSON.parse(sessionStorage.getItem('ssca_dynamic_test') || 'null'); } catch (e) { test = null; }
+    if (test && test.id !== id) test = null;
+  } else if (id === 'wrong-retry') {
     var wrong = window.Store.wrongIds().filter(function (qid) { return window.BANK_BY_ID[qid]; });
     if (wrong.length) {
       test = { id: 'wrong-retry', title: 'गलत प्रश्नों का पुनः अभ्यास', type: 'topic', exam: 'both',
@@ -189,8 +192,12 @@
         accuracy: accuracy, timeTaken: timeTaken, bySubject: bySubject
       });
     }
-    window.Store.addWrong(wrongIds);
-    window.Store.removeWrong(rightIds);
+    if (window.Coach) {
+      window.Coach.recordResult(test, questions, answers);
+    } else {
+      window.Store.addWrong(wrongIds);
+      window.Store.removeWrong(rightIds);
+    }
 
     var rows = Object.keys(bySubject).sort(function (a, b) {
       return (bySubject[a].correct / bySubject[a].total) - (bySubject[b].correct / bySubject[b].total);
@@ -229,7 +236,8 @@
       (wrongIds.length ? '<a class="btn saffron" href="test.html?id=wrong-retry">गलत प्रश्न फिर से अभ्यास करें (' + wrongIds.length + ')</a>' : '') +
       '<a class="btn" href="test.html?id=' + encodeURIComponent(test.id) + '">यह टेस्ट फिर दें</a>' +
       '<a class="btn ghost" href="tests.html">और टेस्ट देखें</a>' +
-      '<a class="btn ghost" href="progress.html">मेरी प्रगति</a></div>' +
+      '<a class="btn ghost" href="progress.html">मेरी प्रगति</a>' +
+      '<a class="btn ghost" href="coach.html">चयन कोच</a></div>' +
       '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का टॉपिक टेस्ट दें।</p>' +
       '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>' +
       '<h2 class="sec">सभी प्रश्नों के हल</h2>' + solutions;

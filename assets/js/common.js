@@ -149,6 +149,7 @@
       '<a class="logo" href="index.html"><span class="logo-mark">टे</span><span><b>सूचना सहायक • कंप्यूटर अनुदेशक</b><span>टेस्ट सीरीज़ — सिर्फ़ दो भर्तियाँ, पूरा सिलेबस</span></span></a>' +
       '</div><nav class="main" aria-label="मुख्य नेविगेशन">' +
       navLink('index.html', 'होम') +
+      navLink('coach.html', 'चयन कोच') +
       navLink('tests.html', 'टेस्ट सीरीज़') +
       navLink('pyq.html', 'PYQ (पिछले पेपर)') +
       navLink('analysis.html', '2022 vs 2026 Analysis') +
@@ -167,7 +168,8 @@
       '<li><a href="tests.html?exam=anudeshak">कंप्यूटर अनुदेशक टेस्ट</a></li>' +
       '<li><a href="tests.html?type=mock">फुल मॉक टेस्ट</a></li>' +
       '<li><a href="pyq.html">PYQ पेपर</a></li>' +
-      '<li><a href="analysis.html">2022 vs 2026 Analysis</a></li></ul></div>' +
+      '<li><a href="analysis.html">2022 vs 2026 Analysis</a></li>' +
+      '<li><a href="coach.html">चयन कोच (Selection Coach)</a></li></ul></div>' +
       '<div><h4>संपर्क</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
@@ -179,7 +181,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=4').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=5').catch(function () {});
     });
   }
 })();

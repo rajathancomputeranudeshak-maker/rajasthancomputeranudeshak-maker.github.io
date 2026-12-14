@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', both: 'दोनों भर्तियाँ' };
-  var TYPE_LABEL = { topic: 'टॉपिक टेस्ट', mock: 'फुल मॉक', pyq: 'PYQ टेस्ट' };
+  var TYPE_LABEL = { topic: 'टॉपिक टेस्ट', mock: 'फुल मॉक', pyq: 'PYQ टेस्ट', coach: 'चयन कोच' };
 
   window.testCard = function (t) {
     var best = window.Store.bestFor(t.id);
