@@ -1,12 +1,12 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v1';
+var CACHE = 'ssca-test-series-v2';
 var PRECACHE = [
-  './', 'index.html', 'tests.html', 'test.html', 'pyq.html', 'syllabus.html', 'progress.html', '404.html',
+  './', 'index.html', 'tests.html', 'test.html', 'pyq.html', 'analysis.html', 'syllabus.html', 'progress.html', '404.html',
   'manifest.webmanifest', 'favicon.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg',
   'assets/css/style.css',
   'assets/js/common.js', 'assets/js/cards.js', 'assets/js/home.js', 'assets/js/tests.js',
-  'assets/js/attempt.js', 'assets/js/pyq.js', 'assets/js/syllabus.js', 'assets/js/progress.js',
+  'assets/js/attempt.js', 'assets/js/pyq.js', 'assets/js/analysis.js', 'assets/js/syllabus.js', 'assets/js/progress.js',
   'data/questions-gk.js', 'data/questions-computer.js', 'data/rajasthan-gk-dates.js',
   'data/pyq.js', 'data/tests.js'
 ];

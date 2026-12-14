@@ -149,6 +149,7 @@
       navLink('index.html', 'होम') +
       navLink('tests.html', 'टेस्ट सीरीज़') +
       navLink('pyq.html', 'PYQ (पिछले पेपर)') +
+      navLink('analysis.html', '2022 vs 2026 Analysis') +
       navLink('syllabus.html', 'सिलेबस') +
       navLink('progress.html', 'मेरी प्रगति') +
       '</nav></div>';
@@ -163,7 +164,8 @@
       '<li><a href="tests.html?exam=suchna">सूचना सहायक टेस्ट</a></li>' +
       '<li><a href="tests.html?exam=anudeshak">कंप्यूटर अनुदेशक टेस्ट</a></li>' +
       '<li><a href="tests.html?type=mock">फुल मॉक टेस्ट</a></li>' +
-      '<li><a href="pyq.html">PYQ पेपर</a></li></ul></div>' +
+      '<li><a href="pyq.html">PYQ पेपर</a></li>' +
+      '<li><a href="analysis.html">2022 vs 2026 Analysis</a></li></ul></div>' +
       '<div><h4>संपर्क</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +

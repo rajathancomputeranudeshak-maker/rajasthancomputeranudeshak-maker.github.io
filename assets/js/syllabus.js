@@ -2,8 +2,11 @@
   'use strict';
   function row(subject, desc) {
     var n = (window.TESTS || []).filter(function (t) { return t.type === 'topic' && t.subject === subject; }).length;
+    var pyq = (window.QUESTIONS_PYQ || []).filter(function (q) { return q.subject === subject; }).length;
+    var bank = (window.BANK || []).filter(function (q) { return q.subject === subject; }).length;
     return '<div class="syl-topic"><span><b>' + window.esc(window.subjectLabel(subject)) + '</b>' +
-      (desc ? '<br><span style="color:var(--muted);font-size:14px">' + window.esc(desc) + '</span>' : '') + '</span>' +
+      (desc ? '<br><span style="color:var(--muted);font-size:14px">' + window.esc(desc) + '</span>' : '') +
+      '<br><span style="color:var(--muted);font-size:13.5px">' + bank + ' प्रश्न बैंक में • ' + pyq + ' असली PYQ</span></span>' +
       (n ? '<a class="btn ghost small" href="tests.html?subject=' + subject + '">' + n + ' टेस्ट</a>' : '') + '</div>';
   }
   document.getElementById('syl-suchna').innerHTML = [
