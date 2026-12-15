@@ -114,6 +114,7 @@
     (window.QUESTIONS_VDO_PYQ || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_NONVERBAL || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_INDIA_GK || []).forEach(function (q) { bank.push(q); });
+    (window.QUESTIONS_LIBRARY_PYQ || []).forEach(function (q) { bank.push(q); });
     dateQuestions().forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
     window.BANK = bank;
@@ -137,7 +138,7 @@
     'data/questions-police.js', 'data/questions-police-pyq.js',
     'data/questions-patwar.js', 'data/questions-patwar-pyq.js',
     'data/questions-vdo.js', 'data/questions-vdo-pyq.js',
-    'data/questions-nonverbal.js', 'data/questions-india-gk.js'
+    'data/questions-nonverbal.js', 'data/questions-india-gk.js', 'data/questions-library-pyq.js'
   ];
   /* qid-prefix -> chunk file, taaki ek test ke liye sirf zaroori chunks load hon */
   var CHUNK_RULES = {};
@@ -180,6 +181,7 @@
     if (/^vdo/.test(id)) return 'data/questions-vdo-pyq.js';
     if (id.indexOf('nv-') === 0) return 'data/questions-nonverbal.js';
     if (id.indexOf('indgk-') === 0) return 'data/questions-india-gk.js';
+    if (/^(cet2024|pyq-fourth|ldc2026|jail2025)-/.test(id)) return 'data/questions-library-pyq.js';
     if (id.indexOf('ca-') === 0) return 'data/questions-current.js';
     if (id.indexOf('date-') === 0) return 'data/rajasthan-gk-dates.js';
     if (id.indexOf('top-w4-') === 0) {
@@ -207,7 +209,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = src + '?v=31';
+      s.src = src + '?v=32';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -254,7 +256,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'data/questions-en.js?v=31';
+      s.src = 'data/questions-en.js?v=32';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -521,7 +523,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=31').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=32').catch(function () {});
     });
   }
 })();

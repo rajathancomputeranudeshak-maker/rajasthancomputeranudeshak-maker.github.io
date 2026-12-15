@@ -10,6 +10,8 @@
 
 ## क्या है
 
+- **PYQ Library Batch B (cache v32)**: RSSB general 7 paper / 808 PYQ (CET Grad+Sr 2024, Fourth Class x2 provisional-key label, LDC 2026 P1+P2, Jail Prahari) — CA छोड़कर, duplicate हटाकर, 5 locked भर्ती से अलग Library section; bank 33,915, PYQ 4,670
+
 - **848 टेस्ट**: 709 टॉपिक टेस्ट (618 + GK Hub 91; 8 महीना-वार करेंट अफेयर्स May–Dec 2026 + 2 Non-Verbal सहित) + 100 फुल मॉक टेस्ट (77 + GK Hub 23; 3 Combined Paper I+II + 5 CA Mixed Mock सहित) + 39 PYQ टेस्ट
 - **Vacancy Lock (cache v28)**: पाँच भर्तियाँ अलग-अलग lock — `vacancy.html?exam=police|patwar|vdo|suchna|anudeshak` पर हर भर्ती का सिलेबस (खंड/विषय-वार), टेस्ट, मॉक, PYQ, नोट्स, विश्लेषण एक जगह। जो विषय भर्ती में नहीं, उसके प्रश्न उसके टेस्ट/मॉक/Coach में नहीं; common विषय साझा, basic-computer/language स्तर भर्ती-विशेष। CA महीना-वार अलग + 5 mixed mock, हर CA प्रश्न पर महीना chip।
 - **31,380 प्रश्नों का बैंक** (28,945 अभ्यास + 2,435 असली PYQ; करेंट अफेयर्स 300 — राजस्थान 185, भारत 115, विश्व 0): राजस्थान GK (इतिहास, भूगोल, कला-संस्कृति, राजनीति, अर्थव्यवस्था), सामान्य विज्ञान, तर्कशक्ति, गणित/DI, और RPSC/RSSB स्तर के कंप्यूटर प्रश्न — हर प्रश्न के साथ हिंदी व्याख्या

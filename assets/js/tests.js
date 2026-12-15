@@ -25,7 +25,7 @@
       render();
     });
   }
-  chips('f-exam', [['all', 'सभी'], ['suchna', 'सूचना सहायक'], ['anudeshak', 'कंप्यूटर अनुदेशक'], ['police', 'पुलिस कांस्टेबल'], ['patwar', 'पटवार'], ['vdo', 'VDO']], 'exam');
+  chips('f-exam', [['all', 'सभी'], ['suchna', 'सूचना सहायक'], ['anudeshak', 'कंप्यूटर अनुदेशक'], ['police', 'पुलिस कांस्टेबल'], ['patwar', 'पटवार'], ['vdo', 'VDO'], ['library', 'PYQ Library']], 'exam');
   chips('f-type', [['all', 'सभी'], ['topic', 'टॉपिक टेस्ट'], ['mock', 'फुल मॉक'], ['pyq', 'PYQ टेस्ट']], 'type');
   chips('f-status', [['all', 'सभी'], ['attempted', 'दिए हुए'], ['pending', 'बाकी']], 'status');
 
@@ -68,7 +68,8 @@
     rebuildSubjects();
     var done = attemptedIds();
     var base = (window.TESTS || []).filter(function (t) {
-      if (state.exam !== 'all' && window.vacancyAllowsTest && !window.vacancyAllowsTest(state.exam, t)) return false;
+      if (state.exam === 'library' && t.exam !== 'library') return false;
+      if (state.exam !== 'all' && state.exam !== 'library' && window.vacancyAllowsTest && !window.vacancyAllowsTest(state.exam, t)) return false;
       if (state.exam !== 'all' && !window.vacancyAllowsTest && t.exam !== state.exam && t.exam !== 'both') return false;
       if (state.type !== 'all' && t.type !== state.type) return false;
       if (state.subject !== 'all' && t.subject !== state.subject) return false;

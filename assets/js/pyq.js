@@ -1,9 +1,12 @@
 (function () {
   'use strict';
-  var pyqTests = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam !== 'police' && t.exam !== 'patwar' && t.exam !== 'vdo'; });
+  var pyqTests = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam !== 'police' && t.exam !== 'patwar' && t.exam !== 'vdo' && t.exam !== 'library'; });
   var policePyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'police'; });
   var policeEl = document.getElementById('pyq-police');
   if (policeEl && policePyq.length) policeEl.innerHTML = policePyq.map(window.testCard).join('');
+  var libraryPyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'library'; });
+  var libraryEl = document.getElementById('pyq-library');
+  if (libraryEl && libraryPyq.length) libraryEl.innerHTML = libraryPyq.map(window.testCard).join('');
   var patwarPyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'patwar'; });
   var patwarEl = document.getElementById('pyq-patwar');
   if (patwarEl && patwarPyq.length) patwarEl.innerHTML = patwarPyq.map(window.testCard).join('');
