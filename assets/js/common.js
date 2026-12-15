@@ -172,6 +172,7 @@
   });
   function chunkForQid(id) {
     if (!id) return null;
+    if (/^(cet2024|pyq-fourth|ldc2026|jail2025|ras20|si20|schl20)-/.test(id)) return 'data/questions-library-pyq.js';
     if (id.indexOf('pyq-') === 0) return 'data/pyq.js';
     if (id.indexOf('polp-') === 0) return 'data/questions-police.js';
     if (/^pol20/.test(id)) return 'data/questions-police-pyq.js';
@@ -181,7 +182,6 @@
     if (/^vdo/.test(id)) return 'data/questions-vdo-pyq.js';
     if (id.indexOf('nv-') === 0) return 'data/questions-nonverbal.js';
     if (id.indexOf('indgk-') === 0) return 'data/questions-india-gk.js';
-    if (/^(cet2024|pyq-fourth|ldc2026|jail2025|ras20|si20|schl20)-/.test(id)) return 'data/questions-library-pyq.js';
     if (id.indexOf('ca-') === 0) return 'data/questions-current.js';
     if (id.indexOf('date-') === 0) return 'data/rajasthan-gk-dates.js';
     if (id.indexOf('top-w4-') === 0) {
