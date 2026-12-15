@@ -15,6 +15,7 @@
 - परीक्षा जैसा टेस्ट इंटरफ़ेस: टाइमर, प्रश्न पैलेट, Review चिह्न, नेगेटिव मार्किंग, विषय-वार विश्लेषण, पूरे हल
 - मेरी प्रगति: प्रयास इतिहास, औसत स्कोर, कमज़ोर विषय, गलत प्रश्न नोटबुक (localStorage, बिना लॉगिन)
 - **Blueprint Update 1**: Dark/Light mode + font-size control, English UI toggle (प्रश्न हिंदी में), Smart Negative Marking Analyzer (तुक्कों से कटे अंक), Auto Error Notebook (गलती रजिस्टर + print), PYQ-to-Practice Bridge (हर PYQ पर 5 hard practice), 15-मिनट Daily Rapid Revision Sprint, टाइपिंग में Backspace-Off + Net/Gross WPM (हिंदी Unicode/Mangal; Kruti Dev अभी नहीं), 20 विषयों के नोट्स, मोबाइल CSS pass, हल्के पेज (tests/pyq/analysis/404 पर पूरा बैंक लोड नहीं होता)
+- **Blueprint Update 3 (cache v16)**: Per-question English toggle टेस्ट/हल में — 514 PYQ (512 का stored text pehle se English, 2 Hindi PYQ ka anuvaad) + 300 करेंट अफेयर्स ka English anuvaad (`data/questions-en.js`, lazy load); practice bank ka English abhi nahi hai aur UI imaandari se label karta hai. Speed: bank chunks parallel load + ek test ke liye sirf uske qids wale chunks (`loadForQids`), pura bank sirf coach/bridge par. Mobile 360px audit fixes (tap target, overflow, iOS zoom). Backup import validation messages + dated filename.
 - PWA/offline समर्थन, मोबाइल-फर्स्ट हिंदी इंटरफ़ेस
 
 ## संरचना
