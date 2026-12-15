@@ -27,7 +27,10 @@
   cats('gk-cats', ['gk', 'ability', 'language']);
   cats('comp-cats', ['computer', 'pedagogy']);
 
-  document.getElementById('mock-list').innerHTML = mocks.map(window.testCard).join('');
+  /* Hero counters me GK Hub ke 114 tests shamil hain (kul 848);
+     homepage mock list me sirf bharti mocks dikhao, GK hub mocks hub page par hain. */
+  document.getElementById('mock-list').innerHTML =
+    mocks.filter(function (t) { return t.exam !== 'gk'; }).map(window.testCard).join('');
 
   var pyqHtml = '';
   if (pyqTests.length) {

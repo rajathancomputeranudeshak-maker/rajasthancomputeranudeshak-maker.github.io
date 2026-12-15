@@ -8,7 +8,7 @@
   var KEYS = {
     examDate: 'ssca_exam_date_v1', offline: 'ssca_offline_packs_v1'
   };
-  var CACHE_VER = 'v29';
+  var CACHE_VER = 'v30';
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
@@ -381,31 +381,51 @@
     });
     document.getElementById('taaza-search').addEventListener('input', drawTaaza);
 
-    /* --- CA Hub bindings --- */
+    /* --- CA Hub bindings ---
+       Button kabhi "loading" par atka nahi rehna chahiye: safal draw par
+       button hide, kisi bhi fail (load ya draw) par retry button wapas.
+       Data pehle se loaded ho (bank load se) to hub turant khul jata hai. */
     var caBtn = document.getElementById('ca-load');
+    var caOpen = function () {
+      try {
+        drawCAHub(ctx);
+        caBtn.hidden = true; caBtn.disabled = false;
+        return true;
+      } catch (e) {
+        caBtn.hidden = false; caBtn.disabled = false;
+        caBtn.textContent = 'लोड नहीं हुआ — फिर कोशिश करें';
+        return false;
+      }
+    };
+    if (window.QUESTIONS_CURRENT && window.QUESTIONS_CURRENT.length) caOpen();
     caBtn.addEventListener('click', function () {
+      if (window.QUESTIONS_CURRENT && window.QUESTIONS_CURRENT.length) { caOpen(); return; }
       caBtn.disabled = true; caBtn.textContent = 'CA प्रश्न लोड हो रहे हैं…';
-      var finished = false;
-      var done = function () {
-        if (finished) return;
-        if (!(window.QUESTIONS_CURRENT && window.QUESTIONS_CURRENT.length)) { fail(); return; }
-        finished = true;
-        caBtn.hidden = true;
-        try { drawCAHub(ctx); } catch (e) { fail(); }
-      };
+      var settled = false;
       var fail = function () {
-        if (finished) return;
-        finished = true;
+        if (settled) return;
+        settled = true;
         caBtn.disabled = false; caBtn.hidden = false;
         caBtn.textContent = 'लोड नहीं हुआ — फिर कोशिश करें';
       };
-      if (window.QUESTIONS_CURRENT && window.QUESTIONS_CURRENT.length) { done(); return; }
+      var done = function () {
+        if (settled) return;
+        if (!(window.QUESTIONS_CURRENT && window.QUESTIONS_CURRENT.length)) { fail(); return; }
+        settled = true;
+        caOpen();
+      };
       var s = document.createElement('script');
       s.src = 'data/questions-current.js?v=' + CACHE_VER.slice(1);
       s.onload = done;
       s.onerror = fail;
       document.head.appendChild(s);
-      setTimeout(function () { if (!finished) { if (window.QUESTIONS_CURRENT && window.QUESTIONS_CURRENT.length) done(); else fail(); } }, 15000);
+      /* Script kabhi onload na de (cache/SW) to poll karke kholo, warna retry. */
+      var tries = 0;
+      var poll = setInterval(function () {
+        if (settled) { clearInterval(poll); return; }
+        if (window.QUESTIONS_CURRENT && window.QUESTIONS_CURRENT.length) { clearInterval(poll); done(); }
+        else if (++tries >= 20) { clearInterval(poll); fail(); }
+      }, 500);
     });
 
     /* --- Offline bindings --- */

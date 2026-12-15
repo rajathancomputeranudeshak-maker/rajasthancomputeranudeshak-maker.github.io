@@ -107,12 +107,6 @@ window.SUDHAR_SUCHI = [
  {
   "date": "2026-12-16",
   "category": "do-sahi-kshetra",
-  "qid": "vdop-0016",
-  "detail": "subset/superset kshetra vikalp badla"
- },
- {
-  "date": "2026-12-16",
-  "category": "do-sahi-kshetra",
   "qid": "vdop-0236",
   "detail": "subset/superset kshetra vikalp badla"
  },
