@@ -28,21 +28,157 @@
   var questions = test.qids.map(function (qid) { return window.BANK_BY_ID[qid]; }).filter(Boolean);
   var answers = questions.map(function () { return -1; });
   var marked = questions.map(function () { return false; });
-  var cur = 0, startedAt = null, timerInt = null, remain = test.minutes * 60, finished = false;
+  var seen = questions.map(function () { return false; });
+  var eMarked = questions.map(function () { return false; });
+  var cur = 0, startedAt = null, timerInt = null, autosaveInt = null;
+  var totalSec = test.minutes * 60, remain = totalSec, finished = false;
   var LETTERS = ['A', 'B', 'C', 'D'];
+  /* OMR Option-E: in bhartiyon me E rule raha hai, isliye default on; police me off.
+     'both' = Suchna + Anudeshak, isliye on. User intro par toggle kar sakta hai. */
+  function omrDefault() {
+    return ['anudeshak', 'suchna', 'patwar', 'vdo', 'both'].indexOf(test.exam) !== -1;
+  }
+  var omrMode = omrDefault(), introOmr = null;
+  /* Timer model: elapsedBase = pichhle segments ka jama samay; segmentStart = chal
+     rahe segment ki shuruaat. Pause par base freeze ho jata hai, isliye paused
+     duration elapsed me judta hi nahi (resume par wahi se continue). */
+  var attemptLive = false, paused = false, elapsedBase = 0, segmentStart = null, startedWall = null;
+  function elapsedSecNow() {
+    var e = elapsedBase;
+    if (attemptLive && !paused && segmentStart) e += (Date.now() - segmentStart) / 1000;
+    return Math.max(0, e);
+  }
+  function r2(x) { return Math.round(x * 100) / 100; }
+
+  /* --- Autosave / resume: ek map, per test id. Coach dynamic aur wrong-retry me
+     qids match check hota hai — sawal badal gaye hon to purana save bekaar. --- */
+  var SAVE_KEY = 'ssca_attempt_inprogress_v1';
+  function readSaveMap() {
+    try {
+      var m = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
+      return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+    } catch (e) { return {}; }
+  }
+  function saveAttempt() {
+    if (!attemptLive || finished) return;
+    try {
+      var map = readSaveMap();
+      map[test.id] = {
+        answers: answers.slice(), marked: marked.slice(), cur: cur,
+        elapsedSec: Math.floor(elapsedSecNow()), seen: seen.slice(),
+        optionE: { mode: omrMode, marks: eMarked.slice() },
+        startedWall: startedWall, paused: paused,
+        qids: questions.map(function (q) { return q.id; }), savedAt: Date.now()
+      };
+      localStorage.setItem(SAVE_KEY, JSON.stringify(map));
+    } catch (e) { /* storage full/blocked: test bina autosave ke chalta rahe */ }
+  }
+  function clearSaved() {
+    try {
+      var map = readSaveMap();
+      if (map[test.id]) { delete map[test.id]; localStorage.setItem(SAVE_KEY, JSON.stringify(map)); }
+    } catch (e) {}
+  }
+  function loadSaved() {
+    var sv = readSaveMap()[test.id];
+    if (!sv || !Array.isArray(sv.qids) || sv.qids.length !== questions.length) return null;
+    for (var i = 0; i < questions.length; i++) {
+      if (sv.qids[i] !== questions[i].id) return null;
+    }
+    if (!Array.isArray(sv.answers) || sv.answers.length !== questions.length) return null;
+    var elapsed = Math.max(0, Math.floor(Number(sv.elapsedSec) || 0));
+    if (elapsed >= totalSec) return null;
+    function boolArr(a) {
+      return questions.map(function (_, i) { return !!(Array.isArray(a) && a[i]); });
+    }
+    var mode = omrDefault(), marks = boolArr(null);
+    if (typeof sv.optionE === 'boolean') mode = sv.optionE;
+    else if (Array.isArray(sv.optionE)) { mode = true; marks = boolArr(sv.optionE); }
+    else if (sv.optionE && typeof sv.optionE === 'object') {
+      mode = !!sv.optionE.mode; marks = boolArr(sv.optionE.marks);
+    }
+    return {
+      answers: sv.answers.map(function (a) { return (a >= 0 && a <= 3) ? Math.floor(a) : -1; }),
+      marked: boolArr(sv.marked), seen: boolArr(sv.seen), eMarked: marks, omrMode: mode,
+      cur: Math.min(Math.max(0, Math.floor(Number(sv.cur) || 0)), Math.max(0, questions.length - 1)),
+      elapsedSec: elapsed, paused: !!sv.paused,
+      startedWall: Number(sv.startedWall) || null
+    };
+  }
+  window.addEventListener('beforeunload', function (e) {
+    if (attemptLive && !finished) {
+      saveAttempt();
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  /* --- Code-block rendering: pehle esc (XSS-safe), phir code jaisi lines <pre> me --- */
+  function isCodeLine(line) {
+    var t = String(line).trim();
+    if (!t) return false;
+    if (/^(#include|#define|import\s+[\w.]+\s*;?$|from\s+\w+\s+import\s|using\s+namespace\s)/.test(t)) return true;
+    if (/\b(printf|scanf|System\.out|System\.in|console\.log|cout\s*<<|cin\s*>>)/.test(t)) return true;
+    if (/^(public|private|protected|static|final|abstract)\b.*[({;=]/.test(t)) return true;
+    if (/^(def|class|function)\s+\w+\s*\(/.test(t) || /^class\s+\w+\s*[:{(]/.test(t)) return true;
+    if (/^(void|int|float|double|char|boolean|bool|long|short|unsigned|var|let|const)\b.*[({;=]/.test(t)) return true;
+    if (/^(for|while|if|else\s+if|switch)\s*\(.*\)\s*\{?\s*$/.test(t)) return true;
+    if (/^[{}]\s*$/.test(t) || /^}\s*(else|while|catch)\b/.test(t) || /^(else|try|finally)\s*\{\s*$/.test(t)) return true;
+    if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER)\b/i.test(t) && /\b(FROM|INTO|TABLE|SET|WHERE|VALUES)\b/i.test(t)) return true;
+    if (/^<\/?[a-zA-Z][^>]*>\s*$/.test(t)) return true;
+    var hasDev = /[\u0900-\u097F]/.test(t);
+    if (hasDev) return false;
+    if (/;\s*$/.test(t) && /[A-Za-z_]\w*\s*(\(|=|\[|\.|::)/.test(t)) return true;
+    if (/^[A-Za-z_]\w*(\[[^\]]*\])?\s*(\+\+|--|\+=|-=|\*=|\/=|=)\s*.+/.test(t) && /[;("']|\[/.test(t)) return true;
+    if (/^[A-Za-z_]\w*(\.[A-Za-z_]\w*)*\s*\(.*\)\s*;?\s*$/.test(t)) return true;
+    return false;
+  }
+  function inlineCode(escapedLine) {
+    return escapedLine.replace(/`([^`]+)`/g, '<code class="code-inline">$1</code>');
+  }
+  function richText(text) {
+    var lines = String(text == null ? '' : text).split('\n');
+    var out = [], codeBuf = [], inFence = false;
+    function flushCode() {
+      if (codeBuf.length) {
+        out.push('<pre class="code-block">' + window.esc(codeBuf.join('\n')) + '</pre>');
+        codeBuf = [];
+      }
+    }
+    lines.forEach(function (line) {
+      if (/^\s*```/.test(line)) {
+        if (inFence) { flushCode(); inFence = false; } else { inFence = true; }
+        return;
+      }
+      if (inFence || isCodeLine(line)) { codeBuf.push(line); return; }
+      flushCode();
+      out.push(inlineCode(window.esc(line)));
+    });
+    flushCode();
+    var html = '';
+    out.forEach(function (chunk) {
+      if (html && html.slice(-6) !== '</pre>' && chunk.slice(0, 4) !== '<pre') html += '<br>';
+      html += chunk;
+    });
+    return html;
+  }
   var qlang = (window.Prefs && window.Prefs.get().qlang === 'en') ? 'en' : 'hi';
   function qView(q) {
     if (qlang !== 'en') return { q: q.q, options: q.options, en: false, missing: false };
     var en = window.enFor ? window.enFor(q) : null;
     if (en) return { q: en.q, options: en.options, en: true, missing: false };
-    return { q: q.q, options: q.options, en: false, missing: true };
+    /* English-origin sawal (Devanagari hi nahi) par 'anuvad uplabdh nahi' galat hai —
+       missing tabhi jab asal text Hindi ho. */
+    return { q: q.q, options: q.options, en: false, missing: /[\u0900-\u097F]/.test(q.q || '') };
   }
   function langBtnHtml() {
-    var covered = questions.filter(function (q) { return window.hasEnglish && window.hasEnglish(q); }).length;
+    var covered = questions.filter(function (q) {
+      return (window.hasEnglish && window.hasEnglish(q)) || !/[\u0900-\u097F]/.test(q.q || '');
+    }).length;
     return '<button type="button" class="btn ghost small" id="qlang-btn">' +
       (qlang === 'en' ? 'हिंदी में देखें' : 'English में देखें') + '</button>' +
       '<span class="sub" style="font-size:13px">English उपलब्ध: ' + covered + '/' + questions.length +
-      ' प्रश्न (PYQ + करेंट अफेयर्स); बाकी हिंदी में दिखेंगे</span>';
+      ' प्रश्न (PYQ + CA + English-origin); बाकी हिंदी में दिखेंगे</span>';
   }
   function bindLangBtn(rerender) {
     var b = document.getElementById('qlang-btn');
@@ -68,11 +204,18 @@
   function showIntro() {
     var best = window.Store.bestFor(test.id);
     var past = window.Store.attemptsFor(test.id);
+    var saved = loadSaved();
+    if (!saved && readSaveMap()[test.id]) clearSaved(); /* qids badal gaye: purana save hatao */
+    if (introOmr === null) introOmr = saved ? saved.omrMode : omrDefault();
+    var typeLabel = (window.TYPE_LABEL && window.TYPE_LABEL[test.type]) || test.type || '';
+    var savedDone = saved ? saved.answers.filter(function (a) { return a >= 0; }).length : 0;
+    var savedE = saved ? saved.eMarked.filter(Boolean).length : 0;
+    var savedRemain = saved ? totalSec - saved.elapsedSec : 0;
     app.innerHTML =
       '<div class="panel" style="max-width:760px;margin:0 auto">' +
-      '<div class="tags"><span class="tag ' + test.type + '">' + window.TYPE_LABEL[test.type] + '</span>' +
+      '<div class="tags"><span class="tag ' + test.type + '">' + window.esc(typeLabel) + '</span>' +
       '<span class="tag">' + (window.EXAM_LABEL[test.exam] || test.exam || '') + '</span>' +
-      (test.paper ? '<span class="tag topic">' + window.esc(test.paper) + '</span>' : '') + '</div>' +
+      (test.paper && test.paper !== typeLabel ? '<span class="tag topic">' + window.esc(test.paper) + '</span>' : '') + '</div>' +
       '<h2 style="margin:12px 0 6px">' + window.esc(test.title) + '</h2>' +
       (test.note ? '<p class="sub">' + window.esc(test.note) + '</p>' : '') +
       '<ul class="pattern">' +
@@ -82,17 +225,55 @@
       '<li><span>नेगेटिव मार्किंग</span><b>' + negText() + '</b></li>' +
       (best ? '<li><span>आपका सर्वश्रेष्ठ स्कोर</span><b>' + best.score + '/' + best.maxScore + ' (' + best.percent + '%)</b></li>' : '') +
       '</ul>' +
-      '<p>निर्देश: हर प्रश्न के 4 विकल्प हैं। प्रश्न पैलेट से किसी भी प्रश्न पर जा सकते हैं, संदेह वाले प्रश्न को “Review के लिए चिह्नित” कर सकते हैं। समय समाप्त होते ही टेस्ट अपने आप जमा हो जाएगा। अंत में हर प्रश्न का सही उत्तर और हिंदी व्याख्या मिलेगी।</p>' +
+      '<p>निर्देश: हर प्रश्न के 4 विकल्प हैं। प्रश्न पैलेट से किसी भी प्रश्न पर जा सकते हैं, संदेह वाले प्रश्न को “Review के लिए चिह्नित” कर सकते हैं। समय समाप्त होते ही टेस्ट अपने आप जमा हो जाएगा। अंत में हर प्रश्न का सही उत्तर और हिंदी व्याख्या मिलेगी। आपका attempt अपने आप save होता रहेगा — पेज बंद हो जाए तो यहीं से Resume कर सकते हैं।</p>' +
+      '<label class="omr-toggle"><input type="checkbox" id="omr-toggle"' + (introOmr ? ' checked' : '') + '>' +
+      '<span><b>OMR Option-E mode</b><br><small>हर प्रश्न में पाँचवाँ विकल्प E “प्रयास नहीं किया” मिलेगा। E भरने पर कटौती नहीं; बिल्कुल खाली छोड़ने पर प्रति प्रश्न −' +
+      r2((test.perQ || (test.marks / questions.length)) / 3) + ' अंक (प्रश्न के अंक का 1/3) कटेगा — असली OMR नियम जैसा।</small></span></label>' +
       '<div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div>' +
-      '<div class="btn-row"><button class="btn saffron" id="start-btn" type="button">टेस्ट शुरू करें</button>' +
-      '<a class="btn ghost" href="tests.html">वापस टेस्ट सूची</a></div>' +
+      (saved
+        ? '<div class="note resume-note"><b>अधूरा attempt मिला:</b> ' + savedDone + '/' + questions.length +
+          ' उत्तर दिए' + (savedE ? ', ' + savedE + ' पर E चिह्नित' : '') + ', ' + window.fmtTime(savedRemain) +
+          ' समय बचा है' + (saved.paused ? ' (Pause किया हुआ था)' : '') + '।</div>' +
+          '<div class="btn-row"><button class="btn saffron" id="resume-btn" type="button">Resume karein (' +
+          savedDone + ' answered, ' + window.fmtTime(savedRemain) + ' time bacha)</button>' +
+          '<button class="btn ghost" id="fresh-btn" type="button">Naya shuru karein</button>' +
+          '<a class="btn ghost" href="tests.html">वापस टेस्ट सूची</a></div>'
+        : '<div class="btn-row"><button class="btn saffron" id="start-btn" type="button">टेस्ट शुरू करें</button>' +
+          '<a class="btn ghost" href="tests.html">वापस टेस्ट सूची</a></div>') +
       (past.length ? '<h3 style="margin-top:24px">पिछले प्रयास</h3><table class="analysis"><tr><th>तारीख़</th><th>स्कोर</th><th>सटीकता</th></tr>' +
         past.slice().reverse().map(function (a) {
           return '<tr><td>' + new Date(a.at).toLocaleString('hi-IN') + '</td><td>' + a.score + '/' + a.maxScore + '</td><td>' + a.accuracy + '%</td></tr>';
         }).join('') + '</table>' : '') +
       '</div>';
-    document.getElementById('start-btn').addEventListener('click', start);
+    var omrBox = document.getElementById('omr-toggle');
+    if (omrBox) omrBox.addEventListener('change', function () { introOmr = omrBox.checked; });
+    var startBtn = document.getElementById('start-btn');
+    if (startBtn) startBtn.addEventListener('click', startFresh);
+    var resumeBtn = document.getElementById('resume-btn');
+    if (resumeBtn) resumeBtn.addEventListener('click', function () { resumeSaved(saved); });
+    var freshBtn = document.getElementById('fresh-btn');
+    if (freshBtn) freshBtn.addEventListener('click', function () { clearSaved(); startFresh(); });
     bindLangBtn(showIntro);
+  }
+
+  function startFresh() {
+    answers = questions.map(function () { return -1; });
+    marked = questions.map(function () { return false; });
+    seen = questions.map(function () { return false; });
+    eMarked = questions.map(function () { return false; });
+    cur = 0; elapsedBase = 0; paused = false;
+    omrMode = introOmr === null ? omrDefault() : introOmr;
+    startedWall = Date.now();
+    beginAttempt();
+  }
+  function resumeSaved(saved) {
+    answers = saved.answers.slice(); marked = saved.marked.slice();
+    seen = saved.seen.slice(); eMarked = saved.eMarked.slice();
+    cur = saved.cur; elapsedBase = saved.elapsedSec; paused = saved.paused;
+    omrMode = introOmr === null ? saved.omrMode : introOmr;
+    if (!omrMode) eMarked = questions.map(function () { return false; });
+    startedWall = saved.startedWall || Date.now();
+    beginAttempt();
   }
 
   function start2() {
@@ -101,8 +282,10 @@
     bindLangBtn(function () { start2(); });
     renderQ(); renderPalette();
   }
-  function start() {
-    startedAt = Date.now();
+  function beginAttempt() {
+    attemptLive = true; finished = false;
+    startedAt = startedWall;
+    segmentStart = paused ? null : Date.now();
     document.getElementById('attempt-head').hidden = false;
     document.getElementById('attempt-title').textContent = test.title;
     app.innerHTML =
@@ -111,37 +294,81 @@
       '<aside class="palette-card"><b>प्रश्न पैलेट</b><div class="palette" id="palette"></div>' +
       '<div class="legend">' +
       '<span><i style="background:#178a4c"></i>उत्तर दिया</span>' +
+      (omrMode ? '<span><i style="background:#7c5cbf"></i>E चिह्नित (प्रयास नहीं किया)</span>' : '') +
       '<span><i style="background:#b7791f"></i>Review के लिए चिह्नित</span>' +
-      '<span><i></i>उत्तर नहीं दिया</span></div>' +
+      '<span><i style="background:#a9cdec"></i>देखा, उत्तर नहीं दिया</span>' +
+      '<span><i></i>अभी देखा नहीं</span></div>' +
       '<p id="pal-summary" style="font-size:14px;color:var(--muted)"></p>' +
+      '<button class="btn ghost" id="pause-side" type="button" style="width:100%;margin-bottom:8px">Pause करें</button>' +
       '<button class="btn saffron" id="submit-side" type="button" style="width:100%">टेस्ट जमा करें</button></aside></div>';
     document.getElementById('submit-side').addEventListener('click', askSubmit);
+    document.getElementById('pause-side').addEventListener('click', pauseAttempt);
     bindLangBtn(function () { start2(); });
     renderQ(); renderPalette(); tick();
+    clearInterval(timerInt); clearInterval(autosaveInt);
     timerInt = setInterval(tick, 1000);
+    autosaveInt = setInterval(saveAttempt, 10000);
+    updatePauseUi();
+    saveAttempt();
     window.scrollTo(0, 0);
   }
 
+  function updatePauseUi() {
+    var bg = document.getElementById('pause-bg');
+    if (bg) bg.classList.toggle('show', !!(attemptLive && paused && !finished));
+    var pt = document.getElementById('pause-top');
+    if (pt) pt.textContent = paused ? 'Resume' : 'Pause';
+  }
+  function pauseAttempt() {
+    if (!attemptLive || finished || paused) return;
+    elapsedBase = elapsedSecNow();
+    paused = true; segmentStart = null;
+    updatePauseUi(); tick(); saveAttempt();
+  }
+  function resumeAttempt() {
+    if (!attemptLive || finished || !paused) return;
+    paused = false; segmentStart = Date.now();
+    updatePauseUi(); tick(); saveAttempt();
+  }
+  var pauseTopBtn = document.getElementById('pause-top');
+  if (pauseTopBtn) pauseTopBtn.addEventListener('click', function () {
+    if (paused) resumeAttempt(); else pauseAttempt();
+  });
+  var pauseResumeBtn = document.getElementById('pause-resume');
+  if (pauseResumeBtn) pauseResumeBtn.addEventListener('click', resumeAttempt);
+
   function tick() {
-    remain = test.minutes * 60 - Math.floor((Date.now() - startedAt) / 1000);
+    remain = totalSec - Math.floor(elapsedSecNow());
     var el = document.getElementById('timer');
-    el.textContent = window.fmtTime(remain);
-    el.classList.toggle('low', remain <= 300);
-    if (remain <= 0 && !finished) finish(true);
+    if (el) {
+      el.textContent = window.fmtTime(remain);
+      el.classList.toggle('low', remain <= 300);
+    }
+    if (!paused && remain <= 0 && !finished) finish(true);
   }
 
+  function goTo(i) {
+    if (i < 0 || i >= questions.length) return;
+    cur = i; renderQ(); renderPalette(); saveAttempt();
+  }
   function renderQ() {
     var q = questions[cur];
     var v = qView(q);
+    seen[cur] = true;
     document.getElementById('q-area').innerHTML =
       '<div class="qcard"><div class="qnum">प्रश्न ' + (cur + 1) + ' / ' + questions.length +
       ' • ' + window.esc(window.subjectLabel(q.subject)) +
       (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
-      '<p class="qtext">' + window.esc(v.q) + '</p>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
+      '<div class="qtext">' + richText(v.q) + '</div>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
       '<div class="opts">' + v.options.map(function (o, i) {
         return '<button type="button" class="opt' + (answers[cur] === i ? ' sel' : '') + '" data-i="' + i + '">' +
-          '<span class="letter">' + LETTERS[i] + '</span><span>' + window.esc(o) + '</span></button>';
-      }).join('') + '</div>' +
+          '<span class="letter">' + LETTERS[i] + '</span><span>' + richText(o) + '</span></button>';
+      }).join('') +
+      (omrMode
+        ? '<button type="button" class="opt e-opt' + (eMarked[cur] ? ' sel' : '') + '" data-e="1">' +
+          '<span class="letter">E</span><span>प्रयास नहीं किया (E)</span></button>'
+        : '') +
+      '</div>' +
       '<div class="qnav">' +
       '<button class="btn ghost small" id="prev-btn" type="button"' + (cur === 0 ? ' disabled' : '') + '>← पिछला</button>' +
       '<button class="btn ghost small" id="clear-btn" type="button">उत्तर साफ़ करें</button>' +
@@ -154,38 +381,66 @@
 
     Array.prototype.forEach.call(document.querySelectorAll('.opt'), function (b) {
       b.addEventListener('click', function () {
-        answers[cur] = parseInt(b.getAttribute('data-i'), 10);
-        renderQ(); renderPalette();
+        if (paused) return;
+        if (b.getAttribute('data-e')) { answers[cur] = -1; eMarked[cur] = true; }
+        else { answers[cur] = parseInt(b.getAttribute('data-i'), 10); eMarked[cur] = false; }
+        renderQ(); renderPalette(); saveAttempt();
       });
     });
     var prev = document.getElementById('prev-btn');
-    if (prev) prev.addEventListener('click', function () { if (cur > 0) { cur--; renderQ(); renderPalette(); } });
+    if (prev) prev.addEventListener('click', function () { goTo(cur - 1); });
     var next = document.getElementById('next-btn');
-    if (next) next.addEventListener('click', function () { if (cur < questions.length - 1) { cur++; renderQ(); renderPalette(); } });
+    if (next) next.addEventListener('click', function () { goTo(cur + 1); });
     var fin = document.getElementById('finish-btn');
     if (fin) fin.addEventListener('click', askSubmit);
-    document.getElementById('clear-btn').addEventListener('click', function () { answers[cur] = -1; renderQ(); renderPalette(); });
-    document.getElementById('mark-btn').addEventListener('click', function () { marked[cur] = !marked[cur]; renderQ(); renderPalette(); });
+    document.getElementById('clear-btn').addEventListener('click', function () {
+      answers[cur] = -1; eMarked[cur] = false; renderQ(); renderPalette(); saveAttempt();
+    });
+    document.getElementById('mark-btn').addEventListener('click', function () {
+      marked[cur] = !marked[cur]; renderQ(); renderPalette(); saveAttempt();
+    });
   }
 
   function renderPalette() {
     var pal = document.getElementById('palette');
     if (!pal) return;
     pal.innerHTML = questions.map(function (_, i) {
-      var cls = 'pal' + (answers[i] >= 0 ? ' answered' : '') + (marked[i] ? ' marked' : '') + (i === cur ? ' current' : '');
+      var cls = 'pal' +
+        (answers[i] >= 0 ? ' answered' : (eMarked[i] ? ' e-marked' : (seen[i] ? ' seen' : ''))) +
+        (marked[i] ? ' marked' : '') + (i === cur ? ' current' : '');
       return '<button type="button" class="' + cls + '" data-i="' + i + '">' + (i + 1) + '</button>';
     }).join('');
     Array.prototype.forEach.call(pal.children, function (b) {
-      b.addEventListener('click', function () { cur = parseInt(b.getAttribute('data-i'), 10); renderQ(); renderPalette(); });
+      b.addEventListener('click', function () { goTo(parseInt(b.getAttribute('data-i'), 10)); });
     });
     var done = answers.filter(function (a) { return a >= 0; }).length;
-    document.getElementById('pal-summary').textContent = 'उत्तर दिए: ' + done + ' • बाकी: ' + (questions.length - done);
+    var eCount = eMarked.filter(Boolean).length;
+    document.getElementById('pal-summary').textContent =
+      'उत्तर दिए: ' + done + (omrMode ? ' • E चिह्नित: ' + eCount : '') +
+      ' • बाकी: ' + (questions.length - done - (omrMode ? eCount : 0));
   }
 
   function askSubmit() {
+    if (paused) return;
     var done = answers.filter(function (a) { return a >= 0; }).length;
+    var eCount = eMarked.filter(Boolean).length;
+    var blank = questions.length - done - eCount;
+    var perQ = test.perQ || (test.marks / questions.length);
+    var msg = 'आपने ' + questions.length + ' में से ' + done + ' प्रश्नों के उत्तर दिए हैं';
+    if (omrMode) {
+      msg += ', ' + eCount + ' पर E चिह्नित किया है और ' + blank + ' बिल्कुल खाली हैं।' +
+        (blank > 0
+          ? ' बिल्कुल खाली प्रश्नों पर प्रति प्रश्न −' + r2(perQ / 3) + ' (कुल −' + r2(blank * perQ / 3) +
+            ') अंक कटेगा; E चिह्नित पर कटौती नहीं होगी।'
+          : ' कोई प्रश्न बिल्कुल खाली नहीं है — OMR कटौती नहीं लगेगी।') +
+        (blank > questions.length * 0.1
+          ? ' चेतावनी: 10% से ज़्यादा प्रश्न खाली हैं — असली OMR में यह अयोग्यता का कारण बन सकता है, E भरना बेहतर है।'
+          : '');
+    } else {
+      msg += '।';
+    }
     document.getElementById('confirm-text').textContent =
-      'आपने ' + questions.length + ' में से ' + done + ' प्रश्नों के उत्तर दिए हैं। जमा करने के बाद उत्तर बदले नहीं जा सकेंगे।';
+      msg + ' जमा करने के बाद उत्तर बदले नहीं जा सकेंगे।';
     document.getElementById('confirm-bg').classList.add('show');
   }
   document.getElementById('confirm-no').addEventListener('click', function () {
@@ -198,18 +453,28 @@
   document.getElementById('submit-top').addEventListener('click', askSubmit);
 
   document.addEventListener('keydown', function (e) {
-    if (!startedAt || finished) return;
-    if (e.key >= '1' && e.key <= '4') { answers[cur] = parseInt(e.key, 10) - 1; renderQ(); renderPalette(); }
-    if (e.key === 'ArrowRight' && cur < questions.length - 1) { cur++; renderQ(); renderPalette(); }
-    if (e.key === 'ArrowLeft' && cur > 0) { cur--; renderQ(); renderPalette(); }
+    if (!attemptLive || finished || paused) return;
+    if (e.key >= '1' && e.key <= '4') {
+      answers[cur] = parseInt(e.key, 10) - 1; eMarked[cur] = false;
+      renderQ(); renderPalette(); saveAttempt();
+    }
+    if (omrMode && (e.key === '5' || e.key === 'e' || e.key === 'E')) {
+      answers[cur] = -1; eMarked[cur] = true;
+      renderQ(); renderPalette(); saveAttempt();
+    }
+    if (e.key === 'ArrowRight') goTo(cur + 1);
+    if (e.key === 'ArrowLeft') goTo(cur - 1);
   });
 
   function finish(auto) {
     if (finished) return;
-    finished = true;
-    clearInterval(timerInt);
+    var finalElapsed = elapsedSecNow();
+    finished = true; attemptLive = false; paused = false;
+    clearInterval(timerInt); clearInterval(autosaveInt);
+    clearSaved();
+    updatePauseUi();
     document.getElementById('attempt-head').hidden = true;
-    var timeTaken = Math.min(test.minutes * 60, Math.floor((Date.now() - startedAt) / 1000));
+    var timeTaken = Math.min(totalSec, Math.floor(finalElapsed));
     var correct = 0, wrong = 0, skipped = 0, wrongIds = [], rightIds = [], skippedIds = [];
     var bySubject = {};
     questions.forEach(function (q, i) {
@@ -220,7 +485,13 @@
       else { wrong++; s.wrong++; wrongIds.push(q.id); }
     });
     var perQ = test.perQ || (test.marks / questions.length);
-    var score = Math.round((correct * perQ - wrong * test.negative) * 100) / 100;
+    /* OMR Option-E scoring: E par koi katauti nahi; bilkul blank (na answer na E)
+       par perQ/3 katauti — ye test.negative (galat answer) se alag hai. */
+    var eCount = omrMode ? eMarked.filter(Boolean).length : 0;
+    var blank = skipped - eCount;
+    var omrPenaltyPerQ = omrMode ? perQ / 3 : 0;
+    var omrPenaltyTotal = r2(blank * omrPenaltyPerQ);
+    var score = r2(correct * perQ - wrong * test.negative - blank * omrPenaltyPerQ);
     var percent = Math.round((score / test.marks) * 1000) / 10;
     var attempted = correct + wrong;
     var accuracy = attempted ? Math.round((correct / attempted) * 1000) / 10 : 0;
@@ -229,6 +500,7 @@
       window.Store.addAttempt({
         testId: test.id, title: test.title, at: Date.now(), score: score, maxScore: test.marks,
         percent: percent, correct: correct, wrong: wrong, skipped: skipped,
+        eMarked: omrMode ? eCount : 0, blank: blank, omrPenalty: omrPenaltyTotal,
         accuracy: accuracy, timeTaken: timeTaken, bySubject: bySubject
       });
     }
@@ -253,17 +525,23 @@
     }).join('');
 
     function solutionsHtml() { return questions.map(function (q, i) {
-      var verdict = answers[i] === -1 ? '<span class="verdict skip">छोड़ा गया</span>'
+      var verdict = answers[i] === -1
+        ? (eMarked[i] ? '<span class="verdict skip">E — प्रयास नहीं किया</span>'
+           : '<span class="verdict skip">छोड़ा गया' + (omrMode ? ' (खाली: −' + r2(omrPenaltyPerQ) + ')' : '') + '</span>')
         : answers[i] === q.answer ? '<span class="verdict ok">सही</span>' : '<span class="verdict no">गलत</span>';
       var v = qView(q);
       return '<div class="sol"><div class="qnum">प्रश्न ' + (i + 1) + ' • ' + window.esc(window.subjectLabel(q.subject)) + ' ' + verdict +
         (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
-        '<p class="qtext" style="font-size:16.5px">' + window.esc(v.q) + '</p>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
+        '<div class="qtext" style="font-size:16.5px">' + richText(v.q) + '</div>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
         '<div class="opts">' + v.options.map(function (o, oi) {
           var cls = 'opt' + (oi === q.answer ? ' correct' : (oi === answers[i] ? ' wrong' : ''));
-          return '<div class="' + cls + '"><span class="letter">' + LETTERS[oi] + '</span><span>' + window.esc(o) + '</span></div>';
-        }).join('') + '</div>' +
-        '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div>' +
+          return '<div class="' + cls + '"><span class="letter">' + LETTERS[oi] + '</span><span>' + richText(o) + '</span></div>';
+        }).join('') +
+        (omrMode && eMarked[i]
+          ? '<div class="opt e-opt sel"><span class="letter">E</span><span>प्रयास नहीं किया (E) — आपने यही चुना था, कटौती नहीं</span></div>'
+          : '') +
+        '</div>' +
+        '<div class="expl"><b>व्याख्या:</b> ' + richText(q.explanation) + '</div>' +
         (q.source && q.source !== 'practice'
           ? '<button type="button" class="btn small bridge-btn" data-bridge="' + window.esc(q.id) + '">इसी concept पर 5 hard practice सवाल हल करो →</button>'
           : '') + '</div>';
@@ -287,6 +565,7 @@
           : na.tukkaVerdict === 'controlled'
             ? 'तुक्के काबू में हैं, लेकिन ' + na.wrong + ' गलत सवालों ने ' + na.marksLost + ' अंक खाए। संदेह वाले सवाल छोड़ना सीखें तो स्कोर और बढ़ेगा।'
             : 'तुक्के महंगे पड़े: प्रयास किए सवालों में ' + na.wrongShareOfAttempted + '% गलत हुए। अगर ये ' + na.wrong + ' सवाल छोड़ देते, तो स्कोर ' + na.scoreIfSkippedWrong + ' होता — यानी ' + na.gainIfSkipped + ' अंक ज़्यादा। नियम: 50% से कम पक्का हो तो ' + examLabel + ' में सवाल छोड़ें।';
+      if (omrMode) verdictText += ' ध्यान दें: गलत उत्तर की जगह E भरने पर नेगेटिव भी बचता है और खाली छोड़ने की कटौती भी नहीं लगती (OMR हिसाब ऊपर दिया है)।';
       negHtml = '<div class="panel neg-panel' + (na.wrong === 0 ? ' clean' : '') + '" style="margin-bottom:20px">' +
         '<h3>Smart Negative Marking Analyzer</h3>' +
         '<div class="neg-grid">' +
@@ -306,7 +585,11 @@
       '<div class="stat-grid">' +
       '<div class="stat"><b>' + correct + '</b><span>सही उत्तर</span></div>' +
       '<div class="stat"><b>' + wrong + '</b><span>गलत उत्तर</span></div>' +
-      '<div class="stat"><b>' + skipped + '</b><span>छोड़े गए</span></div>' +
+      '<div class="stat"><b>' + skipped + '</b><span>छोड़े गए' + (omrMode ? ' (E + खाली)' : '') + '</span></div>' +
+      (omrMode
+        ? '<div class="stat"><b>' + eCount + '</b><span>E चिह्नित (कटौती नहीं)</span></div>' +
+          '<div class="stat"><b>' + blank + '</b><span>बिल्कुल खाली (−' + omrPenaltyTotal + ' अंक)</span></div>'
+        : '') +
       '<div class="stat"><b>' + accuracy + '%</b><span>सटीकता (Accuracy)</span></div>' +
       '<div class="stat"><b>' + window.fmtTime(timeTaken) + '</b><span>लिया गया समय</span></div>' +
       '</div>' +
@@ -316,7 +599,16 @@
       '<a class="btn ghost" href="tests.html">और टेस्ट देखें</a>' +
       '<a class="btn ghost" href="progress.html">मेरी प्रगति</a>' +
       '<a class="btn ghost" href="coach.html">चयन कोच</a>' +
-      '<a class="btn ghost" href="progress.html#notebook">गलती रजिस्टर</a></div>' + negHtml +
+      '<a class="btn ghost" href="progress.html#notebook">गलती रजिस्टर</a></div>' +
+      (omrMode
+        ? '<div class="note"><b>OMR Option-E हिसाब:</b> E चिह्नित ' + eCount + ' प्रश्नों पर कोई कटौती नहीं। ' +
+          'बिल्कुल खाली ' + blank + ' प्रश्न × −' + r2(omrPenaltyPerQ) + ' = −' + omrPenaltyTotal + ' अंक कटे।' +
+          (blank > questions.length * 0.1
+            ? '<br><b>⚠️ चेतावनी:</b> ' + blank + '/' + questions.length + ' (' +
+              Math.round((blank / questions.length) * 1000) / 10 +
+              '%) प्रश्न बिल्कुल खाली रहे — 10% से ज़्यादा खाली छोड़ने पर असली OMR नियम में अयोग्यता/कटौती हो सकती है। जो प्रश्न न आए, उस पर E ज़रूर भरें।'
+            : '') + '</div>'
+        : '') + negHtml +
       '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का टॉपिक टेस्ट दें।</p>' +
       '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>' +
       '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div><div id="solutions-wrap">' + solutionsHtml() + '</div>';
@@ -363,14 +655,20 @@
   var qids = neededQids();
   var missing = qids && qids.some(function (qid) { return !window.BANK_BY_ID[qid]; });
   if (qids && missing && window.loadForQids) {
-    app.innerHTML = '<div class="empty"><h2>प्रश्न लोड हो रहे हैं…</h2><p>धीमे नेटवर्क पर कुछ सेकंड लग सकते हैं। पहली बार के बाद टेस्ट offline भी चलेगा।</p></div>';
+    app.innerHTML = '<div class="empty"><h2>प्रश्न लोड हो रहे हैं…</h2><p>बस कुछ सेकंड लगेंगे। पहली बार के बाद टेस्ट offline भी चलेगा।</p></div>';
     var boot = function () { init(); };
     var prep = window.loadForQids(qids);
     if (window.Prefs && window.Prefs.get().qlang === 'en' && window.loadEnglish) {
       prep = prep.then(function () { return window.loadEnglish().catch(function () {}); });
     }
     prep.then(boot).catch(function () {
-      app.innerHTML = '<div class="empty"><h2>प्रश्न लोड नहीं हुए</h2><p>इंटरनेट जाँचकर पेज फिर खोलें।</p></div>';
+      app.innerHTML = '<div class="empty"><h2>प्रश्न लोड नहीं हो पाए</h2>' +
+        '<p>कोई बात नहीं — ऐसा कभी-कभी हो जाता है। आपका पिछला progress और अधूरा attempt सुरक्षित है। ' +
+        'एक बार फिर कोशिश करके देखें।</p>' +
+        '<p><button class="btn saffron" id="load-retry" type="button">फिर कोशिश करें (Retry)</button> ' +
+        '<a class="btn ghost" href="tests.html">टेस्ट सूची पर जाएँ</a></p></div>';
+      var retryBtn = document.getElementById('load-retry');
+      if (retryBtn) retryBtn.addEventListener('click', function () { location.reload(); });
     });
   } else {
     init();

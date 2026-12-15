@@ -5,8 +5,11 @@
     exam: params.get('exam') || 'all',
     type: params.get('type') || 'all',
     subject: params.get('subject') || 'all',
+    status: params.get('status') || 'all',
+    sort: params.get('sort') || 'default',
     q: ''
   };
+  var CA_NOTE = 'करेंट अफेयर्स: मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update';
 
   function chips(elId, options, key) {
     var el = document.getElementById(elId);
@@ -22,6 +25,7 @@
   }
   chips('f-exam', [['all', 'सभी'], ['suchna', 'सूचना सहायक'], ['anudeshak', 'कंप्यूटर अनुदेशक'], ['police', 'पुलिस कांस्टेबल'], ['patwar', 'पटवार'], ['vdo', 'VDO']], 'exam');
   chips('f-type', [['all', 'सभी'], ['topic', 'टॉपिक टेस्ट'], ['mock', 'फुल मॉक'], ['pyq', 'PYQ टेस्ट']], 'type');
+  chips('f-status', [['all', 'सभी'], ['attempted', 'दिए हुए'], ['pending', 'बाकी']], 'status');
 
   var sel = document.getElementById('f-subject');
   sel.innerHTML = '<option value="all">सभी विषय</option>' + Object.keys(window.SUBJECTS).map(function (s) {
@@ -29,12 +33,27 @@
   }).join('');
   sel.addEventListener('change', function () { state.subject = sel.value; render(); });
 
+  var sortSel = document.getElementById('f-sort');
+  if (sortSel) {
+    sortSel.value = state.sort;
+    sortSel.addEventListener('change', function () { state.sort = sortSel.value; render(); });
+  }
+
   document.getElementById('f-search').addEventListener('input', function (e) {
     state.q = e.target.value.trim().toLowerCase(); render();
   });
 
+  function attemptedIds() {
+    var set = {};
+    (window.Store && window.Store.attempts ? window.Store.attempts() : []).forEach(function (a) {
+      if (a && a.testId) set[a.testId] = true;
+    });
+    return set;
+  }
+
   function render() {
-    var list = (window.TESTS || []).filter(function (t) {
+    var done = attemptedIds();
+    var base = (window.TESTS || []).filter(function (t) {
       if ((state.exam === 'police' || state.exam === 'patwar' || state.exam === 'vdo') && t.exam !== state.exam) return false;
       if (state.exam !== 'all' && state.exam !== 'police' && state.exam !== 'patwar' && state.exam !== 'vdo' && t.exam !== state.exam && t.exam !== 'both') return false;
       if (state.type !== 'all' && t.type !== state.type) return false;
@@ -42,7 +61,35 @@
       if (state.q && (t.title + ' ' + window.subjectLabel(t.subject || '')).toLowerCase().indexOf(state.q) === -1) return false;
       return true;
     });
-    document.getElementById('count-line').textContent = list.length + ' टेस्ट उपलब्ध हैं — हर टेस्ट में समय, नेगेटिव मार्किंग और अंत में पूरा विश्लेषण मिलेगा।';
+    var attemptedCount = base.filter(function (t) { return done[t.id]; }).length;
+    var pendingCount = base.length - attemptedCount;
+    var list = base.filter(function (t) {
+      if (state.status === 'attempted') return !!done[t.id];
+      if (state.status === 'pending') return !done[t.id];
+      return true;
+    });
+    if (state.sort !== 'default') {
+      list = list.map(function (t, i) { return { t: t, i: i }; }).sort(function (a, b) {
+        if (state.sort === 'name') {
+          var c = String(a.t.title).localeCompare(String(b.t.title), 'hi');
+          return c !== 0 ? c : a.i - b.i;
+        }
+        var da = done[a.t.id] ? 1 : 0, db = done[b.t.id] ? 1 : 0;
+        var d = state.sort === 'attempted-first' ? db - da : da - db;
+        return d !== 0 ? d : a.i - b.i;
+      }).map(function (x) { return x.t; });
+    }
+    var total = (window.TESTS || []).length;
+    document.getElementById('count-line').textContent =
+      list.length + ' टेस्ट दिख रहे हैं (कुल ' + total + ') • दिए हुए ' + attemptedCount + ' • बाकी ' + pendingCount +
+      ' — हर टेस्ट में समय, नेगेटिव मार्किंग और अंत में पूरा विश्लेषण मिलेगा।';
+    var caNote = document.getElementById('ca-note');
+    if (caNote) {
+      var showCa = state.subject === 'current' || state.q === 'ca' ||
+        state.q.indexOf('करेंट') !== -1 || state.q.indexOf('अफेयर्स') !== -1 || state.q.indexOf('current') !== -1;
+      caNote.hidden = !showCa;
+      if (showCa) caNote.textContent = CA_NOTE;
+    }
     document.getElementById('test-list').innerHTML = list.map(window.testCard).join('');
     document.getElementById('no-result').hidden = list.length > 0;
   }

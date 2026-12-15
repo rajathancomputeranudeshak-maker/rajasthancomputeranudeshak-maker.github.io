@@ -110,6 +110,7 @@
     (window.QUESTIONS_PATWAR_PYQ || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_VDO || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_VDO_PYQ || []).forEach(function (q) { bank.push(q); });
+    (window.QUESTIONS_NONVERBAL || []).forEach(function (q) { bank.push(q); });
     dateQuestions().forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
     window.BANK = bank;
@@ -132,7 +133,8 @@
     'data/rajasthan-gk-dates.js', 'data/pyq.js',
     'data/questions-police.js', 'data/questions-police-pyq.js',
     'data/questions-patwar.js', 'data/questions-patwar-pyq.js',
-    'data/questions-vdo.js', 'data/questions-vdo-pyq.js'
+    'data/questions-vdo.js', 'data/questions-vdo-pyq.js',
+    'data/questions-nonverbal.js'
   ];
   /* qid-prefix -> chunk file, taaki ek test ke liye sirf zaroori chunks load hon */
   var CHUNK_RULES = {};
@@ -173,6 +175,7 @@
     if (/^pat20/.test(id)) return 'data/questions-patwar-pyq.js';
     if (id.indexOf('vdop-') === 0) return 'data/questions-vdo.js';
     if (/^vdo/.test(id)) return 'data/questions-vdo-pyq.js';
+    if (id.indexOf('nv-') === 0) return 'data/questions-nonverbal.js';
     if (id.indexOf('ca-') === 0) return 'data/questions-current.js';
     if (id.indexOf('date-') === 0) return 'data/rajasthan-gk-dates.js';
     if (id.indexOf('top-w4-') === 0) {
@@ -200,7 +203,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = src + '?v=21';
+      s.src = src + '?v=22';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -247,7 +250,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'data/questions-en.js?v=21';
+      s.src = 'data/questions-en.js?v=22';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -256,7 +259,8 @@
   };
   /* English version mile to {q, options}, warna null (imaandar label ke liye).
      PYQ ka stored text pehle se English hai (asli paper bilingual tha);
-     sirf 2 Hindi PYQ + 300 CA ke anuvaad data/questions-en.js mein hain. */
+     data/questions-en.js mein 2 Hindi PYQ + 300 CA ke anuvaad aur
+     1,394 English-dominant mock practice questions (q+options as-is) hain. */
   window.enFor = function (q) {
     if (!q) return null;
     var map = window.QUESTIONS_EN || {};
@@ -489,7 +493,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=21').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=22').catch(function () {});
     });
   }
 })();

@@ -185,6 +185,29 @@
     }).sort(function (a, b) { return b.priority - a.priority; });
   }
 
+  /* High-Yield (PYQ repeat-frequency) for a track, from data/pyq-repeat.js.
+     Additive only: does not feed readiness/diagnostic/mission priority.
+     Returns null when PYQ_REPEAT is not loaded. */
+  function highYield(track, repeat) {
+    repeat = repeat || root.PYQ_REPEAT;
+    if (!repeat || !repeat.subjects) return null;
+    var exams = track === 'both' ? ['suchna', 'anudeshak']
+      : (['suchna', 'anudeshak', 'police', 'patwar', 'vdo'].indexOf(track) !== -1 ? [track] : ['suchna', 'anudeshak']);
+    function trackTotal(e) {
+      return exams.reduce(function (a, x) { return a + ((e.byExam || {})[x] || 0); }, 0);
+    }
+    function ranked(list) {
+      return (list || []).map(function (e) {
+        return { subject: e.subject, topic: e.topic, subtopic: e.subtopic,
+          total: e.total, trackTotal: trackTotal(e), byExam: e.byExam,
+          examCount: e.examCount, paperCount: e.paperCount };
+      }).filter(function (e) { return e.trackTotal > 0; })
+        .sort(function (a, b) { return b.trackTotal - a.trackTotal || b.total - a.total; });
+    }
+    return { generatedFrom: repeat.generatedFrom, exams: exams,
+      subjects: ranked(repeat.subjects), subtopics: ranked(repeat.subtopics) };
+  }
+
   /* Largest-remainder allocation of n questions across weighted subjects */
   function allocate(weights, n, minEach) {
     var subjects = Object.keys(weights);
@@ -320,26 +343,36 @@
   function saveRevision(q) { write(KEYS.revision, q); }
   function dueList(queue, today) {
     today = today || dateKey();
-    return Object.keys(queue).filter(function (id) { return queue[id].due <= today; })
-      .sort(function (a, b) { return queue[a].due < queue[b].due ? -1 : 1; });
+    return Object.keys(queue || {}).filter(function (id) {
+      var item = queue[id];
+      // Malformed/imported entry (no due) counts as due so it can self-heal
+      // through a revision set instead of crashing or getting stuck forever.
+      return item && typeof item === 'object' && (!item.due || item.due <= today);
+    }).sort(function (a, b) {
+      var da = queue[a].due || '', db = queue[b].due || '';
+      return da < db ? -1 : (da > db ? 1 : 0);
+    });
   }
   /* Apply one test result to the queue. Returns {added, advanced, graduated:[ids]}.
-     kind: 'revision' tests advance intervals; wrong anywhere (re)starts at 1 day. */
+     Wrong anywhere (re)starts at 1 day. Correct advances one interval ONLY when
+     the question is actually due — a 'revision' kind test (e.g. wrong-retry over
+     the whole notebook) must not let same-day repeats climb 1->3->7->21->45 and
+     graduate in one sitting; early correct practice keeps the stage as is. */
   function applyResultToQueue(queue, questions, answers, kind, today) {
     today = today || dateKey();
-    var added = 0, advanced = 0, graduated = [];
+    var added = 0, advanced = 0, graduated = [], seenIds = {};
     questions.forEach(function (q, i) {
+      if (seenIds[q.id]) return; // duplicate id in one test: count once only
+      seenIds[q.id] = 1;
       var item = queue[q.id];
-      if (answers[i] === -1) return; // skipped: no change
+      if (answers[i] === -1 || answers[i] == null) return; // skipped: no change
       if (answers[i] !== q.answer) {
         if (!item) added++;
         queue[q.id] = { stage: 0, due: addDays(today, INTERVALS[0]), lapses: (item ? item.lapses || 0 : 0) + 1, added: item ? item.added : today };
-      } else if (item) {
-        if (kind === 'revision' || item.due <= today) {
-          var next = (item.stage || 0) + 1;
-          if (next >= INTERVALS.length) { delete queue[q.id]; graduated.push(q.id); }
-          else { queue[q.id] = { stage: next, due: addDays(today, INTERVALS[next]), lapses: item.lapses || 0, added: item.added }; advanced++; }
-        }
+      } else if (item && (!item.due || item.due <= today)) {
+        var next = (item.stage || 0) + 1;
+        if (next >= INTERVALS.length) { delete queue[q.id]; graduated.push(q.id); }
+        else { queue[q.id] = { stage: next, due: addDays(today, INTERVALS[next]), lapses: item.lapses || 0, added: item.added }; advanced++; }
       }
     });
     return { added: added, advanced: advanced, graduated: graduated };
@@ -737,6 +770,7 @@
     KEYS: KEYS, INTERVALS: INTERVALS, TRACK_SUBJECTS: TRACK_SUBJECTS, PHASES: PHASES,
     dateKey: dateKey, addDays: addDays, daysBetween: daysBetween,
     subjectWeights: subjectWeights, subjectStats: subjectStats, priorityList: priorityList,
+    highYield: highYield,
     allocate: allocate, diagnosticQuestions: diagnosticQuestions,
     adaptiveQuestions: adaptiveQuestions, difficultyMix: difficultyMix, recentAccuracy: recentAccuracy,
     dueList: dueList, applyResultToQueue: applyResultToQueue,
@@ -776,7 +810,7 @@
       if (root.Store) {
         var wrongIds = [], outIds = res.graduated.slice();
         questions.forEach(function (q, i) {
-          if (answers[i] !== -1 && answers[i] !== q.answer) wrongIds.push(q.id);
+          if (answers[i] != null && answers[i] !== -1 && answers[i] !== q.answer) wrongIds.push(q.id);
           else if (answers[i] === q.answer && !queue[q.id] && res.graduated.indexOf(q.id) === -1) outIds.push(q.id);
         });
         root.Store.addWrong(wrongIds);

@@ -25,6 +25,7 @@
     if (t) html += ' • <a href="test.html?id=' + encodeURIComponent(t.id) + '">PYQ सेट</a>';
     return html;
   }
+  function pct1(n, total) { return Math.round(1000 * n / Math.max(1, total)) / 10; }
   function compareTable(title, note, a, b, subjects) {
     var max = 0;
     subjects.forEach(function (s) { max = Math.max(max, a.c[s] || 0, b.c[s] || 0); });
@@ -32,7 +33,8 @@
       var x = a.c[s] || 0, y = b.c[s] || 0;
       var trend = y > x ? '▲ बढ़ा' : (y < x ? '▼ घटा' : '— स्थिर');
       return '<tr><td><b>' + window.esc(window.subjectLabel(s)) + '</b></td>' +
-        '<td' + heat(x, max) + '>' + x + '</td><td' + heat(y, max) + '>' + y + '</td>' +
+        '<td' + heat(x, max) + '>' + x + ' <small>(' + pct1(x, a.total) + '%)</small></td>' +
+        '<td' + heat(y, max) + '>' + y + ' <small>(' + pct1(y, b.total) + '%)</small></td>' +
         '<td>' + trend + '</td><td>' + topicLinks(s) + '</td></tr>';
     }).join('');
     return '<h2 class="sec">' + title + '</h2><p class="sub">' + note + '</p>' +
@@ -56,9 +58,12 @@
   });
   var ranked = Object.keys(totals).sort(function (x, y) { return totals[y] - totals[x]; });
   var maxT = totals[ranked[0]] || 1;
+  var grandT = ranked.reduce(function (a, s) { return a + totals[s]; }, 0);
   var priority = ranked.map(function (s, i) {
     return '<tr><td>' + (i + 1) + '</td><td><b>' + window.esc(window.subjectLabel(s)) + '</b></td>' +
-      '<td>' + totals[s] + '</td><td><span class="bar"><i style="width:' + Math.round(100 * totals[s] / maxT) + '%"></i></span></td>' +
+      '<td>' + totals[s] + '</td>' +
+      '<td><span style="display:flex;align-items:center;gap:8px"><span class="bar" style="flex:1"><i style="width:' +
+      Math.round(100 * totals[s] / maxT) + '%"></i></span><b>' + pct1(totals[s], grandT) + '%</b></span></td>' +
       '<td>' + topicLinks(s) + '</td></tr>';
   }).join('');
 
@@ -135,7 +140,7 @@
       var trend = papers.length < 2 ? '— एक ही पेपर' :
         (lp - fp > 0.02 ? '▲ बढ़ा' : (fp - lp > 0.02 ? '▼ घटा' : '— स्थिर'));
       return '<tr><td><b>' + window.esc(window.subjectLabel(s)) + '</b></td>' +
-        papers.map(function (p) { return '<td' + heat(p.c[s] || 0, max) + '>' + (p.c[s] || 0) + '</td>'; }).join('') +
+        papers.map(function (p) { return '<td' + heat(p.c[s] || 0, max) + '>' + (p.c[s] || 0) + ' <small>(' + pct1(p.c[s] || 0, p.total) + '%)</small></td>'; }).join('') +
         '<td><b>' + agg[s] + '</b></td><td>' + Math.round(1000 * agg[s] / Math.max(1, grand)) / 10 + '%</td>' +
         '<td>' + trend + '</td><td>' + topicLinks(s) + '</td></tr>';
     }).join('');
@@ -217,7 +222,50 @@
       [paperCounts('anu2022p1', '2022 P-I'), paperCounts('anu2022p2', '2022 P-II'), paperCounts('anu2026p1', '2026 P-I'), paperCounts('anu2026p2', '2026 P-II')]);
   }
 
-  document.getElementById('analysis-root').innerHTML = fiveExamHeatmapHtml() + heatmapHtml() + allExamsHtml() +
+  /* ===== High-Yield: baar-baar aane wale vishay (data/pyq-repeat.js) =====
+     Counts of real PYQ only, generated offline from the 4 PYQ data files. */
+  var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'अनुदेशक', police: 'पुलिस', patwar: 'पटवार', vdo: 'VDO' };
+  function byExamText(byExam) {
+    return Object.keys(EXAM_LABEL).filter(function (x) { return byExam && byExam[x]; })
+      .map(function (x) { return EXAM_LABEL[x] + ' ' + byExam[x]; }).join(' • ');
+  }
+  function highYieldHtml() {
+    var R = window.PYQ_REPEAT;
+    if (!R || !R.subtopics || !R.subjects) return '';
+    var top30 = R.subtopics.slice(0, 30);
+    var maxSub = top30.length ? top30[0].total : 1;
+    var subRows = top30.map(function (e, i) {
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + window.esc(e.subtopic) + '</b><br><small>' +
+        window.esc(window.subjectLabel(e.subject)) + '</small></td>' +
+        '<td' + heat(e.total, maxSub) + '>' + e.total + ' बार</td>' +
+        '<td>' + window.esc(byExamText(e.byExam)) + '</td>' +
+        '<td>' + e.examCount + ' भर्ती • ' + e.paperCount + ' पेपर</td>' +
+        '<td>' + topicLinks(e.subject) + '</td></tr>';
+    }).join('');
+    var ranked = R.subjects.slice(0, 15);
+    var maxSubj = ranked.length ? ranked[0].total : 1;
+    var subjRows = ranked.map(function (e, i) {
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + window.esc(window.subjectLabel(e.subject)) + '</b></td>' +
+        '<td><b>' + e.total + '</b></td>' +
+        '<td><span style="display:flex;align-items:center;gap:8px"><span class="bar" style="flex:1"><i style="width:' +
+        Math.round(100 * e.total / maxSubj) + '%"></i></span><b>' + pct1(e.total, R.generatedFrom) + '%</b></span></td>' +
+        '<td>' + window.esc(byExamText(e.byExam)) + '</td>' +
+        '<td>' + topicLinks(e.subject) + '</td></tr>';
+    }).join('');
+    return '<h2 class="sec">बार-बार आने वाले विषय (High-Yield)</h2>' +
+      '<p class="sub">पाँचों भर्तियों के कुल <b>' + R.generatedFrom + ' असली PYQ</b> गिनकर बनाया गया — practice प्रश्न शामिल नहीं। ' +
+      'ईमानदार नोट: पुलिस के 7 पेपर (1,003 PYQ) सबसे ज़्यादा हैं, इसलिए कुल संख्या में पुलिस-भारी उपविषय ऊपर दिखेंगे; ' +
+      'अपनी भर्ती के कॉलम पर ध्यान दें। उपविषय का नाम डेटा में जैसा दर्ज है वैसा ही गिना गया है — हिंदी/English नाम वाला एक ही उपविषय अलग-अलग गिना जा सकता है।</p>' +
+      '<h3>Top 30 उपविषय — सबसे ज़्यादा बार आए</h3>' +
+      '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>#</th><th>उपविषय</th><th>कुल बार</th>' +
+      '<th>किस भर्ती में कितने</th><th>फैलाव</th><th>अभ्यास</th></tr></thead><tbody>' + subRows + '</tbody></table></div>' +
+      '<h3 style="margin-top:18px">विषय Repeat Ranking (Top 15)</h3>' +
+      '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>#</th><th>विषय</th><th>कुल PYQ</th>' +
+      '<th>हिस्सा (कुल ' + R.generatedFrom + ' में)</th><th>किस भर्ती में कितने</th><th>अभ्यास</th></tr></thead><tbody>' +
+      subjRows + '</tbody></table></div>';
+  }
+
+  document.getElementById('analysis-root').innerHTML = highYieldHtml() + fiveExamHeatmapHtml() + heatmapHtml() + allExamsHtml() +
     compareTable('कंप्यूटर अनुदेशक Paper I — 2022 vs 2026',
       '2022 Paper I के <b>' + p1a.total + '/95 valid</b> और 2026 Paper I के <b>' + p1b.total + '/98 valid</b> सत्यापित प्रश्न हैं (बचे हुए आकृति वाले प्रश्न और हटाए गए/bonus छोड़कर)।',
       p1a, p1b, gkSubjects) +
@@ -226,10 +274,10 @@
       p2a, p2b, compSubjects) +
     '<h2 class="sec">अगली भर्ती की प्राथमिकता (डेटा-आधारित)</h2>' +
     '<p class="sub">2022 + 2026 दोनों पेपरों में मिलाकर जिस विषय से सबसे ज़्यादा प्रश्न आए, वही सबसे ऊपर। पहले इन विषयों को पक्का करें।</p>' +
-    '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>#</th><th>विषय</th><th>कुल PYQ</th><th>भार</th><th>अभ्यास</th></tr></thead><tbody>' +
+    '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>#</th><th>विषय</th><th>कुल PYQ</th><th>भार (कुल ' + grandT + ' PYQ में हिस्सा)</th><th>अभ्यास</th></tr></thead><tbody>' +
     priority + '</tbody></table></div>' +
     '<h2 class="sec">सूचना सहायक 2023 — विषय-वार भार</h2>' +
-    '<p class="sub">असली पेपर (परीक्षा 21 Jan 2024) के ' + su.total + '/143 valid प्रश्नों का विश्लेषण (7 हटाए गए/bonus और 16 आकृति/ग्राफ वाले प्रश्न छोड़े गए)।</p>' +
+    '<p class="sub">असली पेपर (परीक्षा 21 Jan 2024) के ' + su.total + '/143 valid प्रश्नों का विश्लेषण (7 हटाए गए/bonus और 10 आकृति/ग्राफ वाले प्रश्न छोड़े गए)।</p>' +
     '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>विषय</th><th>प्रश्न</th><th>हिस्सा</th><th>अभ्यास</th></tr></thead><tbody>' +
     suRows + '</tbody></table></div>';
 })();

@@ -35,7 +35,7 @@ main{padding:26px 0 44px}
 h2.sec{font-size:22px;margin:28px 0 6px}
 p.sub{color:var(--muted);margin:0 0 16px}
 /* Exam cards */
-.exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:-8px}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:-8px}
 .exam-card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
 .exam-card.alt{border-top-color:var(--saffron)}
 .exam-card h3{margin:0 0 4px;font-size:20px}
@@ -354,4 +354,45 @@ img,svg{max-width:100%}
   .palette{gap:5px}
   .qcard{padding:14px 12px}
   .btn-row .btn{flex:1 1 auto}
+}
+
+/* ===== Attempt fixes: autosave/resume, pause, seen palette, Option-E, code block ===== */
+/* Palette: dekha-par-uttar-nahi (seen) aur E-chihnit alag rang; answered/marked inpar jeette hain */
+.pal.seen{background:#a9cdec;border-color:#6ea8d8;color:#073a66}
+.pal.e-marked{background:#7c5cbf;border-color:#7c5cbf;color:#fff}
+.pal.e-marked.marked{background:linear-gradient(135deg,#7c5cbf 55%,var(--amber) 55%)}
+[data-theme="dark"] .pal.seen{background:#274b73;border-color:#4da3e0;color:#d6e9ff}
+[data-theme="dark"] .pal.e-marked{background:#6a4bb5;border-color:#6a4bb5;color:#fff}
+/* Option-E */
+.opt.e-opt{border-style:dashed}
+.opt.e-opt .letter{background:#efeafd;color:#5b3ea8}
+.opt.e-opt.sel{border-color:#7c5cbf;background:#efeafd}
+.opt.e-opt.sel .letter{background:#7c5cbf;color:#fff}
+[data-theme="dark"] .opt.e-opt .letter{background:#2e2450;color:#c4aef5}
+[data-theme="dark"] .opt.e-opt.sel{background:#2e2450;border-color:#9a7fe0}
+.omr-toggle{display:flex;gap:11px;align-items:flex-start;background:#f6f9fc;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;margin:0 0 14px;cursor:pointer}
+.omr-toggle input{width:21px;height:21px;margin-top:3px;accent-color:#7c5cbf;flex:none}
+.omr-toggle small{color:var(--muted)}
+[data-theme="dark"] .omr-toggle{background:#101e33}
+.resume-note{margin:0 0 14px}
+/* Pause overlay (modal-bg reuse, confirm se upar) */
+.pause-bg{z-index:60}
+.pause-bg .modal{text-align:center}
+/* Code block */
+.code-block{background:#0d1b2e;color:#d6e9ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:14.5px;font-weight:400;line-height:1.55;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre;margin:10px 0;text-align:left;max-width:100%}
+.code-inline{background:#0d1b2e;color:#d6e9ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;padding:1px 7px;border-radius:6px;overflow-wrap:anywhere}
+.opt .code-block{margin:0;padding:8px 10px;font-size:13.5px;flex:1;min-width:0}
+.opt>span:last-child{min-width:0}
+.qtext .code-block,.sol .expl .code-block{font-size:14px}
+/* Pattern / syllabus label wrap: 'OMR नियम' jaisa label vertical na tute,
+   lamba value (b) apni jagah me wrap ho */
+.pattern li{align-items:flex-start}
+.pattern li>span{flex:0 0 auto;min-width:104px;white-space:nowrap}
+.pattern li>b{flex:1 1 auto;min-width:0;white-space:normal;text-align:right;overflow-wrap:break-word;word-break:normal}
+.syl-topic{align-items:flex-start;flex-wrap:wrap}
+.syl-topic>span{flex:1 1 auto;min-width:0;overflow-wrap:break-word;word-break:normal}
+.syl-topic .btn{flex:none;white-space:nowrap}
+@media(max-width:520px){
+  .pattern li>span{min-width:86px}
+  .code-block{font-size:13px;padding:10px}
 }

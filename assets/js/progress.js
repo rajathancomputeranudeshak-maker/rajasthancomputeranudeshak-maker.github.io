@@ -48,11 +48,21 @@
   }
 
   var lastB = window.Backup ? window.Backup.lastBackup() : 0;
-  var backupStale = attempts.length && (!lastB || Date.now() - lastB > 7 * 86400000);
-  var backupHtml = '<div class="panel no-print" style="margin-bottom:18px"><h3>प्रगति बैकअप (Backup / Restore)</h3>' +
-    '<p>आपकी प्रगति सिर्फ़ इसी browser में save है। बैकअप file download करके रखें — नया phone/browser हो तो वही file import करने से attempts, गलती रजिस्टर, revision और coach profile वापस आ जाएँगे (merge होता है, पुराना data नहीं मिटता)।</p>' +
-    (backupStale ? '<p><b>⚠️ ' + (lastB ? 'पिछला बैकअप 7 दिन से पुराना है' : 'अभी तक कोई बैकअप नहीं लिया') + ' — आज ही बैकअप लें।</b></p>' : '') +
-    (lastB ? '<p class="sub">पिछला बैकअप: ' + new Date(lastB).toLocaleString('hi-IN') + '</p>' : '') +
+  var backupAgeDays = lastB ? Math.floor((Date.now() - lastB) / 86400000) : null;
+  var backupReminder = attempts.length >= 5 && (!lastB || Date.now() - lastB > 7 * 86400000);
+  var backupHtml = '<div class="panel no-print" style="margin-bottom:18px;border:2px solid var(--saffron)"><h3>🛡 प्रगति बैकअप (Backup / Restore) — ज़रूरी</h3>' +
+    (backupReminder
+      ? '<div role="alert" style="background:#fff3e0;border:2px solid #e8760a;border-radius:10px;padding:12px 14px;margin:10px 0;color:#7a3c00">' +
+        '<b>⚠️ बैकअप reminder:</b> आप ' + attempts.length + ' टेस्ट दे चुके हैं और ' +
+        (lastB ? 'पिछला बैकअप ' + backupAgeDays + ' दिन पुराना है (7 दिन से ज़्यादा)' : 'अभी तक कोई बैकअप नहीं लिया गया है') +
+        '। अभी नीचे से बैकअप download करके सुरक्षित जगह रखें — device/browser बदलते ही बिना backup के सारी progress जा सकती है।</div>'
+      : '') +
+    '<p><b>ईमानदार नोट:</b> इस website पर login या backend (server) नहीं है, इसलिए आपकी प्रगति किसी server पर save नहीं होती — सिर्फ़ इसी browser/device में रहती है। ' +
+    'इसलिए <b>backup file ही progress बचाने और दूसरे phone/browser पर ले जाने का एकमात्र रास्ता है</b>। Browser data clear करना, phone बदलना या browser हटाना बिना backup के attempts, गलती रजिस्टर, revision और coach profile मिटा सकता है। ' +
+    'वही file import करने से सब वापस आ जाता है (merge होता है, पुराना data नहीं मिटता)।</p>' +
+    '<p><b>पिछला बैकअप:</b> ' + (lastB
+      ? new Date(lastB).toLocaleString('hi-IN') + ' (' + (backupAgeDays === 0 ? 'आज' : backupAgeDays + ' दिन पहले') + ')'
+      : 'कभी नहीं लिया गया') + '</p>' +
     '<div class="btn-row"><button class="btn saffron" id="backup-export" type="button">⬇ बैकअप Download करें</button>' +
     '<label class="btn ghost" for="backup-file" style="cursor:pointer">⬆ बैकअप Import करें</label>' +
     '<input type="file" id="backup-file" accept="application/json,.json" hidden></div>' +
@@ -66,7 +76,8 @@
       a.download = 'suchna-anudeshak-backup-' + new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.json';
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-      document.getElementById('backup-msg').textContent = 'बैकअप download हो गया। इसे सुरक्षित रखें।';
+      document.getElementById('backup-msg').textContent = 'बैकअप download हो गया (' +
+        new Date().toLocaleString('hi-IN') + ')। इसे सुरक्षित रखें — यही आपकी progress की एकमात्र copy है। पेज refresh करने पर ऊपर पिछला बैकअप तारीख़ update दिखेगी।';
     });
     var fi = document.getElementById('backup-file');
     if (fi) fi.addEventListener('change', function () {
@@ -161,11 +172,21 @@
   }
 
   var lastB = window.Backup ? window.Backup.lastBackup() : 0;
-  var backupStale = attempts.length && (!lastB || Date.now() - lastB > 7 * 86400000);
-  var backupHtml = '<div class="panel no-print" style="margin-bottom:18px"><h3>प्रगति बैकअप (Backup / Restore)</h3>' +
-    '<p>आपकी प्रगति सिर्फ़ इसी browser में save है। बैकअप file download करके रखें — नया phone/browser हो तो वही file import करने से attempts, गलती रजिस्टर, revision और coach profile वापस आ जाएँगे (merge होता है, पुराना data नहीं मिटता)।</p>' +
-    (backupStale ? '<p><b>⚠️ ' + (lastB ? 'पिछला बैकअप 7 दिन से पुराना है' : 'अभी तक कोई बैकअप नहीं लिया') + ' — आज ही बैकअप लें।</b></p>' : '') +
-    (lastB ? '<p class="sub">पिछला बैकअप: ' + new Date(lastB).toLocaleString('hi-IN') + '</p>' : '') +
+  var backupAgeDays = lastB ? Math.floor((Date.now() - lastB) / 86400000) : null;
+  var backupReminder = attempts.length >= 5 && (!lastB || Date.now() - lastB > 7 * 86400000);
+  var backupHtml = '<div class="panel no-print" style="margin-bottom:18px;border:2px solid var(--saffron)"><h3>🛡 प्रगति बैकअप (Backup / Restore) — ज़रूरी</h3>' +
+    (backupReminder
+      ? '<div role="alert" style="background:#fff3e0;border:2px solid #e8760a;border-radius:10px;padding:12px 14px;margin:10px 0;color:#7a3c00">' +
+        '<b>⚠️ बैकअप reminder:</b> आप ' + attempts.length + ' टेस्ट दे चुके हैं और ' +
+        (lastB ? 'पिछला बैकअप ' + backupAgeDays + ' दिन पुराना है (7 दिन से ज़्यादा)' : 'अभी तक कोई बैकअप नहीं लिया गया है') +
+        '। अभी नीचे से बैकअप download करके सुरक्षित जगह रखें — device/browser बदलते ही बिना backup के सारी progress जा सकती है।</div>'
+      : '') +
+    '<p><b>ईमानदार नोट:</b> इस website पर login या backend (server) नहीं है, इसलिए आपकी प्रगति किसी server पर save नहीं होती — सिर्फ़ इसी browser/device में रहती है। ' +
+    'इसलिए <b>backup file ही progress बचाने और दूसरे phone/browser पर ले जाने का एकमात्र रास्ता है</b>। Browser data clear करना, phone बदलना या browser हटाना बिना backup के attempts, गलती रजिस्टर, revision और coach profile मिटा सकता है। ' +
+    'वही file import करने से सब वापस आ जाता है (merge होता है, पुराना data नहीं मिटता)।</p>' +
+    '<p><b>पिछला बैकअप:</b> ' + (lastB
+      ? new Date(lastB).toLocaleString('hi-IN') + ' (' + (backupAgeDays === 0 ? 'आज' : backupAgeDays + ' दिन पहले') + ')'
+      : 'कभी नहीं लिया गया') + '</p>' +
     '<div class="btn-row"><button class="btn saffron" id="backup-export" type="button">⬇ बैकअप Download करें</button>' +
     '<label class="btn ghost" for="backup-file" style="cursor:pointer">⬆ बैकअप Import करें</label>' +
     '<input type="file" id="backup-file" accept="application/json,.json" hidden></div>' +
@@ -179,7 +200,8 @@
       a.download = 'suchna-anudeshak-backup-' + new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.json';
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-      document.getElementById('backup-msg').textContent = 'बैकअप download हो गया। इसे सुरक्षित रखें।';
+      document.getElementById('backup-msg').textContent = 'बैकअप download हो गया (' +
+        new Date().toLocaleString('hi-IN') + ')। इसे सुरक्षित रखें — यही आपकी progress की एकमात्र copy है। पेज refresh करने पर ऊपर पिछला बैकअप तारीख़ update दिखेगी।';
     });
     var fi = document.getElementById('backup-file');
     if (fi) fi.addEventListener('change', function () {

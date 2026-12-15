@@ -13,6 +13,9 @@
   var ready = Coach.readiness(window.BANK, track, attempts, Coach.revisionQueue(), Coach.revisionDone());
   var due = Coach.dueCount();
   var diag = Coach.diagnostic();
+  var hy = Coach.highYield ? Coach.highYield(track) : null;
+  var hyTop = {};
+  if (hy) hy.subjects.slice(0, 5).forEach(function (e) { hyTop[e.subject] = e.trackTotal; });
   var isPolice = track === 'police' || track === 'patwar' || track === 'vdo'; /* no typing/drills tracks */
   function phaseGoal(ph) { return isPolice ? ph.goal.replace(' और टाइपिंग', '') : ph.goal; }
   var TRACK_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक' };
@@ -123,6 +126,38 @@
     (sprintDone ? ' <b>आज का sprint पूरा हो चुका है — फिर से देकर स्कोर सुधारें।</b>' : '') + '</p></div>' +
     '<button class="btn" id="sprint-btn" type="button">आज का Sprint शुरू करें (20 प्रश्न • 15 मिनट)</button></div>';
 
+  /* High-Yield Revision: PYQ repeat-frequency (data/pyq-repeat.js), track-wise.
+     Additive section only — readiness/mission formula untouched. */
+  if (hy && hy.subjects.length) {
+    var hyExamText = hy.exams.map(function (x) { return TRACK_LABEL[x] || x; }).join(' + ');
+    html += '<h2 class="sec">High-Yield Revision — बार-बार आने वाले विषय</h2>' +
+      '<p class="sub">' + window.esc(hyExamText) + ' के असली PYQ गिनकर: जो विषय/उपविषय बार-बार आए, उनका revision सबसे पहले पक्का करें ' +
+      '(कुल ' + hy.generatedFrom + ' PYQ, पाँचों भर्ती)। <a href="analysis.html">पूरी High-Yield तालिका देखें</a></p>' +
+      '<div class="panel"><h3>आपकी भर्ती के Top विषय (PYQ में कितनी बार)</h3><ol class="focus-list">' +
+      hy.subjects.slice(0, 6).map(function (e) {
+        var pyqSet = (window.TESTS || []).filter(function (t) { return t.id.indexOf('pyq-topic-' + e.subject) === 0; })[0];
+        return '<li><b>' + window.esc(window.subjectLabel(e.subject)) + '</b> — ' + e.trackTotal + ' PYQ' +
+          (stats[e.subject] && stats[e.subject].total >= 5
+            ? ', आपकी सटीकता ' + Math.round(stats[e.subject].scorePct * 100) + '%'
+            : ', अभी शुरू नहीं हुआ') +
+          ' <a href="tests.html?subject=' + e.subject + '">टॉपिक टेस्ट</a>' +
+          (pyqSet ? ' • <a href="test.html?id=' + encodeURIComponent(pyqSet.id) + '">PYQ सेट</a>' : '') + '</li>';
+      }).join('') + '</ol>' +
+      (hy.subtopics.length
+        ? '<h3 style="margin-top:14px">बार-बार आने वाले उपविषय</h3><p>' +
+          hy.subtopics.slice(0, 8).map(function (e) {
+            return '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="tests.html?subject=' + e.subject + '">' +
+              window.esc(e.subtopic) + ' (' + e.trackTotal + ' बार)</a>';
+          }).join(' ') + '</p>'
+        : '') +
+      '<p style="margin-top:12px"><b>Revision due:</b> ' +
+      (due
+        ? due + ' प्रश्न आज due हैं — High-Yield विषयों से पहले इन्हें निपटाएँ। ' +
+          '<button class="btn small saffron" id="hy-rev-btn" type="button">रिवीजन सेट शुरू करें (' + Math.min(due, 50) + ' प्रश्न)</button>'
+        : 'आज कोई प्रश्न due नहीं है — ऊपर के High-Yield विषयों का टॉपिक टेस्ट दें।') +
+      '</p></div>';
+  }
+
   /* Hard-mode Paper II drills (Anudeshak only; police track par hide) */
   if (!isPolice) html += '<h2 class="sec">4.5 Hard-Mode Drills — Paper II Special</h2>' +
     '<p class="sub">20 hard सवाल, 15 मिनट, −1/3 नेगेटिव। रोज़ नया सेट (date-seeded)।</p>' +
@@ -140,7 +175,8 @@
       var pct = d && d.total >= 5 ? Math.round(d.scorePct * 100) : null;
       var cls = pct === null ? 'heat-none' : pct < 40 ? 'heat-weak' : pct < 70 ? 'heat-mid' : 'heat-strong';
       return '<a class="heat ' + cls + '" href="tests.html?subject=' + s + '"><b>' + window.esc(window.subjectLabel(s)) + '</b>' +
-        '<span>PYQ भार ' + Math.round(weights[s] * 100) + '%</span>' +
+        '<span>PYQ भार ' + Math.round(weights[s] * 100) + '%' +
+        (hyTop[s] ? ' • 🔥 High-Yield (' + hyTop[s] + ' PYQ)' : '') + '</span>' +
         '<span>' + (pct === null ? 'अभी शुरू नहीं' : 'सटीकता ' + pct + '% (' + d.total + ' प्रश्न)') + '</span></a>';
     }).join('') + '</div>' +
     '<div class="panel" style="margin-top:14px"><h3>अगले 7 दिन इन विषयों पर सबसे ज़्यादा ध्यान दें</h3>' +
@@ -400,6 +436,8 @@
   });
   var revBtn = document.getElementById('rev-btn');
   if (revBtn) revBtn.addEventListener('click', function () { startRevision(this); });
+  var hyRevBtn = document.getElementById('hy-rev-btn');
+  if (hyRevBtn) hyRevBtn.addEventListener('click', function () { startRevision(this); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-drill]'), function (b) {
     b.addEventListener('click', function () { startDrill(b.getAttribute('data-drill'), b); });
   });
@@ -418,14 +456,70 @@
     en: [
       'The Rajasthan Public Service Commission conducts examinations for various posts in the state government. Candidates must prepare systematically, revise regularly and practice previous year questions to understand the pattern of the examination and improve speed and accuracy.',
       'A computer is an electronic device that accepts data, processes it according to instructions and produces useful information. Understanding fundamentals, operating systems, networks and databases is essential for every aspirant of computer instructor and informatics assistant examinations.',
-      'Regular practice is the key to success in typing tests. Keep your eyes on the passage, maintain correct posture and focus on accuracy first. Speed will increase gradually with daily practice of Hindi and English typing for at least twenty minutes.'
+      'Regular practice is the key to success in typing tests. Keep your eyes on the passage, maintain correct posture and focus on accuracy first. Speed will increase gradually with daily practice of Hindi and English typing for at least twenty minutes.',
+      'Rajasthan is the largest state of India by area and is known for its forts, palaces and colourful culture. Jaipur is its capital, while Jodhpur, Udaipur, Bikaner and Jaisalmer attract visitors from all over the world every year.',
+      'The internet has changed the way people learn, work and communicate. Online classes, digital payments and government services on mobile phones have made daily life easier, but users must also stay alert about passwords, fraud calls and fake messages.',
+      'Good health depends on simple daily habits. A balanced diet, regular exercise, enough sleep and drinking clean water keep the body active and the mind fresh. Students who follow a fixed routine usually remember their lessons for a longer time.',
+      'Every competitive examination rewards patience and honest self analysis. After each mock test, note the topics where marks were lost, revise those topics the same day and attempt a similar set again after a week to check real improvement.',
+      'Libraries and reading rooms play an important role in the life of a student. A quiet place, a fixed timetable and the company of serious friends create an environment where even difficult subjects become easy to understand step by step.'
     ],
     hi: [
       'राजस्थान लोक सेवा आयोग राज्य सरकार के विभिन्न पदों के लिए परीक्षाएँ आयोजित करता है। अभ्यर्थियों को व्यवस्थित तैयारी करनी चाहिए, नियमित दोहराव करना चाहिए और पिछले वर्षों के प्रश्नों का अभ्यास करके परीक्षा का पैटर्न समझना चाहिए।',
       'कंप्यूटर एक इलेक्ट्रॉनिक उपकरण है जो डेटा स्वीकार करता है, निर्देशों के अनुसार उसका प्रसंस्करण करता है और उपयोगी सूचना देता है। कंप्यूटर अनुदेशक और सूचना सहायक परीक्षा के हर अभ्यर्थी के लिए मूलभूत जानकारी आवश्यक है।',
-      'टाइपिंग परीक्षा में सफलता की कुंजी नियमित अभ्यास है। आँखें पैसेज पर रखें, सही मुद्रा बनाएँ और पहले सटीकता पर ध्यान दें। हिंदी और अंग्रेज़ी टाइपिंग के रोज़ के अभ्यास से गति धीरे-धीरे बढ़ती जाएगी।'
+      'टाइपिंग परीक्षा में सफलता की कुंजी नियमित अभ्यास है। आँखें पैसेज पर रखें, सही मुद्रा बनाएँ और पहले सटीकता पर ध्यान दें। हिंदी और अंग्रेज़ी टाइपिंग के रोज़ के अभ्यास से गति धीरे-धीरे बढ़ती जाएगी।',
+      'राजस्थान क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य है और अपने किलों, महलों तथा रंगीन संस्कृति के लिए प्रसिद्ध है। जयपुर इसकी राजधानी है, जबकि जोधपुर, उदयपुर, बीकानेर और जैसलमेर हर साल देश-विदेश के पर्यटकों को आकर्षित करते हैं।',
+      'इंटरनेट ने पढ़ने, काम करने और बातचीत करने का तरीका बदल दिया है। ऑनलाइन कक्षाएँ, डिजिटल भुगतान और मोबाइल पर सरकारी सेवाएँ जीवन को आसान बनाती हैं, लेकिन पासवर्ड, ठगी वाली कॉल और नकली संदेशों से सावधान रहना भी ज़रूरी है।',
+      'अच्छा स्वास्थ्य रोज़ की सरल आदतों पर निर्भर करता है। संतुलित भोजन, नियमित व्यायाम, पर्याप्त नींद और साफ़ पानी शरीर को सक्रिय और मन को ताज़ा रखते हैं। निश्चित दिनचर्या अपनाने वाले विद्यार्थी पाठ लंबे समय तक याद रखते हैं।',
+      'हर प्रतियोगी परीक्षा धैर्य और ईमानदार आत्म-विश्लेषण का फल देती है। हर मॉक टेस्ट के बाद उन विषयों को नोट करें जिनमें अंक कटे, उसी दिन उनका दोहराव करें और एक सप्ताह बाद वैसा ही सेट फिर देकर असली सुधार जाँचें।',
+      'पुस्तकालय और वाचनालय विद्यार्थी के जीवन में महत्वपूर्ण भूमिका निभाते हैं। शांत स्थान, निश्चित समय-सारणी और गंभीर मित्रों का साथ ऐसा माहौल बनाता है जहाँ कठिन विषय भी कदम-दर-कदम आसानी से समझ आने लगते हैं।'
     ]
   };
+  /* Repeat-avoid: pichhla passage index yaad rakho, agla start usi se na ho;
+     passage jodne par shuffle karke alag-alag paragraph, ek hi baar me repeat nahi. */
+  function lastPassageIdx(key) {
+    try {
+      var m = JSON.parse(localStorage.getItem('ssca_typing_last_passage_v1') || '{}');
+      return typeof m[key] === 'number' ? m[key] : -1;
+    } catch (e) { return -1; }
+  }
+  function savePassageIdx(key, idx) {
+    try {
+      var m = JSON.parse(localStorage.getItem('ssca_typing_last_passage_v1') || '{}');
+      m[key] = idx;
+      localStorage.setItem('ssca_typing_last_passage_v1', JSON.stringify(m));
+    } catch (e) {}
+  }
+  function buildPassage(key) {
+    var list = PASSAGES[key];
+    var last = lastPassageIdx(key);
+    var order = list.map(function (_, i) { return i; });
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    if (order.length > 1 && order[0] === last) {
+      var t2 = order[0]; order[0] = order[1]; order[1] = t2;
+    }
+    var parts = [], len = 0, pos = 0, prevIdx = -1, firstIdx = order[0];
+    while (len < 900) {
+      if (pos >= order.length) { /* naya cycle: shuffle, pehla pichhle se alag */
+        for (var a = order.length - 1; a > 0; a--) {
+          var b = Math.floor(Math.random() * (a + 1));
+          var t3 = order[a]; order[a] = order[b]; order[b] = t3;
+        }
+        if (order.length > 1 && order[0] === prevIdx) {
+          var t4 = order[0]; order[0] = order[1]; order[1] = t4;
+        }
+        pos = 0;
+      }
+      var idx = order[pos++];
+      parts.push(list[idx]);
+      len += list[idx].length + 1;
+      prevIdx = idx;
+    }
+    savePassageIdx(key, firstIdx);
+    return parts.join(' ');
+  }
   var ty = null;
   function tyStats() {
     if (!ty) return { wpm: 0, acc: 100, correct: 0 };
@@ -445,9 +539,7 @@
   document.getElementById('ty-start').addEventListener('click', function () {
     var lang = document.getElementById('ty-lang').value;
     var mins = parseInt(document.getElementById('ty-min').value, 10);
-    var list = PASSAGES[lang === 'kruti' ? 'hi' : lang];
-    var passage = list[Math.floor(Math.random() * list.length)];
-    while (passage.length < 900) passage += ' ' + list[Math.floor(Math.random() * list.length)];
+    var passage = buildPassage(lang === 'kruti' ? 'hi' : lang);
     ty = { lang: lang, mins: mins, passage: passage, startedAt: Date.now(), timer: null, noBackspace: document.getElementById('ty-nobs').checked, pendingI: false };
     document.getElementById('ty-passage').textContent = passage;
     var input = document.getElementById('ty-input');

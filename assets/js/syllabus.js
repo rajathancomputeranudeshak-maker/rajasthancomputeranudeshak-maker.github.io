@@ -32,6 +32,7 @@
     row('culture', 'राजस्थान कला एवं संस्कृति'),
     row('polity', 'राजस्थान प्रशासन'),
     row('economy', 'राजस्थान अर्थव्यवस्था'),
+    row('district', 'जिला विशेष — राजस्थान के जिलों का सामान्य ज्ञान'),
     row('fundamentals', 'Computer System, Input-Output Devices, Scanner, Data Representation, Number System, Files'),
     row('os', 'Operating System'),
     row('office', 'MS Word, Excel, PowerPoint, Access'),
@@ -40,7 +41,7 @@
     row('web', 'Web Publishing, HTML, E-Commerce'),
     row('security', 'Viruses, Firewalls, Backup, Computer Security'),
     row('itdev', 'IT Developments, Current Affairs (स्थायी अवधारणाएँ)'),
-    row('current', 'करेंट अफेयर्स — पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, थोड़ा विश्व)')
+    row('current', 'करेंट अफेयर्स — मई–दिसंबर 2026, पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं) • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update')
   ].join('');
 
   document.getElementById('syl-anu-1').innerHTML = [
@@ -49,8 +50,9 @@
     row('geography', 'राजस्थान भूगोल'),
     row('science', 'सामान्य विज्ञान'),
     row('economy', 'राजस्थान समसामयिकी से जुड़े स्थायी विषय'),
-    row('current', 'करेंट अफेयर्स — पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, थोड़ा विश्व)'),
+    row('current', 'करेंट अफेयर्स — मई–दिसंबर 2026, पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं) • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update'),
     row('polity', 'राजस्थान प्रशासन'),
+    row('district', 'जिला विशेष — राजस्थान के जिलों का सामान्य ज्ञान'),
     row('reasoning', 'Logical Reasoning, Analytical Ability, Decision Making, Mental Ability'),
     row('numeracy', 'Basic Numeracy + Data Interpretation (Class X स्तर)')
   ].join('');
@@ -75,7 +77,7 @@
     row('numeracy', 'Part A — गणित', 'police'),
     row('fundamentals', 'Part A — कंप्यूटर (मूलभूत)', 'police'),
     row('science', 'Part B — सामान्य विज्ञान', 'police'),
-    row('current', 'Part B — करेंट अफेयर्स', 'police'),
+    row('current', 'Part B — करेंट अफेयर्स (मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update)', 'police'),
     row('law', 'Part B — महिला/बाल अधिकार, कानून व योजनाएँ', 'police'),
     row('history', 'Part C — राजस्थान इतिहास', 'police'),
     row('geography', 'Part C — राजस्थान भूगोल', 'police'),
@@ -92,7 +94,7 @@
     row('polity', 'खंड 1+2 — भारत व राजस्थान राजनीति/प्रशासन', 'patwar'),
     row('culture', 'खंड 2 (30 प्रश्न) — राजस्थान कला-संस्कृति', 'patwar'),
     row('economy', 'खंड 1+2 — अर्थव्यवस्था व योजनाएँ', 'patwar'),
-    row('current', 'खंड 1 — करेंट अफेयर्स (राजस्थान + भारत)', 'patwar'),
+    row('current', 'खंड 1 — करेंट अफेयर्स (राजस्थान + भारत, विश्व बिल्कुल नहीं; मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update)', 'patwar'),
     row('district', 'खंड 2 — जिला विशेष', 'patwar'),
     row('hindi', 'खंड 3 (22 प्रश्न) — सामान्य हिंदी', 'patwar'),
     row('english', 'खंड 3 — General English', 'patwar'),
@@ -107,7 +109,7 @@
     row('hindi', 'सामान्य हिंदी (30 अंक / 24 प्रश्न)', 'vdo'),
     row('english', 'General English (20 अंक / 16 प्रश्न)', 'vdo'),
     row('numeracy', 'गणित (30 अंक / 24 प्रश्न)', 'vdo'),
-    row('current', 'सामान्य ज्ञान — करेंट अफेयर्स (GK 20 अंक का भाग)', 'vdo'),
+    row('current', 'सामान्य ज्ञान — करेंट अफेयर्स (GK 20 अंक का भाग; मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update)', 'vdo'),
     row('science', 'सामान्य ज्ञान — सामान्य विज्ञान (GK 20 अंक का भाग)', 'vdo'),
     row('geography', 'भूगोल एवं प्राकृतिक संसाधन (30 अंक / 24 प्रश्न)', 'vdo'),
     row('economy', 'राजस्थान कृषि एवं आर्थिक संसाधन (30 अंक / 24 प्रश्न)', 'vdo'),
