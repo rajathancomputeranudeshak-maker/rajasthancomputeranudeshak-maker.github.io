@@ -93,6 +93,7 @@
     (window.QUESTIONS_COMPUTER || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_WAVE1 || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_WAVE2 || []).forEach(function (q) { bank.push(q); });
+    (window.QUESTIONS_WAVE3 || []).forEach(function (q) { bank.push(q); });
     dateQuestions().forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
     window.BANK = bank;
@@ -108,11 +109,12 @@
     'data/questions-gk.js', 'data/questions-computer.js',
     'data/questions-wave1-gk.js', 'data/questions-wave1-computer.js',
     'data/questions-wave2-gk.js', 'data/questions-wave2-ability.js', 'data/questions-wave2-computer.js',
+    'data/questions-wave3-gk.js', 'data/questions-wave3-gk2.js', 'data/questions-wave3-ability.js', 'data/questions-wave3-computer.js', 'data/questions-wave3-computer2.js',
     'data/rajasthan-gk-dates.js', 'data/pyq.js'
   ];
   var bankPromise = null;
   window.bankLoaded = function () {
-    return !!(window.QUESTIONS_WAVE2 && window.QUESTIONS_PYQ);
+    return !!(window.QUESTIONS_WAVE3 && window.QUESTIONS_PYQ);
   };
   window.loadBank = function () {
     if (window.bankLoaded()) return Promise.resolve(window.BANK);
@@ -121,7 +123,7 @@
       return chain.then(function () {
         return new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = src + '?v=10';
+          s.src = src + '?v=11';
           s.onload = resolve;
           s.onerror = function () { reject(new Error('load failed: ' + src)); };
           document.head.appendChild(s);
@@ -342,7 +344,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=10').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=11').catch(function () {});
     });
   }
 })();
