@@ -1,9 +1,12 @@
 (function () {
   'use strict';
-  var pyqTests = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam !== 'police'; });
+  var pyqTests = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam !== 'police' && t.exam !== 'patwar'; });
   var policePyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'police'; });
   var policeEl = document.getElementById('pyq-police');
   if (policeEl && policePyq.length) policeEl.innerHTML = policePyq.map(window.testCard).join('');
+  var patwarPyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'patwar'; });
+  var patwarEl = document.getElementById('pyq-patwar');
+  if (patwarEl && patwarPyq.length) patwarEl.innerHTML = patwarPyq.map(window.testCard).join('');
   if (pyqTests.length) {
     document.getElementById('pyq-tests').innerHTML =
       '<h2 class="sec">PYQ ऑनलाइन टेस्ट</h2><p class="sub">सत्यापित पिछले प्रश्नों पर आधारित टेस्ट — हर प्रश्न पर परीक्षा और वर्ष लिखा है।</p>' +

@@ -70,7 +70,9 @@
     both: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science', 'district', 'current',
       'pedagogy', 'fundamentals', 'office', 'programming', 'dsa', 'os', 'networks', 'security', 'dbms', 'sad', 'web', 'itdev'],
     police: ['reasoning', 'numeracy', 'fundamentals', 'science', 'current', 'law',
-      'history', 'geography', 'culture', 'polity', 'economy', 'district']
+      'history', 'geography', 'culture', 'polity', 'economy', 'district'],
+    patwar: ['reasoning', 'numeracy', 'hindi', 'english', 'science', 'current', 'revenue',
+      'history', 'geography', 'culture', 'polity', 'economy', 'district', 'fundamentals', 'office']
   };
 
   /* PYQ weightage per subject for a track, computed from transcribed PYQ data.
@@ -114,6 +116,17 @@
         pw.law = 0.08;
       }
       return pw;
+    }
+    if (track === 'patwar') {
+      var tw = rawFor({ pat2025s1: 2, pat2025s2: 2, pat2021a: 1 });
+      /* Revenue/land-records is supplementary job knowledge (not an official
+         section) but patwar-specific: 3% floor so it is not starved. */
+      if (tw.revenue < 0.03) {
+        var tscale = 0.97 / (1 - tw.revenue);
+        Object.keys(tw).forEach(function (k) { if (k !== 'revenue') tw[k] *= tscale; });
+        tw.revenue = 0.03;
+      }
+      return tw;
     }
     var both = {}, tot = 0;
     subjects.forEach(function (s) { both[s] = ((anu[s] || 0) + (su[s] || 0)) / 2; tot += both[s]; });
@@ -206,6 +219,17 @@
     n = n || 50;
     var weights = subjectWeights(bank, track);
     var alloc = allocate(weights, n, 1);
+    if (track === 'patwar') {
+      // Patwar diagnostic mein Hindi/English/Revenue pakka shamil hon
+      ['hindi', 'english', 'revenue'].forEach(function (s) {
+        if (alloc[s] != null && alloc[s] < 2) {
+          var need2 = 2 - alloc[s];
+          var donor2 = Object.keys(alloc).sort(function (a, b) { return alloc[b] - alloc[a]; })
+            .filter(function (x) { return x !== s && alloc[x] > 2; })[0];
+          if (donor2) { var take2 = Math.min(need2, alloc[donor2] - 2); alloc[donor2] -= take2; alloc[s] += take2; }
+        }
+      });
+    }
     if (track === 'police' && alloc.law != null && alloc.law < 3) {
       // Police diagnostic mein women/children law pakka shamil ho (Part B)
       var need = 3 - alloc.law;

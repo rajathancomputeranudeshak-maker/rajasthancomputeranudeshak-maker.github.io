@@ -13,9 +13,9 @@
   var ready = Coach.readiness(window.BANK, track, attempts, Coach.revisionQueue(), Coach.revisionDone());
   var due = Coach.dueCount();
   var diag = Coach.diagnostic();
-  var isPolice = track === 'police';
+  var isPolice = track === 'police' || track === 'patwar'; /* no typing/drills tracks */
   function phaseGoal(ph) { return isPolice ? ph.goal.replace(' और टाइपिंग', '') : ph.goal; }
-  var TRACK_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', both: 'सूचना सहायक + अनुदेशक' };
+  var TRACK_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', both: 'सूचना सहायक + अनुदेशक' };
 
   function launchDynamic(kind, title, questions, minutes, negative) {
     var test = {
@@ -36,7 +36,7 @@
     try { sessionStorage.setItem('ssca_dynamic_test', JSON.stringify(test)); } catch (e) {}
     location.href = 'test.html?id=coach-' + kind;
   }
-  function negForTrack() { return track === 'suchna' ? 0 : track === 'police' ? 0.25 : 0.3333; }
+  function negForTrack() { return track === 'suchna' ? 0 : track === 'police' ? 0.25 : track === 'patwar' ? 0.6667 : 0.3333; }
 
   /* ---------- Hero stats ---------- */
   var day = profile ? Coach.planDay(profile, today) : 0;
@@ -55,7 +55,7 @@
   html += '<h2 class="sec">1. आपकी तैयारी की सेटिंग</h2>' +
     '<div class="panel"><div class="coach-form">' +
     '<label>लक्ष्य भर्ती<select class="sel" id="cf-track">' +
-    ['suchna', 'anudeshak', 'police', 'both'].map(function (t) {
+    ['suchna', 'anudeshak', 'police', 'patwar', 'both'].map(function (t) {
       return '<option value="' + t + '"' + (track === t ? ' selected' : '') + '>' + TRACK_LABEL[t] + '</option>';
     }).join('') + '</select></label>' +
     '<label>रोज़ पढ़ाई के घंटे<select class="sel" id="cf-hours">' +
@@ -294,9 +294,10 @@
   /* ---------- Notes ---------- */
   var noteSubjects = Object.keys(window.NOTES || {});
   if (isPolice) {
-    var policeSubjects = (Coach.TRACK_SUBJECTS && Coach.TRACK_SUBJECTS.police) || [];
-    noteSubjects = noteSubjects.filter(function (s) { return policeSubjects.indexOf(s) !== -1; });
-    noteSubjects.sort(function (a, b) { return (b === 'law') - (a === 'law'); });
+    var trackSubjects = (Coach.TRACK_SUBJECTS && Coach.TRACK_SUBJECTS[track]) || [];
+    noteSubjects = noteSubjects.filter(function (s) { return trackSubjects.indexOf(s) !== -1; });
+    var firstNote = track === 'patwar' ? 'revenue' : 'law';
+    noteSubjects.sort(function (a, b) { return (b === firstNote) - (a === firstNote); });
   }
   var currentNote = noteSubjects[0];
   function renderNotes() {

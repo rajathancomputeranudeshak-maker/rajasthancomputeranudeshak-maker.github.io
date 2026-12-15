@@ -2,12 +2,14 @@
   'use strict';
   function row(subject, desc, exam) {
     var n = (window.TESTS || []).filter(function (t) {
-      return t.type === 'topic' && t.subject === subject && (exam ? t.exam === exam : t.exam !== 'police');
+      return t.type === 'topic' && t.subject === subject && (exam ? t.exam === exam : (t.exam !== 'police' && t.exam !== 'patwar'));
     }).length;
     var pyq;
-    if (exam === 'police') {
-      pyq = window.QUESTIONS_POLICE_PYQ ? window.QUESTIONS_POLICE_PYQ.filter(function (q) { return q.subject === subject; }).length
-        : ((window.BANK_INDEX && window.BANK_INDEX.policePyqBySubject && window.BANK_INDEX.policePyqBySubject[subject]) || 0);
+    if (exam === 'police' || exam === 'patwar') {
+      var pyqArr = exam === 'police' ? window.QUESTIONS_POLICE_PYQ : window.QUESTIONS_PATWAR_PYQ;
+      var pyqIdx = window.BANK_INDEX && (exam === 'police' ? window.BANK_INDEX.policePyqBySubject : window.BANK_INDEX.patwarPyqBySubject);
+      pyq = pyqArr ? pyqArr.filter(function (q) { return q.subject === subject; }).length
+        : ((pyqIdx && pyqIdx[subject]) || 0);
     } else if (window.QUESTIONS_PYQ) {
       pyq = window.QUESTIONS_PYQ.filter(function (q) { return q.subject === subject; }).length;
     } else if (window.BANK_INDEX && window.BANK_INDEX.pyqByPaper) {
@@ -81,5 +83,23 @@
     row('polity', 'Part C — राजनीति एवं प्रशासन', 'police'),
     row('economy', 'Part C — अर्थव्यवस्था एवं योजनाएँ', 'police'),
     row('district', 'Part C — जिला विशेष', 'police')
+  ].join('');
+  var patwarEl = document.getElementById('syl-patwar');
+  if (patwarEl) patwarEl.innerHTML = [
+    row('science', 'खंड 1 (38 प्रश्न) — सामान्य विज्ञान', 'patwar'),
+    row('history', 'खंड 1+2 — भारत व राजस्थान इतिहास', 'patwar'),
+    row('geography', 'खंड 1+2 — भारत व राजस्थान भूगोल', 'patwar'),
+    row('polity', 'खंड 1+2 — भारत व राजस्थान राजनीति/प्रशासन', 'patwar'),
+    row('culture', 'खंड 2 (30 प्रश्न) — राजस्थान कला-संस्कृति', 'patwar'),
+    row('economy', 'खंड 1+2 — अर्थव्यवस्था व योजनाएँ', 'patwar'),
+    row('current', 'खंड 1 — करेंट अफेयर्स (राजस्थान + भारत)', 'patwar'),
+    row('district', 'खंड 2 — जिला विशेष', 'patwar'),
+    row('hindi', 'खंड 3 (22 प्रश्न) — सामान्य हिंदी', 'patwar'),
+    row('english', 'खंड 3 — General English', 'patwar'),
+    row('reasoning', 'खंड 4 (45 प्रश्न) — मानसिक योग्यता व तर्कशक्ति', 'patwar'),
+    row('numeracy', 'खंड 4 — मूल संख्यात्मक दक्षता (गणित)', 'patwar'),
+    row('fundamentals', 'खंड 5 (15 प्रश्न) — बेसिक कंप्यूटर', 'patwar'),
+    row('office', 'खंड 5 — MS Office / डेटा प्रोसेसिंग', 'patwar'),
+    row('revenue', 'पूरक — भूमि अभिलेख व राजस्व (पटवार कार्य-ज्ञान, आधिकारिक खंड नहीं)', 'patwar')
   ].join('');
 })();
