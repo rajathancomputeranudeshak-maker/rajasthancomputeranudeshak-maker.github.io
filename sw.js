@@ -1,13 +1,13 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v14';
+var CACHE = 'ssca-test-series-v15';
 var PRECACHE = [
   './', 'index.html', 'coach.html', 'tests.html', 'test.html', 'pyq.html', 'analysis.html', 'syllabus.html', 'progress.html', '404.html',
   'manifest.webmanifest', 'favicon.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg',
-  'assets/css/style.css?v=14',
-  'assets/js/common.js?v=14', 'assets/js/cards.js?v=14', 'assets/js/home.js?v=14', 'assets/js/tests.js?v=14',
-  'assets/js/attempt.js?v=14', 'assets/js/pyq.js?v=14', 'assets/js/analysis.js?v=14', 'assets/js/syllabus.js?v=14', 'assets/js/progress.js?v=14', 'assets/js/coach-core.js?v=14', 'assets/js/coach.js?v=14', 'assets/js/figure.js?v=14',
-  'data/bank-index.js?v=14', 'data/pyq-links.js?v=14', 'data/tests.js?v=14', 'data/notes.js?v=14'
+  'assets/css/style.css?v=15',
+  'assets/js/common.js?v=15', 'assets/js/cards.js?v=15', 'assets/js/home.js?v=15', 'assets/js/tests.js?v=15',
+  'assets/js/attempt.js?v=15', 'assets/js/pyq.js?v=15', 'assets/js/analysis.js?v=15', 'assets/js/syllabus.js?v=15', 'assets/js/progress.js?v=15', 'assets/js/coach-core.js?v=15', 'assets/js/coach.js?v=15', 'assets/js/figure.js?v=15',
+  'data/bank-index.js?v=15', 'data/pyq-links.js?v=15', 'data/tests.js?v=15', 'data/notes.js?v=15'
   /* Question-bank chunks are NOT precached (fast install on slow networks);
      they are runtime-cached on first loadBank() so tests then work offline. */
 ];

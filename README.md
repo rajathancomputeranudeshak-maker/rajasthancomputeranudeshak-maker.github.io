@@ -8,7 +8,7 @@
 ## क्या है
 
 - **593 टेस्ट**: 523 टॉपिक टेस्ट (6 करेंट अफेयर्स सहित) + 45 फुल मॉक टेस्ट + 25 PYQ टेस्ट (5 असली पेपर + 20 विषय-वार PYQ सेट)
-- **24,201 प्रश्नों का बैंक** (23,687 अभ्यास + 514 असली PYQ; राजस्थान GK 10,289; करेंट अफेयर्स 300): राजस्थान GK (इतिहास, भूगोल, कला-संस्कृति, राजनीति, अर्थव्यवस्था), सामान्य विज्ञान, तर्कशक्ति, गणित/DI, और RPSC/RSSB स्तर के कंप्यूटर प्रश्न — हर प्रश्न के साथ हिंदी व्याख्या
+- **26,401 प्रश्नों का बैंक** (25,887 अभ्यास + 514 असली PYQ; करेंट अफेयर्स 300 — राजस्थान 185, भारत 115, विश्व 0): राजस्थान GK (इतिहास, भूगोल, कला-संस्कृति, राजनीति, अर्थव्यवस्था), सामान्य विज्ञान, तर्कशक्ति, गणित/DI, और RPSC/RSSB स्तर के कंप्यूटर प्रश्न — हर प्रश्न के साथ हिंदी व्याख्या
 - **PYQ ऑनलाइन टेस्ट**: कंप्यूटर अनुदेशक 2026 Paper I (88/100) + Paper II (100/100), 2022 Paper I (46/100 सत्यापित) + Paper II (96, हटाए गए प्रश्न छोड़कर), सूचना सहायक 2023 (127/150) — हर प्रश्न शब्दशः असली पेपर से, जवाब अंतिम उत्तर कुंजी से मिलाया हुआ, हिंदी व्याख्या सहित। AI/अभ्यास प्रश्न PYQ में कभी नहीं मिलाए जाते
 - **2022 vs 2026 Analysis पेज**: विषय-वार प्रश्न गिनती, weightage और प्राथमिकता — आँकड़े असली PYQ डेटा से गिने जाते हैं
 - **चयन कोच (Selection Coach)** (`coach.html`): 50 प्रश्न डायग्नोस्टिक टेस्ट, Exam Readiness Score (पारदर्शी सूत्र, कोई फेक रैंक नहीं), रोज़ का Adaptive मिशन, Personal Adaptive टेस्ट, स्पेस्ड रिवीजन (1/3/7/21/45 दिन), विषय हीटमैप, 180 दिन का प्लान, भारी विषयों के टॉपिक नोट्स और हिंदी/English टाइपिंग अभ्यास (20 WPM लक्ष्य)
@@ -37,8 +37,9 @@ assets/           CSS + JS
 ## सामग्री नियम
 
 - अभ्यास प्रश्न मूल (original) और सिलेबस-आधारित हैं; PYQ केवल वही हैं जिनका स्रोत स्पष्ट लिखा है।
-- करेंट अफेयर्स अलग file `data/questions-current.js` में हैं (मई–दिसंबर 2026, 300 प्रश्न: राजस्थान 150, भारत 100, विश्व 50), हर प्रश्न पर `caMonth`/`caRegion` tag।
-- **CA Expiry System (weekly update)**: 8 माह से पुराने `caMonth` वाले प्रश्न हटाओ, नए माह के जोड़ो, mock/CA tests rebalance करो, `data/bank-index.js` update करो, cache version बढ़ाओ।
+- करेंट अफेयर्स अलग file `data/questions-current.js` में हैं (मई–दिसंबर 2026, 300 प्रश्न: राजस्थान 185, भारत 115, **विश्व 0**), हर प्रश्न पर `caMonth`/`caRegion` tag। PYQ evidence (514 PYQ mein CA-type 26, Rajasthan 25, India 1, World 0) ke hisaab se focus: Rajasthan yojana/flagship, budget, arthik samiksha, current sarkari data, e-governance + India yojana/budget/data.
+- **CA Expiry System (weekly update)**: 8 माह से पुराने `caMonth` वाले प्रश्न हटाओ, नए माह के verified प्रश्न जोड़ो — **World kabhi nahi**, Rajasthan > India, schemes/budget/arthik-samiksha focus; mock/CA tests rebalance करो, `data/bank-index.js` update करो, cache version बढ़ाओ।
+- **Wave 6 Easy Foundation**: 2,200 naye easy sawal; saare 523 topic tests + 45 mocks ab 20–25% easy / 30–40% moderate / 30–40% hard range mein hain (PYQ untouched).
 - **Paper-level नियम**: हर mock 20–25% easy / 30–40% moderate / 30–40% hard (100Q: 22/39/39; 150Q: 34/58/58)। PYQ tests untouched।
 - परीक्षा पैटर्न पिछली अधिसूचनाओं पर आधारित है; अंतिम जानकारी के लिए RSSB की आधिकारिक अधिसूचना देखें।
 

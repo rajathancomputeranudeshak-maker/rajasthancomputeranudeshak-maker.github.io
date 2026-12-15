@@ -97,6 +97,7 @@
     (window.QUESTIONS_WAVE3 || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_WAVE4 || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_WAVE5 || []).forEach(function (q) { bank.push(q); });
+    (window.QUESTIONS_WAVE6 || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_CURRENT || []).forEach(function (q) { bank.push(q); });
     dateQuestions().forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
@@ -115,12 +116,12 @@
     'data/questions-wave2-gk.js', 'data/questions-wave2-ability.js', 'data/questions-wave2-computer.js',
     'data/questions-wave3-gk.js', 'data/questions-wave3-gk2.js', 'data/questions-wave3-ability.js', 'data/questions-wave3-computer.js', 'data/questions-wave3-computer2.js',
     'data/questions-wave4-gk.js', 'data/questions-wave4-gk2.js', 'data/questions-wave4-gk3.js', 'data/questions-wave4-ability.js', 'data/questions-wave4-computer.js', 'data/questions-wave4-computer2.js',
-    'data/questions-wave5-gk.js', 'data/questions-wave5-gk2.js', 'data/questions-current.js',
+    'data/questions-wave5-gk.js', 'data/questions-wave5-gk2.js', 'data/questions-wave6.js', 'data/questions-wave6-2.js', 'data/questions-current.js',
     'data/rajasthan-gk-dates.js', 'data/pyq.js'
   ];
   var bankPromise = null;
   window.bankLoaded = function () {
-    return !!(window.QUESTIONS_WAVE5 && window.QUESTIONS_CURRENT && window.QUESTIONS_PYQ);
+    return !!(window.QUESTIONS_WAVE6 && window.QUESTIONS_CURRENT && window.QUESTIONS_PYQ);
   };
   window.loadBank = function () {
     if (window.bankLoaded()) return Promise.resolve(window.BANK);
@@ -129,7 +130,7 @@
       return chain.then(function () {
         return new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = src + '?v=14';
+          s.src = src + '?v=15';
           s.onload = resolve;
           s.onerror = function () { reject(new Error('load failed: ' + src)); };
           document.head.appendChild(s);
@@ -350,7 +351,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=14').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=15').catch(function () {});
     });
   }
 })();
