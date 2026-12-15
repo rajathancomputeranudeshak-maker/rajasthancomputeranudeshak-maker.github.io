@@ -66,12 +66,12 @@
     anudeshak: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science', 'district', 'current',
       'pedagogy', 'fundamentals', 'office', 'programming', 'dsa', 'os', 'networks', 'security', 'dbms', 'sad', 'web', 'itdev'],
     suchna: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science', 'current',
-      'fundamentals', 'office', 'programming', 'dsa', 'os', 'networks', 'security', 'dbms', 'sad', 'web', 'itdev'],
+      'fundamentals', 'office', 'programming', 'os', 'networks', 'security', 'dbms', 'web', 'itdev'],
     both: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science', 'district', 'current',
       'pedagogy', 'fundamentals', 'office', 'programming', 'dsa', 'os', 'networks', 'security', 'dbms', 'sad', 'web', 'itdev'],
     police: ['reasoning', 'numeracy', 'fundamentals', 'science', 'current', 'law',
       'history', 'geography', 'culture', 'polity', 'economy', 'district'],
-    patwar: ['reasoning', 'numeracy', 'hindi', 'english', 'science', 'current', 'revenue',
+    patwar: ['reasoning', 'numeracy', 'hindi', 'english', 'science', 'current',
       'history', 'geography', 'culture', 'polity', 'economy', 'district', 'fundamentals', 'office'],
     vdo: ['hindi', 'english', 'numeracy', 'science', 'current', 'geography', 'economy',
       'panchayat', 'history', 'culture', 'district', 'polity', 'fundamentals']
@@ -121,13 +121,6 @@
     }
     if (track === 'patwar') {
       var tw = rawFor({ pat2025s1: 2, pat2025s2: 2, pat2021a: 1 });
-      /* Revenue/land-records is supplementary job knowledge (not an official
-         section) but patwar-specific: 3% floor so it is not starved. */
-      if (tw.revenue < 0.03) {
-        var tscale = 0.97 / (1 - tw.revenue);
-        Object.keys(tw).forEach(function (k) { if (k !== 'revenue') tw[k] *= tscale; });
-        tw.revenue = 0.03;
-      }
       return tw;
     }
     if (track === 'vdo') {
@@ -250,14 +243,29 @@
     return out.slice(0, count);
   }
 
+  /* Level lock: basic-computer/language subjects apni bharti ke sawalon se hi
+     aayenge (Constable ka computer Anudeshak jaisa advanced nahi hoga). */
+  var LEVEL_PREFIX = {
+    police: { fundamentals: 'polp-', law: 'polp-' },
+    patwar: { fundamentals: 'patp-', hindi: 'patp-', english: 'patp-' },
+    vdo: { fundamentals: 'vdop-', hindi: 'vdop-', english: 'vdop-', panchayat: 'vdop-' }
+  };
+  function poolFor(bank, track, subject) {
+    var prefix = LEVEL_PREFIX[track] && LEVEL_PREFIX[track][subject];
+    var pool = bank.filter(function (q) {
+      return q.subject === subject && q.source === 'practice' && (!prefix || q.id.indexOf(prefix) === 0);
+    });
+    return pool.length ? pool : bank.filter(function (q) { return q.subject === subject && q.source === 'practice'; });
+  }
+
   /* Diagnostic: 50 practice questions sampled by PYQ weightage */
   function diagnosticQuestions(bank, track, n, seedStr) {
     n = n || 50;
     var weights = subjectWeights(bank, track);
     var alloc = allocate(weights, n, 1);
     if (track === 'patwar') {
-      // Patwar diagnostic mein Hindi/English/Revenue pakka shamil hon
-      ['hindi', 'english', 'revenue'].forEach(function (s) {
+      // Patwar diagnostic mein Hindi/English pakka shamil hon (revenue syllabus me nahi, lock se bahar)
+      ['hindi', 'english'].forEach(function (s) {
         if (alloc[s] != null && alloc[s] < 2) {
           var need2 = 2 - alloc[s];
           var donor2 = Object.keys(alloc).sort(function (a, b) { return alloc[b] - alloc[a]; })
@@ -276,7 +284,7 @@
     var out = [];
     Object.keys(alloc).forEach(function (s) {
       if (!alloc[s]) return;
-      var pool = bank.filter(function (q) { return q.subject === s && q.source === 'practice'; });
+      var pool = poolFor(bank, track, s);
       out = out.concat(pickByDifficulty(pool, alloc[s], { easy: 0.4, medium: 0.45, hard: 0.15 }, seedStr + ':' + s));
     });
     return shuffled(out, seedStr + ':order');
@@ -311,9 +319,8 @@
     var out = [], used = {};
     Object.keys(alloc).forEach(function (s) {
       if (!alloc[s]) return;
-      var pool = bank.filter(function (q) {
-        return q.subject === s && q.source === 'practice' && !used[q.id] &&
-          !(seen && seen[q.id] && seen[q.id] > cutoff);
+      var pool = poolFor(bank, track, s).filter(function (q) {
+        return !used[q.id] && !(seen && seen[q.id] && seen[q.id] > cutoff);
       });
       // shortfall (unseen pool too small) is topped up from other subjects below
       pickByDifficulty(pool, alloc[s], mix, seedStr + ':' + s).forEach(function (q) {
@@ -322,9 +329,8 @@
     });
     if (out.length < n) { // top up from highest-priority subjects, unseen first
       for (var i = 0; i < prio.length && out.length < n; i++) {
-        var pool2 = bank.filter(function (q) {
-          return q.subject === prio[i].subject && q.source === 'practice' && !used[q.id] &&
-            !(seen && seen[q.id] && seen[q.id] > cutoff);
+        var pool2 = poolFor(bank, track, prio[i].subject).filter(function (q) {
+          return !used[q.id] && !(seen && seen[q.id] && seen[q.id] > cutoff);
         });
         pickByDifficulty(pool2, n - out.length, mix, seedStr + ':top' + i).forEach(function (q) {
           if (!used[q.id] && out.length < n) { used[q.id] = 1; out.push(q); }
@@ -332,7 +338,7 @@
       }
     }
     if (out.length < n) { // last resort: allow recently seen
-      shuffled(bank.filter(function (q) { return q.source === 'practice' && !used[q.id]; }), seedStr + ':relax')
+      shuffled(bank.filter(function (q) { return q.source === 'practice' && !used[q.id] && (TRACK_SUBJECTS[track] || []).indexOf(q.subject) !== -1; }), seedStr + ':relax')
         .forEach(function (q) { if (out.length < n && !used[q.id]) { used[q.id] = 1; out.push(q); } });
     }
     return shuffled(out.slice(0, n), seedStr + ':order');

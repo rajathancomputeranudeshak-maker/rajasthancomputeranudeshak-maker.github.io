@@ -37,7 +37,7 @@
         '<td' + heat(y, max) + '>' + y + ' <small>(' + pct1(y, b.total) + '%)</small></td>' +
         '<td>' + trend + '</td><td>' + topicLinks(s) + '</td></tr>';
     }).join('');
-    return '<h2 class="sec">' + title + '</h2><p class="sub">' + note + '</p>' +
+    return '<h2 class="sec"' + (anchor ? ' id="' + anchor + '"' : '') + '>' + title + '</h2><p class="sub">' + note + '</p>' +
       '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>विषय</th><th>' + a.label +
       '<br>(' + a.total + ' प्रश्न)</th><th>' + b.label + '<br>(' + b.total + ' प्रश्न)</th><th>बदलाव</th><th>अभ्यास</th></tr></thead>' +
       '<tbody>' + rows + '</tbody></table></div>';
@@ -121,7 +121,7 @@
     var total = 0; Object.keys(c).forEach(function (s) { total += c[s]; });
     return { c: c, total: total, label: label };
   }
-  function examSection(title, note, papers) {
+  function examSection(title, note, papers, anchor) {
     var subjects = [], agg = {}, grand = 0;
     papers.forEach(function (p) {
       grand += p.total;
@@ -144,7 +144,7 @@
         '<td><b>' + agg[s] + '</b></td><td>' + Math.round(1000 * agg[s] / Math.max(1, grand)) / 10 + '%</td>' +
         '<td>' + trend + '</td><td>' + topicLinks(s) + '</td></tr>';
     }).join('');
-    return '<h2 class="sec">' + title + '</h2><p class="sub">' + note +
+    return '<h2 class="sec"' + (anchor ? ' id="' + anchor + '"' : '') + '>' + title + '</h2><p class="sub">' + note +
       ' कुल <b>' + grand + ' असली PYQ</b> से गिना गया। Trend = सबसे पुराने बनाम सबसे नए पेपर में विषय का हिस्सा (2% से ज़्यादा बदलाव पर बढ़ा/घटा)।</p>' +
       '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>विषय</th>' +
       papers.map(function (p) { return '<th>' + p.label + '<br>(' + p.total + ')</th>'; }).join('') +
@@ -204,22 +204,31 @@
       '<th>कुल</th><th>अभ्यास</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
+  function crossCheckHtml() {
+    if (!window.VACANCIES) return '';
+    return '<h2 class="sec">बाहर के विश्लेषण से cross-check (YouTube/web) बनाम हमारे PYQ</h2>' +
+      '<p class="sub">हर भर्ती के महत्वपूर्ण विषय बाहर के syllabus/YouTube-channel विश्लेषण से जाँचे गए हैं; अंतिम प्राथमिकता ऊपर की असली PYQ गिनती से है। जहाँ बाहर की जानकारी हमारे PYQ से अलग है, वहाँ PYQ ही माना गया है।</p>' +
+      window.VACANCY_ORDER.map(function (e) { var v = window.VACANCIES[e];
+        return '<section class="panel" style="margin-top:12px"><h3>' + window.esc(v.label) + '</h3><p>' + window.esc(v.important) + '</p>' +
+          '<p class="sub">स्रोत: ' + v.sources.map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener noreferrer">' + window.esc(x[0]) + ' ↗</a>'; }).join(' • ') +
+          ' • <a href="vacancy.html?exam=' + e + '">भर्ती पेज →</a></p></section>'; }).join('');
+  }
   function allExamsHtml() {
-    return examSection('पुलिस कांस्टेबल — विषय-वार PYQ विश्लेषण',
+    return crossCheckHtml() + examSection('पुलिस कांस्टेबल — विषय-वार PYQ विश्लेषण',
       '7 असली पेपर (2020, 2022, 2025)। Figure/defective प्रश्न छोड़े गए, इसलिए हर पेपर 150 से कुछ कम है।',
-      [paperCounts('pol2020s1', '2020 S1'), paperCounts('pol2020-7s1', '2020 7Nov'), paperCounts('pol2022s1', '2022'), paperCounts('pol2022re', '2022 Re'), paperCounts('pol2025-13s2', '2025 13Sep S2'), paperCounts('pol2025-14s1', '2025 14Sep S1'), paperCounts('pol2025-14s2', '2025 14Sep S2')]) +
+      [paperCounts('pol2020s1', '2020 S1'), paperCounts('pol2020-7s1', '2020 7Nov'), paperCounts('pol2022s1', '2022'), paperCounts('pol2022re', '2022 Re'), paperCounts('pol2025-13s2', '2025 13Sep S2'), paperCounts('pol2025-14s1', '2025 14Sep S1'), paperCounts('pol2025-14s2', '2025 14Sep S2')], 'police') +
     examSection('पटवार — विषय-वार PYQ विश्लेषण',
       '3 असली पेपर (2021, 2025 की दो shift)। हटाए गए/figure प्रश्न छोड़े गए।',
-      [paperCounts('pat2021a', '2021'), paperCounts('pat2025s1', '2025 Shift-1'), paperCounts('pat2025s2', '2025 Shift-2')]) +
+      [paperCounts('pat2021a', '2021'), paperCounts('pat2025s1', '2025 Shift-1'), paperCounts('pat2025s2', '2025 Shift-2')], 'patwar') +
     examSection('VDO (ग्राम विकास अधिकारी) — विषय-वार PYQ विश्लेषण',
       '4 असली पेपर: 2025 (159/160), Mains 2021 (146/160 सत्यापित), Pre 2021 की दो shift। नोट: 2021 में Pre+Mains थे, 2025 से CET के बाद एक पेपर है — Pre का पैटर्न अलग था, trend सावधानी से पढ़ें।',
-      [paperCounts('vdop2021s1', 'Pre 2021 S1'), paperCounts('vdop2021s3', 'Pre 2021 28Dec'), paperCounts('vdom2021', 'Mains 2021'), paperCounts('vdo2025', '2025')]) +
+      [paperCounts('vdop2021s1', 'Pre 2021 S1'), paperCounts('vdop2021s3', 'Pre 2021 28Dec'), paperCounts('vdom2021', 'Mains 2021'), paperCounts('vdo2025', '2025')], 'vdo') +
     examSection('सूचना सहायक — विषय-वार PYQ विश्लेषण',
       'ईमानदार नोट: सिर्फ़ एक पेपर (2023, परीक्षा 21 Jan 2024) उपलब्ध है, इसलिए trend नहीं बन सकता — भार उसी एक पेपर का है।',
-      [paperCounts('suchna2023', '2023')]) +
+      [paperCounts('suchna2023', '2023')], 'suchna') +
     examSection('कंप्यूटर अनुदेशक — विषय-वार PYQ विश्लेषण (दोनों पेपर मिलाकर)',
       '2022 व 2026 के Paper I + II। Paper-वार अलग तालिकाएँ नीचे भी हैं।',
-      [paperCounts('anu2022p1', '2022 P-I'), paperCounts('anu2022p2', '2022 P-II'), paperCounts('anu2026p1', '2026 P-I'), paperCounts('anu2026p2', '2026 P-II')]);
+      [paperCounts('anu2022p1', '2022 P-I'), paperCounts('anu2022p2', '2022 P-II'), paperCounts('anu2026p1', '2026 P-I'), paperCounts('anu2026p2', '2026 P-II')], 'anudeshak');
   }
 
   /* ===== High-Yield: baar-baar aane wale vishay (data/pyq-repeat.js) =====

@@ -387,6 +387,7 @@
       '<div class="qcard"><div class="qnum">प्रश्न ' + (cur + 1) + ' / ' + questions.length +
       ' • ' + window.esc(window.subjectLabel(q.subject)) +
       (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') +
+      (q.caMonth ? ' • <span class="tag topic">CA: ' + window.esc(q.caMonth) + '</span>' : '') +
       (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
       '<div class="qtext">' + richText(v.q) + '</div>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
       '<div class="opts">' + v.options.map(function (o, i) {

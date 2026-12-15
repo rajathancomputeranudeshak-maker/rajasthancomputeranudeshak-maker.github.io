@@ -101,8 +101,7 @@
     row('reasoning', 'खंड 4 (45 प्रश्न) — मानसिक योग्यता व तर्कशक्ति', 'patwar'),
     row('numeracy', 'खंड 4 — मूल संख्यात्मक दक्षता (गणित)', 'patwar'),
     row('fundamentals', 'खंड 5 (15 प्रश्न) — बेसिक कंप्यूटर', 'patwar'),
-    row('office', 'खंड 5 — MS Office / डेटा प्रोसेसिंग', 'patwar'),
-    row('revenue', 'पूरक — भूमि अभिलेख व राजस्व (पटवार कार्य-ज्ञान, आधिकारिक खंड नहीं)', 'patwar')
+    row('office', 'खंड 5 — MS Office / डेटा प्रोसेसिंग', 'patwar')
   ].join('');
   var vdoEl = document.getElementById('syl-vdo');
   if (vdoEl) vdoEl.innerHTML = [

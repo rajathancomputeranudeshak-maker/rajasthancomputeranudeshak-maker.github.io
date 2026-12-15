@@ -203,7 +203,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = src + '?v=25';
+      s.src = src + '?v=26';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -250,7 +250,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'data/questions-en.js?v=25';
+      s.src = 'data/questions-en.js?v=26';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -446,9 +446,9 @@
       navLink('index.html', window.t('home')) +
       navLink('coach.html', window.t('coach')) +
       navLink('tests.html', window.t('tests')) +
-      navLink('tests.html?exam=police', 'पुलिस कांस्टेबल') +
-      navLink('tests.html?exam=patwar', 'पटवार') +
-      navLink('tests.html?exam=vdo', 'VDO') +
+      navLink('vacancy.html?exam=police', 'पुलिस') +
+      navLink('vacancy.html?exam=patwar', 'पटवार') +
+      navLink('vacancy.html?exam=vdo', 'VDO') +
       navLink('pyq.html', window.t('pyq')) +
       navLink('analysis.html', window.t('analysis')) +
       navLink('syllabus.html', window.t('syllabus')) +
@@ -474,11 +474,11 @@
       '<div><h4>सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस कांस्टेबल • पटवार • VDO टेस्ट सीरीज़</h4>' +
       '<p>राजस्थान की पाँच भर्तियों — सूचना सहायक (Informatics Assistant), बेसिक कंप्यूटर अनुदेशक, राजस्थान पुलिस कांस्टेबल, पटवार और VDO (ग्राम विकास अधिकारी) — के सिलेबस पर आधारित टॉपिक टेस्ट, फुल मॉक टेस्ट और पिछले वर्षों के पेपर (PYQ)।</p></div>' +
       '<div><h4>टेस्ट</h4><ul>' +
-      '<li><a href="tests.html?exam=suchna">सूचना सहायक टेस्ट</a></li>' +
-      '<li><a href="tests.html?exam=anudeshak">कंप्यूटर अनुदेशक टेस्ट</a></li>' +
-      '<li><a href="tests.html?exam=police">पुलिस कांस्टेबल टेस्ट</a></li>' +
-      '<li><a href="tests.html?exam=patwar">पटवार टेस्ट</a></li>' +
-      '<li><a href="tests.html?exam=vdo">VDO (ग्राम विकास अधिकारी) टेस्ट</a></li>' +
+      '<li><a href="vacancy.html?exam=suchna">सूचना सहायक — भर्ती पेज</a></li>' +
+      '<li><a href="vacancy.html?exam=anudeshak">कंप्यूटर अनुदेशक — भर्ती पेज</a></li>' +
+      '<li><a href="vacancy.html?exam=police">पुलिस कांस्टेबल — भर्ती पेज</a></li>' +
+      '<li><a href="vacancy.html?exam=patwar">पटवार — भर्ती पेज</a></li>' +
+      '<li><a href="vacancy.html?exam=vdo">VDO — भर्ती पेज</a></li>' +
       '<li><a href="tests.html?type=mock">फुल मॉक टेस्ट</a></li>' +
       '<li><a href="pyq.html">PYQ पेपर</a></li>' +
       '<li><a href="analysis.html">2022 vs 2026 Analysis</a></li>' +
@@ -494,7 +494,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=25').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=26').catch(function () {});
     });
   }
 })();

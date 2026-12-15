@@ -356,7 +356,7 @@
   if (isPolice) {
     var trackSubjects = (Coach.TRACK_SUBJECTS && Coach.TRACK_SUBJECTS[track]) || [];
     noteSubjects = noteSubjects.filter(function (s) { return trackSubjects.indexOf(s) !== -1; });
-    var firstNote = track === 'patwar' ? 'revenue' : track === 'vdo' ? 'panchayat' : 'law';
+    var firstNote = track === 'patwar' ? 'hindi' : track === 'vdo' ? 'panchayat' : 'law';
     noteSubjects.sort(function (a, b) { return (b === firstNote) - (a === firstNote); });
   }
   var currentNote = noteSubjects[0];

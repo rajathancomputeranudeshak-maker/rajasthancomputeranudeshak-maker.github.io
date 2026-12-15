@@ -54,8 +54,8 @@
   function render() {
     var done = attemptedIds();
     var base = (window.TESTS || []).filter(function (t) {
-      if ((state.exam === 'police' || state.exam === 'patwar' || state.exam === 'vdo') && t.exam !== state.exam) return false;
-      if (state.exam !== 'all' && state.exam !== 'police' && state.exam !== 'patwar' && state.exam !== 'vdo' && t.exam !== state.exam && t.exam !== 'both') return false;
+      if (state.exam !== 'all' && window.vacancyAllowsTest && !window.vacancyAllowsTest(state.exam, t)) return false;
+      if (state.exam !== 'all' && !window.vacancyAllowsTest && t.exam !== state.exam && t.exam !== 'both') return false;
       if (state.type !== 'all' && t.type !== state.type) return false;
       if (state.subject !== 'all' && t.subject !== state.subject) return false;
       if (state.q && (t.title + ' ' + window.subjectLabel(t.subject || '')).toLowerCase().indexOf(state.q) === -1) return false;
