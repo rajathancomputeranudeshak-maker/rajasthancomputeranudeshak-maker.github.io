@@ -84,7 +84,7 @@
       var qs = window.Coach.sprintQuestions(window.BANK, track, window.Store.attempts(),
         window.Coach.revisionQueue(), today, 20);
       window.launchCoachTest('sprint', 'Daily Rapid Revision Sprint — ' + today, qs, 15,
-        track === 'suchna' ? 0 : 0.3333,
+        track === 'suchna' ? 0 : track === 'police' ? 0.25 : 0.3333,
         '20 hard सवाल, 15 मिनट। रिवीजन due + कमज़ोर विषय।');
     });
   });

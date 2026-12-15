@@ -1,13 +1,26 @@
 (function () {
   'use strict';
-  function row(subject, desc) {
-    var n = (window.TESTS || []).filter(function (t) { return t.type === 'topic' && t.subject === subject; }).length;
-    var pyq = window.QUESTIONS_PYQ ? window.QUESTIONS_PYQ.filter(function (q) { return q.subject === subject; }).length : ((window.BANK_INDEX && window.BANK_INDEX.pyqBySubject[subject]) || 0);
+  function row(subject, desc, exam) {
+    var n = (window.TESTS || []).filter(function (t) {
+      return t.type === 'topic' && t.subject === subject && (exam ? t.exam === exam : t.exam !== 'police');
+    }).length;
+    var pyq;
+    if (exam === 'police') {
+      pyq = window.QUESTIONS_POLICE_PYQ ? window.QUESTIONS_POLICE_PYQ.filter(function (q) { return q.subject === subject; }).length
+        : ((window.BANK_INDEX && window.BANK_INDEX.policePyqBySubject && window.BANK_INDEX.policePyqBySubject[subject]) || 0);
+    } else if (window.QUESTIONS_PYQ) {
+      pyq = window.QUESTIONS_PYQ.filter(function (q) { return q.subject === subject; }).length;
+    } else if (window.BANK_INDEX && window.BANK_INDEX.pyqByPaper) {
+      pyq = ['anu2026p1', 'anu2026p2', 'anu2022p1', 'anu2022p2', 'suchna2023'].reduce(function (a, p) {
+        return a + ((window.BANK_INDEX.pyqByPaper[p] || {})[subject] || 0);
+      }, 0);
+    } else pyq = 0;
     var bank = window.subjectCount ? window.subjectCount(subject) : 0;
+    var href = 'tests.html?' + (exam ? 'exam=' + exam + '&' : '') + 'subject=' + subject;
     return '<div class="syl-topic"><span><b>' + window.esc(window.subjectLabel(subject)) + '</b>' +
       (desc ? '<br><span style="color:var(--muted);font-size:14px">' + window.esc(desc) + '</span>' : '') +
       '<br><span style="color:var(--muted);font-size:13.5px">' + bank + ' प्रश्न बैंक में • ' + pyq + ' असली PYQ</span></span>' +
-      (n ? '<a class="btn ghost small" href="tests.html?subject=' + subject + '">' + n + ' टेस्ट</a>' : '') + '</div>';
+      (n ? '<a class="btn ghost small" href="' + href + '">' + n + ' टेस्ट</a>' : '') + '</div>';
   }
   document.getElementById('syl-suchna').innerHTML = [
     row('reasoning', 'Data Interpretation, Mental Ability, Analytical/Logical Reasoning, Data Sufficiency'),
@@ -53,5 +66,20 @@
     row('dbms', 'Database Management System'),
     row('sad', 'System Analysis & Design'),
     row('web', 'Internet, Web, HTML, XML, Multimedia, E-Commerce & IoT')
+  ].join('');
+  var policeEl = document.getElementById('syl-police');
+  if (policeEl) policeEl.innerHTML = [
+    row('reasoning', 'Part A — तर्कशक्ति', 'police'),
+    row('numeracy', 'Part A — गणित', 'police'),
+    row('fundamentals', 'Part A — कंप्यूटर (मूलभूत)', 'police'),
+    row('science', 'Part B — सामान्य विज्ञान', 'police'),
+    row('current', 'Part B — करेंट अफेयर्स', 'police'),
+    row('law', 'Part B — महिला/बाल अधिकार, कानून व योजनाएँ', 'police'),
+    row('history', 'Part C — राजस्थान इतिहास', 'police'),
+    row('geography', 'Part C — राजस्थान भूगोल', 'police'),
+    row('culture', 'Part C — कला एवं संस्कृति', 'police'),
+    row('polity', 'Part C — राजनीति एवं प्रशासन', 'police'),
+    row('economy', 'Part C — अर्थव्यवस्था एवं योजनाएँ', 'police'),
+    row('district', 'Part C — जिला विशेष', 'police')
   ].join('');
 })();

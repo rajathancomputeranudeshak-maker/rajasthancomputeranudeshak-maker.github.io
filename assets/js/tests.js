@@ -20,7 +20,7 @@
       render();
     });
   }
-  chips('f-exam', [['all', 'सभी'], ['suchna', 'सूचना सहायक'], ['anudeshak', 'कंप्यूटर अनुदेशक']], 'exam');
+  chips('f-exam', [['all', 'सभी'], ['suchna', 'सूचना सहायक'], ['anudeshak', 'कंप्यूटर अनुदेशक'], ['police', 'पुलिस कांस्टेबल']], 'exam');
   chips('f-type', [['all', 'सभी'], ['topic', 'टॉपिक टेस्ट'], ['mock', 'फुल मॉक'], ['pyq', 'PYQ टेस्ट']], 'type');
 
   var sel = document.getElementById('f-subject');
@@ -35,7 +35,8 @@
 
   function render() {
     var list = (window.TESTS || []).filter(function (t) {
-      if (state.exam !== 'all' && t.exam !== state.exam && t.exam !== 'both') return false;
+      if (state.exam === 'police' && t.exam !== 'police') return false;
+      if (state.exam !== 'all' && state.exam !== 'police' && t.exam !== state.exam && t.exam !== 'both') return false;
       if (state.type !== 'all' && t.type !== state.type) return false;
       if (state.subject !== 'all' && t.subject !== state.subject) return false;
       if (state.q && (t.title + ' ' + window.subjectLabel(t.subject || '')).toLowerCase().indexOf(state.q) === -1) return false;

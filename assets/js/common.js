@@ -9,6 +9,7 @@
     culture:    { label: 'कला एवं संस्कृति', group: 'gk' },
     polity:     { label: 'राजनीति एवं प्रशासन', group: 'gk' },
     economy:    { label: 'अर्थव्यवस्था एवं योजनाएँ', group: 'gk' },
+    law:        { label: 'महिला/बाल अधिकार एवं कानून', group: 'gk' },
     science:    { label: 'सामान्य विज्ञान', group: 'ability' },
     reasoning:  { label: 'तर्कशक्ति (Reasoning)', group: 'ability' },
     numeracy:   { label: 'गणित एवं DI', group: 'ability' },
@@ -99,6 +100,8 @@
     (window.QUESTIONS_WAVE5 || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_WAVE6 || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_CURRENT || []).forEach(function (q) { bank.push(q); });
+    (window.QUESTIONS_POLICE || []).forEach(function (q) { bank.push(q); });
+    (window.QUESTIONS_POLICE_PYQ || []).forEach(function (q) { bank.push(q); });
     dateQuestions().forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
     window.BANK = bank;
@@ -118,7 +121,8 @@
     'data/questions-wave3-gk.js', 'data/questions-wave3-gk2.js', 'data/questions-wave3-ability.js', 'data/questions-wave3-computer.js', 'data/questions-wave3-computer2.js',
     'data/questions-wave4-gk.js', 'data/questions-wave4-gk2.js', 'data/questions-wave4-gk3.js', 'data/questions-wave4-ability.js', 'data/questions-wave4-computer.js', 'data/questions-wave4-computer2.js',
     'data/questions-wave5-gk.js', 'data/questions-wave5-gk2.js', 'data/questions-wave6.js', 'data/questions-wave6-2.js', 'data/questions-current.js',
-    'data/rajasthan-gk-dates.js', 'data/pyq.js'
+    'data/rajasthan-gk-dates.js', 'data/pyq.js',
+    'data/questions-police.js', 'data/questions-police-pyq.js'
   ];
   /* qid-prefix -> chunk file, taaki ek test ke liye sirf zaroori chunks load hon */
   var CHUNK_RULES = {};
@@ -153,6 +157,8 @@
   function chunkForQid(id) {
     if (!id) return null;
     if (id.indexOf('pyq-') === 0) return 'data/pyq.js';
+    if (id.indexOf('polp-') === 0) return 'data/questions-police.js';
+    if (/^pol20/.test(id)) return 'data/questions-police-pyq.js';
     if (id.indexOf('ca-') === 0) return 'data/questions-current.js';
     if (id.indexOf('date-') === 0) return 'data/rajasthan-gk-dates.js';
     if (id.indexOf('top-w4-') === 0) {
@@ -180,7 +186,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = src + '?v=16';
+      s.src = src + '?v=17';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -227,7 +233,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'data/questions-en.js?v=16';
+      s.src = 'data/questions-en.js?v=17';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -241,11 +247,15 @@
     if (!q) return null;
     var map = window.QUESTIONS_EN || {};
     if (map[q.id]) return map[q.id];
+    if (q.lang === 'en') return { q: q.q, options: q.options };
+    if (q.lang === 'hi') return null;
     if (q.source && q.source !== 'practice') return { q: q.q, options: q.options };
     return null;
   };
   window.hasEnglish = function (q) {
     if (!q) return false;
+    if (q.lang === 'en') return true;
+    if (q.lang === 'hi') return !!(window.QUESTIONS_EN && window.QUESTIONS_EN[q.id]);
     if (q.source && q.source !== 'practice') return true;
     if (q.id && q.id.indexOf('ca-') === 0) return true;
     return !!(window.QUESTIONS_EN && window.QUESTIONS_EN[q.id]);
@@ -373,7 +383,7 @@
     tests: ['टेस्ट सीरीज़', 'Test Series'], pyq: ['PYQ (पिछले पेपर)', 'PYQ Papers'],
     analysis: ['2022 vs 2026 Analysis', '2022 vs 2026 Analysis'],
     syllabus: ['सिलेबस', 'Syllabus'], progress: ['मेरी प्रगति', 'My Progress'],
-    tagline: ['टेस्ट सीरीज़ — सिर्फ़ दो भर्तियाँ, पूरा सिलेबस', 'Test Series — only two recruitments, full syllabus'],
+    tagline: ['टेस्ट सीरीज़ — तीन भर्तियाँ, पूरा सिलेबस', 'Test Series — three recruitments, full syllabus'],
     notebook: ['गलती रजिस्टर', 'Error Notebook'],
     loading: ['लोड हो रहा है…', 'Loading…']
   };
@@ -407,7 +417,7 @@
   if (header) {
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
-      '<a class="logo" href="index.html"><span class="logo-mark">टे</span><span><b>सूचना सहायक • कंप्यूटर अनुदेशक</b><span>' + window.t('tagline') + '</span></span></a>' +
+      '<a class="logo" href="index.html"><span class="logo-mark">टे</span><span><b>सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस कांस्टेबल</b><span>' + window.t('tagline') + '</span></span></a>' +
       '<div class="pref-bar" role="group" aria-label="Display settings">' +
       '<button type="button" class="pref-btn" id="pref-theme" title="Dark / Light mode">' + (prefs.theme === 'dark' ? '☀ Light' : '🌙 Dark') + '</button>' +
       '<button type="button" class="pref-btn" id="pref-font-down" title="Font छोटा">A−</button>' +
@@ -417,6 +427,7 @@
       navLink('index.html', window.t('home')) +
       navLink('coach.html', window.t('coach')) +
       navLink('tests.html', window.t('tests')) +
+      navLink('tests.html?exam=police', 'पुलिस कांस्टेबल') +
       navLink('pyq.html', window.t('pyq')) +
       navLink('analysis.html', window.t('analysis')) +
       navLink('syllabus.html', window.t('syllabus')) +
@@ -439,11 +450,12 @@
   if (footer) {
     footer.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
-      '<div><h4>सूचना सहायक • कंप्यूटर अनुदेशक टेस्ट सीरीज़</h4>' +
-      '<p>राजस्थान की सिर्फ़ दो भर्तियों — सूचना सहायक (Informatics Assistant) और बेसिक कंप्यूटर अनुदेशक — के सिलेबस पर आधारित टॉपिक टेस्ट, फुल मॉक टेस्ट और पिछले वर्षों के पेपर (PYQ)।</p></div>' +
+      '<div><h4>सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस कांस्टेबल टेस्ट सीरीज़</h4>' +
+      '<p>राजस्थान की तीन भर्तियों — सूचना सहायक (Informatics Assistant), बेसिक कंप्यूटर अनुदेशक और राजस्थान पुलिस कांस्टेबल — के सिलेबस पर आधारित टॉपिक टेस्ट, फुल मॉक टेस्ट और पिछले वर्षों के पेपर (PYQ)।</p></div>' +
       '<div><h4>टेस्ट</h4><ul>' +
       '<li><a href="tests.html?exam=suchna">सूचना सहायक टेस्ट</a></li>' +
       '<li><a href="tests.html?exam=anudeshak">कंप्यूटर अनुदेशक टेस्ट</a></li>' +
+      '<li><a href="tests.html?exam=police">पुलिस कांस्टेबल टेस्ट</a></li>' +
       '<li><a href="tests.html?type=mock">फुल मॉक टेस्ट</a></li>' +
       '<li><a href="pyq.html">PYQ पेपर</a></li>' +
       '<li><a href="analysis.html">2022 vs 2026 Analysis</a></li>' +
@@ -453,13 +465,13 @@
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
       '<li>Instagram: <a href="https://www.instagram.com/vishalvaishnav7023" target="_blank" rel="noopener noreferrer">vishalvaishnav7023</a></li>' +
       '</ul></div></div>' +
-      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। अभ्यास प्रश्न सिलेबस-आधारित हैं; PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
+      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। अभ्यास प्रश्न सिलेबस-आधारित हैं; PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
       '</div>';
   }
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=16').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=17').catch(function () {});
     });
   }
 })();

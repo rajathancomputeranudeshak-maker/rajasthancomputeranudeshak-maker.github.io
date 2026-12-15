@@ -68,7 +68,9 @@
     suchna: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science', 'current',
       'fundamentals', 'office', 'programming', 'dsa', 'os', 'networks', 'security', 'dbms', 'sad', 'web', 'itdev'],
     both: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science', 'district', 'current',
-      'pedagogy', 'fundamentals', 'office', 'programming', 'dsa', 'os', 'networks', 'security', 'dbms', 'sad', 'web', 'itdev']
+      'pedagogy', 'fundamentals', 'office', 'programming', 'dsa', 'os', 'networks', 'security', 'dbms', 'sad', 'web', 'itdev'],
+    police: ['reasoning', 'numeracy', 'fundamentals', 'science', 'current', 'law',
+      'history', 'geography', 'culture', 'polity', 'economy', 'district']
   };
 
   /* PYQ weightage per subject for a track, computed from transcribed PYQ data.
@@ -102,6 +104,17 @@
     var su = rawFor({ suchna2023: 1 });
     if (track === 'anudeshak') return anu;
     if (track === 'suchna') return su;
+    if (track === 'police') {
+      var pw = rawFor({ 'pol2025-13s2': 2, 'pol2025-14s1': 2, 'pol2025-14s2': 2, pol2022s1: 1, pol2022re: 1, pol2020s1: 1, 'pol2020-7s1': 1 });
+      /* Women/children law is an official Part B heading but has no separately
+         tagged PYQ, so PYQ weight alone would starve it: 8% syllabus floor. */
+      if (pw.law < 0.08) {
+        var scale = 0.92 / (1 - pw.law);
+        Object.keys(pw).forEach(function (k) { if (k !== 'law') pw[k] *= scale; });
+        pw.law = 0.08;
+      }
+      return pw;
+    }
     var both = {}, tot = 0;
     subjects.forEach(function (s) { both[s] = ((anu[s] || 0) + (su[s] || 0)) / 2; tot += both[s]; });
     subjects.forEach(function (s) { both[s] = both[s] / tot; });

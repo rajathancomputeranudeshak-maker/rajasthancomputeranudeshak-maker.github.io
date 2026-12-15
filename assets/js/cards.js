@@ -1,7 +1,7 @@
 /* Test card renderer shared by home/tests/progress */
 (function () {
   'use strict';
-  var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', both: 'दोनों भर्तियाँ' };
+  var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', both: 'सूचना सहायक + अनुदेशक' };
   var TYPE_LABEL = { topic: 'टॉपिक टेस्ट', mock: 'फुल मॉक', pyq: 'PYQ टेस्ट', coach: 'चयन कोच' };
 
   window.testCard = function (t) {
