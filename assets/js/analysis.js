@@ -98,7 +98,7 @@
     }).join('');
     var suComp = ['fundamentals','office','programming','dsa','os','networks','security','dbms','sad','web','itdev','reasoning']
       .reduce(function (x, s) { return x + (su.c[s] || 0); }, 0);
-    return '<h2 class="sec">PYQ Weightage Heatmap — असली पेपरों का डेटा</h2>' +
+    return '<h2 class="sec">कंप्यूटर अनुदेशक + सूचना सहायक — पेपर-वार PYQ Heatmap</h2>' +
       '<p class="sub">रंग जितना गहरा, उस विषय से उतने ज़्यादा असली PYQ। कुल ' +
       papers.reduce(function (x, p) { return x + p.total; }, 0) + ' सत्यापित PYQ पर आधारित। ' +
       'सूचना सहायक 2023 में Computer + Reasoning = ' + suComp + '/' + su.total +
@@ -145,6 +145,60 @@
       papers.map(function (p) { return '<th>' + p.label + '<br>(' + p.total + ')</th>'; }).join('') +
       '<th>कुल</th><th>भार</th><th>Trend</th><th>अभ्यास</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
+
+  /* Paanchon bharti heatmap: subject x exam (aggregate real PYQ, share %) */
+  function fiveExamHeatmapHtml() {
+    var groups = [
+      { label: 'सूचना सहायक', papers: ['suchna2023'] },
+      { label: 'कंप्यूटर अनुदेशक', papers: ['anu2022p1', 'anu2022p2', 'anu2026p1', 'anu2026p2'] },
+      { label: 'पुलिस कांस्टेबल', papers: ['pol2020s1', 'pol2020-7s1', 'pol2022s1', 'pol2022re', 'pol2025-13s2', 'pol2025-14s1', 'pol2025-14s2'] },
+      { label: 'पटवार', papers: ['pat2021a', 'pat2025s1', 'pat2025s2'] },
+      { label: 'VDO', papers: ['vdop2021s1', 'vdop2021s3', 'vdom2021', 'vdo2025'] }
+    ].map(function (g) {
+      var c = {}, total = 0;
+      g.papers.forEach(function (id) {
+        var pc = paperCounts(id, id);
+        total += pc.total;
+        Object.keys(pc.c).forEach(function (sub) { c[sub] = (c[sub] || 0) + pc.c[sub]; });
+      });
+      return { label: g.label, c: c, total: total };
+    });
+    var subjects = [];
+    groups.forEach(function (g) {
+      Object.keys(g.c).forEach(function (sub) { if (subjects.indexOf(sub) === -1) subjects.push(sub); });
+    });
+    subjects.sort(function (a, b) {
+      var ta = groups.reduce(function (x, g) { return x + (g.c[a] || 0); }, 0);
+      var tb = groups.reduce(function (x, g) { return x + (g.c[b] || 0); }, 0);
+      return tb - ta;
+    });
+    var maxShare = 0;
+    subjects.forEach(function (sub) {
+      groups.forEach(function (g) { maxShare = Math.max(maxShare, (g.c[sub] || 0) / Math.max(1, g.total)); });
+    });
+    function cell(g, sub) {
+      var n = g.c[sub] || 0;
+      if (!n) return '<td class="hm hm-0">0</td>';
+      var share = n / Math.max(1, g.total);
+      var a = 0.15 + 0.75 * share / Math.max(0.01, maxShare);
+      return '<td class="hm" style="background:rgba(11,79,138,' + a.toFixed(2) + ');color:' +
+        (a > 0.55 ? '#fff' : 'inherit') + '">' + n + ' (' + Math.round(1000 * share) / 10 + '%)</td>';
+    }
+    var rows = subjects.map(function (sub) {
+      var tot = groups.reduce(function (x, g) { return x + (g.c[sub] || 0); }, 0);
+      return '<tr><td><b>' + window.esc(window.subjectLabel(sub)) + '</b></td>' +
+        groups.map(function (g) { return cell(g, sub); }).join('') +
+        '<td><b>' + tot + '</b></td><td>' + topicLinks(sub) + '</td></tr>';
+    }).join('');
+    var grand = groups.reduce(function (x, g) { return x + g.total; }, 0);
+    return '<h2 class="sec">पाँचों भर्तियों का PYQ Heatmap — विषय × भर्ती</h2>' +
+      '<p class="sub">सूचना सहायक, कंप्यूटर अनुदेशक, पुलिस कांस्टेबल, पटवार और VDO — पाँचों के कुल <b>' + grand +
+      ' असली PYQ</b> से गिना गया। हर खाने में प्रश्न-संख्या और उस भर्ती के कुल PYQ में उसका हिस्सा (%) है; रंग हिस्सा (%) के हिसाब से गहरा होता है, ताकि अलग-अलग कुल वाले पेपरों की तुलना सही हो।</p>' +
+      '<div style="overflow-x:auto"><table class="analysis heatmap"><thead><tr><th>विषय</th>' +
+      groups.map(function (g) { return '<th>' + g.label + '<br>(' + g.total + ' PYQ)</th>'; }).join('') +
+      '<th>कुल</th><th>अभ्यास</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
   function allExamsHtml() {
     return examSection('पुलिस कांस्टेबल — विषय-वार PYQ विश्लेषण',
       '7 असली पेपर (2020, 2022, 2025)। Figure/defective प्रश्न छोड़े गए, इसलिए हर पेपर 150 से कुछ कम है।',
@@ -163,7 +217,7 @@
       [paperCounts('anu2022p1', '2022 P-I'), paperCounts('anu2022p2', '2022 P-II'), paperCounts('anu2026p1', '2026 P-I'), paperCounts('anu2026p2', '2026 P-II')]);
   }
 
-  document.getElementById('analysis-root').innerHTML = heatmapHtml() + allExamsHtml() +
+  document.getElementById('analysis-root').innerHTML = fiveExamHeatmapHtml() + heatmapHtml() + allExamsHtml() +
     compareTable('कंप्यूटर अनुदेशक Paper I — 2022 vs 2026',
       '2022 Paper I के <b>' + p1a.total + '/95 valid</b> और 2026 Paper I के <b>' + p1b.total + '/98 valid</b> सत्यापित प्रश्न हैं (बचे हुए आकृति वाले प्रश्न और हटाए गए/bonus छोड़कर)।',
       p1a, p1b, gkSubjects) +

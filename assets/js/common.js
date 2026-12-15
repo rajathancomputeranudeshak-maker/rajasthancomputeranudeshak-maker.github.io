@@ -200,7 +200,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = src + '?v=20';
+      s.src = src + '?v=21';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -247,7 +247,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'data/questions-en.js?v=20';
+      s.src = 'data/questions-en.js?v=21';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -397,7 +397,7 @@
     tests: ['टेस्ट सीरीज़', 'Test Series'], pyq: ['PYQ (पिछले पेपर)', 'PYQ Papers'],
     analysis: ['2022 vs 2026 Analysis', '2022 vs 2026 Analysis'],
     syllabus: ['सिलेबस', 'Syllabus'], progress: ['मेरी प्रगति', 'My Progress'],
-    tagline: ['टेस्ट सीरीज़ — चार भर्तियाँ, पूरा सिलेबस', 'Test Series — four recruitments, full syllabus'],
+    tagline: ['टेस्ट सीरीज़ — पाँच भर्तियाँ, पूरा सिलेबस', 'Test Series — five recruitments, full syllabus'],
     notebook: ['गलती रजिस्टर', 'Error Notebook'],
     loading: ['लोड हो रहा है…', 'Loading…']
   };
@@ -431,7 +431,7 @@
   if (header) {
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
-      '<a class="logo" href="index.html"><span class="logo-mark">टे</span><span><b>सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस • पटवार</b><span>' + window.t('tagline') + '</span></span></a>' +
+      '<a class="logo" href="index.html"><span class="logo-mark">टे</span><span><b>सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस • पटवार • VDO</b><span>' + window.t('tagline') + '</span></span></a>' +
       '<div class="pref-bar" role="group" aria-label="Display settings">' +
       '<button type="button" class="pref-btn" id="pref-theme" title="Dark / Light mode">' + (prefs.theme === 'dark' ? '☀ Light' : '🌙 Dark') + '</button>' +
       '<button type="button" class="pref-btn" id="pref-font-down" title="Font छोटा">A−</button>' +
@@ -466,8 +466,8 @@
   if (footer) {
     footer.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
-      '<div><h4>सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस कांस्टेबल • पटवार टेस्ट सीरीज़</h4>' +
-      '<p>राजस्थान की चार भर्तियों — सूचना सहायक (Informatics Assistant), बेसिक कंप्यूटर अनुदेशक, राजस्थान पुलिस कांस्टेबल और पटवार — के सिलेबस पर आधारित टॉपिक टेस्ट, फुल मॉक टेस्ट और पिछले वर्षों के पेपर (PYQ)।</p></div>' +
+      '<div><h4>सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस कांस्टेबल • पटवार • VDO टेस्ट सीरीज़</h4>' +
+      '<p>राजस्थान की पाँच भर्तियों — सूचना सहायक (Informatics Assistant), बेसिक कंप्यूटर अनुदेशक, राजस्थान पुलिस कांस्टेबल, पटवार और VDO (ग्राम विकास अधिकारी) — के सिलेबस पर आधारित टॉपिक टेस्ट, फुल मॉक टेस्ट और पिछले वर्षों के पेपर (PYQ)।</p></div>' +
       '<div><h4>टेस्ट</h4><ul>' +
       '<li><a href="tests.html?exam=suchna">सूचना सहायक टेस्ट</a></li>' +
       '<li><a href="tests.html?exam=anudeshak">कंप्यूटर अनुदेशक टेस्ट</a></li>' +
@@ -489,7 +489,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=20').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=21').catch(function () {});
     });
   }
 })();

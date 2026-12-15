@@ -206,8 +206,14 @@
     var diagWeights = Coach.subjectWeights(window.BANK, diag.track || track);
     var diagSubjects = Object.keys(diagWeights);
     Object.keys(diag.bySubject || {}).forEach(function (s) { if (diagSubjects.indexOf(s) === -1) diagSubjects.push(s); });
+    var diagTrack = diag.track || track;
     document.getElementById('diag-map').innerHTML =
-      '<h3>डायग्नोस्टिक स्तर मानचित्र' + (diag.track && TRACK_LABEL[diag.track] ? ' (' + TRACK_LABEL[diag.track] + ')' : '') + '</h3><div class="heat-grid">' +
+      '<h3>डायग्नोस्टिक स्तर मानचित्र (' + (TRACK_LABEL[diagTrack] || diagTrack) + ')</h3>' +
+      (diagTrack !== track
+        ? '<p class="sub">यह मानचित्र ' + (TRACK_LABEL[diagTrack] || diagTrack) + ' ट्रैक के डायग्नोस्टिक का है; वर्तमान लक्ष्य ' +
+          (TRACK_LABEL[track] || track) + ' है — इस भर्ती के विषयों का स्तर जानने के लिए डायग्नोस्टिक फिर दें।</p>'
+        : '') +
+      '<div class="heat-grid">' +
       diagSubjects.sort(function (a, b) { return (diagWeights[b] || 0) - (diagWeights[a] || 0); }).map(function (s) {
         var d = dstats[s];
         if (!d) return '<div class="heat heat-none"><b>' + window.esc(window.subjectLabel(s)) + '</b><span>अभी डेटा नहीं — डायग्नोस्टिक फिर दें</span></div>';
