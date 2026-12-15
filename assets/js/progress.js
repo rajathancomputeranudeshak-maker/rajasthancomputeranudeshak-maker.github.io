@@ -29,7 +29,7 @@
       '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
   }
   var nbHtml = '<h2 class="sec" id="notebook">गलती रजिस्टर (Auto Error Notebook)</h2>' +
-    '<p class="sub">आपके हर गलत और छोड़े हुए सवाल का personal register — सही उत्तर, व्याख्या और spaced revision (1, 3, 7, 21, 45 दिन) की स्थिति के साथ। सही करते जाने पर सवाल रजिस्टर से हटते जाएँगे।</p>';
+    '<p class="sub">आपके हर गलत और छोड़े हुए सवाल का personal register — सही उत्तर, व्याख्या और Galti Backlog revision (48 घंटे, फिर 3 और 7 दिन) की स्थिति के साथ। सही करते जाने पर सवाल रजिस्टर से हटते जाएँगे।</p>';
   if (!notebook.entries.length) {
     nbHtml += '<div class="empty"><h3>रजिस्टर खाली है</h3><p>टेस्ट दें — गलत/छोड़े सवाल अपने आप यहाँ जुड़ जाएँगे।</p></div>';
   } else {
@@ -153,7 +153,7 @@
       '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
   }
   var nbHtml = '<h2 class="sec" id="notebook">गलती रजिस्टर (Auto Error Notebook)</h2>' +
-    '<p class="sub">आपके हर गलत और छोड़े हुए सवाल का personal register — सही उत्तर, व्याख्या और spaced revision (1, 3, 7, 21, 45 दिन) की स्थिति के साथ। सही करते जाने पर सवाल रजिस्टर से हटते जाएँगे।</p>';
+    '<p class="sub">आपके हर गलत और छोड़े हुए सवाल का personal register — सही उत्तर, व्याख्या और Galti Backlog revision (48 घंटे, फिर 3 और 7 दिन) की स्थिति के साथ। सही करते जाने पर सवाल रजिस्टर से हटते जाएँगे।</p>';
   if (!notebook.entries.length) {
     nbHtml += '<div class="empty"><h3>रजिस्टर खाली है</h3><p>टेस्ट दें — गलत/छोड़े सवाल अपने आप यहाँ जुड़ जाएँगे।</p></div>';
   } else {

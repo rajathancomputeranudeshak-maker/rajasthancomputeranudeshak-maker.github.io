@@ -39,6 +39,7 @@
     return ['anudeshak', 'suchna', 'patwar', 'vdo', 'both'].indexOf(test.exam) !== -1;
   }
   var omrMode = omrDefault(), introOmr = null;
+  var roundMode = false, introRound = null, curRound = 1;
   /* Timer model: elapsedBase = pichhle segments ka jama samay; segmentStart = chal
      rahe segment ki shuruaat. Pause par base freeze ho jata hai, isliye paused
      duration elapsed me judta hi nahi (resume par wahi se continue). */
@@ -66,7 +67,7 @@
       map[test.id] = {
         answers: answers.slice(), marked: marked.slice(), cur: cur,
         elapsedSec: Math.floor(elapsedSecNow()), seen: seen.slice(),
-        optionE: { mode: omrMode, marks: eMarked.slice() },
+        optionE: { mode: omrMode, marks: eMarked.slice() }, roundMode: roundMode, curRound: curRound,
         startedWall: startedWall, paused: paused,
         qids: questions.map(function (q) { return q.id; }), savedAt: Date.now()
       };
@@ -101,7 +102,7 @@
       answers: sv.answers.map(function (a) { return (a >= 0 && a <= 3) ? Math.floor(a) : -1; }),
       marked: boolArr(sv.marked), seen: boolArr(sv.seen), eMarked: marks, omrMode: mode,
       cur: Math.min(Math.max(0, Math.floor(Number(sv.cur) || 0)), Math.max(0, questions.length - 1)),
-      elapsedSec: elapsed, paused: !!sv.paused,
+      elapsedSec: elapsed, paused: !!sv.paused, roundMode: !!sv.roundMode, curRound: sv.curRound || 1,
       startedWall: Number(sv.startedWall) || null
     };
   }
@@ -201,12 +202,23 @@
       : 'गलत उत्तर पर अंक नहीं कटेंगे';
   }
 
+  function microSheetHtml() {
+    var notes = window.NOTES && test.subject && window.NOTES[test.subject];
+    if (!notes || test.type !== 'topic') return '';
+    var pts = [];
+    notes.sections.forEach(function (sec) { sec.points.forEach(function (pt) { pts.push(pt); }); });
+    return '<details class="micro-sheet"><summary>📄 पहले ये पढ़ो — Concept Micro-Sheet (' +
+      window.esc(window.subjectLabel(test.subject)) + ')</summary><ul class="note-points">' +
+      pts.slice(0, 10).map(function (pt) { return '<li>' + window.esc(pt) + '</li>'; }).join('') +
+      '</ul><p class="sub">पूरे नोट्स <a href="coach.html#notes">चयन कोच</a> में हैं।</p></details>';
+  }
   function showIntro() {
     var best = window.Store.bestFor(test.id);
     var past = window.Store.attemptsFor(test.id);
     var saved = loadSaved();
     if (!saved && readSaveMap()[test.id]) clearSaved(); /* qids badal gaye: purana save hatao */
     if (introOmr === null) introOmr = saved ? saved.omrMode : omrDefault();
+    if (introRound === null) introRound = saved ? saved.roundMode : false;
     var typeLabel = (window.TYPE_LABEL && window.TYPE_LABEL[test.type]) || test.type || '';
     var savedDone = saved ? saved.answers.filter(function (a) { return a >= 0; }).length : 0;
     var savedE = saved ? saved.eMarked.filter(Boolean).length : 0;
@@ -226,6 +238,12 @@
       (best ? '<li><span>आपका सर्वश्रेष्ठ स्कोर</span><b>' + best.score + '/' + best.maxScore + ' (' + best.percent + '%)</b></li>' : '') +
       '</ul>' +
       '<p>निर्देश: हर प्रश्न के 4 विकल्प हैं। प्रश्न पैलेट से किसी भी प्रश्न पर जा सकते हैं, संदेह वाले प्रश्न को “Review के लिए चिह्नित” कर सकते हैं। समय समाप्त होते ही टेस्ट अपने आप जमा हो जाएगा। अंत में हर प्रश्न का सही उत्तर और हिंदी व्याख्या मिलेगी। आपका attempt अपने आप save होता रहेगा — पेज बंद हो जाए तो यहीं से Resume कर सकते हैं।</p>' +
+      microSheetHtml() +
+      (questions.length >= 50
+        ? '<label class="omr-toggle"><input type="checkbox" id="round-toggle"' + (introRound ? ' checked' : '') + '>' +
+          '<span><b>3-Round Mode (असली परीक्षा की रणनीति)</b><br><small>Round 1: सिर्फ़ पक्के प्रश्न • Round 2: 50-50 (Review चिह्नित) प्रश्न • ' +
+          'Round 3: बचे सब पर E। OMR mode अपने आप चालू होगा।</small></span></label>'
+        : '') +
       '<label class="omr-toggle"><input type="checkbox" id="omr-toggle"' + (introOmr ? ' checked' : '') + '>' +
       '<span><b>OMR Option-E mode</b><br><small>हर प्रश्न में पाँचवाँ विकल्प E “प्रयास नहीं किया” मिलेगा। E भरने पर कटौती नहीं; बिल्कुल खाली छोड़ने पर प्रति प्रश्न −' +
       r2((test.perQ || (test.marks / questions.length)) / 3) + ' अंक (प्रश्न के अंक का 1/3) कटेगा — असली OMR नियम जैसा।</small></span></label>' +
@@ -247,6 +265,11 @@
       '</div>';
     var omrBox = document.getElementById('omr-toggle');
     if (omrBox) omrBox.addEventListener('change', function () { introOmr = omrBox.checked; });
+    var roundBox = document.getElementById('round-toggle');
+    if (roundBox) roundBox.addEventListener('change', function () {
+      introRound = roundBox.checked;
+      if (introRound && omrBox) { omrBox.checked = true; introOmr = true; }
+    });
     var startBtn = document.getElementById('start-btn');
     if (startBtn) startBtn.addEventListener('click', startFresh);
     var resumeBtn = document.getElementById('resume-btn');
@@ -263,6 +286,7 @@
     eMarked = questions.map(function () { return false; });
     cur = 0; elapsedBase = 0; paused = false;
     omrMode = introOmr === null ? omrDefault() : introOmr;
+    roundMode = !!introRound; if (roundMode) omrMode = true; curRound = 1;
     startedWall = Date.now();
     beginAttempt();
   }
@@ -271,6 +295,8 @@
     seen = saved.seen.slice(); eMarked = saved.eMarked.slice();
     cur = saved.cur; elapsedBase = saved.elapsedSec; paused = saved.paused;
     omrMode = introOmr === null ? saved.omrMode : introOmr;
+    roundMode = introRound === null ? saved.roundMode : !!introRound; curRound = saved.curRound || 1;
+    if (roundMode) omrMode = true;
     if (!omrMode) eMarked = questions.map(function () { return false; });
     startedWall = saved.startedWall || Date.now();
     beginAttempt();
@@ -299,9 +325,11 @@
       '<span><i style="background:#a9cdec"></i>देखा, उत्तर नहीं दिया</span>' +
       '<span><i></i>अभी देखा नहीं</span></div>' +
       '<p id="pal-summary" style="font-size:14px;color:var(--muted)"></p>' +
+      (roundMode ? '<div class="round-bar" id="round-bar"></div>' : '') +
       '<button class="btn ghost" id="pause-side" type="button" style="width:100%;margin-bottom:8px">Pause करें</button>' +
       '<button class="btn saffron" id="submit-side" type="button" style="width:100%">टेस्ट जमा करें</button></aside></div>';
     document.getElementById('submit-side').addEventListener('click', askSubmit);
+    renderRoundBar();
     document.getElementById('pause-side').addEventListener('click', pauseAttempt);
     bindLangBtn(function () { start2(); });
     renderQ(); renderPalette(); tick();
@@ -358,7 +386,8 @@
     document.getElementById('q-area').innerHTML =
       '<div class="qcard"><div class="qnum">प्रश्न ' + (cur + 1) + ' / ' + questions.length +
       ' • ' + window.esc(window.subjectLabel(q.subject)) +
-      (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
+      (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') +
+      (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
       '<div class="qtext">' + richText(v.q) + '</div>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
       '<div class="opts">' + v.options.map(function (o, i) {
         return '<button type="button" class="opt' + (answers[cur] === i ? ' sel' : '') + '" data-i="' + i + '">' +
@@ -373,6 +402,7 @@
       '<button class="btn ghost small" id="prev-btn" type="button"' + (cur === 0 ? ' disabled' : '') + '>← पिछला</button>' +
       '<button class="btn ghost small" id="clear-btn" type="button">उत्तर साफ़ करें</button>' +
       '<button class="btn ghost small" id="mark-btn" type="button">' + (marked[cur] ? 'चिह्न हटाएँ' : 'Review के लिए चिह्नित करें') + '</button>' +
+      (window.AppF ? window.AppF.reportBtn(q.id) : '') +
       '<span style="flex:1"></span>' +
       (cur < questions.length - 1
         ? '<button class="btn small" id="next-btn" type="button">अगला →</button>'
@@ -399,8 +429,39 @@
     document.getElementById('mark-btn').addEventListener('click', function () {
       marked[cur] = !marked[cur]; renderQ(); renderPalette(); saveAttempt();
     });
+    if (window.AppF) window.AppF.bindReports(document.getElementById('q-area'));
   }
 
+  function renderRoundBar() {
+    var bar = document.getElementById('round-bar');
+    if (!bar || !roundMode) return;
+    var unans = answers.filter(function (a, i) { return a === -1 && !eMarked[i]; }).length;
+    var fifty = marked.filter(function (m, i) { return m && answers[i] === -1 && !eMarked[i]; }).length;
+    bar.innerHTML = '<b>3-Round Mode — अभी Round ' + curRound + '</b>' +
+      '<div class="btn-row" style="margin-top:8px">' +
+      '<button type="button" class="btn small' + (curRound === 1 ? ' saffron' : ' ghost') + '" data-round="1">Round 1: पक्के</button>' +
+      '<button type="button" class="btn small' + (curRound === 2 ? ' saffron' : ' ghost') + '" data-round="2">Round 2: 50-50 (' + fifty + ')</button>' +
+      '<button type="button" class="btn small' + (curRound === 3 ? ' saffron' : ' ghost') + '" data-round="3">Round 3: बचे ' + unans + ' पर E</button></div>' +
+      '<small>50-50 प्रश्नों को "Review के लिए चिह्नित" करें — Round 2 में वही खुलेंगे।</small>';
+    Array.prototype.forEach.call(bar.querySelectorAll('[data-round]'), function (b) {
+      b.addEventListener('click', function () {
+        var r = parseInt(b.getAttribute('data-round'), 10);
+        if (r === 3) {
+          var left = answers.filter(function (a, i) { return a === -1 && !eMarked[i]; }).length;
+          if (left && !window.confirm('Round 3: बचे हुए ' + left + ' प्रश्नों पर E भर दें? (कटौती नहीं लगेगी)')) return;
+          answers.forEach(function (a, i) { if (a === -1 && !eMarked[i]) eMarked[i] = true; });
+          curRound = 3; renderQ(); renderPalette(); saveAttempt();
+        } else if (r === 2) {
+          curRound = 2;
+          var first = -1;
+          marked.forEach(function (m, i) { if (first === -1 && m && answers[i] === -1 && !eMarked[i]) first = i; });
+          if (first === -1) answers.forEach(function (a, i) { if (first === -1 && a === -1 && !eMarked[i]) first = i; });
+          renderRoundBar(); saveAttempt();
+          if (first !== -1) goTo(first);
+        } else { curRound = 1; renderRoundBar(); saveAttempt(); }
+      });
+    });
+  }
   function renderPalette() {
     var pal = document.getElementById('palette');
     if (!pal) return;
@@ -415,6 +476,7 @@
     });
     var done = answers.filter(function (a) { return a >= 0; }).length;
     var eCount = eMarked.filter(Boolean).length;
+    renderRoundBar();
     document.getElementById('pal-summary').textContent =
       'उत्तर दिए: ' + done + (omrMode ? ' • E चिह्नित: ' + eCount : '') +
       ' • बाकी: ' + (questions.length - done - (omrMode ? eCount : 0));
@@ -501,9 +563,10 @@
         testId: test.id, title: test.title, at: Date.now(), score: score, maxScore: test.marks,
         percent: percent, correct: correct, wrong: wrong, skipped: skipped,
         eMarked: omrMode ? eCount : 0, blank: blank, omrPenalty: omrPenaltyTotal,
-        accuracy: accuracy, timeTaken: timeTaken, bySubject: bySubject
+        accuracy: accuracy, timeTaken: timeTaken, bySubject: bySubject, roundMode: roundMode
       });
     }
+    if (window.AppF) window.AppF.recordFinish(test, percent);
     if (window.Coach) {
       window.Coach.recordResult(test, questions, answers);
     } else {
@@ -531,7 +594,8 @@
         : answers[i] === q.answer ? '<span class="verdict ok">सही</span>' : '<span class="verdict no">गलत</span>';
       var v = qView(q);
       return '<div class="sol"><div class="qnum">प्रश्न ' + (i + 1) + ' • ' + window.esc(window.subjectLabel(q.subject)) + ' ' + verdict +
-        (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
+        (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') +
+        (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
         '<div class="qtext" style="font-size:16.5px">' + richText(v.q) + '</div>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
         '<div class="opts">' + v.options.map(function (o, oi) {
           var cls = 'opt' + (oi === q.answer ? ' correct' : (oi === answers[i] ? ' wrong' : ''));
@@ -542,6 +606,9 @@
           : '') +
         '</div>' +
         '<div class="expl"><b>व्याख्या:</b> ' + richText(q.explanation) + '</div>' +
+        ((test.coachKind === 'trap' || (window.AppF && window.AppF.isTrap(q) && answers[i] !== -1 && answers[i] !== q.answer))
+          ? '<div class="trap-note">🪤 <b>जाल कहाँ था:</b> ' + window.esc(window.AppF.trapNote(q, answers[i])) + '</div>' : '') +
+        (window.AppF ? window.AppF.reportBtn(q.id) : '') +
         (q.source && q.source !== 'practice'
           ? '<button type="button" class="btn small bridge-btn" data-bridge="' + window.esc(q.id) + '">इसी concept पर 5 hard practice सवाल हल करो →</button>'
           : '') + '</div>';
@@ -628,12 +695,14 @@
       });
     }
     bindBridge();
+    if (window.AppF) window.AppF.bindReports(app);
     function solLangToggle() {
       var wrap = document.getElementById('solutions-wrap');
       var row = wrap ? wrap.previousElementSibling : null;
       if (row) row.innerHTML = langBtnHtml();
       if (wrap) wrap.innerHTML = solutionsHtml();
       bindBridge();
+      if (window.AppF) window.AppF.bindReports(app);
       bindLangBtn(solLangToggle);
     }
     bindLangBtn(solLangToggle);

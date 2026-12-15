@@ -13,7 +13,7 @@
     typing: 'ssca_typing_v1',
     revisionDone: 'ssca_revision_done_v1'
   };
-  var INTERVALS = [1, 3, 7, 21, 45]; // spaced revision days
+  var INTERVALS = [1, 2, 4]; // Galti Backlog: repeat galti ke +1 din (48 ghante ke andar), +3 din, +7 din; +7 par sahi = graduate (band). Cumulative offsets.
   var DAY = 86400000;
 
   function read(k, d) {
@@ -756,6 +756,22 @@
         out[k] = Math.max(+a || 0, +b || 0);
       } else if (k === 'ssca_coach_diagnostic_v1') {
         out[k] = (b.at || 0) > (a.at || 0) ? b : a;
+      } else if (k === 'ssca_reports_v1') {
+        out[k] = unionArr(a, b, function (x) { return x.qid + '|' + x.at; });
+      } else if (k === 'ssca_master_v1') {
+        out[k] = {};
+        Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
+          var x = a[id], y = b[id];
+          if (!x) out[k][id] = y;
+          else if (!y) out[k][id] = x;
+          else out[k][id] = { rounds: Math.max(x.rounds || 0, y.rounds || 0),
+            best: Math.max(x.best || 0, y.best || 0), lastAt: Math.max(x.lastAt || 0, y.lastAt || 0) };
+        });
+      } else if (k === 'ssca_flash_v1' || k === 'ssca_roz20_v1') {
+        out[k] = {};
+        Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
+          out[k][id] = a[id] && b[id] ? ((b[id].at || b[id]) > (a[id].at || a[id]) ? b[id] : a[id]) : (a[id] || b[id]);
+        });
       } else if (k === 'ssca_mission_v1') {
         out[k] = (b.date || '') > (a.date || '') ? b : a;
       } else {
@@ -785,7 +801,7 @@
     saveProfile: function (p) { write(KEYS.profile, p); },
     diagnostic: function () { return read(KEYS.diagnostic, null); },
     saveDiagnostic: function (d) { write(KEYS.diagnostic, d); },
-    revisionQueue: revisionQueue,
+    revisionQueue: revisionQueue, saveRevisionQueue: saveRevision,
     seen: function () { return read(KEYS.seen, {}); },
     missionState: function () { return read(KEYS.mission, {}); },
     saveMissionState: function (m) { write(KEYS.mission, m); },

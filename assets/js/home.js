@@ -116,3 +116,14 @@
     });
   });
 })();
+
+/* 80/20 Master Pack CTA (homepage) */
+(function () {
+  'use strict';
+  var el = document.getElementById('master-cta');
+  if (!el) return;
+  el.innerHTML = '<div class="sprint-banner"><div style="flex:1;min-width:240px">' +
+    '<h3>⭐ 80/20 Master Pack — top 3,000 दोहराए जाने वाले प्रश्न</h3>' +
+    '<p>60 सेट × 50 प्रश्न, हर सेट 3 round। Pattern/Trap Drill, Score Blueprint, रोज़ 20 तथ्य और Flashcards भी चयन कोच में हैं।</p></div>' +
+    '<a class="btn saffron" href="coach.html#master-pack">Master Pack खोलें</a></div>';
+})();

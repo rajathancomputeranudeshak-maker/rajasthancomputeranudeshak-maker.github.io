@@ -396,3 +396,23 @@ img,svg{max-width:100%}
   .pattern li>span{min-width:86px}
   .code-block{font-size:13px;padding:10px}
 }
+
+/* App Features Wave 1 */
+.master-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+.master-set{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 8px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:4px;align-items:center}
+.master-set:hover{border-color:var(--blue)}
+.master-set small{color:var(--muted)}
+.round-dots{display:flex;gap:5px}
+.round-dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--muted);display:inline-block}
+.round-dot.on{background:#178a4c;border-color:#178a4c}
+.tag.master{background:#fff3cd;color:#7a5b00}
+.tag.key-final{background:#e2f2e7;color:#146c3c}
+.tag.key-prelim{background:#fde8e0;color:#9a4a12}
+.tag.stale{background:#fde8e0;color:#9a4a12}
+.trap-note{background:#fff7e0;border:1px solid #e8cf8a;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.round-bar{border:1.5px dashed var(--blue);border-radius:12px;padding:10px;margin:10px 0}
+.micro-sheet{border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--card)}
+.micro-sheet summary{cursor:pointer;font-weight:700}
+.roz-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.flash-card{border:1.5px solid var(--blue);border-radius:14px;padding:16px}
+.report-btn{opacity:.75}

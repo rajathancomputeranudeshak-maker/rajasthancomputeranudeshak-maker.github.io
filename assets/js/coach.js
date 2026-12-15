@@ -32,6 +32,12 @@
           ? '20 hard सवाल, 15 मिनट। रिवीजन due + कमज़ोर विषय। तेज़ और सटीक — यही sprint का नियम है।'
           : kind.indexOf('drill') === 0
           ? 'Hard-mode drill: 20 hard सवाल, 15 मिनट, नेगेटिव मार्किंग −1/3।'
+          : kind.indexOf('master-') === 0
+          ? '80/20 Master Pack: सबसे ज़्यादा दोहराए जाने वाले प्रश्न। हर सेट 3 बार करें — सीखना, गति, पक्का।'
+          : kind.indexOf('pattern-') === 0
+          ? 'Pattern Drill: एक ही pattern के 20 प्रश्न — pattern पहचानने की गति बढ़ाएँ।'
+          : kind === 'trap'
+          ? 'Trap Drill: 10 hard जाल वाले प्रश्न। हल में "जाल कहाँ था" ज़रूर पढ़ें।'
           : kind === 'revision'
           ? 'आपके गलत हुए प्रश्न, स्पेस्ड रिवीजन के नियम से। सही करने पर अंतराल बढ़ेगा।'
           : 'आपके कमज़ोर और भारी विषयों से बना व्यक्तिगत टेस्ट।'
@@ -109,7 +115,7 @@
     '<div class="btn-row"><button class="btn saffron" id="adapt-25" type="button">25 प्रश्न का टेस्ट</button>' +
     '<button class="btn" id="adapt-50" type="button">50 प्रश्न का टेस्ट</button></div></div>' +
     '<div class="panel"><h3>स्पेस्ड रिवीजन (गलती नोटबुक 2.0)</h3>' +
-    '<p>गलत प्रश्न 1, 3, 7, 21, 45 दिन के अंतराल पर दोहराए जाते हैं। सही करने पर अंतराल बढ़ता है, गलत पर फिर से शुरू।</p>' +
+    '<p>Galti Backlog नियम: हर गलती <b>48 घंटे के अंदर</b> दोहराएँ, फिर 3 दिन और 7 दिन पर। 7-दिन वाला repeat सही = प्रश्न पक्का (band)। गलत पर फिर से शुरू।</p>' +
     '<p><b>' + due + ' प्रश्न</b> आज due हैं • कुल कतार में ' + Object.keys(Coach.revisionQueue()).length +
     ' • पक्के हुए (graduate) ' + Coach.revisionDone() + '</p>' +
     '<div class="btn-row"><button class="btn saffron" id="rev-btn" type="button"' + (due ? '' : ' disabled') +
@@ -234,7 +240,12 @@
       }).join('') + '</table>' : '') +
     '</div>';
 
+  html += '<div id="app-features"></div>';
   app.innerHTML = html;
+  if (window.AppF) window.AppF.renderCoach(document.getElementById('app-features'), {
+    track: track, trackLabel: TRACK_LABEL[track] || track, weights: weights, stats: stats,
+    attempts: attempts, due: due, prio: prio, launchDynamic: launchDynamic, negForTrack: negForTrack
+  });
 
   /* ---------- Diagnostic level map ---------- */
   if (diag) {
