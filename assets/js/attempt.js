@@ -676,6 +676,8 @@
               '%) प्रश्न बिल्कुल खाली रहे — 10% से ज़्यादा खाली छोड़ने पर असली OMR नियम में अयोग्यता/कटौती हो सकती है। जो प्रश्न न आए, उस पर E ज़रूर भरें।'
             : '') + '</div>'
         : '') + negHtml +
+      (window.AppF2 ? window.AppF2.negCoach({ perQ: perQ, negative: test.negative || 0,
+        wrong: wrong, correct: correct, skipped: skipped, score: score, marks: test.marks }) : '') +
       '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का टॉपिक टेस्ट दें।</p>' +
       '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>' +
       '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div><div id="solutions-wrap">' + solutionsHtml() + '</div>';

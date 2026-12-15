@@ -240,9 +240,13 @@
       }).join('') + '</table>' : '') +
     '</div>';
 
-  html += '<div id="app-features"></div>';
+  html += '<div id="app-features"></div><div id="app-features2"></div>';
   app.innerHTML = html;
   if (window.AppF) window.AppF.renderCoach(document.getElementById('app-features'), {
+    track: track, trackLabel: TRACK_LABEL[track] || track, weights: weights, stats: stats,
+    attempts: attempts, due: due, prio: prio, launchDynamic: launchDynamic, negForTrack: negForTrack
+  });
+  if (window.AppF2) window.AppF2.renderCoach2(document.getElementById('app-features2'), {
     track: track, trackLabel: TRACK_LABEL[track] || track, weights: weights, stats: stats,
     attempts: attempts, due: due, prio: prio, launchDynamic: launchDynamic, negForTrack: negForTrack
   });

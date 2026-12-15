@@ -416,3 +416,8 @@ img,svg{max-width:100%}
 .roz-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .flash-card{border:1.5px solid var(--blue);border-radius:14px;padding:16px}
 .report-btn{opacity:.75}
+
+/* App Features Wave 2 */
+#taaza-list .roz-card p{margin:4px 0}
+#offline-btns{flex-wrap:wrap}
+@media(max-width:640px){#mock-calendar table,#sprint283 table{font-size:13.5px}}

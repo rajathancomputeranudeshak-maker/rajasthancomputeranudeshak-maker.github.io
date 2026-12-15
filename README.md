@@ -79,3 +79,11 @@ assets/           CSS + JS
 - **Non-Verbal/Figure Reasoning practice**: नया `data/questions-nonverbal.js` — 60 मूल अभ्यास प्रश्न (`nv-001..nv-060`, source: practice, PYQ नहीं), Venn/matrix/table/shapes/bar/pie figure सहित, हिंदी व्याख्या + Trick, difficulty 13 easy/23 medium/24 hard; 2 टॉपिक टेस्ट (30-30 प्रश्न)।
 - **English batch**: मॉक्स के 1,394 English-dominant practice प्रश्नों की entry `data/questions-en.js` में (q+options as-is) — mock qids पर English coverage 262/8,503 से बढ़कर 1,656/8,503। Roman-Hindi (Hinglish) और हिंदी प्रश्नों का machine-अनुवाद नहीं जोड़ा गया।
 - Bank index सुधार: पुराना total 31,293 था जबकि वास्तविक बैंक (bySubject योग) 31,320 था; 60 नए प्रश्नों सहित total अब 31,380, reasoning 2,595, PYQ total 2,435 अपरिवर्तित।
+
+## App Features Wave 2 (cache v24)
+- 28+3 Sprint: exam-date backward plan (Secure/Push/Final), Coach section 14.
+- Roz Full-Mock Calendar: 14 din, Ravivaar asal PYQ paper, Coach section 15.
+- Taaza Aankade: data/taaza-aankade.js, verified CA facts month+validTill sahit, 8-mahine expiry auto-hide; monthly update niyam file header me.
+- CA Hub: 300 CA topic-wise (yojana/puraskar/sammelan/khel/budget/niyukti/anya) + 20Q drill formula mix.
+- Negative Marking Coach: result par 50-50 EV, breakeven %, tukka cost.
+- Offline Pack per exam: Cache Storage me core + exam chunks download, progress + MB status.
