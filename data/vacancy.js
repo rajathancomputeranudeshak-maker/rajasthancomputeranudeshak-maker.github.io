@@ -82,6 +82,7 @@ window.vacancyAllowsTest = function (exam, t) {
   var v = window.VACANCIES[exam];
   if (!v || !t) return true;
   if (t.exam === exam) return true;
+  if (t.exam === 'both' && t.subject === 'current' && (t.type === 'topic' || t.type === 'mock')) return true; /* CA month + mixed mock har bharti ke liye common */
   if (t.exam === 'both' && t.type === 'topic' && v.commonTopic.indexOf(t.subject) !== -1) return true;
   return false;
 };

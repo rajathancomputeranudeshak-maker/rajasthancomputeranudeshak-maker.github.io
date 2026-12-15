@@ -8,7 +8,7 @@
   var KEYS = {
     examDate: 'ssca_exam_date_v1', offline: 'ssca_offline_packs_v1'
   };
-  var CACHE_VER = 'v24';
+  var CACHE_VER = 'v28';
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
@@ -160,7 +160,10 @@
   function examChunks(exam) {
     var need = {}, qcount = 0, tcount = 0;
     (window.TESTS || []).forEach(function (t) {
-      if (t.exam !== exam && t.exam !== 'both' && !(exam === 'both' && (t.exam === 'suchna' || t.exam === 'anudeshak'))) return;
+      var ok = exam === 'both'
+        ? (t.exam === 'both' || t.exam === 'suchna' || t.exam === 'anudeshak')
+        : (window.vacancyAllowsTest ? window.vacancyAllowsTest(exam, t) : t.exam === exam);
+      if (!ok) return;
       tcount++;
       (t.qids || []).forEach(function (id) {
         qcount++;
@@ -366,18 +369,27 @@
     var caBtn = document.getElementById('ca-load');
     caBtn.addEventListener('click', function () {
       caBtn.disabled = true; caBtn.textContent = 'CA प्रश्न लोड हो रहे हैं…';
+      var finished = false;
       var done = function () {
+        if (finished) return;
+        if (!(window.QUESTIONS_CURRENT && window.QUESTIONS_CURRENT.length)) { fail(); return; }
+        finished = true;
         caBtn.hidden = true;
-        drawCAHub(ctx);
+        try { drawCAHub(ctx); } catch (e) { fail(); }
       };
-      if (window.QUESTIONS_CURRENT) { done(); return; }
+      var fail = function () {
+        if (finished) return;
+        finished = true;
+        caBtn.disabled = false; caBtn.hidden = false;
+        caBtn.textContent = 'लोड नहीं हुआ — फिर कोशिश करें';
+      };
+      if (window.QUESTIONS_CURRENT && window.QUESTIONS_CURRENT.length) { done(); return; }
       var s = document.createElement('script');
       s.src = 'data/questions-current.js?v=' + CACHE_VER.slice(1);
       s.onload = done;
-      s.onerror = function () {
-        caBtn.disabled = false; caBtn.textContent = 'लोड नहीं हुआ — फिर कोशिश करें';
-      };
+      s.onerror = fail;
       document.head.appendChild(s);
+      setTimeout(function () { if (!finished) { if (window.QUESTIONS_CURRENT && window.QUESTIONS_CURRENT.length) done(); else fail(); } }, 15000);
     });
 
     /* --- Offline bindings --- */

@@ -26,12 +26,13 @@
     return html;
   }
   function pct1(n, total) { return Math.round(1000 * n / Math.max(1, total)) / 10; }
-  function compareTable(title, note, a, b, subjects) {
+  function compareTable(title, note, a, b, subjects, anchor) {
     var max = 0;
     subjects.forEach(function (s) { max = Math.max(max, a.c[s] || 0, b.c[s] || 0); });
     var rows = subjects.map(function (s) {
       var x = a.c[s] || 0, y = b.c[s] || 0;
-      var trend = y > x ? '▲ बढ़ा' : (y < x ? '▼ घटा' : '— स्थिर');
+      var xp = a.total ? x / a.total : 0, yp = b.total ? y / b.total : 0;
+      var trend = yp - xp > 0.02 ? '▲ बढ़ा' : (xp - yp > 0.02 ? '▼ घटा' : '— स्थिर');
       return '<tr><td><b>' + window.esc(window.subjectLabel(s)) + '</b></td>' +
         '<td' + heat(x, max) + '>' + x + ' <small>(' + pct1(x, a.total) + '%)</small></td>' +
         '<td' + heat(y, max) + '>' + y + ' <small>(' + pct1(y, b.total) + '%)</small></td>' +

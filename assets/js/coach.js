@@ -181,7 +181,7 @@
       var pct = d && d.total >= 5 ? Math.round(d.scorePct * 100) : null;
       var cls = pct === null ? 'heat-none' : pct < 40 ? 'heat-weak' : pct < 70 ? 'heat-mid' : 'heat-strong';
       return '<a class="heat ' + cls + '" href="tests.html?subject=' + s + '"><b>' + window.esc(window.subjectLabel(s)) + '</b>' +
-        '<span>PYQ भार ' + Math.round(weights[s] * 100) + '%' +
+        '<span>' + (s === 'panchayat' && track === 'vdo' ? 'भार ' + Math.round(weights[s] * 100) + '% (syllabus floor — PYQ में अर्थ/राजनीति में गिना जाता है)' : s === 'law' && track === 'police' ? 'भार ' + Math.round(weights[s] * 100) + '% (syllabus floor)' : 'PYQ भार ' + Math.round(weights[s] * 100) + '%') +
         (hyTop[s] ? ' • 🔥 High-Yield (' + hyTop[s] + ' PYQ)' : '') + '</span>' +
         '<span>' + (pct === null ? 'अभी शुरू नहीं' : 'सटीकता ' + pct + '% (' + d.total + ' प्रश्न)') + '</span></a>';
     }).join('') + '</div>' +
@@ -249,6 +249,13 @@
   if (window.AppF2) window.AppF2.renderCoach2(document.getElementById('app-features2'), {
     track: track, trackLabel: TRACK_LABEL[track] || track, weights: weights, stats: stats,
     attempts: attempts, due: due, prio: prio, launchDynamic: launchDynamic, negForTrack: negForTrack
+  });
+  /* Section numbering sequential rakho — hidden typing/drills se gap na aaye */
+  var secNo = 0;
+  Array.prototype.forEach.call(app.querySelectorAll('h2.sec'), function (h) {
+    secNo++;
+    h.textContent = h.textContent.replace(/^\d+(\.\d+)?\.\s*/, secNo + '. ');
+    if (!/^\d+\.\s/.test(h.textContent)) h.textContent = secNo + '. ' + h.textContent;
   });
 
   /* ---------- Diagnostic level map ---------- */

@@ -1,13 +1,13 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v27';
+var CACHE = 'ssca-test-series-v28';
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html', 'tests.html', 'test.html', 'pyq.html', 'analysis.html', 'syllabus.html', 'progress.html', '404.html',
   'manifest.webmanifest', 'favicon.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg',
-  'assets/css/style.css?v=27',
-  'assets/js/common.js?v=27', 'assets/js/cards.js?v=27', 'assets/js/home.js?v=27', 'assets/js/tests.js?v=27',
-  'assets/js/attempt.js?v=27', 'assets/js/pyq.js?v=27', 'assets/js/analysis.js?v=27', 'assets/js/syllabus.js?v=27', 'assets/js/progress.js?v=27', 'assets/js/coach-core.js?v=27', 'assets/js/coach.js?v=27', 'assets/js/app-features.js?v=27', 'assets/js/app-features2.js?v=27', 'assets/js/figure.js?v=27', 'assets/js/vacancy.js?v=27',
-  'data/bank-index.js?v=27', 'data/pyq-repeat.js?v=27', 'data/master-pack.js?v=27', 'data/taaza-aankade.js?v=27', 'data/pyq-links.js?v=27', 'data/tests.js?v=27', 'data/vacancy.js?v=27', 'data/notes.js?v=27'
+  'assets/css/style.css?v=28',
+  'assets/js/common.js?v=28', 'assets/js/cards.js?v=28', 'assets/js/home.js?v=28', 'assets/js/tests.js?v=28',
+  'assets/js/attempt.js?v=28', 'assets/js/pyq.js?v=28', 'assets/js/analysis.js?v=28', 'assets/js/syllabus.js?v=28', 'assets/js/progress.js?v=28', 'assets/js/coach-core.js?v=28', 'assets/js/coach.js?v=28', 'assets/js/app-features.js?v=28', 'assets/js/app-features2.js?v=28', 'assets/js/figure.js?v=28', 'assets/js/vacancy.js?v=28',
+  'data/bank-index.js?v=28', 'data/pyq-repeat.js?v=28', 'data/master-pack.js?v=28', 'data/taaza-aankade.js?v=28', 'data/pyq-links.js?v=28', 'data/tests.js?v=28', 'data/vacancy.js?v=28', 'data/notes.js?v=28'
   /* Question-bank chunks are NOT precached (fast install on slow networks);
      they are runtime-cached on first loadBank() so tests then work offline. */
 ];

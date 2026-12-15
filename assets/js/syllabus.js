@@ -35,9 +35,11 @@
     row('polity', 'राजस्थान प्रशासन', 'suchna'),
     row('economy', 'राजस्थान अर्थव्यवस्था', 'suchna'),
     row('district', 'जिला विशेष — राजस्थान के जिलों का सामान्य ज्ञान', 'suchna'),
+    row('science', 'सामान्य विज्ञान (सामान्य ज्ञान का भाग)', 'suchna'),
     row('fundamentals', 'Computer System, Input-Output Devices, Scanner, Data Representation, Number System, Files', 'suchna'),
     row('os', 'Operating System', 'suchna'),
     row('office', 'MS Word, Excel, PowerPoint, Access', 'suchna'),
+    row('dbms', 'MS Access / DBMS परिचय (Office खंड का भाग)', 'suchna'),
     row('programming', 'Algorithms, C Language, OOP Concepts, IDE, Java परिचय', 'suchna'),
     row('networks', 'Internet, Protocols, LAN/MAN/WAN, Browsers', 'suchna'),
     row('web', 'Web Publishing, HTML, E-Commerce', 'suchna'),
@@ -117,6 +119,7 @@
     row('panchayat', 'पंचायती राज एवं ग्रामीण विकास (कृषि/अर्थ व GK से जुड़ा VDO-विशेष)', 'vdo'),
     row('history', 'राजस्थान इतिहास (इतिहास-संस्कृति 30 अंक का भाग)', 'vdo'),
     row('culture', 'राजस्थान कला-संस्कृति (इतिहास-संस्कृति 30 अंक का भाग)', 'vdo'),
+    row('district', 'जिला विशेष — राजस्थान के जिले (भूगोल खंड का भाग)', 'vdo'),
     row('fundamentals', 'बेसिक कंप्यूटर (10 अंक / 8 प्रश्न)', 'vdo')
   ].join('');
 })();
