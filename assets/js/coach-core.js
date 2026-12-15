@@ -63,11 +63,11 @@
 
   /* Subjects relevant per track */
   var TRACK_SUBJECTS = {
-    anudeshak: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science', 'district',
+    anudeshak: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science', 'district', 'current',
       'pedagogy', 'fundamentals', 'office', 'programming', 'dsa', 'os', 'networks', 'security', 'dbms', 'sad', 'web', 'itdev'],
-    suchna: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science',
+    suchna: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science', 'current',
       'fundamentals', 'office', 'programming', 'dsa', 'os', 'networks', 'security', 'dbms', 'sad', 'web', 'itdev'],
-    both: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science', 'district',
+    both: ['reasoning', 'numeracy', 'history', 'geography', 'culture', 'polity', 'economy', 'science', 'district', 'current',
       'pedagogy', 'fundamentals', 'office', 'programming', 'dsa', 'os', 'networks', 'security', 'dbms', 'sad', 'web', 'itdev']
   };
 

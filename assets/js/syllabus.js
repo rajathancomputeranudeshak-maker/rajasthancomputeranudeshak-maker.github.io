@@ -24,7 +24,8 @@
     row('networks', 'Internet, Protocols, LAN/MAN/WAN, Browsers'),
     row('web', 'Web Publishing, HTML, E-Commerce'),
     row('security', 'Viruses, Firewalls, Backup, Computer Security'),
-    row('itdev', 'IT Developments, Current Affairs (स्थायी अवधारणाएँ)')
+    row('itdev', 'IT Developments, Current Affairs (स्थायी अवधारणाएँ)'),
+    row('current', 'करेंट अफेयर्स — पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, थोड़ा विश्व)')
   ].join('');
 
   document.getElementById('syl-anu-1').innerHTML = [
@@ -33,6 +34,7 @@
     row('geography', 'राजस्थान भूगोल'),
     row('science', 'सामान्य विज्ञान'),
     row('economy', 'राजस्थान समसामयिकी से जुड़े स्थायी विषय'),
+    row('current', 'करेंट अफेयर्स — पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, थोड़ा विश्व)'),
     row('polity', 'राजस्थान प्रशासन'),
     row('reasoning', 'Logical Reasoning, Analytical Ability, Decision Making, Mental Ability'),
     row('numeracy', 'Basic Numeracy + Data Interpretation (Class X स्तर)')
