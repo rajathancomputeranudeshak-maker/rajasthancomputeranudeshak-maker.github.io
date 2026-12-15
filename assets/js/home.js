@@ -95,6 +95,8 @@
   'use strict';
   var el = document.getElementById('drill-cta');
   if (!el || !window.Coach || !window.Coach.DRILLS) return;
+  var prof0 = window.Coach.profile();
+  if (prof0 && prof0.track === 'police') { el.innerHTML = ''; return; }
   var today = window.Coach.dateKey();
   el.innerHTML = '<div class="sprint-banner drill-banner"><div style="flex:1;min-width:240px">' +
     '<h3>🔥 Hard-Mode Drills — Computer Anudeshak Paper II</h3>' +

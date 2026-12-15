@@ -206,6 +206,13 @@
     n = n || 50;
     var weights = subjectWeights(bank, track);
     var alloc = allocate(weights, n, 1);
+    if (track === 'police' && alloc.law != null && alloc.law < 3) {
+      // Police diagnostic mein women/children law pakka shamil ho (Part B)
+      var need = 3 - alloc.law;
+      var donor = Object.keys(alloc).sort(function (a, b) { return alloc[b] - alloc[a]; })
+        .filter(function (x) { return x !== 'law' && alloc[x] > 1; })[0];
+      if (donor) { var take = Math.min(need, alloc[donor] - 1); alloc[donor] -= take; alloc.law += take; }
+    }
     var out = [];
     Object.keys(alloc).forEach(function (s) {
       if (!alloc[s]) return;

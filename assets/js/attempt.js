@@ -71,7 +71,7 @@
     app.innerHTML =
       '<div class="panel" style="max-width:760px;margin:0 auto">' +
       '<div class="tags"><span class="tag ' + test.type + '">' + window.TYPE_LABEL[test.type] + '</span>' +
-      '<span class="tag">' + window.EXAM_LABEL[test.exam] + '</span>' +
+      '<span class="tag">' + (window.EXAM_LABEL[test.exam] || test.exam || '') + '</span>' +
       (test.paper ? '<span class="tag topic">' + window.esc(test.paper) + '</span>' : '') + '</div>' +
       '<h2 style="margin:12px 0 6px">' + window.esc(test.title) + '</h2>' +
       (test.note ? '<p class="sub">' + window.esc(test.note) + '</p>' : '') +

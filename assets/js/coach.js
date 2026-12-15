@@ -13,6 +13,8 @@
   var ready = Coach.readiness(window.BANK, track, attempts, Coach.revisionQueue(), Coach.revisionDone());
   var due = Coach.dueCount();
   var diag = Coach.diagnostic();
+  var isPolice = track === 'police';
+  function phaseGoal(ph) { return isPolice ? ph.goal.replace(' और टाइपिंग', '') : ph.goal; }
   var TRACK_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', both: 'सूचना सहायक + अनुदेशक' };
 
   function launchDynamic(kind, title, questions, minutes, negative) {
@@ -93,7 +95,7 @@
   /* Mission */
   var mission = Coach.generateMission({ profile: profile || { track: track, hours: 4, startDate: today }, weights: weights, stats: stats, dueCount: due, today: today });
   html += '<h2 class="sec">3. आज का मिशन — दिन ' + mission.day + ' (' + mission.phase.name + ')</h2>' +
-    '<p class="sub">' + mission.phase.goal + '। मिशन आपके कमज़ोर + भारी विषयों और due रिवीजन से बना है।</p>' +
+    '<p class="sub">' + phaseGoal(mission.phase) + '। मिशन आपके कमज़ोर + भारी विषयों और due रिवीजन से बना है।</p>' +
     '<div class="panel"><div id="mission-list"></div></div>';
 
   /* Adaptive + Revision */
@@ -121,8 +123,8 @@
     (sprintDone ? ' <b>आज का sprint पूरा हो चुका है — फिर से देकर स्कोर सुधारें।</b>' : '') + '</p></div>' +
     '<button class="btn" id="sprint-btn" type="button">आज का Sprint शुरू करें (20 प्रश्न • 15 मिनट)</button></div>';
 
-  /* Hard-mode Paper II drills */
-  html += '<h2 class="sec">4.5 Hard-Mode Drills — Paper II Special</h2>' +
+  /* Hard-mode Paper II drills (Anudeshak only; police track par hide) */
+  if (!isPolice) html += '<h2 class="sec">4.5 Hard-Mode Drills — Paper II Special</h2>' +
     '<p class="sub">20 hard सवाल, 15 मिनट, −1/3 नेगेटिव। रोज़ नया सेट (date-seeded)।</p>' +
     '<div class="panel"><div class="drill-btns">' +
     Object.keys(Coach.DRILLS).map(function (k) {
@@ -159,7 +161,7 @@
     Coach.PHASES.map(function (ph) {
       var active = profile && day >= ph.from && day <= ph.to;
       return '<div class="panel phase' + (active ? ' active' : '') + '"><b>दिन ' + ph.from + '–' + ph.to + '</b>' +
-        '<h3>' + ph.name + '</h3><p>' + ph.goal + '</p>' +
+        '<h3>' + ph.name + '</h3><p>' + phaseGoal(ph) + '</p>' +
         (active ? '<span class="tag pyq">आप यहाँ हैं — दिन ' + day + '</span>' : '') + '</div>';
     }).join('') + '</div>' +
     '<div class="panel" style="margin-top:14px"><h3>आने वाले 7 दिन</h3><div id="next7"></div>' +
@@ -171,10 +173,10 @@
     '<div class="filters"><div class="filter-row" id="note-chips"></div></div>' +
     '<div class="panel" id="note-view"></div>';
 
-  /* Typing */
+  /* Typing (police track par hide — typing sirf Suchna qualifying hai) */
   var typingHist = Coach.typingHistory();
   var bestWpm = typingHist.reduce(function (a, t) { return Math.max(a, t.wpm || 0); }, 0);
-  html += '<h2 class="sec" id="typing">8. टाइपिंग अभ्यास (सूचना सहायक qualifying)</h2>' +
+  if (!isPolice) html += '<h2 class="sec" id="typing">8. टाइपिंग अभ्यास (सूचना सहायक qualifying)</h2>' +
     '<p class="sub">लक्ष्य: हिंदी + English दोनों में <b>20 WPM</b>। हिंदी के दो mode हैं: <b>Unicode/Mangal</b> (InScript/मोबाइल हिंदी कीबोर्ड) और <b>Kruti Dev 010 (Remington)</b> — Kruti mode में English keyboard की keys असली Remington layout से हिंदी अक्षर बनाएँगी (d=क, k=ा, f=ि पहले, Z=रेफ़ बाद में)।' +
     (bestWpm ? ' आपका सर्वश्रेष्ठ: <b>' + bestWpm + ' WPM</b>।' : '') + '</p>' +
     '<div class="panel">' +
@@ -291,6 +293,11 @@
 
   /* ---------- Notes ---------- */
   var noteSubjects = Object.keys(window.NOTES || {});
+  if (isPolice) {
+    var policeSubjects = (Coach.TRACK_SUBJECTS && Coach.TRACK_SUBJECTS.police) || [];
+    noteSubjects = noteSubjects.filter(function (s) { return policeSubjects.indexOf(s) !== -1; });
+    noteSubjects.sort(function (a, b) { return (b === 'law') - (a === 'law'); });
+  }
   var currentNote = noteSubjects[0];
   function renderNotes() {
     document.getElementById('note-chips').innerHTML = noteSubjects.map(function (s) {
@@ -396,6 +403,7 @@
   });
 
   /* ---------- Typing module ---------- */
+  if (!isPolice) {
   var PASSAGES = {
     en: [
       'The Rajasthan Public Service Commission conducts examinations for various posts in the state government. Candidates must prepare systematically, revise regularly and practice previous year questions to understand the pattern of the examination and improve speed and accuracy.',
@@ -490,5 +498,6 @@
       ' — ' + verdict.note + '</div>';
     ty = null;
     renderMission();
+  }
   }
 })();

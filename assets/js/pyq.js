@@ -11,7 +11,7 @@
   }
   function card(p) {
     return '<article class="tcard"><div class="tags"><span class="tag pyq">PYQ ' + window.esc(p.year) + '</span>' +
-      '<span class="tag">' + window.EXAM_LABEL[p.exam] + '</span>' +
+      '<span class="tag">' + (window.EXAM_LABEL[p.exam] || p.exam || '') + '</span>' +
       (p.paper ? '<span class="tag topic">' + window.esc(p.paper) + '</span>' : '') +
       '<span class="tag topic">' + (p.official ? 'आधिकारिक स्रोत' : 'सत्यापित संग्रह पृष्ठ') + '</span></div>' +
       '<h3>' + window.esc(p.title) + '</h3>' +

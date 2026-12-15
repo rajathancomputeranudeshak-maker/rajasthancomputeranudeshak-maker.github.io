@@ -9,8 +9,8 @@
     var attempts = window.Store.attemptsFor(t.id).length;
     var neg = t.negative > 0 ? '−' + (Math.round(t.negative * 100) / 100) + ' / गलत' : 'नेगेटिव नहीं';
     return '<article class="tcard">' +
-      '<div class="tags"><span class="tag ' + t.type + '">' + TYPE_LABEL[t.type] + '</span>' +
-      '<span class="tag">' + EXAM_LABEL[t.exam] + '</span>' +
+      '<div class="tags"><span class="tag ' + t.type + '">' + (TYPE_LABEL[t.type] || t.type || '') + '</span>' +
+      '<span class="tag">' + (EXAM_LABEL[t.exam] || t.exam || '') + '</span>' +
       (t.subject ? '<span class="tag topic">' + window.esc(window.subjectLabel(t.subject)) + '</span>' : '') +
       (t.paper ? '<span class="tag topic">' + window.esc(t.paper) + '</span>' : '') + '</div>' +
       '<h3>' + window.esc(t.title) + '</h3>' +
