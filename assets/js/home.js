@@ -84,7 +84,7 @@
       var qs = window.Coach.sprintQuestions(window.BANK, track, window.Store.attempts(),
         window.Coach.revisionQueue(), today, 20);
       window.launchCoachTest('sprint', 'Daily Rapid Revision Sprint — ' + today, qs, 15,
-        track === 'suchna' ? 0 : track === 'police' ? 0.25 : track === 'patwar' ? 0.6667 : 0.3333,
+        track === 'suchna' ? 0 : track === 'police' ? 0.25 : track === 'patwar' ? 0.6667 : track === 'vdo' ? 0.4167 : 0.3333,
         '20 hard सवाल, 15 मिनट। रिवीजन due + कमज़ोर विषय।');
     });
   });
@@ -96,7 +96,7 @@
   var el = document.getElementById('drill-cta');
   if (!el || !window.Coach || !window.Coach.DRILLS) return;
   var prof0 = window.Coach.profile();
-  if (prof0 && (prof0.track === 'police' || prof0.track === 'patwar')) { el.innerHTML = ''; return; }
+  if (prof0 && (prof0.track === 'police' || prof0.track === 'patwar' || prof0.track === 'vdo')) { el.innerHTML = ''; return; }
   var today = window.Coach.dateKey();
   el.innerHTML = '<div class="sprint-banner drill-banner"><div style="flex:1;min-width:240px">' +
     '<h3>🔥 Hard-Mode Drills — Computer Anudeshak Paper II</h3>' +

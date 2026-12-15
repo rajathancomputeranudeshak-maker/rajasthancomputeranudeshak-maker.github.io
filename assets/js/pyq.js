@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var pyqTests = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam !== 'police' && t.exam !== 'patwar'; });
+  var pyqTests = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam !== 'police' && t.exam !== 'patwar' && t.exam !== 'vdo'; });
   var policePyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'police'; });
   var policeEl = document.getElementById('pyq-police');
   if (policeEl && policePyq.length) policeEl.innerHTML = policePyq.map(window.testCard).join('');
@@ -30,3 +30,7 @@
     links.filter(function (p) { return p.exam === 'anudeshak'; }).map(card).join('') ||
     '<div class="empty">लिंक शीघ्र जोड़े जाएँगे।</div>';
 })();
+
+  var vdoPyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'vdo'; });
+  var vdoEl = document.getElementById('pyq-vdo');
+  if (vdoEl && vdoPyq.length) vdoEl.innerHTML = vdoPyq.map(window.testCard).join('');

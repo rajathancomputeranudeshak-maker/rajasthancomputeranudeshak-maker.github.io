@@ -2,12 +2,12 @@
   'use strict';
   function row(subject, desc, exam) {
     var n = (window.TESTS || []).filter(function (t) {
-      return t.type === 'topic' && t.subject === subject && (exam ? t.exam === exam : (t.exam !== 'police' && t.exam !== 'patwar'));
+      return t.type === 'topic' && t.subject === subject && (exam ? t.exam === exam : (t.exam !== 'police' && t.exam !== 'patwar' && t.exam !== 'vdo'));
     }).length;
     var pyq;
-    if (exam === 'police' || exam === 'patwar') {
-      var pyqArr = exam === 'police' ? window.QUESTIONS_POLICE_PYQ : window.QUESTIONS_PATWAR_PYQ;
-      var pyqIdx = window.BANK_INDEX && (exam === 'police' ? window.BANK_INDEX.policePyqBySubject : window.BANK_INDEX.patwarPyqBySubject);
+    if (exam === 'police' || exam === 'patwar' || exam === 'vdo') {
+      var pyqArr = exam === 'police' ? window.QUESTIONS_POLICE_PYQ : exam === 'vdo' ? window.QUESTIONS_VDO_PYQ : window.QUESTIONS_PATWAR_PYQ;
+      var pyqIdx = window.BANK_INDEX && (exam === 'police' ? window.BANK_INDEX.policePyqBySubject : exam === 'vdo' ? window.BANK_INDEX.vdoPyqBySubject : window.BANK_INDEX.patwarPyqBySubject);
       pyq = pyqArr ? pyqArr.filter(function (q) { return q.subject === subject; }).length
         : ((pyqIdx && pyqIdx[subject]) || 0);
     } else if (window.QUESTIONS_PYQ) {
@@ -101,5 +101,19 @@
     row('fundamentals', 'खंड 5 (15 प्रश्न) — बेसिक कंप्यूटर', 'patwar'),
     row('office', 'खंड 5 — MS Office / डेटा प्रोसेसिंग', 'patwar'),
     row('revenue', 'पूरक — भूमि अभिलेख व राजस्व (पटवार कार्य-ज्ञान, आधिकारिक खंड नहीं)', 'patwar')
+  ].join('');
+  var vdoEl = document.getElementById('syl-vdo');
+  if (vdoEl) vdoEl.innerHTML = [
+    row('hindi', 'सामान्य हिंदी (30 अंक / 24 प्रश्न)', 'vdo'),
+    row('english', 'General English (20 अंक / 16 प्रश्न)', 'vdo'),
+    row('numeracy', 'गणित (30 अंक / 24 प्रश्न)', 'vdo'),
+    row('current', 'सामान्य ज्ञान — करेंट अफेयर्स (GK 20 अंक का भाग)', 'vdo'),
+    row('science', 'सामान्य ज्ञान — सामान्य विज्ञान (GK 20 अंक का भाग)', 'vdo'),
+    row('geography', 'भूगोल एवं प्राकृतिक संसाधन (30 अंक / 24 प्रश्न)', 'vdo'),
+    row('economy', 'राजस्थान कृषि एवं आर्थिक संसाधन (30 अंक / 24 प्रश्न)', 'vdo'),
+    row('panchayat', 'पंचायती राज एवं ग्रामीण विकास (कृषि/अर्थ व GK से जुड़ा VDO-विशेष)', 'vdo'),
+    row('history', 'राजस्थान इतिहास (इतिहास-संस्कृति 30 अंक का भाग)', 'vdo'),
+    row('culture', 'राजस्थान कला-संस्कृति (इतिहास-संस्कृति 30 अंक का भाग)', 'vdo'),
+    row('fundamentals', 'बेसिक कंप्यूटर (10 अंक / 8 प्रश्न)', 'vdo')
   ].join('');
 })();

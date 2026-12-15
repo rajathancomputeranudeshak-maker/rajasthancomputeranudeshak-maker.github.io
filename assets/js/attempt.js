@@ -279,13 +279,14 @@
           return '<tr><td>' + window.esc(window.subjectLabel(s)) + '</td><td>' + na.bySubject[s].wrong +
             '</td><td>−' + na.bySubject[s].loss + '</td></tr>';
         }).join('');
+      var examLabel = (window.EXAM_LABEL && window.EXAM_LABEL[test.exam]) || test.exam || 'इस भर्ती';
       var verdictText = na.tukkaVerdict === 'no-negative'
-        ? 'इस टेस्ट में नेगेटिव मार्किंग नहीं है, इसलिए गलत सवालों से अंक नहीं कटे। फिर भी सटीकता ' + na.accuracy + '% है — असली Anudeshak पेपर में यही आदत महंगी पड़ेगी।'
+        ? 'इस टेस्ट में नेगेटिव मार्किंग नहीं है, इसलिए गलत सवालों से अंक नहीं कटे। फिर भी सटीकता ' + na.accuracy + '% है — ' + (test.exam === 'suchna' ? 'सटीकता बढ़ाने से स्कोर और पक्का होगा।' : 'असली ' + examLabel + ' पेपर में यही आदत महंगी पड़ेगी।')
         : na.tukkaVerdict === 'clean'
           ? 'एक भी गलत उत्तर नहीं — नेगेटिव मार्किंग से शून्य नुकसान। यही exam temperament चाहिए।'
           : na.tukkaVerdict === 'controlled'
             ? 'तुक्के काबू में हैं, लेकिन ' + na.wrong + ' गलत सवालों ने ' + na.marksLost + ' अंक खाए। संदेह वाले सवाल छोड़ना सीखें तो स्कोर और बढ़ेगा।'
-            : 'तुक्के महंगे पड़े: प्रयास किए सवालों में ' + na.wrongShareOfAttempted + '% गलत हुए। अगर ये ' + na.wrong + ' सवाल छोड़ देते, तो स्कोर ' + na.scoreIfSkippedWrong + ' होता — यानी ' + na.gainIfSkipped + ' अंक ज़्यादा। नियम: 50% से कम पक्का हो तो Anudeshak में सवाल छोड़ें।';
+            : 'तुक्के महंगे पड़े: प्रयास किए सवालों में ' + na.wrongShareOfAttempted + '% गलत हुए। अगर ये ' + na.wrong + ' सवाल छोड़ देते, तो स्कोर ' + na.scoreIfSkippedWrong + ' होता — यानी ' + na.gainIfSkipped + ' अंक ज़्यादा। नियम: 50% से कम पक्का हो तो ' + examLabel + ' में सवाल छोड़ें।';
       negHtml = '<div class="panel neg-panel' + (na.wrong === 0 ? ' clean' : '') + '" style="margin-bottom:20px">' +
         '<h3>Smart Negative Marking Analyzer</h3>' +
         '<div class="neg-grid">' +

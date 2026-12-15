@@ -72,7 +72,9 @@
     police: ['reasoning', 'numeracy', 'fundamentals', 'science', 'current', 'law',
       'history', 'geography', 'culture', 'polity', 'economy', 'district'],
     patwar: ['reasoning', 'numeracy', 'hindi', 'english', 'science', 'current', 'revenue',
-      'history', 'geography', 'culture', 'polity', 'economy', 'district', 'fundamentals', 'office']
+      'history', 'geography', 'culture', 'polity', 'economy', 'district', 'fundamentals', 'office'],
+    vdo: ['hindi', 'english', 'numeracy', 'science', 'current', 'geography', 'economy',
+      'panchayat', 'history', 'culture', 'district', 'polity', 'fundamentals']
   };
 
   /* PYQ weightage per subject for a track, computed from transcribed PYQ data.
@@ -127,6 +129,17 @@
         tw.revenue = 0.03;
       }
       return tw;
+    }
+    if (track === 'vdo') {
+      var vw = rawFor({ vdo2025: 2, vdom2021: 1, vdop2021s1: 1, vdop2021s3: 1 });
+      /* Panchayati Raj/rural development is the VDO job core but PYQ are tagged
+         economy/polity, so PYQ weight alone would starve it: 10% syllabus floor. */
+      if (vw.panchayat < 0.10) {
+        var vscale = 0.90 / (1 - vw.panchayat);
+        Object.keys(vw).forEach(function (k) { if (k !== 'panchayat') vw[k] *= vscale; });
+        vw.panchayat = 0.10;
+      }
+      return vw;
     }
     var both = {}, tot = 0;
     subjects.forEach(function (s) { both[s] = ((anu[s] || 0) + (su[s] || 0)) / 2; tot += both[s]; });

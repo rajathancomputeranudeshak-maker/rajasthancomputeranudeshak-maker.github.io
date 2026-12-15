@@ -13,9 +13,9 @@
   var ready = Coach.readiness(window.BANK, track, attempts, Coach.revisionQueue(), Coach.revisionDone());
   var due = Coach.dueCount();
   var diag = Coach.diagnostic();
-  var isPolice = track === 'police' || track === 'patwar'; /* no typing/drills tracks */
+  var isPolice = track === 'police' || track === 'patwar' || track === 'vdo'; /* no typing/drills tracks */
   function phaseGoal(ph) { return isPolice ? ph.goal.replace(' और टाइपिंग', '') : ph.goal; }
-  var TRACK_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', both: 'सूचना सहायक + अनुदेशक' };
+  var TRACK_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक' };
 
   function launchDynamic(kind, title, questions, minutes, negative) {
     var test = {
@@ -36,7 +36,7 @@
     try { sessionStorage.setItem('ssca_dynamic_test', JSON.stringify(test)); } catch (e) {}
     location.href = 'test.html?id=coach-' + kind;
   }
-  function negForTrack() { return track === 'suchna' ? 0 : track === 'police' ? 0.25 : track === 'patwar' ? 0.6667 : 0.3333; }
+  function negForTrack() { return track === 'suchna' ? 0 : track === 'police' ? 0.25 : track === 'patwar' ? 0.6667 : track === 'vdo' ? 0.4167 : 0.3333; }
 
   /* ---------- Hero stats ---------- */
   var day = profile ? Coach.planDay(profile, today) : 0;
@@ -55,7 +55,7 @@
   html += '<h2 class="sec">1. आपकी तैयारी की सेटिंग</h2>' +
     '<div class="panel"><div class="coach-form">' +
     '<label>लक्ष्य भर्ती<select class="sel" id="cf-track">' +
-    ['suchna', 'anudeshak', 'police', 'patwar', 'both'].map(function (t) {
+    ['suchna', 'anudeshak', 'police', 'patwar', 'vdo', 'both'].map(function (t) {
       return '<option value="' + t + '"' + (track === t ? ' selected' : '') + '>' + TRACK_LABEL[t] + '</option>';
     }).join('') + '</select></label>' +
     '<label>रोज़ पढ़ाई के घंटे<select class="sel" id="cf-hours">' +
@@ -203,11 +203,14 @@
   /* ---------- Diagnostic level map ---------- */
   if (diag) {
     var dstats = Coach.subjectStats([{ bySubject: diag.bySubject }]);
+    var diagWeights = Coach.subjectWeights(window.BANK, diag.track || track);
+    var diagSubjects = Object.keys(diagWeights);
+    Object.keys(diag.bySubject || {}).forEach(function (s) { if (diagSubjects.indexOf(s) === -1) diagSubjects.push(s); });
     document.getElementById('diag-map').innerHTML =
-      '<h3>डायग्नोस्टिक स्तर मानचित्र</h3><div class="heat-grid">' +
-      Object.keys(weights).sort(function (a, b) { return weights[b] - weights[a]; }).map(function (s) {
+      '<h3>डायग्नोस्टिक स्तर मानचित्र' + (diag.track && TRACK_LABEL[diag.track] ? ' (' + TRACK_LABEL[diag.track] + ')' : '') + '</h3><div class="heat-grid">' +
+      diagSubjects.sort(function (a, b) { return (diagWeights[b] || 0) - (diagWeights[a] || 0); }).map(function (s) {
         var d = dstats[s];
-        if (!d) return '';
+        if (!d) return '<div class="heat heat-none"><b>' + window.esc(window.subjectLabel(s)) + '</b><span>अभी डेटा नहीं — डायग्नोस्टिक फिर दें</span></div>';
         var pct = Math.round(d.scorePct * 100);
         var cls = pct < 40 ? 'heat-weak' : pct < 70 ? 'heat-mid' : 'heat-strong';
         var lvl = pct < 40 ? 'कमज़ोर' : pct < 70 ? 'मध्यम' : 'मज़बूत';
@@ -263,7 +266,7 @@
     }).join('');
     document.getElementById('mission-list').innerHTML =
       '<p><b>आज का मिशन: ' + doneCount + '/' + mission.items.length + ' पूर्ण</b></p>' + rows +
-      '<p class="sub" style="margin-top:10px">टेस्ट/टाइपिंग पूरे होते ही मिशन अपने आप टिक हो जाता है; पढ़ाई ब्लॉक खुद टिक करें।</p>';
+      '<p class="sub" style="margin-top:10px">' + (mission.items.some(function (x) { return x.kind === 'typing'; }) ? 'टेस्ट/टाइपिंग पूरे होते ही मिशन अपने आप टिक हो जाता है; पढ़ाई ब्लॉक खुद टिक करें।' : 'टेस्ट पूरे होते ही मिशन अपने आप टिक हो जाता है; पढ़ाई ब्लॉक खुद टिक करें।') + '</p>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-mid]'), function (cb) {
       cb.addEventListener('change', function () {
         mState.done[cb.getAttribute('data-mid')] = cb.checked;
@@ -296,7 +299,7 @@
   if (isPolice) {
     var trackSubjects = (Coach.TRACK_SUBJECTS && Coach.TRACK_SUBJECTS[track]) || [];
     noteSubjects = noteSubjects.filter(function (s) { return trackSubjects.indexOf(s) !== -1; });
-    var firstNote = track === 'patwar' ? 'revenue' : 'law';
+    var firstNote = track === 'patwar' ? 'revenue' : track === 'vdo' ? 'panchayat' : 'law';
     noteSubjects.sort(function (a, b) { return (b === firstNote) - (a === firstNote); });
   }
   var currentNote = noteSubjects[0];
