@@ -29,7 +29,9 @@
     web:        { label: 'Internet, Web & IoT', group: 'computer' },
     itdev:      { label: 'IT Developments & Mental Ability', group: 'computer' },
     pedagogy:   { label: 'शिक्षाशास्त्र (Pedagogy)', group: 'pedagogy' },
-    current:    { label: 'करेंट अफेयर्स (मई–दिसंबर 2026)', group: 'gk' }
+    current:    { label: 'करेंट अफेयर्स (मई–दिसंबर 2026)', group: 'gk' },
+    'rajasthan-gk': { label: 'राजस्थान GK (Rajasthan GK)', group: 'gk' },
+    'india-gk': { label: 'भारत GK (India GK)', group: 'gk' }
   };
 
   /* --- Build date-fact MCQs from RAJASTHAN_GK_DATES (deterministic options) --- */
@@ -111,6 +113,7 @@
     (window.QUESTIONS_VDO || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_VDO_PYQ || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_NONVERBAL || []).forEach(function (q) { bank.push(q); });
+    (window.QUESTIONS_INDIA_GK || []).forEach(function (q) { bank.push(q); });
     dateQuestions().forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
     window.BANK = bank;
@@ -134,7 +137,7 @@
     'data/questions-police.js', 'data/questions-police-pyq.js',
     'data/questions-patwar.js', 'data/questions-patwar-pyq.js',
     'data/questions-vdo.js', 'data/questions-vdo-pyq.js',
-    'data/questions-nonverbal.js'
+    'data/questions-nonverbal.js', 'data/questions-india-gk.js'
   ];
   /* qid-prefix -> chunk file, taaki ek test ke liye sirf zaroori chunks load hon */
   var CHUNK_RULES = {};
@@ -176,6 +179,7 @@
     if (id.indexOf('vdop-') === 0) return 'data/questions-vdo.js';
     if (/^vdo/.test(id)) return 'data/questions-vdo-pyq.js';
     if (id.indexOf('nv-') === 0) return 'data/questions-nonverbal.js';
+    if (id.indexOf('indgk-') === 0) return 'data/questions-india-gk.js';
     if (id.indexOf('ca-') === 0) return 'data/questions-current.js';
     if (id.indexOf('date-') === 0) return 'data/rajasthan-gk-dates.js';
     if (id.indexOf('top-w4-') === 0) {
@@ -203,7 +207,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = src + '?v=28';
+      s.src = src + '?v=29';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -250,7 +254,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'data/questions-en.js?v=28';
+      s.src = 'data/questions-en.js?v=29';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -311,6 +315,28 @@
     },
     removeSkipped: function (ids) { write(SKEY, read(SKEY, []).filter(function (id) { return ids.indexOf(id) === -1; })); },
     clearSkipped: function () { write(SKEY, []); }
+  };
+
+  /* Dekhe hue prashn (coach seen map) — mock unseen-first + asal unique ginati */
+  var seenCacheRaw = null, seenCacheMap = {};
+  window.seenIds = function () {
+    var raw = null;
+    try { raw = localStorage.getItem('ssca_seen_v1'); } catch (e) {}
+    if (raw === seenCacheRaw) return seenCacheMap;
+    seenCacheRaw = raw;
+    var m = read('ssca_seen_v1', {});
+    seenCacheMap = (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+    return seenCacheMap;
+  };
+  window.testUniqueUnseen = function (t) {
+    var qids = (t && t.qids) || [];
+    var uniq = {}, seen = window.seenIds(), unseen = 0, seenCount = 0;
+    qids.forEach(function (id) {
+      if (uniq[id]) return;
+      uniq[id] = 1;
+      if (seen[id]) seenCount++; else unseen++;
+    });
+    return { total: qids.length, unique: Object.keys(uniq).length, unseen: unseen, seen: seenCount };
   };
 
   window.esc = function (s) {
@@ -446,6 +472,7 @@
       navLink('index.html', window.t('home')) +
       navLink('coach.html', window.t('coach')) +
       navLink('tests.html', window.t('tests')) +
+      navLink('gk-hub.html', 'GK Special') +
       navLink('vacancy.html?exam=police', 'पुलिस') +
       navLink('vacancy.html?exam=patwar', 'पटवार') +
       navLink('vacancy.html?exam=vdo', 'VDO') +
@@ -494,7 +521,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=28').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=29').catch(function () {});
     });
   }
 })();

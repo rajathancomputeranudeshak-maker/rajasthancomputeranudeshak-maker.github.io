@@ -33,7 +33,7 @@ window.VACANCIES = {
     sources: [['Jagran Josh — Computer Instructor syllabus', 'https://www.jagranjosh.com/articles/rssb-computer-instructor-syllabus-2026-check-latest-exam-pattern-download-subject-wise-topic-pdf-1800014250-1'], ['SarkariJob — Advt 07/2026 syllabus', 'https://www.sarkarijob.com/rssb-computer-instructor-syllabus/']]
   },
   police: {
-    label: 'राजस्थान पुलिस कांस्टेबल', pattern: '150 प्रश्न • 150 अंक • 120 मिनट • −0.25 • PET 5 km qualifying',
+    label: 'राजस्थान पुलिस कांस्टेबल', pattern: '150 प्रश्न • 150 अंक • 120 मिनट • Part A 60 / B 45 / C 45 • −0.25 • PET 5 km qualifying',
     allowed: ['reasoning','numeracy','fundamentals','science','current','law','history','geography','culture','polity','economy','district'],
     commonTopic: ['reasoning','numeracy','science','current','history','geography','culture','polity','economy','district'],
     sections: [
@@ -42,7 +42,7 @@ window.VACANCIES = {
       { title: 'Part C — 45 प्रश्न (राजस्थान GK)', subjects: ['history','geography','culture','polity','economy','district'], topics: ['इतिहास: प्राचीन स्थल, राजवंश, 1857, किसान/जनजाति आंदोलन, प्रजामंडल, एकीकरण','भूगोल: अरावली, मरुस्थल, नदियाँ, झीलें, जलवायु, खनिज','कला-संस्कृति: लोक देवता/संत, मेले-त्योहार, लोक नृत्य-संगीत, चित्रकला, बोलियाँ','राजनीति-प्रशासन व अर्थव्यवस्था, जिला विशेष'] }
     ],
     important: 'PYQ 1,003: Computer (basic) 19.6%, Reasoning 14.7%, Geography 12.7%, History 12.3%, Polity 10.7%। YouTube/web analysis (Utkarsh आदि channel-आधारित गाइड) भी Part A reasoning+basic computer और Part C Rajasthan GK पर ज़ोर देता है — हमारे PYQ से मेल खाता है। Constable का computer स्तर basic है, Anudeshak वाला advanced नहीं।',
-    sources: [['YouTube channel analysis — Rajasthan Police', 'https://www.sahildubey.com/2026/05/best-youtube-channel-for-rajasthan-police.html'], ['Jagran Josh — Police Constable syllabus', 'https://www.jagranjosh.com/exams/rajasthan-police-constable/syllabus']]
+    sources: [['आधिकारिक अधिसूचना 1360 (9 अप्रैल 2025) — राजस्थान पुलिस', 'https://police.rajasthan.gov.in'], ['Jagran Josh — Police Constable syllabus', 'https://www.jagranjosh.com/exams/rajasthan-police-constable/syllabus']]
   },
   patwar: {
     label: 'राजस्थान पटवार', pattern: '150 प्रश्न • 300 अंक • 3 घंटे • प्रति प्रश्न 2 अंक • −1/3',
@@ -82,6 +82,7 @@ window.vacancyAllowsTest = function (exam, t) {
   var v = window.VACANCIES[exam];
   if (!v || !t) return true;
   if (t.exam === exam) return true;
+  if (t.exam === 'gk') return true; /* GK Special hub tests har bharti ke liye */
   if (t.exam === 'both' && t.subject === 'current' && (t.type === 'topic' || t.type === 'mock')) return true; /* CA month + mixed mock har bharti ke liye common */
   if (t.exam === 'both' && t.type === 'topic' && v.commonTopic.indexOf(t.subject) !== -1) return true;
   return false;

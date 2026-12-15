@@ -1,13 +1,21 @@
 /* Test card renderer shared by home/tests/progress */
 (function () {
   'use strict';
-  var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक', supplementary: 'पूरक — सिलेबस से बाहर' };
+  var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक', gk: 'GK Special (सभी भर्तियाँ)', supplementary: 'पूरक — सिलेबस से बाहर' };
   var TYPE_LABEL = { topic: 'टॉपिक टेस्ट', mock: 'फुल मॉक', pyq: 'PYQ टेस्ट', coach: 'चयन कोच' };
 
   window.testCard = function (t, examCtx) {
     var best = window.Store.bestFor(t.id);
     var attempts = window.Store.attemptsFor(t.id).length;
     var neg = t.negative > 0 ? '−' + (Math.round(t.negative * 100) / 100) + ' / गलत' : 'नेगेटिव नहीं';
+    /* Asal unique + naye prashn ginati (mock par khaas taur par) */
+    var uu = window.testUniqueUnseen ? window.testUniqueUnseen(t) : null;
+    var uuHtml = '';
+    if (uu && (t.type === 'mock' || uu.unique !== uu.total)) {
+      uuHtml = '<div class="meta"><span>Unique प्रश्न <b>' + uu.unique + '</b>' +
+        (uu.unique !== uu.total ? ' (कुल ' + uu.total + ' में)' : '') + '</span>' +
+        '<span>नए <b>' + uu.unseen + '</b></span><span>पहले देखे <b>' + uu.seen + '</b></span></div>';
+    }
     return '<article class="tcard">' +
       '<div class="tags"><span class="tag ' + t.type + '">' + (TYPE_LABEL[t.type] || t.type || '') + '</span>' +
       '<span class="tag">' + ((t.subject === 'current' && examCtx && EXAM_LABEL[examCtx]) ? EXAM_LABEL[examCtx] : (EXAM_LABEL[t.exam] || t.exam || '')) + '</span>' +
@@ -17,7 +25,7 @@
       '<div class="meta"><span><b>' + t.qids.length + '</b> प्रश्न</span>' +
       '<span><b>' + t.marks + '</b> अंक</span>' +
       '<span><b>' + t.minutes + '</b> मिनट</span>' +
-      '<span>' + neg + '</span></div>' +
+      '<span>' + neg + '</span></div>' + uuHtml +
       (best ? '<div class="best">सर्वश्रेष्ठ स्कोर: ' + best.score + '/' + best.maxScore + ' (' + best.percent + '%) • ' + attempts + ' प्रयास</div>' : '') +
       '<div class="spacer"></div>' +
       '<a class="btn' + (t.type === 'mock' ? ' saffron' : '') + '" href="test.html?id=' + encodeURIComponent(t.id) + '">' +

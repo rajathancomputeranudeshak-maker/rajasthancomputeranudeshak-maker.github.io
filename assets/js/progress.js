@@ -21,7 +21,7 @@
       : '<span class="verdict skip">रिवीजन कतार में नहीं</span>';
     return '<div class="nb-entry" data-subject="' + q.subject + '">' +
       '<div class="qnum">' + window.esc(window.subjectLabel(q.subject)) + ' • ' +
-      (e.kind === 'wrong' ? '<span class="verdict no">गलत हुआ था</span>' : '<span class="verdict skip">छोड़ा था</span>') +
+      (e.kind === 'wrong' ? '<span class="verdict no">गलत हुआ था</span>' : e.kind === 'e' ? '<span class="verdict skip">E चिह्नित था — रिवीजन कतार में</span>' : '<span class="verdict skip">छोड़ा था</span>') +
       ' ' + status +
       (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
        '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
@@ -145,7 +145,7 @@
       : '<span class="verdict skip">रिवीजन कतार में नहीं</span>';
     return '<div class="nb-entry" data-subject="' + q.subject + '">' +
       '<div class="qnum">' + window.esc(window.subjectLabel(q.subject)) + ' • ' +
-      (e.kind === 'wrong' ? '<span class="verdict no">गलत हुआ था</span>' : '<span class="verdict skip">छोड़ा था</span>') +
+      (e.kind === 'wrong' ? '<span class="verdict no">गलत हुआ था</span>' : e.kind === 'e' ? '<span class="verdict skip">E चिह्नित था — रिवीजन कतार में</span>' : '<span class="verdict skip">छोड़ा था</span>') +
       ' ' + status +
       (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
        '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +

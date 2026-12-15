@@ -7,8 +7,10 @@
     subject: params.get('subject') || 'all',
     status: params.get('status') || 'all',
     sort: params.get('sort') || 'default',
-    q: ''
+    q: '',
+    page: 1
   };
+  function pageSize() { return window.innerWidth <= 720 ? 12 : 24; }
   var CA_NOTE = 'करेंट अफेयर्स: 13 टेस्ट / 300 प्रश्न (8 महीना-वार + 5 Mixed Mock) • मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update';
 
   function chips(elId, options, key) {
@@ -18,7 +20,7 @@
     }).join(' ');
     el.addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
-      state[key] = b.getAttribute('data-v');
+      state[key] = b.getAttribute('data-v'); state.page = 1;
       Array.prototype.forEach.call(el.children, function (c) { c.classList.toggle('on', c === b); });
       render();
     });
@@ -42,16 +44,16 @@
     sel.value = state.subject;
   }
   rebuildSubjects();
-  sel.addEventListener('change', function () { state.subject = sel.value; render(); });
+  sel.addEventListener('change', function () { state.subject = sel.value; state.page = 1; render(); });
 
   var sortSel = document.getElementById('f-sort');
   if (sortSel) {
     sortSel.value = state.sort;
-    sortSel.addEventListener('change', function () { state.sort = sortSel.value; render(); });
+    sortSel.addEventListener('change', function () { state.sort = sortSel.value; state.page = 1; render(); });
   }
 
   document.getElementById('f-search').addEventListener('input', function (e) {
-    state.q = e.target.value.trim().toLowerCase(); render();
+    state.q = e.target.value.trim().toLowerCase(); state.page = 1; render();
   });
 
   function attemptedIds() {
@@ -70,7 +72,7 @@
       if (state.exam !== 'all' && !window.vacancyAllowsTest && t.exam !== state.exam && t.exam !== 'both') return false;
       if (state.type !== 'all' && t.type !== state.type) return false;
       if (state.subject !== 'all' && t.subject !== state.subject) return false;
-      if (state.q && (t.title + ' ' + window.subjectLabel(t.subject || '')).toLowerCase().indexOf(state.q) === -1) return false;
+      if (state.q && (t.title + ' ' + window.subjectLabel(t.subject || '') + ' ' + (t.search || '') + ' ' + (t.paper || '') + ' ' + t.id).toLowerCase().indexOf(state.q) === -1) return false;
       return true;
     });
     var attemptedCount = base.filter(function (t) { return done[t.id]; }).length;
@@ -85,6 +87,10 @@
         if (state.sort === 'name') {
           var c = String(a.t.title).localeCompare(String(b.t.title), 'hi');
           return c !== 0 ? c : a.i - b.i;
+        }
+        if (state.sort === 'unseen-first' && window.testUniqueUnseen) {
+          var ua = window.testUniqueUnseen(a.t).unseen, ub = window.testUniqueUnseen(b.t).unseen;
+          return ub !== ua ? ub - ua : a.i - b.i;
         }
         var da = done[a.t.id] ? 1 : 0, db = done[b.t.id] ? 1 : 0;
         var d = state.sort === 'attempted-first' ? db - da : da - db;
@@ -102,8 +108,32 @@
       caNote.hidden = !showCa;
       if (showCa) caNote.textContent = CA_NOTE;
     }
-    document.getElementById('test-list').innerHTML = list.map(function (t) { return window.testCard(t, state.exam !== 'all' ? state.exam : null); }).join('');
+    var size = pageSize();
+    var pages = Math.max(1, Math.ceil(list.length / size));
+    if (state.page > pages) state.page = pages;
+    if (state.page < 1) state.page = 1;
+    var pageList = list.slice((state.page - 1) * size, state.page * size);
+    document.getElementById('test-list').innerHTML = pageList.map(function (t) { return window.testCard(t, state.exam !== 'all' ? state.exam : null); }).join('');
     document.getElementById('no-result').hidden = list.length > 0;
+    var pager = document.getElementById('pager');
+    if (pager) {
+      pager.hidden = pages <= 1;
+      if (pages > 1) {
+        var from = (state.page - 1) * size + 1, to = Math.min(list.length, state.page * size);
+        pager.innerHTML =
+          '<button type="button" class="btn ghost small" data-page="prev"' + (state.page <= 1 ? ' disabled' : '') + '>← पिछला</button>' +
+          '<span class="pager-info">पेज ' + state.page + ' / ' + pages + ' • ' + from + '–' + to + ' / ' + list.length + ' टेस्ट</span>' +
+          '<button type="button" class="btn ghost small" data-page="next"' + (state.page >= pages ? ' disabled' : '') + '>अगला →</button>';
+        Array.prototype.forEach.call(pager.querySelectorAll('[data-page]'), function (b) {
+          b.addEventListener('click', function () {
+            state.page += b.getAttribute('data-page') === 'next' ? 1 : -1;
+            render();
+            var listEl = document.getElementById('test-list');
+            if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+    }
   }
   render();
 })();

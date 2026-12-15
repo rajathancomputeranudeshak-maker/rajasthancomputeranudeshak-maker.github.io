@@ -8,7 +8,7 @@
   var KEYS = {
     examDate: 'ssca_exam_date_v1', offline: 'ssca_offline_packs_v1'
   };
-  var CACHE_VER = 'v28';
+  var CACHE_VER = 'v29';
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
@@ -106,12 +106,16 @@
       doneOn[a.testId + '|' + (window.Coach ? window.Coach.dateKey(a.at) : '')] = a;
     });
     var today = todayKey();
-    var mockOrder = seededShuffle(mocks, 'mockcal:' + track);
+    /* Unseen-first: jis mock me sabse zyada naye (na dekhe) prashn hain woh pehle;
+       barabari par seeded kram taaki calendar stable rahe. PYQ rotation waisa hi. */
+    var mockOrder = seededShuffle(mocks, 'mockcal:' + track).map(function (t, i) {
+      var uu = window.testUniqueUnseen ? window.testUniqueUnseen(t) : { unseen: t.qids.length };
+      return { t: t, i: i, unseen: uu.unseen };
+    }).sort(function (a, b) { return b.unseen - a.unseen || a.i - b.i; })
+      .map(function (x) { return x.t; });
     var pyqOrder = seededShuffle(pyqs, 'pyqcal:' + track);
     var rows = [], mi = 0, pi = 0;
-    /* aaj se pehle ke din gin kar rotation aage badhao taaki calendar stable rahe */
     var epoch = daysBetween('2026-01-01', today);
-    if (mockOrder.length) mi = ((epoch % mockOrder.length) + mockOrder.length) % mockOrder.length;
     if (pyqOrder.length) pi = ((Math.floor(epoch / 7) % pyqOrder.length) + pyqOrder.length) % pyqOrder.length;
     for (var i = 0; i < (ndays || 14); i++) {
       var date = addDays(today, i);
@@ -129,10 +133,17 @@
   function negCoach(o) {
     var perQ = o.perQ || 1, neg = o.negative || 0;
     var r2 = function (x) { return Math.round(x * 100) / 100; };
+    var blank = o.blank || 0, blankPenalty = o.blankPenalty || 0;
     if (!neg) {
-      return '<div class="panel neg-panel" style="margin-bottom:20px"><h3>🎯 Negative Marking Coach — 50-50 का हिसाब</h3>' +
-        '<p>इस टेस्ट में नेगेटिव मार्किंग <b>नहीं</b> है, इसलिए 50-50 वाला सवाल भी छोड़ना घाटा है — हर सवाल पर प्रयास करें, ' +
-        'खाली छोड़ने की जगह E भरें। फिर भी सटीकता बढ़ाना ही असली स्कोर है: आपके ' + o.wrong + ' गलत सवाल सही होते तो +' +
+      /* Negative nahi = har prayas ka ausat fayda; E bharna bhi ghata hai,
+         bilkul khaali to katauti ke saath sabse bada ghata. */
+      return '<div class="panel neg-panel" style="margin-bottom:20px"><h3>🎯 Negative Marking Coach — नेगेटिव नहीं, तो हर सवाल लगाएँ</h3>' +
+        '<p>इस टेस्ट में गलत उत्तर पर नेगेटिव मार्किंग <b>नहीं</b> है — इसलिए <b>हर सवाल पर प्रयास करें</b>: ' +
+        '50-50 तो क्या, अंधा तुक्का भी औसत +' + r2(perQ / 4) + ' अंक देता है, जबकि E भरने से 0 मिलता है। ' +
+        'E सिर्फ़ तब भरें जब समय बिल्कुल न बचे; बिल्कुल खाली छोड़ना सबसे महंगा है' +
+        (blank ? ' — आपके <b>' + blank + ' खाली प्रश्नों पर −' + r2(blankPenalty) + ' अंक</b> कटे, ' +
+          'वही सवाल तुक्के से लगाते तो औसत +' + r2(blank * perQ / 4) + ' अंक और मिलते।' : '।') +
+        '</p><p>फिर भी सटीकता ही असली स्कोर है: आपके ' + o.wrong + ' गलत सवाल सही होते तो +' +
         r2(o.wrong * perQ) + ' अंक और मिलते।</p></div>';
     }
     var ev5050 = r2(0.5 * perQ - 0.5 * neg);
@@ -153,7 +164,10 @@
       (ev5050 > 0 ? '+' : '') + ev5050 + ' अंक। <b>' + verdict + '</b></p>' +
       '<p class="sub">नियम याद रखें: 4 विकल्प में से 2 कट गए = 50-50। एक भी नहीं कटा = 25% — ' +
       (0.25 * perQ - 0.75 * neg > 0 ? 'फिर भी औसत फ़ायदा है, प्रयास करें।' : 'औसत घाटा है, E भरें।') +
-      ' छोड़े गए ' + o.skipped + ' सवालों में से जो 50-50 थे, वे अंक मेज़ पर रह गए।</p></div>';
+      ' छोड़े गए ' + o.skipped + ' सवालों में से जो 50-50 थे, वे अंक मेज़ पर रह गए।</p>' +
+      (blank ? '<p><b>खाली छोड़ने की कीमत:</b> ' + blank + ' प्रश्न बिल्कुल खाली रहे — उन पर −' + r2(blankPenalty) +
+        ' अंक कटे। जो सवाल न आए, उस पर <b>E ज़रूर भरें</b>: E पर कोई कटौती नहीं, खाली पर प्रश्न के अंक का 1/3 कटता है।</p>' : '') +
+      '</div>';
   }
 
   /* ---------- 19. Offline Pack per exam ---------- */
@@ -245,13 +259,15 @@
     var DAY_HI = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
     html += '<h2 class="sec" id="mock-calendar">15. रोज़ का Full Mock — 14 दिन का Calendar</h2>' +
       '<p class="sub">रोज़ एक फुल मॉक (' + esc(ctx.trackLabel) + '), <b>रविवार को असली PYQ paper</b>। ' +
-      'मॉक difficulty formula (20–25% easy / 30–40% moderate / 30–40% hard) पर बने हैं और calendar में दोहराए नहीं जाते।</p>' +
+      'मॉक difficulty formula (20–25% easy / 30–40% moderate / 30–40% hard) पर बने हैं, calendar में दोहराए नहीं जाते, और <b>जिस मॉक में सबसे ज़्यादा नए (न देखे) प्रश्न हैं वह पहले</b> आता है।</p>' +
       '<div class="panel"><table class="analysis"><tr><th>तारीख़</th><th>दिन</th><th>आज का टेस्ट</th><th>स्थिति</th></tr>' +
       cal.map(function (r) {
         return '<tr' + (r.isToday ? ' style="background:rgba(255,153,51,.14);font-weight:700"' : '') + '><td>' +
           dateLabel(r.date) + (r.isToday ? ' (आज)' : '') + '</td><td>' + DAY_HI[r.dow] +
           (r.isSunday ? ' 📜 PYQ' : '') + '</td><td>' +
-          (r.test ? '<a href="test.html?id=' + encodeURIComponent(r.test.id) + '">' + esc(r.test.title) + '</a>' : '—') +
+          (r.test ? '<a href="test.html?id=' + encodeURIComponent(r.test.id) + '">' + esc(r.test.title) + '</a>' +
+            (r.test.type === 'mock' && window.testUniqueUnseen
+              ? ' <small>(' + window.testUniqueUnseen(r.test).unseen + '/' + r.test.qids.length + ' नए प्रश्न)</small>' : '') : '—') +
           '</td><td>' + (r.done ? '✓ दिया (' + r.done.percent + '%)' : r.isToday ? 'आज देना है' : 'आने वाला') + '</td></tr>';
       }).join('') + '</table></div>';
 

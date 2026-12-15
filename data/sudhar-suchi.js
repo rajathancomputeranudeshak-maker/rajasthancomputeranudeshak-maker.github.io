@@ -1,0 +1,287 @@
+/* Sudhar Suchi — content fix log (Task A, 2026-12-16).
+   Har entry: date, category, qid (ya batch), detail (kya galat tha, kya fix kiya).
+   Naye sudhar yahin jodein taaki student/parent ko pata chale kya badla. */
+window.SUDHAR_SUCHI = [
+ {
+  "date": "2026-12-16",
+  "category": "galat-jawab-jaanch",
+  "qid": "hist-w3-366",
+  "detail": "History Test 3 Q1: jawab sahi tha (keval 2 aur 3); vyakhya me spasht kiya Visham Ghati Panchanan = Hammir, Kumbha = Abhinav Bharat..."
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi+galat-vyakhya",
+  "qid": "hist-w4-145",
+  "detail": "Bhupal Singh wala vikalp bhi sahi tha; vikalp badla, vyakhya sudhari (Rajpramukh Bhupal Singh, Maharajpramukh Man Singh II)"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi",
+  "qid": "sci-w4-183",
+  "detail": "Amoebic dysentery: doosra sahi vikalp (mal-mukh marg) badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi",
+  "qid": "dist-w2-008",
+  "detail": "X / X-kshetra duplicate vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi",
+  "qid": "dist-w2-011",
+  "detail": "X / X-kshetra duplicate vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi",
+  "qid": "dist-w2-014",
+  "detail": "X / X-kshetra duplicate vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi",
+  "qid": "dist-w2-039",
+  "detail": "X / X-kshetra duplicate vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi",
+  "qid": "dist-w2-061",
+  "detail": "X / X-kshetra duplicate vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi",
+  "qid": "geo-w2-216",
+  "detail": "X / X-kshetra duplicate vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0003",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0234",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0300",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0410",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0748",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0873",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0495",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0016",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0016",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0236",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0802",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0522",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0290",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "vdop-0484",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "geo-w5-188",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "geo-w5-209",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "geo-w4-288",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "geo-w4-386",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "geo-w4-200",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "geo-w2-009",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "geo-w2-011",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "geo-w2-218",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "cult-w4-132",
+  "detail": "subset/superset kshetra vikalp badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "do-sahi-kshetra",
+  "qid": "geo-w5-184/210",
+  "detail": "kathan-roop subset vikalp badle"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "ek-test-duplicate",
+  "qid": "hist-w2-115",
+  "detail": "History Test 2 me Chavand do baar (mrityu sthan + rajdhani); prashn mrityu-varsh me badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "ek-test-duplicate",
+  "qid": "sci-w5-020",
+  "detail": "pratidhvani 17m do baar ek test me; prashn kul doori me badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "ek-test-duplicate",
+  "qid": "hist-w4-050",
+  "detail": "History test me Bairath-Prayag asatya kathan do baar; kathan II badla"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "duplicate-option",
+  "qid": "34 prashn (vikalp-suffix) + db-w2-012",
+  "detail": "(विकल्प 1/2) suffix se chhupa duplicate sahi vikalp alag galat vikalp se badla: net-w3-156, sec-w3-107, db-w4-111/113/123/125, net-w4-004/010/039/231/232/233, fun-w4-108/109/112-115, off-w4-006/013/033/035/036/040/041/043/053/054/055/064/065/066/067, db-w2-012 (JAIPUR/JAIPUR)"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "duplicate-option",
+  "qid": "off-w4-058, prog-w2-267, db-w1-149",
+  "detail": "space wale vikalp quotes me dikhaye (bina quote ek jaise lagte the)"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "duplicate-option-PYQ",
+  "qid": "vdop2021s1-085",
+  "detail": "PYQ me do ek jaise distractor the; sahi vikalp chhue bina duplicate distractor alag kiya"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "toota-prashn-stem",
+  "qid": "45+25+82 prashn",
+  "detail": "stem se template leakage hataya: (संदर्भ:...) 45, (परिदृश्य N) 25, \"कथन पर विचार करें...सही निष्कर्ष\" 82"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "toota-prashn-stem",
+  "qid": "13 district prashn",
+  "detail": "\"सुमेलित कीजिए (a)...(d) — गलत कथन\" kata stem seedha kiya; vikalp svayam-poorn the"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "police-tag",
+  "qid": "30 PYQ",
+  "detail": "mahila/baal kanoon PYQ polity se law subject me retag (2022/2020 papers): pol2022s1-097, pol2022s1-098, pol2022s1-100, pol2022s1-101, pol2022s1-102, pol2022s1-103, pol2022s1-104, pol2022s1-105, pol2022re-021, pol2022re-027, pol2022re-035, pol2022re-070, pol2022re-101, pol2022re-133, pol2022re-144, pol2020s1-024, pol2020s1-048, pol2020s1-060, pol2020s1-084, pol2020s1-096, pol2020s1-108, pol2020s1-120, pol2020s1-131, pol2020-7s1-008, pol2020-7s1-020, pol2020-7s1-032, pol2020-7s1-056, pol2020-7s1-068, pol2020-7s1-091, pol2020-7s1-134"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "police-tag",
+  "qid": "pol2025-13s2 (144)",
+  "detail": "49 computer anomaly: ye Telecommunication paper hai, tag sahi; source label me (दूरसंचार) joda (144 jagah), file header note"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "jaanch",
+  "qid": "kathan-batch",
+  "detail": "Kathan-prashn batch jaanch: 107 numbered-statement + 168 I-IV statement prashn logic-check (vyakhya ke satya-set vs answer option) — sab sahi. Wave3 fact-table cross-check (557 entity) — koi virodhabhas nahi. History kathan ke 182 unique tathya eyeball — hist-w4-145 ke alawa koi galat nahi mila."
+ },
+ {
+  "date": "2026-12-16",
+  "category": "jaanch",
+  "qid": "1955-duplicate",
+  "detail": "1955 duplicate option pure bank me nahi mila (exact, normalized, Hindi-ank, varsh-format sab scan). Duplicate-option ka asal batch (विकल्प 1/2) suffix wala tha — fix kiya."
+ },
+ {
+  "date": "2026-12-16",
+  "category": "jaanch",
+  "qid": "programming-print",
+  "detail": "Programming \"print nahi\" wala prashn nahi mila: output poochne wale sab code prashno me print/printf/cout/System.out hai. DBMS kata SQL bhi nahi mila; template-leakage stem mile — saaf kiye."
+ },
+ {
+  "date": "2026-12-16",
+  "category": "jaanch",
+  "qid": "police-49",
+  "detail": "Police 13 Sep 2025 Shift-2 computer 49 anomaly ka karan: Telecommunication post paper (YAMUNA-1), GD se alag pattern. Tag sahi, label sudhara. Dusre subject ghuse: 30 law PYQ polity me the — law retag."
+ }
+];

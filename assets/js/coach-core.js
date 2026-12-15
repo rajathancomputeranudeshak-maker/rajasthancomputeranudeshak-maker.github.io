@@ -141,9 +141,16 @@
   }
 
   /* Subject performance from attempt history (+ diagnostic bySubject) */
+  /* Khaali submit (ek bhi jawab nahi) asal data nahi hai — coverage/readiness
+     me nahi gina jayega. Diagnostic wrapper me correct/wrong fields nahi hote,
+     woh hamesha gina jayega. */
+  function isBlankAttempt(a) {
+    return a && a.correct != null && a.wrong != null && !(a.correct + a.wrong > 0);
+  }
   function subjectStats(attempts) {
     var agg = {};
     (attempts || []).forEach(function (a) {
+      if (isBlankAttempt(a)) return;
       Object.keys(a.bySubject || {}).forEach(function (s) {
         var d = agg[s] || (agg[s] = { total: 0, correct: 0, wrong: 0, skipped: 0 });
         d.total += a.bySubject[s].total || 0;
@@ -364,14 +371,30 @@
      the question is actually due — a 'revision' kind test (e.g. wrong-retry over
      the whole notebook) must not let same-day repeats climb 1->3->7->21->45 and
      graduate in one sitting; early correct practice keeps the stage as is. */
-  function applyResultToQueue(queue, questions, answers, kind, today) {
+  function applyResultToQueue(queue, questions, answers, kind, today, eMarked) {
     today = today || dateKey();
     var added = 0, advanced = 0, graduated = [], seenIds = {};
     questions.forEach(function (q, i) {
       if (seenIds[q.id]) return; // duplicate id in one test: count once only
       seenIds[q.id] = 1;
       var item = queue[q.id];
-      if (answers[i] === -1 || answers[i] == null) return; // skipped: no change
+      if (answers[i] === -1 || answers[i] == null) {
+        /* E chihnit = "yeh mujhe nahi aata" ka spasht sanket — revision queue me
+           jayega (kal due). Pehle se queue me hai to stage nahi bigdega, sirf
+           due kal se aage nahi jayegi. Bilkul khaali (bina E) queue me nahi —
+           uspar OMR katauti ki chetaavni hi kaafi hai. */
+        if (eMarked && eMarked[i]) {
+          var tomorrow = addDays(today, INTERVALS[0]);
+          if (!item) {
+            queue[q.id] = { stage: 0, due: tomorrow, lapses: 0, added: today, via: 'E' };
+            added++;
+          } else if (!item.due || item.due > tomorrow) {
+            item.due = tomorrow;
+            if (!item.via) item.via = 'E';
+          }
+        }
+        return;
+      }
       if (answers[i] !== q.answer) {
         if (!item) added++;
         queue[q.id] = { stage: 0, due: addDays(today, INTERVALS[0]), lapses: (item ? item.lapses || 0 : 0) + 1, added: item ? item.added : today };
@@ -407,7 +430,8 @@
     }
     var testsById = {};
     (root.TESTS || []).forEach(function (t) { testsById[t.id] = t; });
-    var mocks = (attempts || []).filter(function (a) {
+    var realAttempts = (attempts || []).filter(function (a) { return !isBlankAttempt(a); });
+    var mocks = realAttempts.filter(function (a) {
       var t = testsById[a.testId];
       return t && t.type === 'mock';
     });
@@ -422,7 +446,7 @@
       mockScore = Math.max(0, Math.min(100, Math.round(mockScore * 10) / 10));
       mockNote = 'पिछले ' + Math.min(3, mocks.length) + ' मॉक का औसत' + (mocks.length >= 4 ? ' + trend' : '');
     }
-    var pyqs = (attempts || []).filter(function (a) {
+    var pyqs = realAttempts.filter(function (a) {
       var t = testsById[a.testId];
       return t && t.type === 'pyq';
     });
@@ -431,16 +455,25 @@
     var today = dateKey();
     var dueNow = dueList(revision || {}, today).length;
     var done = revisionDoneCount || 0;
-    var revisionScore;
-    if (done === 0 && dueNow === 0) revisionScore = (attempts && attempts.length) ? 100 : 0;
-    else revisionScore = Math.round(100 * done / (done + dueNow));
+    /* Revision bina 100 nahi: ek bhi prashn graduate (pura) na hua ho to
+       due khaali hone par bhi adhiktam 50 — 100 sirf asal revision se. */
+    var revisionScore, revisionNote;
+    if (done === 0 && dueNow === 0) {
+      revisionScore = realAttempts.length ? 50 : 0;
+      revisionNote = realAttempts.length
+        ? 'अभी कोई रिवीजन पूरा (graduate) नहीं हुआ — इसलिए 100 नहीं, अधिकतम 50। गलती/E वाले प्रश्न रिवीजन में पक्के करें।'
+        : 'अभी रिवीजन शुरू नहीं हुआ';
+    } else {
+      revisionScore = Math.round(100 * done / (done + dueNow));
+      revisionNote = dueNow ? dueNow + ' प्रश्न रिवीजन के लिए बाकी' : 'रिवीजन बाकी नहीं है';
+    }
 
     var parts = [
       { key: 'coverage', label: 'सिलेबस कवरेज', weight: 25, score: coverage, note: 'PYQ भार के हिसाब से कितने विषय शुरू/पक्के हुए' },
       { key: 'accuracy', label: 'विषय सटीकता (PYQ भार सहित)', weight: 35, score: weightedAcc, note: 'भारी विषयों की सटीकता ज़्यादा गिनी जाती है' },
       { key: 'mock', label: 'फुल मॉक प्रदर्शन', weight: 20, score: mockScore, note: mockNote },
       { key: 'pyq', label: 'PYQ पेपर स्कोर', weight: 10, score: pyqScore, note: pyqs.length ? pyqs.length + ' PYQ प्रयास का औसत' : 'अभी कोई PYQ टेस्ट नहीं दिया' },
-      { key: 'revision', label: 'रिवीजन पूर्णता', weight: 10, score: revisionScore, note: dueNow ? dueNow + ' प्रश्न रिवीजन के लिए बाकी' : 'रिवीजन बाकी नहीं है' }
+      { key: 'revision', label: 'रिवीजन पूर्णता', weight: 10, score: revisionScore, note: revisionNote }
     ];
     var total = Math.round(parts.reduce(function (a, p) { return a + p.score * p.weight / 100; }, 0));
     var level = total < 25 ? 'शुरुआत' : total < 50 ? 'तैयारी' : total < 75 ? 'मज़बूत' : 'Selection Zone';
@@ -498,32 +531,119 @@
   }
 
 
-  /* --- Smart Negative Marking Analyzer (pure) --- */
-  function negativeAnalysis(questions, answers, perQ, negative) {
-    var correct = 0, wrong = 0, skipped = 0, bySubject = {};
-    (questions || []).forEach(function (q, i) {
-      var s = bySubject[q.subject] || (bySubject[q.subject] = { total: 0, correct: 0, wrong: 0, skipped: 0, loss: 0 });
-      s.total++;
-      if (answers[i] === -1 || answers[i] == null) { skipped++; s.skipped++; }
-      else if (answers[i] === q.answer) { correct++; s.correct++; }
-      else { wrong++; s.wrong++; s.loss = Math.round((s.loss + (negative || 0)) * 100) / 100; }
-    });
+  /* --- Smart Negative Marking Analyzer (pure) ---
+     Asal score se mel khaata hisaab: galat ki katauti + bilkul khaali (bina E)
+     ki OMR katauti (prashn ke ank ka 1/3) dono shamil. opts: {eMarked:[bool],
+     omrMode:bool}. Bina opts ke purana vyavhaar (blank penalty 0). */
+  function negativeAnalysis(questions, answers, perQ, negative, opts) {
+    opts = opts || {};
+    var neg = negative || 0;
+    var blankPerQ = opts.omrMode ? perQ / 3 : 0;
+    var correct = 0, wrong = 0, skipped = 0, eCount = 0, blank = 0, bySubject = {};
     var r2 = function (x) { return Math.round(x * 100) / 100; };
-    var score = r2(correct * perQ - wrong * (negative || 0));
-    var scoreIfSkippedWrong = r2(correct * perQ);
+    (questions || []).forEach(function (q, i) {
+      var s = bySubject[q.subject] || (bySubject[q.subject] =
+        { total: 0, correct: 0, wrong: 0, skipped: 0, eMarked: 0, blank: 0, loss: 0, blankLoss: 0 });
+      s.total++;
+      if (answers[i] === -1 || answers[i] == null) {
+        skipped++; s.skipped++;
+        if (opts.omrMode && opts.eMarked && opts.eMarked[i]) { eCount++; s.eMarked++; }
+        else if (opts.omrMode) {
+          blank++; s.blank++;
+          s.blankLoss = r2(s.blankLoss + blankPerQ);
+          s.loss = r2(s.loss + blankPerQ);
+        }
+      }
+      else if (answers[i] === q.answer) { correct++; s.correct++; }
+      else { wrong++; s.wrong++; s.loss = r2(s.loss + neg); }
+    });
+    var blankPenalty = r2(blank * blankPerQ);
+    var wrongLoss = r2(wrong * neg);
+    var score = r2(correct * perQ - wrongLoss - blankPenalty);
+    /* Galat ki jagah E bharte to: wrong katauti bachta, blank katauti waisa hi */
+    var scoreIfSkippedWrong = r2(correct * perQ - blankPenalty);
+    /* Khaali ki jagah E bharte to: blank katauti bachta */
+    var scoreIfE = r2(score + blankPenalty);
     var attempted = correct + wrong;
+    /* Kitna pakka ho tab prayas faydemand: p*perQ > (1-p)*neg */
+    var breakevenPct = neg > 0 ? Math.round(neg / (perQ + neg) * 1000) / 10 : 0;
     return {
       correct: correct, wrong: wrong, skipped: skipped, attempted: attempted,
-      score: score, marksLost: r2(wrong * (negative || 0)),
+      eMarked: eCount, blank: blank, blankPerQ: r2(blankPerQ),
+      blankPenalty: blankPenalty, wrongLoss: wrongLoss,
+      totalLoss: r2(wrongLoss + blankPenalty),
+      score: score, marksLost: wrongLoss,
       scoreIfSkippedWrong: scoreIfSkippedWrong,
       gainIfSkipped: r2(scoreIfSkippedWrong - score),
+      scoreIfE: scoreIfE, gainIfE: blankPenalty,
+      breakevenPct: breakevenPct,
+      /* Andha tukka (4 vikalp) ka ausat: sahi 1/4, galat 3/4 */
+      blindGuessEV: r2(0.25 * perQ - 0.75 * neg),
       accuracy: attempted ? Math.round(correct / attempted * 1000) / 10 : 0,
       wrongShareOfAttempted: attempted ? Math.round(wrong / attempted * 1000) / 10 : 0,
-      tukkaVerdict: !(negative > 0) ? 'no-negative'
+      tukkaVerdict: !(neg > 0) ? 'no-negative'
         : wrong === 0 ? 'clean'
         : (correct / Math.max(1, attempted)) >= 0.65 ? 'controlled' : 'costly',
       bySubject: bySubject
     };
+  }
+
+  /* --- Kamzor upvishay (subtopic) drill: galti + E/queue + chhode prashnon se ---
+     attempts me sirf subject data hai, isliye upvishay asal galtiyon se niklega:
+     wrong notebook (wazan 3), revision queue/E (2), chhode hue (1). */
+  function weakSubtopics(bankById, wrongIds, skippedIds, queue, limit) {
+    var groups = {};
+    function add(id, w, kind) {
+      var q = bankById && bankById[id];
+      if (!q || !q.subtopic) return;
+      var key = q.subject + '|' + q.subtopic;
+      var g = groups[key] || (groups[key] =
+        { subject: q.subject, subtopic: q.subtopic, score: 0, wrong: 0, queued: 0, skipped: 0, ids: {} });
+      if (g.ids[id]) { // ek prashn, do jagah: halka extra wazan, ginati dono me
+        g.score += Math.min(w, 1);
+        if (kind === 'wrong') g.wrong++; else if (kind === 'queue') g.queued++; else g.skipped++;
+        return;
+      }
+      g.ids[id] = 1;
+      g.score += w;
+      if (kind === 'wrong') g.wrong++;
+      else if (kind === 'queue') g.queued++;
+      else g.skipped++;
+    }
+    (wrongIds || []).forEach(function (id) { add(id, 3, 'wrong'); });
+    Object.keys(queue || {}).forEach(function (id) { add(id, 2, 'queue'); });
+    (skippedIds || []).forEach(function (id) { add(id, 1, 'skipped'); });
+    return Object.keys(groups).map(function (k) {
+      var g = groups[k];
+      return { subject: g.subject, subtopic: g.subtopic, score: g.score,
+        wrong: g.wrong, queued: g.queued, skipped: g.skipped,
+        count: Object.keys(g.ids).length };
+    }).sort(function (a, b) { return b.score - a.score || b.count - a.count; })
+      .slice(0, limit || 8);
+  }
+  /* Upvishay drill: usi subtopic ke practice prashn, unseen pehle,
+     difficulty formula (lagbhag 25/35/40), pool chhota ho to usi subject se bharo. */
+  function subtopicDrillQuestions(bank, subject, subtopic, n, seen, seedStr) {
+    n = n || 20;
+    var pool = (bank || []).filter(function (q) {
+      return q.source === 'practice' && q.subject === subject && q.subtopic === subtopic;
+    });
+    if (pool.length < n) {
+      var extra = (bank || []).filter(function (q) {
+        return q.source === 'practice' && q.subject === subject && q.subtopic !== subtopic;
+      });
+      pool = pool.concat(extra);
+    }
+    var unseen = pool.filter(function (q) { return !(seen && seen[q.id]); });
+    var seenPool = pool.filter(function (q) { return seen && seen[q.id]; });
+    var out = [], used = {};
+    function take(list, count, seed) {
+      pickByDifficulty(list, count, { easy: 0.25, medium: 0.35, hard: 0.40 }, seed)
+        .forEach(function (q) { if (!used[q.id] && out.length < n) { used[q.id] = 1; out.push(q); } });
+    }
+    take(unseen, Math.min(n, unseen.length), (seedStr || subtopic) + ':unseen');
+    if (out.length < n) take(seenPool, n - out.length, (seedStr || subtopic) + ':seen');
+    return shuffled(out, (seedStr || subtopic) + ':order');
   }
 
   /* --- PYQ-to-Practice Bridge: 5 hard practice Qs on same concept (pure) --- */
@@ -607,12 +727,15 @@
     }
     (wrongIds || []).forEach(function (id) { add(id, 'wrong'); });
     (skippedIds || []).forEach(function (id) { add(id, 'skipped'); });
-    Object.keys(queue || {}).forEach(function (id) { add(id, 'wrong'); });
+    Object.keys(queue || {}).forEach(function (id) {
+      add(id, queue[id] && queue[id].via === 'E' ? 'e' : 'wrong');
+    });
     var bySubject = {};
     entries.forEach(function (e) { bySubject[e.q.subject] = (bySubject[e.q.subject] || 0) + 1; });
     return { entries: entries, bySubject: bySubject,
       wrongCount: entries.filter(function (e) { return e.kind === 'wrong'; }).length,
       skippedCount: entries.filter(function (e) { return e.kind === 'skipped'; }).length,
+      eCount: entries.filter(function (e) { return e.kind === 'e'; }).length,
       dueCount: entries.filter(function (e) { return e.dueToday; }).length };
   }
 
@@ -798,6 +921,7 @@
     dueList: dueList, applyResultToQueue: applyResultToQueue,
     readiness: readiness, phaseForDay: phaseForDay, planDay: planDay, generateMission: generateMission,
     negativeAnalysis: negativeAnalysis, bridgeQuestions: bridgeQuestions,
+    weakSubtopics: weakSubtopics, subtopicDrillQuestions: subtopicDrillQuestions, isBlankAttempt: isBlankAttempt,
     sprintQuestions: sprintQuestions, errorNotebook: errorNotebook, typingVerdict: typingVerdict,
     DRILLS: DRILLS, drillQuestions: drillQuestions,
     KRUTI_MAP: KRUTI_MAP, krutiApply: krutiApply, krutiConvert: krutiConvert,
@@ -816,11 +940,11 @@
     revisionDone: function () { return read(KEYS.revisionDone, 0); },
 
     /* Called by attempt engine after every finished test */
-    recordResult: function (test, questions, answers) {
+    recordResult: function (test, questions, answers, eMarked) {
       var kind = test.coachKind || (test.id === 'wrong-retry' ? 'revision' : 'normal');
       var today = dateKey();
       var queue = revisionQueue();
-      var res = applyResultToQueue(queue, questions, answers, kind, today);
+      var res = applyResultToQueue(queue, questions, answers, kind, today, eMarked);
       saveRevision(queue);
       if (res.graduated.length) write(KEYS.revisionDone, read(KEYS.revisionDone, 0) + res.graduated.length);
       // seen tracking (prune > 60 days)

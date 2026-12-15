@@ -36,6 +36,8 @@
           ? '80/20 Master Pack: सबसे ज़्यादा दोहराए जाने वाले प्रश्न। हर सेट 3 बार करें — सीखना, गति, पक्का।'
           : kind.indexOf('pattern-') === 0
           ? 'Pattern Drill: एक ही pattern के 20 प्रश्न — pattern पहचानने की गति बढ़ाएँ।'
+          : kind === 'subtopic-drill'
+          ? 'कमज़ोर उपविषय Drill: आपकी गलतियों वाले उपविषय के 20 practice प्रश्न (नए प्रश्न पहले, difficulty formula के साथ)।'
           : kind === 'trap'
           ? 'Trap Drill: 10 hard जाल वाले प्रश्न। हल में "जाल कहाँ था" ज़रूर पढ़ें।'
           : kind === 'revision'
@@ -195,6 +197,13 @@
         (window.NOTES && window.NOTES[p.subject] ? ' • <a href="#notes" data-note="' + p.subject + '" class="note-jump">नोट्स पढ़ें</a>' : '') +
         '</li>';
     }).join('') + '</ol></div>';
+
+  /* Kamzor upvishay drill: asal galtiyon/E/queue se subtopic ranking */
+  html += '<h2 class="sec" id="weak-subtopic">कमज़ोर उपविषय Drill — गलतियों से सीधा इलाज</h2>' +
+    '<p class="sub">विषय तो सब बताते हैं, असली कमज़ोरी <b>उपविषय</b> में होती है। यह आपकी गलतियों, E चिह्नित और रिवीजन कतार के प्रश्नों को ' +
+    'उपविषय के हिसाब से गिनकर सबसे कमज़ोर उपविषय निकालता है — फिर उसी उपविषय के 20 नए practice प्रश्नों की drill देता है।</p>' +
+    '<div class="panel"><button class="btn saffron" type="button" id="weak-sub-btn">मेरे कमज़ोर उपविषय देखें</button>' +
+    '<div id="weak-sub-area" style="margin-top:12px"></div></div>';
 
   /* 180 day plan */
   html += '<h2 class="sec">6. 180 दिन का प्लान</h2>' +
@@ -460,6 +469,36 @@
   if (revBtn) revBtn.addEventListener('click', function () { startRevision(this); });
   var hyRevBtn = document.getElementById('hy-rev-btn');
   if (hyRevBtn) hyRevBtn.addEventListener('click', function () { startRevision(this); });
+  var weakBtn = document.getElementById('weak-sub-btn');
+  if (weakBtn) weakBtn.addEventListener('click', function () {
+    withBank(weakBtn, function () {
+      var area = document.getElementById('weak-sub-area');
+      var weak = Coach.weakSubtopics(window.BANK_BY_ID, window.Store.wrongIds(),
+        window.Store.skippedIds ? window.Store.skippedIds() : [], Coach.revisionQueue(), 8);
+      if (!weak.length) {
+        area.innerHTML = '<p>अभी कोई गलती/E प्रश्न दर्ज नहीं है — पहले एक-दो टेस्ट ईमानदारी से दें, ' +
+          'फिर यहाँ आपके कमज़ोर उपविषय अपने आप दिखेंगे। कोई अंदाज़ा नहीं लगाया जाता।</p>';
+        return;
+      }
+      area.innerHTML = '<table class="analysis"><tr><th>कमज़ोर उपविषय</th><th>विषय</th><th>गलत / कतार / छोड़े</th><th>Drill</th></tr>' +
+        weak.map(function (w, i) {
+          return '<tr><td><b>' + window.esc(w.subtopic) + '</b></td><td>' + window.esc(window.subjectLabel(w.subject)) +
+            '</td><td>' + w.wrong + ' / ' + w.queued + ' / ' + w.skipped + '</td>' +
+            '<td><button class="btn small saffron" type="button" data-weak-drill="' + i + '">20 प्रश्न drill</button></td></tr>';
+        }).join('') + '</table>' +
+        '<p class="sub" style="margin-top:8px">क्रम: गलत प्रश्न का वज़न सबसे ज़्यादा, फिर रिवीजन कतार/E, फिर छोड़े हुए। ' +
+        'Drill में उसी उपविषय के नए प्रश्न पहले आएँगे।</p>';
+      Array.prototype.forEach.call(area.querySelectorAll('[data-weak-drill]'), function (b) {
+        b.addEventListener('click', function () {
+          var w = weak[parseInt(b.getAttribute('data-weak-drill'), 10)];
+          var qs = Coach.subtopicDrillQuestions(window.BANK, w.subject, w.subtopic, 20,
+            Coach.seen(), 'weak:' + w.subject + ':' + w.subtopic + ':' + today + ':' + attempts.length);
+          if (!qs.length) return;
+          launchDynamic('subtopic-drill', 'कमज़ोर उपविषय Drill — ' + w.subtopic, qs, 20, negForTrack());
+        });
+      });
+    });
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-drill]'), function (b) {
     b.addEventListener('click', function () { startDrill(b.getAttribute('data-drill'), b); });
   });

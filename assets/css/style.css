@@ -421,3 +421,19 @@ img,svg{max-width:100%}
 #taaza-list .roz-card p{margin:4px 0}
 #offline-btns{flex-wrap:wrap}
 @media(max-width:640px){#mock-calendar table,#sprint283 table{font-size:13.5px}}
+
+/* ===== Engine fixes: pagination, sticky attempt bar, strict mock ===== */
+.pager{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0;flex-wrap:wrap}
+.pager-info{font-weight:700;color:var(--muted);font-size:14px}
+.sticky-bar{display:none}
+@media(max-width:860px){
+  .sticky-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;align-items:center;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:var(--card);border-top:1.5px solid var(--line);box-shadow:0 -4px 18px rgba(10,25,45,.14)}
+  .sticky-bar .btn{flex:1;text-align:center;padding-left:6px;padding-right:6px}
+  .sticky-info{font-weight:800;font-size:14px;white-space:nowrap}
+  body.attempt-live main{padding-bottom:84px}
+}
+/* Strict Mock pause: prashn bilkul chhupe, overlay apardarshi */
+.pause-bg.strict{background:rgba(8,18,34,.97)}
+body.strict-paused #q-area,body.strict-paused .palette-card{visibility:hidden}

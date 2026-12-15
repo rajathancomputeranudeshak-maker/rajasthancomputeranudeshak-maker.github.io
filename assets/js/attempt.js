@@ -36,17 +36,65 @@
   /* OMR Option-E: in bhartiyon me E rule raha hai, isliye default on; police me off.
      'both' = Suchna + Anudeshak, isliye on. User intro par toggle kar sakta hai. */
   function omrDefault() {
-    return ['anudeshak', 'suchna', 'patwar', 'vdo', 'both'].indexOf(test.exam) !== -1;
+    return ['anudeshak', 'suchna', 'patwar', 'vdo', 'both', 'gk'].indexOf(test.exam) !== -1;
   }
   var omrMode = omrDefault(), introOmr = null;
   var roundMode = false, introRound = null, curRound = 1;
+  /* Shuffle (practice) / asal order (PYQ), Strict Mock, IA 2023 scoring mode */
+  var baseQuestions = questions.slice();
+  var optionPerms = questions.map(function () { return [0, 1, 2, 3]; });
+  var isPyqTest = test.type === 'pyq';
+  var isIA2023 = test.id === 'pyq-suchna2023';
+  var strictMode = false, introStrict = null;
+  var iaMode = 'asal', introIa = null; /* 'asal' = 2023 niyam, 'plain' = sirf sahi ginati */
+  function randShuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  /* Jin vikalpon ka arth sthan se juda hai (uparyukt sabhi / A aur B dono) unhe
+     shuffle nahi karenge — warna prashn hi galat ho jayega. */
+  var OPT_RISK = /उपर्युक्त|उपरोक्त|इनमें से कोई नहीं|कोई नहीं|सभी सही|all of the above|none of the above|both\s*[A-D1-4]|^[A-D1-4]\s*(और|and|,)\s*[A-D1-4]|विकल्प\s*[A-D]/i;
+  function makePerms(qs) {
+    /* Sahi jawab ke sthan A-D me santulit variety: har akshar lagbhag barabar baar */
+    var targets = [];
+    for (var k = 0; k < qs.length; k++) targets.push(k % 4);
+    targets = randShuffle(targets);
+    return qs.map(function (q, idx) {
+      if (!q.options || q.options.length !== 4 || q.options.some(function (o) { return OPT_RISK.test(o); })) {
+        return [0, 1, 2, 3];
+      }
+      var others = randShuffle([0, 1, 2, 3].filter(function (x) { return x !== q.answer; }));
+      var perm = [], oi = 0;
+      for (var pos = 0; pos < 4; pos++) perm.push(pos === targets[idx] ? q.answer : others[oi++]);
+      return perm;
+    });
+  }
+  function shuffleAttemptOrder() {
+    if (isPyqTest) { /* PYQ: asal paper ka order aur vikalp kram jyon ka tyon */
+      optionPerms = questions.map(function () { return [0, 1, 2, 3]; });
+      return;
+    }
+    if (test.exam === 'police' && test.type === 'mock' && questions.length === 150) {
+      /* Police mock: Part A 60 / B 45 / C 45 ka kram bana rahe, part ke andar shuffle */
+      questions = randShuffle(questions.slice(0, 60))
+        .concat(randShuffle(questions.slice(60, 105)))
+        .concat(randShuffle(questions.slice(105, 150)));
+    } else {
+      questions = randShuffle(questions);
+    }
+    optionPerms = makePerms(questions);
+  }
   /* Timer model: elapsedBase = pichhle segments ka jama samay; segmentStart = chal
      rahe segment ki shuruaat. Pause par base freeze ho jata hai, isliye paused
      duration elapsed me judta hi nahi (resume par wahi se continue). */
   var attemptLive = false, paused = false, elapsedBase = 0, segmentStart = null, startedWall = null;
   function elapsedSecNow() {
     var e = elapsedBase;
-    if (attemptLive && !paused && segmentStart) e += (Date.now() - segmentStart) / 1000;
+    /* Strict Mock: pause par bhi timer chalta rehta hai (asal exam jaisa) */
+    if (attemptLive && segmentStart && (!paused || strictMode)) e += (Date.now() - segmentStart) / 1000;
     return Math.max(0, e);
   }
   function r2(x) { return Math.round(x * 100) / 100; }
@@ -68,6 +116,8 @@
         answers: answers.slice(), marked: marked.slice(), cur: cur,
         elapsedSec: Math.floor(elapsedSecNow()), seen: seen.slice(),
         optionE: { mode: omrMode, marks: eMarked.slice() }, roundMode: roundMode, curRound: curRound,
+        optionPerms: optionPerms.map(function (x) { return x.slice(); }),
+        strictMode: strictMode, iaMode: iaMode,
         startedWall: startedWall, paused: paused,
         qids: questions.map(function (q) { return q.id; }), savedAt: Date.now()
       };
@@ -82,15 +132,27 @@
   }
   function loadSaved() {
     var sv = readSaveMap()[test.id];
-    if (!sv || !Array.isArray(sv.qids) || sv.qids.length !== questions.length) return null;
-    for (var i = 0; i < questions.length; i++) {
-      if (sv.qids[i] !== questions[i].id) return null;
+    if (!sv || !Array.isArray(sv.qids) || sv.qids.length !== baseQuestions.length) return null;
+    /* Saved kram shuffle wala ho sakta hai: wahi prashn-set hona chahiye, kram nahi */
+    var baseIds = {};
+    baseQuestions.forEach(function (q) { baseIds[q.id] = (baseIds[q.id] || 0) + 1; });
+    for (var i = 0; i < sv.qids.length; i++) {
+      if (!baseIds[sv.qids[i]]) return null;
+      baseIds[sv.qids[i]]--;
     }
-    if (!Array.isArray(sv.answers) || sv.answers.length !== questions.length) return null;
+    if (!Array.isArray(sv.answers) || sv.answers.length !== baseQuestions.length) return null;
     var elapsed = Math.max(0, Math.floor(Number(sv.elapsedSec) || 0));
     if (elapsed >= totalSec) return null;
     function boolArr(a) {
-      return questions.map(function (_, i) { return !!(Array.isArray(a) && a[i]); });
+      return baseQuestions.map(function (_, i) { return !!(Array.isArray(a) && a[i]); });
+    }
+    function permArr(a) {
+      return baseQuestions.map(function (_, i) {
+        var p = Array.isArray(a) ? a[i] : null;
+        var ok = Array.isArray(p) && p.length === 4 &&
+          [0, 1, 2, 3].every(function (x) { return p.indexOf(x) !== -1; });
+        return ok ? p.slice() : [0, 1, 2, 3];
+      });
     }
     var mode = omrDefault(), marks = boolArr(null);
     if (typeof sv.optionE === 'boolean') mode = sv.optionE;
@@ -101,9 +163,11 @@
     return {
       answers: sv.answers.map(function (a) { return (a >= 0 && a <= 3) ? Math.floor(a) : -1; }),
       marked: boolArr(sv.marked), seen: boolArr(sv.seen), eMarked: marks, omrMode: mode,
-      cur: Math.min(Math.max(0, Math.floor(Number(sv.cur) || 0)), Math.max(0, questions.length - 1)),
+      cur: Math.min(Math.max(0, Math.floor(Number(sv.cur) || 0)), Math.max(0, baseQuestions.length - 1)),
       elapsedSec: elapsed, paused: !!sv.paused, roundMode: !!sv.roundMode, curRound: sv.curRound || 1,
-      startedWall: Number(sv.startedWall) || null
+      startedWall: Number(sv.startedWall) || null,
+      orderQids: sv.qids.slice(), optionPerms: permArr(sv.optionPerms),
+      strictMode: !!sv.strictMode, iaMode: sv.iaMode === 'plain' ? 'plain' : 'asal'
     };
   }
   window.addEventListener('beforeunload', function (e) {
@@ -164,13 +228,15 @@
     return html;
   }
   var qlang = (window.Prefs && window.Prefs.get().qlang === 'en') ? 'en' : 'hi';
-  function qView(q) {
-    if (qlang !== 'en') return { q: q.q, options: q.options, en: false, missing: false };
+  function qView(q, idx) {
+    var perm = (idx != null && optionPerms[idx]) || [0, 1, 2, 3];
+    function permuted(opts) { return perm.map(function (oi) { return opts[oi]; }); }
+    if (qlang !== 'en') return { q: q.q, options: permuted(q.options), en: false, missing: false };
     var en = window.enFor ? window.enFor(q) : null;
-    if (en) return { q: en.q, options: en.options, en: true, missing: false };
+    if (en) return { q: en.q, options: permuted(en.options), en: true, missing: false };
     /* English-origin sawal (Devanagari hi nahi) par 'anuvad uplabdh nahi' galat hai —
        missing tabhi jab asal text Hindi ho. */
-    return { q: q.q, options: q.options, en: false, missing: /[\u0900-\u097F]/.test(q.q || '') };
+    return { q: q.q, options: permuted(q.options), en: false, missing: /[\u0900-\u097F]/.test(q.q || '') };
   }
   function langBtnHtml() {
     var covered = questions.filter(function (q) {
@@ -203,6 +269,7 @@
   }
 
   function microSheetHtml() {
+    if (introStrict) return ''; /* Strict Mock me micro-sheet band */
     var notes = window.NOTES && test.subject && window.NOTES[test.subject];
     if (!notes || test.type !== 'topic') return '';
     var pts = [];
@@ -219,6 +286,11 @@
     if (!saved && readSaveMap()[test.id]) clearSaved(); /* qids badal gaye: purana save hatao */
     if (introOmr === null) introOmr = saved ? saved.omrMode : omrDefault();
     if (introRound === null) introRound = saved ? saved.roundMode : false;
+    if (introStrict === null) introStrict = saved ? saved.strictMode : test.type === 'mock';
+    if (introIa === null) introIa = saved ? saved.iaMode : 'asal';
+    if (isIA2023) introOmr = introIa === 'asal';
+    var uu = window.testUniqueUnseen ? window.testUniqueUnseen(test)
+      : { total: questions.length, unique: questions.length, unseen: questions.length, seen: 0 };
     var typeLabel = (window.TYPE_LABEL && window.TYPE_LABEL[test.type]) || test.type || '';
     var savedDone = saved ? saved.answers.filter(function (a) { return a >= 0; }).length : 0;
     var savedE = saved ? saved.eMarked.filter(Boolean).length : 0;
@@ -231,12 +303,20 @@
       '<h2 style="margin:12px 0 6px">' + window.esc(test.title) + '</h2>' +
       (test.note ? '<p class="sub">' + window.esc(test.note) + '</p>' : '') +
       '<ul class="pattern">' +
-      '<li><span>प्रश्न</span><b>' + questions.length + '</b></li>' +
+      '<li><span>प्रश्न</span><b>' + questions.length + ' (unique ' + uu.unique + ')</b></li>' +
+      '<li><span>नए / पहले देखे</span><b>' + uu.unseen + ' नए • ' + uu.seen + ' पहले देखे</b></li>' +
+      (test.exam === 'police' && test.type === 'mock'
+        ? '<li><span>आधिकारिक पैटर्न</span><b>Part A 60 (Reasoning+Maths+Computer) • Part B 45 (GK/Science/CA/महिला-बाल) • Part C 45 (राजस्थान GK)</b></li>'
+        : '') +
       '<li><span>कुल अंक</span><b>' + test.marks + '</b></li>' +
       '<li><span>समय</span><b>' + test.minutes + ' मिनट</b></li>' +
       '<li><span>नेगेटिव मार्किंग</span><b>' + negText() + '</b></li>' +
       (best ? '<li><span>आपका सर्वश्रेष्ठ स्कोर</span><b>' + best.score + '/' + best.maxScore + ' (' + best.percent + '%)</b></li>' : '') +
       '</ul>' +
+      '<p>' + (isPyqTest
+        ? '<b>PYQ असली पेपर के क्रम में है</b> — प्रश्न और विकल्प का क्रम नहीं बदलेगा।'
+        : '<b>हर प्रयास में प्रश्न और विकल्प shuffle होंगे</b> — रटकर नहीं, समझकर हल करें। सही उत्तर A–D चारों में संतुलित variety से बँटे रहेंगे' +
+          (test.exam === 'police' && test.type === 'mock' ? ' (Part A/B/C का क्रम बना रहेगा, shuffle part के अंदर होगा)' : '') + '।') + '</p>' +
       '<p>निर्देश: हर प्रश्न के 4 विकल्प हैं। प्रश्न पैलेट से किसी भी प्रश्न पर जा सकते हैं, संदेह वाले प्रश्न को “Review के लिए चिह्नित” कर सकते हैं। समय समाप्त होते ही टेस्ट अपने आप जमा हो जाएगा। अंत में हर प्रश्न का सही उत्तर और हिंदी व्याख्या मिलेगी। आपका attempt अपने आप save होता रहेगा — पेज बंद हो जाए तो यहीं से Resume कर सकते हैं।</p>' +
       microSheetHtml() +
       (questions.length >= 50
@@ -244,7 +324,20 @@
           '<span><b>3-Round Mode (असली परीक्षा की रणनीति)</b><br><small>Round 1: सिर्फ़ पक्के प्रश्न • Round 2: 50-50 (Review चिह्नित) प्रश्न • ' +
           'Round 3: बचे सब पर E। OMR mode अपने आप चालू होगा।</small></span></label>'
         : '') +
-      '<label class="omr-toggle"><input type="checkbox" id="omr-toggle"' + (introOmr ? ' checked' : '') + '>' +
+      (test.type === 'mock'
+        ? '<label class="omr-toggle"><input type="checkbox" id="strict-toggle"' + (introStrict ? ' checked' : '') + '>' +
+          '<span><b>Strict Mock Mode (असली परीक्षा जैसा)</b><br><small>Pause करने पर प्रश्न छिप जाएँगे और <b>timer नहीं रुकेगा</b> — break का समय भी गिना जाएगा। ' +
+          'Concept Micro-Sheet भी बंद रहेगी। Full mock में यह default चालू है; चाहें तो बंद कर सकते हैं।</small></span></label>'
+        : '') +
+      (isIA2023
+        ? '<div class="omr-toggle" style="cursor:default"><span><b>IA 2023 असली नियम — scoring विकल्प चुनें</b><br>' +
+          '<label style="display:block;margin:8px 0"><input type="radio" name="ia-mode" value="asal"' + (introIa === 'asal' ? ' checked' : '') + '> ' +
+          '<b>असली 2023 नियम (default):</b> गलत उत्तर पर <b>नेगेटिव नहीं</b>, E पर कटौती नहीं, बिल्कुल खाली पर प्रश्न के अंक का −1/3, 10% से ज़्यादा खाली = अयोग्य चेतावनी</label>' +
+          '<label style="display:block;margin:8px 0"><input type="radio" name="ia-mode" value="plain"' + (introIa === 'plain' ? ' checked' : '') + '> ' +
+          '<b>सिर्फ़ सही गिनती:</b> कोई कटौती नहीं — खाली/E पर भी 0, स्कोर = सही × प्रति-प्रश्न अंक</label>' +
+          '<small>दोनों हिसाब result पर साथ दिखेंगे, ताकि असली नियम का असर साफ़ दिखे।</small></span></div>'
+        : '') +
+      '<label class="omr-toggle"><input type="checkbox" id="omr-toggle"' + (introOmr ? ' checked' : '') + (isIA2023 ? ' disabled' : '') + '>' +
       '<span><b>OMR Option-E mode</b><br><small>हर प्रश्न में पाँचवाँ विकल्प E “प्रयास नहीं किया” मिलेगा। E भरने पर कटौती नहीं; बिल्कुल खाली छोड़ने पर प्रति प्रश्न −' +
       r2((test.perQ || (test.marks / questions.length)) / 3) + ' अंक (प्रश्न के अंक का 1/3) कटेगा — असली OMR नियम जैसा।</small></span></label>' +
       '<div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div>' +
@@ -265,6 +358,16 @@
       '</div>';
     var omrBox = document.getElementById('omr-toggle');
     if (omrBox) omrBox.addEventListener('change', function () { introOmr = omrBox.checked; });
+    var strictBox = document.getElementById('strict-toggle');
+    if (strictBox) strictBox.addEventListener('change', function () {
+      introStrict = strictBox.checked; showIntro();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="ia-mode"]'), function (r) {
+      r.addEventListener('change', function () {
+        introIa = r.value; introOmr = introIa === 'asal';
+        if (omrBox) omrBox.checked = introOmr;
+      });
+    });
     var roundBox = document.getElementById('round-toggle');
     if (roundBox) roundBox.addEventListener('change', function () {
       introRound = roundBox.checked;
@@ -280,23 +383,36 @@
   }
 
   function startFresh() {
+    questions = baseQuestions.slice();
+    shuffleAttemptOrder();
+    strictMode = !!introStrict;
+    iaMode = introIa || 'asal';
     answers = questions.map(function () { return -1; });
     marked = questions.map(function () { return false; });
     seen = questions.map(function () { return false; });
     eMarked = questions.map(function () { return false; });
     cur = 0; elapsedBase = 0; paused = false;
     omrMode = introOmr === null ? omrDefault() : introOmr;
-    roundMode = !!introRound; if (roundMode) omrMode = true; curRound = 1;
+    if (isIA2023) omrMode = iaMode === 'asal';
+    roundMode = !!introRound; if (roundMode && !(isIA2023 && iaMode === 'plain')) omrMode = true; curRound = 1;
     startedWall = Date.now();
     beginAttempt();
   }
   function resumeSaved(saved) {
+    var byId = {};
+    baseQuestions.forEach(function (q) { byId[q.id] = q; });
+    questions = saved.orderQids.map(function (qid) { return byId[qid]; }).filter(Boolean);
+    if (questions.length !== baseQuestions.length) questions = baseQuestions.slice();
+    optionPerms = saved.optionPerms;
+    strictMode = introStrict === null ? saved.strictMode : !!introStrict;
+    iaMode = introIa || saved.iaMode || 'asal';
     answers = saved.answers.slice(); marked = saved.marked.slice();
     seen = saved.seen.slice(); eMarked = saved.eMarked.slice();
     cur = saved.cur; elapsedBase = saved.elapsedSec; paused = saved.paused;
     omrMode = introOmr === null ? saved.omrMode : introOmr;
+    if (isIA2023) omrMode = iaMode === 'asal';
     roundMode = introRound === null ? saved.roundMode : !!introRound; curRound = saved.curRound || 1;
-    if (roundMode) omrMode = true;
+    if (roundMode && !(isIA2023 && iaMode === 'plain')) omrMode = true;
     if (!omrMode) eMarked = questions.map(function () { return false; });
     startedWall = saved.startedWall || Date.now();
     beginAttempt();
@@ -311,7 +427,7 @@
   function beginAttempt() {
     attemptLive = true; finished = false;
     startedAt = startedWall;
-    segmentStart = paused ? null : Date.now();
+    segmentStart = (paused && !strictMode) ? null : Date.now();
     document.getElementById('attempt-head').hidden = false;
     document.getElementById('attempt-title').textContent = test.title;
     app.innerHTML =
@@ -327,7 +443,18 @@
       '<p id="pal-summary" style="font-size:14px;color:var(--muted)"></p>' +
       (roundMode ? '<div class="round-bar" id="round-bar"></div>' : '') +
       '<button class="btn ghost" id="pause-side" type="button" style="width:100%;margin-bottom:8px">Pause करें</button>' +
-      '<button class="btn saffron" id="submit-side" type="button" style="width:100%">टेस्ट जमा करें</button></aside></div>';
+      '<button class="btn saffron" id="submit-side" type="button" style="width:100%">टेस्ट जमा करें</button></aside></div>' +
+      '<div class="sticky-bar" id="sticky-bar">' +
+      '<button class="btn ghost small" id="sticky-prev" type="button">← पिछला</button>' +
+      '<span class="sticky-info" id="sticky-info"></span>' +
+      '<button class="btn small" id="sticky-next" type="button">अगला →</button>' +
+      '<button class="btn saffron small" id="sticky-submit" type="button">जमा करें</button></div>';
+    document.body.classList.add('attempt-live');
+    document.getElementById('sticky-prev').addEventListener('click', function () { goTo(cur - 1); });
+    document.getElementById('sticky-next').addEventListener('click', function () {
+      if (cur < questions.length - 1) goTo(cur + 1); else askSubmit();
+    });
+    document.getElementById('sticky-submit').addEventListener('click', askSubmit);
     document.getElementById('submit-side').addEventListener('click', askSubmit);
     renderRoundBar();
     document.getElementById('pause-side').addEventListener('click', pauseAttempt);
@@ -343,19 +470,33 @@
 
   function updatePauseUi() {
     var bg = document.getElementById('pause-bg');
-    if (bg) bg.classList.toggle('show', !!(attemptLive && paused && !finished));
+    if (bg) {
+      bg.classList.toggle('show', !!(attemptLive && paused && !finished));
+      bg.classList.toggle('strict', !!strictMode);
+    }
+    document.body.classList.toggle('strict-paused', !!(strictMode && paused && attemptLive && !finished));
+    var title = document.getElementById('pause-title');
+    var text = document.getElementById('pause-text');
+    if (title) title.textContent = strictMode ? 'Strict Mock — Break (प्रश्न छिपे हैं)' : 'टेस्ट Pause है';
+    if (text) text.textContent = strictMode
+      ? 'प्रश्न छिपा दिए गए हैं, लेकिन timer चल रहा है — असली परीक्षा में break का समय भी गिना जाता है। तैयार हों तो Resume करें।'
+      : 'Timer रुका हुआ है और आपका attempt save हो गया है। तैयार हों तो Resume करें — समय वहीं से आगे बढ़ेगा जहाँ रुका था।';
     var pt = document.getElementById('pause-top');
-    if (pt) pt.textContent = paused ? 'Resume' : 'Pause';
+    if (pt) pt.textContent = paused ? 'Resume' : (strictMode ? 'Break (timer चलेगा)' : 'Pause');
+    var ps = document.getElementById('pause-side');
+    if (ps) ps.textContent = strictMode ? 'Break लें (timer चलेगा, प्रश्न छिपेंगे)' : 'Pause करें';
   }
   function pauseAttempt() {
     if (!attemptLive || finished || paused) return;
-    elapsedBase = elapsedSecNow();
-    paused = true; segmentStart = null;
+    if (!strictMode) { elapsedBase = elapsedSecNow(); segmentStart = null; }
+    /* Strict: segmentStart chalta rehta hai — timer nahi rukta */
+    paused = true;
     updatePauseUi(); tick(); saveAttempt();
   }
   function resumeAttempt() {
     if (!attemptLive || finished || !paused) return;
-    paused = false; segmentStart = Date.now();
+    paused = false;
+    if (!strictMode) segmentStart = Date.now();
     updatePauseUi(); tick(); saveAttempt();
   }
   var pauseTopBtn = document.getElementById('pause-top');
@@ -372,7 +513,7 @@
       el.textContent = window.fmtTime(remain);
       el.classList.toggle('low', remain <= 300);
     }
-    if (!paused && remain <= 0 && !finished) finish(true);
+    if ((!paused || strictMode) && remain <= 0 && !finished) finish(true);
   }
 
   function goTo(i) {
@@ -381,7 +522,7 @@
   }
   function renderQ() {
     var q = questions[cur];
-    var v = qView(q);
+    var v = qView(q, cur);
     seen[cur] = true;
     document.getElementById('q-area').innerHTML =
       '<div class="qcard"><div class="qnum">प्रश्न ' + (cur + 1) + ' / ' + questions.length +
@@ -390,9 +531,10 @@
       (q.caMonth ? ' • <span class="tag topic">CA: ' + window.esc(q.caMonth) + '</span>' : '') +
       (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
       '<div class="qtext">' + richText(v.q) + '</div>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
-      '<div class="opts">' + v.options.map(function (o, i) {
-        return '<button type="button" class="opt' + (answers[cur] === i ? ' sel' : '') + '" data-i="' + i + '">' +
-          '<span class="letter">' + LETTERS[i] + '</span><span>' + richText(o) + '</span></button>';
+      '<div class="opts">' + v.options.map(function (o, di) {
+        var oi = optionPerms[cur][di];
+        return '<button type="button" class="opt' + (answers[cur] === oi ? ' sel' : '') + '" data-i="' + oi + '">' +
+          '<span class="letter">' + LETTERS[di] + '</span><span>' + richText(o) + '</span></button>';
       }).join('') +
       (omrMode
         ? '<button type="button" class="opt e-opt' + (eMarked[cur] ? ' sel' : '') + '" data-e="1">' +
@@ -431,6 +573,11 @@
       marked[cur] = !marked[cur]; renderQ(); renderPalette(); saveAttempt();
     });
     if (window.AppF) window.AppF.bindReports(document.getElementById('q-area'));
+    var sp = document.getElementById('sticky-prev'), sn = document.getElementById('sticky-next'),
+        si = document.getElementById('sticky-info');
+    if (sp) sp.disabled = cur === 0;
+    if (sn) sn.textContent = cur < questions.length - 1 ? 'अगला →' : 'जमा करें';
+    if (si) si.textContent = (cur + 1) + ' / ' + questions.length;
   }
 
   function renderRoundBar() {
@@ -518,7 +665,7 @@
   document.addEventListener('keydown', function (e) {
     if (!attemptLive || finished || paused) return;
     if (e.key >= '1' && e.key <= '4') {
-      answers[cur] = parseInt(e.key, 10) - 1; eMarked[cur] = false;
+      answers[cur] = optionPerms[cur][parseInt(e.key, 10) - 1]; eMarked[cur] = false;
       renderQ(); renderPalette(); saveAttempt();
     }
     if (omrMode && (e.key === '5' || e.key === 'e' || e.key === 'E')) {
@@ -533,6 +680,7 @@
     if (finished) return;
     var finalElapsed = elapsedSecNow();
     finished = true; attemptLive = false; paused = false;
+    document.body.classList.remove('attempt-live', 'strict-paused');
     clearInterval(timerInt); clearInterval(autosaveInt);
     clearSaved();
     updatePauseUi();
@@ -564,12 +712,13 @@
         testId: test.id, title: test.title, at: Date.now(), score: score, maxScore: test.marks,
         percent: percent, correct: correct, wrong: wrong, skipped: skipped,
         eMarked: omrMode ? eCount : 0, blank: blank, omrPenalty: omrPenaltyTotal,
-        accuracy: accuracy, timeTaken: timeTaken, bySubject: bySubject, roundMode: roundMode
+        accuracy: accuracy, timeTaken: timeTaken, bySubject: bySubject, roundMode: roundMode,
+        strictMode: strictMode, iaMode: isIA2023 ? iaMode : null
       });
     }
     if (window.AppF) window.AppF.recordFinish(test, percent);
     if (window.Coach) {
-      window.Coach.recordResult(test, questions, answers);
+      window.Coach.recordResult(test, questions, answers, eMarked);
     } else {
       window.Store.addWrong(wrongIds);
       window.Store.removeWrong(rightIds);
@@ -593,14 +742,15 @@
         ? (eMarked[i] ? '<span class="verdict skip">E — प्रयास नहीं किया</span>'
            : '<span class="verdict skip">छोड़ा गया' + (omrMode ? ' (खाली: −' + r2(omrPenaltyPerQ) + ')' : '') + '</span>')
         : answers[i] === q.answer ? '<span class="verdict ok">सही</span>' : '<span class="verdict no">गलत</span>';
-      var v = qView(q);
+      var v = qView(q, i);
       return '<div class="sol"><div class="qnum">प्रश्न ' + (i + 1) + ' • ' + window.esc(window.subjectLabel(q.subject)) + ' ' + verdict +
         (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') +
         (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
         '<div class="qtext" style="font-size:16.5px">' + richText(v.q) + '</div>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
-        '<div class="opts">' + v.options.map(function (o, oi) {
+        '<div class="opts">' + v.options.map(function (o, di) {
+          var oi = optionPerms[i][di];
           var cls = 'opt' + (oi === q.answer ? ' correct' : (oi === answers[i] ? ' wrong' : ''));
-          return '<div class="' + cls + '"><span class="letter">' + LETTERS[oi] + '</span><span>' + richText(o) + '</span></div>';
+          return '<div class="' + cls + '"><span class="letter">' + LETTERS[di] + '</span><span>' + richText(o) + '</span></div>';
         }).join('') +
         (omrMode && eMarked[i]
           ? '<div class="opt e-opt sel"><span class="letter">E</span><span>प्रयास नहीं किया (E) — आपने यही चुना था, कटौती नहीं</span></div>'
@@ -618,28 +768,36 @@
 
     var negHtml = '';
     if (window.Coach && window.Coach.negativeAnalysis) {
-      var na = window.Coach.negativeAnalysis(questions, answers, perQ, test.negative || 0);
-      var lossRows = Object.keys(na.bySubject).filter(function (s) { return na.bySubject[s].wrong > 0; })
+      var na = window.Coach.negativeAnalysis(questions, answers, perQ, test.negative || 0,
+        { eMarked: eMarked, omrMode: omrMode });
+      var lossRows = Object.keys(na.bySubject).filter(function (s) { return na.bySubject[s].loss > 0; })
         .sort(function (a, b) { return na.bySubject[b].loss - na.bySubject[a].loss; })
         .map(function (s) {
           return '<tr><td>' + window.esc(window.subjectLabel(s)) + '</td><td>' + na.bySubject[s].wrong +
+            (na.bySubject[s].blank ? ' (+' + na.bySubject[s].blank + ' खाली)' : '') +
             '</td><td>−' + na.bySubject[s].loss + '</td></tr>';
         }).join('');
       var examLabel = (window.EXAM_LABEL && window.EXAM_LABEL[test.exam]) || test.exam || 'इस भर्ती';
       var verdictText = na.tukkaVerdict === 'no-negative'
-        ? 'इस टेस्ट में नेगेटिव मार्किंग नहीं है, इसलिए गलत सवालों से अंक नहीं कटे। फिर भी सटीकता ' + na.accuracy + '% है — ' + (test.exam === 'suchna' ? 'सटीकता बढ़ाने से स्कोर और पक्का होगा।' : 'असली ' + examLabel + ' पेपर में यही आदत महंगी पड़ेगी।')
+        ? 'इस टेस्ट में गलत उत्तर पर नेगेटिव मार्किंग नहीं है — इसलिए हर सवाल पर प्रयास ही सही रणनीति है: अंधा तुक्का भी औसत +' +
+          r2(perQ / 4) + ' अंक देता है, E से 0 मिलता है' +
+          (na.blank ? ' और बिल्कुल खाली छोड़ने पर −' + na.blankPenalty + ' अंक कटे (E भरते तो स्कोर ' + na.scoreIfE + ' होता)' : '') +
+          '। सटीकता ' + na.accuracy + '% है — सटीकता बढ़ाने से स्कोर और पक्का होगा।'
         : na.tukkaVerdict === 'clean'
           ? 'एक भी गलत उत्तर नहीं — नेगेटिव मार्किंग से शून्य नुकसान। यही exam temperament चाहिए।'
           : na.tukkaVerdict === 'controlled'
             ? 'तुक्के काबू में हैं, लेकिन ' + na.wrong + ' गलत सवालों ने ' + na.marksLost + ' अंक खाए। संदेह वाले सवाल छोड़ना सीखें तो स्कोर और बढ़ेगा।'
-            : 'तुक्के महंगे पड़े: प्रयास किए सवालों में ' + na.wrongShareOfAttempted + '% गलत हुए। अगर ये ' + na.wrong + ' सवाल छोड़ देते, तो स्कोर ' + na.scoreIfSkippedWrong + ' होता — यानी ' + na.gainIfSkipped + ' अंक ज़्यादा। नियम: 50% से कम पक्का हो तो ' + examLabel + ' में सवाल छोड़ें।';
-      if (omrMode) verdictText += ' ध्यान दें: गलत उत्तर की जगह E भरने पर नेगेटिव भी बचता है और खाली छोड़ने की कटौती भी नहीं लगती (OMR हिसाब ऊपर दिया है)।';
+            : 'तुक्के महंगे पड़े: प्रयास किए सवालों में ' + na.wrongShareOfAttempted + '% गलत हुए। अगर ये ' + na.wrong + ' सवाल E भरकर छोड़ देते, तो स्कोर ' + na.scoreIfSkippedWrong + ' होता — यानी ' + na.gainIfSkipped + ' अंक ज़्यादा। सही नियम: जब सही होने की संभावना ' + na.breakevenPct + '% से कम हो तभी ' + examLabel + ' में E भरें; 50-50 पर प्रयास औसतन फ़ायदेमंद है।';
+      if (omrMode && na.blank) verdictText += ' खाली छोड़े ' + na.blank + ' प्रश्नों की जगह E भरते तो −' + na.blankPenalty + ' अंक बचते और स्कोर ' + na.scoreIfE + ' होता।';
+      else if (omrMode) verdictText += ' ध्यान दें: गलत उत्तर की जगह E भरने पर नेगेटिव भी बचता है और खाली छोड़ने की कटौती भी नहीं लगती।';
       negHtml = '<div class="panel neg-panel' + (na.wrong === 0 ? ' clean' : '') + '" style="margin-bottom:20px">' +
         '<h3>Smart Negative Marking Analyzer</h3>' +
         '<div class="neg-grid">' +
-        '<div class="stat"><b>−' + na.marksLost + '</b><span>गलत सवालों से कटे अंक</span></div>' +
-        '<div class="stat"><b>' + na.scoreIfSkippedWrong + '</b><span>गलत सवाल छोड़ देते तो स्कोर</span></div>' +
-        '<div class="stat"><b>' + na.wrong + ' गलत / ' + na.skipped + ' छोड़े</b><span>तुक्का बनाम संयम</span></div>' +
+        '<div class="stat"><b>−' + na.totalLoss + '</b><span>कुल कटे अंक (गलत −' + na.wrongLoss +
+          (omrMode ? ' + खाली −' + na.blankPenalty : '') + ')</span></div>' +
+        '<div class="stat"><b>' + na.scoreIfSkippedWrong + '</b><span>गलत की जगह E भरते तो स्कोर</span></div>' +
+        (omrMode ? '<div class="stat"><b>' + na.scoreIfE + '</b><span>खाली की जगह E भरते तो स्कोर</span></div>' : '') +
+        '<div class="stat"><b>' + na.wrong + ' गलत / ' + (omrMode ? na.eMarked + ' E / ' + na.blank + ' खाली' : na.skipped + ' छोड़े') + '</b><span>तुक्का बनाम संयम</span></div>' +
         '<div class="stat"><b>' + na.accuracy + '%</b><span>प्रयास किए सवालों की सटीकता</span></div>' +
         '</div><p>' + verdictText + '</p>' +
         (lossRows ? '<table class="analysis"><tr><th>विषय</th><th>गलत</th><th>कटे अंक</th></tr>' + lossRows + '</table>' : '') +
@@ -676,9 +834,20 @@
               Math.round((blank / questions.length) * 1000) / 10 +
               '%) प्रश्न बिल्कुल खाली रहे — 10% से ज़्यादा खाली छोड़ने पर असली OMR नियम में अयोग्यता/कटौती हो सकती है। जो प्रश्न न आए, उस पर E ज़रूर भरें।'
             : '') + '</div>'
-        : '') + negHtml +
+        : '') +
+      (isIA2023
+        ? '<div class="note"><b>IA 2023 scoring हिसाब:</b> चुना गया विकल्प — ' +
+          (iaMode === 'asal' ? 'असली 2023 नियम' : 'सिर्फ़ सही गिनती') +
+          '। असली नियम से स्कोर <b>' + r2(correct * perQ - (iaMode === 'asal' ? blank * perQ / 3 : 0)) + '</b> ' +
+          '(गलत पर नेगेटिव नहीं, E पर कटौती नहीं' +
+          (iaMode === 'asal' ? ', खाली ' + blank + ' × −' + r2(perQ / 3) : '; छोड़े हुए पर E भरने से कटौती 0') + ') • ' +
+          'सिर्फ़ सही गिनती से <b>' + r2(correct * perQ) + '</b> (' + correct + ' सही × ' + r2(perQ) + ')।</div>'
+        : '') +
+      (strictMode ? '<div class="note"><b>Strict Mock Mode</b> में दिया गया — pause पर भी timer चला, असली परीक्षा जैसा दबाव।</div>' : '') +
+      negHtml +
       (window.AppF2 ? window.AppF2.negCoach({ perQ: perQ, negative: test.negative || 0,
-        wrong: wrong, correct: correct, skipped: skipped, score: score, marks: test.marks }) : '') +
+        wrong: wrong, correct: correct, skipped: skipped, score: score, marks: test.marks,
+        blank: omrMode ? blank : 0, blankPenalty: omrPenaltyTotal, eMarked: eCount }) : '') +
       '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का टॉपिक टेस्ट दें।</p>' +
       '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>' +
       '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div><div id="solutions-wrap">' + solutionsHtml() + '</div>';
