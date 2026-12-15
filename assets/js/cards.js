@@ -1,7 +1,7 @@
 /* Test card renderer shared by home/tests/progress */
 (function () {
   'use strict';
-  var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक', gk: 'GK Special (सभी भर्तियाँ)', supplementary: 'पूरक — सिलेबस से बाहर', library: 'PYQ Library (RSSB General)' };
+  var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक', gk: 'GK Special (सभी भर्तियाँ)', supplementary: 'पूरक — सिलेबस से बाहर', library: 'PYQ Library (RSSB + RPSC)' };
   var TYPE_LABEL = { topic: 'टॉपिक टेस्ट', mock: 'फुल मॉक', pyq: 'PYQ टेस्ट', coach: 'चयन कोच' };
 
   window.testCard = function (t, examCtx) {

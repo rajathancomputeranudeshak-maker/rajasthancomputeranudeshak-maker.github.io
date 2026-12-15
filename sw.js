@@ -1,6 +1,6 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v32';
+var CACHE = 'ssca-test-series-v33';
 var PRECACHE = [
   'data/sudhar-suchi.js',
   'data/gk-hub-data.js',
@@ -8,10 +8,10 @@ var PRECACHE = [
   'gk-hub.html',
   './', 'index.html', 'vacancy.html', 'coach.html', 'tests.html', 'test.html', 'pyq.html', 'analysis.html', 'syllabus.html', 'progress.html', '404.html',
   'manifest.webmanifest', 'favicon.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg',
-  'assets/css/style.css?v=32',
-  'assets/js/common.js?v=32', 'assets/js/cards.js?v=32', 'assets/js/home.js?v=32', 'assets/js/tests.js?v=32',
-  'assets/js/attempt.js?v=32', 'assets/js/pyq.js?v=32', 'assets/js/analysis.js?v=32', 'assets/js/syllabus.js?v=32', 'assets/js/progress.js?v=32', 'assets/js/coach-core.js?v=32', 'assets/js/coach.js?v=32', 'assets/js/app-features.js?v=32', 'assets/js/app-features2.js?v=32', 'assets/js/figure.js?v=32', 'assets/js/vacancy.js?v=32',
-  'data/bank-index.js?v=32', 'data/pyq-repeat.js?v=32', 'data/master-pack.js?v=32', 'data/taaza-aankade.js?v=32', 'data/pyq-links.js?v=32', 'data/tests.js?v=32', 'data/vacancy.js?v=32', 'data/notes.js?v=32'
+  'assets/css/style.css?v=33',
+  'assets/js/common.js?v=33', 'assets/js/cards.js?v=33', 'assets/js/home.js?v=33', 'assets/js/tests.js?v=33',
+  'assets/js/attempt.js?v=33', 'assets/js/pyq.js?v=33', 'assets/js/analysis.js?v=33', 'assets/js/syllabus.js?v=33', 'assets/js/progress.js?v=33', 'assets/js/coach-core.js?v=33', 'assets/js/coach.js?v=33', 'assets/js/app-features.js?v=33', 'assets/js/app-features2.js?v=33', 'assets/js/figure.js?v=33', 'assets/js/vacancy.js?v=33',
+  'data/bank-index.js?v=33', 'data/pyq-repeat.js?v=33', 'data/master-pack.js?v=33', 'data/taaza-aankade.js?v=33', 'data/pyq-links.js?v=33', 'data/tests.js?v=33', 'data/vacancy.js?v=33', 'data/notes.js?v=33'
   /* Question-bank chunks are NOT precached (fast install on slow networks);
      they are runtime-cached on first loadBank() so tests then work offline. */
 ];
