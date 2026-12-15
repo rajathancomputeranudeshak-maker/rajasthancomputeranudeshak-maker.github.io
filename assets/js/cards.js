@@ -4,13 +4,13 @@
   var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक', supplementary: 'पूरक — सिलेबस से बाहर' };
   var TYPE_LABEL = { topic: 'टॉपिक टेस्ट', mock: 'फुल मॉक', pyq: 'PYQ टेस्ट', coach: 'चयन कोच' };
 
-  window.testCard = function (t) {
+  window.testCard = function (t, examCtx) {
     var best = window.Store.bestFor(t.id);
     var attempts = window.Store.attemptsFor(t.id).length;
     var neg = t.negative > 0 ? '−' + (Math.round(t.negative * 100) / 100) + ' / गलत' : 'नेगेटिव नहीं';
     return '<article class="tcard">' +
       '<div class="tags"><span class="tag ' + t.type + '">' + (TYPE_LABEL[t.type] || t.type || '') + '</span>' +
-      '<span class="tag">' + (EXAM_LABEL[t.exam] || t.exam || '') + '</span>' +
+      '<span class="tag">' + ((t.subject === 'current' && examCtx && EXAM_LABEL[examCtx]) ? EXAM_LABEL[examCtx] : (EXAM_LABEL[t.exam] || t.exam || '')) + '</span>' +
       (t.subject ? '<span class="tag topic">' + window.esc(window.subjectLabel(t.subject)) + '</span>' : '') +
       (t.paper ? '<span class="tag topic">' + window.esc(t.paper) + '</span>' : '') + '</div>' +
       '<h3>' + window.esc(t.title) + '</h3>' +

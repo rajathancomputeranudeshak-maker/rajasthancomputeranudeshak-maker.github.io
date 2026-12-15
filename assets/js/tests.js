@@ -9,7 +9,7 @@
     sort: params.get('sort') || 'default',
     q: ''
   };
-  var CA_NOTE = 'करेंट अफेयर्स: मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update';
+  var CA_NOTE = 'करेंट अफेयर्स: 13 टेस्ट / 300 प्रश्न (8 महीना-वार + 5 Mixed Mock) • मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update';
 
   function chips(elId, options, key) {
     var el = document.getElementById(elId);
@@ -28,9 +28,20 @@
   chips('f-status', [['all', 'सभी'], ['attempted', 'दिए हुए'], ['pending', 'बाकी']], 'status');
 
   var sel = document.getElementById('f-subject');
-  sel.innerHTML = '<option value="all">सभी विषय</option>' + Object.keys(window.SUBJECTS).map(function (s) {
-    return '<option value="' + s + '"' + (state.subject === s ? ' selected' : '') + '>' + window.esc(window.SUBJECTS[s].label) + '</option>';
-  }).join('');
+  function rebuildSubjects() {
+    var allowed = null;
+    if (state.exam !== 'all' && window.VACANCIES && window.VACANCIES[state.exam]) {
+      allowed = window.VACANCIES[state.exam].allowed;
+      if (allowed.indexOf(state.subject) === -1) state.subject = 'all';
+    }
+    sel.innerHTML = '<option value="all">सभी विषय</option>' + Object.keys(window.SUBJECTS).filter(function (s) {
+      return !allowed || allowed.indexOf(s) !== -1;
+    }).map(function (s) {
+      return '<option value="' + s + '"' + (state.subject === s ? ' selected' : '') + '>' + window.esc(window.SUBJECTS[s].label) + '</option>';
+    }).join('');
+    sel.value = state.subject;
+  }
+  rebuildSubjects();
   sel.addEventListener('change', function () { state.subject = sel.value; render(); });
 
   var sortSel = document.getElementById('f-sort');
@@ -52,6 +63,7 @@
   }
 
   function render() {
+    rebuildSubjects();
     var done = attemptedIds();
     var base = (window.TESTS || []).filter(function (t) {
       if (state.exam !== 'all' && window.vacancyAllowsTest && !window.vacancyAllowsTest(state.exam, t)) return false;
@@ -90,7 +102,7 @@
       caNote.hidden = !showCa;
       if (showCa) caNote.textContent = CA_NOTE;
     }
-    document.getElementById('test-list').innerHTML = list.map(window.testCard).join('');
+    document.getElementById('test-list').innerHTML = list.map(function (t) { return window.testCard(t, state.exam !== 'all' ? state.exam : null); }).join('');
     document.getElementById('no-result').hidden = list.length > 0;
   }
   render();

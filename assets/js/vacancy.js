@@ -34,7 +34,43 @@
     var rev = (window.TESTS || []).filter(function (t) { return t.exam === 'supplementary' && t.subject === 'revenue'; });
     supplementary = '<section class="panel" style="margin-top:14px"><h3>पूरक अभ्यास — सिलेबस से बाहर, अलग रखा है</h3>' +
       '<p class="sub">भूमि अभिलेख/राजस्व पटवार का कार्य-ज्ञान है, आधिकारिक खंड नहीं। इसलिए यह मॉक, Coach और diagnostic में <b>नहीं</b> आता — सिर्फ़ चाहो तो अलग से करो।</p>' +
-      '<div class="test-grid">' + rev.map(window.testCard).join('') + '</div></section>';
+      '<div class="test-grid">' + rev.map(function (t) { return window.testCard(t, exam); }).join('') + '</div></section>';
+  }
+
+
+  /* Exam-specific PYQ analysis: sirf is bharti ke paper, IA mix nahi */
+  var PAPER_MAP = {
+    suchna: [['suchna2023','2023']],
+    anudeshak: [['anu2022p1','2022 P-I'],['anu2022p2','2022 P-II'],['anu2026p1','2026 P-I'],['anu2026p2','2026 P-II']],
+    police: [['pol2020s1','2020 S1'],['pol2020-7s1','2020 7Nov'],['pol2022s1','2022'],['pol2022re','2022 Re'],['pol2025-13s2','2025 13Sep S2'],['pol2025-14s1','2025 14Sep S1'],['pol2025-14s2','2025 14Sep S2']],
+    patwar: [['pat2021a','2021'],['pat2025s1','2025 Shift-1'],['pat2025s2','2025 Shift-2']],
+    vdo: [['vdop2021s1','Pre 2021 S1'],['vdop2021s3','Pre 2021 28Dec'],['vdom2021','Mains 2021'],['vdo2025','2025']]
+  };
+  function analysisHtml() {
+    var papers = (PAPER_MAP[exam] || []).map(function (x) {
+      var c = (window.BANK_INDEX && window.BANK_INDEX.pyqByPaper[x[0]]) || {};
+      var total = 0; Object.keys(c).forEach(function (s) { total += c[s]; });
+      return { c: c, total: total, label: x[1] };
+    }).filter(function (x) { return x.total > 0; });
+    if (!papers.length) return '';
+    var agg = {}, grand = 0, subjects = [];
+    papers.forEach(function (pp) { grand += pp.total; Object.keys(pp.c).forEach(function (s) {
+      if (subjects.indexOf(s) === -1) subjects.push(s); agg[s] = (agg[s] || 0) + pp.c[s]; }); });
+    subjects.sort(function (a, b) { return agg[b] - agg[a]; });
+    var rows = subjects.map(function (s) {
+      var fp = papers[0].total ? (papers[0].c[s] || 0) / papers[0].total : 0;
+      var lp = papers[papers.length-1].total ? (papers[papers.length-1].c[s] || 0) / papers[papers.length-1].total : 0;
+      var trend = papers.length < 2 ? '— एक ही पेपर' : (lp - fp > 0.02 ? '▲ बढ़ा' : (fp - lp > 0.02 ? '▼ घटा' : '— स्थिर'));
+      return '<tr><td><b>' + window.esc(window.subjectLabel(s)) + '</b></td>' +
+        papers.map(function (pp) { return '<td>' + (pp.c[s] || 0) + ' <small>(' + (Math.round(1000*(pp.c[s]||0)/Math.max(1,pp.total))/10) + '%)</small></td>'; }).join('') +
+        '<td><b>' + agg[s] + '</b></td><td>' + (Math.round(1000*agg[s]/Math.max(1,grand))/10) + '%</td><td>' + trend + '</td>' +
+        '<td><a href="tests.html?exam=' + exam + '&subject=' + s + '">टॉपिक टेस्ट</a></td></tr>';
+    }).join('');
+    return '<h2 class="sec" id="analysis">' + window.esc(v.label) + ' — PYQ विश्लेषण (सिर्फ़ यही भर्ती)</h2>' +
+      '<p class="sub">कुल <b>' + grand + ' असली PYQ</b> (' + papers.length + ' पेपर) से गिना गया। Trend = सबसे पुराने बनाम सबसे नए पेपर में विषय का हिस्सा।</p>' +
+      '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>विषय</th>' +
+      papers.map(function (pp) { return '<th>' + pp.label + '<br>(' + pp.total + ')</th>'; }).join('') +
+      '<th>कुल</th><th>भार</th><th>Trend</th><th>अभ्यास</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   document.getElementById('vacancy-root').innerHTML =
@@ -43,19 +79,19 @@
     '<p class="sub"><b>' + window.esc(v.pattern) + '</b><br>यह भर्ती lock है: यहाँ सिर्फ़ इसी के सिलेबस के विषय दिखेंगे। ' +
     'Common विषय (जैसे राजस्थान GK) के टेस्ट साझा हैं, लेकिन जो विषय इस भर्ती में नहीं है, उसके प्रश्न यहाँ के टेस्ट/मॉक/Coach में नहीं आएँगे।</p>' +
     '<div class="btn-row"><a class="btn" href="tests.html?exam=' + exam + '">सभी टेस्ट (' + tests.length + ')</a>' +
-    '<a class="btn ghost" href="analysis.html#' + exam + '">PYQ विश्लेषण</a>' +
+    '<a class="btn ghost" href="#analysis">PYQ विश्लेषण</a>' +
     '<a class="btn ghost" href="syllabus.html#' + exam + '">सिलेबस</a>' +
     '<a class="btn ghost" href="coach.html#notes">नोट्स (Coach)</a></div>' +
     '<section class="panel" style="margin-top:14px"><h3>⭐ महत्वपूर्ण विषय — PYQ + बाहर के विश्लेषण से cross-check</h3>' +
     '<p>' + window.esc(v.important) + '</p><p class="sub">Cross-check स्रोत: ' +
     v.sources.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">' + window.esc(s[0]) + ' ↗</a>'; }).join(' • ') +
     '</p></section>' +
-    '<h2 class="sec">सिलेबस — खंड-वार, विषय-वार</h2>' + sections +
-    '<h2 class="sec">फुल मॉक (' + mock.length + ')</h2><div class="test-grid">' + mock.map(window.testCard).join('') + '</div>' +
-    '<h2 class="sec">PYQ पेपर (' + pyq.length + ')</h2><div class="test-grid">' + pyq.map(window.testCard).join('') + '</div>' +
-    '<h2 class="sec">करेंट अफेयर्स — महीना-वार अलग</h2>' +
-    '<p class="sub">हर महीने का CA अलग टेस्ट में है, हर प्रश्न पर महीने का chip दिखेगा। राजस्थान + भारत, विश्व बिल्कुल नहीं, फ़ालतू कुछ नहीं।</p>' +
-    '<div class="test-grid">' + caMonth.map(window.testCard).join('') + '</div>' +
+    '<h2 class="sec" id="syllabus">सिलेबस — खंड-वार, विषय-वार</h2>' + sections + analysisHtml() +
+    '<h2 class="sec">फुल मॉक (' + mock.length + ')</h2><div class="test-grid">' + mock.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
+    '<h2 class="sec">PYQ पेपर (' + pyq.length + ')</h2><div class="test-grid">' + pyq.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
+    '<h2 class="sec">करेंट अफेयर्स — 13 टेस्ट / 300 प्रश्न (महीना-वार अलग)</h2>' +
+    '<p class="sub">8 महीना-वार टेस्ट (मई–दिसंबर 2026, कुल 300 प्रश्न) + 5 Mixed Mock = 13 टेस्ट। हर महीने का CA अलग टेस्ट में है, हर प्रश्न पर महीने का chip दिखेगा। राजस्थान + भारत, विश्व बिल्कुल नहीं, फ़ालतू कुछ नहीं।</p>' +
+    '<div class="test-grid">' + caMonth.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
     '<h2 class="sec">CA Mixed Mock — सब महीनों के महत्वपूर्ण (5)</h2>' +
-    '<div class="test-grid">' + caMixed.map(window.testCard).join('') + '</div>' + supplementary;
+    '<div class="test-grid">' + caMixed.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' + supplementary;
 })();

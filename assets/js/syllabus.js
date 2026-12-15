@@ -2,7 +2,9 @@
   'use strict';
   function row(subject, desc, exam) {
     var n = (window.TESTS || []).filter(function (t) {
-      return t.type === 'topic' && t.subject === subject && (exam ? t.exam === exam : (t.exam !== 'police' && t.exam !== 'patwar' && t.exam !== 'vdo'));
+      if (t.type !== 'topic' || t.subject !== subject) return false;
+      if (exam && window.vacancyAllowsTest) return window.vacancyAllowsTest(exam, t);
+      return exam ? t.exam === exam : (t.exam !== 'police' && t.exam !== 'patwar' && t.exam !== 'vdo');
     }).length;
     var pyq;
     if (exam === 'police' || exam === 'patwar' || exam === 'vdo') {
@@ -22,54 +24,54 @@
     return '<div class="syl-topic"><span><b>' + window.esc(window.subjectLabel(subject)) + '</b>' +
       (desc ? '<br><span style="color:var(--muted);font-size:14px">' + window.esc(desc) + '</span>' : '') +
       '<br><span style="color:var(--muted);font-size:13.5px">' + bank + ' प्रश्न बैंक में • ' + pyq + ' असली PYQ</span></span>' +
-      (n ? '<a class="btn ghost small" href="' + href + '">' + n + ' टेस्ट</a>' : '') + '</div>';
+      (n ? '<a class="btn ghost small" href="' + href + '">' + n + ' टेस्ट</a>' : '<span class="sub">मॉक/PYQ में</span>') + '</div>';
   }
   document.getElementById('syl-suchna').innerHTML = [
-    row('reasoning', 'Data Interpretation, Mental Ability, Analytical/Logical Reasoning, Data Sufficiency'),
-    row('numeracy', 'Quantitative Aptitude (स्नातक स्तर)'),
-    row('history', 'भारत और विशेषकर राजस्थान का सामान्य ज्ञान'),
-    row('geography', 'राजस्थान भूगोल'),
-    row('culture', 'राजस्थान कला एवं संस्कृति'),
-    row('polity', 'राजस्थान प्रशासन'),
-    row('economy', 'राजस्थान अर्थव्यवस्था'),
-    row('district', 'जिला विशेष — राजस्थान के जिलों का सामान्य ज्ञान'),
-    row('fundamentals', 'Computer System, Input-Output Devices, Scanner, Data Representation, Number System, Files'),
-    row('os', 'Operating System'),
-    row('office', 'MS Word, Excel, PowerPoint, Access'),
-    row('programming', 'Algorithms, C Language, OOP Concepts, IDE, Java परिचय'),
-    row('networks', 'Internet, Protocols, LAN/MAN/WAN, Browsers'),
-    row('web', 'Web Publishing, HTML, E-Commerce'),
-    row('security', 'Viruses, Firewalls, Backup, Computer Security'),
-    row('itdev', 'IT Developments, Current Affairs (स्थायी अवधारणाएँ)'),
-    row('current', 'करेंट अफेयर्स — मई–दिसंबर 2026, पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं) • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update')
+    row('reasoning', 'Data Interpretation, Mental Ability, Analytical/Logical Reasoning, Data Sufficiency', 'suchna'),
+    row('numeracy', 'Quantitative Aptitude (स्नातक स्तर)', 'suchna'),
+    row('history', 'भारत और विशेषकर राजस्थान का सामान्य ज्ञान', 'suchna'),
+    row('geography', 'राजस्थान भूगोल', 'suchna'),
+    row('culture', 'राजस्थान कला एवं संस्कृति', 'suchna'),
+    row('polity', 'राजस्थान प्रशासन', 'suchna'),
+    row('economy', 'राजस्थान अर्थव्यवस्था', 'suchna'),
+    row('district', 'जिला विशेष — राजस्थान के जिलों का सामान्य ज्ञान', 'suchna'),
+    row('fundamentals', 'Computer System, Input-Output Devices, Scanner, Data Representation, Number System, Files', 'suchna'),
+    row('os', 'Operating System', 'suchna'),
+    row('office', 'MS Word, Excel, PowerPoint, Access', 'suchna'),
+    row('programming', 'Algorithms, C Language, OOP Concepts, IDE, Java परिचय', 'suchna'),
+    row('networks', 'Internet, Protocols, LAN/MAN/WAN, Browsers', 'suchna'),
+    row('web', 'Web Publishing, HTML, E-Commerce', 'suchna'),
+    row('security', 'Viruses, Firewalls, Backup, Computer Security', 'suchna'),
+    row('itdev', 'IT Developments, Current Affairs (स्थायी अवधारणाएँ)', 'suchna'),
+    row('current', 'करेंट अफेयर्स — 13 टेस्ट / 300 प्रश्न, मई–दिसंबर 2026, पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं) • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update', 'suchna')
   ].join('');
 
   document.getElementById('syl-anu-1').innerHTML = [
-    row('culture', 'राजस्थान कला एवं संस्कृति'),
-    row('history', 'राजस्थान इतिहास'),
-    row('geography', 'राजस्थान भूगोल'),
-    row('science', 'सामान्य विज्ञान'),
-    row('economy', 'राजस्थान समसामयिकी से जुड़े स्थायी विषय'),
-    row('current', 'करेंट अफेयर्स — मई–दिसंबर 2026, पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं) • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update'),
-    row('polity', 'राजस्थान प्रशासन'),
-    row('district', 'जिला विशेष — राजस्थान के जिलों का सामान्य ज्ञान'),
-    row('reasoning', 'Logical Reasoning, Analytical Ability, Decision Making, Mental Ability'),
-    row('numeracy', 'Basic Numeracy + Data Interpretation (Class X स्तर)')
+    row('culture', 'राजस्थान कला एवं संस्कृति', 'anudeshak'),
+    row('history', 'राजस्थान इतिहास', 'anudeshak'),
+    row('geography', 'राजस्थान भूगोल', 'anudeshak'),
+    row('science', 'सामान्य विज्ञान', 'anudeshak'),
+    row('economy', 'राजस्थान समसामयिकी से जुड़े स्थायी विषय', 'anudeshak'),
+    row('current', 'करेंट अफेयर्स — 13 टेस्ट / 300 प्रश्न, मई–दिसंबर 2026, पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं) • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update', 'anudeshak'),
+    row('polity', 'राजस्थान प्रशासन', 'anudeshak'),
+    row('district', 'जिला विशेष — राजस्थान के जिलों का सामान्य ज्ञान', 'anudeshak'),
+    row('reasoning', 'Logical Reasoning, Analytical Ability, Decision Making, Mental Ability', 'anudeshak'),
+    row('numeracy', 'Basic Numeracy + Data Interpretation (Class X स्तर)', 'anudeshak')
   ].join('');
 
   document.getElementById('syl-anu-2').innerHTML = [
-    row('pedagogy', 'शिक्षाशास्त्र'),
-    row('itdev', 'Mental Ability + IT के प्रमुख विकास'),
-    row('fundamentals', 'Fundamentals of Computer'),
-    row('office', 'Data Processing — MS Word, Excel, PowerPoint, Access'),
-    row('programming', 'C, C++, Java, .NET, Python, AI, ML, Blockchain, OOP'),
-    row('dsa', 'Data Structures & Algorithms'),
-    row('os', 'Computer Organization & Operating System'),
-    row('networks', 'Communication & Network Concepts'),
-    row('security', 'Network Security'),
-    row('dbms', 'Database Management System'),
-    row('sad', 'System Analysis & Design'),
-    row('web', 'Internet, Web, HTML, XML, Multimedia, E-Commerce & IoT')
+    row('pedagogy', 'शिक्षाशास्त्र', 'anudeshak'),
+    row('itdev', 'Mental Ability + IT के प्रमुख विकास', 'anudeshak'),
+    row('fundamentals', 'Fundamentals of Computer', 'anudeshak'),
+    row('office', 'Data Processing — MS Word, Excel, PowerPoint, Access', 'anudeshak'),
+    row('programming', 'C, C++, Java, .NET, Python, AI, ML, Blockchain, OOP', 'anudeshak'),
+    row('dsa', 'Data Structures & Algorithms', 'anudeshak'),
+    row('os', 'Computer Organization & Operating System', 'anudeshak'),
+    row('networks', 'Communication & Network Concepts', 'anudeshak'),
+    row('security', 'Network Security', 'anudeshak'),
+    row('dbms', 'Database Management System', 'anudeshak'),
+    row('sad', 'System Analysis & Design', 'anudeshak'),
+    row('web', 'Internet, Web, HTML, XML, Multimedia, E-Commerce & IoT', 'anudeshak')
   ].join('');
   var policeEl = document.getElementById('syl-police');
   if (policeEl) policeEl.innerHTML = [
@@ -77,7 +79,7 @@
     row('numeracy', 'Part A — गणित', 'police'),
     row('fundamentals', 'Part A — कंप्यूटर (मूलभूत)', 'police'),
     row('science', 'Part B — सामान्य विज्ञान', 'police'),
-    row('current', 'Part B — करेंट अफेयर्स (मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update)', 'police'),
+    row('current', 'Part B — करेंट अफेयर्स (13 टेस्ट / 300 प्रश्न, मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update)', 'police'),
     row('law', 'Part B — महिला/बाल अधिकार, कानून व योजनाएँ', 'police'),
     row('history', 'Part C — राजस्थान इतिहास', 'police'),
     row('geography', 'Part C — राजस्थान भूगोल', 'police'),
@@ -94,7 +96,7 @@
     row('polity', 'खंड 1+2 — भारत व राजस्थान राजनीति/प्रशासन', 'patwar'),
     row('culture', 'खंड 2 (30 प्रश्न) — राजस्थान कला-संस्कृति', 'patwar'),
     row('economy', 'खंड 1+2 — अर्थव्यवस्था व योजनाएँ', 'patwar'),
-    row('current', 'खंड 1 — करेंट अफेयर्स (राजस्थान + भारत, विश्व बिल्कुल नहीं; मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update)', 'patwar'),
+    row('current', 'खंड 1 — करेंट अफेयर्स (13 टेस्ट / 300 प्रश्न; राजस्थान + भारत, विश्व बिल्कुल नहीं; मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update)', 'patwar'),
     row('district', 'खंड 2 — जिला विशेष', 'patwar'),
     row('hindi', 'खंड 3 (22 प्रश्न) — सामान्य हिंदी', 'patwar'),
     row('english', 'खंड 3 — General English', 'patwar'),
@@ -108,7 +110,7 @@
     row('hindi', 'सामान्य हिंदी (30 अंक / 24 प्रश्न)', 'vdo'),
     row('english', 'General English (20 अंक / 16 प्रश्न)', 'vdo'),
     row('numeracy', 'गणित (30 अंक / 24 प्रश्न)', 'vdo'),
-    row('current', 'सामान्य ज्ञान — करेंट अफेयर्स (GK 20 अंक का भाग; मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update)', 'vdo'),
+    row('current', 'सामान्य ज्ञान — करेंट अफेयर्स (13 टेस्ट / 300 प्रश्न; GK 20 अंक का भाग; मई–दिसंबर 2026 • अंतिम अपडेट: 15 दिसंबर 2026 • हर सोमवार update)', 'vdo'),
     row('science', 'सामान्य ज्ञान — सामान्य विज्ञान (GK 20 अंक का भाग)', 'vdo'),
     row('geography', 'भूगोल एवं प्राकृतिक संसाधन (30 अंक / 24 प्रश्न)', 'vdo'),
     row('economy', 'राजस्थान कृषि एवं आर्थिक संसाधन (30 अंक / 24 प्रश्न)', 'vdo'),
