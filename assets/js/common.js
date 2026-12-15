@@ -109,7 +109,8 @@
   buildBank();
 
   /* Lazy-load question-bank chunks on demand (fast first paint on slow networks).
-     Order matters: wave GK files define the array, computer files concat onto it. */
+     Blueprint Update 3: chunks parallel load hote hain, aur ek test ke liye
+     sirf uske qids wale chunks (loadForQids) — pura ~24 MB bank nahi. */
   var BANK_CHUNKS = [
     'data/questions-gk.js', 'data/questions-computer.js',
     'data/questions-wave1-gk.js', 'data/questions-wave1-computer.js',
@@ -119,25 +120,95 @@
     'data/questions-wave5-gk.js', 'data/questions-wave5-gk2.js', 'data/questions-wave6.js', 'data/questions-wave6-2.js', 'data/questions-current.js',
     'data/rajasthan-gk-dates.js', 'data/pyq.js'
   ];
-  var bankPromise = null;
+  /* qid-prefix -> chunk file, taaki ek test ke liye sirf zaroori chunks load hon */
+  var CHUNK_RULES = {};
+  [
+    'base-cf base-db base-dbms base-dsa base-fund base-itd base-net base-off base-office base-os base-ped base-prog base-sad base-sec base-web: data/questions-computer.js',
+    'ca: data/questions-current.js',
+    'base-cult base-eco base-geo base-hist base-num base-pol base-rea base-sci: data/questions-gk.js',
+    'cf-w1 db-w1 dsa-w1 itd-w1 net-w1 off-w1 os-w1 ped-w1 prog-w1 sad-w1 sec-w1 web-w1: data/questions-wave1-computer.js',
+    'cult-w1 dist-w1 eco-w1 geo-w1 hist-w1 num-w1 pol-w1 rea-w1 sci-w1: data/questions-wave1-gk.js',
+    'num-w2 rea-w2 sci-w2: data/questions-wave2-ability.js',
+    'db-w2 dsa-w2 fund-w2 itd-w2 net-w2 off-w2 os-w2 ped-w2 prog-w2 sad-w2 sec-w2 web-w2: data/questions-wave2-computer.js',
+    'cult-w2 dist-w2 eco-w2 geo-w2 hist-w2 pol-w2: data/questions-wave2-gk.js',
+    'num-w3 rea-w3 sci-w3: data/questions-wave3-ability.js',
+    'db-w3 net-w3 os-w3 prog-w3: data/questions-wave3-computer.js',
+    'dsa-w3 fun-w3 itd-w3 off-w3 ped-w3 sad-w3 sec-w3 web-w3: data/questions-wave3-computer2.js',
+    'cult-w3 hist-w3: data/questions-wave3-gk.js',
+    'dist-w3 eco-w3 geo-w3 pol-w3: data/questions-wave3-gk2.js',
+    'num-w4 rea-w4: data/questions-wave4-ability.js',
+    'db-w4 net-w4 os-w4 prog-w4: data/questions-wave4-computer.js',
+    'dsa-w4 fun-w4 itd-w4 off-w4 ped-w4 sad-w4 sec-w4 web-w4: data/questions-wave4-computer2.js',
+    'cult-w4 hist-w4: data/questions-wave4-gk.js',
+    'geo-w4 sci-w4: data/questions-wave4-gk2.js',
+    'dist-w4 eco-w4 pol-w4: data/questions-wave4-gk3.js',
+    'cult-w5 geo-w5 hist-w5: data/questions-wave5-gk.js',
+    'dist-w5 eco-w5 pol-w5 sci-w5: data/questions-wave5-gk2.js',
+    'dbms-w6 dist-w6 dsa-w6 fun-w6 itd-w6 net-w6 num-w6 off-w6 os-w6 ped-w6 prog-w6 sad-w6 sec-w6 web-w6: data/questions-wave6-2.js',
+    'cult-w6 eco-w6 geo-w6 hist-w6 pol-w6 rea-w6 sci-w6: data/questions-wave6.js'
+  ].forEach(function (line) {
+    var parts = line.split(': ');
+    parts[0].split(' ').forEach(function (k) { CHUNK_RULES[k] = parts[1]; });
+  });
+  function chunkForQid(id) {
+    if (!id) return null;
+    if (id.indexOf('pyq-') === 0) return 'data/pyq.js';
+    if (id.indexOf('ca-') === 0) return 'data/questions-current.js';
+    if (id.indexOf('date-') === 0) return 'data/rajasthan-gk-dates.js';
+    if (id.indexOf('top-w4-') === 0) {
+      var tn = parseInt(id.slice(7), 10);
+      if (tn <= 4 || (tn >= 20 && tn <= 23)) return 'data/questions-wave4-computer.js';
+      if (tn <= 10) return 'data/questions-wave4-computer2.js';
+      if (tn <= 12 || tn === 24 || tn === 25) return 'data/questions-wave4-gk.js';
+      if (tn <= 14 || tn === 26 || tn === 29) return 'data/questions-wave4-gk2.js';
+      if (tn <= 17 || tn === 30) return 'data/questions-wave4-gk3.js';
+      return 'data/questions-wave4-ability.js';
+    }
+    var m = id.match(/^([a-z]+)-w(\d)-(\d+)/);
+    if (m) {
+      var num = parseInt(m[3], 10);
+      if (m[1] === 'geo' && m[2] === '5' && num >= 158) return 'data/questions-wave5-gk2.js';
+      if (m[1] === 'rea' && m[2] === '6' && num >= 85) return 'data/questions-wave6-2.js';
+      return CHUNK_RULES[m[1] + '-w' + m[2]] || null;
+    }
+    return CHUNK_RULES['base-' + id.split('-')[0]] || null;
+  }
+  window.chunkForQid = chunkForQid;
+  var loadedChunks = {}, chunkPromises = {};
+  function loadChunk(src) {
+    if (loadedChunks[src]) return Promise.resolve();
+    if (chunkPromises[src]) return chunkPromises[src];
+    chunkPromises[src] = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src + '?v=16';
+      s.onload = function () { loadedChunks[src] = true; resolve(); };
+      s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
+      document.head.appendChild(s);
+    });
+    return chunkPromises[src];
+  }
+  function loadChunks(list) {
+    return Promise.all(list.map(loadChunk)).then(function () { return buildBank(); });
+  }
   window.bankLoaded = function () {
-    return !!(window.QUESTIONS_WAVE6 && window.QUESTIONS_CURRENT && window.QUESTIONS_PYQ);
+    return BANK_CHUNKS.every(function (c) { return loadedChunks[c]; });
   };
   window.loadBank = function () {
     if (window.bankLoaded()) return Promise.resolve(window.BANK);
-    if (bankPromise) return bankPromise;
-    bankPromise = BANK_CHUNKS.reduce(function (chain, src) {
-      return chain.then(function () {
-        return new Promise(function (resolve, reject) {
-          var s = document.createElement('script');
-          s.src = src + '?v=15';
-          s.onload = resolve;
-          s.onerror = function () { reject(new Error('load failed: ' + src)); };
-          document.head.appendChild(s);
-        });
-      });
-    }, Promise.resolve()).then(function () { return buildBank(); });
-    return bankPromise;
+    return loadChunks(BANK_CHUNKS);
+  };
+  /* Sirf diye gaye qids ke chunks load karo (topic test = aam taur par 1-4 chunks) */
+  window.loadForQids = function (qids) {
+    var need = {}, unknown = false;
+    (qids || []).forEach(function (id) {
+      if (window.BANK_BY_ID && window.BANK_BY_ID[id]) return;
+      var c = chunkForQid(id);
+      if (c) need[c] = true; else unknown = true;
+    });
+    if (unknown) return window.loadBank();
+    var list = Object.keys(need).filter(function (c) { return !loadedChunks[c]; });
+    if (!list.length) return Promise.resolve(window.BANK);
+    return loadChunks(list);
   };
   window.bankTotal = function () {
     return window.bankLoaded() ? window.BANK.length
@@ -146,6 +217,38 @@
   window.subjectCount = function (s) {
     if (window.bankLoaded()) return window.BANK.filter(function (q) { return q.subject === s; }).length;
     return (window.BANK_INDEX && window.BANK_INDEX.bySubject[s]) || 0;
+  };
+
+  /* --- Per-question English (PYQ + Current Affairs; lazy data file) --- */
+  var enPromise = null;
+  window.englishLoaded = function () { return !!window.QUESTIONS_EN; };
+  window.loadEnglish = function () {
+    if (window.QUESTIONS_EN) return Promise.resolve(window.QUESTIONS_EN);
+    if (enPromise) return enPromise;
+    enPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'data/questions-en.js?v=16';
+      s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
+      s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
+      document.head.appendChild(s);
+    });
+    return enPromise;
+  };
+  /* English version mile to {q, options}, warna null (imaandar label ke liye).
+     PYQ ka stored text pehle se English hai (asli paper bilingual tha);
+     sirf 2 Hindi PYQ + 300 CA ke anuvaad data/questions-en.js mein hain. */
+  window.enFor = function (q) {
+    if (!q) return null;
+    var map = window.QUESTIONS_EN || {};
+    if (map[q.id]) return map[q.id];
+    if (q.source && q.source !== 'practice') return { q: q.q, options: q.options };
+    return null;
+  };
+  window.hasEnglish = function (q) {
+    if (!q) return false;
+    if (q.source && q.source !== 'practice') return true;
+    if (q.id && q.id.indexOf('ca-') === 0) return true;
+    return !!(window.QUESTIONS_EN && window.QUESTIONS_EN[q.id]);
   };
 
   /* --- Storage: attempts + wrong notebook --- */
@@ -212,9 +315,13 @@
       return { app: 'suchna-sahayak-anudeshak-test-series', version: 1, exportedAt: new Date().toISOString(), data: data };
     },
     importData: function (obj) {
-      if (!obj || obj.app !== 'suchna-sahayak-anudeshak-test-series' || !obj.data) {
-        throw new Error('invalid backup file');
+      if (!obj || typeof obj !== 'object') throw new Error('File mein sahi data nahi mila — ye backup file nahi lagti.');
+      if (obj.app !== 'suchna-sahayak-anudeshak-test-series') {
+        throw new Error('Ye is website ki backup file nahi hai (app naam match nahi hua).');
       }
+      if (!obj.data || typeof obj.data !== 'object') throw new Error('Backup file khaali hai — usmein progress data nahi hai.');
+      var known = BACKUP_KEYS.filter(function (k) { return obj.data[k] != null; });
+      if (!known.length) throw new Error('Backup file mein pehchana jaane wala progress data nahi mila.');
       var current = {};
       BACKUP_KEYS.forEach(function (k) { var v = read(k, null); if (v != null) current[k] = v; });
       var imported = {};
@@ -223,7 +330,7 @@
         ? window.Coach.mergeBackup(current, imported)
         : Object.assign({}, imported, current);
       Object.keys(merged).forEach(function (k) { write(k, merged[k]); });
-      return merged;
+      merged.__importedKeys = known.length; merged.__exportedAt = obj.exportedAt || null; return merged;
     },
     lastBackup: function () { return read('ssca_last_backup_v1', 0) || 0; }
   };
@@ -244,6 +351,7 @@
   prefs.theme = prefs.theme === 'dark' ? 'dark' : 'light';
   prefs.font = [0.92, 1, 1.14].indexOf(prefs.font) !== -1 ? prefs.font : 1;
   prefs.lang = prefs.lang === 'en' ? 'en' : 'hi';
+  prefs.qlang = prefs.qlang === 'en' ? 'en' : 'hi';
   window.Prefs = {
     get: function () { return prefs; },
     set: function (patch) {
@@ -351,7 +459,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=15').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=16').catch(function () {});
     });
   }
 })();

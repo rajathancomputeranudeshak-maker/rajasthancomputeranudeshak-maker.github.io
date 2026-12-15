@@ -63,7 +63,7 @@
       var blob = new Blob([JSON.stringify(window.Backup.exportData(), null, 2)], { type: 'application/json' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'suchna-anudeshak-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.download = 'suchna-anudeshak-backup-' + new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.json';
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
       document.getElementById('backup-msg').textContent = 'बैकअप download हो गया। इसे सुरक्षित रखें।';
@@ -73,12 +73,20 @@
       var file = fi.files && fi.files[0];
       if (!file) return;
       file.text().then(function (txt) {
+        var parsed;
+        try { parsed = JSON.parse(txt); } catch (e) {
+          document.getElementById('backup-msg').textContent = 'File पढ़ी नहीं गई — यह JSON backup file नहीं है। सही backup file चुनें।';
+          return;
+        }
         try {
-          window.Backup.importData(JSON.parse(txt));
-          document.getElementById('backup-msg').textContent = 'बैकअप import हो गया — पेज refresh हो रहा है…';
-          setTimeout(function () { location.reload(); }, 600);
+          var merged = window.Backup.importData(parsed);
+          document.getElementById('backup-msg').textContent = 'बैकअप import हो गया (' +
+            (merged.__importedKeys || 0) + ' प्रकार का data' +
+            (merged.__exportedAt ? ', backup तारीख़ ' + new Date(merged.__exportedAt).toLocaleDateString('hi-IN') : '') +
+            ') — पेज refresh हो रहा है…';
+          setTimeout(function () { location.reload(); }, 900);
         } catch (e) {
-          document.getElementById('backup-msg').textContent = 'यह सही बैकअप file नहीं है।';
+          document.getElementById('backup-msg').textContent = e.message || 'यह सही बैकअप file नहीं है।';
         }
       });
     });
@@ -168,7 +176,7 @@
       var blob = new Blob([JSON.stringify(window.Backup.exportData(), null, 2)], { type: 'application/json' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'suchna-anudeshak-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.download = 'suchna-anudeshak-backup-' + new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.json';
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
       document.getElementById('backup-msg').textContent = 'बैकअप download हो गया। इसे सुरक्षित रखें।';
@@ -178,12 +186,20 @@
       var file = fi.files && fi.files[0];
       if (!file) return;
       file.text().then(function (txt) {
+        var parsed;
+        try { parsed = JSON.parse(txt); } catch (e) {
+          document.getElementById('backup-msg').textContent = 'File पढ़ी नहीं गई — यह JSON backup file नहीं है। सही backup file चुनें।';
+          return;
+        }
         try {
-          window.Backup.importData(JSON.parse(txt));
-          document.getElementById('backup-msg').textContent = 'बैकअप import हो गया — पेज refresh हो रहा है…';
-          setTimeout(function () { location.reload(); }, 600);
+          var merged = window.Backup.importData(parsed);
+          document.getElementById('backup-msg').textContent = 'बैकअप import हो गया (' +
+            (merged.__importedKeys || 0) + ' प्रकार का data' +
+            (merged.__exportedAt ? ', backup तारीख़ ' + new Date(merged.__exportedAt).toLocaleDateString('hi-IN') : '') +
+            ') — पेज refresh हो रहा है…';
+          setTimeout(function () { location.reload(); }, 900);
         } catch (e) {
-          document.getElementById('backup-msg').textContent = 'यह सही बैकअप file नहीं है।';
+          document.getElementById('backup-msg').textContent = e.message || 'यह सही बैकअप file नहीं है।';
         }
       });
     });
@@ -221,10 +237,11 @@
     if (confirm('गलत प्रश्नों की नोटबुक साफ़ कर दें?')) { window.Store.clearWrong(); location.reload(); }
   });
   }
-  var needBank = (window.Store.wrongIds().length || (window.Store.skippedIds ? window.Store.skippedIds().length : 0)) > 0;
-  if (needBank && window.bankLoaded && !window.bankLoaded()) {
+  var nbIds = window.Store.wrongIds().concat(window.Store.skippedIds ? window.Store.skippedIds() : []);
+  var needBank = nbIds.some(function (id) { return !window.BANK_BY_ID[id]; });
+  if (needBank && window.loadForQids) {
     app.innerHTML = '<div class="empty"><h3>गलती रजिस्टर लोड हो रहा है…</h3></div>';
-    window.loadBank().then(render).catch(render);
+    window.loadForQids(nbIds).then(render).catch(render);
   } else {
     render();
   }

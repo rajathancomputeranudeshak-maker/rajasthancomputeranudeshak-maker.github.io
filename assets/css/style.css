@@ -320,3 +320,38 @@ table.analysis th,table.analysis td{font-size:calc(15px*var(--fs))}
 .kruti-hint{border:1px dashed var(--border);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:14.5px;line-height:1.7}
 table.heatmap td.hm{text-align:center;font-weight:700;min-width:52px}
 table.heatmap td.hm-0{color:var(--muted);font-weight:400}
+
+/* ===== Blueprint Update 3: mobile 360px audit fixes ===== */
+.qtext,.opt,.sol .expl,.nb-entry .expl,.pattern li{overflow-wrap:anywhere}
+.qfig{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fig-svg{max-width:100%}
+table.analysis{max-width:100%}
+img,svg{max-width:100%}
+@media(max-width:720px){
+  .pref-btn{min-height:40px;padding:8px 14px}
+  .chip{min-height:42px;padding:9px 16px}
+  select.sel,.search{min-height:46px;font-size:16px} /* iOS zoom rokne ke liye */
+  .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+  .btn.small{min-height:42px}
+  nav.main a{padding:10px 14px}
+  .pattern b{white-space:normal;text-align:right}
+  .attempt-head h1{min-width:0;flex:1 1 100%}
+  .attempt-head .timer{font-size:17px}
+  .qnav .btn{flex:1 1 42%}
+  .opt{min-height:52px}
+  .ready-parts{min-width:0}
+  .mission-check{min-width:0}
+  .coach-banner-txt{min-width:0}
+  .search{min-width:0}
+  .modal{padding:18px}
+  .score-hero{padding:18px 12px}
+  .syl-topic{flex-wrap:wrap}
+}
+@media(max-width:380px){
+  .wrap{padding:0 10px}
+  .hero-stats{gap:8px}
+  .stat-grid{gap:8px}
+  .palette{gap:5px}
+  .qcard{padding:14px 12px}
+  .btn-row .btn{flex:1 1 auto}
+}

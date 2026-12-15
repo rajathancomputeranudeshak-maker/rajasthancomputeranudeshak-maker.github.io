@@ -30,6 +30,34 @@
   var marked = questions.map(function () { return false; });
   var cur = 0, startedAt = null, timerInt = null, remain = test.minutes * 60, finished = false;
   var LETTERS = ['A', 'B', 'C', 'D'];
+  var qlang = (window.Prefs && window.Prefs.get().qlang === 'en') ? 'en' : 'hi';
+  function qView(q) {
+    if (qlang !== 'en') return { q: q.q, options: q.options, en: false, missing: false };
+    var en = window.enFor ? window.enFor(q) : null;
+    if (en) return { q: en.q, options: en.options, en: true, missing: false };
+    return { q: q.q, options: q.options, en: false, missing: true };
+  }
+  function langBtnHtml() {
+    var covered = questions.filter(function (q) { return window.hasEnglish && window.hasEnglish(q); }).length;
+    return '<button type="button" class="btn ghost small" id="qlang-btn">' +
+      (qlang === 'en' ? 'हिंदी में देखें' : 'English में देखें') + '</button>' +
+      '<span class="sub" style="font-size:13px">English उपलब्ध: ' + covered + '/' + questions.length +
+      ' प्रश्न (PYQ + करेंट अफेयर्स); बाकी हिंदी में दिखेंगे</span>';
+  }
+  function bindLangBtn(rerender) {
+    var b = document.getElementById('qlang-btn');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var next = qlang === 'en' ? 'hi' : 'en';
+      var apply = function () {
+        qlang = next;
+        if (window.Prefs) window.Prefs.set({ qlang: qlang });
+        rerender();
+      };
+      if (next === 'en' && window.loadEnglish) window.loadEnglish().then(apply).catch(apply);
+      else apply();
+    });
+  }
 
   function negText() {
     return test.negative > 0
@@ -55,6 +83,7 @@
       (best ? '<li><span>आपका सर्वश्रेष्ठ स्कोर</span><b>' + best.score + '/' + best.maxScore + ' (' + best.percent + '%)</b></li>' : '') +
       '</ul>' +
       '<p>निर्देश: हर प्रश्न के 4 विकल्प हैं। प्रश्न पैलेट से किसी भी प्रश्न पर जा सकते हैं, संदेह वाले प्रश्न को “Review के लिए चिह्नित” कर सकते हैं। समय समाप्त होते ही टेस्ट अपने आप जमा हो जाएगा। अंत में हर प्रश्न का सही उत्तर और हिंदी व्याख्या मिलेगी।</p>' +
+      '<div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div>' +
       '<div class="btn-row"><button class="btn saffron" id="start-btn" type="button">टेस्ट शुरू करें</button>' +
       '<a class="btn ghost" href="tests.html">वापस टेस्ट सूची</a></div>' +
       (past.length ? '<h3 style="margin-top:24px">पिछले प्रयास</h3><table class="analysis"><tr><th>तारीख़</th><th>स्कोर</th><th>सटीकता</th></tr>' +
@@ -63,13 +92,21 @@
         }).join('') + '</table>' : '') +
       '</div>';
     document.getElementById('start-btn').addEventListener('click', start);
+    bindLangBtn(showIntro);
   }
 
+  function start2() {
+    var row = app.querySelector('.btn-row');
+    if (row) row.innerHTML = langBtnHtml();
+    bindLangBtn(function () { start2(); });
+    renderQ(); renderPalette();
+  }
   function start() {
     startedAt = Date.now();
     document.getElementById('attempt-head').hidden = false;
     document.getElementById('attempt-title').textContent = test.title;
     app.innerHTML =
+      '<div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div>' +
       '<div class="attempt-grid"><div id="q-area"></div>' +
       '<aside class="palette-card"><b>प्रश्न पैलेट</b><div class="palette" id="palette"></div>' +
       '<div class="legend">' +
@@ -79,6 +116,7 @@
       '<p id="pal-summary" style="font-size:14px;color:var(--muted)"></p>' +
       '<button class="btn saffron" id="submit-side" type="button" style="width:100%">टेस्ट जमा करें</button></aside></div>';
     document.getElementById('submit-side').addEventListener('click', askSubmit);
+    bindLangBtn(function () { start2(); });
     renderQ(); renderPalette(); tick();
     timerInt = setInterval(tick, 1000);
     window.scrollTo(0, 0);
@@ -94,12 +132,13 @@
 
   function renderQ() {
     var q = questions[cur];
+    var v = qView(q);
     document.getElementById('q-area').innerHTML =
       '<div class="qcard"><div class="qnum">प्रश्न ' + (cur + 1) + ' / ' + questions.length +
       ' • ' + window.esc(window.subjectLabel(q.subject)) +
       (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
-      '<p class="qtext">' + window.esc(q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
-      '<div class="opts">' + q.options.map(function (o, i) {
+      '<p class="qtext">' + window.esc(v.q) + '</p>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
+      '<div class="opts">' + v.options.map(function (o, i) {
         return '<button type="button" class="opt' + (answers[cur] === i ? ' sel' : '') + '" data-i="' + i + '">' +
           '<span class="letter">' + LETTERS[i] + '</span><span>' + window.esc(o) + '</span></button>';
       }).join('') + '</div>' +
@@ -213,13 +252,14 @@
         '<td><div class="bar"><i style="width:' + pct + '%"></i></div></td><td>' + pct + '%</td></tr>';
     }).join('');
 
-    var solutions = questions.map(function (q, i) {
+    function solutionsHtml() { return questions.map(function (q, i) {
       var verdict = answers[i] === -1 ? '<span class="verdict skip">छोड़ा गया</span>'
         : answers[i] === q.answer ? '<span class="verdict ok">सही</span>' : '<span class="verdict no">गलत</span>';
+      var v = qView(q);
       return '<div class="sol"><div class="qnum">प्रश्न ' + (i + 1) + ' • ' + window.esc(window.subjectLabel(q.subject)) + ' ' + verdict +
         (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') + '</div>' +
-        '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
-        '<div class="opts">' + q.options.map(function (o, oi) {
+        '<p class="qtext" style="font-size:16.5px">' + window.esc(v.q) + '</p>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
+        '<div class="opts">' + v.options.map(function (o, oi) {
           var cls = 'opt' + (oi === q.answer ? ' correct' : (oi === answers[i] ? ' wrong' : ''));
           return '<div class="' + cls + '"><span class="letter">' + LETTERS[oi] + '</span><span>' + window.esc(o) + '</span></div>';
         }).join('') + '</div>' +
@@ -227,7 +267,7 @@
         (q.source && q.source !== 'practice'
           ? '<button type="button" class="btn small bridge-btn" data-bridge="' + window.esc(q.id) + '">इसी concept पर 5 hard practice सवाल हल करो →</button>'
           : '') + '</div>';
-    }).join('');
+    }).join(''); }
 
 
     var negHtml = '';
@@ -278,25 +318,57 @@
       '<a class="btn ghost" href="progress.html#notebook">गलती रजिस्टर</a></div>' + negHtml +
       '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का टॉपिक टेस्ट दें।</p>' +
       '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>' +
-      '<h2 class="sec">सभी प्रश्नों के हल</h2>' + solutions;
-    Array.prototype.forEach.call(app.querySelectorAll('[data-bridge]'), function (b) {
-      b.addEventListener('click', function () {
-        var pyq = window.BANK_BY_ID[b.getAttribute('data-bridge')];
-        if (!pyq || !window.Coach) return;
-        var qs = window.Coach.bridgeQuestions(window.BANK, pyq, 5);
-        if (!qs.length) return;
-        window.launchCoachTest('bridge', 'PYQ Concept Drill — ' + window.subjectLabel(pyq.subject),
-          qs, 5, 0.3333, 'PYQ के concept पर 5 hard practice सवाल (ये PYQ नहीं, अभ्यास प्रश्न हैं)। नेगेटिव मार्किंग −1/3।');
+      '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div><div id="solutions-wrap">' + solutionsHtml() + '</div>';
+    function bindBridge() {
+      Array.prototype.forEach.call(app.querySelectorAll('[data-bridge]'), function (b) {
+        b.addEventListener('click', function () {
+          var pyq = window.BANK_BY_ID[b.getAttribute('data-bridge')];
+          if (!pyq || !window.Coach) return;
+          b.disabled = true; b.textContent = 'लोड हो रहा है…';
+          window.loadBank().then(function () {
+            var qs = window.Coach.bridgeQuestions(window.BANK, pyq, 5);
+            if (!qs.length) { b.disabled = false; return; }
+            window.launchCoachTest('bridge', 'PYQ Concept Drill — ' + window.subjectLabel(pyq.subject),
+              qs, 5, 0.3333, 'PYQ के concept पर 5 hard practice सवाल (ये PYQ नहीं, अभ्यास प्रश्न हैं)। नेगेटिव मार्किंग −1/3।');
+          }).catch(function () { b.disabled = false; });
+        });
       });
-    });
+    }
+    bindBridge();
+    function solLangToggle() {
+      var wrap = document.getElementById('solutions-wrap');
+      var row = wrap ? wrap.previousElementSibling : null;
+      if (row) row.innerHTML = langBtnHtml();
+      if (wrap) wrap.innerHTML = solutionsHtml();
+      bindBridge();
+      bindLangBtn(solLangToggle);
+    }
+    bindLangBtn(solLangToggle);
     window.scrollTo(0, 0);
   }
 
   showIntro();
   }
-  if (window.bankLoaded && !window.bankLoaded()) {
+  function neededQids() {
+    var id = new URLSearchParams(location.search).get('id') || '';
+    if (id.indexOf('coach-') === 0) {
+      try { var t = JSON.parse(sessionStorage.getItem('ssca_dynamic_test') || 'null'); return t ? t.qids : null; }
+      catch (e) { return null; }
+    }
+    if (id === 'wrong-retry') return window.Store.wrongIds().slice(0, 50);
+    var test = (window.TESTS || []).filter(function (x) { return x.id === id; })[0];
+    return test ? test.qids : null;
+  }
+  var qids = neededQids();
+  var missing = qids && qids.some(function (qid) { return !window.BANK_BY_ID[qid]; });
+  if (qids && missing && window.loadForQids) {
     app.innerHTML = '<div class="empty"><h2>प्रश्न लोड हो रहे हैं…</h2><p>धीमे नेटवर्क पर कुछ सेकंड लग सकते हैं। पहली बार के बाद टेस्ट offline भी चलेगा।</p></div>';
-    window.loadBank().then(init).catch(function () {
+    var boot = function () { init(); };
+    var prep = window.loadForQids(qids);
+    if (window.Prefs && window.Prefs.get().qlang === 'en' && window.loadEnglish) {
+      prep = prep.then(function () { return window.loadEnglish().catch(function () {}); });
+    }
+    prep.then(boot).catch(function () {
       app.innerHTML = '<div class="empty"><h2>प्रश्न लोड नहीं हुए</h2><p>इंटरनेट जाँचकर पेज फिर खोलें।</p></div>';
     });
   } else {
