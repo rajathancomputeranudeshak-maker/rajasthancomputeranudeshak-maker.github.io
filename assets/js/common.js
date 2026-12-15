@@ -172,7 +172,7 @@
   });
   function chunkForQid(id) {
     if (!id) return null;
-    if (/^(cet2024|pyq-fourth|ldc2026|jail2025|ras20|si20|schl20|reet2025|agri2026|lab2026|vanrakshak|fg2022|vanpal|fg2020|forest|van2026)-/.test(id)) return 'data/questions-library-pyq.js';
+    if (/^(cet2024|cet2022|college-lecturer|acf-2018|pyq-fourth|ldc2026|jail2025|ras20|si20|schl20|reet2025|agri2026|lab2026|vanrakshak|fg2022|vanpal|fg2020|forest|van2026)-/.test(id)) return 'data/questions-library-pyq.js';
     if (id.indexOf('pyq-') === 0) return 'data/pyq.js';
     if (id.indexOf('polp-') === 0) return 'data/questions-police.js';
     if (/^pol20/.test(id)) return 'data/questions-police-pyq.js';
