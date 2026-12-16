@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rajathancomputeranudeshak-maker.github.io/rajasthancomputeranudeshak-maker.github.io/sitemap.xml
+Sitemap: https://rajasthanpyq.dpdns.org/sitemap.xml
