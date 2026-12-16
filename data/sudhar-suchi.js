@@ -5,6 +5,12 @@ window.SUDHAR_SUCHI = [
  {
   "date": "2026-12-17",
   "category": "deleted-prashn-hataya",
+  "qid": "fg2022-130c-q026, fg2022-130c-q089, agrisup2018-q040, agrisup2018-q041, agrisup2018-q044, agrisup2018-q080, agrisup2018-q084",
+  "detail": "Official RSSB final key list se milan (Van Rakshak 130C, 130D, 132A, Agriculture Supervisor 2018): final key me deleted 7 prashn bank + paper/topic test se hataye. Baaki prashno ke jawab tathya se pusht mile — kuch prashno me bank ka option-kram official booklet se alag hai, isliye jawab ka akshar (letter) alag dikh sakta hai, sahi vikalp wahi hai; koi jawab nahi badla. Supervisor (Woman) 2024 A51 paper bank me hai hi nahi (bank me B62 aur X31 hain), isliye uski key kisi aur paper par lagu nahi ki. Bank ab 17,423 PYQ + 300 CA = 17,723."
+ },
+ {
+  "date": "2026-12-17",
+  "category": "deleted-prashn-hataya",
   "qid": "agri2021-q049, agri2021-q082, computor2024-q056, computor2024-q057, computor2024-q079",
   "detail": "Official RSSB final key list se milan (Van Rakshak 130A, Agriculture Supervisor 2021, Computor 2023): final key me deleted 5 prashn bank + paper/topic test se hataye. Baaki prashno ke jawab tathya se pusht mile — kuch prashno me bank ka option-kram official booklet se alag hai, isliye jawab ka akshar (letter) alag dikh sakta hai, sahi vikalp wahi hai. Bank ab 17,430 PYQ + 300 CA = 17,730."
  },
