@@ -90,7 +90,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=89';
+      s.src = ROOT + src + '?v=92';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -154,7 +154,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=89';
+      s.src = ROOT + 'data/questions-en.js?v=92';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -465,7 +465,7 @@
   };
   if (!window.SITE_COUNTS) {
     var sc = document.createElement('script');
-    sc.src = ROOT + 'data/site-counts.js?v=89';
+    sc.src = ROOT + 'data/site-counts.js?v=92';
     sc.onload = function () { window.fillCounts(); };
     document.head.appendChild(sc);
   }
@@ -500,10 +500,12 @@
       '<button type="button" class="pref-btn" id="pref-lang" title="UI language (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी' : 'English UI') + '</button>' +
       '<button type="button" class="pref-btn" id="pref-simple" title="Saral mode: kam bheed, sirf zaroori cheezein">' + (prefs.simple ? 'सभी फीचर' : 'सरल मोड') + '</button>' +
       '</div></div><nav class="main" aria-label="मुख्य नेविगेशन">' +
-      navLink('index.html', window.t('home')) +
+      navLink('index.html', 'आज की पढ़ाई') +
+      navLink('index.html#part-revision', 'Revision') +
       navLink('tests.html', window.t('tests')) +
       navLink('pyq.html', window.t('pyq')) +
-      navLink('notes.html', '80/20 नोट्स') + navLink('gk-hub.html', 'GK Hub (सामान्य ज्ञान)') +
+      navLink('notes.html', '80/20 नोट्स') + navLink('gk-hub.html', 'GK Hub') +
+      navLink('current-affairs.html', 'करेंट अफेयर्स') +
       navLink('coach.html', window.t('coach')) +
       '</nav></div>';
     document.getElementById('pref-theme').addEventListener('click', function () {
@@ -538,6 +540,8 @@
       '<li><a href="pyq.html">PYQ पेपर</a></li>' +
       '<li><a href="analysis.html">PYQ Analysis</a></li>' +
       '<li><a href="gk-hub.html">GK Special Hub</a></li>' +
+      '<li><a href="current-affairs.html">करेंट अफेयर्स</a></li>' +
+      '<li><a href="revision.html">1-Page Revision</a></li>' +
       '<li><a href="notes.html">80/20 नोट्स</a></li>' +
       '<li><a href="syllabus.html">सिलेबस</a></li>' +
       '<li><a href="progress.html">मेरी प्रगति</a></li>' +
@@ -553,16 +557,19 @@
   fixRootLinks(header);
   fixRootLinks(footer);
   window.fillCounts();
+  function myExamHref(){try{var e=JSON.parse(localStorage.getItem('ssca_my_exam_v1'));
+    if(['suchna','anudeshak','police','patwar','vdo'].indexOf(e)!==-1)return 'vacancy.html?exam='+e;}catch(x){}
+    return 'index.html';}
   /* Mobile bottom nav — wahi 5 mukhya raste, angutha-pahunch me */
   if (page === 'test.html' && document.body) document.body.classList.add('test-mode');
   if (document.body && page !== 'test.html') {
     var bn = document.createElement('nav');
     bn.className = 'bottom-nav'; bn.setAttribute('aria-label', 'मुख्य नेविगेशन (मोबाइल)');
     bn.innerHTML =
-      navLink('index.html', '🏠<span>होम</span>') +
-      navLink('tests.html', '📝<span>टेस्ट</span>') +
-      navLink('pyq.html', '📄<span>PYQ</span>') +
-      navLink('notes.html', '📚<span>नोट्स</span>') +
+      navLink('index.html', '🏠<span>आज</span>') +
+      navLink(myExamHref(), '📝<span>मेरी भर्ती</span>') +
+      navLink('revision.html', '📄<span>Revision</span>') +
+      navLink('current-affairs.html', '📰<span>CA</span>') +
       navLink('coach.html', '🎯<span>कोच</span>');
     document.body.appendChild(bn);
     document.body.classList.add('has-bottom-nav');
@@ -570,7 +577,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=91').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=92').catch(function () {});
     });
   }
 })();

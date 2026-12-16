@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  /* Kunji-sthiti ka imaandar hisaab ek jagah (card par badge ka shor nahi) */
   var ksEl = document.getElementById('key-summary');
   if (ksEl && window.KEY_STATUS_SUMMARY) {
     var k = window.KEY_STATUS_SUMMARY;
@@ -7,22 +8,65 @@
       ' PYQ पेपरों में से <b>' + k.final + '</b> का अंतिम कुंजी से मिलान हो चुका है, <b>' + k.primary +
       '</b> प्राथमिक/मॉडल कुंजी पर हैं और <b>' + k.pending + '</b> का कुंजी-मिलान अभी बाकी है' +
       (k.cross ? ' (<b>' + k.cross + '</b> आधिकारिक कुंजी से cross-check)' : '') +
-      '। हर पेपर कार्ड पर उसका badge लगा है — मिलान बाकी वाले पेपर को अंतिम-कुंजी वाला न समझें।</div>';
+      '। मिलान का काम जारी है — 100% का झूठा दावा नहीं।</div>';
   }
-  var pyqTests = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam !== 'police' && t.exam !== 'patwar' && t.exam !== 'vdo' && t.exam !== 'library'; });
-  var policePyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'police'; });
-  var policeEl = document.getElementById('pyq-police');
-  if (policeEl && policePyq.length) policeEl.innerHTML = policePyq.map(window.testCard).join('');
-  var libraryPyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'library'; });
-  var libraryEl = document.getElementById('pyq-library');
-  if (libraryEl && libraryPyq.length) libraryEl.innerHTML = libraryPyq.map(window.testCard).join('');
-  var patwarPyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'patwar'; });
-  var patwarEl = document.getElementById('pyq-patwar');
-  if (patwarEl && patwarPyq.length) patwarEl.innerHTML = patwarPyq.map(window.testCard).join('');
-  if (pyqTests.length) {
-    document.getElementById('pyq-tests').innerHTML =
-      '<h2 class="sec">PYQ ऑनलाइन टेस्ट</h2><p class="sub">सत्यापित पिछले प्रश्नों पर आधारित टेस्ट — हर प्रश्न पर परीक्षा और वर्ष लिखा है।</p>' +
-      '<div class="test-grid">' + pyqTests.map(window.testCard).join('') + '</div>';
+  var all = (window.TESTS || []).filter(function (t) { return t.type === 'pyq'; });
+  function yearOf(t) { var m = (t.title + ' ' + t.id).match(/20\d\d/); return m ? m[0] : ''; }
+  var exams = [], years = [];
+  all.forEach(function (t) {
+    if (exams.indexOf(t.exam) === -1) exams.push(t.exam);
+    var y = yearOf(t); if (y && years.indexOf(y) === -1) years.push(y);
+  });
+  years.sort().reverse();
+  var PER = 12, pageNo = 1;
+  var browser = document.getElementById('pyq-browser');
+  if (browser) {
+    browser.innerHTML =
+      '<div class="panel pyq-filter">' +
+      '<input type="search" class="sel" id="pyq-q" placeholder="पेपर खोजो — जैसे: CET, पुलिस 2025, RAS" aria-label="PYQ पेपर खोजो"> ' +
+      '<select class="sel" id="pyq-exam" aria-label="भर्ती चुनो"><option value="">सभी भर्तियाँ (' + all.length + ' पेपर)</option>' +
+      exams.map(function (e) {
+        var n = all.filter(function (t) { return t.exam === e; }).length;
+        return '<option value="' + e + '">' + window.esc((window.EXAM_LABEL || {})[e] || e) + ' (' + n + ')</option>';
+      }).join('') + '</select> ' +
+      '<select class="sel" id="pyq-year" aria-label="वर्ष चुनो"><option value="">सभी वर्ष</option>' +
+      years.map(function (y) { return '<option value="' + y + '">' + y + '</option>'; }).join('') +
+      '</select></div><p class="sub" id="pyq-count"></p>' +
+      '<div class="test-grid" id="pyq-grid"></div>' +
+      '<div class="btn-row" id="pyq-pages" style="justify-content:center;margin-top:14px"></div>';
+    var qEl = document.getElementById('pyq-q'), eEl = document.getElementById('pyq-exam'),
+        yEl = document.getElementById('pyq-year');
+    function filtered() {
+      var q = qEl.value.trim().toLowerCase();
+      return all.filter(function (t) {
+        if (eEl.value && t.exam !== eEl.value) return false;
+        if (yEl.value && yearOf(t) !== yEl.value) return false;
+        if (q && (t.title + ' ' + t.id + ' ' + ((window.EXAM_LABEL || {})[t.exam] || '')).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+    }
+    function render() {
+      var list = filtered();
+      var pages = Math.max(1, Math.ceil(list.length / PER));
+      if (pageNo > pages) pageNo = pages;
+      var slice = list.slice((pageNo - 1) * PER, pageNo * PER);
+      document.getElementById('pyq-count').textContent =
+        list.length + ' पेपर मिले • पेज ' + pageNo + '/' + pages;
+      document.getElementById('pyq-grid').innerHTML = slice.length
+        ? slice.map(window.testCard).join('')
+        : '<div class="empty">कोई पेपर नहीं मिला — खोज बदलकर देखो।</div>';
+      document.getElementById('pyq-pages').innerHTML =
+        '<button class="btn ghost small" type="button" id="pyq-prev"' + (pageNo <= 1 ? ' disabled' : '') + '>← पिछला</button>' +
+        '<button class="btn ghost small" type="button" id="pyq-next"' + (pageNo >= pages ? ' disabled' : '') + '>अगला →</button>';
+      var pv = document.getElementById('pyq-prev'), nx = document.getElementById('pyq-next');
+      if (pv) pv.onclick = function () { pageNo--; render(); };
+      if (nx) nx.onclick = function () { pageNo++; render(); };
+    }
+    [qEl, eEl, yEl].forEach(function (el) {
+      el.addEventListener('input', function () { pageNo = 1; render(); });
+      el.addEventListener('change', function () { pageNo = 1; render(); });
+    });
+    render();
   }
   function card(p) {
     return '<article class="tcard"><div class="tags"><span class="tag pyq">PYQ ' + window.esc(p.year) + '</span>' +
@@ -35,14 +79,9 @@
       '<a class="btn" href="' + window.esc(p.url) + '" target="_blank" rel="noopener noreferrer">पेपर खोलें / डाउनलोड करें ↗</a></article>';
   }
   var links = window.PYQ_LINKS || [];
-  document.getElementById('pyq-suchna').innerHTML =
-    links.filter(function (p) { return p.exam === 'suchna'; }).map(card).join('') ||
+  var sEl = document.getElementById('pyq-suchna'), aEl = document.getElementById('pyq-anudeshak');
+  if (sEl) sEl.innerHTML = links.filter(function (p) { return p.exam === 'suchna'; }).map(card).join('') ||
     '<div class="empty">लिंक शीघ्र जोड़े जाएँगे।</div>';
-  document.getElementById('pyq-anudeshak').innerHTML =
-    links.filter(function (p) { return p.exam === 'anudeshak'; }).map(card).join('') ||
+  if (aEl) aEl.innerHTML = links.filter(function (p) { return p.exam === 'anudeshak'; }).map(card).join('') ||
     '<div class="empty">लिंक शीघ्र जोड़े जाएँगे।</div>';
 })();
-
-  var vdoPyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'vdo'; });
-  var vdoEl = document.getElementById('pyq-vdo');
-  if (vdoEl && vdoPyq.length) vdoEl.innerHTML = vdoPyq.map(window.testCard).join('');

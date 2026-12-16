@@ -533,6 +533,19 @@
     if (i < 0 || i >= questions.length) return;
     cur = i; renderQ(); renderPalette(); saveAttempt();
   }
+
+  /* Prashn ka Sach: kis paper se aaya + us topic ke kitne PYQ paanch bhartiyon me aaye */
+  function prashnSach(q){
+    if(!q.source||q.source==='practice')return '';
+    var rep='';
+    if(window.PYQ_REPEAT&&window.PYQ_REPEAT.subtopics&&q.subtopic){
+      for(var i=0;i<window.PYQ_REPEAT.subtopics.length;i++){
+        var e=window.PYQ_REPEAT.subtopics[i];
+        if(e.subject===q.subject&&e.subtopic===q.subtopic){rep=' • यह topic पाँचों भर्तियों में '+e.total+' बार पूछा गया';break;}
+      }
+    }
+    return '<div class="prashn-sach">📌 प्रश्न का सच: '+window.esc(q.source)+rep+'</div>';
+  }
   function renderQ() {
     var q = questions[cur];
     var v = qView(q, cur);
@@ -543,7 +556,7 @@
       (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') +
       (q.caMonth ? ' • <span class="tag topic">CA: ' + window.esc(q.caMonth) + '</span>' : '') +
       (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
-      '<div class="qtext">' + richText(v.q) + '</div>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
+      prashnSach(q) + '<div class="qtext">' + richText(v.q) + '</div>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
       '<div class="opts">' + v.options.map(function (o, di) {
         var oi = optionPerms[cur][di];
         return '<button type="button" class="opt' + (answers[cur] === oi ? ' sel' : '') + '" data-i="' + oi + '">' +
@@ -773,7 +786,7 @@
           ? '<div class="opt e-opt sel"><span class="letter">E</span><span>प्रयास नहीं किया (E) — आपने यही चुना था, कटौती नहीं</span></div>'
           : '') +
         '</div>' +
-        '<div class="expl"><b>व्याख्या:</b> ' + richText(q.explanation) + '</div>' +
+        prashnSach(q) + '<div class="expl"><b>व्याख्या:</b> ' + richText(q.explanation) + '</div>' +
         ((test.coachKind === 'trap' || (window.AppF && window.AppF.isTrap(q) && answers[i] !== -1 && answers[i] !== q.answer))
           ? '<div class="trap-note">🪤 <b>जाल कहाँ था:</b> ' + window.esc(window.AppF.trapNote(q, answers[i])) + '</div>' : '') +
         (window.AppF ? window.AppF.reportBtn(q.id) : '') +

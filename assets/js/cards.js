@@ -28,7 +28,7 @@
     return '<article class="tcard">' +
       '<div class="tags"><span class="tag ' + t.type + '">' + (TYPE_LABEL[t.type] || t.type || '') + '</span>' +
       '<span class="tag plain">' + ((t.subject === 'current' && examCtx && EXAM_LABEL[examCtx]) ? EXAM_LABEL[examCtx] : (EXAM_LABEL[t.exam] || t.exam || '')) + (t.subject ? ' • ' + window.esc(window.subjectLabel(t.subject)) : '') + '</span>' +
-      keyBadge(t) + '</div>' +
+      '</div>' +
       '<h3>' + window.esc(t.title) + '</h3>' +
       '<div class="meta"><span><b>' + t.qids.length + '</b> प्रश्न</span>' +
       '<span><b>' + ((t.marks > 0 && !(t.perQ > 0 && t.marks < t.perQ * t.qids.length - Math.max(0.51, t.perQ * t.qids.length * 0.01))) ? t.marks : Math.round((t.perQ || 1) * t.qids.length * 100) / 100) + '</b> अंक</span>' +
