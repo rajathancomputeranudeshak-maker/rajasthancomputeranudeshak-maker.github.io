@@ -11,6 +11,7 @@
 ## क्या है
 
 - **PYQ Library Batch B (cache v32)**: RSSB general 7 paper / 808 PYQ (CET Grad+Sr 2024, Fourth Class x2 provisional-key label, LDC 2026 P1+P2, Jail Prahari) — CA छोड़कर, duplicate हटाकर, 5 locked भर्ती से अलग Library section; bank 33,915, PYQ 4,670
+- **PYQ Library Batch I (cache v41)**: 7 paper / 830 naye PYQ (RAS Pre 2016 + 2013 re-exam 2015, CET Sr Sec 2022 134B, CET Graduation 2024 A11+A17, REET Mains 2022 Level-1 + Level-2 Social Science) — CA/figure/deleted chhodkar, official final key cross-check, 1 duplicate hataya; Library kul 52 paper / 5,125 PYQ, bank 38,232, kul PYQ 8,987
 - **PYQ Library Batch C (cache v33)**: RPSC common 9 paper / 723 PYQ (RAS Pre 2023+2024, SI 2021+2016 Paper-I/II, School Lecturer Paper-I 2022/2024/2025) — CA छोड़कर, 11 duplicate हटाकर, official final key cross-check (School Lecturer 2022 key caveat), 5 locked भर्ती से अलग Library; bank 34,638, PYQ 5,393
 - **PYQ Library Batch D (cache v34)**: RAS Pre 2021+2018 (200) + SI 2021 14–15 Sep Paper-I/II (323 kept, 26 duplicate हटाकर) — CA छोड़कर, official final key cross-check; Fourth Class final-key deleted 3 प्रश्न हटाए (provisional label बरकरार, final answer-change diff बाकी); Animal Attendant + School Lecturer Group-B/C/D verifiable text न मिलने से 0, invent नहीं; bank 35,158, PYQ 5,913
 

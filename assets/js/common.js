@@ -172,7 +172,7 @@
   });
   function chunkForQid(id) {
     if (!id) return null;
-    if (/^(cet2024|cet2022|jracc2023|eoro2025|college-lecturer|acf-2018|pyq-fourth|ldc2026|jail2025|ras20|si20|schl20|reet2025|agri2026|lab2026|vanrakshak|fg2022|vanpal|fg2020|forest|van2026)-/.test(id)) return 'data/questions-library-pyq.js';
+    if (/^(cet2024|cet2022|jracc2023|eoro2025|college-lecturer|acf-2018|pyq-fourth|ldc2026|jail2025|ras20|si20|schl20|reet2025|reet2022|cet2024grad2|cet2022sr|agri2026|lab2026|vanrakshak|fg2022|vanpal|fg2020|forest|van2026)-/.test(id)) return 'data/questions-library-pyq.js';
     if (id.indexOf('pyq-') === 0) return 'data/pyq.js';
     if (id.indexOf('polp-') === 0) return 'data/questions-police.js';
     if (/^pol20/.test(id)) return 'data/questions-police-pyq.js';
@@ -209,7 +209,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = src + '?v=40';
+      s.src = src + '?v=41';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -261,7 +261,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'data/questions-en.js?v=40';
+      s.src = 'data/questions-en.js?v=41';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -528,7 +528,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=40').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=41').catch(function () {});
     });
   }
 })();
