@@ -90,7 +90,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=79';
+      s.src = ROOT + src + '?v=80';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -139,8 +139,8 @@
   window.subjectCount = function (s) {
     /* Rajasthan GK card = GK Special hub pool (tag-based, alag subject nahi);
        CA card = 300 month-wise CA prashn (472 me PYQ current bhi hai). */
-    if (s === 'rajasthan-gk') return (window.GK_HUB && window.GK_HUB.rajasthan && window.GK_HUB.rajasthan.pool) || 8097;
-    if (s === 'india-gk') return (window.GK_HUB && window.GK_HUB.india && window.GK_HUB.india.pool) || 533;
+    if (s === 'rajasthan-gk') return (window.GK_HUB && window.GK_HUB.rajasthan && window.GK_HUB.rajasthan.pool) || 7721;
+    if (s === 'india-gk') return (window.GK_HUB && window.GK_HUB.india && window.GK_HUB.india.pool) || 532;
     if (s === 'current') return 300;
     if (window.bankLoaded()) return window.BANK.filter(function (q) { return q.subject === s; }).length;
     return (window.BANK_INDEX && window.BANK_INDEX.bySubject[s]) || 0;
@@ -154,7 +154,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=79';
+      s.src = ROOT + 'data/questions-en.js?v=80';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -542,7 +542,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=79').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=80').catch(function () {});
     });
   }
 })();

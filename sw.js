@@ -1,18 +1,18 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v79';
+var CACHE = 'ssca-test-series-v80';
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
   'tests.html', 'test.html', 'pyq.html', 'analysis.html',
   'syllabus.html', 'progress.html', 'gk-hub.html', 'notes.html',
-  '404.html', 'assets/css/style.css?v=79', 'assets/icons/icon-maskable.svg', 'assets/icons/icon.svg',
-  'assets/js/analysis.js?v=79', 'assets/js/app-features.js?v=79', 'assets/js/app-features2.js?v=79', 'assets/js/attempt.js?v=79',
-  'assets/js/cards.js?v=79', 'assets/js/coach-core.js?v=79', 'assets/js/coach.js?v=79', 'assets/js/common.js?v=79',
-  'assets/js/figure.js?v=79', 'assets/js/gk-hub.js?v=79', 'assets/js/home.js?v=79', 'assets/js/notes8020.js?v=79', 'assets/js/book-bhugol.js?v=79',
-  'assets/js/progress.js?v=79', 'assets/js/pyq.js?v=79', 'assets/js/syllabus.js?v=79', 'assets/js/tests.js?v=79',
-  'assets/js/vacancy.js?v=79', 'data/bank-index.js?v=79', 'data/gk-hub-data.js?v=79', 'data/master-pack.js?v=79',
-  'data/notes-india.js?v=79', 'data/notes.js?v=79', 'data/pyq-links.js?v=79', 'data/pyq-repeat.js?v=79',
-  'data/sudhar-suchi.js?v=79', 'data/taaza-aankade.js?v=79', 'data/tests.js?v=79', 'data/vacancy.js?v=79',
+  '404.html', 'assets/css/style.css?v=80', 'assets/icons/icon-maskable.svg', 'assets/icons/icon.svg',
+  'assets/js/analysis.js?v=80', 'assets/js/app-features.js?v=80', 'assets/js/app-features2.js?v=80', 'assets/js/attempt.js?v=80',
+  'assets/js/cards.js?v=80', 'assets/js/coach-core.js?v=80', 'assets/js/coach.js?v=80', 'assets/js/common.js?v=80',
+  'assets/js/figure.js?v=80', 'assets/js/gk-hub.js?v=80', 'assets/js/home.js?v=80', 'assets/js/notes8020.js?v=80', 'assets/js/book-bhugol.js?v=80',
+  'assets/js/progress.js?v=80', 'assets/js/pyq.js?v=80', 'assets/js/syllabus.js?v=80', 'assets/js/tests.js?v=80',
+  'assets/js/vacancy.js?v=80', 'data/bank-index.js?v=80', 'data/gk-hub-data.js?v=80', 'data/master-pack.js?v=80',
+  'data/notes-india.js?v=80', 'data/notes.js?v=80', 'data/pyq-links.js?v=80', 'data/pyq-repeat.js?v=80',
+  'data/sudhar-suchi.js?v=80', 'data/taaza-aankade.js?v=80', 'data/tests.js?v=80', 'data/vacancy.js?v=80',
   'favicon.svg', 'manifest.webmanifest'
   /* Question-bank chunks precache nahi (slow network par fast install);
      loadBank() par runtime-cache ho jaate hain, phir test offline chalte hain. */
