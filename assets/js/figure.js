@@ -1,4 +1,4 @@
-/* Figure rendering for PYQ/practice questions.
+/* Figure rendering for PYQ questions.
    q.figure = {type:'bar'|'pie'|'table'|'matrix'|'venn'|'flowchart'|'shapes', ...}
    All values are escaped — figure data is our own verified data, never raw HTML. */
 (function () {

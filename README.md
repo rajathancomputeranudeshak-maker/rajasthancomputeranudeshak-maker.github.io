@@ -10,6 +10,9 @@
 
 ## क्या है
 
+> **वर्तमान स्थिति (cache v76, स्थानीय — push बाकी): बैंक 17,755 = 17,455 असली PYQ + 300 करेंट अफेयर्स; AI से बनाए practice/अभ्यास प्रश्न हटा दिए गए हैं। टेस्ट 1,134 (857 टॉपिक + 77 फुल मॉक + 200 PYQ; GK Special Hub के 60 mock/drill अलग)। नीचे cache-वार पुरानी entries ऐतिहासिक हैं — उनमें दिए bank/test आँकड़े (जैसे 46,700 / 43,559 / 14,314) उस समय के हैं, वर्तमान संख्या नहीं।**
+
+
 - **PYQ Library Batch K (cache v45)**: 8 paper / 796 naye PYQ (CET Sr Sec 2022 134E/134F 11-02-2023, REET Mains 2022 L2 Urdu/Punjabi/Sindhi common sections, CET Grad 2024 B23, CET Sr Sec 2024 R15/T19) — CA/figure/deleted/passage chhodkar, 1 internal duplicate hataya; chunk-3 size ke kaaran naya `questions-library-pyq-4.js` (640KB); Library kul 69 paper / 6,780 PYQ, bank 39,887, kul PYQ 10,642. Caveat: 134E/F official final-key PDF direct verify baaki (final-key transcription cross-check), Sindhi official PDF direct verify baaki, REET bhasha section Q66-135 shamil nahi
 - **PYQ Library split (cache v43)**: `data/questions-library-pyq.js` (5.2 MB, push 413) ko 3 chunks me baanta — `questions-library-pyq.js` + `-2.js` + `-3.js` (concat pattern, prefix-wise chunk map); counts same: Library 61 paper / 5,984 PYQ, bank 39,091, kul PYQ 9,846
 - **PYQ Library Batch B (cache v32)**: RSSB general 7 paper / 808 PYQ (CET Grad+Sr 2024, Fourth Class x2 provisional-key label, LDC 2026 P1+P2, Jail Prahari) — CA छोड़कर, duplicate हटाकर, 5 locked भर्ती से अलग Library section; bank 33,915, PYQ 4,670
@@ -22,16 +25,16 @@
 - **PYQ Library Batch F (cache v36)**: REET Mains 2025 Level-1 General ZZ8 101 + Level-2 Social Science 67VX 130 + Van Rakshak 130C 82 + 130D 81 = 394 PYQ (396 transcribed, 2 duplicate hataye), CA/deleted/figure chhodkar, official final key cross-check; Lab Paper-II/Geography, Van Rakshak 132A/132B, Agriculture Supervisor purane aur Stenographer verifiable final-key text na milne se 0, invent nahi; bank 35,995, PYQ 6,750, Library 31 paper
 - **PYQ Library Batch G (cache v37)**: REET Mains Hindi DHD68 79 + English PQR 130 + Sanskrit L1 93 + L2 97 + RPSC College Lecturer 2020 GS 53 + ACF 2018 GK 71 + CET Grad 2022 131A 134 + 131B 127 + CET Sr 2024 S17 132 = 916 PYQ (919 transcribed, 3 duplicate hataye), CA/deleted/figure chhodkar, official final key cross-check; EO/RO 2025, College 2023/2016 verifiable final-key text na milne se 0, invent nahi; bank 36,911, PYQ 7,666, Library 40 paper
 - **PYQ Library Batch H (cache v38)**: CET Grad 2022 131C 127 + 131D 127 + Jail Prahari Shift-2 AX11 83 + Junior Accountant 2023 Paper-I 107 + EO/RO Re-Exam 2025 47 = 491 PYQ (498 transcribed, 7 duplicate hataye), CA/deleted/figure chhodkar; CET/Jail official final key cross-check, Jr Accountant/EO-RO final-key PDF text direct na milne se factually verified + caveat label; LDC 2018, Tax Assistant 2018, Jr Accountant Paper-II verifiable final-key text na milne se 0, invent nahi; Jail Shift-1 pattern sudhara (4 ank/prashn, negative 1); bank 37,402, PYQ 8,157, Library 45 paper
-- **848 टेस्ट**: 709 टॉपिक टेस्ट (618 + GK Hub 91; 8 महीना-वार करेंट अफेयर्स May–Dec 2026 + 2 Non-Verbal सहित) + 100 फुल मॉक टेस्ट (77 + GK Hub 23; 3 Combined Paper I+II + 5 CA Mixed Mock सहित) + 39 PYQ टेस्ट
+- **1,134 टेस्ट**: 857 टॉपिक टेस्ट + 77 फुल मॉक टेस्ट + 200 PYQ टेस्ट (PYQ Library 149 पेपर सहित); GK Special Hub पर 60 mock/drill अलग से हैं
 - **Vacancy Lock (cache v28)**: पाँच भर्तियाँ अलग-अलग lock — `vacancy.html?exam=police|patwar|vdo|suchna|anudeshak` पर हर भर्ती का सिलेबस (खंड/विषय-वार), टेस्ट, मॉक, PYQ, नोट्स, विश्लेषण एक जगह। जो विषय भर्ती में नहीं, उसके प्रश्न उसके टेस्ट/मॉक/Coach में नहीं; common विषय साझा, basic-computer/language स्तर भर्ती-विशेष। CA महीना-वार अलग + 5 mixed mock, हर CA प्रश्न पर महीना chip।
-- **31,380 प्रश्नों का बैंक** (28,945 अभ्यास + 2,435 असली PYQ; करेंट अफेयर्स 300 — राजस्थान 185, भारत 115, विश्व 0): राजस्थान GK (इतिहास, भूगोल, कला-संस्कृति, राजनीति, अर्थव्यवस्था), सामान्य विज्ञान, तर्कशक्ति, गणित/DI, और RPSC/RSSB स्तर के कंप्यूटर प्रश्न — हर प्रश्न के साथ हिंदी व्याख्या
+- **17,755 प्रश्नों का बैंक** (17,455 असली PYQ + 300 करेंट अफेयर्स — राजस्थान 185, भारत 115, विश्व 0; AI practice प्रश्न हटा दिए गए): राजस्थान GK (इतिहास, भूगोल, कला-संस्कृति, राजनीति, अर्थव्यवस्था), सामान्य विज्ञान, तर्कशक्ति, गणित/DI, और RPSC/RSSB स्तर के कंप्यूटर प्रश्न — हर प्रश्न के साथ हिंदी व्याख्या
 - **PYQ ऑनलाइन टेस्ट**: कंप्यूटर अनुदेशक 2026 Paper I (88/100) + Paper II (100/100), 2022 Paper I (46/100 सत्यापित) + Paper II (96, हटाए गए प्रश्न छोड़कर), सूचना सहायक 2023 (127/150) — हर प्रश्न शब्दशः असली पेपर से, जवाब अंतिम उत्तर कुंजी से मिलाया हुआ, हिंदी व्याख्या सहित। AI/अभ्यास प्रश्न PYQ में कभी नहीं मिलाए जाते
 - **Analysis पेज (पाँचों भर्तियाँ)**: पुलिस, पटवार, VDO, सूचना सहायक, अनुदेशक — हर भर्ती का विषय-वार PYQ weightage, paper-wise trend (heatmap/table) — आँकड़े असली PYQ डेटा से गिने जाते हैं, जहाँ पेपर कम वहाँ ईमानदार नोट
 - **चयन कोच (Selection Coach)** (`coach.html`): 50 प्रश्न डायग्नोस्टिक टेस्ट, Exam Readiness Score (पारदर्शी सूत्र, कोई फेक रैंक नहीं), रोज़ का Adaptive मिशन, Personal Adaptive टेस्ट, Galti Backlog रिवीजन (48 घंटे, फिर 3 और 7 दिन), विषय हीटमैप, 180 दिन का प्लान, भारी विषयों के टॉपिक नोट्स और हिंदी/English टाइपिंग अभ्यास (20 WPM लक्ष्य)
 - परीक्षा जैसा टेस्ट इंटरफ़ेस: टाइमर, प्रश्न पैलेट, Review चिह्न, नेगेटिव मार्किंग, विषय-वार विश्लेषण, पूरे हल
 - मेरी प्रगति: प्रयास इतिहास, औसत स्कोर, कमज़ोर विषय, गलत प्रश्न नोटबुक (localStorage, बिना लॉगिन)
-- **Blueprint Update 1**: Dark/Light mode + font-size control, English UI toggle (प्रश्न हिंदी में), Smart Negative Marking Analyzer (तुक्कों से कटे अंक), Auto Error Notebook (गलती रजिस्टर + print), PYQ-to-Practice Bridge (हर PYQ पर 5 hard practice), 15-मिनट Daily Rapid Revision Sprint, टाइपिंग में Backspace-Off + Net/Gross WPM (हिंदी Unicode/Mangal; Kruti Dev अभी नहीं), 20 विषयों के नोट्स, मोबाइल CSS pass, हल्के पेज (tests/pyq/analysis/404 पर पूरा बैंक लोड नहीं होता)
-- **Blueprint Update 3 (cache v16)**: Per-question English toggle टेस्ट/हल में — 514 PYQ (512 का stored text pehle se English, 2 Hindi PYQ ka anuvaad) + 300 करेंट अफेयर्स ka English anuvaad (`data/questions-en.js`, lazy load); practice bank ka English abhi nahi hai aur UI imaandari se label karta hai. Speed: bank chunks parallel load + ek test ke liye sirf uske qids wale chunks (`loadForQids`), pura bank sirf coach/bridge par. Mobile 360px audit fixes (tap target, overflow, iOS zoom). Backup import validation messages + dated filename.
+- **Blueprint Update 1**: Dark/Light mode + font-size control, English UI toggle (प्रश्न हिंदी में), Smart Negative Marking Analyzer (तुक्कों से कटे अंक), Auto Error Notebook (गलती रजिस्टर + print), PYQ Concept Drill (हर PYQ पर उसी concept के 5 और असली PYQ), 15-मिनट Daily Rapid Revision Sprint, टाइपिंग में Backspace-Off + Net/Gross WPM (हिंदी Unicode/Mangal; Kruti Dev अभी नहीं), 20 विषयों के नोट्स, मोबाइल CSS pass, हल्के पेज (tests/pyq/analysis/404 पर पूरा बैंक लोड नहीं होता)
+- **Blueprint Update 3 (cache v16)**: Per-question English toggle टेस्ट/हल में — 514 PYQ (512 का stored text pehle se English, 2 Hindi PYQ ka anuvaad) + 300 करेंट अफेयर्स ka English anuvaad (`data/questions-en.js`, lazy load); AI practice bank hata diya gaya hai; English file me ab sirf 2 Hindi PYQ + 300 CA ke anuvaad (kul 302 entry) hain. Speed: bank chunks parallel load + ek test ke liye sirf uske qids wale chunks (`loadForQids`), pura bank sirf coach/bridge par. Mobile 360px audit fixes (tap target, overflow, iOS zoom). Backup import validation messages + dated filename.
 - **App Features Wave 1 (cache v23)**: 80/20 Master Pack (repeat-score से top 3,000 प्रश्न, 60 सेट × 50, 3-round tracking, `data/master-pack.js`), Pattern Drill (कथन/सुमेलित/कथन-कारण/असत्य/code/संख्यात्मक), रोज़ Trap Drill (10 hard, "जाल कहाँ था"), Score Blueprint (भार × सटीकता = अनुमानित अंक, लक्ष्य gap, negative leak), Galti Backlog 48-घंटे नियम, Concept Micro-Sheets (टॉपिक टेस्ट से पहले), रोज़ 20 तथ्य (असली PYQ), 3-Round Mode (पक्के → 50-50 → E), Printable OMR (100/150/160/200), Flashcards (याद/भूल → revision कतार), गलत-प्रश्न report (local + export), दिन का सारांश + कल का plan, PYQ पर कुंजी-प्रकार chip (अंतिम/प्रारंभिक/मॉडल) और पुराना-तथ्य चेतावनी
 - PWA/offline समर्थन, मोबाइल-फर्स्ट हिंदी इंटरफ़ेस
 
@@ -47,6 +50,8 @@ analysis.html     पाँचों भर्तियों का विष�
 syllabus.html     पाँचों भर्तियों का सिलेबस + पैटर्न
 progress.html     मेरी प्रगति + गलत प्रश्न नोटबुक
 coach.html        चयन कोच — डायग्नोस्टिक, मिशन, Adaptive टेस्ट, रिवीजन, नोट्स, टाइपिंग
+gk-hub.html       GK Special Hub — राजस्थान GK + भारत GK mock/drill
+notes.html        80/20 नोट्स
 data/             प्रश्न बैंक, टेस्ट कैटलॉग, PYQ लिंक
 assets/           CSS + JS
 ```
@@ -55,10 +60,10 @@ assets/           CSS + JS
 
 ## सामग्री नियम
 
-- अभ्यास प्रश्न मूल (original) और सिलेबस-आधारित हैं; PYQ केवल वही हैं जिनका स्रोत स्पष्ट लिखा है।
+- बैंक में केवल असली PYQ (17,455) + करेंट अफेयर्स (300) = 17,755 प्रश्न हैं; AI से बनाए अभ्यास/practice प्रश्न हटा दिए गए हैं। PYQ केवल वही हैं जिनका स्रोत स्पष्ट लिखा है।
 - करेंट अफेयर्स अलग file `data/questions-current.js` में हैं (मई–दिसंबर 2026, 300 प्रश्न: राजस्थान 185, भारत 115, **विश्व 0**), हर प्रश्न पर `caMonth`/`caRegion` tag। PYQ evidence (514 PYQ mein CA-type 26, Rajasthan 25, India 1, World 0) ke hisaab se focus: Rajasthan yojana/flagship, budget, arthik samiksha, current sarkari data, e-governance + India yojana/budget/data.
 - **CA Expiry System (weekly update)**: 8 माह से पुराने `caMonth` वाले प्रश्न हटाओ, नए माह के verified प्रश्न जोड़ो — **World kabhi nahi**, Rajasthan > India, schemes/budget/arthik-samiksha focus; mock/CA tests rebalance करो, `data/bank-index.js` update करो, cache version बढ़ाओ।
-- **Wave 6 Easy Foundation**: 2,200 naye easy sawal; saare 523 topic tests + 45 mocks ab 20–25% easy / 30–40% moderate / 30–40% hard range mein hain (PYQ untouched).
+- **Wave 6 Easy Foundation (ऐतिहासिक, practice-काल)**: उस समय 2,200 नए easy सवाल जुड़े थे और उस समय के 523 topic tests + 45 mocks 20–25% easy / 30–40% moderate / 30–40% hard range में थे। Practice हटने के बाद वर्तमान test/bank संख्या ऊपर "वर्तमान स्थिति" में है।
 - **Paper-level नियम**: हर mock 20–25% easy / 30–40% moderate / 30–40% hard (100Q: 22/39/39; 150Q: 34/58/58)। PYQ tests untouched।
 - परीक्षा पैटर्न पिछली अधिसूचनाओं पर आधारित है; अंतिम जानकारी के लिए RSSB की आधिकारिक अधिसूचना देखें।
 

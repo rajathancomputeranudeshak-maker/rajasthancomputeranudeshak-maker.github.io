@@ -268,7 +268,7 @@
     return pool.length ? pool : bank.filter(function (q) { return q.subject === subject && usableQ(q); });
   }
 
-  /* Diagnostic: 50 practice questions sampled by PYQ weightage */
+  /* Diagnostic: 50 PYQ questions sampled by PYQ weightage */
   function diagnosticQuestions(bank, track, n, seedStr) {
     n = n || 50;
     var weights = subjectWeights(bank, track);
@@ -629,7 +629,7 @@
     }).sort(function (a, b) { return b.score - a.score || b.count - a.count; })
       .slice(0, limit || 8);
   }
-  /* Upvishay drill: usi subtopic ke practice prashn, unseen pehle,
+  /* Upvishay drill: usi subtopic ke PYQ prashn, unseen pehle,
      difficulty formula (lagbhag 25/35/40), pool chhota ho to usi subject se bharo. */
   function subtopicDrillQuestions(bank, subject, subtopic, n, seen, seedStr) {
     n = n || 20;
@@ -654,7 +654,7 @@
     return shuffled(out, (seedStr || subtopic) + ':order');
   }
 
-  /* --- PYQ-to-Practice Bridge: 5 hard practice Qs on same concept (pure) --- */
+  /* --- PYQ Concept Drill: 5 aur asal PYQ same concept par (pure) --- */
   function bridgeQuestions(bank, pyq, n, seedStr) {
     n = n || 5;
     var practice = (bank || []).filter(function (q) { return usableQ(q) && q.id !== pyq.id; });

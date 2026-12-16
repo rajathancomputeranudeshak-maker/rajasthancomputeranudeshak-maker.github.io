@@ -37,7 +37,7 @@
           : kind.indexOf('pattern-') === 0
           ? 'Pattern Drill: एक ही pattern के 20 प्रश्न — pattern पहचानने की गति बढ़ाएँ।'
           : kind === 'subtopic-drill'
-          ? 'कमज़ोर उपविषय Drill: आपकी गलतियों वाले उपविषय के 20 practice प्रश्न (नए प्रश्न पहले, difficulty formula के साथ)।'
+          ? 'कमज़ोर उपविषय Drill: आपकी गलतियों वाले उपविषय के 20 PYQ प्रश्न (नए प्रश्न पहले, difficulty formula के साथ)।'
           : kind === 'trap'
           ? 'Trap Drill: 10 hard जाल वाले प्रश्न। हल में "जाल कहाँ था" ज़रूर पढ़ें।'
           : kind === 'revision'
@@ -201,7 +201,7 @@
   /* Kamzor upvishay drill: asal galtiyon/E/queue se subtopic ranking */
   html += '<h2 class="sec" id="weak-subtopic">कमज़ोर उपविषय Drill — गलतियों से सीधा इलाज</h2>' +
     '<p class="sub">विषय तो सब बताते हैं, असली कमज़ोरी <b>उपविषय</b> में होती है। यह आपकी गलतियों, E चिह्नित और रिवीजन कतार के प्रश्नों को ' +
-    'उपविषय के हिसाब से गिनकर सबसे कमज़ोर उपविषय निकालता है — फिर उसी उपविषय के 20 नए practice प्रश्नों की drill देता है।</p>' +
+    'उपविषय के हिसाब से गिनकर सबसे कमज़ोर उपविषय निकालता है — फिर उसी उपविषय के 20 नए PYQ प्रश्नों की drill देता है।</p>' +
     '<div class="panel"><button class="btn saffron" type="button" id="weak-sub-btn">मेरे कमज़ोर उपविषय देखें</button>' +
     '<div id="weak-sub-area" style="margin-top:12px"></div></div>';
 

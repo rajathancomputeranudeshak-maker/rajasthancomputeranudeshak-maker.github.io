@@ -49,7 +49,7 @@
   }
   var omrMode = omrDefault(), introOmr = null;
   var roundMode = false, introRound = null, curRound = 1;
-  /* Shuffle (practice) / asal order (PYQ), Strict Mock, IA 2023 scoring mode */
+  /* Shuffle (topic/mock) / asal order (PYQ paper), Strict Mock, IA 2023 scoring mode */
   var baseQuestions = questions.slice();
   var optionPerms = questions.map(function () { return [0, 1, 2, 3]; });
   var isPyqTest = test.type === 'pyq';
