@@ -437,3 +437,8 @@ img,svg{max-width:100%}
 /* Strict Mock pause: prashn bilkul chhupe, overlay apardarshi */
 .pause-bg.strict{background:rgba(8,18,34,.97)}
 body.strict-paused #q-area,body.strict-paused .palette-card{visibility:hidden}
+
+/* Saral mode (UI bheed kam): extra CTA banner chhupao, nav chhota */
+body.simple-mode #sprint-cta, body.simple-mode #drill-cta, body.simple-mode #master-cta { display:none !important; }
+body.simple-mode nav.main a[href*="analysis"], body.simple-mode nav.main a[href*="gk-hub"] { display:none; }
+.test-grid .test-card, .cat-grid .cat-card { content-visibility:auto; contain-intrinsic-size:auto 180px; }
