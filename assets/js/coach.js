@@ -375,11 +375,14 @@
     var firstNote = track === 'patwar' ? 'hindi' : track === 'vdo' ? 'panchayat' : 'law';
     noteSubjects.sort(function (a, b) { return (b === firstNote) - (a === firstNote); });
   }
+  if (window.NOTES && window.NOTES.makkhan) {
+    noteSubjects = ['makkhan'].concat(noteSubjects.filter(function (s) { return s !== 'makkhan'; }));
+  }
   var currentNote = noteSubjects[0];
   function renderNotes() {
     document.getElementById('note-chips').innerHTML = noteSubjects.map(function (s) {
       return '<button type="button" class="chip' + (s === currentNote ? ' on' : '') + '" data-note-chip="' + s + '">' +
-        window.esc(window.subjectLabel(s)) + '</button>';
+        window.esc(s === 'makkhan' ? 'मक्खन चेकलिस्ट' : window.subjectLabel(s)) + '</button>';
     }).join('');
     var note = window.NOTES[currentNote];
     var pyqSet = (window.TESTS || []).filter(function (t) { return t.id.indexOf('pyq-topic-' + currentNote) === 0; })[0];
@@ -389,7 +392,7 @@
         return '<h4 class="note-h">' + window.esc(sec.h) + '</h4><ul class="note-points">' +
           sec.points.map(function (p) { return '<li>' + window.esc(p) + '</li>'; }).join('') + '</ul>';
       }).join('') +
-      '<div class="btn-row" style="margin-top:14px"><a class="btn" href="tests.html?subject=' + currentNote + '">इस विषय के टेस्ट दें</a>' +
+      '<div class="btn-row" style="margin-top:14px"><a class="btn" href="tests.html?subject=' + (currentNote === 'makkhan' ? 'geography' : currentNote) + '">' + (currentNote === 'makkhan' ? 'भूगोल टेस्ट से शुरुआत करें' : 'इस विषय के टेस्ट दें') + '</a>' +
       (pyqSet ? '<a class="btn ghost" href="test.html?id=' + encodeURIComponent(pyqSet.id) + '">PYQ सेट दें</a>' : '') + '</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-note-chip]'), function (b) {
       b.addEventListener('click', function () { currentNote = b.getAttribute('data-note-chip'); renderNotes(); });
