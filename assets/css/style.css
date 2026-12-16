@@ -492,3 +492,51 @@ body.test-mode main{padding-top:8px}
  .hero-search{min-width:100%}.hero-primary{width:100%}
  .test-grid{grid-template-columns:1fr}
 }
+
+/* ===== Complete UI redesign v91: ek primary rang, ek accent, mobile-first ===== */
+:root{--radius:16px;--shadow:0 3px 14px rgba(11,79,138,.09)}
+body{font-size:calc(16px*var(--fs))}
+header.site{position:sticky;top:0;z-index:55;box-shadow:0 2px 12px rgba(7,58,102,.25)}
+.header-in{padding:10px 0 4px}
+nav.main{padding-bottom:8px}
+.hero{padding:18px 0 30px}
+.hero h1{font-size:clamp(27px,5vw,42px);letter-spacing:-.3px}
+.free-badge{display:inline-block;background:var(--saffron);color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;margin:6px 0 4px}
+.hero-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.hstat{min-width:0;padding:12px 8px;border-radius:14px}
+.hstat b{font-size:clamp(19px,3vw,27px)}
+.hstat.free{background:#fff;color:var(--blue-dark)}
+.hstat.free span{opacity:.85;font-weight:700}
+.hero-break{grid-column:1/-1;margin:2px 0 0;font-size:14px;opacity:.92;font-weight:600}
+.exam-sec{margin-top:6px}
+.exam-grid{grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;margin:0 0 22px}
+.exam-card{border-top:4px solid var(--blue);padding:18px}
+.exam-card.alt{border-top-color:var(--blue)}
+.exam-meta{font-weight:800;color:var(--blue);font-size:14.5px;margin:2px 0 4px}
+.exam-card .btn-row .btn{flex:1 1 100%}
+.exam-card .btn-row .btn.ghost{flex:1 1 100%;padding:7px 14px;font-size:14px}
+.btn{border-radius:12px;min-height:46px}
+.panel,.tcard,.cat-card,.today-card{border-radius:var(--radius)}
+.encourage{font-weight:700;color:var(--teal);margin:0 0 8px}
+.filters{position:sticky;top:0;z-index:30}
+.opt{min-height:56px;border-radius:14px}
+.score-hero .big{font-size:52px}
+@media(max-width:720px){
+  .hero{padding:12px 0 24px}
+  .hero h1{font-size:27px}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .hstat{padding:10px 4px}
+  .hstat span{font-size:12.5px}
+  .exam-grid{grid-template-columns:1fr;gap:12px}
+  .exam-card{padding:16px}
+  .filters{top:0;padding:10px}
+  body{font-size:calc(15.5px*var(--fs))}
+}
+@media(max-width:380px){
+  .hero h1{font-size:24.5px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .hstat.free{grid-column:span 2}
+  .logo span span{display:none}
+  .pref-btn{padding:6px 7px;font-size:12.5px}
+  nav.main a{padding:8px 10px;font-size:14px}
+}

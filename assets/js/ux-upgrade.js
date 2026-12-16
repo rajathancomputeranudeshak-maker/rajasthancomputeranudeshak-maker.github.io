@@ -57,7 +57,8 @@ var doneCount=tasks.filter(function(t){return mission.tasks[t[0]];}).length;
 var last=attempts.slice(-10);
 var graph=last.length?'<svg viewBox="0 0 300 80" class="score-graph" role="img" aria-label="स्कोर ग्राफ">'+last.map(function(a,i){var x=15+i*(270/Math.max(1,last.length-1||1)),y=70-(Math.max(0,Math.min(100,a.percent||0))/100)*60;return '<circle cx="'+x+'" cy="'+y+'" r="4"><title>'+(a.percent||0)+'%</title></circle>';}).join('')+'<polyline fill="none" points="'+last.map(function(a,i){var x=15+i*(270/Math.max(1,last.length-1||1)),y=70-(Math.max(0,Math.min(100,a.percent||0))/100)*60;return x+','+y;}).join(' ')+'"/></svg><p class="sub">आख़िरी '+last.length+' टेस्ट का स्कोर %</p>'
 :'<p class="sub">पहला टेस्ट देते ही यहाँ स्कोर ग्राफ बनेगा।</p>';
-hub.innerHTML='<section class="panel daily-hub"><h2>🔥 '+streak+' दिन की streak • आज का मिशन '+doneCount+'/3</h2>'
+var encourage=attempts.length===0?'पहला कदम आज ही उठाओ — एक छोटा टेस्ट ही शुरुआत है।':streak>=3?'लगातार '+streak+' दिन! यही रफ़्तार Selection तक ले जाती है।':doneToday>0?'आज पढ़ाई हो चुकी है — मिशन पूरा करके दिन पक्का करो।':'कल की पढ़ाई को आज आगे बढ़ाओ, streak मत टूटने दो।';
+hub.innerHTML='<section class="panel daily-hub"><h2>🔥 '+streak+' दिन की streak • आज का मिशन '+doneCount+'/3</h2><p class="encourage">'+encourage+'</p>'
 +(doneCount<3?'<p class="sub">आज का मिशन बाकी है — 3 छोटे काम, एक बैठक में पूरे।</p>':'<p class="sub">आज का मिशन पूरा! कल फिर मिलते हैं।</p>')
 +'<ul class="mission-list">'+tasks.map(function(t){return '<li><label><input type="checkbox" data-task="'+t[0]+'"'+(mission.tasks[t[0]]?' checked':'')+'> '+t[1]+'</label> <a href="'+t[2]+'">खोलो →</a></li>';}).join('')+'</ul>'
 +graph

@@ -570,7 +570,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=89').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=91').catch(function () {});
     });
   }
 })();

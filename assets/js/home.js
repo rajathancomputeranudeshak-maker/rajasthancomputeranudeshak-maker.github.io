@@ -11,11 +11,11 @@
   var fmt = window.fmtNum || function (n) { return n; };
   document.getElementById('hero-stats').innerHTML =
     '<div class="hstat"><b>' + fmt(SC.testsTotal) + '</b><span>कुल टेस्ट</span></div>' +
-    '<div class="hstat"><b>' + fmt(SC.total) + '</b><span>प्रश्न बैंक (सिर्फ़ असली PYQ + CA)</span></div>' +
-    '<div class="hstat"><b>' + fmt(SC.byType.topic) + '</b><span>टॉपिक टेस्ट</span></div>' +
-    '<div class="hstat"><b>' + fmt(SC.byType.mock) + '</b><span>फुल मॉक टेस्ट</span></div>' +
-    '<div class="hstat"><b>' + fmt(SC.byType.pyq) + '</b><span>PYQ पेपर टेस्ट (असली पेपर)</span></div>';
-
+    '<div class="hstat"><b>' + fmt(SC.total) + '</b><span>प्रश्न (' + fmt(SC.pyqTotal) + ' असली PYQ + ' + fmt(SC.caTotal) + ' CA)</span></div>' +
+    '<div class="hstat"><b>5</b><span>भर्तियाँ</span></div>' +
+    '<div class="hstat free"><b>100% FREE</b><span>लॉगिन नहीं, पेमेंट नहीं</span></div>' +
+    '<div class="hstat"><b>0</b><span>AI-प्रश्न</span></div>' +
+    '<p class="hero-break">' + fmt(SC.byType.topic) + ' टॉपिक टेस्ट • ' + fmt(SC.byType.mock) + ' फुल मॉक • ' + fmt(SC.byType.pyq) + ' PYQ पेपर</p>';
   function cats(elId, groups) {
     var html = '';
     Object.keys(window.SUBJECTS).forEach(function (s) {
