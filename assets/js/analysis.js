@@ -157,7 +157,7 @@
     var groups = [
       { label: 'सूचना सहायक', papers: ['suchna2023'] },
       { label: 'कंप्यूटर अनुदेशक', papers: ['anu2022p1', 'anu2022p2', 'anu2026p1', 'anu2026p2'] },
-      { label: 'पुलिस कांस्टेबल', papers: ['pol2020s1', 'pol2020-7s1', 'pol2022s1', 'pol2022re', 'pol2025-13s2', 'pol2025-14s1', 'pol2025-14s2'] },
+      { label: 'पुलिस कांस्टेबल (19 पेपर)', papers: ['police2018-14jul-s1','police2018-14jul-s2','police2018-15jul-s1','police2018-15jul-s2','pol2020s1','pol2020-6s2','pol2020-7s1','pol2020-7s2','pol2020-8s1','pol2020-8s2','pol2022s1','pol2022-13s2','pol2022-14s1','pol2022-15s1','pol2022-15s2','pol2022re','pol2025-13s2','pol2025-14s1','pol2025-14s2'] },
       { label: 'पटवार', papers: ['pat2021a', 'pat2025s1', 'pat2025s2'] },
       { label: 'VDO', papers: ['vdop2021s1', 'vdop2021s3', 'vdom2021', 'vdo2025'] }
     ].map(function (g) {
@@ -216,8 +216,8 @@
   }
   function allExamsHtml() {
     return crossCheckHtml() + examSection('पुलिस कांस्टेबल — विषय-वार PYQ विश्लेषण',
-      '7 असली पेपर (2020, 2022, 2025)। Figure/defective प्रश्न छोड़े गए, इसलिए हर पेपर 150 से कुछ कम है।',
-      [paperCounts('pol2020s1', '2020 S1'), paperCounts('pol2020-7s1', '2020 7Nov'), paperCounts('pol2022s1', '2022'), paperCounts('pol2022re', '2022 Re'), paperCounts('pol2025-13s2', '2025 13Sep S2'), paperCounts('pol2025-14s1', '2025 14Sep S1'), paperCounts('pol2025-14s2', '2025 14Sep S2')], 'police') +
+      '19 असली पेपर (2018, 2020, 2022, 2025)। Figure/defective/CA प्रश्न छोड़े गए, इसलिए हर पेपर पूरे प्रश्नों से कुछ कम है।',
+      [paperCounts('police2018-14jul-s1','2018 14Jul S1'), paperCounts('police2018-14jul-s2','2018 14Jul S2'), paperCounts('police2018-15jul-s1','2018 15Jul S1'), paperCounts('police2018-15jul-s2','2018 15Jul S2'), paperCounts('pol2020s1','2020 6Nov S1'), paperCounts('pol2020-6s2','2020 6Nov S2'), paperCounts('pol2020-7s1','2020 7Nov S1'), paperCounts('pol2020-7s2','2020 7Nov S2'), paperCounts('pol2020-8s1','2020 8Nov S1'), paperCounts('pol2020-8s2','2020 8Nov S2'), paperCounts('pol2022s1','2022 13May S1'), paperCounts('pol2022-13s2','2022 13May S2'), paperCounts('pol2022-14s1','2022 14May S1'), paperCounts('pol2022-15s1','2022 15May S1'), paperCounts('pol2022-15s2','2022 15May S2'), paperCounts('pol2022re','2022 Re'), paperCounts('pol2025-13s2','2025 13Sep S2'), paperCounts('pol2025-14s1','2025 14Sep S1'), paperCounts('pol2025-14s2','2025 14Sep S2')], 'police') +
     examSection('पटवार — विषय-वार PYQ विश्लेषण',
       '3 असली पेपर (2021, 2025 की दो shift)। हटाए गए/figure प्रश्न छोड़े गए।',
       [paperCounts('pat2021a', '2021'), paperCounts('pat2025s1', '2025 Shift-1'), paperCounts('pat2025s2', '2025 Shift-2')], 'patwar') +
@@ -228,7 +228,7 @@
       'ईमानदार नोट: सिर्फ़ एक पेपर (2023, परीक्षा 21 Jan 2024) उपलब्ध है, इसलिए trend नहीं बन सकता — भार उसी एक पेपर का है।',
       [paperCounts('suchna2023', '2023')], 'suchna') +
     examSection('कंप्यूटर अनुदेशक — विषय-वार PYQ विश्लेषण (दोनों पेपर मिलाकर)',
-      '2022 व 2026 के Paper I + II। Paper-वार अलग तालिकाएँ नीचे भी हैं।',
+      'कंप्यूटर अनुदेशक के 4 पेपर (2022 व 2026, Paper I + II); सूचना सहायक का 1 पेपर ऊपर अलग है — दोनों मिलकर 5 पेपर। Paper-वार अलग तालिकाएँ नीचे भी हैं।',
       [paperCounts('anu2022p1', '2022 P-I'), paperCounts('anu2022p2', '2022 P-II'), paperCounts('anu2026p1', '2026 P-I'), paperCounts('anu2026p2', '2026 P-II')], 'anudeshak');
   }
 
@@ -264,7 +264,7 @@
     }).join('');
     return '<h2 class="sec">बार-बार आने वाले विषय (High-Yield)</h2>' +
       '<p class="sub">पाँचों भर्तियों के कुल <b>' + R.generatedFrom + ' असली PYQ</b> गिनकर बनाया गया — practice प्रश्न शामिल नहीं। ' +
-      'ईमानदार नोट: पुलिस के 7 पेपर (1,003 PYQ) सबसे ज़्यादा हैं, इसलिए कुल संख्या में पुलिस-भारी उपविषय ऊपर दिखेंगे; ' +
+      'ईमानदार scope नोट: यह ranking Batch A से पहले के 2,435 PYQ पर बनी है (पुलिस 7 पेपर / 1,003 PYQ समेत); पुलिस के नए 12 पेपर व PYQ Library इसमें शामिल नहीं हैं। पुलिस-भारी उपविषय ऊपर दिखेंगे; ' +
       'अपनी भर्ती के कॉलम पर ध्यान दें। उपविषय का नाम डेटा में जैसा दर्ज है वैसा ही गिना गया है — हिंदी/English नाम वाला एक ही उपविषय अलग-अलग गिना जा सकता है।</p>' +
       '<h3>Top 30 उपविषय — सबसे ज़्यादा बार आए</h3>' +
       '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>#</th><th>उपविषय</th><th>कुल बार</th>' +

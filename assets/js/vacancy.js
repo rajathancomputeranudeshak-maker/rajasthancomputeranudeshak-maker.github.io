@@ -42,7 +42,7 @@
   var PAPER_MAP = {
     suchna: [['suchna2023','2023']],
     anudeshak: [['anu2022p1','2022 P-I'],['anu2022p2','2022 P-II'],['anu2026p1','2026 P-I'],['anu2026p2','2026 P-II']],
-    police: [['pol2020s1','2020 S1'],['pol2020-7s1','2020 7Nov'],['pol2022s1','2022'],['pol2022re','2022 Re'],['pol2025-13s2','2025 13Sep S2'],['pol2025-14s1','2025 14Sep S1'],['pol2025-14s2','2025 14Sep S2']],
+    police: [['police2018-14jul-s1','2018 14Jul S1'],['police2018-14jul-s2','2018 14Jul S2'],['police2018-15jul-s1','2018 15Jul S1'],['police2018-15jul-s2','2018 15Jul S2'],['pol2020s1','2020 6Nov S1'],['pol2020-6s2','2020 6Nov S2'],['pol2020-7s1','2020 7Nov S1'],['pol2020-7s2','2020 7Nov S2'],['pol2020-8s1','2020 8Nov S1'],['pol2020-8s2','2020 8Nov S2'],['pol2022s1','2022 13May S1'],['pol2022-13s2','2022 13May S2'],['pol2022-14s1','2022 14May S1'],['pol2022-15s1','2022 15May S1'],['pol2022-15s2','2022 15May S2'],['pol2022re','2022 Re'],['pol2025-13s2','2025 13Sep S2'],['pol2025-14s1','2025 14Sep S1'],['pol2025-14s2','2025 14Sep S2']],
     patwar: [['pat2021a','2021'],['pat2025s1','2025 Shift-1'],['pat2025s2','2025 Shift-2']],
     vdo: [['vdop2021s1','Pre 2021 S1'],['vdop2021s3','Pre 2021 28Dec'],['vdom2021','Mains 2021'],['vdo2025','2025']]
   };
@@ -78,7 +78,7 @@
     '<h2 class="sec">' + window.esc(v.label) + ' — एक ही जगह सब कुछ</h2>' +
     '<p class="sub"><b>' + window.esc(v.pattern) + '</b><br>यह भर्ती lock है: यहाँ सिर्फ़ इसी के सिलेबस के विषय दिखेंगे। ' +
     'Common विषय (जैसे राजस्थान GK) के टेस्ट साझा हैं, लेकिन जो विषय इस भर्ती में नहीं है, उसके प्रश्न यहाँ के टेस्ट/मॉक/Coach में नहीं आएँगे।</p>' +
-    '<div class="btn-row"><a class="btn" href="tests.html?exam=' + exam + '">सभी टेस्ट (' + tests.length + ', CA 13 सहित)</a>' +
+    '<div class="btn-row"><a class="btn" href="tests.html?exam=' + exam + '">सभी टेस्ट (' + tests.length + ', CA 13 + GK Special सहित)</a>' +
     '<a class="btn ghost" href="#analysis">PYQ विश्लेषण</a>' +
     '<a class="btn ghost" href="syllabus.html#' + exam + '">सिलेबस</a>' +
     '<a class="btn ghost" href="coach.html#notes">नोट्स (Coach)</a></div>' +

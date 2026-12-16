@@ -119,6 +119,7 @@
     var pager = document.getElementById('pager');
     if (pager) {
       pager.hidden = pages <= 1;
+      if (pages <= 1) pager.innerHTML = ''; /* search se list chhoti ho to purana pager stale na rahe */
       if (pages > 1) {
         var from = (state.page - 1) * size + 1, to = Math.min(list.length, state.page * size);
         pager.innerHTML =
@@ -136,5 +137,7 @@
       }
     }
   }
+  var resizeT = null;
+  window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(render, 150); });
   render();
 })();

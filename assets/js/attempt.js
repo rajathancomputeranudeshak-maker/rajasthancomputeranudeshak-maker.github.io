@@ -142,7 +142,10 @@
     }
     if (!Array.isArray(sv.answers) || sv.answers.length !== baseQuestions.length) return null;
     var elapsed = Math.max(0, Math.floor(Number(sv.elapsedSec) || 0));
-    if (elapsed >= totalSec) return null;
+    /* Strict Mock: page band/reload ka samay bhi gina jayega — timer freeze loophole band */
+    if (sv.strictMode && sv.savedAt) elapsed += Math.max(0, Math.floor((Date.now() - Number(sv.savedAt)) / 1000));
+    if (elapsed >= totalSec && !sv.strictMode) return null;
+    if (elapsed > totalSec) elapsed = totalSec; /* strict: resume par timer turant samapt hoga */
     function boolArr(a) {
       return baseQuestions.map(function (_, i) { return !!(Array.isArray(a) && a[i]); });
     }
@@ -286,7 +289,8 @@
     if (!saved && readSaveMap()[test.id]) clearSaved(); /* qids badal gaye: purana save hatao */
     if (introOmr === null) introOmr = saved ? saved.omrMode : omrDefault();
     if (introRound === null) introRound = saved ? saved.roundMode : false;
-    if (introStrict === null) introStrict = saved ? saved.strictMode : test.type === 'mock';
+    if (saved && saved.strictMode) introStrict = true; /* strict attempt resume me strict band nahi hoga */
+    else if (introStrict === null) introStrict = saved ? saved.strictMode : test.type === 'mock';
     if (introIa === null) introIa = saved ? saved.iaMode : 'asal';
     if (isIA2023) introOmr = introIa === 'asal';
     var uu = window.testUniqueUnseen ? window.testUniqueUnseen(test)
@@ -325,7 +329,7 @@
           'Round 3: बचे सब पर E। OMR mode अपने आप चालू होगा।</small></span></label>'
         : '') +
       (test.type === 'mock'
-        ? '<label class="omr-toggle"><input type="checkbox" id="strict-toggle"' + (introStrict ? ' checked' : '') + '>' +
+        ? '<label class="omr-toggle"><input type="checkbox" id="strict-toggle"' + (introStrict ? ' checked' : '') + ((saved && saved.strictMode) ? ' disabled' : '') + '>' +
           '<span><b>Strict Mock Mode (असली परीक्षा जैसा)</b><br><small>Pause करने पर प्रश्न छिप जाएँगे और <b>timer नहीं रुकेगा</b> — break का समय भी गिना जाएगा। ' +
           'Concept Micro-Sheet भी बंद रहेगी। Full mock में यह default चालू है; चाहें तो बंद कर सकते हैं।</small></span></label>'
         : '') +
