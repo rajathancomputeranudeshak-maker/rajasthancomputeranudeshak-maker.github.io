@@ -78,7 +78,7 @@
     '<h2 class="sec">' + window.esc(v.label) + ' — एक ही जगह सब कुछ</h2>' +
     '<p class="sub"><b>' + window.esc(v.pattern) + '</b><br>यह भर्ती lock है: यहाँ सिर्फ़ इसी के सिलेबस के विषय दिखेंगे। ' +
     'Common विषय (जैसे राजस्थान GK) के टेस्ट साझा हैं, लेकिन जो विषय इस भर्ती में नहीं है, उसके प्रश्न यहाँ के टेस्ट/मॉक/Coach में नहीं आएँगे।</p>' +
-    '<div class="btn-row"><a class="btn" href="tests.html?exam=' + exam + '">सभी टेस्ट (' + tests.length + ', CA 13 + GK Special सहित)</a>' +
+    '<div class="btn-row"><a class="btn" href="tests.html?exam=' + exam + '">सभी टेस्ट (' + (tests.length + (window.GK_HUB_TESTS || []).length) + ', CA 13 + GK Special 60 सहित)</a>' +
     '<a class="btn ghost" href="#analysis">PYQ विश्लेषण</a>' +
     '<a class="btn ghost" href="syllabus.html#' + exam + '">सिलेबस</a>' +
     '<a class="btn ghost" href="coach.html#notes">नोट्स (Coach)</a></div>' +

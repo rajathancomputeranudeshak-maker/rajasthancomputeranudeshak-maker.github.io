@@ -8,7 +8,7 @@
   var KEYS = {
     examDate: 'ssca_exam_date_v1', offline: 'ssca_offline_packs_v1'
   };
-  var CACHE_VER = 'v76';
+  var CACHE_VER = 'v78';
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
@@ -259,7 +259,7 @@
     var DAY_HI = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
     html += '<h2 class="sec" id="mock-calendar">15. रोज़ का Full Mock — 14 दिन का Calendar</h2>' +
       '<p class="sub">रोज़ एक फुल मॉक (' + esc(ctx.trackLabel) + '), <b>रविवार को असली PYQ paper</b>। ' +
-      'मॉक difficulty formula (20–25% easy / 30–40% moderate / 30–40% hard) पर बने हैं, calendar में दोहराए नहीं जाते, और <b>जिस मॉक में सबसे ज़्यादा नए (न देखे) प्रश्न हैं वह पहले</b> आता है।</p>' +
+      'मॉक असली PYQ से भर्ती-पैटर्न पर बने हैं (कठिनाई असली पेपर जैसी है, हर मॉक में formula exact नहीं बैठता), calendar में दोहराए नहीं जाते, और <b>जिस मॉक में सबसे ज़्यादा नए (न देखे) प्रश्न हैं वह पहले</b> आता है।</p>' +
       '<div class="panel"><table class="analysis"><tr><th>तारीख़</th><th>दिन</th><th>आज का टेस्ट</th><th>स्थिति</th></tr>' +
       cal.map(function (r) {
         return '<tr' + (r.isToday ? ' style="background:rgba(255,153,51,.14);font-weight:700"' : '') + '><td>' +

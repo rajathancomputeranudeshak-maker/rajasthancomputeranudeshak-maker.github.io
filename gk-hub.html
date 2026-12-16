@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GK Special Hub — राजस्थान GK + भारत GK | Rajasthan GK / India GK Test Series</title>
-<meta name="description" content="राजस्थान GK Special और भारत GK Special hub: 50-प्रश्न mixed mock, उपविषय drill (दुर्ग, नदियाँ, त्योहार), जिला drill, पुलिस Part B / पटवार GS / VDO GK mock — सब difficulty formula पर।">
+<meta name="description" content="राजस्थान GK Special और भारत GK Special hub: 50-प्रश्न mixed mock — राजस्थान 40 mock, भारत 20 mock, सब असली PYQ से।">
 <link rel="canonical" href="https://rajasthanpyq.dpdns.org/gk-hub.html">
 <meta property="og:url" content="https://rajasthanpyq.dpdns.org/gk-hub.html">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
 <script>try{var _p=JSON.parse(localStorage.getItem('ssca_prefs_v1')||'{}');document.documentElement.setAttribute('data-theme',_p.theme==='dark'?'dark':'light');document.documentElement.style.setProperty('--fs',[0.92,1,1.14].indexOf(_p.font)!==-1?_p.font:1);}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=77">
+<link rel="stylesheet" href="assets/css/style.css?v=78">
 <style>
 .gk-hero{background:linear-gradient(135deg,var(--blue-dark),var(--blue) 60%,var(--teal));color:#fff;padding:8px 0 30px}
 .gk-hero h1{font-size:clamp(24px,4.5vw,36px);margin:10px 0 8px;line-height:1.3}
@@ -33,7 +33,7 @@
 <section class="gk-hero">
   <div class="wrap">
     <h1>GK Special Hub — राजस्थान GK + भारत GK</h1>
-    <p>दोनों GK एक जगह: <b>राजस्थान GK Special</b> (इतिहास, संस्कृति, भूगोल, राजनीति, अर्थव्यवस्था, जिला विशेष) और <b>भारत GK Special</b> (स्थायी भारत GK — इतिहास, भूगोल, राजनीति, पुरस्कार, खेल)। हर mock/drill difficulty formula पर है: 50 प्रश्न = 11 आसान / 19 मध्यम / 20 कठिन। यहाँ के सभी टेस्ट असली PYQ से बने हैं — AI practice प्रश्न हटा दिए गए हैं। करेंट अफेयर्स अपने अलग सेक्शन में है।</p>
+    <p>दोनों GK एक जगह: <b>राजस्थान GK Special</b> (इतिहास, संस्कृति, भूगोल, राजनीति, अर्थव्यवस्था, जिला विशेष) और <b>भारत GK Special</b> (स्थायी भारत GK — इतिहास, भूगोल, राजनीति, पुरस्कार, खेल)। राजस्थान के हर mock में 11 आसान / 19 मध्यम / 20 कठिन हैं; भारत GK pool छोटा है, इसलिए कुछ mock में कठिन प्रश्न कम हैं। यहाँ के सभी टेस्ट असली PYQ से बने हैं — AI practice प्रश्न हटा दिए गए हैं। करेंट अफेयर्स अपने अलग सेक्शन में है।</p>
     <div class="hero-stats" id="gk-stats"><span class="loading-note">लोड हो रहा है…</span></div>
   </div>
 </section>
@@ -50,60 +50,25 @@
     <div class="cat-grid" id="raj-subjects"></div>
 
     <h3 class="sec">50-प्रश्न Mixed Mock (सभी विषय)</h3>
-    <p class="sub">इतिहास 9 • संस्कृति 9 • भूगोल 10 • जिला 9 • अर्थव्यवस्था 7 • राजनीति 6 — हर mock के प्रश्न अलग (कोई दोहराव नहीं)।</p>
+    <p class="sub">40 mock × 50 प्रश्न — हर mock के प्रश्न अलग (कोई दोहराव नहीं), हर mock 11 आसान / 19 मध्यम / 20 कठिन।</p>
     <div class="test-grid" id="raj-mocks"></div>
-
-    <h3 class="sec">उपविषय Drill — दुर्ग, नदियाँ, त्योहार…</h3>
-    <p class="sub">उपविषय चुनें, 25-प्रश्न drill (6 आसान / 9 मध्यम / 10 कठिन) शुरू करें।</p>
-    <div class="gk-pick">
-      <select class="sel" id="sub-select" aria-label="उपविषय चुनें"></select>
-      <span class="gk-pool" id="sub-pool"></span>
-    </div>
-    <div class="test-grid" id="sub-drills"></div>
-
-    <h3 class="sec">जिला Drill — जिला चुनकर अभ्यास</h3>
-    <p class="sub">जिला टैग वाले प्रश्नों से drill (जयपुर, जोधपुर, उदयपुर… सभी जिले)। नए छोटे जिलों में प्रश्न कम हों तो drill की जगह पूल संख्या दिखेगी — वहाँ उपविषय drill से अभ्यास करें।</p>
-    <div class="gk-pick">
-      <select class="sel" id="dist-select" aria-label="जिला चुनें"></select>
-      <span class="gk-pool" id="dist-pool"></span>
-    </div>
-    <div class="test-grid" id="dist-drills"></div>
-    <div class="empty" id="dist-empty" hidden></div>
 
     <h2 class="sec" id="india-gk">भारत GK Special</h2>
     <p class="sub" id="ind-sub"></p>
     <div class="cat-grid" id="ind-cats"></div>
 
     <h3 class="sec">50-प्रश्न Mixed Mock (स्थायी भारत GK)</h3>
-    <p class="sub">इतिहास 10 • भूगोल 10 • राजनीति 8 • अर्थव्यवस्था 6 • विज्ञान 6 • पुरस्कार 4 • खेल 3 • पुस्तक 3 — कठिनाई 11/19/20।</p>
+    <p class="sub">20 mock × 50 प्रश्न — भारत GK pool 533 प्रश्न का है, इसलिए mock के बीच प्रश्न दोहराए जाते हैं; 15 mock में कठिनाई 11/19/20 है, बाकी 5 में कठिन प्रश्न कम हैं।</p>
     <div class="test-grid" id="ind-mocks"></div>
 
-    <h3 class="sec">भर्ती के हिसाब से Mock / Drill</h3>
-    <p class="sub">पुलिस Part B (45 प्रश्न) • पटवार GS खंड (38 प्रश्न) • VDO GK (25 प्रश्न) — करेंट अफेयर्स इनमें नहीं है, वह अलग CA टेस्ट में है।</p>
-    <div class="gk-pick">
-      <select class="sel" id="exam-select" aria-label="भर्ती चुनें">
-        <option value="police">पुलिस कांस्टेबल — Part B Mock (45 प्रश्न)</option>
-        <option value="patwar">पटवार — GS Mock (38 प्रश्न)</option>
-        <option value="vdo">VDO — GK Drill (25 प्रश्न)</option>
-      </select>
-    </div>
-    <div class="test-grid" id="exam-mocks"></div>
-
-    <h3 class="sec">श्रेणी Drill — इतिहास, भूगोल, पुरस्कार, खेल…</h3>
-    <div class="gk-pick">
-      <select class="sel" id="cat-select" aria-label="श्रेणी चुनें"></select>
-      <span class="gk-pool" id="cat-pool"></span>
-    </div>
-    <div class="test-grid" id="cat-drills"></div>
-
-    <div class="note">ईमानदार नोट: hub के सभी टेस्ट असली पिछले पेपर (PYQ) के प्रश्नों से बने हैं — AI से बनाए practice प्रश्न वेबसाइट से हटा दिए गए हैं। पूरे पेपर के लिए <a href="pyq.html">PYQ सेक्शन</a> देखें। करेंट अफेयर्स (राजस्थान + भारत) के लिए <a href="tests.html?subject=current">CA टेस्ट</a> देखें। सामान्य विज्ञान राजस्थान व भारत दोनों भर्तियों में आता है, इसलिए वह भारत GK hub की श्रेणी drill में रखा है।</div>
+    <div class="note">ईमानदार नोट: hub के सभी टेस्ट असली पिछले पेपर (PYQ) के प्रश्नों से बने हैं — AI से बनाए practice प्रश्न वेबसाइट से हटा दिए गए हैं। पूरे पेपर के लिए <a href="pyq.html">PYQ सेक्शन</a> देखें। करेंट अफेयर्स (राजस्थान + भारत) के लिए <a href="tests.html?subject=current">CA टेस्ट</a> देखें। सामान्य विज्ञान के टॉपिक टेस्ट विषय-पेज पर मिलेंगे।</div>
   </div>
 </main>
 <footer class="site" id="site-footer"></footer>
-<script defer src="data/tests.js?v=77"></script>
-<script defer src="data/gk-hub-data.js?v=77"></script>
-<script defer src="assets/js/common.js?v=77"></script>
-<script defer src="assets/js/cards.js?v=77"></script>
-<script defer src="assets/js/gk-hub.js?v=77"></script>
+<script defer src="data/tests.js?v=78"></script>
+<script defer src="data/gk-hub-data.js?v=78"></script>
+<script defer src="assets/js/common.js?v=78"></script>
+<script defer src="assets/js/cards.js?v=78"></script>
+<script defer src="assets/js/gk-hub.js?v=78"></script>
 </body>
 </html>
