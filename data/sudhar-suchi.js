@@ -338,4 +338,11 @@ window.SUDHAR_SUCHI = [
   "qid": "cet131a-animal-key-milan",
   "detail": "CET Graduation 2022 131A (134 prashn) aur Animal Attendant 2024 ke 6 phase A13/X12/C09/Y11/B14/Z10 (789 prashn) ka official RSSB final answer key list se milan: C09/Y11/Z10 poora letter-match, baaki me letter alag par sahi vikalp tathya/ganit se sahi (option-kram alag booklet set ka) — koi jawab nahi badla. Official deleted prashn (C09 Q29/30/60/113, Y11 Q88/91, Z10 Q2) bank me pehle se nahi the, isliye kuch hatana nahi pada. Saato paper ab antim kunji milan ✓."
  }
+ ,
+ {
+  "date": "2026-12-17",
+  "category": "jaanch",
+  "qid": "cet-jail-steno-jracct-key-milan",
+  "detail": "CET Graduation 2022 131B/131C/131D (127-127-127), Jail Prahari Shift-1/2 (77/83), Stenographer Y13/K21 (128/101) aur Junior Accountant Paper-I (107) — kul 977 prashno ka official RSSB final answer key list se milan. Jail Shift-2 poora letter-match (83/83); baaki me letter alag par sahi vikalp tathya/ganit se jaancha gaya (option-kram alag booklet set ka). Do asal galat jawab sudhare: jail2025-s1-q055 Churaman ki jagah Badan Singh, cet2022-131c-q075 NFSM me rice-wheat-pulses wala vikalp. Deleted prashn (Jail Shift-2 Q49) bank me pehle se nahi tha. Lab2016, Librarian Paper-I/II aur Junior Accountant Paper-II ke paper bank me nahi hain, isliye unki key kisi aur paper par lagu nahi ki gayi. Aatho paper ab antim kunji milan ✓."
+ }
 ];

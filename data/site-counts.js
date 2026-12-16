@@ -1,2 +1,2 @@
 /* AUTO-GENERATED — haath se mat badlo. node tools/generate-site-data.js chalao. */
-window.SITE_COUNTS = {"total":17723,"pyqTotal":17423,"caTotal":300,"testsTotal":688,"byType":{"pyq":180,"topic":469,"mock":39},"pyqByExam":{"anudeshak":4,"suchna":1,"police":19,"patwar":3,"vdo":4,"library":149},"keySummary":{"final":95,"primary":17,"cross":3,"pending":65,"papers":180},"generatedFrom":"tools/generate-site-data.js"};
+window.SITE_COUNTS = {"total":17723,"pyqTotal":17423,"caTotal":300,"testsTotal":688,"byType":{"pyq":180,"topic":469,"mock":39},"pyqByExam":{"anudeshak":4,"suchna":1,"police":19,"patwar":3,"vdo":4,"library":149},"keySummary":{"final":101,"primary":17,"cross":3,"pending":59,"papers":180},"generatedFrom":"tools/generate-site-data.js"};
