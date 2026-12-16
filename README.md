@@ -101,3 +101,5 @@ assets/           CSS + JS
 - CA Hub: 300 CA topic-wise (yojana/puraskar/sammelan/khel/budget/niyukti/anya) + 20Q drill formula mix.
 - Negative Marking Coach: result par 50-50 EV, breakeven %, tukka cost.
 - Offline Pack per exam: Cache Storage me core + exam chunks download, progress + MB status.
+
+- Cache v46 (Batch M): +6 PYQ Library paper, 498 PYQ (Sr Teacher 2024 GK-A, Protection Officer 2024, Computor 2021, Supervisor Woman 2026, Conductor 2025, Agri Supervisor 2024). Bank 40,649, PYQ 11,404, Library 77 paper. Kuch paper preliminary/provisional key label sahit.
