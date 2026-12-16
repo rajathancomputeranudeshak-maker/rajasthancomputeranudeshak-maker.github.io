@@ -8,7 +8,7 @@
   var KEYS = {
     examDate: 'ssca_exam_date_v1', offline: 'ssca_offline_packs_v1'
   };
-  var CACHE_VER = 'v68';
+  var CACHE_VER = 'v69';
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
