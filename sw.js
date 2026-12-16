@@ -1,11 +1,11 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v70';
+var CACHE = 'ssca-test-series-v71';
 var PRECACHE = [
   'data/sudhar-suchi.js',
   'data/gk-hub-data.js',
   'assets/js/gk-hub.js',
-  'gk-hub.html',
+  'gk-hub.html', 'notes.html', 'data/notes-india.js?v=71', 'assets/js/notes8020.js?v=71',
   './', 'index.html', 'vacancy.html', 'coach.html', 'tests.html', 'test.html', 'pyq.html', 'analysis.html', 'syllabus.html', 'progress.html', '404.html',
   'manifest.webmanifest', 'favicon.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg',
   'assets/css/style.css?v=65',

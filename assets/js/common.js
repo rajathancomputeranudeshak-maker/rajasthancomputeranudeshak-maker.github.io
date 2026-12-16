@@ -489,6 +489,7 @@
       navLink('coach.html', window.t('coach')) +
       navLink('tests.html', window.t('tests')) +
       navLink('gk-hub.html', 'GK Special') +
+      navLink('notes.html', '80/20 नोट्स') +
       navLink('vacancy.html?exam=police', 'पुलिस') +
       navLink('vacancy.html?exam=patwar', 'पटवार') +
       navLink('vacancy.html?exam=vdo', 'VDO') +
