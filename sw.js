@@ -1,6 +1,6 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v52';
+var CACHE = 'ssca-test-series-v53';
 var PRECACHE = [
   'data/sudhar-suchi.js',
   'data/gk-hub-data.js',

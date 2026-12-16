@@ -173,7 +173,8 @@
   });
   function chunkForQid(id) {
     if (!id) return null;
-    /* PYQ Library 5 chunks (v52 Batch O chunk-5) — prefix-wise, Batch O specific pehle */
+    /* PYQ Library 5 chunks (v53 Batch O chunk-5) — prefix-wise, Batch O specific pehle */
+    if (/^(sl2018a|sl2018c)-/.test(id) || (/^ldc2024p1-/.test(id) && +id.split('-q')[1] > 50) || (/^supw2024b62-/.test(id) && +id.split('-q')[1] > 40)) return 'data/questions-library-pyq-6.js';
     if (/^(cho2024|steno2024s1|computor2024|tpa2015|ra2016|geo2015|agri2021|fourth56hh|fourtha23z|fourthdb29|fourthjk1|deputy-jailor-2024|asst-prof-2023-gs3|hostel-2016|ldc2024p1|supw2024b62|srt2022c|srt2018a)-/.test(id)) return 'data/questions-library-pyq-5.js';
     if (/^(cet2022sr-134[ef]|reet2022-l2(urdu|punjabi|sindhi)|cet2024grad-b23|cet2024sr-(r15|t19|p12|v23)|sr-teacher-2024-gk[acd]|librarian-g3-2024-p1|protection-officer-2024-gs|computor2021-105|supervisor2026-4hj3|cond2025|agri2024)-/.test(id)) return 'data/questions-library-pyq-4.js';
     if (/^(cet2024|pyq-fourth|ldc2026|jail2025|ras2023|ras2024|si2021|si2016|schl2022|schl2024|schl2025|ras2021|ras2018|college-lecturer|acf-2018)-/.test(id)) return 'data/questions-library-pyq.js';
