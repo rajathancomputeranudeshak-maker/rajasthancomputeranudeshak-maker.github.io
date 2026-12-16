@@ -10,6 +10,7 @@
 
 ## क्या है
 
+- **PYQ Library Batch K (cache v44)**: 8 paper / 796 naye PYQ (CET Sr Sec 2022 134E/134F 11-02-2023, REET Mains 2022 L2 Urdu/Punjabi/Sindhi common sections, CET Grad 2024 B23, CET Sr Sec 2024 R15/T19) — CA/figure/deleted/passage chhodkar, 1 internal duplicate hataya; chunk-3 size ke kaaran naya `questions-library-pyq-4.js` (640KB); Library kul 69 paper / 6,780 PYQ, bank 39,887, kul PYQ 10,642. Caveat: 134E/F official final-key PDF direct verify baaki (final-key transcription cross-check), Sindhi official PDF direct verify baaki, REET bhasha section Q66-135 shamil nahi
 - **PYQ Library split (cache v43)**: `data/questions-library-pyq.js` (5.2 MB, push 413) ko 3 chunks me baanta — `questions-library-pyq.js` + `-2.js` + `-3.js` (concat pattern, prefix-wise chunk map); counts same: Library 61 paper / 5,984 PYQ, bank 39,091, kul PYQ 9,846
 - **PYQ Library Batch B (cache v32)**: RSSB general 7 paper / 808 PYQ (CET Grad+Sr 2024, Fourth Class x2 provisional-key label, LDC 2026 P1+P2, Jail Prahari) — CA छोड़कर, duplicate हटाकर, 5 locked भर्ती से अलग Library section; bank 33,915, PYQ 4,670
 - **PYQ Library Batch J (cache v42)**: 9 paper / 859 naye PYQ (CET Sr Sec 2022 134A/134C/134D, REET Mains 2022 L2 Science-Maths/Hindi/Sanskrit/English — provisional-key basis label sahit, RAS Pre 2013 Original+Dausa cancelled label sahit) — CA/figure/deleted chhodkar, duplicate 0; Library kul 61 paper / 5,984 PYQ, bank 39,091, kul PYQ 9,846
