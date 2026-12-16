@@ -325,5 +325,11 @@ window.SUDHAR_SUCHI = [
   "category": "jaanch",
   "qid": "police-49",
   "detail": "Police 13 Sep 2025 Shift-2 computer 49 anomaly ka karan: Telecommunication post paper (YAMUNA-1), GD se alag pattern. Tag sahi, label sudhara. Dusre subject ghuse: 30 law PYQ polity me the — law retag."
+ },
+ {
+  "date": "2026-12-17",
+  "category": "jaanch",
+  "qid": "conductor-jamadar-key-milan",
+  "detail": "Conductor 2024 (71 prashn) aur Jamadar Grade-II 2025 (91 prashn) ka official RSSB final answer key list se milan: Jamadar 91/91 letter-match, deleted Q21 bank me nahi tha. Conductor me 20 letter-match, 51 me letter alag par sahi vikalp tathya/ganit se sahi (option-kram alag booklet set ka) — koi jawab nahi badla, koi deleted bank me nahi. Dono paper ab antim kunji milan ✓."
  }
 ];
