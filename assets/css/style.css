@@ -575,3 +575,83 @@ details.coach-sec>summary h2.sec{margin:12px 0 4px}
 details.coach-sec>summary h2.sec::after{content:' ▾';color:var(--muted);font-size:.75em}
 details.coach-sec[open]>summary h2.sec::after{content:' ▴'}
 @media(max-width:720px){.header-in{flex-wrap:nowrap;gap:8px}.logo span span{display:none}.header-search{padding:7px 10px}}
+
+/* OMR Checker (CET) v94 */
+.omr-banner p{margin:6px 0 0}
+.omr-step{margin:16px 0}
+.omr-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.omr-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14.5px}
+.omr-form .search,.omr-form .sel{width:100%}
+.omr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.omr-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.omr-stat b{display:block;font-size:22px;color:var(--blue-dark)}
+.omr-stat span{font-size:13px;color:var(--muted)}
+.omr-counters{position:sticky;top:0;z-index:20;display:flex;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;box-shadow:var(--shadow)}
+.omr-warn{background:#fdf0ec;border:1px solid #f0c4b4;color:#7a2d17;border-radius:12px;padding:12px 14px;font-size:14.5px}
+[data-theme="dark"] .omr-warn{background:#3d1d1a;border-color:#6b352c;color:#f5c4b8}
+.omr-sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:14px 0}
+.omr-block{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.omr-block h3{margin:2px 0 8px;font-size:14px;color:var(--muted)}
+.omr-row{display:flex;align-items:center;gap:6px;padding:3px 0}
+.omr-qno{width:34px;text-align:right;font-weight:700;font-size:14px;color:var(--muted)}
+.omr-bubble{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer;padding:0}
+.omr-bubble:hover{border-color:var(--blue)}
+.omr-bubble.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.omr-bubble.is-e{border-style:dashed}
+.omr-bubble.is-e.sel{background:var(--amber);border-color:var(--amber)}
+.omr-actions{margin-top:14px}
+.omr-actions .btn{flex:1;min-width:180px;padding:13px 18px;font-size:16px}
+.omr-import-wrap{margin-top:14px}
+.omr-import-wrap summary{cursor:pointer;font-weight:700}
+.omr-import-wrap textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--card);color:var(--ink);margin:8px 0}
+.omr-report{margin:16px 0}
+.omr-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:3px solid var(--blue);padding-bottom:10px;margin-bottom:12px}
+.omr-card-head h2{margin:0;font-size:21px}
+.omr-card-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.omr-free{background:#e6f4ec;color:#0f6b3a;font-weight:800;border-radius:999px;padding:5px 14px;white-space:nowrap}
+[data-theme="dark"] .omr-free{background:#123626;color:#7fe0ab}
+.omr-meta{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:12px}
+.omr-meta th,.omr-meta td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.omr-meta th{background:var(--bg);width:18%}
+.omr-calm{background:#eef6ee;border:1px solid #bcdcc0;border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:14px}
+[data-theme="dark"] .omr-calm{background:#123626;border-color:#1f5c3a}
+.omr-score{text-align:center;padding:8px 0 2px}
+.omr-score-num{font-size:56px;font-weight:800;color:var(--blue-dark);line-height:1.1}
+.omr-score-num span{font-size:24px;color:var(--muted)}
+.omr-score-pct{color:var(--muted);font-weight:700}
+.omr-status{display:inline-block;margin-top:10px;padding:8px 18px;border-radius:999px;font-weight:800;font-size:15.5px}
+.omr-status.qualified{background:#e6f4ec;color:#0f6b3a}
+.omr-status.close{background:#fdf3e0;color:#8a5a05}
+.omr-status.not{background:#eef2f8;color:#41546f}
+[data-theme="dark"] .omr-status.qualified{background:#123626;color:#7fe0ab}
+[data-theme="dark"] .omr-status.close{background:#3d2c12;color:#f5c47a}
+[data-theme="dark"] .omr-status.not{background:#22344f;color:#b9c9dc}
+.omr-encourage{font-size:16px;text-align:center;max-width:640px;margin:14px auto}
+.omr-nokey{text-align:center;padding:6px 0}
+.omr-note,.omr-foot{color:var(--muted);font-size:13.5px}
+.omr-filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.omr-table-wrap{overflow-x:auto}
+.omr-review{width:100%;border-collapse:collapse;font-size:14px}
+.omr-review th,.omr-review td{border:1px solid var(--line);padding:5px 9px;text-align:center}
+.omr-review th{background:var(--bg)}
+.omr-review tr[data-kind="correct"] td:nth-child(4){color:var(--green);font-weight:700}
+.omr-review tr[data-kind="wrong"] td:nth-child(4){color:var(--red);font-weight:700}
+@media(max-width:640px){
+  .omr-sheet{grid-template-columns:1fr 1fr;gap:8px}
+  .omr-bubble{width:32px;height:32px;font-size:13.5px}
+  .omr-qno{width:26px;font-size:12.5px}
+  .omr-score-num{font-size:44px}
+  .omr-meta th{width:auto}
+}
+@media(max-width:380px){.omr-sheet{grid-template-columns:1fr}}
+/* PDF scorecard: print me sirf report */
+@media print{
+  body.omr-printing header.site,body.omr-printing footer.site,body.omr-printing .bottom-nav,
+  body.omr-printing .hero,body.omr-printing .omr-step,body.omr-printing .omr-banner,
+  body.omr-printing .note,body.omr-printing .no-print{display:none!important}
+  body.omr-printing main{padding:0}
+  body.omr-printing .omr-report{box-shadow:none;border:1px solid #999;margin:0}
+  body.omr-printing .omr-review{font-size:11.5px}
+  body.omr-printing .omr-review th,body.omr-printing .omr-review td{padding:3px 6px}
+  body.omr-printing{background:#fff;color:#000}
+}
