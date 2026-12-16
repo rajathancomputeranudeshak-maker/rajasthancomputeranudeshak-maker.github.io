@@ -23,7 +23,7 @@
       (t.paper ? '<span class="tag topic">' + window.esc(t.paper) + '</span>' : '') + '</div>' +
       '<h3>' + window.esc(t.title) + '</h3>' +
       '<div class="meta"><span><b>' + t.qids.length + '</b> प्रश्न</span>' +
-      '<span><b>' + t.marks + '</b> अंक</span>' +
+      '<span><b>' + ((t.marks > 0 && !(t.perQ > 0 && t.marks < t.perQ * t.qids.length - Math.max(0.51, t.perQ * t.qids.length * 0.01))) ? t.marks : Math.round((t.perQ || 1) * t.qids.length * 100) / 100) + '</b> अंक</span>' +
       '<span><b>' + t.minutes + '</b> मिनट</span>' +
       '<span>' + neg + '</span></div>' + uuHtml +
       (best ? '<div class="best">सर्वश्रेष्ठ स्कोर: ' + best.score + '/' + best.maxScore + ' (' + best.percent + '%) • ' + attempts + ' प्रयास</div>' : '') +

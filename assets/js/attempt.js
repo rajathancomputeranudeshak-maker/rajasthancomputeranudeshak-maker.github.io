@@ -26,6 +26,15 @@
   }
 
   var questions = test.qids.map(function (qid) { return window.BANK_BY_ID[qid]; }).filter(Boolean);
+  /* Scoring suraksha: kuch library tests me marks gayab/purana (perQ x prashn se
+     bahut kam) hai — usse percent NaN ya 100% se upar chala jata tha. Asal
+     adhiktam ank = perQ x uplabdh prashn; marks usse bada ho (partial paper ka
+     aadhikarik kul) to wahi rakho, kam/gayab ho to asal adhiktam lo. */
+  if (!(test.perQ > 0)) test.perQ = (test.marks > 0 && questions.length) ? test.marks / questions.length : 1;
+  var maxPossible = Math.round(test.perQ * questions.length * 100) / 100;
+  if (!(test.marks > 0) || test.marks < maxPossible - Math.max(0.51, maxPossible * 0.01)) test.marks = maxPossible;
+  if (!(test.negative >= 0)) test.negative = 0;
+  if (!(test.minutes > 0)) test.minutes = Math.max(1, questions.length);
   var answers = questions.map(function () { return -1; });
   var marked = questions.map(function () { return false; });
   var seen = questions.map(function () { return false; });
@@ -668,6 +677,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (!attemptLive || finished || paused) return;
+    var confirmBg = document.getElementById('confirm-bg');
+    if (confirmBg && confirmBg.classList.contains('show')) return; /* modal khula: peeche jawab na badle */
     if (e.key >= '1' && e.key <= '4') {
       answers[cur] = optionPerms[cur][parseInt(e.key, 10) - 1]; eMarked[cur] = false;
       renderQ(); renderPalette(); saveAttempt();
@@ -687,6 +698,8 @@
     document.body.classList.remove('attempt-live', 'strict-paused');
     clearInterval(timerInt); clearInterval(autosaveInt);
     clearSaved();
+    var confirmBg2 = document.getElementById('confirm-bg');
+    if (confirmBg2) confirmBg2.classList.remove('show'); /* timer-auto-submit par modal result ke upar na ruke */
     updatePauseUi();
     document.getElementById('attempt-head').hidden = true;
     var timeTaken = Math.min(totalSec, Math.floor(finalElapsed));
@@ -788,7 +801,7 @@
           (na.blank ? ' और बिल्कुल खाली छोड़ने पर −' + na.blankPenalty + ' अंक कटे (E भरते तो स्कोर ' + na.scoreIfE + ' होता)' : '') +
           '। सटीकता ' + na.accuracy + '% है — सटीकता बढ़ाने से स्कोर और पक्का होगा।'
         : na.tukkaVerdict === 'clean'
-          ? 'एक भी गलत उत्तर नहीं — नेगेटिव मार्किंग से शून्य नुकसान। यही exam temperament चाहिए।'
+          ? (na.blank ? 'एक भी गलत उत्तर नहीं — नेगेटिव से शून्य नुकसान, लेकिन ' + na.blank + ' बिल्कुल खाली प्रश्नों पर −' + na.blankPenalty + ' अंक कटे। E भरना याद रखें।' : 'एक भी गलत उत्तर नहीं — नेगेटिव मार्किंग से शून्य नुकसान। यही exam temperament चाहिए।')
           : na.tukkaVerdict === 'controlled'
             ? 'तुक्के काबू में हैं, लेकिन ' + na.wrong + ' गलत सवालों ने ' + na.marksLost + ' अंक खाए। संदेह वाले सवाल छोड़ना सीखें तो स्कोर और बढ़ेगा।'
             : 'तुक्के महंगे पड़े: प्रयास किए सवालों में ' + na.wrongShareOfAttempted + '% गलत हुए। अगर ये ' + na.wrong + ' सवाल E भरकर छोड़ देते, तो स्कोर ' + na.scoreIfSkippedWrong + ' होता — यानी ' + na.gainIfSkipped + ' अंक ज़्यादा। सही नियम: जब सही होने की संभावना ' + na.breakevenPct + '% से कम हो तभी ' + examLabel + ' में E भरें; 50-50 पर प्रयास औसतन फ़ायदेमंद है।';
@@ -842,9 +855,8 @@
       (isIA2023
         ? '<div class="note"><b>IA 2023 scoring हिसाब:</b> चुना गया विकल्प — ' +
           (iaMode === 'asal' ? 'असली 2023 नियम' : 'सिर्फ़ सही गिनती') +
-          '। असली नियम से स्कोर <b>' + r2(correct * perQ - (iaMode === 'asal' ? blank * perQ / 3 : 0)) + '</b> ' +
-          '(गलत पर नेगेटिव नहीं, E पर कटौती नहीं' +
-          (iaMode === 'asal' ? ', खाली ' + blank + ' × −' + r2(perQ / 3) : '; छोड़े हुए पर E भरने से कटौती 0') + ') • ' +
+          '। असली नियम से स्कोर <b>' + r2(correct * perQ - blank * perQ / 3) + '</b> ' +
+          '(गलत पर नेगेटिव नहीं, E पर कटौती नहीं, खाली/छोड़े ' + blank + ' × −' + r2(perQ / 3) + ') • ' +
           'सिर्फ़ सही गिनती से <b>' + r2(correct * perQ) + '</b> (' + correct + ' सही × ' + r2(perQ) + ')।</div>'
         : '') +
       (strictMode ? '<div class="note"><b>Strict Mock Mode</b> में दिया गया — pause पर भी timer चला, असली परीक्षा जैसा दबाव।</div>' : '') +

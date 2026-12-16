@@ -110,7 +110,7 @@
   }
 
   var avg = attempts.length ? Math.round(attempts.reduce(function (a, x) { return a + x.percent; }, 0) / attempts.length * 10) / 10 : 0;
-  var best = attempts.reduce(function (a, x) { return Math.max(a, x.percent); }, 0);
+  var best = attempts.length ? attempts.reduce(function (a, x) { return Math.max(a, x.percent); }, -Infinity) : 0; /* sab percent negative hon to best 0% jhooth na dikhe */
   var testsDone = {};
   attempts.forEach(function (a) { testsDone[a.testId] = true; });
 

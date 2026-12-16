@@ -1,19 +1,21 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v71';
+var CACHE = 'ssca-test-series-v72';
 var PRECACHE = [
-  'data/sudhar-suchi.js',
-  'data/gk-hub-data.js',
-  'assets/js/gk-hub.js',
-  'gk-hub.html', 'notes.html', 'data/notes-india.js?v=71', 'assets/js/notes8020.js?v=71',
-  './', 'index.html', 'vacancy.html', 'coach.html', 'tests.html', 'test.html', 'pyq.html', 'analysis.html', 'syllabus.html', 'progress.html', '404.html',
-  'manifest.webmanifest', 'favicon.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg',
-  'assets/css/style.css?v=65',
-  'assets/js/common.js?v=65', 'assets/js/cards.js?v=65', 'assets/js/home.js?v=65', 'assets/js/tests.js?v=65',
-  'assets/js/attempt.js?v=65', 'assets/js/pyq.js?v=65', 'assets/js/analysis.js?v=65', 'assets/js/syllabus.js?v=65', 'assets/js/progress.js?v=65', 'assets/js/coach-core.js?v=65', 'assets/js/coach.js?v=65', 'assets/js/app-features.js?v=65', 'assets/js/app-features2.js?v=65', 'assets/js/figure.js?v=65', 'assets/js/vacancy.js?v=65',
-  'data/bank-index.js?v=65', 'data/pyq-repeat.js?v=65', 'data/master-pack.js?v=65', 'data/taaza-aankade.js?v=65', 'data/pyq-links.js?v=65', 'data/tests.js?v=65', 'data/vacancy.js?v=65', 'data/notes.js?v=65'
-  /* Question-bank chunks are NOT precached (fast install on slow networks);
-     they are runtime-cached on first loadBank() so tests then work offline. */
+  './', 'index.html', 'vacancy.html', 'coach.html',
+  'tests.html', 'test.html', 'pyq.html', 'analysis.html',
+  'syllabus.html', 'progress.html', 'gk-hub.html', 'notes.html',
+  '404.html', 'assets/css/style.css?v=72', 'assets/icons/icon-maskable.svg', 'assets/icons/icon.svg',
+  'assets/js/analysis.js?v=72', 'assets/js/app-features.js?v=72', 'assets/js/app-features2.js?v=72', 'assets/js/attempt.js?v=72',
+  'assets/js/cards.js?v=72', 'assets/js/coach-core.js?v=72', 'assets/js/coach.js?v=72', 'assets/js/common.js?v=72',
+  'assets/js/figure.js?v=72', 'assets/js/gk-hub.js?v=72', 'assets/js/home.js?v=72', 'assets/js/notes8020.js?v=72',
+  'assets/js/progress.js?v=72', 'assets/js/pyq.js?v=72', 'assets/js/syllabus.js?v=72', 'assets/js/tests.js?v=72',
+  'assets/js/vacancy.js?v=72', 'data/bank-index.js?v=72', 'data/gk-hub-data.js?v=72', 'data/master-pack.js?v=72',
+  'data/notes-india.js?v=72', 'data/notes.js?v=72', 'data/pyq-links.js?v=72', 'data/pyq-repeat.js?v=72',
+  'data/sudhar-suchi.js?v=72', 'data/taaza-aankade.js?v=72', 'data/tests.js?v=72', 'data/vacancy.js?v=72',
+  'favicon.svg', 'manifest.webmanifest'
+  /* Question-bank chunks precache nahi (slow network par fast install);
+     loadBank() par runtime-cache ho jaate hain, phir test offline chalte hain. */
 ];
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }).then(function () { return self.skipWaiting(); }));

@@ -1,6 +1,10 @@
 /* Common: subject metadata, question bank assembly, storage, header/footer */
 (function () {
   'use strict';
+  /* Site root (domain root ya subpath, dono par sahi) — 404 deep-URL par bhi links/SW toote nahi */
+  var ROOT = './';
+  try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
+  window.SITE_ROOT = ROOT;
 
   window.SUBJECTS = {
     history:    { label: 'राजस्थान इतिहास', group: 'gk' },
@@ -172,10 +176,10 @@
     parts[0].split(' ').forEach(function (k) { CHUNK_RULES[k] = parts[1]; });
   });
   function chunkForQid(id) {
-    if (/^(jamadar2025|si2025p2-0604|reet2024l1|reet2024l2)-/.test(id)) return 'data/questions-library-pyq-9.js';
+    if (/^(jamadar2025|si2025p2-0604|reet2024l1|reet2024l2s2)-/.test(id)) return 'data/questions-library-pyq-9.js';
     if (!id) return null;
     if (/^si2025p2-0504-q(004|018|024|028)$/.test(id) || /^(animal2024y11|animal2024b14|animal2024z10|ldc2018p2|supw2024x31|lab2022geo|lab2026geo|pti2022p2|pyq-lib-si-2025-p1-hindi)-/.test(id) || (/^computor2024-/.test(id) && +id.split('-q')[1] > 20) || /^lab2026-p2-/.test(id) || (/^lab2022sci-p2-/.test(id) && +id.split('-q')[1] > 40) || (/^(tax2018p1|tax2018p2|ldc2018p1)-/.test(id) && +id.split('-q')[1] > 20)) return 'data/questions-library-pyq-8.js';
-    if (/^(animal2024x12|animal2024c09|cl2014gs|sl2025c|pti2022p1|fg2022-132a|si2025p2-0504|rpsc-hm2018p1|animal2024a13|supw2019|ras2012|ras2010|ras2008)-/.test(id) || (/^sl2024b-/.test(id) && +id.split('-q')[1] > 10) || (/^lsa2022-/.test(id) && +id.split('-q')[1] > 20) || /^lab2022sci-p2-/.test(id)) return 'data/questions-library-pyq-7.js';
+    if (/^(animal2024x12|animal2024c09|cl2014gs|sl2025c|pti2022p1|fg2022-132a|si2025p2-0504|rpsc-hm2018p1|animal2024a13|supw2019|ras2012|ras2010|ras2008)-/.test(id) || (/^sl2024b-/.test(id) && +id.split('-q')[1] > 10) || (/^lsa2022-/.test(id) && +id.split('-q')[1] > 20) || (/^lab2022sci-p2-/.test(id) && +id.split('-q')[1] > 20)) return 'data/questions-library-pyq-7.js';
     if (/^(srt2018b|srt2022b|srt2022d|so2023|pti2011|sl2024b|steno2024p2|agrisup2018|ldc2024p2|vanrak2022s2|vanpal2020s1|vanpal2020s2|st24b|tax2018p1|tax2018p2|ldc2018p1|lsa2022|lab2022sci|lsa2025|rpsc-st22a-re|rpsc-sl22b|rpsc-sl18b|sl2018a|sl2018c)-/.test(id) || (/^ldc2024p1-/.test(id) && +id.split('-q')[1] > 50) || (/^supw2024b62-/.test(id) && +id.split('-q')[1] > 40)) return 'data/questions-library-pyq-6.js';
     if (/^(cho2024|steno2024s1|computor2024|tpa2015|ra2016|geo2015|agri2021|fourth56hh|fourtha23z|fourthdb29|fourthjk1|deputy-jailor-2024|asst-prof-2023-gs3|hostel-2016|ldc2024p1|supw2024b62|srt2022c|srt2018a)-/.test(id)) return 'data/questions-library-pyq-5.js';
     if (/^(cet2022sr-134[ef]|reet2022-l2(urdu|punjabi|sindhi)|cet2024grad-b23|cet2024sr-(r15|t19|p12|v23)|sr-teacher-2024-gk[acd]|librarian-g3-2024-p1|protection-officer-2024-gs|computor2021-105|supervisor2026-4hj3|cond2025|agri2024)-/.test(id)) return 'data/questions-library-pyq-4.js';
@@ -218,7 +222,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = src + '?v=64';
+      s.src = ROOT + src + '?v=72';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -270,7 +274,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'data/questions-en.js?v=64';
+      s.src = ROOT + 'data/questions-en.js?v=72';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -442,7 +446,7 @@
   var I18N = {
     home: ['होम', 'Home'], coach: ['चयन कोच', 'Selection Coach'],
     tests: ['टेस्ट सीरीज़', 'Test Series'], pyq: ['PYQ (पिछले पेपर)', 'PYQ Papers'],
-    analysis: ['2022 vs 2026 Analysis', '2022 vs 2026 Analysis'],
+    analysis: ['PYQ Analysis', 'PYQ Analysis'],
     syllabus: ['सिलेबस', 'Syllabus'], progress: ['मेरी प्रगति', 'My Progress'],
     tagline: ['टेस्ट सीरीज़ — पाँच भर्तियाँ, पूरा सिलेबस', 'Test Series — five recruitments, full syllabus'],
     notebook: ['गलती रजिस्टर', 'Error Notebook'],
@@ -471,8 +475,21 @@
 
   /* --- Header / footer --- */
   var page = (location.pathname.split('/').pop() || 'index.html');
+  var examParam = null;
+  try { examParam = new URLSearchParams(location.search).get('exam'); } catch (e) {}
   function navLink(href, label) {
-    return '<a href="' + href + '"' + (page === href ? ' class="active"' : '') + '>' + label + '</a>';
+    var active = page === href ||
+      (page === 'vacancy.html' && href === 'vacancy.html?exam=' + examParam) ||
+      (page === 'test.html' && href === 'tests.html');
+    return '<a href="' + ROOT + href + '"' + (active ? ' class="active"' : '') + '>' + label + '</a>';
+  }
+  function fixRootLinks(el) {
+    if (!el) return;
+    el.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (h === './') a.setAttribute('href', ROOT);
+      else if (h && !/^(https?:|#|\/)/.test(h)) a.setAttribute('href', ROOT + h);
+    });
   }
   var header = document.getElementById('site-header');
   if (header) {
@@ -490,6 +507,8 @@
       navLink('tests.html', window.t('tests')) +
       navLink('gk-hub.html', 'GK Special') +
       navLink('notes.html', '80/20 नोट्स') +
+      navLink('vacancy.html?exam=suchna', 'सूचना सहायक') +
+      navLink('vacancy.html?exam=anudeshak', 'अनुदेशक') +
       navLink('vacancy.html?exam=police', 'पुलिस') +
       navLink('vacancy.html?exam=patwar', 'पटवार') +
       navLink('vacancy.html?exam=vdo', 'VDO') +
@@ -525,7 +544,11 @@
       '<li><a href="vacancy.html?exam=vdo">VDO — भर्ती पेज</a></li>' +
       '<li><a href="tests.html?type=mock">फुल मॉक टेस्ट</a></li>' +
       '<li><a href="pyq.html">PYQ पेपर</a></li>' +
-      '<li><a href="analysis.html">2022 vs 2026 Analysis</a></li>' +
+      '<li><a href="analysis.html">PYQ Analysis</a></li>' +
+      '<li><a href="gk-hub.html">GK Special Hub</a></li>' +
+      '<li><a href="notes.html">80/20 नोट्स</a></li>' +
+      '<li><a href="syllabus.html">सिलेबस</a></li>' +
+      '<li><a href="progress.html">मेरी प्रगति</a></li>' +
       '<li><a href="coach.html">चयन कोच (Selection Coach)</a></li></ul></div>' +
       '<div><h4>संपर्क</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
@@ -535,10 +558,12 @@
       '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। अभ्यास प्रश्न सिलेबस-आधारित हैं; PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
       '</div>';
   }
+  fixRootLinks(header);
+  fixRootLinks(footer);
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js?v=64').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=72').catch(function () {});
     });
   }
 })();

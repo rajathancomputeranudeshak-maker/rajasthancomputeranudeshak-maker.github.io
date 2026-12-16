@@ -450,7 +450,7 @@
       var t = testsById[a.testId];
       return t && t.type === 'pyq';
     });
-    var pyqScore = pyqs.length ? Math.round(avgPercent(pyqs) * 10) / 10 : 0;
+    var pyqScore = pyqs.length ? Math.max(0, Math.min(100, Math.round(avgPercent(pyqs) * 10) / 10)) : 0; /* purane galat percent (>100) se readiness 100 paar na jaye */
 
     var today = dateKey();
     var dueNow = dueList(revision || {}, today).length;
@@ -556,6 +556,11 @@
       }
       else if (answers[i] === q.answer) { correct++; s.correct++; }
       else { wrong++; s.wrong++; s.loss = r2(s.loss + neg); }
+    });
+    Object.keys(bySubject).forEach(function (k) { /* har kadam r2 karne se 0.01 ka antar aata tha */
+      var d = bySubject[k];
+      d.blankLoss = r2(d.blank * blankPerQ);
+      d.loss = r2(d.wrong * neg + d.blank * blankPerQ);
     });
     var blankPenalty = r2(blank * blankPerQ);
     var wrongLoss = r2(wrong * neg);

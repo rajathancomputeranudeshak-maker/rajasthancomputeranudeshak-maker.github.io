@@ -4,9 +4,15 @@
 var ORDER=[
  ['india_polity','भारत राजव्यवस्था','★★★'],['india_history','भारत इतिहास','★★★'],['india_geography','भारत भूगोल','★★★'],['india_science','सामान्य विज्ञान','★★★'],['india_economy','भारत अर्थव्यवस्था','★★'],
  ['geography','राजस्थान भूगोल','★★★'],['culture','राजस्थान कला-संस्कृति','★★★'],['history','राजस्थान इतिहास','★★★'],['polity','राजव्यवस्था','★★★'],['district','जिला विशेष','★★'],
- ['reasoning','तर्कशक्ति','★★★'],['numeracy','गणित (चुनिंदा)','★★'],['hindi','हिंदी','★★★'],['english','English','★★'],['fundamentals','कंप्यूटर मूलभूत','★★★'],['office','MS Office','★★★'],['economy','राजस्थान अर्थव्यवस्था/योजना','★★'],['current','करेंट अफेयर्स','★★'],['panchayat','पंचायती राज','★★'],['law','कानून (पुलिस)','★★']];
+ ['reasoning','तर्कशक्ति','★★★'],['numeracy','गणित (चुनिंदा)','★★'],['hindi','हिंदी','★★★'],['english','English','★★'],['fundamentals','कंप्यूटर मूलभूत','★★★'],['office','MS Office','★★★'],['programming','Programming','★★★'],['dbms','DBMS','★★★'],['networks','Networks','★★'],['os','OS','★★'],['dsa','DSA','★★'],['security','Network Security','★★'],['sad','System Analysis & Design','★'],['web','Internet/Web/IoT','★★'],['pedagogy','शिक्षाशास्त्र','★★'],['itdev','IT Developments','★'],['science','सामान्य विज्ञान','★★★'],['economy','राजस्थान अर्थव्यवस्था/योजना','★★'],['current','करेंट अफेयर्स','★★'],['panchayat','पंचायती राज','★★'],['law','कानून (पुलिस)','★★'],['revenue','भूमि अभिलेख/राजस्व','★'],['makkhan','मास्टर चेकलिस्ट','★★']];
 function data(k){return (window.NOTES_INDIA&&window.NOTES_INDIA[k])||(window.NOTES&&window.NOTES[k]);}
 var app=document.getElementById('notes-app'); if(!app)return;
+var heroStats=document.getElementById('notes-hero-stats');
+if(heroStats){
+ var avail=ORDER.filter(function(o){return data(o[0]);});
+ var secs=0,pts=0;avail.forEach(function(o){var d=data(o[0]);secs+=d.sections.length;d.sections.forEach(function(s){pts+=s.points.length;});});
+ heroStats.innerHTML='<div class="hero-stats"><div class="hstat"><b>'+avail.length+'</b><span>विषय</span></div><div class="hstat"><b>'+secs+'</b><span>पेज (टॉपिक)</span></div><div class="hstat"><b>'+pts+'</b><span>शॉर्ट नोट पॉइंट</span></div></div>';
+}
 var cur=ORDER[0][0], page=0;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function render(){
