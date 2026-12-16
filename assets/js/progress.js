@@ -65,7 +65,11 @@
       : 'कभी नहीं लिया गया') + '</p>' +
     '<div class="btn-row"><button class="btn saffron" id="backup-export" type="button">⬇ बैकअप Download करें</button>' +
     '<label class="btn ghost" for="backup-file" style="cursor:pointer">⬆ बैकअप Import करें</label>' +
-    '<input type="file" id="backup-file" accept="application/json,.json" hidden></div>' +
+    '<input type="file" id="backup-file" accept="application/json,.json" hidden>' +
+    '<button class="btn ghost" id="backup-code-copy" type="button">📋 Backup Code Copy करें</button></div>' +
+    '<p class="sub">दूसरे phone/domain पर ले जाना हो तो code copy करके वहाँ नीचे paste कर दें — file की ज़रूरत नहीं। Progress इसी device में IndexedDB में भी auto-mirror होती है, localStorage clear होने पर वापस आ जाती है।</p>' +
+    '<div class="btn-row"><input id="backup-code-input" type="text" placeholder="यहाँ backup code paste करें (SSCA1.…)" style="flex:1;min-width:220px;padding:10px;border:1px solid var(--border,#ccc);border-radius:8px">' +
+    '<button class="btn" id="backup-code-import" type="button">Code से Restore करें</button></div>' +
     '<p id="backup-msg" class="sub"></p></div>';
   function bindBackup() {
     var ex = document.getElementById('backup-export');
@@ -78,6 +82,21 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
       document.getElementById('backup-msg').textContent = 'बैकअप download हो गया (' +
         new Date().toLocaleString('hi-IN') + ')। इसे सुरक्षित रखें — यही आपकी progress की एकमात्र copy है। पेज refresh करने पर ऊपर पिछला बैकअप तारीख़ update दिखेगी।';
+    });
+    var cc = document.getElementById('backup-code-copy');
+    if (cc) cc.addEventListener('click', function () {
+      var code = window.Backup.exportCode();
+      var done = function () { document.getElementById('backup-msg').textContent = 'Backup code copy हो गया — इसे सुरक्षित जगह (WhatsApp/Notes) रख लें।'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () { window.prompt('Backup code copy करें:', code); });
+      else window.prompt('Backup code copy करें:', code);
+    });
+    var ci = document.getElementById('backup-code-import');
+    if (ci) ci.addEventListener('click', function () {
+      try {
+        var merged2 = window.Backup.importCode(document.getElementById('backup-code-input').value);
+        document.getElementById('backup-msg').textContent = 'Code से restore हो गया (' + (merged2.__importedKeys || 0) + ' प्रकार का data) — पेज refresh हो रहा है…';
+        setTimeout(function () { location.reload(); }, 900);
+      } catch (e) { document.getElementById('backup-msg').textContent = e.message || 'Code सही नहीं है।'; }
     });
     var fi = document.getElementById('backup-file');
     if (fi) fi.addEventListener('change', function () {
@@ -189,7 +208,11 @@
       : 'कभी नहीं लिया गया') + '</p>' +
     '<div class="btn-row"><button class="btn saffron" id="backup-export" type="button">⬇ बैकअप Download करें</button>' +
     '<label class="btn ghost" for="backup-file" style="cursor:pointer">⬆ बैकअप Import करें</label>' +
-    '<input type="file" id="backup-file" accept="application/json,.json" hidden></div>' +
+    '<input type="file" id="backup-file" accept="application/json,.json" hidden>' +
+    '<button class="btn ghost" id="backup-code-copy" type="button">📋 Backup Code Copy करें</button></div>' +
+    '<p class="sub">दूसरे phone/domain पर ले जाना हो तो code copy करके वहाँ नीचे paste कर दें — file की ज़रूरत नहीं। Progress इसी device में IndexedDB में भी auto-mirror होती है, localStorage clear होने पर वापस आ जाती है।</p>' +
+    '<div class="btn-row"><input id="backup-code-input" type="text" placeholder="यहाँ backup code paste करें (SSCA1.…)" style="flex:1;min-width:220px;padding:10px;border:1px solid var(--border,#ccc);border-radius:8px">' +
+    '<button class="btn" id="backup-code-import" type="button">Code से Restore करें</button></div>' +
     '<p id="backup-msg" class="sub"></p></div>';
   function bindBackup() {
     var ex = document.getElementById('backup-export');
@@ -202,6 +225,21 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
       document.getElementById('backup-msg').textContent = 'बैकअप download हो गया (' +
         new Date().toLocaleString('hi-IN') + ')। इसे सुरक्षित रखें — यही आपकी progress की एकमात्र copy है। पेज refresh करने पर ऊपर पिछला बैकअप तारीख़ update दिखेगी।';
+    });
+    var cc = document.getElementById('backup-code-copy');
+    if (cc) cc.addEventListener('click', function () {
+      var code = window.Backup.exportCode();
+      var done = function () { document.getElementById('backup-msg').textContent = 'Backup code copy हो गया — इसे सुरक्षित जगह (WhatsApp/Notes) रख लें।'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () { window.prompt('Backup code copy करें:', code); });
+      else window.prompt('Backup code copy करें:', code);
+    });
+    var ci = document.getElementById('backup-code-import');
+    if (ci) ci.addEventListener('click', function () {
+      try {
+        var merged2 = window.Backup.importCode(document.getElementById('backup-code-input').value);
+        document.getElementById('backup-msg').textContent = 'Code से restore हो गया (' + (merged2.__importedKeys || 0) + ' प्रकार का data) — पेज refresh हो रहा है…';
+        setTimeout(function () { location.reload(); }, 900);
+      } catch (e) { document.getElementById('backup-msg').textContent = e.message || 'Code सही नहीं है।'; }
     });
     var fi = document.getElementById('backup-file');
     if (fi) fi.addEventListener('change', function () {

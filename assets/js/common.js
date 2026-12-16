@@ -222,7 +222,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=72';
+      s.src = ROOT + src + '?v=74';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -230,7 +230,19 @@
     return chunkPromises[src];
   }
   function loadChunks(list) {
-    return Promise.all(list.map(loadChunk)).then(function () { return buildBank(); });
+    /* Ek saath saare chunk nahi — 4-4 karke, kam network par browser atke nahi */
+    var queue = list.slice(), active = 0, done = 0;
+    return new Promise(function (resolve, reject) {
+      function next() {
+        if (done >= list.length) { resolve(buildBank()); return; }
+        while (active < 4 && queue.length) {
+          active++;
+          loadChunk(queue.shift()).then(function () { active--; done++; next(); }, reject);
+        }
+      }
+      if (!list.length) { resolve(buildBank()); return; }
+      next();
+    });
   }
   window.bankLoaded = function () {
     return BANK_CHUNKS.every(function (c) { return loadedChunks[c]; });
@@ -274,7 +286,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=72';
+      s.src = ROOT + 'data/questions-en.js?v=74';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -285,6 +297,17 @@
      PYQ ka stored text pehle se English hai (asli paper bilingual tha);
      data/questions-en.js mein 2 Hindi PYQ + 300 CA ke anuvaad aur
      1,394 English-dominant mock practice questions (q+options as-is) hain. */
+  /* Stored text pehle se shudh English hai (Devanagari 0, Roman-Hindi shabd nahi)
+     to wahi English hai — alag anuvaad file me dohraane ki zaroorat nahi.
+     Isse ~2,700 computer practice prashn English mode me aa gaye. */
+  var HINGLISH = /\b(kya|kaun|kahan|kab|kyon|kyun|hai|hain|tha|thi|mein|ka|ki|ke|ko|se|par|aur|nahi|hota|hoti|hote|karein|karna|batao|nimn|upar|neeche|sahi|galat|chunein|likha|diya|gaya|gayi|wala|wali|bhi|toh|agar|jab|tab|kitna|kitni|kaunsa|kaunsi)\b/i;
+  function storedEnglish(q) {
+    var txt = (q.q || '') + ' ' + (q.options || []).join(' ');
+    if (/[\u0900-\u097F]/.test(txt)) return false;
+    if ((txt.match(/[A-Za-z]/g) || []).length < 15) return false;
+    return !HINGLISH.test(q.q || '');
+  }
+  window.storedEnglish = storedEnglish;
   window.enFor = function (q) {
     if (!q) return null;
     var map = window.QUESTIONS_EN || {};
@@ -292,6 +315,7 @@
     if (q.lang === 'en') return { q: q.q, options: q.options };
     if (q.lang === 'hi') return null;
     if (q.source && q.source !== 'practice') return { q: q.q, options: q.options };
+    if (storedEnglish(q)) return { q: q.q, options: q.options };
     return null;
   };
   window.hasEnglish = function (q) {
@@ -300,7 +324,8 @@
     if (q.lang === 'hi') return !!(window.QUESTIONS_EN && window.QUESTIONS_EN[q.id]);
     if (q.source && q.source !== 'practice') return true;
     if (q.id && q.id.indexOf('ca-') === 0) return true;
-    return !!(window.QUESTIONS_EN && window.QUESTIONS_EN[q.id]);
+    if (window.QUESTIONS_EN && window.QUESTIONS_EN[q.id]) return true;
+    return storedEnglish(q);
   };
 
   /* --- Storage: attempts + wrong notebook --- */
@@ -377,7 +402,8 @@
   var BACKUP_KEYS = ['ssca_attempts_v1', 'ssca_wrong_v1', 'ssca_skipped_v1', 'ssca_prefs_v1',
     'ssca_coach_profile_v1', 'ssca_coach_diagnostic_v1', 'ssca_revision_v1', 'ssca_seen_v1',
     'ssca_mission_v1', 'ssca_typing_v1', 'ssca_revision_done_v1', 'ssca_last_backup_v1',
-    'ssca_master_v1', 'ssca_reports_v1', 'ssca_flash_v1', 'ssca_roz20_v1', 'ssca_target_pct_v1'];
+    'ssca_master_v1', 'ssca_reports_v1', 'ssca_flash_v1', 'ssca_roz20_v1', 'ssca_target_pct_v1',
+    'ssca_attempt_inprogress_v1', 'ssca_exam_date_v1', 'ssca_offline_packs_v1', 'ssca_typing_last_passage_v1'];
   window.Backup = {
     keys: BACKUP_KEYS,
     exportData: function () {
@@ -407,8 +433,87 @@
       Object.keys(merged).forEach(function (k) { write(k, merged[k]); });
       merged.__importedKeys = known.length; merged.__exportedAt = obj.exportedAt || null; return merged;
     },
-    lastBackup: function () { return read('ssca_last_backup_v1', 0) || 0; }
+    lastBackup: function () { return read('ssca_last_backup_v1', 0) || 0; },
+    /* Copy-paste backup code — dusre phone/domain par bina file ke le jaane ke liye */
+    exportCode: function () {
+      var json = JSON.stringify(window.Backup.exportData());
+      return 'SSCA1.' + btoa(unescape(encodeURIComponent(json)));
+    },
+    importCode: function (code) {
+      code = String(code || '').trim();
+      if (code.indexOf('SSCA1.') !== 0) throw new Error('Ye sahi backup code nahi hai (SSCA1. se shuru hona chahiye).');
+      var json;
+      try { json = decodeURIComponent(escape(atob(code.slice(6)))); }
+      catch (e) { throw new Error('Backup code adhoora ya kharab hai — poora code dobara copy karein.'); }
+      return window.Backup.importData(JSON.parse(json));
+    }
   };
+
+  /* --- Progress Vault: IndexedDB mirror ---
+     localStorage clear ho jaye to IndexedDB se progress wapas; dono jagah
+     copy rehti hai. Server/login ab bhi nahi hai — ye usi device ki suraksha hai. */
+  window.ProgressVault = (function () {
+    var DB = 'ssca-progress-vault', STORE = 'kv', KEY = 'backup-v1';
+    var status = { supported: !!window.indexedDB, mirroredAt: 0, restored: false, persisted: null };
+    function open() {
+      return new Promise(function (resolve, reject) {
+        if (!window.indexedDB) return reject(new Error('no idb'));
+        var req = indexedDB.open(DB, 1);
+        req.onupgradeneeded = function () { req.result.createObjectStore(STORE); };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error); };
+      });
+    }
+    function snapshot() {
+      var data = {};
+      BACKUP_KEYS.forEach(function (k) { var v = read(k, null); if (v != null) data[k] = v; });
+      return { app: 'suchna-sahayak-anudeshak-test-series', version: 1, exportedAt: new Date().toISOString(), data: data };
+    }
+    function mirror() {
+      var snap = snapshot();
+      if (!Object.keys(snap.data).length) return Promise.resolve(false);
+      return open().then(function (db) {
+        return new Promise(function (resolve) {
+          var tx = db.transaction(STORE, 'readwrite');
+          tx.objectStore(STORE).put(snap, KEY);
+          tx.oncomplete = function () { status.mirroredAt = Date.now(); db.close(); resolve(true); };
+          tx.onerror = function () { db.close(); resolve(false); };
+        });
+      }).catch(function () { return false; });
+    }
+    function restoreIfEmpty() {
+      if (read('ssca_attempts_v1', []).length || read('ssca_coach_profile_v1', null)) return Promise.resolve(false);
+      return open().then(function (db) {
+        return new Promise(function (resolve) {
+          var req = db.transaction(STORE).objectStore(STORE).get(KEY);
+          req.onsuccess = function () {
+            db.close();
+            var snap = req.result;
+            if (snap && snap.data && Object.keys(snap.data).length) {
+              try { window.Backup.importData(snap); status.restored = true; resolve(true); return; } catch (e) {}
+            }
+            resolve(false);
+          };
+          req.onerror = function () { db.close(); resolve(false); };
+        });
+      }).catch(function () { return false; });
+    }
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().then(function (p) { status.persisted = p; }).catch(function () {});
+    }
+    restoreIfEmpty().then(function (restored) {
+      if (restored && !sessionStorage.getItem('ssca_vault_restored')) {
+        sessionStorage.setItem('ssca_vault_restored', '1'); location.reload(); return;
+      }
+      mirror();
+    });
+    var mirrorTimer = null;
+    function scheduleMirror() { clearTimeout(mirrorTimer); mirrorTimer = setTimeout(mirror, 1500); }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) mirror(); });
+    window.addEventListener('beforeunload', function () { mirror(); });
+    setInterval(scheduleMirror, 60000);
+    return { status: status, mirrorNow: mirror };
+  })();
 
   /* Best-score label that stays honest when a test's question count changed */
   window.bestLabel = function (best, test) {
@@ -427,6 +532,7 @@
   prefs.font = [0.92, 1, 1.14].indexOf(prefs.font) !== -1 ? prefs.font : 1;
   prefs.lang = prefs.lang === 'en' ? 'en' : 'hi';
   prefs.qlang = prefs.qlang === 'en' ? 'en' : 'hi';
+  prefs.simple = prefs.simple !== false; /* naye vidyarthi ke liye saral mode default */
   window.Prefs = {
     get: function () { return prefs; },
     set: function (patch) {
@@ -439,6 +545,7 @@
     r.setAttribute('data-theme', prefs.theme);
     r.setAttribute('lang', prefs.lang === 'en' ? 'en' : 'hi');
     r.style.setProperty('--fs', prefs.font);
+    if (document.body) document.body.classList.toggle('simple-mode', !!prefs.simple);
   }
   applyPrefs();
 
@@ -501,6 +608,7 @@
       '<button type="button" class="pref-btn" id="pref-font-down" title="Font छोटा">A−</button>' +
       '<button type="button" class="pref-btn" id="pref-font-up" title="Font बड़ा">A+</button>' +
       '<button type="button" class="pref-btn" id="pref-lang" title="UI language (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी' : 'English UI') + '</button>' +
+      '<button type="button" class="pref-btn" id="pref-simple" title="Saral mode: kam bheed, sirf zaroori cheezein">' + (prefs.simple ? 'सभी फीचर' : 'सरल मोड') + '</button>' +
       '</div></div><nav class="main" aria-label="मुख्य नेविगेशन">' +
       navLink('index.html', window.t('home')) +
       navLink('coach.html', window.t('coach')) +
@@ -528,6 +636,9 @@
     });
     document.getElementById('pref-lang').addEventListener('click', function () {
       window.Prefs.set({ lang: prefs.lang === 'en' ? 'hi' : 'en' }); location.reload();
+    });
+    document.getElementById('pref-simple').addEventListener('click', function () {
+      window.Prefs.set({ simple: !prefs.simple }); location.reload();
     });
   }
   var footer = document.getElementById('site-footer');
@@ -563,7 +674,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=72').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=74').catch(function () {});
     });
   }
 })();

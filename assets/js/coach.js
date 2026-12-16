@@ -629,7 +629,7 @@
       el.innerHTML = '<b>Kruti Dev 010 (Remington) layout:</b> ' +
         'd=क k=ा f=ि(पहले) h=ी s=े S=ै q=ु w=ू a=ं j=र l=स g=ह ;=य e=म r=त t=ज y=ल u=न i=प o=व p=च x=ग c=ब v=अ b=इ n=द m=उ ' +
         '[k=ख /k=ध Fk=थ Hk=भ ?k=घ &gt;k=झ .k=ण \'k=श \"k=ष | Z=रेफ़(बाद में) z=्र ~=् A=। K=ज्ञ J=श्र {k=क्ष' +
-        '<br><small>English keyboard पर टाइप करें — अक्षर हिंदी बनेंगे। ऊ जैसे कुछ अक्षरों के लिए असली Kruti में Alt-code लगता है; यहाँ ऊ उपलब्ध नहीं है।</small>';
+        '<br><small>English keyboard पर टाइप करें — अक्षर हिंदी बनेंगे। स्वर क्रम: vk=आ, mw=ऊ, vs=ए, vS=ऐ, vks=ओ, vkS=औ, va=अं। Alt+1=ङ, Alt+2=ञ, Alt+3=ॐ।</small>';
     }
   }
   document.getElementById('ty-lang').addEventListener('change', renderKrutiHint);
@@ -638,6 +638,14 @@
   document.getElementById('ty-input').addEventListener('keydown', function (e) {
     if (!ty) return;
     if (ty.noBackspace && (e.key === 'Backspace' || e.key === 'Delete')) { e.preventDefault(); return; }
+    if (ty.lang === 'kruti' && e.altKey && ['1', '2', '3'].indexOf(e.key) !== -1) {
+      e.preventDefault();
+      var input2 = document.getElementById('ty-input');
+      var st2 = Coach.krutiApply(input2.value, 'Alt' + e.key, ty.pendingI);
+      ty.pendingI = st2.pendingI; input2.value = st2.text;
+      input2.setSelectionRange(input2.value.length, input2.value.length);
+      return;
+    }
     if (ty.lang === 'kruti' && e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
       var input = document.getElementById('ty-input');

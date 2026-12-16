@@ -823,6 +823,15 @@
       }
       return { text: text + 'र्', pendingI: false };
     }
+    /* Alt-code wale akshar (UI Alt+1/2/3 bhejta hai) */
+    if (key === 'Alt1') return { text: text + 'ङ', pendingI: false };
+    if (key === 'Alt2') return { text: text + 'ञ', pendingI: false };
+    if (key === 'Alt3') return { text: text + 'ॐ', pendingI: false };
+    /* Swar kram: अ+ा=आ, उ+ू=ऊ, अ+े=ए, अ+ै=ऐ, आ+े=ओ, आ+ै=औ, अ+ं=अं, अ+ः=अः */
+    var SWAR = { 'अk': 'आ', 'उw': 'ऊ', 'अs': 'ए', 'अS': 'ऐ', 'आs': 'ओ', 'आS': 'औ', 'अa': 'अं', 'अ`': 'अँ', 'अ%': 'अः', 'एs': 'ऐ' };
+    if (text && SWAR[text.slice(-1) + key]) {
+      return { text: text.slice(0, -1) + SWAR[text.slice(-1) + key], pendingI: false };
+    }
     var ch = KRUTI_MAP[key];
     if (ch == null) return { text: text, pendingI: pendingI };
     if (key === 'k') {                                              // ा: half->full, else matra

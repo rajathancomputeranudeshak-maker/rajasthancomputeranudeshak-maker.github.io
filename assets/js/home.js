@@ -30,11 +30,12 @@
   /* Hero counters me GK Hub ke 114 tests shamil hain (kul 848);
      homepage mock list me sirf bharti mocks dikhao, GK hub mocks hub page par hain. */
   document.getElementById('mock-list').innerHTML =
-    mocks.filter(function (t) { return t.exam !== 'gk'; }).map(window.testCard).join('');
+    mocks.filter(function (t) { return t.exam !== 'gk'; }).slice(0, 6).map(window.testCard).join('') +
+    '<p style="margin-top:14px"><a class="btn ghost" href="tests.html?type=mock">सभी फुल मॉक देखें →</a></p>';
 
   var pyqHtml = '';
   if (pyqTests.length) {
-    pyqHtml = '<div class="test-grid">' + pyqTests.map(window.testCard).join('') + '</div>';
+    pyqHtml = '<div class="test-grid">' + pyqTests.slice(0, 6).map(window.testCard).join('') + '</div>';
   }
   pyqHtml += '<p style="margin-top:14px"><a class="btn ghost" href="pyq.html">सभी PYQ पेपर देखें →</a></p>';
   document.getElementById('pyq-highlight').innerHTML = pyqHtml;
