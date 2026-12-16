@@ -4,6 +4,12 @@
 window.SUDHAR_SUCHI = [
  {
   "date": "2026-12-16",
+  "category": "pyq-answer-verification",
+  "qid": "20 answer sudhare + 17 deleted hataye",
+  "detail": "PYQ answer verification batch (official final/model/primary key + solved source cross-check): 20 galat answer sahi kiye — Supervisor Woman X31 Q26/48/65, Supervisor 2019 Q18/23, Supervisor 2026 Q91/138/146/147/149, LDC 2024 P2 Q86, LDC 2018 P1 Q45, Stenographer 2024 P2 Q113, Lab Geography 2026 Q54, Sr Teacher 2018B Q84, Sr Teacher 2022A Re Q27/34, School Lecturer 2024B Q43 (vartani+uttar)/Q65, SI 2025 Hindi Q53. Final key me deleted 17 prashn bank/test se hataye — Supervisor 2019 Q80, Lab Geo 2026 Q2/6/19, Lab Science 2026 Q84, Sr Teacher 2022A Re Q80/38/54 (data kram), School Lecturer 2022B Q18/28/68, School Lecturer 2024B Q14, CET SrSec 2024 S17 Q143, Conductor Q38, Librarian G3 Q39, Patwar 2021 Q35/66. Bank ab 17,438 PYQ + 300 CA = 17,738."
+ },
+ {
+  "date": "2026-12-16",
   "category": "duplicate-hataya",
   "qid": "dbms-w6-025, dbms-w6-107",
   "detail": "Daily audit: ye dono sawal db-w4-254/db-w4-246 ke duplicate the; badal kar Super key vs Candidate key aur Multivalued attribute ke naye sawal diye."
