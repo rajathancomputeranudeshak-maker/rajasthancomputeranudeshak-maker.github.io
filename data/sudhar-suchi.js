@@ -4,6 +4,12 @@
 window.SUDHAR_SUCHI = [
  {
   "date": "2026-12-17",
+  "category": "final-audit",
+  "qid": "mock-suchna-2 (naya), mock-patwar-1, mock-patwar-2, mock-vdo-1/2/3, mock-suchna-1",
+  "detail": "Final audit: Suchna Sahayak ka doosra full mock (150 prashn) asal PYQ se juda — kul test 688 se 689. Patwar dono mock 149 se pure 150 prashn (300 ank) hue; unme syllabus se bahar ke law/revenue prashn syllabus vishayo se badle. VDO teeno mock se reasoning ke 5-5 prashn hatakar ganit (numeracy) ke prashn jode, kyunki VDO pattern me reasoning khand nahi hai. Suchna Mock-1 ke 3 DSA prashn Fundamentals se badle. Badle gaye prashn Master Pack me laute aur mock ke prashn Master se aaye, isliye har prashn poori website me zyada se zyada 2 baar hi hai; Master Pack ab 2,848 prashn. Duplicate jaanch: ek jaise stem wale 43 samooh mile, lekin prashn+vikalp dono ek jaise asal duplicate 0 hain — ye alag paperon ke alag prashn hain (jaise 'shuddh vakya hai' har paper me alag vikalp ke saath), isliye koi asal PYQ nahi hataya gaya. December 2026 CA 'abhi chal raha hai' saaf likha; CA ginati har jagah 13 CA test + 2 PYQ topic test = suchi me 15 sahi ki."
+ },
+ {
+  "date": "2026-12-17",
   "category": "deleted-prashn-hataya",
   "qid": "fg2022-130c-q026, fg2022-130c-q089, agrisup2018-q040, agrisup2018-q041, agrisup2018-q044, agrisup2018-q080, agrisup2018-q084",
   "detail": "Official RSSB final key list se milan (Van Rakshak 130C, 130D, 132A, Agriculture Supervisor 2018): final key me deleted 7 prashn bank + paper/topic test se hataye. Baaki prashno ke jawab tathya se pusht mile — kuch prashno me bank ka option-kram official booklet se alag hai, isliye jawab ka akshar (letter) alag dikh sakta hai, sahi vikalp wahi hai; koi jawab nahi badla. Supervisor (Woman) 2024 A51 paper bank me hai hi nahi (bank me B62 aur X31 hain), isliye uski key kisi aur paper par lagu nahi ki. Bank ab 17,423 PYQ + 300 CA = 17,723."

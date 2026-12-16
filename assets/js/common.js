@@ -90,7 +90,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=92';
+      s.src = ROOT + src + '?v=93';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -154,7 +154,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=92';
+      s.src = ROOT + 'data/questions-en.js?v=93';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -465,7 +465,7 @@
   };
   if (!window.SITE_COUNTS) {
     var sc = document.createElement('script');
-    sc.src = ROOT + 'data/site-counts.js?v=92';
+    sc.src = ROOT + 'data/site-counts.js?v=93';
     sc.onload = function () { window.fillCounts(); };
     document.head.appendChild(sc);
   }
@@ -493,13 +493,15 @@
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
       '<a class="logo" href="./"><span class="logo-mark">PYQ</span><span><b>Rajasthan PYQ</b><span>पाँच भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
+      '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">🔍 खोजो</a>' +
+      '<details class="pref-menu"><summary class="pref-btn" title="Display settings">☰ मेनू</summary>' +
       '<div class="pref-bar" role="group" aria-label="Display settings">' +
       '<button type="button" class="pref-btn" id="pref-theme" title="Dark / Light mode">' + (prefs.theme === 'dark' ? '☀ Light' : '🌙 Dark') + '</button>' +
       '<button type="button" class="pref-btn" id="pref-font-down" title="Font छोटा">A−</button>' +
       '<button type="button" class="pref-btn" id="pref-font-up" title="Font बड़ा">A+</button>' +
       '<button type="button" class="pref-btn" id="pref-lang" title="UI language (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी' : 'English UI') + '</button>' +
       '<button type="button" class="pref-btn" id="pref-simple" title="Saral mode: kam bheed, sirf zaroori cheezein">' + (prefs.simple ? 'सभी फीचर' : 'सरल मोड') + '</button>' +
-      '</div></div><nav class="main" aria-label="मुख्य नेविगेशन">' +
+      '</div></details></div><nav class="main" aria-label="मुख्य नेविगेशन">' +
       navLink('index.html', 'आज की पढ़ाई') +
       navLink('index.html#part-revision', 'Revision') +
       navLink('tests.html', window.t('tests')) +
@@ -577,7 +579,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=92').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=93').catch(function () {});
     });
   }
 })();

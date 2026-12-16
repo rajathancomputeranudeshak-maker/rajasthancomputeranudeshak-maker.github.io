@@ -560,3 +560,18 @@ nav.main{padding-bottom:8px}
 .updates ul{margin:6px 0;padding-left:20px}
 @media(max-width:640px){.pref-bar .pref-btn:nth-child(n+4){display:none}.count-big{font-size:22px}}
 @media print{.one-page{box-shadow:none;border:none}}
+
+/* Final audit v93: slim header (logo + search + menu), coach band-khand */
+.header-search{margin-left:auto;text-decoration:none}
+.pref-menu{position:relative}
+.pref-menu>summary{list-style:none;cursor:pointer}
+.pref-menu>summary::-webkit-details-marker{display:none}
+.pref-menu .pref-bar{position:absolute;right:0;top:calc(100% + 6px);z-index:80;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(11,79,138,.22);padding:10px;flex-direction:column;min-width:170px}
+.pref-menu .pref-btn{width:100%;text-align:left}
+details.coach-sec{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:4px 16px 12px;margin:14px 0}
+details.coach-sec>summary{cursor:pointer;list-style:none}
+details.coach-sec>summary::-webkit-details-marker{display:none}
+details.coach-sec>summary h2.sec{margin:12px 0 4px}
+details.coach-sec>summary h2.sec::after{content:' ▾';color:var(--muted);font-size:.75em}
+details.coach-sec[open]>summary h2.sec::after{content:' ▴'}
+@media(max-width:720px){.header-in{flex-wrap:nowrap;gap:8px}.logo span span{display:none}.header-search{padding:7px 10px}}

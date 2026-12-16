@@ -292,7 +292,7 @@
 
     /* 17. CA Hub */
     html += '<h2 class="sec" id="ca-hub">17. CA Hub — Current Affairs विषय-वार</h2>' +
-      '<p class="sub">13 टेस्ट / 300 CA प्रश्न (8 महीना-वार + 5 Mixed Mock; मई–दिसंबर 2026, Rajasthan 185 + India 115, World 0) विषय के हिसाब से बँटे हुए — ' +
+      '<p class="sub">13 CA टेस्ट / 300 CA प्रश्न (8 महीना-वार + 5 Mixed Mock; मई–दिसंबर 2026, दिसंबर अभी चल रहा है, Rajasthan 185 + India 115, World 0) + 2 PYQ टॉपिक टेस्ट विषय के हिसाब से बँटे हुए — ' +
       'योजना, पुरस्कार, सम्मेलन, खेल, बजट। जिस विषय में कमज़ोरी हो, उसी की 20 प्रश्न drill दें (difficulty formula के साथ)।</p>' +
       '<div class="panel"><button class="btn saffron" type="button" id="ca-load">CA Hub खोलें</button>' +
       '<div id="ca-hub-area" style="margin-top:12px"></div></div>';

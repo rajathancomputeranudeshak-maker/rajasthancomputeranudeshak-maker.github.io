@@ -21,6 +21,7 @@ if(el)el.innerHTML='<section class="panel morning"><h2>'+greet+'! आज का 
 /* Updates strip */
 var up=document.getElementById('updates-strip');
 if(up)up.innerHTML='<section class="panel updates"><h3>🆕 नया क्या है</h3><ul>'+
+ '<li><b>17 दिसंबर 2026:</b> Final audit — सूचना सहायक Mock-2 जुड़ा (कुल 689 टेस्ट), पटवार mock पूरे 150 प्रश्न, VDO mock से reasoning हटाया, दिसंबर CA "अभी चल रहा है" साफ़ लिखा।</li>'+
  '<li><b>17 दिसंबर 2026:</b> वेबसाइट 3 हिस्सों में — आज की पढ़ाई, मेरी भर्ती, Revision। "आज का 1 घंटा", कमज़ोरी कार्ड, Score Ladder, Self-Race और करेंट अफेयर्स का अलग पेज जुड़ा।</li>'+
  '<li><b>17 दिसंबर 2026:</b> नया रूप (redesign) — पहली स्क्रीन पर भर्ती चुनना और आज की पढ़ाई।</li>'+
  '<li><b>16–17 दिसंबर 2026:</b> उत्तर-कुंजी मिलान आगे बढ़ा — 180 पेपरों में 101 का अंतिम कुंजी से मिलान पूरा, बाकी का काम जारी है।</li></ul></section>';

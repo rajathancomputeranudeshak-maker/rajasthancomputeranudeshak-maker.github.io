@@ -89,8 +89,8 @@
     '<h2 class="sec" id="syllabus">सिलेबस — खंड-वार, विषय-वार</h2>' + sections + analysisHtml() +
     '<h2 class="sec">फुल मॉक (' + mock.length + ')</h2><div class="test-grid">' + mock.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
     '<h2 class="sec">PYQ पेपर (' + pyq.length + ')</h2><div class="test-grid">' + pyq.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
-    '<h2 class="sec">करेंट अफेयर्स — 13 टेस्ट / 300 प्रश्न (महीना-वार अलग)</h2>' +
-    '<p class="sub">8 महीना-वार टेस्ट (मई–दिसंबर 2026, कुल 300 प्रश्न) + 5 Mixed Mock = 13 टेस्ट। हर महीने का CA अलग टेस्ट में है, हर प्रश्न पर महीने का chip दिखेगा। राजस्थान + भारत, विश्व बिल्कुल नहीं, फ़ालतू कुछ नहीं।</p>' +
+    '<h2 class="sec">करेंट अफेयर्स — 13 CA टेस्ट / 300 प्रश्न (महीना-वार अलग)</h2>' +
+    '<p class="sub">8 महीना-वार टेस्ट (मई–दिसंबर 2026, कुल 300 प्रश्न; दिसंबर अभी चल रहा है) + 5 Mixed Mock = 13 CA टेस्ट। इसके अलावा 2 PYQ करेंट-अफेयर्स टॉपिक टेस्ट अलग हैं, इसलिए टेस्ट सूची में करेंट अफेयर्स के कुल 15 टेस्ट दिखते हैं। हर महीने का CA अलग टेस्ट में है, हर प्रश्न पर महीने का chip दिखेगा। राजस्थान + भारत, विश्व बिल्कुल नहीं, फ़ालतू कुछ नहीं।</p>' +
     '<div class="test-grid">' + caMonth.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
     '<h2 class="sec">CA Mixed Mock — सब महीनों के महत्वपूर्ण (5)</h2>' +
     '<div class="test-grid">' + caMixed.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' + supplementary;
