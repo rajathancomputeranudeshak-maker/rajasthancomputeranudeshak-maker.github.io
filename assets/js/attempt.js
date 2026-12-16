@@ -16,7 +16,7 @@
         marks: Math.min(wrong.length, 50), minutes: Math.min(wrong.length, 50), negative: 0, perQ: 1 };
     }
   } else {
-    test = (window.TESTS || []).filter(function (t) { return t.id === id; })[0] || null;
+    test = (window.TESTS || []).concat(window.GK_HUB_TESTS || []).filter(function (t) { return t.id === id; })[0] || null;
   }
 
   if (!test) {
@@ -906,7 +906,7 @@
       catch (e) { return null; }
     }
     if (id === 'wrong-retry') return window.Store.wrongIds().slice(0, 50);
-    var test = (window.TESTS || []).filter(function (x) { return x.id === id; })[0];
+    var test = (window.TESTS || []).concat(window.GK_HUB_TESTS || []).filter(function (x) { return x.id === id; })[0];
     return test ? test.qids : null;
   }
   var qids = neededQids();

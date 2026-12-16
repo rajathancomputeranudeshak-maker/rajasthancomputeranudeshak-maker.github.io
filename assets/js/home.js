@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var tests = window.TESTS || [];
+  var tests = (window.TESTS || []).concat(window.GK_HUB_TESTS || []);
   var topic = tests.filter(function (t) { return t.type === 'topic'; });
   var mocks = tests.filter(function (t) { return t.type === 'mock'; });
   var pyqTests = tests.filter(function (t) { return t.type === 'pyq'; });
@@ -27,7 +27,7 @@
   cats('gk-cats', ['gk', 'ability', 'language']);
   cats('comp-cats', ['computer', 'pedagogy']);
 
-  /* Hero counters me GK Hub ke 114 tests shamil hain (kul 848);
+  /* Hero counters me GK Hub tests bhi shamil hain (kul = tests.js + GK hub);
      homepage mock list me sirf bharti mocks dikhao, GK hub mocks hub page par hain. */
   document.getElementById('mock-list').innerHTML =
     mocks.filter(function (t) { return t.exam !== 'gk'; }).slice(0, 6).map(window.testCard).join('') +

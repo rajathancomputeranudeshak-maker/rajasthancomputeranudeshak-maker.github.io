@@ -67,7 +67,7 @@
   function render() {
     rebuildSubjects();
     var done = attemptedIds();
-    var base = (window.TESTS || []).filter(function (t) {
+    var base = (window.TESTS || []).concat(window.GK_HUB_TESTS || []).filter(function (t) {
       if (state.exam === 'library' && t.exam !== 'library') return false;
       if (state.exam !== 'all' && state.exam !== 'library' && window.vacancyAllowsTest && !window.vacancyAllowsTest(state.exam, t)) return false;
       if (state.exam !== 'all' && !window.vacancyAllowsTest && t.exam !== state.exam && t.exam !== 'both') return false;
@@ -98,7 +98,7 @@
         return d !== 0 ? d : a.i - b.i;
       }).map(function (x) { return x.t; });
     }
-    var total = (window.TESTS || []).length;
+    var total = (window.TESTS || []).length + (window.GK_HUB_TESTS || []).length;
     document.getElementById('count-line').textContent =
       list.length + ' टेस्ट दिख रहे हैं (कुल ' + total + ') • दिए हुए ' + attemptedCount + ' • बाकी ' + pendingCount +
       ' — हर टेस्ट में समय, नेगेटिव मार्किंग और अंत में पूरा विश्लेषण मिलेगा।';
