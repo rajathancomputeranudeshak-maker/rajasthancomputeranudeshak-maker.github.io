@@ -4,7 +4,30 @@ var EXAMS=[['suchna','सूचना सहायक'],['anudeshak','कंप�
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function dayKey(t){var d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+/* Exam chunav sync: home (ssca_my_exam_v1) <-> Selection Coach profile
+   (ssca_coach_profile_v1.track) — ek jagah badlo, dusri jagah automatic. */
+function validExam(e){return EXAMS.some(function(x){return x[0]===e;});}
+function syncCoach(exam){
+ if(!validExam(exam))return;
+ var p=read('ssca_coach_profile_v1',null)||{};
+ p.track=exam; if(!p.hours)p.hours=4;
+ if(!p.startDate)p.startDate=dayKey();
+ write('ssca_coach_profile_v1',p);
+}
+var myExamRaw=null; try{myExamRaw=localStorage.getItem('ssca_my_exam_v1');}catch(e){}
 var myExam=read('ssca_my_exam_v1',null);
+if(!validExam(myExam)){
+ myExam=null;
+ /* Home par kabhi chuna hi nahi (key absent) aur coach me pehle se hai
+    to coach wala chunav home par le aao. Explicit null = user ne
+    'bharti badlo' kiya hai, use wapas mat lao. */
+ if(myExamRaw===null){
+  var cp=read('ssca_coach_profile_v1',null);
+  if(cp&&validExam(cp.track)){myExam=cp.track;write('ssca_my_exam_v1',myExam);}
+ }
+}else{
+ syncCoach(myExam); /* purana mismatch ho to home ka chunav coach me pakka karo */
+}
 var ob=document.getElementById('onboard');
 function renderOnboard(){
  if(!ob)return;
@@ -13,7 +36,7 @@ function renderOnboard(){
   document.getElementById('ob-change').onclick=function(){myExam=null;write('ssca_my_exam_v1',null);renderOnboard();};
  }else{
   ob.innerHTML='<section class="panel onboard"><h2>किस भर्ती की तैयारी कर रहे हो?</h2><p>एक चुनो — उसी के टेस्ट और रोज़ का प्लान सबसे ऊपर दिखेगा। बाद में बदल सकते हो।</p><div class="btn-row">'+EXAMS.map(function(e){return '<button class="btn ghost ob-exam" data-exam="'+e[0]+'" type="button">'+e[1]+'</button>';}).join('')+'</div><p class="sub">PYQ = पिछले साल के असली पेपर • GK Hub = सामान्य ज्ञान के मॉक • चयन कोच = रोज़ का प्लान बनाने वाला सहायक</p></section>';
-  ob.querySelectorAll('.ob-exam').forEach(function(b){b.onclick=function(){myExam=b.dataset.exam;write('ssca_my_exam_v1',myExam);renderOnboard();};});
+  ob.querySelectorAll('.ob-exam').forEach(function(b){b.onclick=function(){myExam=b.dataset.exam;write('ssca_my_exam_v1',myExam);syncCoach(myExam);renderOnboard();};});
  }
 }
 renderOnboard();

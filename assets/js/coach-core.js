@@ -991,6 +991,11 @@
         write(KEYS.diagnostic, { at: Date.now(), track: test.exam, bySubject: bySubject });
         var prof = read(KEYS.profile, null);
         if (!prof) write(KEYS.profile, { track: test.exam || 'both', hours: 4, startDate: today });
+        /* Home onboarding se sync: diagnostic jis bharti ka tha wahi
+           home par bhi chuni hui dikhe (sirf 5 asal bharti). */
+        if (['suchna', 'anudeshak', 'police', 'patwar', 'vdo'].indexOf(test.exam) !== -1) {
+          write('ssca_my_exam_v1', test.exam);
+        }
       }
       return res;
     },

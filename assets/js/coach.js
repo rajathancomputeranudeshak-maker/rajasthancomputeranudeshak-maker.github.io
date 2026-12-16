@@ -5,6 +5,27 @@
   var Coach = window.Coach;
   var today = Coach.dateKey();
   var profile = Coach.profile();
+  /* Exam chunav sync: home onboarding (ssca_my_exam_v1) <-> coach profile.
+     Home par Constable chuna ho to coach automatic Constable par khule,
+     aur coach ka chunav home par bhi dikhe. */
+  var EXAM5 = ['suchna', 'anudeshak', 'police', 'patwar', 'vdo'];
+  var myExamRaw = null, myExam = null;
+  try {
+    myExamRaw = localStorage.getItem('ssca_my_exam_v1');
+    myExam = JSON.parse(myExamRaw);
+  } catch (e) {}
+  if (EXAM5.indexOf(myExam) !== -1) {
+    if (!profile || profile.track !== myExam) {
+      profile = {
+        track: myExam,
+        hours: (profile && profile.hours) || 4,
+        startDate: (profile && profile.startDate) || today
+      };
+      Coach.saveProfile(profile);
+    }
+  } else if (myExamRaw === null && profile && EXAM5.indexOf(profile.track) !== -1) {
+    try { localStorage.setItem('ssca_my_exam_v1', JSON.stringify(profile.track)); } catch (e) {}
+  }
   var attempts = window.Store.attempts();
   var track = profile ? profile.track : 'both';
   var weights = Coach.subjectWeights(window.BANK, track);
@@ -505,14 +526,24 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-drill]'), function (b) {
     b.addEventListener('click', function () { startDrill(b.getAttribute('data-drill'), b); });
   });
-  document.getElementById('cf-save').addEventListener('click', function () {
+  function saveCoachSetting() {
+    var t = document.getElementById('cf-track').value;
     Coach.saveProfile({
-      track: document.getElementById('cf-track').value,
+      track: t,
       hours: parseInt(document.getElementById('cf-hours').value, 10),
       startDate: document.getElementById('cf-start').value || today
     });
+    /* Coach me badla to home par bhi wahi bharti dikhe ('both' home ke
+       5 chunav me nahi hai, isliye wahan chunav phir se poochha jayega). */
+    try {
+      localStorage.setItem('ssca_my_exam_v1',
+        JSON.stringify(EXAM5.indexOf(t) !== -1 ? t : null));
+    } catch (e) {}
     location.reload();
-  });
+  }
+  document.getElementById('cf-save').addEventListener('click', saveCoachSetting);
+  /* Bharti badalte hi automatic save + sync, save button ka intezaar nahi. */
+  document.getElementById('cf-track').addEventListener('change', saveCoachSetting);
 
   /* ---------- Typing module ---------- */
   if (!isPolice) {
