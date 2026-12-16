@@ -21,6 +21,7 @@ if(el)el.innerHTML='<section class="panel morning"><h2>'+greet+'! आज का 
 /* Updates strip */
 var up=document.getElementById('updates-strip');
 if(up)up.innerHTML='<section class="panel updates"><h3>🆕 नया क्या है</h3><ul>'+
+ '<li><b>17 दिसंबर 2026:</b> 📲 Website अब <b>App बनकर install</b> होती है — home page पर "App Install करो" बटन। Play Store के बिना, बिल्कुल free, icon home screen पर।</li>' +
  '<li><b>17 दिसंबर 2026:</b> <a href="omr-checker.html">CET OMR Marks Checker</a> जुड़ा — 150 उत्तर भरो, संभावित अंक + PDF scorecard, बिना login/mobile के। Answer key परीक्षा के बाद यहीं लगेगी।</li>' +
  '<li><b>17 दिसंबर 2026:</b> Final audit — सूचना सहायक Mock-2 जुड़ा (कुल 689 टेस्ट), पटवार mock पूरे 150 प्रश्न, VDO mock से reasoning हटाया, दिसंबर CA "अभी चल रहा है" साफ़ लिखा।</li>'+
  '<li><b>17 दिसंबर 2026:</b> वेबसाइट 3 हिस्सों में — आज की पढ़ाई, मेरी भर्ती, Revision। "आज का 1 घंटा", कमज़ोरी कार्ड, Score Ladder, Self-Race और करेंट अफेयर्स का अलग पेज जुड़ा।</li>'+

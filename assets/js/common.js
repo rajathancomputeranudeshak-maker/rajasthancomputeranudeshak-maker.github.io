@@ -5,6 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
+  window.SITE_VER = 'v95'; /* cache version — sw.js aur offline pack isi se milte hain */
 
   window.SUBJECTS = {
     history:    { label: 'राजस्थान इतिहास', group: 'gk' },
@@ -90,7 +91,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=94';
+      s.src = ROOT + src + '?v=95';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -154,7 +155,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=94';
+      s.src = ROOT + 'data/questions-en.js?v=95';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -465,7 +466,7 @@
   };
   if (!window.SITE_COUNTS) {
     var sc = document.createElement('script');
-    sc.src = ROOT + 'data/site-counts.js?v=94';
+    sc.src = ROOT + 'data/site-counts.js?v=95';
     sc.onload = function () { window.fillCounts(); };
     document.head.appendChild(sc);
   }
@@ -553,6 +554,7 @@
       '<div><h4>संपर्क</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
+      '<li><button type="button" class="foot-install" id="foot-install">📲 App Install करो — बिल्कुल Free</button></li>' +
       '<li>Instagram: <a href="https://www.instagram.com/vishalvaishnav7023" target="_blank" rel="noopener noreferrer">vishalvaishnav7023</a></li>' +
       '</ul></div></div>' +
       '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (<span data-count="pyqTotal">—</span>) और करेंट अफेयर्स (<span data-count="caTotal">—</span>) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
@@ -579,9 +581,80 @@
     document.body.classList.add('has-bottom-nav');
   }
 
+  /* ---------- PWA App Install (free, bina Play Store) ---------- */
+  var deferredInstall = null;
+  function isStandaloneApp() {
+    try { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
+    catch (e) { return false; }
+  }
+  function installDismissed() {
+    try {
+      if (localStorage.getItem('ssca_app_installed_v1') === '1') return true;
+      var t = +localStorage.getItem('ssca_install_dismissed_v1') || 0;
+      return Date.now() - t < 14 * 24 * 60 * 60 * 1000;
+    } catch (e) { return false; }
+  }
+  function showInstallHelp() {
+    var old = document.getElementById('install-help'); if (old) old.remove();
+    var ua = navigator.userAgent || '';
+    var steps;
+    if (/iphone|ipad|ipod/i.test(ua)) {
+      steps = '<li>नीचे <b>Share (⬆️)</b> बटन दबाओ</li><li><b>“Add to Home Screen”</b> चुनो</li><li><b>Add</b> दबाओ — app home screen पर आ जाएगा</li>';
+    } else if (/android/i.test(ua)) {
+      steps = '<li>Chrome के ऊपर-दाएँ <b>⋮ menu</b> दबाओ</li><li><b>“Install app”</b> या <b>“Add to Home screen”</b> चुनो</li><li><b>Install</b> दबाओ — app home screen पर आ जाएगा</li>';
+    } else {
+      steps = '<li>Browser के address bar में <b>Install (⬇️/🖥️) icon</b> दबाओ</li><li>या menu (⋮) में <b>“Install Rajasthan PYQ”</b> चुनो</li><li><b>Install</b> दबाओ — app अलग window में खुलेगा</li>';
+    }
+    var box = document.createElement('div');
+    box.id = 'install-help'; box.className = 'install-help'; box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'App install करने का तरीका');
+    box.innerHTML = '<div class="install-help-card"><button type="button" class="install-close" aria-label="बंद करो">✕</button>' +
+      '<h3>📲 Rajasthan PYQ App — बिल्कुल Free</h3>' +
+      '<p>Play Store की ज़रूरत नहीं है। यही website phone में app बनकर install हो जाएगी — icon home screen पर, बिना browser के खुलेगी, और एक बार खुले test offline भी चलेंगे।</p>' +
+      '<ol>' + steps + '</ol>' +
+      '<p class="install-note">कोई login नहीं, कोई payment नहीं, कोई extra जगह नहीं घेरता।</p></div>';
+    document.body.appendChild(box);
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.className === 'install-close') box.remove(); });
+  }
+  function startInstall() {
+    if (isStandaloneApp()) { showInstallHelp(); return; }
+    if (deferredInstall) {
+      var promptEvent = deferredInstall; deferredInstall = null;
+      promptEvent.prompt();
+      if (promptEvent.userChoice) promptEvent.userChoice.then(function (choice) {
+        if (choice && choice.outcome !== 'accepted') showInstallHelp();
+      }).catch(function () { showInstallHelp(); });
+    } else { showInstallHelp(); }
+  }
+  window.startAppInstall = startInstall;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferredInstall = e;
+    var bar = document.getElementById('install-bar'); if (bar) bar.hidden = false;
+  });
+  window.addEventListener('appinstalled', function () {
+    try { localStorage.setItem('ssca_app_installed_v1', '1'); } catch (e) {}
+    var bar = document.getElementById('install-bar'); if (bar) bar.remove();
+  });
+  var footInstall = document.getElementById('foot-install');
+  if (footInstall) footInstall.addEventListener('click', startInstall);
+  if (document.body && page !== 'test.html' && !isStandaloneApp() && !installDismissed() &&
+      (page === 'index.html' || page === '')) {
+    var bar = document.createElement('div');
+    bar.id = 'install-bar'; bar.className = 'install-bar';
+    bar.innerHTML = '<button type="button" class="install-main" id="install-main">📲 App Install करो — Free</button>' +
+      '<button type="button" class="install-x" id="install-x" aria-label="अभी नहीं">✕</button>';
+    document.body.appendChild(bar);
+    document.getElementById('install-main').addEventListener('click', startInstall);
+    document.getElementById('install-x').addEventListener('click', function () {
+      try { localStorage.setItem('ssca_install_dismissed_v1', String(Date.now())); } catch (e) {}
+      bar.remove();
+    });
+  }
+
+
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=94').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=95').catch(function () {});
     });
   }
 })();

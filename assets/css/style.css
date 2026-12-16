@@ -655,3 +655,22 @@ details.coach-sec[open]>summary h2.sec::after{content:' ▴'}
   body.omr-printing .omr-review th,body.omr-printing .omr-review td{padding:3px 6px}
   body.omr-printing{background:#fff;color:#000}
 }
+
+/* PWA App Install v95 */
+.install-bar{position:fixed;right:16px;bottom:20px;z-index:70;display:flex;align-items:stretch;gap:0;box-shadow:0 8px 24px rgba(11,79,138,.35);border-radius:999px;overflow:hidden}
+.install-bar[hidden]{display:none}
+.install-main{background:var(--blue);color:#fff;border:0;font:inherit;font-weight:800;font-size:15px;padding:13px 20px;cursor:pointer;min-height:48px}
+.install-main:hover{background:var(--blue-dark)}
+.install-x{background:var(--blue-dark);color:#fff;border:0;font:inherit;font-weight:700;padding:0 14px;cursor:pointer;min-height:48px}
+.foot-install{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;font-weight:700;text-align:left}
+.foot-install:hover{text-decoration:underline}
+.install-help{position:fixed;inset:0;z-index:90;background:rgba(6,25,45,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.install-help-card{position:relative;background:var(--card);color:var(--ink);border-radius:16px;max-width:440px;width:100%;padding:22px;box-shadow:0 16px 44px rgba(0,0,0,.3);font-size:15.5px;line-height:1.55}
+.install-help-card h3{margin:0 34px 8px 0;font-size:19px}
+.install-help-card ol{margin:10px 0;padding-left:22px}
+.install-help-card li{margin:7px 0}
+.install-note{color:var(--muted);font-size:13.5px;margin-bottom:0}
+.install-close{position:absolute;top:10px;right:10px;background:none;border:0;font:inherit;font-size:17px;cursor:pointer;color:var(--muted);width:40px;height:40px}
+@media(max-width:640px){.install-bar{left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom))}.install-main{flex:1}}
+@media print{.install-bar,.install-help{display:none!important}}
+body.test-mode .install-bar{display:none!important}
