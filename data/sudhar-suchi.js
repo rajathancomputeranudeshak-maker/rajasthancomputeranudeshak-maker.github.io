@@ -5,6 +5,12 @@ window.SUDHAR_SUCHI = [
  {
   "date": "2026-12-17",
   "category": "deleted-prashn-hataya",
+  "qid": "agri2021-q049, agri2021-q082, computor2024-q056, computor2024-q057, computor2024-q079",
+  "detail": "Official RSSB final key list se milan (Van Rakshak 130A, Agriculture Supervisor 2021, Computor 2023): final key me deleted 5 prashn bank + paper/topic test se hataye. Baaki prashno ke jawab tathya se pusht mile — kuch prashno me bank ka option-kram official booklet se alag hai, isliye jawab ka akshar (letter) alag dikh sakta hai, sahi vikalp wahi hai. Bank ab 17,430 PYQ + 300 CA = 17,730."
+ },
+ {
+  "date": "2026-12-17",
+  "category": "deleted-prashn-hataya",
   "qid": "agri2024-q059, agri2024-q070, agri2024-q046",
   "detail": "Agriculture Supervisor 2023 (04-02-2024) final key me deleted 3 prashn bank + paper/topic test se hataye — agri2024-q059 (master Q22, अग्नि पर्यायवाची), agri2024-q070 (master Q40, अम्बिकादत्त व्यास), agri2024-q046 (master Q89, महाराणा कुंभा रचना). Bank ab 17,435 PYQ + 300 CA = 17,735; Agri paper test 35 se 32 prashn."
  },
