@@ -331,5 +331,11 @@ window.SUDHAR_SUCHI = [
   "category": "jaanch",
   "qid": "conductor-jamadar-key-milan",
   "detail": "Conductor 2024 (71 prashn) aur Jamadar Grade-II 2025 (91 prashn) ka official RSSB final answer key list se milan: Jamadar 91/91 letter-match, deleted Q21 bank me nahi tha. Conductor me 20 letter-match, 51 me letter alag par sahi vikalp tathya/ganit se sahi (option-kram alag booklet set ka) — koi jawab nahi badla, koi deleted bank me nahi. Dono paper ab antim kunji milan ✓."
+ } ,
+ {
+  "date": "2026-12-17",
+  "category": "jaanch",
+  "qid": "cet131a-animal-key-milan",
+  "detail": "CET Graduation 2022 131A (134 prashn) aur Animal Attendant 2024 ke 6 phase A13/X12/C09/Y11/B14/Z10 (789 prashn) ka official RSSB final answer key list se milan: C09/Y11/Z10 poora letter-match, baaki me letter alag par sahi vikalp tathya/ganit se sahi (option-kram alag booklet set ka) — koi jawab nahi badla. Official deleted prashn (C09 Q29/30/60/113, Y11 Q88/91, Z10 Q2) bank me pehle se nahi the, isliye kuch hatana nahi pada. Saato paper ab antim kunji milan ✓."
  }
 ];
