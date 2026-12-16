@@ -107,3 +107,5 @@ assets/           CSS + JS
 - Cache v46 (Batch M): +6 PYQ Library paper, 498 PYQ (Sr Teacher 2024 GK-A, Protection Officer 2024, Computor 2021, Supervisor Woman 2026, Conductor 2025, Agri Supervisor 2024). Bank 40,649, PYQ 11,404, Library 77 paper. Kuch paper preliminary/provisional key label sahit.
 
 - Cache v53 (Batch P): +5 PYQ Library paper, 576 PYQ (Fourth A23Z 108, DB29 108, JK1 104, Deputy Jailor 2024 P1 136 + P2 120) chunk-5 me. Bank 41,688, PYQ 12,443, Library 88 paper. Fourth primary-key label (final-key milan baaki), Deputy Jailor official final key 05-10-2026 assert. 9 duplicate hataye.
+
+- Cache v54 (Batch U): +6 PYQ Library paper, 418 PYQ (LDC 2024 P2 129, Van Rakshak 2020 S2 86, Sr Teacher 2022 GK-A Re-Exam 74, School Lecturer B 2018 62 + B 2022 52, Vanpal 2020 S1 partial 15) chunk-6 me. Bank 43,246, PYQ 14,001, Library 107 test. Key-list milan pending label sab par; 1 duplicate + LDC overlap 5 hataye, ldc2024p2-q010 uttar sudhara.
