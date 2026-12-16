@@ -41,7 +41,7 @@
   /* --- Assemble full bank (chunks may be lazy-loaded; see loadBank) --- */
   function buildBank() {
     /* Sirf asal PYQ + Current Affairs. AI practice prashn hata diye gaye
-       (2026-12-16, Vishal ka aadesh) — bank = 17,438 PYQ + 300 CA. */
+       (2026-12-16, Vishal ka aadesh) — bank = 17,435 PYQ + 300 CA. */
     var bank = [];
     (window.QUESTIONS_CURRENT || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_POLICE_PYQ || []).forEach(function (q) { bank.push(q); });
@@ -90,7 +90,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=80';
+      s.src = ROOT + src + '?v=82';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -139,7 +139,7 @@
   window.subjectCount = function (s) {
     /* Rajasthan GK card = GK Special hub pool (tag-based, alag subject nahi);
        CA card = 300 month-wise CA prashn (472 me PYQ current bhi hai). */
-    if (s === 'rajasthan-gk') return (window.GK_HUB && window.GK_HUB.rajasthan && window.GK_HUB.rajasthan.pool) || 7721;
+    if (s === 'rajasthan-gk') return (window.GK_HUB && window.GK_HUB.rajasthan && window.GK_HUB.rajasthan.pool) || 7719;
     if (s === 'india-gk') return (window.GK_HUB && window.GK_HUB.india && window.GK_HUB.india.pool) || 532;
     if (s === 'current') return 300;
     if (window.bankLoaded()) return window.BANK.filter(function (q) { return q.subject === s; }).length;
@@ -154,7 +154,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=80';
+      s.src = ROOT + 'data/questions-en.js?v=82';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -534,7 +534,7 @@
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
       '<li>Instagram: <a href="https://www.instagram.com/vishalvaishnav7023" target="_blank" rel="noopener noreferrer">vishalvaishnav7023</a></li>' +
       '</ul></div></div>' +
-      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (17,438) और करेंट अफेयर्स (300) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
+      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (17,435) और करेंट अफेयर्स (300) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
       '</div>';
   }
   fixRootLinks(header);
@@ -542,7 +542,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=80').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=82').catch(function () {});
     });
   }
 })();
