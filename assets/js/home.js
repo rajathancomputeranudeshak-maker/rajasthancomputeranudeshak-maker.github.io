@@ -5,12 +5,16 @@
   var mocks = tests.filter(function (t) { return t.type === 'mock'; });
   var pyqTests = tests.filter(function (t) { return t.type === 'pyq'; });
 
+  /* Ginati ek hi auto-source se (data/site-counts.js); na mile to asal data se gin kar */
+  var SC = window.SITE_COUNTS || { testsTotal: tests.length, total: window.bankTotal(),
+    byType: { topic: topic.length, mock: mocks.length, pyq: pyqTests.length } };
+  var fmt = window.fmtNum || function (n) { return n; };
   document.getElementById('hero-stats').innerHTML =
-    '<div class="hstat"><b>' + tests.length + '</b><span>कुल टेस्ट</span></div>' +
-    '<div class="hstat"><b>' + window.bankTotal() + '</b><span>प्रश्न बैंक</span></div>' +
-    '<div class="hstat"><b>' + topic.length + '</b><span>टॉपिक टेस्ट</span></div>' +
-    '<div class="hstat"><b>' + mocks.length + '</b><span>फुल मॉक टेस्ट</span></div>' +
-    '<div class="hstat"><b>' + pyqTests.length + '</b><span>PYQ पेपर टेस्ट (180 असली पेपर)</span></div>';
+    '<div class="hstat"><b>' + fmt(SC.testsTotal) + '</b><span>कुल टेस्ट</span></div>' +
+    '<div class="hstat"><b>' + fmt(SC.total) + '</b><span>प्रश्न बैंक (सिर्फ़ असली PYQ + CA)</span></div>' +
+    '<div class="hstat"><b>' + fmt(SC.byType.topic) + '</b><span>टॉपिक टेस्ट</span></div>' +
+    '<div class="hstat"><b>' + fmt(SC.byType.mock) + '</b><span>फुल मॉक टेस्ट</span></div>' +
+    '<div class="hstat"><b>' + fmt(SC.byType.pyq) + '</b><span>PYQ पेपर टेस्ट (असली पेपर)</span></div>';
 
   function cats(elId, groups) {
     var html = '';
@@ -63,6 +67,33 @@
         '<p>50 प्रश्न का डायग्नोस्टिक टेस्ट दें, कोच आपके कमज़ोर विषय पहचानकर रोज़ का मिशन, Adaptive टेस्ट और 180 दिन का प्लान बनाएगा।</p></div>' +
         '<a class="btn saffron" href="coach.html">Selection Coach शुरू करें</a></div>';
     }
+  }
+
+  /* Aaj kya padhun — ek saaf rasta, bhatkav khatm. Haalat ke hisaab se 3 kadam. */
+  var tp = document.getElementById('today-path');
+  if (tp) {
+    var attempts = window.Store.attempts();
+    var due = (window.Coach && window.Coach.dueCount) ? window.Coach.dueCount() : 0;
+    var wrong = window.Store.wrongIds().length;
+    var steps;
+    if (!attempts.length) {
+      steps = [
+        ['1', 'पहले स्तर जाँचो', '50 प्रश्न का डायग्नोस्टिक — कमज़ोर विषय साफ़ होंगे', 'coach.html', 'डायग्नोस्टिक शुरू करो'],
+        ['2', '80/20 नोट्स पढ़ो', 'सबसे ज़्यादा पूछे जाने वाले टॉपिक, पेज-दर-पेज', 'notes.html', 'नोट्स खोलो'],
+        ['3', 'एक टॉपिक टेस्ट दो', 'असली PYQ से बना टेस्ट, व्याख्या सहित', 'tests.html?type=topic', 'टॉपिक टेस्ट चुनो']
+      ];
+    } else {
+      steps = [
+        ['1', due ? ('रिवीजन due: ' + due + ' प्रश्न') : 'आज का मिशन', due ? 'पहले due रिवीजन, फिर नया' : 'कोच का आज का मिशन पूरा करो', 'coach.html', 'कोच खोलो'],
+        ['2', wrong ? ('गलती रजिस्टर: ' + wrong + ' प्रश्न') : '80/20 नोट्स', wrong ? 'गलत हुए प्रश्न दोबारा सही करो' : 'कमज़ोर विषय के नोट्स पढ़ो', wrong ? 'progress.html' : 'notes.html', wrong ? 'गलतियाँ देखो' : 'नोट्स खोलो'],
+        ['3', 'एक असली पेपर दो', 'PYQ पेपर असली समय-सीमा में, कुंजी-badge देखकर चुनो', 'pyq.html', 'PYQ पेपर चुनो']
+      ];
+    }
+    tp.innerHTML = '<section class="today-path"><h2>आज क्या पढ़ूँ?</h2><div class="today-grid">' +
+      steps.map(function (st) {
+        return '<article class="today-card"><span class="today-num">' + st[0] + '</span><h3>' + st[1] +
+          '</h3><p>' + st[2] + '</p><a class="btn small" href="' + st[3] + '">' + st[4] + '</a></article>';
+      }).join('') + '</div></section>';
   }
 })();
 

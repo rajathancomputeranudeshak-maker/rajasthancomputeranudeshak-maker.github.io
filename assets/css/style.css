@@ -442,3 +442,27 @@ body.strict-paused #q-area,body.strict-paused .palette-card{visibility:hidden}
 body.simple-mode #sprint-cta, body.simple-mode #drill-cta, body.simple-mode #master-cta { display:none !important; }
 body.simple-mode nav.main a[href*="analysis"], body.simple-mode nav.main a[href*="gk-hub"] { display:none; }
 .test-grid .test-card, .cat-grid .cat-card { content-visibility:auto; contain-intrinsic-size:auto 180px; }
+
+/* ===== P0 structure: bottom nav, key badge, aaj-kya-padhun ===== */
+.bottom-nav{display:none}
+.tag.key-final{background:#e2f4e8;color:#0d6b34;border:1px solid #9fd8b4}
+.tag.key-primary{background:#fff3d6;color:#8a5a00;border:1px solid #ecd28a}
+.tag.key-cross{background:#e3f0fb;color:#0b4f8a;border:1px solid #a9cdec}
+.tag.key-pending{background:#fde7e4;color:#9c2b1d;border:1px solid #f2b3a9}
+.today-path{margin:0 0 18px}
+.today-path h2{margin:0 0 10px;font-size:22px}
+.today-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.today-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);position:relative}
+.today-card h3{margin:0 0 6px;font-size:17px;padding-right:34px}
+.today-card p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.today-num{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--saffron);color:#fff;font-weight:800;display:grid;place-items:center}
+@media(max-width:720px){
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 14px rgba(11,79,138,.14);padding-bottom:env(safe-area-inset-bottom)}
+  .bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px 7px;font-size:17px;color:var(--muted);font-weight:700}
+  .bottom-nav a span{font-size:12px}
+  .bottom-nav a.active{color:var(--blue)}
+  .bottom-nav a:hover{text-decoration:none}
+  body.has-bottom-nav{padding-bottom:64px}
+  nav.main a{padding:10px 16px}
+}
+@media print{.bottom-nav{display:none!important}}

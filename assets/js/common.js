@@ -90,7 +90,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=82';
+      s.src = ROOT + src + '?v=83';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -154,7 +154,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=82';
+      s.src = ROOT + 'data/questions-en.js?v=83';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -448,6 +448,28 @@
     location.href = 'test.html?id=coach-' + kind;
   };
 
+
+  /* --- Ginati ka EK auto-source (data/site-counts.js, tools/generate-site-data.js se banta hai).
+     Haath se likhi ginati kahin nahi — [data-count] wale tatva yahin se bharte hain. --- */
+  window.fmtNum = function (n) { return Number(n || 0).toLocaleString('en-IN'); };
+  window.fillCounts = function () {
+    var c = window.SITE_COUNTS; if (!c) return;
+    var map = { total: c.total, pyqTotal: c.pyqTotal, caTotal: c.caTotal, testsTotal: c.testsTotal,
+      topicTests: c.byType.topic, mockTests: c.byType.mock, pyqPapers: c.byType.pyq,
+      libraryPapers: c.pyqByExam.library, policePapers: c.pyqByExam.police,
+      patwarPapers: c.pyqByExam.patwar, vdoPapers: c.pyqByExam.vdo };
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var v = map[el.getAttribute('data-count')];
+      if (v != null) el.textContent = window.fmtNum(v);
+    });
+  };
+  if (!window.SITE_COUNTS) {
+    var sc = document.createElement('script');
+    sc.src = ROOT + 'data/site-counts.js?v=83';
+    sc.onload = function () { window.fillCounts(); };
+    document.head.appendChild(sc);
+  }
+
   /* --- Header / footer --- */
   var page = (location.pathname.split('/').pop() || 'index.html');
   var examParam = null;
@@ -479,19 +501,10 @@
       '<button type="button" class="pref-btn" id="pref-simple" title="Saral mode: kam bheed, sirf zaroori cheezein">' + (prefs.simple ? 'सभी फीचर' : 'सरल मोड') + '</button>' +
       '</div></div><nav class="main" aria-label="मुख्य नेविगेशन">' +
       navLink('index.html', window.t('home')) +
-      navLink('coach.html', window.t('coach')) +
       navLink('tests.html', window.t('tests')) +
-      navLink('gk-hub.html', 'GK Special') +
-      navLink('notes.html', '80/20 नोट्स') +
-      navLink('vacancy.html?exam=suchna', 'सूचना सहायक') +
-      navLink('vacancy.html?exam=anudeshak', 'अनुदेशक') +
-      navLink('vacancy.html?exam=police', 'पुलिस') +
-      navLink('vacancy.html?exam=patwar', 'पटवार') +
-      navLink('vacancy.html?exam=vdo', 'VDO') +
       navLink('pyq.html', window.t('pyq')) +
-      navLink('analysis.html', window.t('analysis')) +
-      navLink('syllabus.html', window.t('syllabus')) +
-      navLink('progress.html', window.t('progress')) +
+      navLink('notes.html', '80/20 नोट्स') +
+      navLink('coach.html', window.t('coach')) +
       '</nav></div>';
     document.getElementById('pref-theme').addEventListener('click', function () {
       window.Prefs.set({ theme: prefs.theme === 'dark' ? 'light' : 'dark' }); location.reload();
@@ -534,15 +547,29 @@
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
       '<li>Instagram: <a href="https://www.instagram.com/vishalvaishnav7023" target="_blank" rel="noopener noreferrer">vishalvaishnav7023</a></li>' +
       '</ul></div></div>' +
-      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (17,435) और करेंट अफेयर्स (300) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
+      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (<span data-count="pyqTotal">—</span>) और करेंट अफेयर्स (<span data-count="caTotal">—</span>) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
       '</div>';
   }
   fixRootLinks(header);
   fixRootLinks(footer);
+  window.fillCounts();
+  /* Mobile bottom nav — wahi 5 mukhya raste, angutha-pahunch me */
+  if (document.body && page !== 'test.html') {
+    var bn = document.createElement('nav');
+    bn.className = 'bottom-nav'; bn.setAttribute('aria-label', 'मुख्य नेविगेशन (मोबाइल)');
+    bn.innerHTML =
+      navLink('index.html', '🏠<span>होम</span>') +
+      navLink('tests.html', '📝<span>टेस्ट</span>') +
+      navLink('pyq.html', '📄<span>PYQ</span>') +
+      navLink('notes.html', '📚<span>नोट्स</span>') +
+      navLink('coach.html', '🎯<span>कोच</span>');
+    document.body.appendChild(bn);
+    document.body.classList.add('has-bottom-nav');
+  }
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=82').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=83').catch(function () {});
     });
   }
 })();

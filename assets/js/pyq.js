@@ -1,5 +1,14 @@
 (function () {
   'use strict';
+  var ksEl = document.getElementById('key-summary');
+  if (ksEl && window.KEY_STATUS_SUMMARY) {
+    var k = window.KEY_STATUS_SUMMARY;
+    ksEl.innerHTML = '<div class="note"><b>कुंजी-स्थिति (ईमानदार हिसाब):</b> कुल ' + k.papers +
+      ' PYQ पेपरों में से <b>' + k.final + '</b> का अंतिम कुंजी से मिलान हो चुका है, <b>' + k.primary +
+      '</b> प्राथमिक/मॉडल कुंजी पर हैं और <b>' + k.pending + '</b> का कुंजी-मिलान अभी बाकी है' +
+      (k.cross ? ' (<b>' + k.cross + '</b> आधिकारिक कुंजी से cross-check)' : '') +
+      '। हर पेपर कार्ड पर उसका badge लगा है — मिलान बाकी वाले पेपर को अंतिम-कुंजी वाला न समझें।</div>';
+  }
   var pyqTests = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam !== 'police' && t.exam !== 'patwar' && t.exam !== 'vdo' && t.exam !== 'library'; });
   var policePyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === 'police'; });
   var policeEl = document.getElementById('pyq-police');

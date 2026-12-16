@@ -4,6 +4,15 @@
   var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक', gk: 'GK Special (सभी भर्तियाँ)', supplementary: 'पूरक — सिलेबस से बाहर', library: 'PYQ Library (RSSB + RPSC)' };
   var TYPE_LABEL = { topic: 'टॉपिक टेस्ट', mock: 'फुल मॉक', pyq: 'PYQ टेस्ट', coach: 'चयन कोच' };
 
+  /* Har PYQ paper par key-status badge — data/key-status.js (auto-generated,
+     har prashn ke source label se). Final-key milan hua ya baki, saaf dikhe. */
+  function keyBadge(t) {
+    if (!t || t.type !== 'pyq' || !window.KEY_STATUS) return '';
+    var k = window.KEY_STATUS[t.id]; if (!k) return '';
+    return '<span class="tag key-' + k.status + '" title="कुंजी स्थिति: ' + window.esc(k.label) +
+      ' (' + k.total + ' प्रश्नों के source label से)">' + window.esc(k.label) + '</span>';
+  }
+  window.keyBadge = keyBadge;
   window.testCard = function (t, examCtx) {
     var best = window.Store.bestFor(t.id);
     var attempts = window.Store.attemptsFor(t.id).length;
@@ -20,7 +29,8 @@
       '<div class="tags"><span class="tag ' + t.type + '">' + (TYPE_LABEL[t.type] || t.type || '') + '</span>' +
       '<span class="tag">' + ((t.subject === 'current' && examCtx && EXAM_LABEL[examCtx]) ? EXAM_LABEL[examCtx] : (EXAM_LABEL[t.exam] || t.exam || '')) + '</span>' +
       (t.subject ? '<span class="tag topic">' + window.esc(window.subjectLabel(t.subject)) + '</span>' : '') +
-      (t.paper ? '<span class="tag topic">' + window.esc(t.paper) + '</span>' : '') + '</div>' +
+      (t.paper ? '<span class="tag topic">' + window.esc(t.paper) + '</span>' : '') +
+      keyBadge(t) + '</div>' +
       '<h3>' + window.esc(t.title) + '</h3>' +
       '<div class="meta"><span><b>' + t.qids.length + '</b> प्रश्न</span>' +
       '<span><b>' + ((t.marks > 0 && !(t.perQ > 0 && t.marks < t.perQ * t.qids.length - Math.max(0.51, t.perQ * t.qids.length * 0.01))) ? t.marks : Math.round((t.perQ || 1) * t.qids.length * 100) / 100) + '</b> अंक</span>' +
