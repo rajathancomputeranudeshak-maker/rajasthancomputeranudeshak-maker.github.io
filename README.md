@@ -102,4 +102,5 @@ assets/           CSS + JS
 - Negative Marking Coach: result par 50-50 EV, breakeven %, tukka cost.
 - Offline Pack per exam: Cache Storage me core + exam chunks download, progress + MB status.
 
+- Cache v47 (Batch N): +3 PYQ Library paper, 225 PYQ (Sr Teacher 2024 GK Group-C 74 + Group-D 81, RSSB Librarian Grade-III 2024 Paper-I 70). Bank 40,874, PYQ 11,629, Library 80 paper. REET 2022 L2 Science-Maths 137 amended final key 31-01-2025 se cross-check (87/87 match, deleted bahar). Gaps: Sr Teacher Group-B, Lab Assistant 2022, Headmaster 2021 — verifiable text nahi (scanned/login-gated), 0 jode.
 - Cache v46 (Batch M): +6 PYQ Library paper, 498 PYQ (Sr Teacher 2024 GK-A, Protection Officer 2024, Computor 2021, Supervisor Woman 2026, Conductor 2025, Agri Supervisor 2024). Bank 40,649, PYQ 11,404, Library 77 paper. Kuch paper preliminary/provisional key label sahit.
