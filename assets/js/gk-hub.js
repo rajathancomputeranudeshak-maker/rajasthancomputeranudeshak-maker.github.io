@@ -55,7 +55,7 @@
     rajSubjectsEl.innerHTML = RAJ_SUBJECTS.map(function (s) {
       var n = s[0] === 'science' ? null : (raj.bySubject || {})[s[0]];
       return '<a class="cat-card" href="tests.html?subject=' + s[0] + '"><h3>' + esc(s[1]) + '</h3>' +
-        '<div class="en">' + (n != null ? n.toLocaleString('en-IN') + ' अभ्यास प्रश्न (hub पूल)' : 'भारत GK hub में श्रेणी drill भी है') + '</div></a>';
+        '<div class="en">' + (n != null ? n.toLocaleString('en-IN') + ' असली PYQ (hub पूल)' : 'भारत GK hub में श्रेणी drill भी है') + '</div></a>';
     }).join('');
   }
   cards('raj-mocks', byKind('rajasthan', 'mock'));

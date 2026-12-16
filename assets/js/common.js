@@ -38,88 +38,16 @@
     'india-gk': { label: 'भारत GK (India GK)', group: 'gk' }
   };
 
-  /* --- Build date-fact MCQs from RAJASTHAN_GK_DATES (deterministic options) --- */
-  var DATE_SUBJECT = {
-    'दुर्ग (निर्माण/समय)': 'culture',
-    'प्रमुख संत (जन्म)': 'culture',
-    'प्रमुख लोक देवता & देवियाँ (जन्म)': 'culture',
-    'महल (समय)': 'culture',
-    'मंदिर (समय)': 'culture',
-    'प्रमुख हवेलियाँ, छतरियां & स्मारक (समय)': 'culture',
-    'प्रमुख अभयारण्य / राष्ट्रीय उद्यान (दर्जा वर्ष)': 'geography',
-    'प्रमुख शिलालेख (समय)': 'history',
-    'प्रजामण्डल (समय)': 'history',
-    'इतिहासकार / क्रांतिकारी (काल/जन्म)': 'history',
-    'प्रमुख युद्ध (सन्)': 'history',
-    'प्रमुख किसान आन्दोलन (सन्)': 'history',
-    'बाघ परियोजनाएं / मृगवन (दर्जा वर्ष)': 'geography',
-    'उद्योग (वर्ष)': 'economy',
-    'प्रमुख संधियाँ & क्रांति (सन्)': 'history',
-    'प्रमुख सभ्यताऐं (उत्खनन/समय)': 'history'
-  };
-
-  function hash(str) {
-    var h = 2166136261;
-    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return h >>> 0;
-  }
-
-  function dateQuestions() {
-    var out = [], n = 0;
-    var data = window.RAJASTHAN_GK_DATES || {};
-    Object.keys(data).forEach(function (cat) {
-      var facts = data[cat];
-      var years = [];
-      facts.forEach(function (f) { if (years.indexOf(f[1]) === -1) years.push(f[1]); });
-      facts.forEach(function (f, idx) {
-        n++;
-        var seed = hash(cat + '|' + f[0]);
-        var distract = [];
-        var pool = years.filter(function (y) { return y !== f[1]; });
-        for (var k = 0; k < pool.length && distract.length < 3; k++) {
-          var pick = pool[(seed + k * 7) % pool.length];
-          if (distract.indexOf(pick) === -1) distract.push(pick);
-        }
-        var options = distract.slice();
-        var pos = seed % 4;
-        options.splice(pos, 0, f[1]);
-        out.push({
-          id: 'date-' + ('00' + n).slice(-3) + '-' + idx,
-          subject: DATE_SUBJECT[cat] || 'history',
-          topic: cat, subtopic: 'महत्वपूर्ण तिथियाँ',
-          exam: ['suchna', 'anudeshak'], difficulty: 'medium',
-          q: '‘' + f[0] + '’ से संबंधित सही समय/वर्ष कौन-सा है? (' + cat + ')',
-          options: options, answer: pos,
-          explanation: f[0] + ' — ' + f[1] + '।',
-          source: 'practice'
-        });
-      });
-    });
-    return out;
-  }
-
   /* --- Assemble full bank (chunks may be lazy-loaded; see loadBank) --- */
   function buildBank() {
+    /* Sirf asal PYQ + Current Affairs. AI practice prashn hata diye gaye
+       (2026-12-16, Vishal ka aadesh) — bank = 17,455 PYQ + 300 CA. */
     var bank = [];
-    (window.QUESTIONS_GK || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_COMPUTER || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_WAVE1 || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_WAVE2 || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_WAVE3 || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_WAVE4 || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_WAVE5 || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_WAVE6 || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_CURRENT || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_POLICE || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_POLICE_PYQ || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_PATWAR || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_PATWAR_PYQ || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_VDO || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_VDO_PYQ || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_NONVERBAL || []).forEach(function (q) { bank.push(q); });
-    (window.QUESTIONS_INDIA_GK || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_LIBRARY_PYQ || []).forEach(function (q) { bank.push(q); });
-    dateQuestions().forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_PYQ || []).forEach(function (q) { bank.push(q); });
     window.BANK = bank;
     window.BANK_BY_ID = {};
@@ -132,49 +60,11 @@
      Blueprint Update 3: chunks parallel load hote hain, aur ek test ke liye
      sirf uske qids wale chunks (loadForQids) — pura ~24 MB bank nahi. */
   var BANK_CHUNKS = [
-    'data/questions-gk.js', 'data/questions-computer.js',
-    'data/questions-wave1-gk.js', 'data/questions-wave1-computer.js',
-    'data/questions-wave2-gk.js', 'data/questions-wave2-ability.js', 'data/questions-wave2-computer.js',
-    'data/questions-wave3-gk.js', 'data/questions-wave3-gk2.js', 'data/questions-wave3-ability.js', 'data/questions-wave3-computer.js', 'data/questions-wave3-computer2.js',
-    'data/questions-wave4-gk.js', 'data/questions-wave4-gk2.js', 'data/questions-wave4-gk3.js', 'data/questions-wave4-ability.js', 'data/questions-wave4-computer.js', 'data/questions-wave4-computer2.js',
-    'data/questions-wave5-gk.js', 'data/questions-wave5-gk2.js', 'data/questions-wave6.js', 'data/questions-wave6-2.js', 'data/questions-current.js',
-    'data/rajasthan-gk-dates.js', 'data/pyq.js',
-    'data/questions-police.js', 'data/questions-police-pyq.js',
-    'data/questions-patwar.js', 'data/questions-patwar-pyq.js',
-    'data/questions-vdo.js', 'data/questions-vdo-pyq.js',
-    'data/questions-nonverbal.js', 'data/questions-india-gk.js',
+    'data/questions-current.js', 'data/pyq.js',
+    'data/questions-police-pyq.js', 'data/questions-patwar-pyq.js',
+    'data/questions-vdo-pyq.js',
     'data/questions-library-pyq.js', 'data/questions-library-pyq-2.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js', 'data/questions-library-pyq-9.js'
   ];
-  /* qid-prefix -> chunk file, taaki ek test ke liye sirf zaroori chunks load hon */
-  var CHUNK_RULES = {};
-  [
-    'base-cf base-db base-dbms base-dsa base-fund base-itd base-net base-off base-office base-os base-ped base-prog base-sad base-sec base-web: data/questions-computer.js',
-    'ca: data/questions-current.js',
-    'base-cult base-eco base-geo base-hist base-num base-pol base-rea base-sci: data/questions-gk.js',
-    'cf-w1 db-w1 dsa-w1 itd-w1 net-w1 off-w1 os-w1 ped-w1 prog-w1 sad-w1 sec-w1 web-w1: data/questions-wave1-computer.js',
-    'cult-w1 dist-w1 eco-w1 geo-w1 hist-w1 num-w1 pol-w1 rea-w1 sci-w1: data/questions-wave1-gk.js',
-    'num-w2 rea-w2 sci-w2: data/questions-wave2-ability.js',
-    'db-w2 dsa-w2 fund-w2 itd-w2 net-w2 off-w2 os-w2 ped-w2 prog-w2 sad-w2 sec-w2 web-w2: data/questions-wave2-computer.js',
-    'cult-w2 dist-w2 eco-w2 geo-w2 hist-w2 pol-w2: data/questions-wave2-gk.js',
-    'num-w3 rea-w3 sci-w3: data/questions-wave3-ability.js',
-    'db-w3 net-w3 os-w3 prog-w3: data/questions-wave3-computer.js',
-    'dsa-w3 fun-w3 itd-w3 off-w3 ped-w3 sad-w3 sec-w3 web-w3: data/questions-wave3-computer2.js',
-    'cult-w3 hist-w3: data/questions-wave3-gk.js',
-    'dist-w3 eco-w3 geo-w3 pol-w3: data/questions-wave3-gk2.js',
-    'num-w4 rea-w4: data/questions-wave4-ability.js',
-    'db-w4 net-w4 os-w4 prog-w4: data/questions-wave4-computer.js',
-    'dsa-w4 fun-w4 itd-w4 off-w4 ped-w4 sad-w4 sec-w4 web-w4: data/questions-wave4-computer2.js',
-    'cult-w4 hist-w4: data/questions-wave4-gk.js',
-    'geo-w4 sci-w4: data/questions-wave4-gk2.js',
-    'dist-w4 eco-w4 pol-w4: data/questions-wave4-gk3.js',
-    'cult-w5 geo-w5 hist-w5: data/questions-wave5-gk.js',
-    'dist-w5 eco-w5 pol-w5 sci-w5: data/questions-wave5-gk2.js',
-    'dbms-w6 dist-w6 dsa-w6 fun-w6 itd-w6 net-w6 num-w6 off-w6 os-w6 ped-w6 prog-w6 sad-w6 sec-w6 web-w6: data/questions-wave6-2.js',
-    'cult-w6 eco-w6 geo-w6 hist-w6 pol-w6 rea-w6 sci-w6: data/questions-wave6.js'
-  ].forEach(function (line) {
-    var parts = line.split(': ');
-    parts[0].split(' ').forEach(function (k) { CHUNK_RULES[k] = parts[1]; });
-  });
   function chunkForQid(id) {
     if (/^(jamadar2025|si2025p2-0604|reet2024l1|reet2024l2s2)-/.test(id)) return 'data/questions-library-pyq-9.js';
     if (!id) return null;
@@ -187,33 +77,11 @@
     if (/^(si2021b|si2021c|reet2025|agri2026|lab2026|fg2022|vanpal2026|cet2022)-/.test(id)) return 'data/questions-library-pyq-2.js';
     if (/^(jracc2023|eoro2025|ras2016|ras2015|cet2022sr|cet2024grad2|reet2022|ras2013o|ras2013d)-/.test(id)) return 'data/questions-library-pyq-3.js';
     if (id.indexOf('pyq-') === 0) return 'data/pyq.js';
-    if (id.indexOf('polp-') === 0) return 'data/questions-police.js';
     if (/^pol20/.test(id)) return 'data/questions-police-pyq.js';
-    if (id.indexOf('patp-') === 0) return 'data/questions-patwar.js';
     if (/^pat20/.test(id)) return 'data/questions-patwar-pyq.js';
-    if (id.indexOf('vdop-') === 0) return 'data/questions-vdo.js';
     if (/^vdo/.test(id)) return 'data/questions-vdo-pyq.js';
-    if (id.indexOf('nv-') === 0) return 'data/questions-nonverbal.js';
-    if (id.indexOf('indgk-') === 0) return 'data/questions-india-gk.js';
     if (id.indexOf('ca-') === 0) return 'data/questions-current.js';
-    if (id.indexOf('date-') === 0) return 'data/rajasthan-gk-dates.js';
-    if (id.indexOf('top-w4-') === 0) {
-      var tn = parseInt(id.slice(7), 10);
-      if (tn <= 4 || (tn >= 20 && tn <= 23)) return 'data/questions-wave4-computer.js';
-      if (tn <= 10) return 'data/questions-wave4-computer2.js';
-      if (tn <= 12 || tn === 24 || tn === 25) return 'data/questions-wave4-gk.js';
-      if (tn <= 14 || tn === 26 || tn === 29) return 'data/questions-wave4-gk2.js';
-      if (tn <= 17 || tn === 30) return 'data/questions-wave4-gk3.js';
-      return 'data/questions-wave4-ability.js';
-    }
-    var m = id.match(/^([a-z]+)-w(\d)-(\d+)/);
-    if (m) {
-      var num = parseInt(m[3], 10);
-      if (m[1] === 'geo' && m[2] === '5' && num >= 158) return 'data/questions-wave5-gk2.js';
-      if (m[1] === 'rea' && m[2] === '6' && num >= 85) return 'data/questions-wave6-2.js';
-      return CHUNK_RULES[m[1] + '-w' + m[2]] || null;
-    }
-    return CHUNK_RULES['base-' + id.split('-')[0]] || null;
+    return null; /* anjaan id = poora bank load (loadForQids) */
   }
   window.chunkForQid = chunkForQid;
   var loadedChunks = {}, chunkPromises = {};
@@ -222,7 +90,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=74';
+      s.src = ROOT + src + '?v=75';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -271,8 +139,8 @@
   window.subjectCount = function (s) {
     /* Rajasthan GK card = GK Special hub pool (tag-based, alag subject nahi);
        CA card = 300 month-wise CA prashn (472 me PYQ current bhi hai). */
-    if (s === 'rajasthan-gk') return (window.GK_HUB && window.GK_HUB.rajasthan && window.GK_HUB.rajasthan.pool) || 9042;
-    if (s === 'india-gk') return (window.GK_HUB && window.GK_HUB.india && window.GK_HUB.india.pool) || 3347;
+    if (s === 'rajasthan-gk') return (window.GK_HUB && window.GK_HUB.rajasthan && window.GK_HUB.rajasthan.pool) || 8097;
+    if (s === 'india-gk') return (window.GK_HUB && window.GK_HUB.india && window.GK_HUB.india.pool) || 533;
     if (s === 'current') return 300;
     if (window.bankLoaded()) return window.BANK.filter(function (q) { return q.subject === s; }).length;
     return (window.BANK_INDEX && window.BANK_INDEX.bySubject[s]) || 0;
@@ -286,7 +154,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=74';
+      s.src = ROOT + 'data/questions-en.js?v=75';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -674,7 +542,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=74').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=75').catch(function () {});
     });
   }
 })();

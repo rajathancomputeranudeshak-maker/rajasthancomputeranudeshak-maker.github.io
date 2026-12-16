@@ -778,7 +778,7 @@
           ? '<div class="trap-note">🪤 <b>जाल कहाँ था:</b> ' + window.esc(window.AppF.trapNote(q, answers[i])) + '</div>' : '') +
         (window.AppF ? window.AppF.reportBtn(q.id) : '') +
         (q.source && q.source !== 'practice'
-          ? '<button type="button" class="btn small bridge-btn" data-bridge="' + window.esc(q.id) + '">इसी concept पर 5 hard practice सवाल हल करो →</button>'
+          ? '<button type="button" class="btn small bridge-btn" data-bridge="' + window.esc(q.id) + '">इसी concept पर 5 और असली PYQ हल करो →</button>'
           : '') + '</div>';
     }).join(''); }
 
@@ -877,7 +877,7 @@
             var qs = window.Coach.bridgeQuestions(window.BANK, pyq, 5);
             if (!qs.length) { b.disabled = false; return; }
             window.launchCoachTest('bridge', 'PYQ Concept Drill — ' + window.subjectLabel(pyq.subject),
-              qs, 5, 0.3333, 'PYQ के concept पर 5 hard practice सवाल (ये PYQ नहीं, अभ्यास प्रश्न हैं)। नेगेटिव मार्किंग −1/3।');
+              qs, 5, 0.3333, 'PYQ के concept पर 5 और असली PYQ। नेगेटिव मार्किंग −1/3।');
           }).catch(function () { b.disabled = false; });
         });
       });

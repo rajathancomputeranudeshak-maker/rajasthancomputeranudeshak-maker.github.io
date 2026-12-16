@@ -53,6 +53,9 @@
       return s / 4294967296;
     };
   }
+  /* Bank me ab sirf asal PYQ + Current Affairs hain (AI practice hataye
+     2026-12-16). Coach pool = PYQ + CA dono. */
+  function usableQ(q) { return !!q && (q.source !== 'practice' || q.subject === 'current'); }
   function shuffled(arr, seedStr) {
     var a = arr.slice(), r = rng(seedStr);
     for (var i = a.length - 1; i > 0; i--) {
@@ -260,9 +263,9 @@
   function poolFor(bank, track, subject) {
     var prefix = LEVEL_PREFIX[track] && LEVEL_PREFIX[track][subject];
     var pool = bank.filter(function (q) {
-      return q.subject === subject && q.source === 'practice' && (!prefix || q.id.indexOf(prefix) === 0);
+      return q.subject === subject && usableQ(q) && (!prefix || q.id.indexOf(prefix) === 0);
     });
-    return pool.length ? pool : bank.filter(function (q) { return q.subject === subject && q.source === 'practice'; });
+    return pool.length ? pool : bank.filter(function (q) { return q.subject === subject && usableQ(q); });
   }
 
   /* Diagnostic: 50 practice questions sampled by PYQ weightage */
@@ -345,7 +348,7 @@
       }
     }
     if (out.length < n) { // last resort: allow recently seen
-      shuffled(bank.filter(function (q) { return q.source === 'practice' && !used[q.id] && (TRACK_SUBJECTS[track] || []).indexOf(q.subject) !== -1; }), seedStr + ':relax')
+      shuffled(bank.filter(function (q) { return usableQ(q) && !used[q.id] && (TRACK_SUBJECTS[track] || []).indexOf(q.subject) !== -1; }), seedStr + ':relax')
         .forEach(function (q) { if (out.length < n && !used[q.id]) { used[q.id] = 1; out.push(q); } });
     }
     return shuffled(out.slice(0, n), seedStr + ':order');
@@ -631,11 +634,11 @@
   function subtopicDrillQuestions(bank, subject, subtopic, n, seen, seedStr) {
     n = n || 20;
     var pool = (bank || []).filter(function (q) {
-      return q.source === 'practice' && q.subject === subject && q.subtopic === subtopic;
+      return usableQ(q) && q.subject === subject && q.subtopic === subtopic;
     });
     if (pool.length < n) {
       var extra = (bank || []).filter(function (q) {
-        return q.source === 'practice' && q.subject === subject && q.subtopic !== subtopic;
+        return usableQ(q) && q.subject === subject && q.subtopic !== subtopic;
       });
       pool = pool.concat(extra);
     }
@@ -654,7 +657,7 @@
   /* --- PYQ-to-Practice Bridge: 5 hard practice Qs on same concept (pure) --- */
   function bridgeQuestions(bank, pyq, n, seedStr) {
     n = n || 5;
-    var practice = (bank || []).filter(function (q) { return q.source === 'practice' && q.id !== pyq.id; });
+    var practice = (bank || []).filter(function (q) { return usableQ(q) && q.id !== pyq.id; });
     var tiers = [
       practice.filter(function (q) { return q.subject === pyq.subject && q.subtopic && pyq.subtopic && q.subtopic === pyq.subtopic; }),
       practice.filter(function (q) { return q.subject === pyq.subject && q.topic && pyq.topic && q.topic === pyq.topic; }),
@@ -696,10 +699,10 @@
       for (var i = 0; i < subjects.length && out.length < n; i++) {
         var s = subjects[i];
         var pool = (bank || []).filter(function (q) {
-          return q.subject === s && q.source === 'practice' && !used[q.id] && q.difficulty === 'hard';
+          return q.subject === s && usableQ(q) && !used[q.id] && q.difficulty === 'hard';
         });
         if (!pool.length) pool = (bank || []).filter(function (q) {
-          return q.subject === s && q.source === 'practice' && !used[q.id] && q.difficulty !== 'easy';
+          return q.subject === s && usableQ(q) && !used[q.id] && q.difficulty !== 'easy';
         });
         if (!pool.length) continue;
         var pick = shuffled(pool, seed + ':' + s + ':' + guard)[0];
@@ -708,7 +711,7 @@
       if (!progressed) break;
     }
     if (out.length < n) {
-      shuffled((bank || []).filter(function (q) { return q.source === 'practice' && !used[q.id]; }), seed + ':fill')
+      shuffled((bank || []).filter(function (q) { return usableQ(q) && !used[q.id]; }), seed + ':fill')
         .forEach(function (q) { if (out.length < n) { used[q.id] = 1; out.push(q); } });
     }
     return shuffled(out, seed + ':order');
@@ -768,7 +771,7 @@
     var d = DRILLS[type] || DRILLS.code;
     n = n || 20;
     var pool = (bank || []).filter(function (q) {
-      return q.source === 'practice' && d.subjects.indexOf(q.subject) !== -1;
+      return usableQ(q) && d.subjects.indexOf(q.subject) !== -1;
     });
     function score(q) {
       var hay = ((q.q || '') + ' ' + (q.topic || '') + ' ' + (q.subtopic || '')).toLowerCase();

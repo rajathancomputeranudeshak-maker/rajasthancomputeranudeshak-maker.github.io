@@ -225,7 +225,7 @@
 
     var html = '';
     html += '<h2 class="sec" id="master-pack">9. 80/20 Master Pack — सबसे ज़्यादा दोहराए जाने वाले 3,000 प्रश्न</h2>' +
-      '<p class="sub">' + ((window.BANK_INDEX && window.BANK_INDEX.total) || 37402).toLocaleString('en-IN') + ' प्रश्नों में से repeat-score (उपविषय/विषय कितनी बार PYQ में आया) के हिसाब से चुने गए top 3,000 — ' +
+      '<p class="sub">' + ((window.BANK_INDEX && window.BANK_INDEX.total) || 17755).toLocaleString('en-IN') + ' प्रश्नों में से repeat-score (उपविषय/विषय कितनी बार PYQ में आया) के हिसाब से चुने गए top 3,000 — ' +
       '60 सेट × 50 प्रश्न, हर सेट में difficulty formula (11 easy / 19-20 medium / 19-20 hard)। नियम: हर सेट <b>3 बार</b> करें — ' +
       'पहली बार सीखना, दूसरी बार गति, तीसरी बार पक्का। प्रगति: <b>' + setsDone + '/60 सेट शुरू, ' + sets3 + '/60 तीनों round पूरे</b>।</p>' +
       '<div class="panel"><div class="master-grid" id="master-grid">' +
