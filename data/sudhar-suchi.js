@@ -4,6 +4,18 @@
 window.SUDHAR_SUCHI = [
  {
   "date": "2026-12-16",
+  "category": "duplicate-hataya",
+  "qid": "dbms-w6-025, dbms-w6-107",
+  "detail": "Daily audit: ye dono sawal db-w4-254/db-w4-246 ke duplicate the; badal kar Super key vs Candidate key aur Multivalued attribute ke naye sawal diye."
+ },
+ {
+  "date": "2026-12-16",
+  "category": "kate-vikalp-theek",
+  "qid": "ldc2026-p1-q051",
+  "detail": "Daily audit: Library PYQ me anupaat vikalp kate hue the (1 :, 2 :, 3 :, 3 :); poore vikalp 1:3, 2:3, 3:2, 3:1 kiye, sahi jawab 3:1 hi raha."
+ },
+ {
+  "date": "2026-12-16",
   "category": "galat-jawab-jaanch",
   "qid": "hist-w3-366",
   "detail": "History Test 3 Q1: jawab sahi tha (keval 2 aur 3); vyakhya me spasht kiya Visham Ghati Panchanan = Hammir, Kumbha = Abhinav Bharat..."
