@@ -1,5 +1,5 @@
 /* GK Special Hub — Rajasthan GK + India GK. Data: data/gk-hub-data.js (window.GK_HUB / GK_HUB_TESTS).
-   Asal data: Rajasthan 40 mock, India 20 mock, sab 50 prashn, sirf asal PYQ. */
+   Asal data: Rajasthan 12 mock, India 6 mock, sab 50 prashn, sirf asal PYQ. */
 (function () {
   'use strict';
   var HUB = window.GK_HUB || {};
