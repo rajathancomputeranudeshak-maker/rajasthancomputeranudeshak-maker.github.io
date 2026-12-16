@@ -109,3 +109,5 @@ assets/           CSS + JS
 - Cache v53 (Batch P): +5 PYQ Library paper, 576 PYQ (Fourth A23Z 108, DB29 108, JK1 104, Deputy Jailor 2024 P1 136 + P2 120) chunk-5 me. Bank 41,688, PYQ 12,443, Library 88 paper. Fourth primary-key label (final-key milan baaki), Deputy Jailor official final key 05-10-2026 assert. 9 duplicate hataye.
 
 - Cache v54 (Batch U): +6 PYQ Library paper, 418 PYQ (LDC 2024 P2 129, Van Rakshak 2020 S2 86, Sr Teacher 2022 GK-A Re-Exam 74, School Lecturer B 2018 62 + B 2022 52, Vanpal 2020 S1 partial 15) chunk-6 me. Bank 43,246, PYQ 14,001, Library 107 test. Key-list milan pending label sab par; 1 duplicate + LDC overlap 5 hataye, ldc2024p2-q010 uttar sudhara.
+
+- Cache v55 (Batch V): +8 PYQ Library paper, 313 PYQ (Vanpal 2020 S2 72 + S1 extension 64, Sr Teacher 2024 GK Group-B 84 official final key verified, Tax Assistant 2018 P1 17+P2 18, LDC 2018 P1 14, Livestock 2022 19+2025 9, Lab Assistant Science 2022 P2 16 partial) chunk-6 me. Bank 43,559, PYQ 14,314, Library 115 test. Vanpal preliminary-key + partial papers key-list milan pending label sahit; dedupe 0 duplicate merge par.
