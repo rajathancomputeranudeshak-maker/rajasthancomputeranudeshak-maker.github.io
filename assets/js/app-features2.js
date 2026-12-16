@@ -8,7 +8,7 @@
   var KEYS = {
     examDate: 'ssca_exam_date_v1', offline: 'ssca_offline_packs_v1'
   };
-  var CACHE_VER = 'v50';
+  var CACHE_VER = 'v51';
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
@@ -146,22 +146,22 @@
         '</p><p>फिर भी सटीकता ही असली स्कोर है: आपके ' + o.wrong + ' गलत सवाल सही होते तो +' +
         r2(o.wrong * perQ) + ' अंक और मिलते।</p></div>';
     }
-    var ev5050 = r2(0.5 * perQ - 0.5 * neg);
+    var ev5150 = r2(0.5 * perQ - 0.5 * neg);
     var breakeven = Math.round((neg / (perQ + neg)) * 100);
     var tukkaCost = r2(o.wrong * neg);
     var opportunity = r2(o.wrong * (perQ + neg));
-    var verdict = ev5050 > 0
-      ? '50-50 पर भी प्रयास फ़ायदेमंद है (औसत +' + ev5050 + ' अंक/सवाल) — दो विकल्प कट जाएँ तो ज़रूर लगाएँ।'
+    var verdict = ev5150 > 0
+      ? '50-50 पर भी प्रयास फ़ायदेमंद है (औसत +' + ev5150 + ' अंक/सवाल) — दो विकल्प कट जाएँ तो ज़रूर लगाएँ।'
       : '50-50 पर प्रयास घाटे का है — जब तक ' + breakeven + '% से ज़्यादा पक्का न हो, E भरकर छोड़ें।';
     return '<div class="panel neg-panel" style="margin-bottom:20px"><h3>🎯 Negative Marking Coach — 50-50 का शुद्ध हिसाब</h3>' +
       '<div class="neg-grid">' +
-      '<div class="stat"><b>' + (ev5050 > 0 ? '+' : '') + ev5050 + ' अंक</b><span>50-50 तुक्के का औसत (प्रति सवाल)</span></div>' +
+      '<div class="stat"><b>' + (ev5150 > 0 ? '+' : '') + ev5150 + ' अंक</b><span>50-50 तुक्के का औसत (प्रति सवाल)</span></div>' +
       '<div class="stat"><b>' + breakeven + '%</b><span>कम से कम इतना पक्का हो तभी लगाएँ</span></div>' +
       '<div class="stat"><b style="color:#c0392b">−' + tukkaCost + ' अंक</b><span>तुक्कों की सीधी कीमत (' + o.wrong + ' गलत × −' + r2(neg) + ')</span></div>' +
       '<div class="stat"><b style="color:#c0392b">' + opportunity + ' अंक</b><span>कुल झूला — सही होते तो इतना अंतर पड़ता</span></div>' +
       '</div>' +
       '<p>हिसाब: सही पर +' + r2(perQ) + ', गलत पर −' + r2(neg) + '। 50-50 में आधा समय सही, आधा गलत → औसत ' +
-      (ev5050 > 0 ? '+' : '') + ev5050 + ' अंक। <b>' + verdict + '</b></p>' +
+      (ev5150 > 0 ? '+' : '') + ev5150 + ' अंक। <b>' + verdict + '</b></p>' +
       '<p class="sub">नियम याद रखें: 4 विकल्प में से 2 कट गए = 50-50। एक भी नहीं कटा = 25% — ' +
       (0.25 * perQ - 0.75 * neg > 0 ? 'फिर भी औसत फ़ायदा है, प्रयास करें।' : 'औसत घाटा है, E भरें।') +
       ' छोड़े गए ' + o.skipped + ' सवालों में से जो 50-50 थे, वे अंक मेज़ पर रह गए।</p>' +
