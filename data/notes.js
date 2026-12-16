@@ -90,6 +90,7 @@ window.NOTES = {
       { h: 'ER Model और अन्य', points: [
         'Entity = वस्तु, Attribute = गुण, Relationship = संबंध; Cardinality: 1:1, 1:N, M:N।',
         'Weak entity की अपनी primary key नहीं होती, owner entity पर निर्भर।',
+        'Attribute प्रकार: Simple (Age), Composite (Address = city/state/PIN), Multivalued (कई Phone नंबर, double oval), Derived (DOB से Age, dashed oval)।',
         'Index खोज तेज़ करता है पर INSERT/UPDATE धीमा; B+ tree सबसे आम index संरचना।'
       ]}
     ]
