@@ -90,7 +90,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=83';
+      s.src = ROOT + src + '?v=89';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -154,7 +154,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=83';
+      s.src = ROOT + 'data/questions-en.js?v=89';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -465,7 +465,7 @@
   };
   if (!window.SITE_COUNTS) {
     var sc = document.createElement('script');
-    sc.src = ROOT + 'data/site-counts.js?v=83';
+    sc.src = ROOT + 'data/site-counts.js?v=89';
     sc.onload = function () { window.fillCounts(); };
     document.head.appendChild(sc);
   }
@@ -492,7 +492,7 @@
   if (header) {
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
-      '<a class="logo" href="./"><span class="logo-mark">टे</span><span><b>सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस • पटवार • VDO</b><span>' + window.t('tagline') + '</span></span></a>' +
+      '<a class="logo" href="./"><span class="logo-mark">PYQ</span><span><b>Rajasthan PYQ</b><span>पाँच भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
       '<div class="pref-bar" role="group" aria-label="Display settings">' +
       '<button type="button" class="pref-btn" id="pref-theme" title="Dark / Light mode">' + (prefs.theme === 'dark' ? '☀ Light' : '🌙 Dark') + '</button>' +
       '<button type="button" class="pref-btn" id="pref-font-down" title="Font छोटा">A−</button>' +
@@ -503,7 +503,7 @@
       navLink('index.html', window.t('home')) +
       navLink('tests.html', window.t('tests')) +
       navLink('pyq.html', window.t('pyq')) +
-      navLink('notes.html', '80/20 नोट्स') +
+      navLink('notes.html', '80/20 नोट्स') + navLink('gk-hub.html', 'GK Hub (सामान्य ज्ञान)') +
       navLink('coach.html', window.t('coach')) +
       '</nav></div>';
     document.getElementById('pref-theme').addEventListener('click', function () {
@@ -554,6 +554,7 @@
   fixRootLinks(footer);
   window.fillCounts();
   /* Mobile bottom nav — wahi 5 mukhya raste, angutha-pahunch me */
+  if (page === 'test.html' && document.body) document.body.classList.add('test-mode');
   if (document.body && page !== 'test.html') {
     var bn = document.createElement('nav');
     bn.className = 'bottom-nav'; bn.setAttribute('aria-label', 'मुख्य नेविगेशन (मोबाइल)');
@@ -569,7 +570,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=83').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=89').catch(function () {});
     });
   }
 })();

@@ -27,9 +27,7 @@
     }
     return '<article class="tcard">' +
       '<div class="tags"><span class="tag ' + t.type + '">' + (TYPE_LABEL[t.type] || t.type || '') + '</span>' +
-      '<span class="tag">' + ((t.subject === 'current' && examCtx && EXAM_LABEL[examCtx]) ? EXAM_LABEL[examCtx] : (EXAM_LABEL[t.exam] || t.exam || '')) + '</span>' +
-      (t.subject ? '<span class="tag topic">' + window.esc(window.subjectLabel(t.subject)) + '</span>' : '') +
-      (t.paper ? '<span class="tag topic">' + window.esc(t.paper) + '</span>' : '') +
+      '<span class="tag plain">' + ((t.subject === 'current' && examCtx && EXAM_LABEL[examCtx]) ? EXAM_LABEL[examCtx] : (EXAM_LABEL[t.exam] || t.exam || '')) + (t.subject ? ' • ' + window.esc(window.subjectLabel(t.subject)) : '') + '</span>' +
       keyBadge(t) + '</div>' +
       '<h3>' + window.esc(t.title) + '</h3>' +
       '<div class="meta"><span><b>' + t.qids.length + '</b> प्रश्न</span>' +
@@ -38,7 +36,7 @@
       '<span>' + neg + '</span></div>' + uuHtml +
       (best ? '<div class="best">सर्वश्रेष्ठ स्कोर: ' + best.score + '/' + best.maxScore + ' (' + best.percent + '%) • ' + attempts + ' प्रयास</div>' : '') +
       '<div class="spacer"></div>' +
-      '<a class="btn' + (t.type === 'mock' ? ' saffron' : '') + '" href="test.html?id=' + encodeURIComponent(t.id) + '">' +
+      '<a class="btn" href="test.html?id=' + encodeURIComponent(t.id) + '">' +
       (attempts ? 'फिर से टेस्ट दें' : 'टेस्ट शुरू करें') + '</a></article>';
   };
   window.EXAM_LABEL = EXAM_LABEL;

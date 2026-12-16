@@ -1,0 +1,43 @@
+/* UX upgrade: onboarding, daily habit hub. Sirf maujuda data/progress use hota hai. */
+(function(){'use strict';
+var EXAMS=[['suchna','सूचना सहायक'],['anudeshak','कंप्यूटर अनुदेशक'],['police','पुलिस कांस्टेबल'],['patwar','पटवार'],['vdo','VDO']];
+function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function dayKey(t){var d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+var myExam=read('ssca_my_exam_v1',null);
+var ob=document.getElementById('onboard');
+function renderOnboard(){
+ if(!ob)return;
+ if(myExam){var label=(EXAMS.filter(function(e){return e[0]===myExam;})[0]||[])[1]||myExam;
+  ob.innerHTML='<section class="panel onboard"><h2>तुम्हारी भर्ती: '+label+'</h2><p>पहला कदम: स्तर जाँच (डायग्नोस्टिक) → नोट्स → एक टॉपिक टेस्ट। स्तर के हिसाब से टेस्ट कोच बताएगा।</p><div class="btn-row"><a class="btn" href="vacancy.html?exam='+myExam+'">मेरी भर्ती के टेस्ट</a><a class="btn ghost" href="coach.html">स्तर जाँचो</a><button class="btn ghost" id="ob-change" type="button">भर्ती बदलो</button></div></section>';
+  document.getElementById('ob-change').onclick=function(){myExam=null;write('ssca_my_exam_v1',null);renderOnboard();};
+ }else{
+  ob.innerHTML='<section class="panel onboard"><h2>किस भर्ती की तैयारी कर रहे हो?</h2><p>एक चुनो — उसी के टेस्ट और रोज़ का प्लान सबसे ऊपर दिखेगा। बाद में बदल सकते हो।</p><div class="btn-row">'+EXAMS.map(function(e){return '<button class="btn ghost ob-exam" data-exam="'+e[0]+'" type="button">'+e[1]+'</button>';}).join('')+'</div><p class="sub">PYQ = पिछले साल के असली पेपर • GK Hub = सामान्य ज्ञान के मॉक • चयन कोच = रोज़ का प्लान बनाने वाला सहायक</p></section>';
+  ob.querySelectorAll('.ob-exam').forEach(function(b){b.onclick=function(){myExam=b.dataset.exam;write('ssca_my_exam_v1',myExam);renderOnboard();};});
+ }
+}
+renderOnboard();
+
+var hub=document.getElementById('daily-hub'); if(!hub)return;
+var attempts=(window.Store?window.Store.attempts():[]);
+var days={}; attempts.forEach(function(a){if(a.at)days[dayKey(a.at)]=1;});
+var streak=0,d=new Date(); if(!days[dayKey()])d.setDate(d.getDate()-1);
+while(days[dayKey(d)]){streak++;d.setDate(d.getDate()-1);}
+var today=dayKey(), doneToday=attempts.filter(function(a){return dayKey(a.at)===today;}).length;
+var wrong=window.Store?window.Store.wrongIds().length:0;
+var mission=read('ssca_daily_mission_v1',{});
+if(mission.date!==today){mission={date:today,tasks:{roz20:false,test:false,notebook:false}};write('ssca_daily_mission_v1',mission);}
+if(doneToday>0&&!mission.tasks.test){mission.tasks.test=true;write('ssca_daily_mission_v1',mission);}
+var tasks=[['roz20','रोज़ 20 तथ्य (5 मिनट)','coach.html#roz20'],['test','एक टेस्ट (टॉपिक या पेपर)',myExam?'vacancy.html?exam='+myExam:'tests.html'],['notebook','गलती रजिस्टर: '+wrong+' प्रश्न दोहराओ','progress.html#notebook']];
+var doneCount=tasks.filter(function(t){return mission.tasks[t[0]];}).length;
+/* Score graph: last 10 attempts percent, inline SVG */
+var last=attempts.slice(-10);
+var graph=last.length?'<svg viewBox="0 0 300 80" class="score-graph" role="img" aria-label="स्कोर ग्राफ">'+last.map(function(a,i){var x=15+i*(270/Math.max(1,last.length-1||1)),y=70-(Math.max(0,Math.min(100,a.percent||0))/100)*60;return '<circle cx="'+x+'" cy="'+y+'" r="4"><title>'+(a.percent||0)+'%</title></circle>';}).join('')+'<polyline fill="none" points="'+last.map(function(a,i){var x=15+i*(270/Math.max(1,last.length-1||1)),y=70-(Math.max(0,Math.min(100,a.percent||0))/100)*60;return x+','+y;}).join(' ')+'"/></svg><p class="sub">आख़िरी '+last.length+' टेस्ट का स्कोर %</p>'
+:'<p class="sub">पहला टेस्ट देते ही यहाँ स्कोर ग्राफ बनेगा।</p>';
+hub.innerHTML='<section class="panel daily-hub"><h2>🔥 '+streak+' दिन की streak • आज का मिशन '+doneCount+'/3</h2>'
++(doneCount<3?'<p class="sub">आज का मिशन बाकी है — 3 छोटे काम, एक बैठक में पूरे।</p>':'<p class="sub">आज का मिशन पूरा! कल फिर मिलते हैं।</p>')
++'<ul class="mission-list">'+tasks.map(function(t){return '<li><label><input type="checkbox" data-task="'+t[0]+'"'+(mission.tasks[t[0]]?' checked':'')+'> '+t[1]+'</label> <a href="'+t[2]+'">खोलो →</a></li>';}).join('')+'</ul>'
++graph
++'<p class="sub">रैंक/percentile: सर्वर और लॉगिन नहीं है, इसलिए असली रैंक नहीं दिखाई जा सकती — झूठी रैंक नहीं बनाई गई। अपनी प्रगति ऊपर ग्राफ में देखो।</p></section>';
+hub.querySelectorAll('[data-task]').forEach(function(c){c.onchange=function(){mission.tasks[c.dataset.task]=c.checked;write('ssca_daily_mission_v1',mission);location.reload();};});
+})();

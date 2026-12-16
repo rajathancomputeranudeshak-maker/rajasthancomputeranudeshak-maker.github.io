@@ -466,3 +466,29 @@ body.simple-mode nav.main a[href*="analysis"], body.simple-mode nav.main a[href*
   nav.main a{padding:10px 16px}
 }
 @media print{.bottom-nav{display:none!important}}
+/* UX upgrade v89 */
+.btn.saffron{background:var(--blue)} .btn.saffron:hover{background:var(--blue-dark)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.hero-primary{background:#fff;color:var(--blue-dark)!important;font-size:17px;padding:13px 26px}
+.hero-search{display:flex;gap:8px;flex:1;min-width:260px;max-width:520px}
+.hero-search input{flex:1;padding:12px 14px;border:0;border-radius:10px;font:inherit;min-width:0}
+.logo-mark{width:auto;padding:0 10px;font-size:15px;letter-spacing:.5px}
+.tag.plain{background:transparent;color:var(--muted);padding-left:0}
+.tag.key-pending{background:#eef2f8;color:#5b6b82;border:1px solid #dbe4ef}
+.tag.key-primary{background:#eef2f8;color:#5b6b82;border:1px solid #dbe4ef}
+body.test-mode header.site,body.test-mode footer.site,body.test-mode .bottom-nav{display:none!important}
+body.test-mode main{padding-top:8px}
+.pattern-wrap summary,.more-sum{cursor:pointer;font-weight:700;color:var(--blue);padding:6px 0}
+.onboard,.daily-hub{margin-bottom:16px}
+.mission-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px;font-size:16px}
+.score-graph{width:100%;max-width:420px;height:80px}
+.score-graph circle{fill:var(--blue)} .score-graph polyline{stroke:var(--teal);stroke-width:2.5}
+@media(max-width:640px){
+ .header-in{gap:8px;padding:10px 0 6px}.logo b{font-size:17px}.logo span span{display:none}
+ .pref-bar{margin-left:auto}.pref-btn{padding:6px 8px;font-size:13px}
+ #pref-lang,#pref-simple{display:none}
+ nav.main{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+ nav.main a{white-space:nowrap;padding:7px 11px}
+ .hero-search{min-width:100%}.hero-primary{width:100%}
+ .test-grid{grid-template-columns:1fr}
+}

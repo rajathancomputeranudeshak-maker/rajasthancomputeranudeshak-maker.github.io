@@ -837,7 +837,7 @@
       '<div class="stat"><b>' + window.fmtTime(timeTaken) + '</b><span>लिया गया समय</span></div>' +
       '</div>' +
       '<div class="btn-row" style="margin-bottom:20px">' +
-      (wrongIds.length ? '<a class="btn saffron" href="test.html?id=wrong-retry">गलत प्रश्न फिर से अभ्यास करें (' + wrongIds.length + ')</a>' : '') +
+      (wrongIds.length ? '<a class="btn" href="test.html?id=wrong-retry">गलत प्रश्न फिर से अभ्यास करें (' + wrongIds.length + ')</a>' : '') +
       '<a class="btn" href="test.html?id=' + encodeURIComponent(test.id) + '">यह टेस्ट फिर दें</a>' +
       '<a class="btn ghost" href="tests.html">और टेस्ट देखें</a>' +
       '<a class="btn ghost" href="progress.html">मेरी प्रगति</a>' +
@@ -860,13 +860,11 @@
           'सिर्फ़ सही गिनती से <b>' + r2(correct * perQ) + '</b> (' + correct + ' सही × ' + r2(perQ) + ')।</div>'
         : '') +
       (strictMode ? '<div class="note"><b>Strict Mock Mode</b> में दिया गया — pause पर भी timer चला, असली परीक्षा जैसा दबाव।</div>' : '') +
+      '<p><a class="btn" href="#solutions-wrap">▼ सभी हल (व्याख्या सहित) देखो</a></p>' +
+      '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div><div id="solutions-wrap">' + solutionsHtml() + '</div>' +
       negHtml +
-      (window.AppF2 ? window.AppF2.negCoach({ perQ: perQ, negative: test.negative || 0,
-        wrong: wrong, correct: correct, skipped: skipped, score: score, marks: test.marks,
-        blank: omrMode ? blank : 0, blankPenalty: omrPenaltyTotal, eMarked: eCount }) : '') +
       '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का टॉपिक टेस्ट दें।</p>' +
-      '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>' +
-      '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div><div id="solutions-wrap">' + solutionsHtml() + '</div>';
+      '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>';
     function bindBridge() {
       Array.prototype.forEach.call(app.querySelectorAll('[data-bridge]'), function (b) {
         b.addEventListener('click', function () {
