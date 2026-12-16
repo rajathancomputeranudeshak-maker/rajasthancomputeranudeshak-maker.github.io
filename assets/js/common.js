@@ -139,7 +139,7 @@
     'data/questions-patwar.js', 'data/questions-patwar-pyq.js',
     'data/questions-vdo.js', 'data/questions-vdo-pyq.js',
     'data/questions-nonverbal.js', 'data/questions-india-gk.js',
-    'data/questions-library-pyq.js', 'data/questions-library-pyq-2.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js'
+    'data/questions-library-pyq.js', 'data/questions-library-pyq-2.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js', 'data/questions-library-pyq-9.js'
   ];
   /* qid-prefix -> chunk file, taaki ek test ke liye sirf zaroori chunks load hon */
   var CHUNK_RULES = {};
@@ -172,6 +172,7 @@
     parts[0].split(' ').forEach(function (k) { CHUNK_RULES[k] = parts[1]; });
   });
   function chunkForQid(id) {
+    if (/^(jamadar2025|si2025p2-0604|reet2024l1|reet2024l2)-/.test(id)) return 'data/questions-library-pyq-9.js';
     if (!id) return null;
     if (/^si2025p2-0504-q(004|018|024|028)$/.test(id) || /^(animal2024y11|animal2024b14|animal2024z10|ldc2018p2|supw2024x31|lab2022geo|lab2026geo|pti2022p2|pyq-lib-si-2025-p1-hindi)-/.test(id) || (/^computor2024-/.test(id) && +id.split('-q')[1] > 20) || /^lab2026-p2-/.test(id) || (/^lab2022sci-p2-/.test(id) && +id.split('-q')[1] > 40) || (/^(tax2018p1|tax2018p2|ldc2018p1)-/.test(id) && +id.split('-q')[1] > 20)) return 'data/questions-library-pyq-8.js';
     if (/^(animal2024x12|animal2024c09|cl2014gs|sl2025c|pti2022p1|fg2022-132a|si2025p2-0504|rpsc-hm2018p1|animal2024a13|supw2019|ras2012|ras2010|ras2008)-/.test(id) || (/^sl2024b-/.test(id) && +id.split('-q')[1] > 10) || (/^lsa2022-/.test(id) && +id.split('-q')[1] > 20) || /^lab2022sci-p2-/.test(id)) return 'data/questions-library-pyq-7.js';
