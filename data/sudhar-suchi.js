@@ -3,6 +3,24 @@
    Naye sudhar yahin jodein taaki student/parent ko pata chale kya badla. */
 window.SUDHAR_SUCHI = [
  {
+  "date": "2026-12-17",
+  "category": "deleted-prashn-hataya",
+  "qid": "agri2024-q059, agri2024-q070, agri2024-q046",
+  "detail": "Agriculture Supervisor 2023 (04-02-2024) final key me deleted 3 prashn bank + paper/topic test se hataye — agri2024-q059 (master Q22, अग्नि पर्यायवाची), agri2024-q070 (master Q40, अम्बिकादत्त व्यास), agri2024-q046 (master Q89, महाराणा कुंभा रचना). Bank ab 17,435 PYQ + 300 CA = 17,735; Agri paper test 35 se 32 prashn."
+ },
+ {
+  "date": "2026-12-17",
+  "category": "galat-jawab-sahi",
+  "qid": "pol2020-7s1-080",
+  "detail": "Police 7 Nov 2020 Shift-1 Q80: मानव तस्करी बिल me nodal adhikari ki niyukti ka sahi uttar A (जिला स्तर) se badal kar C (राज्य स्तर) kiya; vyakhya bhi sahi ki — jila star par anti-trafficking police adhikari/ikaiyan hoti hain, nodal vyavastha rajya star ki hai."
+ },
+ {
+  "date": "2026-12-17",
+  "category": "toota-vikalp-jaanch",
+  "qid": "reet2022-l1-q001",
+  "detail": "REET Mains 2022 Level-1 Q1 ke chauthe vikalp ka text jaanch me sahi roop 'अवर्गीकृत वन' paya/pusht kiya gaya (toota akshar bank me nahi mila); sahi uttar अनारक्षित वन hi raha."
+ },
+ {
   "date": "2026-12-16",
   "category": "pyq-answer-verification",
   "qid": "20 answer sudhare + 17 deleted hataye",
