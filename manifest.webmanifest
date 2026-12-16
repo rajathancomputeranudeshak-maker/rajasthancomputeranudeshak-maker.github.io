@@ -1,50 +1,62 @@
 {
-  "name": "सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस कांस्टेबल • पटवार • VDO टेस्ट सीरीज़",
-  "short_name": "टेस्ट सीरीज़",
+  "name": "Rajasthan PYQ — टेस्ट सीरीज़",
+  "short_name": "Rajasthan PYQ",
   "id": "/",
-  "description": "राजस्थान सूचना सहायक, बेसिक कंप्यूटर अनुदेशक, पुलिस कांस्टेबल, पटवार और VDO के लिए टॉपिक टेस्ट, फुल मॉक और PYQ।",
+  "description": "राजस्थान की 5 भर्तियों — सूचना सहायक, कंप्यूटर अनुदेशक, पुलिस कांस्टेबल, पटवार, VDO — के असली PYQ पेपर, टॉपिक टेस्ट, फुल मॉक, नोट्स और करेंट अफेयर्स। सब कुछ मुफ़्त, कोई login नहीं।",
   "lang": "hi",
+  "dir": "ltr",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
   "background_color": "#f4f7fb",
   "theme_color": "#0b4f8a",
+  "categories": [
+    "education"
+  ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "assets/icons/icon.svg",
-      "sizes": "any",
+      "sizes": "192x192 512x512",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
       "src": "assets/icons/icon-maskable.svg",
-      "sizes": "any",
+      "sizes": "192x192 512x512",
       "type": "image/svg+xml",
       "purpose": "maskable"
-    },
-    {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ],
   "shortcuts": [
     {
+      "name": "आज की पढ़ाई",
+      "short_name": "आज की पढ़ाई",
+      "description": "आज का मिशन और रोज़ की पढ़ाई",
+      "url": "index.html"
+    },
+    {
       "name": "टेस्ट सीरीज़",
+      "short_name": "टेस्ट",
+      "description": "टॉपिक टेस्ट और फुल मॉक",
       "url": "tests.html"
     },
     {
       "name": "PYQ पेपर",
+      "short_name": "PYQ पेपर",
+      "description": "असली पिछले पेपर",
       "url": "pyq.html"
     },
     {
-      "name": "80/20 नोट्स",
-      "url": "notes.html"
-    },
-    {
-      "name": "मेरी प्रगति",
-      "url": "progress.html"
+      "name": "CET OMR Checker",
+      "short_name": "OMR Checker",
+      "description": "CET के संभावित अंक जाँचो",
+      "url": "omr-checker.html"
     }
   ]
 }
