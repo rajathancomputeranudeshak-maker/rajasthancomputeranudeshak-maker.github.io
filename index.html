@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
 <script>try{var _p=JSON.parse(localStorage.getItem('ssca_prefs_v1')||'{}');document.documentElement.setAttribute('data-theme',_p.theme==='dark'?'dark':'light');document.documentElement.style.setProperty('--fs',[0.92,1,1.14].indexOf(_p.font)!==-1?_p.font:1);}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=91">
+<link rel="stylesheet" href="assets/css/style.css?v=92">
 </head>
 <body>
 <header class="site" id="site-header"></header>
@@ -33,8 +33,9 @@
 </section>
 <main>
   <div class="wrap">
-    <div id="onboard"></div>
-    <h2 class="sec exam-sec">अपनी भर्ती चुनो — वहीं से शुरुआत करो</h2>
+    <div id="morning-msg"></div><div id="updates-strip"></div><div id="daily-hub"></div><div id="today-path"></div><div id="coach-banner"></div><div id="part-aaj"></div>
+    <h2 class="sec part-head">2️⃣ मेरी भर्ती</h2><div id="onboard"></div>
+    <h2 class="sec exam-sec">अपनी भर्ती चुनो — सिलेबस, टेस्ट, PYQ, नोट्स सब एक जगह</h2>
     <div class="exam-grid">
       <article class="exam-card">
         <h3>सूचना सहायक</h3><div class="exam-meta">150 प्रश्न • 100 अंक • 3 घंटे</div>
@@ -118,11 +119,11 @@
         </div>
       </article>
     </div>
-    <div id="daily-hub"></div><div id="today-path"></div>
-    <div id="coach-banner"></div>
-
+    
+    <div id="part-revision"></div>
+    <details class="all-tests"><summary class="more-sum">सभी टेस्ट देखो — PYQ पेपर, टॉपिक टेस्ट, फुल मॉक (688 टेस्ट पीछे हैं, मिशन आगे है)</summary>
     <h2 class="sec">PYQ — पिछले वर्षों के असली पेपर</h2>
-    <p class="sub">असली पेपर के सवाल, अंतिम उत्तर कुंजी से मिलाए जवाब और हिंदी व्याख्या के साथ ऑनलाइन टेस्ट। AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं — बैंक में सिर्फ़ <span data-count="pyqTotal">—</span> असली PYQ + <span data-count="caTotal">—</span> करेंट अफेयर्स (कुल <span data-count="total">—</span>) हैं। हर पेपर कार्ड पर कुंजी-स्थिति badge है — अंतिम कुंजी से मिलान हुआ या बाकी, साफ़ लिखा है।</p>
+    <p class="sub">असली पेपर के सवाल, अंतिम उत्तर कुंजी से मिलाए जवाब और हिंदी व्याख्या के साथ ऑनलाइन टेस्ट। AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं — बैंक में सिर्फ़ <span data-count="pyqTotal">—</span> असली PYQ + <span data-count="caTotal">—</span> करेंट अफेयर्स (कुल <span data-count="total">—</span>) हैं। कुंजी-मिलान का ईमानदार हिसाब PYQ पेज पर है।</p>
     <div id="pyq-highlight"></div>
 
     <h2 class="sec">राजस्थान GK टॉपिक टेस्ट</h2>
@@ -137,19 +138,20 @@
     <p class="sub">असली परीक्षा पैटर्न पर — समय, नेगेटिव मार्किंग और विषय-वार विश्लेषण के साथ।</p>
     <div class="test-grid" id="mock-list"></div>
 
+    </details>
     <div class="note">परीक्षा पैटर्न पिछली भर्ती अधिसूचनाओं पर आधारित है। नई भर्ती में पैटर्न/सिलेबस बदल सकता है — अंतिम जानकारी के लिए RSSB / राजस्थान पुलिस की आधिकारिक अधिसूचना अवश्य देखें।</div>
   </div>
 </main>
 <footer class="site" id="site-footer"></footer>
 
-<script defer src="data/bank-index.js?v=91"></script>
-<script defer src="data/tests.js?v=91"></script>
-<script defer src="data/gk-hub-data.js?v=91"></script>
-<script defer src="data/site-counts.js?v=91"></script>
-<script defer src="data/key-status.js?v=91"></script>
-<script defer src="assets/js/common.js?v=91"></script>
-<script defer src="assets/js/cards.js?v=91"></script>
-<script defer src="assets/js/coach-core.js?v=91"></script>
-<script defer src="assets/js/home.js?v=91"></script><script defer src="assets/js/ux-upgrade.js?v=91"></script>
+<script defer src="data/bank-index.js?v=92"></script>
+<script defer src="data/tests.js?v=92"></script>
+<script defer src="data/gk-hub-data.js?v=92"></script>
+<script defer src="data/site-counts.js?v=92"></script>
+<script defer src="data/key-status.js?v=92"></script>
+<script defer src="assets/js/common.js?v=92"></script>
+<script defer src="assets/js/cards.js?v=92"></script>
+<script defer src="assets/js/coach-core.js?v=92"></script>
+<script defer src="assets/js/home.js?v=92"></script><script defer src="assets/js/ux-upgrade.js?v=92"></script><script defer src="assets/js/top10.js?v=92"></script>
 </body>
 </html>
