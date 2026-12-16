@@ -90,7 +90,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=93';
+      s.src = ROOT + src + '?v=94';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -154,7 +154,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=93';
+      s.src = ROOT + 'data/questions-en.js?v=94';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -465,7 +465,7 @@
   };
   if (!window.SITE_COUNTS) {
     var sc = document.createElement('script');
-    sc.src = ROOT + 'data/site-counts.js?v=93';
+    sc.src = ROOT + 'data/site-counts.js?v=94';
     sc.onload = function () { window.fillCounts(); };
     document.head.appendChild(sc);
   }
@@ -508,6 +508,7 @@
       navLink('pyq.html', window.t('pyq')) +
       navLink('notes.html', '80/20 नोट्स') + navLink('gk-hub.html', 'GK Hub') +
       navLink('current-affairs.html', 'करेंट अफेयर्स') +
+      navLink('omr-checker.html', 'OMR Checker') +
       navLink('coach.html', window.t('coach')) +
       '</nav></div>';
     document.getElementById('pref-theme').addEventListener('click', function () {
@@ -544,6 +545,7 @@
       '<li><a href="gk-hub.html">GK Special Hub</a></li>' +
       '<li><a href="current-affairs.html">करेंट अफेयर्स</a></li>' +
       '<li><a href="revision.html">1-Page Revision</a></li>' +
+      '<li><a href="omr-checker.html">CET OMR Marks Checker</a></li>' +
       '<li><a href="notes.html">80/20 नोट्स</a></li>' +
       '<li><a href="syllabus.html">सिलेबस</a></li>' +
       '<li><a href="progress.html">मेरी प्रगति</a></li>' +
@@ -579,7 +581,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=93').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=94').catch(function () {});
     });
   }
 })();
