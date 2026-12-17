@@ -41,7 +41,7 @@ window.VACANCIES = {
       { title: 'Part B — 45 प्रश्न', subjects: ['science','current','law','polity','economy'], topics: ['सामान्य विज्ञान (भौतिकी, रसायन, जीव विज्ञान — विद्यालय स्तर)','सामान्य ज्ञान व सामाजिक अध्ययन: संविधान, भारत GK','करेंट अफेयर्स: राजस्थान + भारत, योजनाएँ — विश्व बिल्कुल नहीं','महिला/बाल अधिकार व कानून: POCSO, घरेलू हिंसा 2005, दहेज 1961, POSH 2013, बाल विवाह, JJ Act','राजस्थान सरकार की योजनाएँ व संस्थाएँ'] },
       { title: 'Part C — 45 प्रश्न (राजस्थान GK)', subjects: ['history','geography','culture','polity','economy','district'], topics: ['इतिहास: प्राचीन स्थल, राजवंश, 1857, किसान/जनजाति आंदोलन, प्रजामंडल, एकीकरण','भूगोल: अरावली, मरुस्थल, नदियाँ, झीलें, जलवायु, खनिज','कला-संस्कृति: लोक देवता/संत, मेले-त्योहार, लोक नृत्य-संगीत, चित्रकला, बोलियाँ','राजनीति-प्रशासन व अर्थव्यवस्था, जिला विशेष'] }
     ],
-    important: 'PYQ विश्लेषण (19 पेपर, 2,430 PYQ): Computer (basic) 17.9%, Reasoning 15.7%, Geography 15.3%, History 12.9%, Culture 11.1%, Polity 8.3%। YouTube/web analysis (Utkarsh आदि channel-आधारित गाइड) भी Part A reasoning+basic computer और Part C Rajasthan GK पर ज़ोर देता है — हमारे PYQ से मेल खाता है। Constable का computer स्तर basic है, Anudeshak वाला advanced नहीं।',
+    important: 'PYQ विश्लेषण (19 पेपर, 2,402 PYQ): Computer (basic) 17.8%, Reasoning 15.7%, Geography 15.2%, History 12.9%, Culture 11.1%, Polity 8.3%। YouTube/web analysis (Utkarsh आदि channel-आधारित गाइड) भी Part A reasoning+basic computer और Part C Rajasthan GK पर ज़ोर देता है — हमारे PYQ से मेल खाता है। Constable का computer स्तर basic है, Anudeshak वाला advanced नहीं।',
     sources: [['आधिकारिक अधिसूचना 1360 (9 अप्रैल 2025) — राजस्थान पुलिस', 'https://police.rajasthan.gov.in'], ['Jagran Josh — Police Constable syllabus', 'https://www.jagranjosh.com/exams/rajasthan-police-constable/syllabus']]
   },
   patwar: {
@@ -55,7 +55,7 @@ window.VACANCIES = {
       { title: 'खंड 4 — 45 प्रश्न (90 अंक): Reasoning व गणित', subjects: ['reasoning','numeracy'], topics: ['Reasoning: series, analogy, figure matrix, classification, alphabet test, passage-conclusion, blood relation, coding, direction, seating, input-output, ranking/time sequence, logical order, missing characters','गणित: ऐकिक नियम, औसत, अनुपात, प्रतिशत, साधारण/चक्रवृद्धि ब्याज, लाभ-हानि, क्षेत्रफल-आयतन'] },
       { title: 'खंड 5 — 15 प्रश्न (30 अंक): बेसिक कंप्यूटर', subjects: ['fundamentals','office'], topics: ['Computer features, RAM/ROM, input devices, file system','Operating System, MS Word/Excel/PowerPoint (मूलभूत स्तर)'] }
     ],
-    important: 'PYQ 425: Reasoning 16.9% + Maths 11.1% सबसे बड़ा खंड; Hindi 12 + English 10 exact; Computer बिल्कुल basic। Web analysis भी Reasoning+Maths 30% को पहला block कहता है। भूमि अभिलेख/राजस्व आधिकारिक खंड नहीं है — mock/coach से हटाकर अलग पूरक अभ्यास में रखा है।',
+    important: 'PYQ 423: Reasoning 16.8% + Maths 11.1% सबसे बड़ा खंड; Hindi 12 + English 10 exact; Computer बिल्कुल basic। Web analysis भी Reasoning+Maths 30% को पहला block कहता है। भूमि अभिलेख/राजस्व आधिकारिक खंड नहीं है — mock/coach से हटाकर अलग पूरक अभ्यास में रखा है।',
     sources: [['Testkart — Patwari syllabus', 'https://testkart.in/exams/rajasthan-patwari/syllabus'], ['ExamSyllabusHub — Patwari', 'https://examsyllabushub.com/rajasthan-patwari-syllabus/']]
   },
   vdo: {
@@ -72,7 +72,7 @@ window.VACANCIES = {
       { title: 'इतिहास व संस्कृति (राजस्थान) — 30 अंक / 24 प्रश्न', subjects: ['history','culture'], topics: ['राजस्थान इतिहास: राजवंश, आंदोलन, एकीकरण','कला-संस्कृति: लोक देवता/संत, मेले-त्योहार, लोक नृत्य-संगीत, चित्रकला, बोलियाँ, साहित्य'] },
       { title: 'बेसिक कंप्यूटर — 10 अंक / 8 प्रश्न', subjects: ['fundamentals'], topics: ['Computer परिचय, memory (RAM/ROM), file storage','Input-output devices, hardware-software','Operating System, MS Word/Excel/PowerPoint (मूलभूत)'] }
     ],
-    important: 'PYQ 493: Geography 15%, Maths 14.4%, Hindi 12.8%, Culture 10.5%, English 10.3%। 90/200 अंक राजस्थान भूगोल-अर्थ-इतिहास-संस्कृति से। Web cross-check: VDO में Reasoning खंड नहीं, Panchayati Raj कृषि/अर्थ खंड के अंदर आता है — दोनों बातें lock में लागू हैं।',
+    important: 'PYQ 478: Geography 15.3%, Maths 14.6%, Hindi 12.6%, Culture 10.7%, English 10.5%। 90/200 अंक राजस्थान भूगोल-अर्थ-इतिहास-संस्कृति से। Web cross-check: VDO में Reasoning खंड नहीं, Panchayati Raj कृषि/अर्थ खंड के अंदर आता है — दोनों बातें lock में लागू हैं।',
     sources: [['Testkart — VDO syllabus', 'https://testkart.in/exams/rajasthan-gram-vikas-adhikari/syllabus'], ['ExamSyllabusHub — VDO', 'https://examsyllabushub.com/rajasthan-vdo-syllabus/']]
   }
 };
