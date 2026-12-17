@@ -69,7 +69,7 @@
   /* ---------- PYQ key-type + purana-tathya chetaavni (sirf jahan known) ---------- */
   var KEY_TYPE = {
     anu2026p1: ['अंतिम कुंजी', 'final'], anu2026p2: ['अंतिम कुंजी', 'final'],
-    anu2022p1: ['अंतिम कुंजी', 'final'], anu2022p2: ['अंतिम कुंजी', 'final'],
+    anu2022p1: ['कुंजी-मिलान बाकी', 'prelim'], anu2022p2: ['आधिकारिक कुंजी cross-check', 'prelim'],
     suchna2023: ['अंतिम कुंजी', 'final'],
     pat2025s1: ['अंतिम कुंजी', 'final'], pat2025s2: ['अंतिम कुंजी', 'final'],
     pat2021a: ['प्रारंभिक कुंजी', 'prelim'],
@@ -225,7 +225,7 @@
 
     var html = '';
     html += '<h2 class="sec" id="master-pack">9. 80/20 Master Pack — सबसे ज़्यादा दोहराए जाने वाले ' + (mp ? mp.total.toLocaleString('en-IN') : '') + ' प्रश्न</h2>' +
-      '<p class="sub">' + ((window.BANK_INDEX && window.BANK_INDEX.total) || 17687).toLocaleString('en-IN') + ' प्रश्नों में से repeat-score (उपविषय/विषय कितनी बार PYQ में आया) के हिसाब से चुने गए top ' + (mp ? mp.total.toLocaleString('en-IN') : '') + ' — ' +
+      '<p class="sub">' + ((window.BANK_INDEX && window.BANK_INDEX.total) || 17668).toLocaleString('en-IN') + ' प्रश्नों में से repeat-score (उपविषय/विषय कितनी बार PYQ में आया) के हिसाब से चुने गए top ' + (mp ? mp.total.toLocaleString('en-IN') : '') + ' — ' +
       (mp ? mp.sets.length : 0) + ' सेट × 50 प्रश्न (आख़िरी सेट छोटा हो सकता है)। नियम: हर सेट <b>3 बार</b> करें — ' +
       'पहली बार सीखना, दूसरी बार गति, तीसरी बार पक्का। प्रगति: <b>' + setsDone + '/' + (mp ? mp.sets.length : 0) + ' सेट शुरू, ' + sets3 + '/' + (mp ? mp.sets.length : 0) + ' तीनों round पूरे</b>।</p>' +
       '<div class="panel"><div class="master-grid" id="master-grid">' +
