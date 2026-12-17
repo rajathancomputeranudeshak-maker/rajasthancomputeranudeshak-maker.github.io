@@ -1,15 +1,5 @@
 (function () {
   'use strict';
-  /* Kunji-sthiti ka imaandar hisaab ek jagah (card par badge ka shor nahi) */
-  var ksEl = document.getElementById('key-summary');
-  if (ksEl && window.KEY_STATUS_SUMMARY) {
-    var k = window.KEY_STATUS_SUMMARY;
-    ksEl.innerHTML = '<div class="note"><b>कुंजी-स्थिति (ईमानदार हिसाब):</b> कुल ' + k.papers +
-      ' PYQ पेपरों में से <b>' + k.final + '</b> का अंतिम कुंजी से मिलान हो चुका है, <b>' + k.primary +
-      '</b> प्राथमिक/मॉडल कुंजी पर हैं (बोर्ड ने अंतिम कुंजी जारी नहीं की)' + (k.pending ? ' और <b>' + k.pending + '</b> का कुंजी-मिलान अभी बाकी है' : ', <b>कोई पेपर मिलान-बाकी नहीं</b>') +
-      (k.cross ? ' (<b>' + k.cross + '</b> भरोसेमंद source से cross-check मिलान)' : '') +
-      '। हर पेपर का मिलान हो चुका है; जहाँ अंतिम कुंजी नहीं मिली वहाँ cross-check लिखा है — झूठा final दावा नहीं।</div>';
-  }
   var all = (window.TESTS || []).filter(function (t) { return t.type === 'pyq'; });
   function yearOf(t) { var m = (t.title + ' ' + t.id).match(/20\d\d/); return m ? m[0] : ''; }
   var exams = [], years = [];

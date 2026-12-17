@@ -66,25 +66,6 @@
     return base;
   }
 
-  /* ---------- PYQ key-type + purana-tathya chetaavni (sirf jahan known) ---------- */
-  var KEY_TYPE = {
-    anu2026p1: ['अंतिम कुंजी', 'final'], anu2026p2: ['अंतिम कुंजी', 'final'],
-    anu2022p1: ['कुंजी-मिलान बाकी', 'prelim'], anu2022p2: ['आधिकारिक कुंजी cross-check', 'prelim'],
-    suchna2023: ['अंतिम कुंजी', 'final'],
-    pat2025s1: ['अंतिम कुंजी', 'final'], pat2025s2: ['अंतिम कुंजी', 'final'],
-    pat2021a: ['प्रारंभिक कुंजी', 'prelim'],
-    'pol2025-13s2': ['मॉडल कुंजी', 'prelim'], 'pol2025-14s1': ['मॉडल कुंजी', 'prelim'],
-    'pol2025-14s2': ['मॉडल कुंजी', 'prelim'],
-    pol2022s1: ['आधिकारिक कुंजी', 'final'], pol2022re: ['आधिकारिक कुंजी', 'final'],
-    pol2020s1: ['प्रारंभिक + संशोधन', 'prelim'], 'pol2020-7s1': ['प्रारंभिक + संशोधन', 'prelim'],
-    vdo2025: ['अंतिम कुंजी', 'final'], vdom2021: ['कुंजी विवादित', 'prelim'],
-    vdop2021s1: ['अंतिम कुंजी', 'final'], vdop2021s3: ['अंतिम कुंजी', 'final']
-  };
-  function keyChip(q) {
-    if (!q || !q.pyqPaper || !KEY_TYPE[q.pyqPaper]) return '';
-    var k = KEY_TYPE[q.pyqPaper];
-    return ' <span class="tag key-' + k[1] + '" title="उत्तर किस कुंजी से मिलाया गया">' + k[0] + '</span>';
-  }
   function staleChip(q) {
     if (!q || !q.pyqPaper) return '';
     var t = q.q || '';
@@ -103,7 +84,7 @@
     return ' <span class="tag master" title="80/20 Master Pack repeat-score">⭐ Master ' +
       '★'.repeat(s[1]) + ' (' + s[0] + ')</span>';
   }
-  function qChips(q) { return masterChip(q) + keyChip(q) + staleChip(q); }
+  function qChips(q) { return masterChip(q) + staleChip(q); }
 
   /* ---------- Galat prashn report ---------- */
   function reports() { return read(KEYS.reports, []); }
@@ -365,7 +346,7 @@
               '<p style="margin:6px 0">' + esc(q.q) + '</p>' +
               '<button class="btn small ghost" type="button" data-roz="' + i + '">उत्तर देखें</button>' +
               '<div class="roz-ans" id="roz-ans-' + i + '" hidden><p><b>उत्तर: ' + esc(q.options[q.answer]) + '</b></p>' +
-              '<p class="sub">' + esc(q.explanation) + '</p><p class="sub">' + esc(q.source) + '</p></div></div>';
+              '<p class="sub">' + esc(q.explanation) + '</p><p class="sub">' + esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</p></div></div>';
           }).join('');
         Array.prototype.forEach.call(document.querySelectorAll('[data-roz]'), function (b) {
           b.addEventListener('click', function () {

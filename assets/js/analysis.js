@@ -207,7 +207,7 @@
 
   function crossCheckHtml() {
     if (!window.VACANCIES) return '';
-    return '<h2 class="sec">बाहर के विश्लेषण से cross-check (YouTube/web) बनाम हमारे PYQ</h2>' +
+    return '<h2 class="sec">बाहर के विश्लेषण से तुलना (YouTube/web) बनाम हमारे PYQ</h2>' +
       '<p class="sub">हर भर्ती के महत्वपूर्ण विषय बाहर के syllabus/YouTube-channel विश्लेषण से जाँचे गए हैं; अंतिम प्राथमिकता ऊपर की असली PYQ गिनती से है। जहाँ बाहर की जानकारी हमारे PYQ से अलग है, वहाँ PYQ ही माना गया है।</p>' +
       window.VACANCY_ORDER.map(function (e) { var v = window.VACANCIES[e];
         return '<section class="panel" style="margin-top:12px"><h3>' + window.esc(v.label) + '</h3><p>' + window.esc(v.important) + '</p>' +

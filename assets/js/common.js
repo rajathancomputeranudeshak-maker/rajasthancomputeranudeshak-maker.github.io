@@ -5,7 +5,29 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v104'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v105'; /* cache version — sw.js aur offline pack isi se milte hain */
+
+  /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
+     baat source-tag me nahi (Vishal, 17-12-2026). Asal source data bank me
+     waise hi rehta hai, ye sirf dikhane ke liye saaf karta hai. */
+  window.cleanSource = function (src) {
+    if (!src) return '';
+    var s = String(src).replace(/https?:\/\/\S+/g, '');
+    var paperOnly = s.match(/^(RSSB|RPSC)\s+official[^()]*\((Paper[^,)]*)/i);
+    if (paperOnly) return paperOnly[1] + ' ' + paperOnly[2].trim();
+    var cuts = [/ • official/i, / • अंतिम कुंजी/, / • solved/i, /; cross/i,
+      / — preliminary/i, / — final/i, / via /i, / \(deleted/i,
+      / official (final|provisional|preliminary)/i, / preliminary key/i,
+      / final answer key/i, / answer key/i, / cross-check/i,
+      / milan ho gaya/i, / final key/i, / model key/i, / primary key/i,
+      / solved text/i, / solved paper/i, / — model/i, / • आधिकारिक/, / कुंजी/, / प्रारंभिक/, / अंतिम/, / संशोधित/, / मॉडल/, / provisional/i, / official/i, / solved/i, / key[ :]/i, / key$/i, / preliminary/i, / unofficial/i, / studyfry/i, / rajasthangyan/i, / prashn-uttar/i, / paper text/i];
+    var end = s.length;
+    cuts.forEach(function (re) { var m = s.search(re); if (m >= 0 && m < end) end = m; });
+    s = s.slice(0, end).replace(/[\s•;—,-]+$/, '').trim();
+    if (s.length < 8) s = 'असली पेपर';
+    if (s.length > 110) s = s.slice(0, 107).trim() + '…';
+    return s;
+  };
 
   window.SUBJECTS = {
     history:    { label: 'राजस्थान इतिहास', group: 'gk' },

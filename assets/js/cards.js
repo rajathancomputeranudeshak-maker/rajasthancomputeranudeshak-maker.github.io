@@ -4,15 +4,6 @@
   var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक', gk: 'GK Special (सभी भर्तियाँ)', supplementary: 'पूरक — सिलेबस से बाहर', library: 'PYQ Library (RSSB + RPSC)' };
   var TYPE_LABEL = { topic: 'टॉपिक टेस्ट', mock: 'फुल मॉक', pyq: 'PYQ टेस्ट', coach: 'चयन कोच' };
 
-  /* Har PYQ paper par key-status badge — data/key-status.js (auto-generated,
-     har prashn ke source label se). Final-key milan hua ya baki, saaf dikhe. */
-  function keyBadge(t) {
-    if (!t || t.type !== 'pyq' || !window.KEY_STATUS) return '';
-    var k = window.KEY_STATUS[t.id]; if (!k) return '';
-    return '<span class="tag key-' + k.status + '" title="कुंजी स्थिति: ' + window.esc(k.label) +
-      ' (' + k.total + ' प्रश्नों के source label से)">' + window.esc(k.label) + '</span>';
-  }
-  window.keyBadge = keyBadge;
   window.testCard = function (t, examCtx) {
     var best = window.Store.bestFor(t.id);
     var attempts = window.Store.attemptsFor(t.id).length;

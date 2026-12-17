@@ -82,7 +82,7 @@
     '<a class="btn ghost" href="#analysis">PYQ विश्लेषण</a>' +
     '<a class="btn ghost" href="syllabus.html#' + exam + '">सिलेबस</a>' +
     '<a class="btn ghost" href="coach.html#notes">नोट्स (Coach)</a></div>' +
-    '<section class="panel" style="margin-top:14px"><h3>⭐ महत्वपूर्ण विषय — PYQ + बाहर के विश्लेषण से cross-check</h3>' +
+    '<section class="panel" style="margin-top:14px"><h3>⭐ महत्वपूर्ण विषय — PYQ + बाहर के विश्लेषण से तुलना</h3>' +
     '<p>' + window.esc(v.important) + '</p><p class="sub">Cross-check स्रोत: ' +
     v.sources.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">' + window.esc(s[0]) + ' ↗</a>'; }).join(' • ') +
     '</p></section>' +

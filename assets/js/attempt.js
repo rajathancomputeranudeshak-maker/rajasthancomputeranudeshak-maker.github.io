@@ -544,7 +544,7 @@
         if(e.subject===q.subject&&e.subtopic===q.subtopic){rep=' • यह topic पाँचों भर्तियों में '+e.total+' बार पूछा गया';break;}
       }
     }
-    return '<div class="prashn-sach">📌 प्रश्न का सच: '+window.esc(q.source)+rep+'</div>';
+    return '<div class="prashn-sach">📌 प्रश्न का सच: '+window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source)+rep+'</div>';
   }
   function renderQ() {
     var q = questions[cur];
@@ -553,7 +553,7 @@
     document.getElementById('q-area').innerHTML =
       '<div class="qcard"><div class="qnum">प्रश्न ' + (cur + 1) + ' / ' + questions.length +
       ' • ' + window.esc(window.subjectLabel(q.subject)) +
-      (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') +
+      (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') +
       (q.caMonth ? ' • <span class="tag topic">CA: ' + window.esc(q.caMonth) + '</span>' : '') +
       (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
       prashnSach(q) + '<div class="qtext">' + richText(v.q) + '</div>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
@@ -774,7 +774,7 @@
         : answers[i] === q.answer ? '<span class="verdict ok">सही</span>' : '<span class="verdict no">गलत</span>';
       var v = qView(q, i);
       return '<div class="sol"><div class="qnum">प्रश्न ' + (i + 1) + ' • ' + window.esc(window.subjectLabel(q.subject)) + ' ' + verdict +
-        (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(q.source) + '</span>' : '') +
+        (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') +
         (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
         '<div class="qtext" style="font-size:16.5px">' + richText(v.q) + '</div>' + (v.missing ? '<p class="sub">English अनुवाद उपलब्ध नहीं — प्रश्न हिंदी में है।</p>' : '') + (window.renderFigure ? window.renderFigure(q) : '') +
         '<div class="opts">' + v.options.map(function (o, di) {

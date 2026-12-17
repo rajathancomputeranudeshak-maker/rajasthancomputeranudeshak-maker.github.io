@@ -25,8 +25,7 @@ if(up)up.innerHTML='<section class="panel updates"><h3>🆕 नया क्य�
  '<li><b>17 दिसंबर 2026:</b> <a href="omr-checker.html">CET OMR Marks Checker</a> जुड़ा — 150 उत्तर भरो, संभावित अंक + PDF scorecard, बिना login/mobile के। Answer key परीक्षा के बाद यहीं लगेगी।</li>' +
  '<li><b>17 दिसंबर 2026:</b> Final audit — सूचना सहायक Mock-2 जुड़ा (कुल 689 टेस्ट), पटवार mock पूरे 150 प्रश्न, VDO mock से reasoning हटाया, दिसंबर CA "अभी चल रहा है" साफ़ लिखा।</li>'+
  '<li><b>17 दिसंबर 2026:</b> वेबसाइट 3 हिस्सों में — आज की पढ़ाई, मेरी भर्ती, Revision। "आज का 1 घंटा", कमज़ोरी कार्ड, Score Ladder, Self-Race और करेंट अफेयर्स का अलग पेज जुड़ा।</li>'+
- '<li><b>17 दिसंबर 2026:</b> नया रूप (redesign) — पहली स्क्रीन पर भर्ती चुनना और आज की पढ़ाई।</li>'+
- '<li><b>16–17 दिसंबर 2026:</b> उत्तर-कुंजी मिलान आगे बढ़ा — 180 पेपरों में 130 का अंतिम कुंजी से मिलान पूरा, 16 cross-check, 9 का मिलान बाकी है।</li></ul></section>';
+ '<li><b>17 दिसंबर 2026:</b> नया रूप (redesign) — पहली स्क्रीन पर भर्ती चुनना और आज की पढ़ाई।</li></ul></section>';
 
 /* Weakness */
 var weak=null;
@@ -130,7 +129,7 @@ if(part1){
     var seed=dayKey(),s=0;for(var i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;
     var facts=[];for(var j=0;j<20&&pool.length;j++){s=(s*1103515245+12345)>>>0;facts.push(pool[s%pool.length]);}
     document.getElementById('hour-area').innerHTML='<h4>आज के 20 तथ्य</h4><ol class="fact-list">'+
-     facts.map(function(q){return '<li><b>'+esc(q.q)+'</b><br>उत्तर: '+esc(q.options[q.answer])+'<br><span class="sub">'+esc(q.explanation)+' ('+esc(q.source)+')</span></li>';}).join('')+
+     facts.map(function(q){return '<li><b>'+esc(q.q)+'</b><br>उत्तर: '+esc(q.options[q.answer])+'<br><span class="sub">'+esc(q.explanation)+' ('+esc(window.cleanSource ? window.cleanSource(q.source) : q.source)+')</span></li>';}).join('')+
      '</ol><button class="btn" type="button" id="hour-next">तथ्य पढ़ लिए — टॉपिक टेस्ट पर चलो →</button>';
     hb.style.display='none';
     document.getElementById('hour-next').onclick=function(){plan.step=1;write('ssca_hour_plan_v1',plan);location.reload();};
