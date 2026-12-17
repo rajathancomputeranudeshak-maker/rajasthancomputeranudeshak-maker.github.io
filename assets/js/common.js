@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v105'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v106'; /* cache version — sw.js aur offline pack isi se milte hain */
 
   /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
      baat source-tag me nahi (Vishal, 17-12-2026). Asal source data bank me
@@ -294,7 +294,8 @@
     'ssca_coach_profile_v1', 'ssca_coach_diagnostic_v1', 'ssca_revision_v1', 'ssca_seen_v1',
     'ssca_mission_v1', 'ssca_typing_v1', 'ssca_revision_done_v1', 'ssca_last_backup_v1',
     'ssca_master_v1', 'ssca_reports_v1', 'ssca_flash_v1', 'ssca_roz20_v1', 'ssca_target_pct_v1',
-    'ssca_attempt_inprogress_v1', 'ssca_exam_date_v1', 'ssca_offline_packs_v1', 'ssca_typing_last_passage_v1'];
+    'ssca_attempt_inprogress_v1', 'ssca_exam_date_v1', 'ssca_offline_packs_v1', 'ssca_typing_last_passage_v1',
+    'ssca_done_qids_v1', 'ssca_last_time_analysis_v1', 'ssca_my_exam_v1'];
   window.Backup = {
     keys: BACKUP_KEYS,
     exportData: function () {

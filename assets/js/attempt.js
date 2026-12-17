@@ -40,6 +40,21 @@
   var seen = questions.map(function () { return false; });
   var eMarked = questions.map(function () { return false; });
   var cur = 0, startedAt = null, timerInt = null, autosaveInt = null;
+  /* Feature 8: prashn-dar-prashn samay (pause/off-tab nahi gina jata) */
+  var qTimes = questions.map(function () { return 0; }), qTimeStart = null, qTimeIdx = -1;
+  function flushQTime() {
+    if (qTimeStart && qTimeIdx >= 0 && qTimes[qTimeIdx] != null) {
+      qTimes[qTimeIdx] += (Date.now() - qTimeStart) / 1000;
+    }
+    qTimeStart = null;
+  }
+  function startQTime() {
+    flushQTime();
+    if (attemptLive && !finished && !paused && !document.hidden) { qTimeIdx = cur; qTimeStart = Date.now(); }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushQTime(); else startQTime();
+  });
   var totalSec = test.minutes * 60, remain = totalSec, finished = false;
   var LETTERS = ['A', 'B', 'C', 'D'];
   /* OMR Option-E: in bhartiyon me E rule raha hai, isliye default on; police me off.
@@ -119,6 +134,7 @@
   }
   function saveAttempt() {
     if (!attemptLive || finished) return;
+    flushQTime(); startQTime();
     try {
       var map = readSaveMap();
       map[test.id] = {
@@ -128,7 +144,8 @@
         optionPerms: optionPerms.map(function (x) { return x.slice(); }),
         strictMode: strictMode, iaMode: iaMode,
         startedWall: startedWall, paused: paused,
-        qids: questions.map(function (q) { return q.id; }), savedAt: Date.now()
+        qids: questions.map(function (q) { return q.id; }), savedAt: Date.now(),
+        qTimes: qTimes.map(function (x) { return Math.round(x * 10) / 10; })
       };
       localStorage.setItem(SAVE_KEY, JSON.stringify(map));
     } catch (e) { /* storage full/blocked: test bina autosave ke chalta rahe */ }
@@ -179,7 +196,8 @@
       elapsedSec: elapsed, paused: !!sv.paused, roundMode: !!sv.roundMode, curRound: sv.curRound || 1,
       startedWall: Number(sv.startedWall) || null,
       orderQids: sv.qids.slice(), optionPerms: permArr(sv.optionPerms),
-      strictMode: !!sv.strictMode, iaMode: sv.iaMode === 'plain' ? 'plain' : 'asal'
+      strictMode: !!sv.strictMode, iaMode: sv.iaMode === 'plain' ? 'plain' : 'asal',
+      qTimes: baseQuestions.map(function (_, i) { return Math.max(0, Number(Array.isArray(sv.qTimes) ? sv.qTimes[i] : 0) || 0); })
     };
   }
   window.addEventListener('beforeunload', function (e) {
@@ -404,7 +422,7 @@
     marked = questions.map(function () { return false; });
     seen = questions.map(function () { return false; });
     eMarked = questions.map(function () { return false; });
-    cur = 0; elapsedBase = 0; paused = false;
+    cur = 0; elapsedBase = 0; paused = false; qTimes = questions.map(function () { return 0; }); qTimeStart = null; qTimeIdx = -1;
     omrMode = introOmr === null ? omrDefault() : introOmr;
     if (isIA2023) omrMode = iaMode === 'asal';
     roundMode = !!introRound; if (roundMode && !(isIA2023 && iaMode === 'plain')) omrMode = true; curRound = 1;
@@ -422,6 +440,7 @@
     answers = saved.answers.slice(); marked = saved.marked.slice();
     seen = saved.seen.slice(); eMarked = saved.eMarked.slice();
     cur = saved.cur; elapsedBase = saved.elapsedSec; paused = saved.paused;
+    qTimes = (saved.qTimes || questions.map(function () { return 0; })).slice(); qTimeStart = null; qTimeIdx = -1;
     omrMode = introOmr === null ? saved.omrMode : introOmr;
     if (isIA2023) omrMode = iaMode === 'asal';
     roundMode = introRound === null ? saved.roundMode : !!introRound; curRound = saved.curRound || 1;
@@ -472,7 +491,7 @@
     renderRoundBar();
     document.getElementById('pause-side').addEventListener('click', pauseAttempt);
     bindLangBtn(function () { start2(); });
-    renderQ(); renderPalette(); tick();
+    renderQ(); renderPalette(); tick(); startQTime();
     clearInterval(timerInt); clearInterval(autosaveInt);
     timerInt = setInterval(tick, 1000);
     autosaveInt = setInterval(saveAttempt, 10000);
@@ -503,6 +522,7 @@
     if (!attemptLive || finished || paused) return;
     if (!strictMode) { elapsedBase = elapsedSecNow(); segmentStart = null; }
     /* Strict: segmentStart chalta rehta hai — timer nahi rukta */
+    flushQTime();
     paused = true;
     updatePauseUi(); tick(); saveAttempt();
   }
@@ -510,7 +530,7 @@
     if (!attemptLive || finished || !paused) return;
     paused = false;
     if (!strictMode) segmentStart = Date.now();
-    updatePauseUi(); tick(); saveAttempt();
+    updatePauseUi(); tick(); startQTime(); saveAttempt();
   }
   var pauseTopBtn = document.getElementById('pause-top');
   if (pauseTopBtn) pauseTopBtn.addEventListener('click', function () {
@@ -531,7 +551,8 @@
 
   function goTo(i) {
     if (i < 0 || i >= questions.length) return;
-    cur = i; renderQ(); renderPalette(); saveAttempt();
+    flushQTime();
+    cur = i; renderQ(); renderPalette(); startQTime(); saveAttempt();
   }
 
   /* Prashn ka Sach: kis paper se aaya + us topic ke kitne PYQ paanch bhartiyon me aaye */
@@ -706,6 +727,7 @@
 
   function finish(auto) {
     if (finished) return;
+    flushQTime();
     var finalElapsed = elapsedSecNow();
     finished = true; attemptLive = false; paused = false;
     document.body.classList.remove('attempt-live', 'strict-paused');
@@ -743,9 +765,12 @@
         percent: percent, correct: correct, wrong: wrong, skipped: skipped,
         eMarked: omrMode ? eCount : 0, blank: blank, omrPenalty: omrPenaltyTotal,
         accuracy: accuracy, timeTaken: timeTaken, bySubject: bySubject, roundMode: roundMode,
+        timeBySubject: timeA ? timeA.subjects : null,
         strictMode: strictMode, iaMode: isIA2023 ? iaMode : null
       });
     }
+    var timeA = window.F389 ? window.F389.timeAnalysis(test, questions, answers, qTimes, timeTaken, totalSec) : null;
+    if (timeA && window.F389) { window.F389.saveTimeAnalysis(timeA); window.F389.markDone(questions); }
     if (window.AppF) window.AppF.recordFinish(test, percent);
     if (window.Coach) {
       window.Coach.recordResult(test, questions, answers, eMarked);
@@ -787,6 +812,7 @@
           : '') +
         '</div>' +
         prashnSach(q) + '<div class="expl"><b>व्याख्या:</b> ' + richText(q.explanation) + '</div>' +
+        (window.F389 ? window.F389.whyHtml(q, optionPerms[i]) : '') +
         ((test.coachKind === 'trap' || (window.AppF && window.AppF.isTrap(q) && answers[i] !== -1 && answers[i] !== q.answer))
           ? '<div class="trap-note">🪤 <b>जाल कहाँ था:</b> ' + window.esc(window.AppF.trapNote(q, answers[i])) + '</div>' : '') +
         (window.AppF ? window.AppF.reportBtn(q.id) : '') +
@@ -873,6 +899,7 @@
           'सिर्फ़ सही गिनती से <b>' + r2(correct * perQ) + '</b> (' + correct + ' सही × ' + r2(perQ) + ')।</div>'
         : '') +
       (strictMode ? '<div class="note"><b>Strict Mock Mode</b> में दिया गया — pause पर भी timer चला, असली परीक्षा जैसा दबाव।</div>' : '') +
+      (timeA && window.F389 ? window.F389.timeCardHtml(timeA) : '') +
       '<p><a class="btn" href="#solutions-wrap">▼ सभी हल (व्याख्या सहित) देखो</a></p>' +
       '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div><div id="solutions-wrap">' + solutionsHtml() + '</div>' +
       negHtml +
@@ -894,6 +921,7 @@
       });
     }
     bindBridge();
+    if (window.F389) window.F389.bindWhy(app);
     if (window.AppF) window.AppF.bindReports(app);
     function solLangToggle() {
       var wrap = document.getElementById('solutions-wrap');
@@ -901,6 +929,7 @@
       if (row) row.innerHTML = langBtnHtml();
       if (wrap) wrap.innerHTML = solutionsHtml();
       bindBridge();
+      if (window.F389) window.F389.bindWhy(app);
       if (window.AppF) window.AppF.bindReports(app);
       bindLangBtn(solLangToggle);
     }

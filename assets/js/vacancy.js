@@ -86,6 +86,7 @@
     '<p>' + window.esc(v.important) + '</p><p class="sub">Cross-check स्रोत: ' +
     v.sources.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">' + window.esc(s[0]) + ' ↗</a>'; }).join(' • ') +
     '</p></section>' +
+    (window.F389 ? window.F389.syllabusHtml(exam, false) : '') +
     '<h2 class="sec" id="syllabus">सिलेबस — खंड-वार, विषय-वार</h2>' + sections + analysisHtml() +
     '<h2 class="sec">फुल मॉक (' + mock.length + ')</h2><div class="test-grid">' + mock.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
     '<h2 class="sec">PYQ पेपर (' + pyq.length + ')</h2><div class="test-grid">' + pyq.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +

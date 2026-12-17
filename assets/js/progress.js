@@ -121,7 +121,7 @@
       });
     });
   }
-  app.innerHTML = backupHtml + '<div class="empty"><h3>अभी कोई टेस्ट नहीं दिया है</h3>' +
+  app.innerHTML = backupHtml + (window.F389 && window.F389.lastTimeAnalysis() ? window.F389.timeCardHtml(window.F389.lastTimeAnalysis()) : '') + (window.F389 ? window.F389.allSyllabusHtml() : '') + '<div class="empty"><h3>अभी कोई टेस्ट नहीं दिया है</h3>' +
       '<p>पहला टॉपिक टेस्ट दें — स्कोर, कमज़ोर विषय और गलत प्रश्न यहाँ दिखने लगेंगे।</p>' +
       '<p><a class="btn" href="tests.html">टेस्ट शुरू करें</a></p></div>';
     bindBackup();
@@ -279,6 +279,8 @@
       : '') +
     (weakRows ? '<h2 class="sec">विषय-वार प्रदर्शन</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर।</p>' +
       '<table class="analysis"><tr><th>विषय</th><th>सही</th><th></th><th>%</th><th></th></tr>' + weakRows + '</table>' : '') +
+    (window.F389 && window.F389.lastTimeAnalysis() ? '<h2 class="sec">आख़िरी टेस्ट का समय</h2>' + window.F389.timeCardHtml(window.F389.lastTimeAnalysis()) : '') +
+    (window.F389 ? window.F389.allSyllabusHtml() : '') +
     (history ? '<h2 class="sec">हाल के प्रयास</h2>' +
       '<table class="analysis"><tr><th>तारीख़</th><th>टेस्ट</th><th>स्कोर</th><th>%</th><th>सटीकता</th></tr>' + history + '</table>' : '') + nbHtml;
 
