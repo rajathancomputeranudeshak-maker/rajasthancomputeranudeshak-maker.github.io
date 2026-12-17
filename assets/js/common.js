@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v102'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v103'; /* cache version — sw.js aur offline pack isi se milte hain */
 
   window.SUBJECTS = {
     history:    { label: 'राजस्थान इतिहास', group: 'gk' },
