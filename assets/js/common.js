@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v110'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v112'; /* cache version — sw.js aur offline pack isi se milte hain */
 
   /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
      baat source-tag me nahi (Vishal, 17-12-2026). Asal source data bank me
@@ -39,6 +39,8 @@
     law:        { label: 'महिला/बाल अधिकार एवं कानून', group: 'gk' },
     hindi:      { label: 'सामान्य हिंदी', group: 'language' },
     english:    { label: 'General English', group: 'language' },
+    maths:      { label: 'गणित (Maths)', group: 'ability' },
+    sanskrit:   { label: 'संस्कृत', group: 'language' },
     revenue:    { label: 'भूमि अभिलेख एवं राजस्व', group: 'gk' },
     panchayat:  { label: 'पंचायती राज एवं ग्रामीण विकास', group: 'gk' },
     science:    { label: 'सामान्य विज्ञान', group: 'ability' },
@@ -113,7 +115,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=96';
+      s.src = ROOT + src + '?' + window.SITE_VER;
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -177,7 +179,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=96';
+      s.src = ROOT + 'data/questions-en.js?' + window.SITE_VER;
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -203,19 +205,15 @@
     if (!q) return null;
     var map = window.QUESTIONS_EN || {};
     if (map[q.id]) return map[q.id];
-    if (q.lang === 'en') return { q: q.q, options: q.options };
     if (q.lang === 'hi') return null;
-    if (q.source && q.source !== 'practice') return { q: q.q, options: q.options };
     if (storedEnglish(q)) return { q: q.q, options: q.options };
     return null;
   };
   window.hasEnglish = function (q) {
     if (!q) return false;
-    if (q.lang === 'en') return true;
-    if (q.lang === 'hi') return !!(window.QUESTIONS_EN && window.QUESTIONS_EN[q.id]);
-    if (q.source && q.source !== 'practice') return true;
-    if (q.id && q.id.indexOf('ca-') === 0) return true;
     if (window.QUESTIONS_EN && window.QUESTIONS_EN[q.id]) return true;
+    if (q.id && q.id.indexOf('ca-') === 0) return true; /* 300 CA ke anuvaad file me hain */
+    if (q.lang === 'hi') return false;
     return storedEnglish(q);
   };
 
@@ -295,7 +293,8 @@
     'ssca_mission_v1', 'ssca_typing_v1', 'ssca_revision_done_v1', 'ssca_last_backup_v1',
     'ssca_master_v1', 'ssca_reports_v1', 'ssca_flash_v1', 'ssca_roz20_v1', 'ssca_target_pct_v1',
     'ssca_attempt_inprogress_v1', 'ssca_exam_date_v1', 'ssca_offline_packs_v1', 'ssca_typing_last_passage_v1',
-    'ssca_done_qids_v1', 'ssca_last_time_analysis_v1', 'ssca_my_exam_v1'];
+    'ssca_done_qids_v1', 'ssca_last_time_analysis_v1', 'ssca_my_exam_v1',
+    'ssca_daily_mission_v1', 'ssca_hour_plan_v1', 'ssca_install_dismissed_v1'];
   window.Backup = {
     keys: BACKUP_KEYS,
     exportData: function () {
@@ -313,6 +312,12 @@
         throw new Error('Ye is website ki backup file nahi hai (app naam match nahi hua).');
       }
       if (!obj.data || typeof obj.data !== 'object') throw new Error('Backup file khaali hai — usmein progress data nahi hai.');
+      var ARRAY_KEYS = { ssca_attempts_v1: 1, ssca_wrong_v1: 1, ssca_skipped_v1: 1, ssca_reports_v1: 1 };
+      BACKUP_KEYS.forEach(function (k) {
+        var v = obj.data[k]; if (v == null) return;
+        if (ARRAY_KEYS[k] && !Array.isArray(v)) throw new Error('Backup kharab hai: ' + k + ' sahi roop me nahi hai.');
+        if (!ARRAY_KEYS[k] && typeof v !== 'object' && typeof v !== 'number' && typeof v !== 'string') throw new Error('Backup kharab hai: ' + k);
+      });
       var known = BACKUP_KEYS.filter(function (k) { return obj.data[k] != null; });
       if (!known.length) throw new Error('Backup file mein pehchana jaane wala progress data nahi mila.');
       var current = {};
@@ -489,7 +494,7 @@
   };
   if (!window.SITE_COUNTS) {
     var sc = document.createElement('script');
-    sc.src = ROOT + 'data/site-counts.js?v=96';
+    sc.src = ROOT + 'data/site-counts.js?' + window.SITE_VER;
     sc.onload = function () { window.fillCounts(); };
     document.head.appendChild(sc);
   }
@@ -677,7 +682,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=96').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?' + window.SITE_VER).catch(function () {});
     });
   }
 })();
