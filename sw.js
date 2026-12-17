@@ -1,18 +1,18 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v114';
+var CACHE = 'ssca-test-series-v115';
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
   'tests.html', 'test.html', 'pyq.html', 'analysis.html',
   'syllabus.html', 'progress.html', 'gk-hub.html', 'notes.html',
-  '404.html','current-affairs.html','revision.html','omr-checker.html','assets/js/omr-checker.js?v=114','data/omr-keys.js?v=114','assets/js/top10.js?v=114','assets/js/ux-upgrade.js?v=114','assets/js/ca-page.js?v=114','assets/js/revision.js?v=114', 'assets/css/style.css?v=114', 'assets/icons/icon-maskable.svg', 'assets/icons/icon.svg',
-  'assets/js/analysis.js?v=114', 'assets/js/app-features.js?v=114', 'assets/js/app-features2.js?v=114', 'assets/js/attempt.js?v=114',
-  'assets/js/cards.js?v=114', 'assets/js/coach-core.js?v=114', 'assets/js/coach.js?v=114','assets/js/coach-collapse.js?v=114', 'assets/js/common.js?v=114',
-  'assets/js/figure.js?v=114', 'assets/js/gk-hub.js?v=114', 'assets/js/home.js?v=114', 'assets/js/notes8020.js?v=114', 'assets/js/book-bhugol.js?v=114',
-  'assets/js/progress.js?v=114', 'assets/js/pyq.js?v=114', 'assets/js/syllabus.js?v=114', 'assets/js/tests.js?v=114',
-  'assets/js/vacancy.js?v=114', 'assets/js/feature389.js?v=114', 'data/option-why.js?v=114', 'data/bank-index.js?v=114', 'data/site-counts.js?v=114', 'data/gk-hub-data.js?v=114', 'data/master-pack.js?v=114',
-  'data/notes-india.js?v=114', 'data/notes.js?v=114', 'data/pyq-links.js?v=114', 'data/pyq-repeat.js?v=114',
-  'data/sudhar-suchi.js?v=114', 'data/taaza-aankade.js?v=114', 'data/tests.js?v=114', 'data/vacancy.js?v=114',
+  '404.html','current-affairs.html','revision.html','omr-checker.html','assets/js/omr-checker.js?v=115','data/omr-keys.js?v=115','assets/js/top10.js?v=115','assets/js/ux-upgrade.js?v=115','assets/js/ca-page.js?v=115','assets/js/revision.js?v=115', 'assets/css/style.css?v=115', 'assets/icons/icon-maskable.svg', 'assets/icons/icon.svg',
+  'assets/js/analysis.js?v=115', 'assets/js/app-features.js?v=115', 'assets/js/app-features2.js?v=115', 'assets/js/attempt.js?v=115',
+  'assets/js/cards.js?v=115', 'assets/js/coach-core.js?v=115', 'assets/js/coach.js?v=115','assets/js/coach-collapse.js?v=115', 'assets/js/common.js?v=115',
+  'assets/js/figure.js?v=115', 'assets/js/gk-hub.js?v=115', 'assets/js/home.js?v=115', 'assets/js/notes8020.js?v=115', 'assets/js/book-bhugol.js?v=115',
+  'assets/js/progress.js?v=115', 'assets/js/pyq.js?v=115', 'assets/js/syllabus.js?v=115', 'assets/js/tests.js?v=115',
+  'assets/js/vacancy.js?v=115', 'assets/js/feature389.js?v=115', 'data/option-why.js?v=115', 'data/bank-index.js?v=115', 'data/site-counts.js?v=115', 'data/gk-hub-data.js?v=115', 'data/master-pack.js?v=115',
+  'data/notes-india.js?v=115', 'data/notes.js?v=115', 'data/pyq-links.js?v=115', 'data/pyq-repeat.js?v=115',
+  'data/sudhar-suchi.js?v=115', 'data/taaza-aankade.js?v=115', 'data/tests.js?v=115', 'data/vacancy.js?v=115',
   'favicon.svg', 'manifest.webmanifest'
   /* Question-bank chunks precache nahi (slow network par fast install);
      loadBank() par runtime-cache ho jaate hain, phir test offline chalte hain. */
