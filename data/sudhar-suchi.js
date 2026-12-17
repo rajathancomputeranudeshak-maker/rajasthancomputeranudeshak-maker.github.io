@@ -4,6 +4,12 @@
 window.SUDHAR_SUCHI = [
  {
   "date": "2026-12-17",
+  "category": "kunji-milan-raat",
+  "qid": "lab2026geo-q060, lab2026geo-q064, lab2026geo-q079, reet2022-l2hindi-q070, reet2022-l2hindi-q091, reet2022-l2hindi-q148, reet2022-l2hindi-q149, reet2022-l2sanskrit-q006, reet2022-l2sanskrit-q095, reet2022-l2english-q015, reet2022-l2english-q018, eoro2025-q009, eoro2025-q047, eoro2025-q056",
+  "detail": "Raat bhar kunji-milan (chaar samooh: 5-bharti, Police, RSSB Library, RPSC Library — kul 79 final-na-hone wale paper jaanche). Official final key me deleted 11 prashn bank + paper/topic/GK test se hataye (Lab Assistant Geography 2026 ke 3, REET Mains 2022 Hindi ke 4, Sanskrit ke 2, English ke 2). EO/RO Re-Exam ke 3 galat jawab RPSC final key (22-07-2025) se sudhare (Q9 Taragarh Ajmer, Q47, Q56). Poora letter-milan pakka hone par 9 paper antim-kunji milan hue: Patwar 2025 dono shift (139/139, 141/141), VDO 2025 (159/159), CET Graduation 2024 A15 (131/131), CET Sr Secondary 2024 S17 (131/131) aur Q13 (128/130, 2 option-kram antar, bank tathyatah sahi), Deputy Jailor Paper-I (136/136) Paper-II (120/120), EO/RO (sudhar ke baad). Police Constable 2025 teeno paper official provisional model key se milaye (433/437; 4 mismatch me bank tathyatah sahi, provisional key galat — note joda); final key sarvajanik nahi mili, isliye antim-kunji nahi kaha. Key-status ab: 110 antim-kunji, 20 prathmik/model, 3 cross-check, 47 milan baki (180 paper). Bank ab 17,412 PYQ + 300 CA = 17,712. Baki 47 ka kaaran: official PDF text na khulna, login-gated key, ya final key jaari hi na hona — jhootha 100% daava nahi."
+ },
+ {
+  "date": "2026-12-17",
   "category": "final-audit",
   "qid": "mock-suchna-2 (naya), mock-patwar-1, mock-patwar-2, mock-vdo-1/2/3, mock-suchna-1",
   "detail": "Final audit: Suchna Sahayak ka doosra full mock (150 prashn) asal PYQ se juda — kul test 688 se 689. Patwar dono mock 149 se pure 150 prashn (300 ank) hue; unme syllabus se bahar ke law/revenue prashn syllabus vishayo se badle. VDO teeno mock se reasoning ke 5-5 prashn hatakar ganit (numeracy) ke prashn jode, kyunki VDO pattern me reasoning khand nahi hai. Suchna Mock-1 ke 3 DSA prashn Fundamentals se badle. Badle gaye prashn Master Pack me laute aur mock ke prashn Master se aaye, isliye har prashn poori website me zyada se zyada 2 baar hi hai; Master Pack ab 2,848 prashn. Duplicate jaanch: ek jaise stem wale 43 samooh mile, lekin prashn+vikalp dono ek jaise asal duplicate 0 hain — ye alag paperon ke alag prashn hain (jaise 'shuddh vakya hai' har paper me alag vikalp ke saath), isliye koi asal PYQ nahi hataya gaya. December 2026 CA 'abhi chal raha hai' saaf likha; CA ginati har jagah 13 CA test + 2 PYQ topic test = suchi me 15 sahi ki."
@@ -350,5 +356,12 @@ window.SUDHAR_SUCHI = [
   "category": "jaanch",
   "qid": "cet-jail-steno-jracct-key-milan",
   "detail": "CET Graduation 2022 131B/131C/131D (127-127-127), Jail Prahari Shift-1/2 (77/83), Stenographer Y13/K21 (128/101) aur Junior Accountant Paper-I (107) — kul 977 prashno ka official RSSB final answer key list se milan. Jail Shift-2 poora letter-match (83/83); baaki me letter alag par sahi vikalp tathya/ganit se jaancha gaya (option-kram alag booklet set ka). Do asal galat jawab sudhare: jail2025-s1-q055 Churaman ki jagah Badan Singh, cet2022-131c-q075 NFSM me rice-wheat-pulses wala vikalp. Deleted prashn (Jail Shift-2 Q49) bank me pehle se nahi tha. Lab2016, Librarian Paper-I/II aur Junior Accountant Paper-II ke paper bank me nahi hain, isliye unki key kisi aur paper par lagu nahi ki gayi. Aatho paper ab antim kunji milan ✓."
+ }
+ ,
+ {
+  "date": "2026-12-17",
+  "category": "jaanch",
+  "qid": "core-final-key-milan",
+  "detail": "Computer Anudeshak 2026 Paper I (66K, 92 prashn), Paper II (PQQ, 100 prashn) aur Suchna Sahayak 2023 (133 prashn) — kul 325 prashno ka official RSSB final answer key list se prashn-dar-prashn milan: 325/325 jawab letter-match, 0 mismatch, koi jawab nahi badla. Deleted prashn (66K Q48/Q90; Suchna Q18/34/41/48/53/68/74) bank me pehle se nahi the. Teeno paper ab antim kunji milan ✓. Saath me PYQ repeat ranking ka scope 3,862 se sahi 3,860 kiya (Patwar ke 2 deleted hatne ke baad ka asal paanch-bharti PYQ scope)."
  }
 ];

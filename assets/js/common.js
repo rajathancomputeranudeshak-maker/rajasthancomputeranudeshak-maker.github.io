@@ -42,7 +42,7 @@
   /* --- Assemble full bank (chunks may be lazy-loaded; see loadBank) --- */
   function buildBank() {
     /* Sirf asal PYQ + Current Affairs. AI practice prashn hata diye gaye
-       (2026-12-16, Vishal ka aadesh) — bank = 17,423 PYQ + 300 CA. */
+       (2026-12-16, Vishal ka aadesh) — bank = 17,412 PYQ + 300 CA. */
     var bank = [];
     (window.QUESTIONS_CURRENT || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_POLICE_PYQ || []).forEach(function (q) { bank.push(q); });
@@ -91,7 +91,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?v=95';
+      s.src = ROOT + src + '?v=96';
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -155,7 +155,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?v=95';
+      s.src = ROOT + 'data/questions-en.js?v=96';
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -466,7 +466,7 @@
   };
   if (!window.SITE_COUNTS) {
     var sc = document.createElement('script');
-    sc.src = ROOT + 'data/site-counts.js?v=95';
+    sc.src = ROOT + 'data/site-counts.js?v=96';
     sc.onload = function () { window.fillCounts(); };
     document.head.appendChild(sc);
   }
@@ -654,7 +654,7 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?v=95').catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?v=96').catch(function () {});
     });
   }
 })();
