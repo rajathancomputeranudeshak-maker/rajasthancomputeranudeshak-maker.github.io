@@ -51,7 +51,7 @@ var wrong=window.Store?window.Store.wrongIds().length:0;
 var mission=read('ssca_daily_mission_v1',{});
 if(mission.date!==today){mission={date:today,tasks:{roz20:false,test:false,notebook:false}};write('ssca_daily_mission_v1',mission);}
 if(doneToday>0&&!mission.tasks.test){mission.tasks.test=true;write('ssca_daily_mission_v1',mission);}
-var tasks=[['roz20','रोज़ 20 तथ्य (5 मिनट)','coach.html#roz20'],['test','एक टेस्ट (टॉपिक या पेपर)',myExam?'vacancy.html?exam='+myExam:'tests.html'],['notebook','गलती रजिस्टर: '+wrong+' प्रश्न दोहराओ','progress.html#notebook']];
+var tasks=[['roz20','रोज़ 20 तथ्य (5 मिनट)','coach.html#roz20-btn'],['test','एक टेस्ट (टॉपिक या पेपर)',myExam?'vacancy.html?exam='+myExam:'tests.html'],['notebook','गलती रजिस्टर: '+wrong+' प्रश्न दोहराओ','progress.html#notebook']];
 var doneCount=tasks.filter(function(t){return mission.tasks[t[0]];}).length;
 /* Score graph: last 10 attempts percent, inline SVG */
 var last=attempts.slice(-10);

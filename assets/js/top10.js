@@ -150,7 +150,7 @@ var part3=document.getElementById('part-revision');
 if(part3){
  part3.innerHTML='<h2 class="sec part-head">3️⃣ Revision</h2><div class="top10-grid">'+
   '<section class="panel"><h3>📕 गलती रजिस्टर</h3><p>'+wrong.length+' गलत प्रश्न — दो बार सही होने तक लौटते हैं।</p><a class="btn small" href="progress.html#notebook">खोलो →</a></section>'+
-  '<section class="panel"><h3>⚡ रोज़ 20 तथ्य</h3><p>सबसे ज़्यादा दोहराए जाने वाले 20 तथ्य, 5 मिनट।</p><a class="btn small" href="coach.html#roz20">आज के 20 खोलो →</a></section>'+
+  '<section class="panel"><h3>⚡ रोज़ 20 तथ्य</h3><p>सबसे ज़्यादा दोहराए जाने वाले 20 तथ्य, 5 मिनट।</p><a class="btn small" href="coach.html#roz20-btn">आज के 20 खोलो →</a></section>'+
   '<section class="panel"><h3>📄 1-Page Revision</h3><p>हर विषय का एक पेज — परीक्षा से पहले वाली रात के लिए।</p><a class="btn small" href="revision.html">1-Page खोलो →</a></section>'+
   '<section class="panel"><h3>📰 करेंट अफेयर्स</h3><p>महीना-दर-महीना, राजस्थान + भारत। World CA नहीं।</p><a class="btn small" href="current-affairs.html">CA पेज खोलो →</a></section></div>';
 }
