@@ -747,6 +747,7 @@
     var attempted = correct + wrong;
     var accuracy = attempted ? Math.round((correct / attempted) * 1000) / 10 : 0;
 
+    var timeA = window.F389 ? window.F389.timeAnalysis(test, questions, answers, qTimes, timeTaken, totalSec) : null;
     if (test.id !== 'wrong-retry') {
       window.Store.addAttempt({
         testId: test.id, title: test.title, at: Date.now(), score: score, maxScore: test.marks,
@@ -757,7 +758,6 @@
         strictMode: strictMode, iaMode: isIA2023 ? iaMode : null
       });
     }
-    var timeA = window.F389 ? window.F389.timeAnalysis(test, questions, answers, qTimes, timeTaken, totalSec) : null;
     if (timeA && window.F389) { window.F389.saveTimeAnalysis(timeA); window.F389.markDone(questions); }
     if (window.AppF) window.AppF.recordFinish(test, percent);
     if (window.Coach) {

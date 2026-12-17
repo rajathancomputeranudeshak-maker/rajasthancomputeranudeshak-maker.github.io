@@ -185,7 +185,7 @@
   function allSyllabusHtml() {
     var order = window.VACANCY_ORDER || [];
     var my = null;
-    try { my = localStorage.getItem('ssca_my_exam_v1'); } catch (e) {}
+    try { my = JSON.parse(localStorage.getItem('ssca_my_exam_v1') || 'null'); } catch (e) { my = localStorage.getItem('ssca_my_exam_v1'); }
     if (my && order.indexOf(my) !== -1) {
       order = [my].concat(order.filter(function (e) { return e !== my; }));
     }

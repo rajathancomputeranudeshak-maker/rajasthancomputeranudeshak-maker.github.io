@@ -255,17 +255,23 @@
 
   /* Level lock: basic-computer/language subjects apni bharti ke sawalon se hi
      aayenge (Constable ka computer Anudeshak jaisa advanced nahi hoga). */
-  var LEVEL_PREFIX = {
-    police: { fundamentals: 'polp-', law: 'polp-' },
-    patwar: { fundamentals: 'patp-', hindi: 'patp-', english: 'patp-' },
-    vdo: { fundamentals: 'vdop-', hindi: 'vdop-', english: 'vdop-', panchayat: 'vdop-' }
+  /* Level-lock vishay: sirf usi bharti ke asal paper ke prashn (exam tag se).
+     Purane polp-/patp-/vdop- prefix bank me the hi nahi, isliye pool poore
+     subject par gir jata tha — ab asal exam tag se bandha hai. */
+  var LEVEL_LOCK = {
+    police: { fundamentals: 1, law: 1 },
+    patwar: { fundamentals: 1, hindi: 1, english: 1 },
+    vdo: { fundamentals: 1, hindi: 1, english: 1, panchayat: 1 }
   };
   function poolFor(bank, track, subject) {
-    var prefix = LEVEL_PREFIX[track] && LEVEL_PREFIX[track][subject];
-    var pool = bank.filter(function (q) {
-      return q.subject === subject && usableQ(q) && (!prefix || q.id.indexOf(prefix) === 0);
-    });
-    return pool.length ? pool : bank.filter(function (q) { return q.subject === subject && usableQ(q); });
+    var locked = LEVEL_LOCK[track] && LEVEL_LOCK[track][subject];
+    if (locked) {
+      var own = bank.filter(function (q) {
+        return q.subject === subject && usableQ(q) && (q.exam || []).indexOf(track) !== -1;
+      });
+      if (own.length >= 10) return own;
+    }
+    return bank.filter(function (q) { return q.subject === subject && usableQ(q); });
   }
 
   /* Diagnostic: 50 PYQ questions sampled by PYQ weightage */

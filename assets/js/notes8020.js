@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var ORDER=[
- ['india_polity','भारत राजव्यवस्था','★★★'],['india_history','भारत इतिहास','★★★'],['india_geography','भारत भूगोल','★★★'],['india_science','सामान्य विज्ञान','★★★'],['india_economy','भारत अर्थव्यवस्था','★★'],
+ ['india_polity','भारत राजव्यवस्था','★★★'],['india_history','भारत इतिहास','★★★'],['india_geography','भारत भूगोल','★★★'],['india_science','भारत विज्ञान','★★★'],['science','सामान्य विज्ञान (मक्खन)','★★★'],['india_economy','भारत अर्थव्यवस्था','★★'],
  ['geography','राजस्थान भूगोल','★★★'],['culture','राजस्थान कला-संस्कृति','★★★'],['history','राजस्थान इतिहास','★★★'],['polity','राजव्यवस्था','★★★'],['district','जिला विशेष','★★'],
  ['reasoning','तर्कशक्ति','★★★'],['numeracy','गणित (चुनिंदा)','★★'],['hindi','हिंदी','★★★'],['english','English','★★'],['fundamentals','कंप्यूटर मूलभूत','★★★'],['office','MS Office','★★★'],['programming','Programming','★★★'],['dbms','DBMS','★★★'],['networks','Networks','★★'],['os','OS','★★'],['dsa','DSA','★★'],['security','Network Security','★★'],['sad','System Analysis & Design','★'],['web','Internet/Web/IoT','★★'],['pedagogy','शिक्षाशास्त्र','★★'],['itdev','IT Developments','★'],['economy','राजस्थान अर्थव्यवस्था/योजना','★★'],['current','करेंट अफेयर्स','★★'],['panchayat','पंचायती राज','★★'],['law','कानून (पुलिस)','★★'],['revenue','भूमि अभिलेख/राजस्व','★'],['makkhan','मास्टर चेकलिस्ट','★★']];
 function data(k){return (window.NOTES_INDIA&&window.NOTES_INDIA[k])||(window.NOTES&&window.NOTES[k]);}

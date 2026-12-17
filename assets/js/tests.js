@@ -7,7 +7,7 @@
     subject: params.get('subject') || 'all',
     status: params.get('status') || 'all',
     sort: params.get('sort') || 'default',
-    q: '',
+    q: (params.get('q') || '').trim().toLowerCase(),
     page: 1
   };
   function pageSize() { return window.innerWidth <= 720 ? 12 : 24; }
@@ -52,7 +52,8 @@
     sortSel.addEventListener('change', function () { state.sort = sortSel.value; state.page = 1; render(); });
   }
 
-  document.getElementById('f-search').addEventListener('input', function (e) {
+  var searchEl = document.getElementById('f-search'); if (state.q) searchEl.value = params.get('q');
+  searchEl.addEventListener('input', function (e) {
     state.q = e.target.value.trim().toLowerCase(); state.page = 1; render();
   });
 

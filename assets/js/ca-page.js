@@ -1,7 +1,7 @@
 /* Current Affairs page: month-wise tests + 5 mixed mocks, data/tests.js se. */
 (function(){'use strict';
 var tests=window.TESTS||[];
-var months=tests.filter(function(t){return /^ca-2026-\d\d$/.test(t.id);})
+var months=tests.filter(function(t){return /^ca-\d{4}-\d\d$/.test(t.id);})
  .sort(function(a,b){return b.id.localeCompare(a.id);});
 var mixed=tests.filter(function(t){return /^ca-mixed-\d$/.test(t.id);});
 var m=document.getElementById('ca-months');

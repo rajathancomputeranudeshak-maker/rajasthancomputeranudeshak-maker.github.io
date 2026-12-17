@@ -8,7 +8,7 @@
   var topic = tests.filter(function (t) { return t.type === 'topic'; });
   var mock = tests.filter(function (t) { return t.type === 'mock' && t.exam === exam; });
   var pyq = tests.filter(function (t) { return t.type === 'pyq' && t.exam === exam; });
-  var caMonth = (window.TESTS || []).filter(function (t) { return t.id.indexOf('ca-2026-') === 0; });
+  var caMonth = (window.TESTS || []).filter(function (t) { return /^ca-\d{4}-\d\d$/.test(t.id); });
   var caMixed = (window.TESTS || []).filter(function (t) { return t.id.indexOf('ca-mixed-') === 0; });
 
   function subjectTests(s) {

@@ -8,7 +8,7 @@
   var KEYS = {
     examDate: 'ssca_exam_date_v1', offline: 'ssca_offline_packs_v1'
   };
-  var CACHE_VER = window.SITE_VER || 'v95'; /* purana v82 tha — offline pack galat version ki files lata tha */
+  var CACHE_VER = window.SITE_VER || 'v112'; /* purana v82 tha — offline pack galat version ki files lata tha */
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
@@ -197,7 +197,20 @@
       'assets/js/coach.js?v=' + CACHE_VER.slice(1), 'assets/js/figure.js?v=' + CACHE_VER.slice(1),
       'data/bank-index.js?v=' + CACHE_VER.slice(1), 'data/tests.js?v=' + CACHE_VER.slice(1),
       'data/notes.js?v=' + CACHE_VER.slice(1), 'data/pyq-repeat.js?v=' + CACHE_VER.slice(1),
-      'data/master-pack.js?v=' + CACHE_VER.slice(1), 'data/taaza-aankade.js?v=' + CACHE_VER.slice(1)];
+      'data/master-pack.js?v=' + CACHE_VER.slice(1), 'data/taaza-aankade.js?v=' + CACHE_VER.slice(1),
+      'vacancy.html','gk-hub.html','notes.html','current-affairs.html','revision.html','omr-checker.html',
+      'assets/js/feature389.js?v=' + CACHE_VER.slice(1), 'assets/js/top10.js?v=' + CACHE_VER.slice(1),
+      'assets/js/ux-upgrade.js?v=' + CACHE_VER.slice(1), 'assets/js/ca-page.js?v=' + CACHE_VER.slice(1),
+      'assets/js/revision.js?v=' + CACHE_VER.slice(1), 'assets/js/omr-checker.js?v=' + CACHE_VER.slice(1),
+      'assets/js/vacancy.js?v=' + CACHE_VER.slice(1), 'assets/js/gk-hub.js?v=' + CACHE_VER.slice(1),
+      'assets/js/notes8020.js?v=' + CACHE_VER.slice(1), 'assets/js/progress.js?v=' + CACHE_VER.slice(1),
+      'assets/js/pyq.js?v=' + CACHE_VER.slice(1), 'assets/js/syllabus.js?v=' + CACHE_VER.slice(1),
+      'assets/js/tests.js?v=' + CACHE_VER.slice(1), 'assets/js/analysis.js?v=' + CACHE_VER.slice(1),
+      'assets/js/coach-collapse.js?v=' + CACHE_VER.slice(1), 'assets/js/home.js?v=' + CACHE_VER.slice(1),
+      'data/option-why.js?v=' + CACHE_VER.slice(1), 'data/site-counts.js?v=' + CACHE_VER.slice(1),
+      'data/gk-hub-data.js?v=' + CACHE_VER.slice(1), 'data/vacancy.js?v=' + CACHE_VER.slice(1),
+      'data/notes-india.js?v=' + CACHE_VER.slice(1), 'data/omr-keys.js?v=' + CACHE_VER.slice(1),
+      'data/sudhar-suchi.js?v=' + CACHE_VER.slice(1), 'favicon.svg', 'manifest.webmanifest'];
     var urls = core.concat(info.chunks.map(function (c) { return c + '?v=' + CACHE_VER.slice(1); }));
     if (!('caches' in window)) {
       statusEl.textContent = 'इस browser में offline cache उपलब्ध नहीं है — Chrome/Edge में खोलकर कोशिश करें।';
@@ -226,9 +239,11 @@
       var packs = read(KEYS.offline, {});
       packs[exam] = { at: Date.now(), files: urls.length - failed, mb: Math.round(bytes / 104857.6) / 10, ver: CACHE_VER };
       write(KEYS.offline, packs);
-      statusEl.innerHTML = '✅ <b>' + esc(EXAM_LABEL[exam]) + ' offline pack तैयार</b> — ' + (urls.length - failed) +
-        ' files, ' + packs[exam].mb + ' MB। अब बिना net के भी इस भर्ती के ' + info.tests + ' टेस्ट खुलेंगे।' +
-        (failed ? ' (' + failed + ' file नहीं आई — net ठीक होने पर फिर download करें)' : '');
+      statusEl.innerHTML = failed
+        ? '⚠️ <b>Offline pack अधूरा है</b> — ' + (urls.length - failed) + '/' + urls.length +
+          ' files आईं, ' + failed + ' नहीं आईं। Net ठीक होने पर फिर download करें; अधूरे pack पर भरोसा न करें।'
+        : '✅ <b>' + esc(EXAM_LABEL[exam]) + ' offline pack तैयार</b> — ' + urls.length +
+          ' files, ' + packs[exam].mb + ' MB। अब बिना net के भी इस भर्ती के ' + info.tests + ' टेस्ट खुलेंगे।';
     }).catch(function () {
       btn.disabled = false;
       statusEl.textContent = 'Download बीच में रुक गया — net जाँचकर फिर कोशिश करें। आधा pack भी काम करेगा, बची files पहली बार खुलने पर cache हो जाएँगी।';

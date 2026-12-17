@@ -10,6 +10,15 @@
 
   /* ---- शुद्ध गणना (node test में भी यही चलती है) ---- */
   function compute(answers, keyAnswers, deleted) {
+    /* Key suraksha: 150 valid A-D na ho to ank bilkul nahi ginne (galat key = galat result) */
+    var keyValid = false;
+    if (keyAnswers) {
+      var ka = typeof keyAnswers === 'string' ? keyAnswers.split('') : keyAnswers;
+      keyValid = ka.length === TOTAL && ka.every(function (x, i) {
+        return /^[A-D]$/i.test(x || '') || (deleted || []).indexOf(i + 1) !== -1;
+      });
+      if (!keyValid) keyAnswers = null;
+    }
     var del = {};
     (deleted || []).forEach(function (q) { del[q] = true; });
     var r = { correct: 0, wrong: 0, optE: 0, blank: 0, deleted: 0,
@@ -24,7 +33,7 @@
       else if (k && a === k) { kind = 'correct'; r.correct++; mark = PLUS; }
       else if (k) { kind = 'wrong'; r.wrong++; mark = -MINUS; }
       else { kind = 'attempted'; }
-      if (a && a !== 'E') r.attempted++;
+      if (a && a !== 'E' && kind !== 'deleted') r.attempted++;
       if (mark > 0) r.plus += mark; else r.minus += -mark;
       r.score += mark;
       r.rows.push({ q: i + 1, ans: a, key: k, kind: kind, mark: mark });
@@ -35,6 +44,7 @@
     /* चेतावनी असली खाली गोलों पर है — हटाया गया प्रश्न भी खाली छूटा हो तो गिनेगा */
     r.physicalBlank = answers.filter(function (a) { return !a; }).length;
     r.blankWarning = r.physicalBlank > 15;
+    r.keyValid = keyValid;
     return r;
   }
   function statusFor(score, category) {

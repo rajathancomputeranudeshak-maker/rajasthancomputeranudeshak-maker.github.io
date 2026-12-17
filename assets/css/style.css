@@ -708,3 +708,36 @@ a.syl-row:hover{background:#f6f9fc}
   .syl-row .syl-bar{grid-column:1/-1;order:3}
   .syl-pct{white-space:normal}
 }
+
+/* ===== A-to-Z audit fix v112 (17-12-2026) ===== */
+/* Mobile: prashn pehle, palette baad me */
+@media(max-width:860px){.palette-card{order:0}}
+/* Dark mode contrast: gradient/button hamesha gehra neela, safed text padhne layak */
+[data-theme="dark"] header.site,[data-theme="dark"] .hero,[data-theme="dark"] .score-hero{background:linear-gradient(135deg,#073a66,#0b4f8a 60%,#0a5f5e)}
+[data-theme="dark"] .btn{background:#0b4f8a;color:#fff!important}
+[data-theme="dark"] .btn:hover{background:#073a66}
+[data-theme="dark"] .btn.ghost{background:var(--card);color:#8fc6f2!important;border-color:#8fc6f2}
+[data-theme="dark"] .chip.on{background:#0b4f8a;border-color:#0b4f8a;color:#fff}
+[data-theme="dark"] .logo-mark,[data-theme="dark"] .hero-primary,[data-theme="dark"] .hstat.free{color:#073a66!important}
+[data-theme="dark"] .morning{background:linear-gradient(135deg,var(--card),#2e2410)}
+[data-theme="dark"] .trap-note{background:#2e2410;border-color:#5a4517;color:#f0dcb4}
+[data-theme="dark"] .pal.answered{background:#146c3c;border-color:#146c3c}
+[data-theme="dark"] .pal.marked{background:#8a5a00;border-color:#8a5a00}
+.free-badge{background:#c25e06}
+/* Sticky filter/counter header ke neeche na chhupe */
+.filters{top:104px}
+.omr-counters{top:104px;z-index:40}
+@media(max-width:720px){.filters{top:96px}.omr-counters{top:96px}}
+/* OMR bubble: 381-640 par 1 column, bada tap */
+@media(max-width:640px){.omr-sheet{grid-template-columns:1fr}.omr-bubble{width:40px;height:40px;font-size:15px}.omr-qno{width:30px}}
+/* Notes chip active dikhe */
+.chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+/* Undefined variable wale hisse */
+:root{--border:#dbe4ef;--surface:#fff;--text:#17233b}
+[data-theme="dark"]{--border:#2b3d55;--surface:#16233a;--text:#e6edf6}
+/* Focus saaf dikhe */
+:focus-visible{outline:3px solid #0b4f8a;outline-offset:2px}
+[data-theme="dark"] :focus-visible{outline-color:#8fc6f2}
+/* Result ke 150 hal ek saath bhaari na padein */
+.sol{content-visibility:auto;contain-intrinsic-size:auto 220px}
+@media(max-width:380px){.top10-grid{grid-template-columns:1fr}}
