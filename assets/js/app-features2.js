@@ -207,7 +207,7 @@
       'assets/js/pyq.js?v=' + CACHE_VER.slice(1), 'assets/js/syllabus.js?v=' + CACHE_VER.slice(1),
       'assets/js/tests.js?v=' + CACHE_VER.slice(1), 'assets/js/analysis.js?v=' + CACHE_VER.slice(1),
       'assets/js/coach-collapse.js?v=' + CACHE_VER.slice(1), 'assets/js/home.js?v=' + CACHE_VER.slice(1),
-      'data/option-why.js?v=' + CACHE_VER.slice(1), 'data/site-counts.js?v=' + CACHE_VER.slice(1),
+      'data/option-why.js?v=' + CACHE_VER.slice(1), 'data/option-why-2.js?v=' + CACHE_VER.slice(1), 'data/option-why-3.js?v=' + CACHE_VER.slice(1), 'data/option-why-4.js?v=' + CACHE_VER.slice(1), 'data/site-counts.js?v=' + CACHE_VER.slice(1),
       'data/gk-hub-data.js?v=' + CACHE_VER.slice(1), 'data/vacancy.js?v=' + CACHE_VER.slice(1),
       'data/notes-india.js?v=' + CACHE_VER.slice(1), 'data/omr-keys.js?v=' + CACHE_VER.slice(1),
       'data/sudhar-suchi.js?v=' + CACHE_VER.slice(1), 'favicon.svg', 'manifest.webmanifest'];
