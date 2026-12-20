@@ -47,6 +47,37 @@
     });
   }
 
+  /* ---------- Feature 3 data lazy-load (speed 2026-12-20) ----------
+     option-why 4 file = 8,299,298 byte; test shuru karne ke liye nahi,
+     sirf solution me chahiye. Isliye test.html par static load nahi —
+     result/solution par yahi load hota hai, phir runtime-cache se offline.
+     Hissa-1 window.OPTION_WHY = {...} karta hai, 2-4 Object.assign —
+     isliye pehle hissa-1, phir baaki (warna overwrite se data udega). */
+  var whyPromise = null;
+  function loadWhy() {
+    if (window.OPTION_WHY && window.OPTION_WHY.__complete) return Promise.resolve(window.OPTION_WHY);
+    if (whyPromise) return whyPromise;
+    var root = window.SITE_ROOT || './';
+    var ver = window.SITE_VER || 'v137';
+    function one(src) {
+      return new Promise(function (resolve, reject) {
+        var sc = document.createElement('script');
+        sc.src = root + src + '?' + ver;
+        sc.onload = resolve;
+        sc.onerror = function () { reject(new Error('load failed: ' + src)); };
+        document.head.appendChild(sc);
+      });
+    }
+    whyPromise = one('data/option-why.js').then(function () {
+      return Promise.all([one('data/option-why-2.js'), one('data/option-why-3.js'), one('data/option-why-4.js')]);
+    }).then(function () {
+      window.OPTION_WHY = window.OPTION_WHY || {};
+      window.OPTION_WHY.__complete = true;
+      return window.OPTION_WHY;
+    }).catch(function (e) { whyPromise = null; throw e; });
+    return whyPromise;
+  }
+
   /* ---------- Feature 8: samay ka hisaab ---------- */
   function timeAnalysis(test, questions, answers, qTimes, timeTaken, totalSec) {
     var bySubject = {}, list = [];
@@ -194,7 +225,7 @@
   }
 
   window.F389 = {
-    whyHtml: whyHtml, bindWhy: bindWhy,
+    whyHtml: whyHtml, bindWhy: bindWhy, loadWhy: loadWhy,
     timeAnalysis: timeAnalysis, timeCardHtml: timeCardHtml,
     saveTimeAnalysis: saveTimeAnalysis, lastTimeAnalysis: lastTimeAnalysis,
     markDone: markDone, syllabusData: syllabusData,

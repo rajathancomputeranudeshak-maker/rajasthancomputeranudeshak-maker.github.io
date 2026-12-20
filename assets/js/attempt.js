@@ -909,6 +909,18 @@
     }
     bindBridge();
     if (window.F389) window.F389.bindWhy(app);
+    /* option-why lazy: solution banne ke baad load, aate hi why-button jodo.
+       Load fail (offline, pehli baar) ho to solution waise hi rehta hai. */
+    if (window.F389 && window.F389.loadWhy && !(window.OPTION_WHY && window.OPTION_WHY.__complete)) {
+      window.F389.loadWhy().then(function () {
+        var wrap = document.getElementById('solutions-wrap');
+        if (!wrap) return;
+        wrap.innerHTML = solutionsHtml();
+        bindBridge();
+        window.F389.bindWhy(app);
+        if (window.AppF) window.AppF.bindReports(app);
+      }).catch(function () {});
+    }
     if (window.AppF) window.AppF.bindReports(app);
     function solLangToggle() {
       var wrap = document.getElementById('solutions-wrap');
