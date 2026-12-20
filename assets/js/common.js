@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v133'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v134'; /* cache version — sw.js aur offline pack isi se milte hain */
 
   /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
      baat source-tag me nahi (Vishal, 17-12-2026). Asal source data bank me
@@ -66,7 +66,7 @@
   /* --- Assemble full bank (chunks may be lazy-loaded; see loadBank) --- */
   function buildBank() {
     /* Sirf asal PYQ + Current Affairs. AI practice prashn hata diye gaye
-       (2026-12-16, Vishal ka aadesh) — bank = 17,368 PYQ + 300 CA. */
+       (2026-12-16, Vishal ka aadesh) — bank = 17,367 PYQ + 300 CA. */
     var bank = [];
     (window.QUESTIONS_CURRENT || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_POLICE_PYQ || []).forEach(function (q) { bank.push(q); });
