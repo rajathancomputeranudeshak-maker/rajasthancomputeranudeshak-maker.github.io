@@ -125,12 +125,12 @@ if(part1){
  if(hb)hb.onclick=function(){
   if(plan.step===0){
    hb.disabled=true;hb.textContent='तथ्य लोड हो रहे हैं…';
-   window.loadBank().then(function(){
+   Promise.all([window.loadBank(),window.loadHindi?window.loadHindi().catch(function(){}):Promise.resolve()]).then(function(){
     var pool=(window.BANK||[]).filter(function(q){return q.source&&q.source!=='practice'&&q.explanation;});
     var seed=dayKey(),s=0;for(var i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;
     var facts=[];for(var j=0;j<20&&pool.length;j++){s=(s*1103515245+12345)>>>0;facts.push(pool[s%pool.length]);}
     document.getElementById('hour-area').innerHTML='<h4>आज के 20 तथ्य</h4><ol class="fact-list">'+
-     facts.map(function(q){return '<li><b>'+esc(q.q)+'</b><br>उत्तर: '+esc(q.options[q.answer])+'<br><span class="sub">'+esc(q.explanation)+' ('+esc(window.cleanSource ? window.cleanSource(q.source) : q.source)+')</span></li>';}).join('')+
+     facts.map(function(q){return '<li><b>'+esc(window.displayQ?window.displayQ(q).q:q.q)+'</b><br>उत्तर: '+esc(window.displayQ?window.displayQ(q).options[q.answer]:q.options[q.answer])+'<br><span class="sub">'+esc(q.explanation)+' ('+esc(window.cleanSource ? window.cleanSource(q.source) : q.source)+')</span></li>';}).join('')+
      '</ol><button class="btn" type="button" id="hour-next">तथ्य पढ़ लिए — टॉपिक टेस्ट पर चलो →</button>';
     hb.style.display='none';
     document.getElementById('hour-next').onclick=function(){plan.step=1;write('ssca_hour_plan_v1',plan);location.reload();};

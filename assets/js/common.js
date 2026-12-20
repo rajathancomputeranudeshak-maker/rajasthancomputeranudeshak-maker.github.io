@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v135'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v136'; /* cache version — sw.js aur offline pack isi se milte hain */
 
   /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
      baat source-tag me nahi (Vishal, 17-12-2026). Asal source data bank me
@@ -215,6 +215,41 @@
     if (q.id && q.id.indexOf('ca-') === 0) return true; /* 300 CA ke anuvaad file me hain */
     if (q.lang === 'hi') return false;
     return storedEnglish(q);
+  };
+
+  /* --- Per-question Hindi (English-stored PYQ ka Hindi anuvaad; lazy 4 files) ---
+     Hindi-first site: English me stored asal PYQ Hindi mode me anuvaad ke
+     saath dikhega. English vishay ke prashn English me hi rahenge (vishay
+     hi English hai), unka anuvaad nahi banaya gaya. */
+  var hiPromise = null;
+  window.hindiLoaded = function () { return !!window.QUESTIONS_HI; };
+  window.loadHindi = function () {
+    if (window.QUESTIONS_HI && window.QUESTIONS_HI.__complete) return Promise.resolve(window.QUESTIONS_HI);
+    if (hiPromise) return hiPromise;
+    hiPromise = Promise.all([1, 2, 3, 4].map(function (n) {
+      return new Promise(function (resolve, reject) {
+        var sc = document.createElement('script');
+        sc.src = ROOT + 'data/questions-hi-' + n + '.js?' + window.SITE_VER;
+        sc.onload = resolve;
+        sc.onerror = function () { reject(new Error('Hindi data load failed')); };
+        document.head.appendChild(sc);
+      });
+    })).then(function () {
+      window.QUESTIONS_HI = window.QUESTIONS_HI || {};
+      window.QUESTIONS_HI.__complete = true;
+      return window.QUESTIONS_HI;
+    }).catch(function (e) { hiPromise = null; throw e; });
+    return hiPromise;
+  };
+  window.hiFor = function (q) {
+    if (!q || q.subject === 'english') return null;
+    var map = window.QUESTIONS_HI || {};
+    return map[q.id] || null;
+  };
+  /* Hindi mode me dikhane wala roop: anuvaad mile to wahi, warna asal text */
+  window.displayQ = function (q) {
+    var hi = window.hiFor ? window.hiFor(q) : null;
+    return hi ? { q: hi.q, options: hi.options } : { q: q.q, options: q.options };
   };
 
   /* --- Storage: attempts + wrong notebook --- */

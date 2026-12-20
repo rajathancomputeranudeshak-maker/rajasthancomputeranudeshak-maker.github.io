@@ -24,8 +24,8 @@
       (e.kind === 'wrong' ? '<span class="verdict no">गलत हुआ था</span>' : e.kind === 'e' ? '<span class="verdict skip">E चिह्नित था — रिवीजन कतार में</span>' : '<span class="verdict skip">छोड़ा था</span>') +
       ' ' + status +
       (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') + '</div>' +
-       '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
-      '<p><b>सही उत्तर: ' + LETTERS[q.answer] + '. ' + window.esc(q.options[q.answer]) + '</b></p>' +
+       '<p class="qtext" style="font-size:16.5px">' + window.esc(window.displayQ ? window.displayQ(q).q : q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
+      '<p><b>सही उत्तर: ' + LETTERS[q.answer] + '. ' + window.esc(window.displayQ ? window.displayQ(q).options[q.answer] : q.options[q.answer]) + '</b></p>' +
       '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
   }
   var nbHtml = '<h2 class="sec" id="notebook">गलती रजिस्टर (Auto Error Notebook)</h2>' +
@@ -167,8 +167,8 @@
       (e.kind === 'wrong' ? '<span class="verdict no">गलत हुआ था</span>' : e.kind === 'e' ? '<span class="verdict skip">E चिह्नित था — रिवीजन कतार में</span>' : '<span class="verdict skip">छोड़ा था</span>') +
       ' ' + status +
       (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') + '</div>' +
-       '<p class="qtext" style="font-size:16.5px">' + window.esc(q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
-      '<p><b>सही उत्तर: ' + LETTERS[q.answer] + '. ' + window.esc(q.options[q.answer]) + '</b></p>' +
+       '<p class="qtext" style="font-size:16.5px">' + window.esc(window.displayQ ? window.displayQ(q).q : q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
+      '<p><b>सही उत्तर: ' + LETTERS[q.answer] + '. ' + window.esc(window.displayQ ? window.displayQ(q).options[q.answer] : q.options[q.answer]) + '</b></p>' +
       '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
   }
   var nbHtml = '<h2 class="sec" id="notebook">गलती रजिस्टर (Auto Error Notebook)</h2>' +

@@ -261,7 +261,9 @@
   function qView(q, idx) {
     var perm = (idx != null && optionPerms[idx]) || [0, 1, 2, 3];
     function permuted(opts) { return perm.map(function (oi) { return opts[oi]; }); }
-    if (qlang !== 'en') return { q: q.q, options: permuted(q.options), en: false, missing: false };
+    if (qlang !== 'en') { var hi = window.hiFor ? window.hiFor(q) : null;
+      if (hi) return { q: hi.q, options: permuted(hi.options), en: false, missing: false };
+      return { q: q.q, options: permuted(q.options), en: false, missing: false }; }
     var en = window.enFor ? window.enFor(q) : null;
     if (en) return { q: en.q, options: permuted(en.options), en: true, missing: false };
     /* English-origin sawal (Devanagari hi nahi) par 'anuvad uplabdh nahi' galat hai —
@@ -269,13 +271,9 @@
     return { q: q.q, options: permuted(q.options), en: false, missing: /[\u0900-\u097F]/.test(q.q || '') };
   }
   function langBtnHtml() {
-    var covered = questions.filter(function (q) {
-      return (window.hasEnglish && window.hasEnglish(q)) || !/[\u0900-\u097F]/.test(q.q || '');
-    }).length;
+    /* Sirf chhota bhasha button — ginati wali line student ko confuse karti thi */
     return '<button type="button" class="btn ghost small" id="qlang-btn">' +
-      (qlang === 'en' ? 'हिंदी में देखें' : 'English में देखें') + '</button>' +
-      '<span class="sub" style="font-size:13px">English उपलब्ध: ' + covered + '/' + questions.length +
-      ' प्रश्न (PYQ + CA + English-origin); बाकी हिंदी में दिखेंगे</span>';
+      (qlang === 'en' ? 'हिंदी में देखें' : 'English में देखें') + '</button>';
   }
   function bindLangBtn(rerender) {
     var b = document.getElementById('qlang-btn');
@@ -288,6 +286,7 @@
         rerender();
       };
       if (next === 'en' && window.loadEnglish) window.loadEnglish().then(apply).catch(apply);
+      else if (next === 'hi' && window.loadHindi) window.loadHindi().then(apply).catch(apply);
       else apply();
     });
   }
@@ -939,10 +938,12 @@
   }
   var qids = neededQids();
   var missing = qids && qids.some(function (qid) { return !window.BANK_BY_ID[qid]; });
-  if (qids && missing && window.loadForQids) {
+  if (qids && ((missing && window.loadForQids) || window.loadHindi)) {
     app.innerHTML = '<div class="empty"><h2>प्रश्न लोड हो रहे हैं…</h2><p>बस कुछ सेकंड लगेंगे। पहली बार के बाद टेस्ट offline भी चलेगा।</p></div>';
     var boot = function () { init(); };
-    var prep = window.loadForQids(qids);
+    var prep = (missing && window.loadForQids) ? window.loadForQids(qids) : Promise.resolve();
+    /* Hindi anuvaad pehle se load — Hindi mode me English prashn flash na ho */
+    if (window.loadHindi) prep = prep.then(function () { return window.loadHindi().catch(function () {}); });
     if (window.Prefs && window.Prefs.get().qlang === 'en' && window.loadEnglish) {
       prep = prep.then(function () { return window.loadEnglish().catch(function () {}); });
     }

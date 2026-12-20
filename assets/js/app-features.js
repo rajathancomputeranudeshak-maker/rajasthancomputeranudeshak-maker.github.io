@@ -343,9 +343,9 @@
           qs.map(function (q, i) {
             return '<div class="roz-card"><b>' + (i + 1) + '. ' + esc(window.subjectLabel(q.subject)) +
               (q.subtopic ? ' • ' + esc(q.subtopic) : '') + '</b>' + qChips(q) +
-              '<p style="margin:6px 0">' + esc(q.q) + '</p>' +
+              '<p style="margin:6px 0">' + esc(window.displayQ ? window.displayQ(q).q : q.q) + '</p>' +
               '<button class="btn small ghost" type="button" data-roz="' + i + '">उत्तर देखें</button>' +
-              '<div class="roz-ans" id="roz-ans-' + i + '" hidden><p><b>उत्तर: ' + esc(q.options[q.answer]) + '</b></p>' +
+              '<div class="roz-ans" id="roz-ans-' + i + '" hidden><p><b>उत्तर: ' + esc(window.displayQ ? window.displayQ(q).options[q.answer] : q.options[q.answer]) + '</b></p>' +
               '<p class="sub">' + esc(q.explanation) + '</p><p class="sub">' + esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</p></div></div>';
           }).join('');
         Array.prototype.forEach.call(document.querySelectorAll('[data-roz]'), function (b) {
@@ -402,8 +402,8 @@
       var q = deck[idx];
       area.innerHTML = '<div class="flash-card"><p class="sub">Card ' + (idx + 1) + '/' + deck.length +
         ' • ' + esc(window.subjectLabel(q.subject)) + '</p>' +
-        '<p style="font-size:17px"><b>' + esc(q.q) + '</b></p>' +
-        '<div id="flash-ans" hidden><p><b>उत्तर: ' + esc(q.options[q.answer]) + '</b></p>' +
+        '<p style="font-size:17px"><b>' + esc(window.displayQ ? window.displayQ(q).q : q.q) + '</b></p>' +
+        '<div id="flash-ans" hidden><p><b>उत्तर: ' + esc(window.displayQ ? window.displayQ(q).options[q.answer] : q.options[q.answer]) + '</b></p>' +
         '<p class="sub">' + esc(q.explanation) + '</p></div>' +
         '<div class="btn-row"><button class="btn" type="button" id="flash-flip">उत्तर देखें</button>' +
         '<button class="btn saffron" type="button" id="flash-known" hidden>✓ याद है</button>' +
