@@ -741,3 +741,45 @@ a.syl-row:hover{background:#f6f9fc}
 /* Result ke 150 hal ek saath bhaari na padein */
 .sol{content-visibility:auto;contain-intrinsic-size:auto 220px}
 @media(max-width:380px){.top10-grid{grid-template-columns:1fr}}
+
+/* ===== Guide-8 v138 (2026-12-21): galti khata, Basic box, Meri Padhai ===== */
+.g8-sec{margin-bottom:18px}
+.g8-note{color:var(--muted,#5a6b80);font-size:14.5px}
+.g8-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.g8-tablewrap table.analysis{min-width:560px}
+.g8-basic{margin-top:12px;border:1.5px solid var(--teal,#0a7a78);border-radius:12px;padding:12px 14px;background:#f2faf9}
+.g8-basic summary{cursor:pointer;font-weight:800;min-height:32px}
+.g8-basic-head{font-weight:800;font-size:16px;margin-bottom:6px}
+.g8-basic .expl{margin-top:6px}
+.g8-basic-meta{margin:10px 0 4px;font-size:14.5px}
+.g8-points{margin:6px 0 6px 18px;padding:0}
+.g8-points li{margin:4px 0}
+.g8-method{margin:8px 0 2px;font-size:14.5px}
+[data-theme="dark"] .g8-basic{background:#0d2233}
+.g8-galti{margin-top:12px;border:1.5px dashed #c96408;border-radius:12px;padding:12px 14px}
+.g8-galti>span{font-weight:700}
+.g8-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.g8-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font:inherit;font-weight:700;cursor:pointer}
+.g8-chip.on{background:var(--blue);color:#fff}
+[data-theme="dark"] .g8-chip{background:var(--card);color:#8fc6f2}
+[data-theme="dark"] .g8-chip.on{background:#0b4f8a;color:#fff}
+.g8-subjects{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}
+.g8-check{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px}
+.g8-check input{width:20px;height:20px}
+.g8-map{position:relative;height:420px;border:1.5px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#fdf3e3,#eaf3fb);margin:10px 0;overflow:hidden}
+[data-theme="dark"] .g8-map{background:linear-gradient(160deg,#2a2113,#10233a)}
+.g8-district{position:absolute;transform:translate(-50%,-50%);min-height:34px;padding:4px 9px;border-radius:999px;border:1.5px solid #b96a12;background:#fff;color:#7a4405;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.g8-district.on{background:#c96408;color:#fff}
+[data-theme="dark"] .g8-district{background:#16233a;color:#f0c98a}
+[data-theme="dark"] .g8-district.on{background:#c96408;color:#fff}
+.g8-hit{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.g8-hit p{margin:6px 0}
+.g8-day{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);margin-right:4px;font-size:13px}
+.g8-day.on{background:var(--teal,#0a7a78);color:#fff;border-color:var(--teal,#0a7a78);font-weight:800}
+.g8-entry{margin:18px 0}
+@media(max-width:640px){
+  .g8-map{height:480px}
+  .g8-district{font-size:11.5px;padding:3px 7px;min-height:30px}
+  .g8-tablewrap table.analysis{min-width:520px}
+  .g8-sec{padding:16px 14px}
+}

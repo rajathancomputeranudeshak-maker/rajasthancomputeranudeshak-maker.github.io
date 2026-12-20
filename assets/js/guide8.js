@@ -1,0 +1,661 @@
+/* Guide-8 (2026-12-21, Vishal ka aadesh): personal app guide ke 8 feature
+   website par — 1 Galti 4 kism + do baar sahi = band, 2 Basic se samjho
+   (galat/E par apne aap khula), 3 Kamzori ki 4 pehchan, 4 har bharti
+   Score Blueprint, 5 High-ROI personal kram, 6 Apna Mock Banao,
+   7 Ravivaar asal paper + printable OMR, 8 Rajasthan jila-naksha.
+   Saath me naye sudhar: prashn khojo (paste karke), aaj ka hisaab,
+   7-din ki sakriyata. Niyam: 5 bharti alag (pool sirf usi bharti ke
+   exam-tag wale asal PYQ + CA), koi andaz tathya nahi — blueprint ke
+   ank asal mock pattern se, lakshya abhyaas ke hain cutoff ka daava nahi,
+   Basic box me sirf maujooda vyakhya + 80/20 notes ke point + vidhi. */
+(function (root) {
+  'use strict';
+  var GALTI_KEY = 'ssca_galti_v1';
+  var BHARTI = ['suchna', 'anudeshak', 'police', 'patwar', 'vdo'];
+  var KINDS = {
+    silly:   { label: 'Silly — jaante hue chook', ilaaj: 'Prashn dobara padho, “nahi hai” wale shabd par nishan lagao.' },
+    concept: { label: 'Concept — samajh hi nahi tha', ilaaj: 'Pehle 80/20 note / Basic box padho, phir usi upvishay ke prashn karo.' },
+    fifty:   { label: '50-50 — do vikalp me phansa', ilaaj: '“Baaki vikalp galat kyon?” kholo; ek vikalp kaatna seekho.' },
+    guess:   { label: 'Blind Guess — andha tukka', ilaaj: 'Ek vikalp kaate bina prayas mat karo; E bharna behtar hai.' }
+  };
+  function esc(s) { return root.esc ? root.esc(s) : String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function read(k, d) { try { var v = JSON.parse(root.localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function write(k, v) { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function todayKey(ts) {
+    var d = ts ? new Date(ts) : new Date();
+    function p(x) { return (x < 10 ? '0' : '') + x; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function subjectLabel(s) { return root.subjectLabel ? root.subjectLabel(s) : s; }
+  function bhartiLabel(b) {
+    var v = root.VACANCIES && root.VACANCIES[b];
+    return v ? v.label : b;
+  }
+  function myExam() {
+    var e = read('ssca_my_exam_v1', null);
+    return BHARTI.indexOf(e) !== -1 ? e : 'police';
+  }
+
+  /* ---------- 1. Galti 4 kism + do baar lagatar sahi = band ---------- */
+  function galtiAll() { var g = read(GALTI_KEY, {}); return (g && typeof g === 'object' && !Array.isArray(g)) ? g : {}; }
+  /* Har test ke baad: galat ya E = khata khula, streak 0. Sahi = streak +1
+     (ek din me ek hi baar gina jayega taaki ek hi baithak me band na ho),
+     do alag din lagatar sahi = band. Beech me galat = streak phir 0. */
+  function recordResult(questions, answers, eMarked, today) {
+    today = today || todayKey();
+    var g = galtiAll(), seen = {}, opened = 0, closedNow = [];
+    (questions || []).forEach(function (q, i) {
+      if (!q || seen[q.id]) return; seen[q.id] = 1;
+      var item = g[q.id];
+      var wrong = answers[i] !== -1 && answers[i] != null && answers[i] !== q.answer;
+      var e = answers[i] === -1 && eMarked && eMarked[i];
+      if (wrong || e) {
+        if (!item || item.closed) opened++;
+        g[q.id] = { kind: item && item.kind ? item.kind : '', streak: 0,
+          lapses: (item ? item.lapses || 0 : 0) + 1, closed: false,
+          subject: q.subject, lastWrong: today, lastCorrectDay: '' };
+      } else if (answers[i] === q.answer && item && !item.closed) {
+        if (item.lastCorrectDay !== today) {
+          item.streak = (item.streak || 0) + 1;
+          item.lastCorrectDay = today;
+          if (item.streak >= 2) { item.closed = true; item.closedDay = today; closedNow.push(q.id); }
+        }
+      }
+    });
+    write(GALTI_KEY, g);
+    return { opened: opened, closedNow: closedNow };
+  }
+  function classify(qid, kind) {
+    if (!KINDS[kind]) return false;
+    var g = galtiAll();
+    if (!g[qid]) g[qid] = { kind: '', streak: 0, lapses: 1, closed: false, lastWrong: todayKey(), lastCorrectDay: '' };
+    g[qid].kind = kind; g[qid].closed = false;
+    write(GALTI_KEY, g);
+    return true;
+  }
+  function galtiSummary() {
+    var g = galtiAll(), out = { open: 0, closed: 0, unmarked: 0, byKind: {}, openIds: [] };
+    Object.keys(KINDS).forEach(function (k) { out.byKind[k] = 0; });
+    Object.keys(g).forEach(function (id) {
+      var it = g[id]; if (!it) return;
+      if (it.closed) { out.closed++; return; }
+      out.open++; out.openIds.push(id);
+      if (it.kind && out.byKind[it.kind] != null) out.byKind[it.kind]++; else out.unmarked++;
+    });
+    return out;
+  }
+  function galtiChipsHtml(q) {
+    var g = galtiAll()[q.id];
+    if (!g || g.closed) return '';
+    var chips = Object.keys(KINDS).map(function (k) {
+      return '<button type="button" class="g8-chip' + (g.kind === k ? ' on' : '') +
+        '" data-galti-kind="' + k + '" data-galti-qid="' + esc(q.id) + '" aria-pressed="' + (g.kind === k) + '">' +
+        esc(KINDS[k].label.split(' — ')[0]) + '</button>';
+    }).join('');
+    return '<div class="g8-galti"><span>Ye galti kis kism ki thi?</span><div class="g8-chips">' + chips + '</div>' +
+      '<small>Do alag din lagatar sahi hote hi ye khata band ho jayega' +
+      (g.streak ? ' — abhi ' + g.streak + '/2 sahi ho chuke hain' : '') + '.</small></div>';
+  }
+  function bindGalti(rootEl) {
+    if (!rootEl) return;
+    Array.prototype.forEach.call(rootEl.querySelectorAll('[data-galti-kind]'), function (b) {
+      if (b.__g8Bound) return; b.__g8Bound = true;
+      b.addEventListener('click', function () {
+        classify(b.getAttribute('data-galti-qid'), b.getAttribute('data-galti-kind'));
+        var wrap = b.closest('.g8-galti');
+        if (wrap) Array.prototype.forEach.call(wrap.querySelectorAll('.g8-chip'), function (c) {
+          var on = c === b; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on);
+        });
+      });
+    });
+  }
+
+  /* ---------- 2. Basic se samjho (galat/E par apne aap khula) ---------- */
+  var METHOD = {
+    reasoning: 'Vidhi: pehle niyam pakdo (antar / kram / sambandh), phir vikalp par lagao. Ek udaharan se niyam pakka kiye bina aage mat badho.',
+    numeracy: 'Vidhi: diya gaya data likho, poochha kya hai wo alag rakho, phir sabse chhota rasta (pratishat / anupaat / ikai) chuno. Ant me ikai aur andaz se jaancho.',
+    maths: 'Vidhi: diya gaya data likho, poochha kya hai wo alag rakho, phir sabse chhota rasta chuno. Ant me ikai se jaancho.',
+    hindi: 'Vidhi: shabd ka mool roop aur sandarbh dekho; milte-julte vikalp me ek-ek karke kaato.',
+    english: 'Vidhi: pehle tense / subject-verb dekho, phir baaki vikalp kaato. Ek niyam ek prashn — niyam yaad karo, jawab nahi.',
+    current: 'Vidhi: yojana / ankde ko mahine ke saath yaad rakho; purana ankda hi sabse bada jaal hai.'
+  };
+  function notesPointsFor(q) {
+    var notes = root.NOTES && root.NOTES[q.subject];
+    if (!notes || !notes.sections || q.subject === 'current') return [];
+    var GENERIC = { rajasthan: 1, india: 1, general: 1, question: 1, paper: 1, exam: 1, based: 1, related: 1 };
+    var keys = String(q.subtopic || '').toLowerCase()
+      .split(/[^a-z\u0900-\u097F]+/)
+      .filter(function (w) { return w.length > 3 && !GENERIC[w]; });
+    var scored = [];
+    notes.sections.forEach(function (sec) {
+      var head = String(sec.h || '').toLowerCase();
+      var score = 0;
+      keys.forEach(function (k) { if (head.indexOf(k) !== -1) score += 2; });
+      sec.points.forEach(function (pt) {
+        var low = String(pt).toLowerCase(), s = score;
+        keys.forEach(function (k) { if (low.indexOf(k) !== -1) s++; });
+        if (s >= 2) scored.push({ s: s, pt: pt, h: sec.h }); /* kamzor match nahi dikhayenge */
+      });
+    });
+    scored.sort(function (a, b) { return b.s - a.s; });
+    var out = [], seenPt = {};
+    scored.forEach(function (x) { if (out.length < 2 && !seenPt[x.pt]) { seenPt[x.pt] = 1; out.push(x); } });
+    return out;
+  }
+  /* userAns: chuna vikalp (-1 = chhoda/E). Galat ya E par khula, sahi par band.
+     Andar sirf maujooda vyakhya, notes ke mile point aur vidhi — naya tathya nahi. */
+  function basicHtml(q, userAns) {
+    var isWrongOrE = userAns !== q.answer;
+    var pts = notesPointsFor(q);
+    var method = METHOD[q.subject] || 'Vidhi: sahi jawab ka tathya ek line me likhkar yaad karo, phir dekho baaki vikalp kis tathya se kat-te hain.';
+    var inner = '<div class="expl"><b>व्याख्या:</b> ' + esc(q.explanation || '') + '</div>' +
+      '<p class="g8-basic-meta"><b>Vishay:</b> ' + esc(subjectLabel(q.subject)) +
+      (q.subtopic ? ' • <b>Upvishay:</b> ' + esc(q.subtopic) : '') + '</p>' +
+      (pts.length ? '<ul class="g8-points">' + pts.map(function (x) {
+        return '<li>' + esc(x.pt) + ' <small>(80/20 note: ' + esc(x.h) + ')</small></li>';
+      }).join('') + '</ul>' : '') +
+      '<p class="g8-method">' + esc(method) + '</p>';
+    if (isWrongOrE) {
+      return '<div class="g8-basic open"><div class="g8-basic-head">📘 Basic se samjho</div>' + inner + '</div>';
+    }
+    return '<details class="g8-basic"><summary>📘 Basic se samjho</summary>' + inner + '</details>';
+  }
+
+  /* ---------- 3. Kamzori ki 4 pehchan (apne attempt data se) ---------- */
+  function subjectAgg(attempts) {
+    var agg = {};
+    (attempts || []).forEach(function (a) {
+      Object.keys(a.bySubject || {}).forEach(function (s) {
+        var d = a.bySubject[s], g = agg[s] || (agg[s] = { total: 0, correct: 0, wrong: 0, skipped: 0, timeSec: 0, timeQ: 0 });
+        g.total += d.total || 0; g.correct += d.correct || 0; g.wrong += d.wrong || 0; g.skipped += d.skipped || 0;
+      });
+      var tbs = a.timeBySubject;
+      if (tbs) Object.keys(tbs).forEach(function (s) {
+        var g = agg[s]; if (!g) return;
+        var t = tbs[s];
+        if (typeof t === 'number') { g.timeSec += t; }
+        else if (t && typeof t === 'object') { g.timeSec += t.sec || t.time || t.totalSec || 0; g.timeQ += t.count || t.q || 0; }
+      });
+    });
+    return agg;
+  }
+  /* Pehchan ka kram: samay (sahi par dheema) > dar (chhodta zyada, sahi theek)
+     > ati-aatmavishwas (prayas zyada, galat zyada) > gyaan (sahi kam).
+     Kam data par pehchan nahi — imaandar “data kam hai”. */
+  function weaknessRows(attempts) {
+    var agg = subjectAgg(attempts);
+    var totSec = 0, totQ = 0;
+    Object.keys(agg).forEach(function (s) { totSec += agg[s].timeSec; totQ += agg[s].timeQ || agg[s].total; });
+    var avgSec = totSec && totQ ? totSec / totQ : 0;
+    return Object.keys(agg).map(function (s) {
+      var g = agg[s], attempted = g.correct + g.wrong;
+      var acc = attempted ? g.correct / attempted : 0;
+      var skipShare = g.total ? g.skipped / g.total : 0;
+      var wrongShare = attempted ? g.wrong / attempted : 0;
+      var secPerQ = g.timeSec && (g.timeQ || g.total) ? g.timeSec / (g.timeQ || g.total) : 0;
+      var kind = 'data-kam', ilaaj = 'Is vishay ke aur prashn karo, tab pehchan pakki hogi.';
+      if (g.total >= 10) {
+        if (secPerQ && avgSec && secPerQ > avgSec * 1.5 && acc >= 0.5) {
+          kind = 'samay'; ilaaj = 'Trick wale note pehle, phir samay-bandh abhyaas. Sahi aata hai, gati badhani hai.';
+        } else if (skipShare > 0.4 && acc >= 0.5) {
+          kind = 'dar'; ilaaj = 'Roz is vishay ke thode prashn bina dare karo — aata hai, haath badhana hai.';
+        } else if (acc < 0.35 && attempted >= 10) {
+          kind = 'gyaan'; ilaaj = 'Pehle 80/20 note / Basic box, phir usi upvishay ke prashn. Seedha mock nahi.';
+        } else if (wrongShare > 0.35 && attempted >= 10) {
+          kind = 'ati-aatmavishwas'; ilaaj = 'Ek vikalp kaate bina prayas band karo; 50-50 wala hisaab result me dekho.';
+        } else if (acc < 0.5) {
+          kind = 'gyaan'; ilaaj = 'Pehle 80/20 note / Basic box, phir usi upvishay ke prashn. Seedha mock nahi.';
+        } else { kind = 'theek'; ilaaj = 'Revision banaye rakho; mehnat kamzor vishay par lagao.'; }
+      }
+      return { subject: s, total: g.total, correct: g.correct, wrong: g.wrong, skipped: g.skipped,
+        acc: Math.round(acc * 100), skipShare: Math.round(skipShare * 100),
+        secPerQ: secPerQ ? Math.round(secPerQ) : 0, kind: kind, ilaaj: ilaaj };
+    }).sort(function (a, b) { return a.acc - b.acc || b.total - a.total; });
+  }
+  var WEAK_LABEL = { gyaan: '🧠 Gyaan ki kamzori', dar: '😟 Dar ki kamzori (avoidance)',
+    'ati-aatmavishwas': '🔥 Ati-aatmavishwas', samay: '⏱ Samay ki kamzori',
+    theek: '✅ Theek hai', 'data-kam': '… Data kam hai' };
+  function topicTestLink(subject) {
+    var t = (root.TESTS || []).filter(function (x) {
+      return x.type === 'topic' && x.subject === subject;
+    })[0];
+    return t ? 'test.html?id=' + encodeURIComponent(t.id) : 'tests.html';
+  }
+
+  /* ---------- 4. Score Blueprint har bharti (asal mock pattern se) ---------- */
+  function mockPattern(bharti) {
+    var mocks = (root.TESTS || []).filter(function (t) { return t.type === 'mock' && t.exam === bharti; });
+    if (!mocks.length) return null;
+    var t = mocks[0];
+    return { q: t.qids.length, marks: t.marks, minutes: t.minutes,
+      negative: t.negative || 0, perQ: t.perQ || t.marks / t.qids.length };
+  }
+  /* Lakshya = kul ank ka 55/70/85% (abhyaas lakshya, cutoff ka daava nahi).
+     Galat ka andaz prayas ke ~15% par rakha; sahi = (lakshya + galat×negative)/perQ. */
+  function blueprintRows(bharti) {
+    var p = mockPattern(bharti); if (!p) return [];
+    return [0.55, 0.70, 0.85].map(function (frac) {
+      var target = Math.round(p.marks * frac);
+      var wrong = Math.max(0, Math.round(p.q * 0.10));
+      var correct = Math.ceil((target + wrong * p.negative) / p.perQ);
+      if (correct + wrong > p.q) { wrong = Math.max(0, p.q - correct); }
+      var score = Math.round((correct * p.perQ - wrong * p.negative) * 10) / 10;
+      return { frac: Math.round(frac * 100), target: target, correct: correct,
+        wrong: wrong, attempt: correct + wrong, score: score };
+    });
+  }
+  function blueprintHtml(bharti) {
+    var p = mockPattern(bharti);
+    if (!p) return '<p>Is bharti ka mock pattern data me nahi mila.</p>';
+    var rows = blueprintRows(bharti).map(function (r) {
+      return '<tr><td><b>' + r.target + ' ank</b> (' + r.frac + '%)</td><td>' + r.correct +
+        ' sahi</td><td>' + r.wrong + ' galat</td><td>' + r.attempt + ' prayas</td><td>' + r.score + '</td></tr>';
+    }).join('');
+    return '<p class="g8-note">' + esc(bhartiLabel(bharti)) + ' — ' + p.q + ' prashn • ' + p.marks +
+      ' ank • ' + p.minutes + ' minute • sahi +' + (Math.round(p.perQ * 100) / 100) +
+      (p.negative ? ' • galat −' + (Math.round(p.negative * 100) / 100) : ' • galat par negative nahi') +
+      '. Ye abhyaas ke lakshya hain, cutoff ka daava nahi.</p>' +
+      '<div class="g8-tablewrap"><table class="analysis"><tr><th>Lakshya</th><th>Sahi</th><th>Galat</th><th>Kul prayas</th><th>Ank banenge</th></tr>' +
+      rows + '</table></div>' +
+      '<p class="g8-note">Seekh: poora paper attempt karna zaroori nahi — sahi prashn chunna aur galat ghatana hi ank hai.</p>';
+  }
+
+  /* ---------- 5. High-ROI personal kram ---------- */
+  /* ROI = vishay ka wazan (bank me us vishay ke asal PYQ ka hissa, bharti ke
+     allowed vishay ke andar) × apni kamzori (1 − accuracy). Attempt na ho to
+     sirf wazan — aur wo saaf likha jayega. */
+  function roiRows(bharti, attempts) {
+    var allowed = (root.VACANCIES && root.VACANCIES[bharti] && root.VACANCIES[bharti].allowed) || [];
+    var bySub = (root.BANK_INDEX && root.BANK_INDEX.bySubject) || {};
+    var totalW = allowed.reduce(function (a, s) { return a + (bySub[s] || 0); }, 0) || 1;
+    var agg = subjectAgg(attempts);
+    var galti = galtiAll(), galtiBySub = {};
+    Object.keys(galti).forEach(function (id) {
+      var it = galti[id];
+      if (it && !it.closed && it.subject) galtiBySub[it.subject] = (galtiBySub[it.subject] || 0) + 1;
+    });
+    return allowed.map(function (s) {
+      var weight = (bySub[s] || 0) / totalW;
+      var g = agg[s], attempted = g ? g.correct + g.wrong : 0;
+      var acc = attempted ? g.correct / attempted : null;
+      var gap = acc == null ? 0.5 : (1 - acc);
+      return { subject: s, weightPct: Math.round(weight * 1000) / 10,
+        acc: acc == null ? null : Math.round(acc * 100), attempted: attempted,
+        galti: galtiBySub[s] || 0, roi: Math.round(weight * gap * 10000) / 100 };
+    }).filter(function (r) { return r.weightPct > 0; })
+      .sort(function (a, b) { return b.roi - a.roi; }).slice(0, 5);
+  }
+
+  /* ---------- 6. Apna Mock Banao (bharti lock: sirf usi bharti ke tag wale
+     asal PYQ + CA; library ka prashn bharti mock me nahi ghusega) ---------- */
+  function poolFor(bharti, subjects) {
+    var allowed = (root.VACANCIES && root.VACANCIES[bharti] && root.VACANCIES[bharti].allowed) || [];
+    var want = (subjects && subjects.length ? subjects : allowed)
+      .filter(function (s) { return allowed.indexOf(s) !== -1; });
+    return (root.BANK || []).filter(function (q) {
+      if (want.indexOf(q.subject) === -1) return false;
+      if (q.subject === 'current') return true; /* CA sab bharti me, niyam ke andar */
+      return Array.isArray(q.exam) && q.exam.indexOf(bharti) !== -1;
+    });
+  }
+  function pickMock(pool, count, seedStr) {
+    var seen = root.seenIds ? root.seenIds() : {};
+    var byDiff = { easy: [], medium: [], hard: [] };
+    pool.forEach(function (q) { (byDiff[q.difficulty] || byDiff.medium).push(q); });
+    function shuffled(arr, seed) {
+      var a = arr.slice(), h = 0, i, j, t;
+      for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+      for (i = a.length - 1; i > 0; i--) {
+        h = (h * 1103515245 + 12345) >>> 0; j = h % (i + 1);
+        t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    /* Difficulty formula: 25% easy, 35% medium, 40% hard; unseen pehle */
+    var want = { easy: Math.round(count * 0.25), medium: Math.round(count * 0.35) };
+    want.hard = count - want.easy - want.medium;
+    var out = [], used = {};
+    ['easy', 'medium', 'hard'].forEach(function (d) {
+      var list = shuffled(byDiff[d], seedStr + ':' + d)
+        .sort(function (a, b) { return (seen[a.id] ? 1 : 0) - (seen[b.id] ? 1 : 0); });
+      list.slice(0, want[d]).forEach(function (q) { if (!used[q.id]) { used[q.id] = 1; out.push(q); } });
+    });
+    if (out.length < count) {
+      shuffled(pool, seedStr + ':fill').forEach(function (q) {
+        if (out.length < count && !used[q.id]) { used[q.id] = 1; out.push(q); }
+      });
+    }
+    return shuffled(out.slice(0, count), seedStr + ':order');
+  }
+  function launchApnaMock(bharti, subjects, count) {
+    return root.loadBank().then(function () {
+      var pool = poolFor(bharti, subjects);
+      if (pool.length < 10) throw new Error('Is chunav me sirf ' + pool.length + ' prashn mile — vishay badhao ya sankhya ghatao.');
+      var n = Math.min(count, pool.length);
+      var qs = pickMock(pool, n, 'apna:' + bharti + ':' + Date.now());
+      var p = mockPattern(bharti) || { perQ: 1, negative: 0.3333, minutes: n, q: n };
+      var minutes = Math.max(5, Math.round(n * (p.minutes / p.q)));
+      var test = { id: 'coach-apna-mock', title: 'Apna Mock — ' + bhartiLabel(bharti) + ' (' + n + ' prashn)',
+        type: 'coach', exam: bharti, subject: null, paper: 'Apna Mock',
+        qids: qs.map(function (q) { return q.id; }),
+        marks: Math.round(n * p.perQ * 100) / 100, minutes: minutes,
+        negative: p.negative, perQ: p.perQ, coachKind: 'apna-mock',
+        note: 'Tumhare chune vishay, usi bharti ke asal PYQ se. Difficulty lagbhag 25/35/40.' };
+      try { root.sessionStorage.setItem('ssca_dynamic_test', JSON.stringify(test)); } catch (e) {}
+      root.location.href = 'test.html?id=coach-apna-mock';
+      return test;
+    });
+  }
+
+  /* ---------- 7. Ravivaar asal paper + printable OMR ---------- */
+  function nextSunday(from) {
+    var d = from ? new Date(from) : new Date();
+    d.setHours(0, 0, 0, 0);
+    var add = (7 - d.getDay()) % 7;
+    d.setDate(d.getDate() + add);
+    return d;
+  }
+  function sundayPaper(bharti, date) {
+    var papers = (root.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === bharti; });
+    if (!papers.length) return null;
+    var d = date || nextSunday();
+    var week = Math.floor(d.getTime() / (7 * 24 * 3600 * 1000));
+    return papers[week % papers.length];
+  }
+  function printOMR(n, title) {
+    var rows = '';
+    for (var i = 1; i <= n; i++) {
+      rows += '<div class="r"><span class="no">' + i + '</span>' +
+        ['A', 'B', 'C', 'D', 'E'].map(function (L) {
+          return '<span class="b">' + L + '</span>';
+        }).join('') + '</div>';
+    }
+    var w = root.open('', '_blank');
+    if (!w) return false;
+    w.document.write('<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>OMR — ' +
+      esc(title) + '</title><style>body{font-family:sans-serif;margin:16px}h2{font-size:17px}' +
+      '.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 18px}' +
+      '.r{display:flex;align-items:center;gap:5px}.no{width:30px;font-weight:700;text-align:right}' +
+      '.b{width:26px;height:26px;border:1.6px solid #333;border-radius:50%;display:inline-flex;' +
+      'align-items:center;justify-content:center;font-size:12px}' +
+      '@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}</style></head><body>' +
+      '<h2>OMR Sheet — ' + esc(title) + ' (' + n + ' prashn)</h2>' +
+      '<p>Naam: __________________ &nbsp; Tarikh: __________ &nbsp; Jo prashn na aaye us par E bharo, khaali mat chhodo.</p>' +
+      '<div class="grid">' + rows + '</div>' +
+      '<script>window.onload=function(){window.print()}<\/script></body></html>');
+    w.document.close();
+    return true;
+  }
+
+  /* ---------- 8. Rajasthan jila-naksha (ginati asal prashno se) ---------- */
+  /* Jila naam sirf khoj ke liye; har jile ke saamne wahi ginati dikhegi jo
+     bank ke prashno me us naam ke milne se banti hai. Naksha schematic hai. */
+  var DISTRICTS = [
+    ['श्रीगंगानगर', 8, 12], ['हनुमानगढ़', 22, 10], ['बीकानेर', 18, 28], ['चूरू', 38, 20],
+    ['झुंझुनू', 52, 16], ['सीकर', 50, 26], ['जयपुर', 58, 36], ['अलवर', 72, 28],
+    ['भरतपुर', 84, 34], ['धौलपुर', 88, 44], ['करौली', 76, 46], ['दौसा', 66, 42],
+    ['सवाई माधोपुर', 68, 52], ['टोंक', 56, 50], ['अजमेर', 46, 44], ['नागौर', 36, 40],
+    ['जैसलमेर', 8, 44], ['बाड़मेर', 16, 62], ['जोधपुर', 28, 56], ['पाली', 36, 62],
+    ['सिरोही', 34, 76], ['जालोर', 24, 74], ['राजसमंद', 42, 70], ['उदयपुर', 40, 82],
+    ['डूंगरपुर', 46, 92], ['बांसवाड़ा', 56, 92], ['प्रतापगढ़', 58, 84], ['चित्तौड़गढ़', 52, 74],
+    ['भीलवाड़ा', 50, 62], ['बूंदी', 62, 62], ['कोटा', 70, 66], ['बारां', 80, 68],
+    ['झालावाड़', 72, 80]
+  ];
+  function districtQuestions(name) {
+    var alt = name === 'झुंझुनू' ? 'झुंझुनूं' : (name === 'श्रीगंगानगर' ? 'गंगानगर' : null);
+    return (root.BANK || []).filter(function (q) {
+      var txt = (q.q || '') + ' ' + (q.explanation || '') + ' ' + (q.options || []).join(' ');
+      return txt.indexOf(name) !== -1 || (alt && txt.indexOf(alt) !== -1);
+    });
+  }
+
+  /* ---------- Naya: prashn khojo (paste karke bhi) ---------- */
+  function searchQuestions(text, limit) {
+    var words = String(text || '').toLowerCase().split(/[^a-z0-9\u0900-\u097F]+/)
+      .filter(function (w) { return w.length > 2; });
+    if (!words.length) return [];
+    var scored = [];
+    (root.BANK || []).forEach(function (q) {
+      var hay = ((q.q || '') + ' ' + (q.options || []).join(' ') + ' ' + (q.subtopic || '')).toLowerCase();
+      var s = 0;
+      words.forEach(function (w) { if (hay.indexOf(w) !== -1) s++; });
+      if (s >= Math.min(2, words.length)) scored.push({ q: q, s: s });
+    });
+    return scored.sort(function (a, b) { return b.s - a.s; })
+      .slice(0, limit || 10).map(function (x) { return x.q; });
+  }
+
+  /* ---------- Naya: aaj ka hisaab + 7 din ---------- */
+  function todayHisaab(attempts) {
+    var today = todayKey();
+    var todays = (attempts || []).filter(function (a) { return todayKey(a.at) === today; });
+    var g = galtiSummary();
+    var days = [];
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(); d.setDate(d.getDate() - i);
+      var key = todayKey(d.getTime());
+      days.push({ key: key, n: (attempts || []).filter(function (a) { return todayKey(a.at) === key; }).length });
+    }
+    return { tests: todays.length,
+      best: todays.length ? Math.max.apply(null, todays.map(function (a) { return a.percent || 0; })) : null,
+      galtiOpen: g.open, galtiClosed: g.closed, days: days };
+  }
+
+  /* ---------- Page render (meri-padhai.html) ---------- */
+  function bhartiSelectHtml(id, current) {
+    return '<label>Bharti chuno <select class="sel" id="' + id + '">' +
+      BHARTI.map(function (b) {
+        return '<option value="' + b + '"' + (b === current ? ' selected' : '') + '>' + esc(bhartiLabel(b)) + '</option>';
+      }).join('') + '</select></label>';
+  }
+  function renderPage() {
+    var app = document.getElementById('guide8-app');
+    if (!app) return;
+    var bharti = myExam();
+    var attempts = root.Store ? root.Store.attempts() : [];
+    var hisaab = todayHisaab(attempts);
+    var galti = galtiSummary();
+    var weak = weaknessRows(attempts).filter(function (r) { return r.total >= 5; });
+    var roi = roiRows(bharti, attempts);
+    var sun = nextSunday();
+    var isSunday = new Date().getDay() === 0;
+    var paper = sundayPaper(bharti, sun);
+    var allowed = (root.VACANCIES && root.VACANCIES[bharti] && root.VACANCIES[bharti].allowed) || [];
+
+    app.innerHTML =
+      '<section class="panel g8-sec" id="g8-hisaab"><h3>🌙 Aaj ka hisaab</h3>' +
+      '<div class="stat-grid">' +
+      '<div class="stat"><b>' + hisaab.tests + '</b><span>aaj ke test</span></div>' +
+      '<div class="stat"><b>' + (hisaab.best == null ? '—' : hisaab.best + '%') + '</b><span>aaj ka best score</span></div>' +
+      '<div class="stat"><b>' + hisaab.galtiOpen + '</b><span>galti khuli (backlog)</span></div>' +
+      '<div class="stat"><b>' + hisaab.galtiClosed + '</b><span>galti band ho chuki</span></div></div>' +
+      '<p class="g8-note">Pichhle 7 din: ' + hisaab.days.map(function (d) {
+        return '<span class="g8-day' + (d.n ? ' on' : '') + '" title="' + d.key + ': ' + d.n + ' test">' + (d.n || '·') + '</span>';
+      }).join(' ') + '</p></section>' +
+
+      '<section class="panel g8-sec" id="g8-galti"><h3>📕 Galti khata — 4 kism, do baar sahi = band</h3>' +
+      (galti.open || galti.closed
+        ? '<p>Khuli galtiyaan: <b>' + galti.open + '</b> • Band: <b>' + galti.closed + '</b></p>' +
+          '<div class="g8-tablewrap"><table class="analysis"><tr><th>Kism</th><th>Ginati</th><th>Ilaaj</th></tr>' +
+          Object.keys(KINDS).map(function (k) {
+            return '<tr><td>' + esc(KINDS[k].label) + '</td><td>' + galti.byKind[k] + '</td><td>' + esc(KINDS[k].ilaaj) + '</td></tr>';
+          }).join('') +
+          (galti.unmarked ? '<tr><td>Kism nahi chuni</td><td>' + galti.unmarked + '</td><td>Result ke hal me har galti ki kism chuno.</td></tr>' : '') +
+          '</table></div>' +
+          (galti.open ? '<p><button type="button" class="btn" id="g8-galti-retry">Khuli galtiyaan phir se karo (' + Math.min(galti.open, 50) + ')</button></p>' : '')
+        : '<p>Abhi koi galti darj nahi. Test do — galat ya E wala prashn apne aap yahan aayega, aur do alag din lagatar sahi hote hi band ho jayega.</p>') +
+      '</section>' +
+
+      '<section class="panel g8-sec" id="g8-kamzori"><h3>🎯 Kamzori ki 4 pehchan</h3>' +
+      (weak.length
+        ? '<div class="g8-tablewrap"><table class="analysis"><tr><th>Vishay</th><th>Pehchan</th><th>Sahi/Prayas</th><th>Chhode</th><th>Ilaaj</th><th></th></tr>' +
+          weak.map(function (r) {
+            return '<tr><td>' + esc(subjectLabel(r.subject)) + '</td><td>' + esc(WEAK_LABEL[r.kind]) +
+              '</td><td>' + r.acc + '% (' + r.correct + '/' + (r.correct + r.wrong) + ')</td><td>' + r.skipShare +
+              '%</td><td>' + esc(r.ilaaj) + '</td><td><a class="btn ghost small" href="' + topicTestLink(r.subject) + '">Test</a></td></tr>';
+          }).join('') + '</table></div>'
+        : '<p>Pehchan ke liye pehle kuch test do — ye tumhare apne attempt data se banta hai, andaz se nahi.</p>') +
+      '</section>' +
+
+      '<section class="panel g8-sec" id="g8-blueprint"><h3>🧭 Score Blueprint — har bharti</h3>' +
+      bhartiSelectHtml('g8-bharti', bharti) + '<div id="g8-blueprint-body">' + blueprintHtml(bharti) + '</div></section>' +
+
+      '<section class="panel g8-sec" id="g8-roi"><h3>🚀 High-ROI — ye padho, number badhenge</h3>' +
+      '<p class="g8-note">' + esc(bhartiLabel(bharti)) + ' ke hisaab se: vishay ka wazan × tumhari kamzori.' +
+      (attempts.length ? '' : ' Abhi attempt data nahi hai, isliye kram sirf wazan se hai.') + '</p>' +
+      '<div class="g8-tablewrap"><table class="analysis"><tr><th>Kram</th><th>Vishay</th><th>Wazan</th><th>Tumhari accuracy</th><th>Khuli galti</th><th></th></tr>' +
+      roi.map(function (r, i) {
+        return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(subjectLabel(r.subject)) + '</b></td><td>' + r.weightPct +
+          '%</td><td>' + (r.acc == null ? 'data nahi' : r.acc + '% (' + r.attempted + ' prayas)') + '</td><td>' + r.galti +
+          '</td><td><a class="btn ghost small" href="' + topicTestLink(r.subject) + '">Test karo</a></td></tr>';
+      }).join('') + '</table></div></section>' +
+
+      '<section class="panel g8-sec" id="g8-apna"><h3>🛠 Apna Mock Banao</h3>' +
+      '<p class="g8-note">Vishay chuno (khaali chhoda to bharti ke saare vishay), sankhya chuno — prashn sirf ' +
+      esc(bhartiLabel(bharti)) + ' ke asal PYQ + CA se aayenge, doosri bharti/library se nahi.</p>' +
+      '<div class="g8-subjects">' + allowed.map(function (s) {
+        return '<label class="g8-check"><input type="checkbox" class="g8-apna-sub" value="' + s + '"> ' + esc(subjectLabel(s)) + '</label>';
+      }).join('') + '</div>' +
+      '<p><label>Prashn <select class="sel" id="g8-apna-count">' +
+      [10, 25, 50, 100].map(function (n) { return '<option value="' + n + '"' + (n === 25 ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
+      '</select></label> <button type="button" class="btn saffron" id="g8-apna-go">Mock shuru karo</button></p>' +
+      '<p class="g8-note" id="g8-apna-msg" role="status"></p></section>' +
+
+      '<section class="panel g8-sec" id="g8-ravivaar"><h3>📅 Ravivaar asal paper + OMR</h3>' +
+      (paper
+        ? '<p>' + (isSunday ? '<b>Aaj Ravivaar hai — asal paper ka din!</b>' :
+            'Agla Ravivaar: <b>' + sun.toLocaleDateString('hi-IN', { day: 'numeric', month: 'long' }) + '</b>') +
+          '<br>Is hafte ka paper: <b>' + esc(paper.title) + '</b> (' + paper.qids.length + ' prashn • ' +
+          paper.marks + ' ank • ' + paper.minutes + ' minute)</p>' +
+          '<div class="btn-row"><a class="btn" href="test.html?id=' + encodeURIComponent(paper.id) + '">Paper online do</a>' +
+          '<button type="button" class="btn ghost" id="g8-omr-print">🖨 Printable OMR (' + paper.qids.length + ')</button>' +
+          '<a class="btn ghost" href="omr-checker.html">OMR Checker</a></div>' +
+          '<p class="g8-note">Hafte bhar mock abhyaas hai, Ravivaar pareeksha — asal paper, asal samay, beech me rukna nahi.</p>'
+        : '<p>Is bharti ka asal paper data me nahi mila.</p>') +
+      '</section>' +
+
+      '<section class="panel g8-sec" id="g8-naksha"><h3>🗺 Rajasthan jila-naksha</h3>' +
+      '<p class="g8-note">Jila dabao — us jile ke naam wale asal prashn gin kar dikhenge. Naksha schematic hai, paimaana nahi.</p>' +
+      '<div class="g8-map" role="group" aria-label="Rajasthan ke jile">' +
+      DISTRICTS.map(function (d) {
+        return '<button type="button" class="g8-district" data-district="' + esc(d[0]) +
+          '" style="left:' + d[1] + '%;top:' + d[2] + '%">' + esc(d[0]) + '</button>';
+      }).join('') + '</div><div id="g8-district-body"><p class="g8-note">Koi jila chuno…</p></div></section>' +
+
+      '<section class="panel g8-sec" id="g8-search"><h3>🔎 Prashn khojo</h3>' +
+      '<p class="g8-note">Prashn ya tathya ke shabd likho ya poora prashn paste karo — bank se milta prashn, jawab aur vyakhya saamne.</p>' +
+      '<p><input class="search" id="g8-search-input" type="search" placeholder="Jaise: झीलों की नगरी / Article 370 / binary" style="width:100%"></p>' +
+      '<div id="g8-search-body"></div></section>';
+
+    var sel = document.getElementById('g8-bharti');
+    if (sel) sel.addEventListener('change', function () {
+      write('ssca_my_exam_v1', sel.value);
+      renderPage();
+    });
+    var retry = document.getElementById('g8-galti-retry');
+    if (retry) retry.addEventListener('click', function () {
+      retry.disabled = true; retry.textContent = 'Load ho raha hai…';
+      root.loadBank().then(function () {
+        var ids = galtiSummary().openIds.filter(function (id) { return root.BANK_BY_ID[id]; }).slice(0, 50);
+        var qs = ids.map(function (id) { return root.BANK_BY_ID[id]; });
+        if (!qs.length) { retry.disabled = false; return; }
+        root.launchCoachTest('galti', 'Galti khata — khuli galtiyaan (' + qs.length + ')', qs, qs.length, 0,
+          'Do alag din lagatar sahi = khata band. Aaj sahi hua to kal phir aayega.');
+      }).catch(function () { retry.disabled = false; });
+    });
+    var go = document.getElementById('g8-apna-go');
+    if (go) go.addEventListener('click', function () {
+      var subs = Array.prototype.map.call(
+        document.querySelectorAll('.g8-apna-sub:checked'), function (c) { return c.value; });
+      var count = +document.getElementById('g8-apna-count').value;
+      var msg = document.getElementById('g8-apna-msg');
+      go.disabled = true; msg.textContent = 'Prashn chune ja rahe hain…';
+      launchApnaMock(bharti, subs, count).catch(function (e) {
+        go.disabled = false; msg.textContent = e.message;
+      });
+    });
+    var omrBtn = document.getElementById('g8-omr-print');
+    if (omrBtn && paper) omrBtn.addEventListener('click', function () {
+      if (!printOMR(paper.qids.length, paper.title)) {
+        omrBtn.textContent = 'Popup band hai — browser me allow karo';
+      }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-district]'), function (b) {
+      b.addEventListener('click', function () {
+        var name = b.getAttribute('data-district');
+        var body = document.getElementById('g8-district-body');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-district]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        body.innerHTML = '<p class="g8-note">' + esc(name) + ' ke prashn gine ja rahe hain…</p>';
+        root.loadBank().then(function () {
+          var qs = districtQuestions(name);
+          body.innerHTML = '<p><b>' + esc(name) + '</b> — bank me is naam ke <b>' + qs.length +
+            '</b> prashn mile.</p>' + (qs.length
+              ? '<p><button type="button" class="btn" id="g8-district-test">' + esc(name) +
+                ' ke ' + Math.min(qs.length, 25) + ' prashn karo</button></p>' +
+                qs.slice(0, 3).map(function (q) {
+                  return '<div class="g8-hit"><b>' + esc(subjectLabel(q.subject)) + '</b> — ' +
+                    esc(root.displayQ ? root.displayQ(q).q : q.q) + '</div>';
+                }).join('')
+              : '<p class="g8-note">Is naam ka prashn bank me nahi mila.</p>');
+          var tb = document.getElementById('g8-district-test');
+          if (tb) tb.addEventListener('click', function () {
+            root.launchCoachTest('jila', name + ' — jila vishesh prashn', qs.slice(0, 25),
+              Math.min(qs.length, 25), 0.3333, 'Jile ke naam wale asal PYQ.');
+          });
+        }).catch(function () { body.innerHTML = '<p class="g8-note">Load nahi hua, dobara dabao.</p>'; });
+      });
+    });
+    var input = document.getElementById('g8-search-input'), timer = null;
+    if (input) input.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var body = document.getElementById('g8-search-body');
+        if (input.value.trim().length < 3) { body.innerHTML = ''; return; }
+        body.innerHTML = '<p class="g8-note">Khoja ja raha hai…</p>';
+        root.loadBank().then(function () {
+          var hits = searchQuestions(input.value, 10);
+          body.innerHTML = hits.length ? hits.map(function (q) {
+            var v = root.displayQ ? root.displayQ(q) : { q: q.q, options: q.options };
+            return '<div class="g8-hit"><div><b>' + esc(subjectLabel(q.subject)) + '</b>' +
+              (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + esc(root.cleanSource ? root.cleanSource(q.source) : q.source) + '</span>' : '') +
+              '</div><p>' + esc(v.q) + '</p><p><b>Sahi jawab: ' + 'ABCD'[q.answer] + '. ' +
+              esc(v.options[q.answer]) + '</b></p><div class="expl">' + esc(q.explanation || '') + '</div></div>';
+          }).join('') : '<p class="g8-note">Koi milta prashn nahi mila — shabd badal kar dekho.</p>';
+        }).catch(function () { body.innerHTML = '<p class="g8-note">Load nahi hua.</p>'; });
+      }, 350);
+    });
+  }
+
+  /* ---------- Doosre page par chhota pravesh (dohraav nahi, ek line) ---------- */
+  function injectEntry() {
+    var page = (root.location.pathname.split('/').pop() || 'index.html');
+    if (page === 'meri-padhai.html' || page === 'test.html') return;
+    var main = document.querySelector('main .wrap') || document.querySelector('main');
+    if (!main || document.getElementById('g8-entry')) return;
+    var g = galtiSummary();
+    var div = document.createElement('div');
+    div.className = 'panel g8-entry'; div.id = 'g8-entry';
+    div.innerHTML = '<b>📘 Meri Padhai</b> — galti khata' + (g.open ? ' (' + g.open + ' khuli)' : '') +
+      ', kamzori pehchan, Score Blueprint, Apna Mock, Ravivaar paper, jila-naksha. ' +
+      '<a class="btn small" href="meri-padhai.html">Kholo →</a>';
+    main.appendChild(div);
+  }
+
+  root.Guide8 = {
+    recordResult: recordResult, classify: classify, galtiSummary: galtiSummary,
+    galtiChipsHtml: galtiChipsHtml, bindGalti: bindGalti, basicHtml: basicHtml,
+    weaknessRows: weaknessRows, blueprintRows: blueprintRows, blueprintHtml: blueprintHtml,
+    mockPattern: mockPattern, roiRows: roiRows, poolFor: poolFor, pickMock: pickMock,
+    launchApnaMock: launchApnaMock, nextSunday: nextSunday, sundayPaper: sundayPaper,
+    printOMR: printOMR, districtQuestions: districtQuestions, searchQuestions: searchQuestions,
+    todayHisaab: todayHisaab, renderPage: renderPage, KINDS: KINDS, DISTRICTS: DISTRICTS
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.Guide8;
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { renderPage(); injectEntry(); });
+    } else { renderPage(); injectEntry(); }
+  }
+})(typeof window !== 'undefined' ? window : globalThis);

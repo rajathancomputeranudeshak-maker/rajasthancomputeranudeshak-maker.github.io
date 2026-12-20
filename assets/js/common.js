@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v137'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v138'; /* cache version — sw.js aur offline pack isi se milte hain */
 
   /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
      baat source-tag me nahi (Vishal, 17-12-2026). Asal source data bank me
@@ -329,7 +329,7 @@
     'ssca_master_v1', 'ssca_reports_v1', 'ssca_flash_v1', 'ssca_roz20_v1', 'ssca_target_pct_v1',
     'ssca_attempt_inprogress_v1', 'ssca_exam_date_v1', 'ssca_offline_packs_v1', 'ssca_typing_last_passage_v1',
     'ssca_done_qids_v1', 'ssca_last_time_analysis_v1', 'ssca_my_exam_v1',
-    'ssca_daily_mission_v1', 'ssca_hour_plan_v1', 'ssca_install_dismissed_v1'];
+    'ssca_daily_mission_v1', 'ssca_hour_plan_v1', 'ssca_install_dismissed_v1', 'ssca_galti_v1'];
   window.Backup = {
     keys: BACKUP_KEYS,
     exportData: function () {
@@ -574,6 +574,7 @@
       navLink('current-affairs.html', 'करेंट अफेयर्स') +
       navLink('omr-checker.html', 'OMR Checker') +
       navLink('coach.html', window.t('coach')) +
+      navLink('meri-padhai.html', 'मेरी पढ़ाई') +
       '</nav></div>';
     document.getElementById('pref-theme').addEventListener('click', function () {
       window.Prefs.set({ theme: prefs.theme === 'dark' ? 'light' : 'dark' }); location.reload();

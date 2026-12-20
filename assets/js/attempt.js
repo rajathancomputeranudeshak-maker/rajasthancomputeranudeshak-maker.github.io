@@ -761,7 +761,9 @@
     if (window.AppF) window.AppF.recordFinish(test, percent);
     if (window.Coach) {
       window.Coach.recordResult(test, questions, answers, eMarked);
-    } else {
+    }
+    if (window.Guide8) window.Guide8.recordResult(questions, answers, eMarked);
+    if (!window.Coach) {
       window.Store.addWrong(wrongIds);
       window.Store.removeWrong(rightIds);
     }
@@ -798,7 +800,9 @@
           ? '<div class="opt e-opt sel"><span class="letter">E</span><span>प्रयास नहीं किया (E) — आपने यही चुना था, कटौती नहीं</span></div>'
           : '') +
         '</div>' +
-        '<div class="expl"><b>व्याख्या:</b> ' + richText(q.explanation) + '</div>' +
+        (window.Guide8 ? window.Guide8.basicHtml(q, answers[i])
+          : '<div class="expl"><b>व्याख्या:</b> ' + richText(q.explanation) + '</div>') +
+        (window.Guide8 && answers[i] !== q.answer ? window.Guide8.galtiChipsHtml(q) : '') +
         (window.F389 ? window.F389.whyHtml(q, optionPerms[i]) : '') +
         ((test.coachKind === 'trap' || (window.AppF && window.AppF.isTrap(q) && answers[i] !== -1 && answers[i] !== q.answer))
           ? '<div class="trap-note">🪤 <b>जाल कहाँ था:</b> ' + window.esc(window.AppF.trapNote(q, answers[i])) + '</div>' : '') +
@@ -909,6 +913,7 @@
     }
     bindBridge();
     if (window.F389) window.F389.bindWhy(app);
+    if (window.Guide8) window.Guide8.bindGalti(app);
     /* option-why lazy: solution banne ke baad load, aate hi why-button jodo.
        Load fail (offline, pehli baar) ho to solution waise hi rehta hai. */
     if (window.F389 && window.F389.loadWhy && !(window.OPTION_WHY && window.OPTION_WHY.__complete)) {
@@ -918,6 +923,7 @@
         wrap.innerHTML = solutionsHtml();
         bindBridge();
         window.F389.bindWhy(app);
+        if (window.Guide8) window.Guide8.bindGalti(app);
         if (window.AppF) window.AppF.bindReports(app);
       }).catch(function () {});
     }
@@ -929,6 +935,8 @@
       if (wrap) wrap.innerHTML = solutionsHtml();
       bindBridge();
       if (window.F389) window.F389.bindWhy(app);
+      if (window.Guide8) window.Guide8.bindGalti(app);
+    if (window.Guide8) window.Guide8.bindGalti(app);
       if (window.AppF) window.AppF.bindReports(app);
       bindLangBtn(solLangToggle);
     }
