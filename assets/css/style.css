@@ -556,7 +556,6 @@ nav.main{padding-bottom:8px}
 .one-page li{margin-bottom:3px;font-size:14.5px;line-height:1.45}
 .pyq-filter{display:flex;gap:8px;flex-wrap:wrap}
 .pyq-filter input[type=search]{flex:1;min-width:200px}
-.updates ul{margin:6px 0;padding-left:20px}
 @media(max-width:640px){.pref-bar .pref-btn:nth-child(n+4){display:none}.count-big{font-size:22px}}
 @media print{.one-page{box-shadow:none;border:none}}
 
