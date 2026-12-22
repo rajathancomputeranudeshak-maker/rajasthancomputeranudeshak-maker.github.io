@@ -19,7 +19,7 @@
         return a + ((window.BANK_INDEX.pyqByPaper[p] || {})[subject] || 0);
       }, 0);
     } else pyq = 0;
-    var bank = subject === 'current' ? 300 : pyq;
+    var bank = subject === 'current' ? (window.caCounts ? window.caCounts().total : pyq) : pyq;
     var href = 'tests.html?' + (exam ? 'exam=' + exam + '&' : '') + 'subject=' + subject;
     return '<div class="syl-topic"><span><b>' + window.esc(window.subjectLabel(subject)) + '</b>' +
       (desc ? '<br><span style="color:var(--muted);font-size:14px">' + window.esc(desc) + '</span>' : '') +
@@ -45,7 +45,7 @@
     row('web', 'Web Publishing, HTML, E-Commerce', 'suchna'),
     row('security', 'Viruses, Firewalls, Backup, Computer Security', 'suchna'),
     row('itdev', 'IT Developments, Current Affairs (स्थायी अवधारणाएँ)', 'suchna'),
-    row('current', 'करेंट अफेयर्स — 13 CA टेस्ट / 309 प्रश्न (+2 PYQ टॉपिक टेस्ट), मई–दिसंबर 2026, पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं) • अंतिम अपडेट: 17 दिसंबर 2026 • हर सोमवार update', 'suchna')
+    row('current', (window.caNote ? window.caNote() : 'करेंट अफेयर्स') + ' • पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं)', 'suchna')
   ].join('');
 
   document.getElementById('syl-anu-1').innerHTML = [
@@ -54,7 +54,7 @@
     row('geography', 'राजस्थान भूगोल', 'anudeshak'),
     row('science', 'सामान्य विज्ञान', 'anudeshak'),
     row('economy', 'राजस्थान समसामयिकी से जुड़े स्थायी विषय', 'anudeshak'),
-    row('current', 'करेंट अफेयर्स — 13 CA टेस्ट / 309 प्रश्न (+2 PYQ टॉपिक टेस्ट), मई–दिसंबर 2026, पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं) • अंतिम अपडेट: 17 दिसंबर 2026 • हर सोमवार update', 'anudeshak'),
+    row('current', (window.caNote ? window.caNote() : 'करेंट अफेयर्स') + ' • पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं)', 'anudeshak'),
     row('polity', 'राजस्थान प्रशासन', 'anudeshak'),
     row('district', 'जिला विशेष — राजस्थान के जिलों का सामान्य ज्ञान', 'anudeshak'),
     row('reasoning', 'Logical Reasoning, Analytical Ability, Decision Making, Mental Ability', 'anudeshak'),
@@ -81,7 +81,7 @@
     row('numeracy', 'Part A — गणित', 'police'),
     row('fundamentals', 'Part A — कंप्यूटर (मूलभूत)', 'police'),
     row('science', 'Part B — सामान्य विज्ञान', 'police'),
-    row('current', 'Part B — करेंट अफेयर्स (13 CA टेस्ट / 309 प्रश्न +2 PYQ टॉपिक टेस्ट, मई–दिसंबर 2026 • अंतिम अपडेट: 17 दिसंबर 2026 • हर सोमवार update)', 'police'),
+    row('current', 'Part B — ' + (window.caNote ? window.caNote() : 'करेंट अफेयर्स'), 'police'),
     row('law', 'Part B — महिला/बाल अधिकार, कानून व योजनाएँ', 'police'),
     row('history', 'Part C — राजस्थान इतिहास', 'police'),
     row('geography', 'Part C — राजस्थान भूगोल', 'police'),
@@ -98,7 +98,7 @@
     row('polity', 'खंड 1+2 — भारत व राजस्थान राजनीति/प्रशासन', 'patwar'),
     row('culture', 'खंड 2 (30 प्रश्न) — राजस्थान कला-संस्कृति', 'patwar'),
     row('economy', 'खंड 1+2 — अर्थव्यवस्था व योजनाएँ', 'patwar'),
-    row('current', 'खंड 1 — करेंट अफेयर्स (13 CA टेस्ट / 309 प्रश्न +2 PYQ टॉपिक टेस्ट; राजस्थान + भारत, विश्व बिल्कुल नहीं; मई–दिसंबर 2026 • अंतिम अपडेट: 17 दिसंबर 2026 • हर सोमवार update)', 'patwar'),
+    row('current', 'खंड 1 — ' + (window.caNote ? window.caNote() : 'करेंट अफेयर्स') + ' (राजस्थान + भारत, विश्व बिल्कुल नहीं)', 'patwar'),
     row('district', 'खंड 2 — जिला विशेष', 'patwar'),
     row('hindi', 'खंड 3 (22 प्रश्न) — सामान्य हिंदी', 'patwar'),
     row('english', 'खंड 3 — General English', 'patwar'),
@@ -112,7 +112,7 @@
     row('hindi', 'सामान्य हिंदी (30 अंक / 24 प्रश्न)', 'vdo'),
     row('english', 'General English (20 अंक / 16 प्रश्न)', 'vdo'),
     row('numeracy', 'गणित (30 अंक / 24 प्रश्न)', 'vdo'),
-    row('current', 'सामान्य ज्ञान — करेंट अफेयर्स (13 CA टेस्ट / 309 प्रश्न +2 PYQ टॉपिक टेस्ट; GK 20 अंक का भाग; मई–दिसंबर 2026 • अंतिम अपडेट: 17 दिसंबर 2026 • हर सोमवार update)', 'vdo'),
+    row('current', 'सामान्य ज्ञान — ' + (window.caNote ? window.caNote() : 'करेंट अफेयर्स') + ' (GK 20 अंक का भाग)', 'vdo'),
     row('science', 'सामान्य ज्ञान — सामान्य विज्ञान (GK 20 अंक का भाग)', 'vdo'),
     row('geography', 'भूगोल एवं प्राकृतिक संसाधन (30 अंक / 24 प्रश्न)', 'vdo'),
     row('economy', 'राजस्थान कृषि एवं आर्थिक संसाधन (30 अंक / 24 प्रश्न)', 'vdo'),

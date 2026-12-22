@@ -78,7 +78,7 @@
     '<h2 class="sec">' + window.esc(v.label) + ' — एक ही जगह सब कुछ</h2>' +
     '<p class="sub"><b>' + window.esc(v.pattern) + '</b><br>यह भर्ती lock है: यहाँ सिर्फ़ इसी के सिलेबस के विषय दिखेंगे। ' +
     'Common विषय (जैसे राजस्थान GK) के टेस्ट साझा हैं, लेकिन जो विषय इस भर्ती में नहीं है, उसके प्रश्न यहाँ के टेस्ट/मॉक/Coach में नहीं आएँगे।</p>' +
-    '<div class="btn-row"><a class="btn" href="tests.html?exam=' + exam + '">सभी टेस्ट (' + (tests.length + (window.GK_HUB_TESTS || []).length) + ', CA 13 + GK Special ' + (window.GK_HUB_TESTS || []).length + ' सहित)</a>' +
+    '<div class="btn-row"><a class="btn" href="tests.html?exam=' + exam + '">सभी टेस्ट (' + (tests.length + (window.GK_HUB_TESTS || []).length) + ', CA ' + (caMonth.length + caMixed.length) + ' + GK Special ' + (window.GK_HUB_TESTS || []).length + ' सहित)</a>' +
     '<a class="btn ghost" href="#analysis">PYQ विश्लेषण</a>' +
     '<a class="btn ghost" href="syllabus.html#' + exam + '">सिलेबस</a>' +
     '<a class="btn ghost" href="coach.html#notes">नोट्स (Coach)</a></div>' +
@@ -90,9 +90,9 @@
     '<h2 class="sec" id="syllabus">सिलेबस — खंड-वार, विषय-वार</h2>' + sections + analysisHtml() +
     '<h2 class="sec">फुल मॉक (' + mock.length + ')</h2><div class="test-grid">' + mock.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
     '<h2 class="sec">PYQ पेपर (' + pyq.length + ')</h2><div class="test-grid">' + pyq.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
-    '<h2 class="sec">करेंट अफेयर्स — 13 CA टेस्ट / 309 प्रश्न (महीना-वार अलग)</h2>' +
-    '<p class="sub">8 महीना-वार टेस्ट (मई–दिसंबर 2026, कुल 300 प्रश्न; दिसंबर अभी चल रहा है) + 5 Mixed Mock = 13 CA टेस्ट। इसके अलावा 2 PYQ करेंट-अफेयर्स टॉपिक टेस्ट अलग हैं, इसलिए टेस्ट सूची में करेंट अफेयर्स के कुल 15 टेस्ट दिखते हैं। हर महीने का CA अलग टेस्ट में है, हर प्रश्न पर महीने का chip दिखेगा। राजस्थान + भारत, विश्व बिल्कुल नहीं, फ़ालतू कुछ नहीं।</p>' +
+    '<h2 class="sec">करेंट अफेयर्स — ' + (window.caCounts ? window.caCounts().caTests : (caMonth.length + caMixed.length)) + ' CA टेस्ट / ' + (window.caCounts ? window.caCounts().total : '') + ' प्रश्न (महीना-वार अलग)</h2>' +
+    '<p class="sub">' + (window.caNote ? window.caNote() : '') + '। हर महीने का CA अलग टेस्ट में है, हर प्रश्न पर महीने का chip दिखेगा। राजस्थान + भारत, विश्व बिल्कुल नहीं, फ़ालतू कुछ नहीं।</p>' +
     '<div class="test-grid">' + caMonth.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
-    '<h2 class="sec">CA Mixed Mock — सब महीनों के महत्वपूर्ण (5)</h2>' +
+    '<h2 class="sec">CA Mixed Mock — सब महीनों के महत्वपूर्ण (' + caMixed.length + ')</h2>' +
     '<div class="test-grid">' + caMixed.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' + supplementary;
 })();

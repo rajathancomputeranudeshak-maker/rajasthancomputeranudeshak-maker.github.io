@@ -13,7 +13,12 @@
     typing: 'ssca_typing_v1',
     revisionDone: 'ssca_revision_done_v1'
   };
-  var INTERVALS = [1, 2, 4]; // Galti Backlog: repeat galti ke +1 din (48 ghante ke andar), +3 din, +7 din; +7 par sahi = graduate (band). Cumulative offsets.
+  /* Galti loop: INTERVALS agle repeat tak ke gap hain (1, phir 2, phir 4 din),
+     isliye galti wale din se cumulative repeat din = 1 (kal, 48 ghante ke
+     andar), 3 aur 7. 7ve din sahi = graduate. Shabd aur code ek hi baat. */
+  var INTERVALS = [1, 2, 4];
+  var GALTI_LOOP = { gaps: INTERVALS, offsets: [1, 3, 7], stages: 3,
+    label: 'कल (48 घंटे के अंदर), फिर गलती के 3रे और 7वें दिन' };
   var DAY = 86400000;
 
   function read(k, d) {
@@ -150,23 +155,44 @@
   function isBlankAttempt(a) {
     return a && a.correct != null && a.wrong != null && !(a.correct + a.wrong > 0);
   }
-  function subjectStats(attempts) {
-    var agg = {};
+  /* Readiness ke niyam (student ko coach page par khule likhe hain):
+     - Option E saja nahi hai: scorePct ka denominator total − E hai.
+       (Purane attempt me vishay-war E nahi bacha tha, wahan E=0 maana
+       jayega — purana data thoda sakht gin sakta hai.)
+     - Khaali (blank) denominator me rehta hai, kyunki asal paper me
+       uski katauti hoti hai.
+     - Recency: 60 din purana data aadha, 120 din purana chauthai
+       (half-life 60 din) — recentPct isi bhaar se banta hai.
+     - Vishay "shuru" tabhi jab kam-se-kam 5 jawab (sahi+galat) diye hon;
+       1-jawab wala attempt readiness nahi badhayega. */
+  var RECENCY_HALF_LIFE_DAYS = 60;
+  function subjectStats(attempts, nowTs) {
+    var agg = {}, now = nowTs || Date.now();
     (attempts || []).forEach(function (a) {
       if (isBlankAttempt(a)) return;
+      var ageDays = a.at ? Math.max(0, (now - a.at) / DAY) : 0;
+      var w = Math.pow(0.5, ageDays / RECENCY_HALF_LIFE_DAYS);
       Object.keys(a.bySubject || {}).forEach(function (s) {
-        var d = agg[s] || (agg[s] = { total: 0, correct: 0, wrong: 0, skipped: 0 });
-        d.total += a.bySubject[s].total || 0;
-        d.correct += a.bySubject[s].correct || 0;
-        d.wrong += a.bySubject[s].wrong || 0;
-        d.skipped += a.bySubject[s].skipped || 0;
+        var src = a.bySubject[s];
+        var d = agg[s] || (agg[s] = { total: 0, correct: 0, wrong: 0, skipped: 0, e: 0,
+          wCorrect: 0, wDenom: 0 });
+        var e = Math.min(src.e || 0, src.skipped || 0);
+        d.total += src.total || 0;
+        d.correct += src.correct || 0;
+        d.wrong += src.wrong || 0;
+        d.skipped += src.skipped || 0;
+        d.e += e;
+        d.wCorrect += (src.correct || 0) * w;
+        d.wDenom += Math.max(0, (src.total || 0) - e) * w;
       });
     });
     Object.keys(agg).forEach(function (s) {
-      var d = agg[s], att = d.correct + d.wrong;
-      d.accuracy = att ? d.correct / att : 0;         // of attempted
-      d.scorePct = d.total ? d.correct / d.total : 0; // of all questions
-      d.level = d.total < 5 ? 'data-nahi' : (d.scorePct < 0.4 ? 'kamzor' : (d.scorePct < 0.7 ? 'madhyam' : 'mazboot'));
+      var d = agg[s], att = d.correct + d.wrong, denom = Math.max(0, d.total - d.e);
+      d.attempted = att;
+      d.accuracy = att ? d.correct / att : 0;       // diye jawabon me sahi
+      d.scorePct = denom ? d.correct / denom : 0;   // E bahar, khaali andar
+      d.recentPct = d.wDenom ? d.wCorrect / d.wDenom : 0; // 60-din half-life
+      d.level = att < 5 ? 'data-nahi' : (d.recentPct < 0.4 ? 'kamzor' : (d.recentPct < 0.7 ? 'madhyam' : 'mazboot'));
     });
     return agg;
   }
@@ -175,8 +201,8 @@
   function priorityList(weights, stats) {
     return Object.keys(weights).map(function (s) {
       var d = stats[s];
-      var covered = d && d.total >= 5;
-      var acc = covered ? d.scorePct : 0;
+      var covered = d && (d.attempted != null ? d.attempted : d.total) >= 5;
+      var acc = covered ? (d.recentPct != null ? d.recentPct : d.scorePct) : 0;
       var score = weights[s] * 100 * (1 - acc) + (covered ? 0 : weights[s] * 40);
       return {
         subject: s, weight: weights[s], covered: !!covered,
@@ -416,50 +442,77 @@
     return { added: added, advanced: advanced, graduated: graduated };
   }
 
-  /* --- Exam Readiness Score (transparent formula) --- */
+  /* --- Exam Readiness Score (transparent formula) ---
+     Kul = Coverage*25% + Accuracy*35% + Mock*20% + PYQ*10% + Revision*10%.
+     Har hissa 0-100 hai, uske "points" (score*weight/100) jodkar kul banta
+     hai — coach page par har hisse ke points aur formula khula dikhta hai.
+     Patla attempt (1-2 jawab) kahin nahi ginata:
+       vishay "shuru" = >=5 jawab, "pakka" = >=10 jawab + haal ki
+       sateekta >=70%; mock/PYQ tabhi jab >=20% prashnon ke jawab diye hon
+       (aur kam-se-kam 5). Option E sateekta ke denominator se bahar hai,
+       khaali andar. Purana data 60-din half-life se halka padta hai. */
+  function isMeaningfulAttempt(a) {
+    var answered = (a.correct || 0) + (a.wrong || 0);
+    var totalQ = answered + (a.skipped || 0);
+    return answered >= 5 && (!totalQ || answered >= Math.ceil(totalQ * 0.2));
+  }
   function readiness(bank, track, attempts, revision, revisionDoneCount) {
     var weights = subjectWeights(bank, track);
     var stats = subjectStats(attempts);
-    var attemptedW = 0, masteredW = 0, accSum = 0;
+    var attemptedW = 0, masteredW = 0, accSum = 0, startedCount = 0, subjectCount = 0;
     Object.keys(weights).forEach(function (s) {
+      subjectCount++;
       var d = stats[s];
-      if (d && d.total >= 5) {
+      if (d && d.attempted >= 5) {
+        startedCount++;
         attemptedW += weights[s];
-        accSum += weights[s] * d.scorePct;
-        if (d.scorePct >= 0.7 && d.total >= 10) masteredW += weights[s];
+        accSum += weights[s] * d.recentPct;
+        if (d.recentPct >= 0.7 && d.attempted >= 10) masteredW += weights[s];
       }
     });
+    /* Coverage = shuru vishayon ka PYQ-bhaar*70 + pakke vishayon ka bhaar*30 */
     var coverage = Math.round((attemptedW * 70 + masteredW * 30) * 10) / 10;
-    var weightedAcc = attemptedW ? (accSum / attemptedW) * (0.5 + 0.5 * attemptedW) * 100 : 0;
-    weightedAcc = Math.round(weightedAcc * 10) / 10;
+    /* Accuracy = pure syllabus par PYQ-bhaar wali haal ki sateekta;
+       bina shuru vishay 0 gina jata hai (chhupa shrink factor nahi). */
+    var weightedAcc = Math.round(accSum * 1000) / 10;
 
     function avgPercent(list) {
       if (!list.length) return null;
-      return list.reduce(function (a, x) { return a + Math.max(0, x.percent || 0); }, 0) / list.length;
+      return list.reduce(function (a, x) {
+        return a + Math.max(0, Math.min(100, x.percent || 0));
+      }, 0) / list.length;
     }
     var testsById = {};
     (root.TESTS || []).forEach(function (t) { testsById[t.id] = t; });
     var realAttempts = (attempts || []).filter(function (a) { return !isBlankAttempt(a); });
-    var mocks = realAttempts.filter(function (a) {
-      var t = testsById[a.testId];
-      return t && t.type === 'mock';
-    });
-    var mockScore = 0, mockNote = 'अभी कोई फुल मॉक नहीं दिया';
+    function ofType(type) {
+      var all = realAttempts.filter(function (a) {
+        var t = testsById[a.testId];
+        return t && t.type === type;
+      });
+      var solid = all.filter(isMeaningfulAttempt);
+      return { solid: solid, thin: all.length - solid.length };
+    }
+    var mockInfo = ofType('mock'), mocks = mockInfo.solid;
+    var mockScore = 0, mockNote = 'अभी कोई फुल मॉक नहीं दिया — यह हिस्सा 0 है';
     if (mocks.length) {
       var last3 = mocks.slice(-3);
       mockScore = avgPercent(last3);
-      if (mocks.length >= 2) {
+      var trend = 0;
+      if (mocks.length >= 4) {
         var prev = mocks.slice(-6, -3);
-        if (prev.length) mockScore += Math.max(-5, Math.min(5, (avgPercent(last3) - avgPercent(prev)) / 4));
+        trend = Math.max(-5, Math.min(5, (avgPercent(last3) - avgPercent(prev)) / 4));
+        mockScore += trend;
       }
       mockScore = Math.max(0, Math.min(100, Math.round(mockScore * 10) / 10));
-      mockNote = 'पिछले ' + Math.min(3, mocks.length) + ' मॉक का औसत' + (mocks.length >= 4 ? ' + trend' : '');
+      mockNote = 'पिछले ' + Math.min(3, mocks.length) + ' मॉक के % का औसत' +
+        (mocks.length >= 4 ? ' + trend (' + (trend >= 0 ? '+' : '') + (Math.round(trend * 10) / 10) + ', अधिकतम ±5)' : '');
     }
-    var pyqs = realAttempts.filter(function (a) {
-      var t = testsById[a.testId];
-      return t && t.type === 'pyq';
-    });
-    var pyqScore = pyqs.length ? Math.max(0, Math.min(100, Math.round(avgPercent(pyqs) * 10) / 10)) : 0; /* purane galat percent (>100) se readiness 100 paar na jaye */
+    if (mockInfo.thin) mockNote += '। ' + mockInfo.thin + ' मॉक में 20% से कम जवाब थे — वे नहीं गिने गए';
+    var pyqInfo = ofType('pyq'), pyqs = pyqInfo.solid;
+    var pyqScore = pyqs.length ? Math.max(0, Math.min(100, Math.round(avgPercent(pyqs) * 10) / 10)) : 0;
+    var pyqNote = pyqs.length ? pyqs.length + ' PYQ पेपर के % का औसत' : 'अभी कोई PYQ पेपर नहीं दिया — यह हिस्सा 0 है';
+    if (pyqInfo.thin) pyqNote += '। ' + pyqInfo.thin + ' PYQ प्रयास में 20% से कम जवाब थे — वे नहीं गिने गए';
 
     var today = dateKey();
     var dueNow = dueList(revision || {}, today).length;
@@ -471,22 +524,31 @@
       revisionScore = realAttempts.length ? 50 : 0;
       revisionNote = realAttempts.length
         ? 'अभी कोई रिवीजन पूरा (graduate) नहीं हुआ — इसलिए 100 नहीं, अधिकतम 50। गलती/E वाले प्रश्न रिवीजन में पक्के करें।'
-        : 'अभी रिवीजन शुरू नहीं हुआ';
+        : 'अभी रिवीजन शुरू नहीं हुआ — यह हिस्सा 0 है';
     } else {
       revisionScore = Math.round(100 * done / (done + dueNow));
-      revisionNote = dueNow ? dueNow + ' प्रश्न रिवीजन के लिए बाकी' : 'रिवीजन बाकी नहीं है';
+      revisionNote = 'पक्के हुए ' + done + ' / (पक्के ' + done + ' + बाकी ' + dueNow + ') प्रश्न';
     }
 
     var parts = [
-      { key: 'coverage', label: 'सिलेबस कवरेज', weight: 25, score: coverage, note: 'PYQ भार के हिसाब से कितने विषय शुरू/पक्के हुए' },
-      { key: 'accuracy', label: 'विषय सटीकता (PYQ भार सहित)', weight: 35, score: weightedAcc, note: 'भारी विषयों की सटीकता ज़्यादा गिनी जाती है' },
+      { key: 'coverage', label: 'सिलेबस कवरेज', weight: 25, score: coverage,
+        note: 'शुरू विषयों का PYQ भार ' + Math.round(attemptedW * 100) + '% × 70 + पक्के विषयों का भार ' +
+          Math.round(masteredW * 100) + '% × 30 (' + startedCount + '/' + subjectCount +
+          ' विषय शुरू; शुरू = कम-से-कम 5 जवाब, पक्का = 10+ जवाब और हाल की सटीकता 70%+)' },
+      { key: 'accuracy', label: 'विषय सटीकता (PYQ भार सहित)', weight: 35, score: weightedAcc,
+        note: 'हर विषय की हाल की सटीकता × उसका PYQ भार, सब जोड़कर। बिना शुरू विषय 0 गिना है। ' +
+          'विकल्प E सटीकता से बाहर है (सज़ा नहीं), खाली अंदर है। 60 दिन पुराना data आधा गिना जाता है' },
       { key: 'mock', label: 'फुल मॉक प्रदर्शन', weight: 20, score: mockScore, note: mockNote },
-      { key: 'pyq', label: 'PYQ पेपर स्कोर', weight: 10, score: pyqScore, note: pyqs.length ? pyqs.length + ' PYQ प्रयास का औसत' : 'अभी कोई PYQ टेस्ट नहीं दिया' },
+      { key: 'pyq', label: 'PYQ पेपर स्कोर', weight: 10, score: pyqScore, note: pyqNote },
       { key: 'revision', label: 'रिवीजन पूर्णता', weight: 10, score: revisionScore, note: revisionNote }
     ];
-    var total = Math.round(parts.reduce(function (a, p) { return a + p.score * p.weight / 100; }, 0));
+    parts.forEach(function (p) { p.points = Math.round(p.score * p.weight) / 100; });
+    var total = Math.round(parts.reduce(function (a, p) { return a + p.points; }, 0));
     var level = total < 25 ? 'शुरुआत' : total < 50 ? 'तैयारी' : total < 75 ? 'मज़बूत' : 'Selection Zone';
-    return { total: total, level: level, parts: parts, attemptedShare: Math.round(attemptedW * 100), masteredShare: Math.round(masteredW * 100) };
+    return { total: total, level: level, parts: parts,
+      attemptedShare: Math.round(attemptedW * 100), masteredShare: Math.round(masteredW * 100),
+      formula: 'कुल = कवरेज×25% + सटीकता×35% + मॉक×20% + PYQ×10% + रिवीजन×10% — ' +
+        'हर हिस्से के अंक (points) जोड़कर ही कुल बना है, कोई छिपा factor नहीं।' };
   }
 
   /* --- 180-day plan --- */
@@ -520,6 +582,7 @@
     var s2 = rest[(day + 1) % Math.min(4, rest.length)] || prio[1];
     var adaptiveN = profile.hours >= 6 ? 50 : 25;
     var items = [
+      { id: 'roz20', kind: 'roz20', title: 'रोज़ 20 तथ्य', detail: '5 मिनट', reason: 'रोज़ के तथ्य ही गलती वापसी की नींव हैं' },
       { id: 'study1', kind: 'study', subject: s1.subject, title: 'पढ़ाई ब्लॉक 1', detail: s1.subject, reason: reasonFor(s1) },
       { id: 'study2', kind: 'study', subject: s2.subject, title: 'पढ़ाई ब्लॉक 2', detail: s2.subject, reason: reasonFor(s2) },
       { id: 'adaptive', kind: 'adaptive', title: 'Personal Adaptive टेस्ट', detail: adaptiveN + ' प्रश्न', n: adaptiveN, reason: 'आपके कमज़ोर + भारी विषयों से बना टेस्ट' }
@@ -539,6 +602,125 @@
     return 'PYQ भार ' + Math.round(p.weight * 100) + '%, आपकी सटीकता ' + p.scorePct + '%';
   }
 
+
+
+  /* --- Ek mission (unified) ---
+     Canonical mission = generateMission ke items, state ssca_mission_v1
+     {date, done:{itemId:bool}, core:{roz20,test,notebook}}.
+     Purane do system (ssca_daily_mission_v1 ke 3 task, ssca_hour_plan_v1
+     ke 3 step) delete nahi hote — wohi 3 mukhya kadam hain, isliye
+     mergeMissionStates() teeno ko OR-merge karke wapas teeno me likhta
+     hai. Har jagah ginati missionSummary() se: denominator hamesha
+     aaj ke items ki kul sankhya, done-map ki lambai kabhi nahi. */
+  function missionItemDone(item, ctx) {
+    ctx = ctx || {};
+    var done = ctx.done || {}, core = ctx.core || {};
+    if (done[item.id]) return true;
+    if (item.kind === 'roz20') return !!(core.roz20 || ctx.roz20Done);
+    if (item.kind === 'revision') return !!core.notebook;
+    var attempts = ctx.attempts || [], today = ctx.today || dateKey();
+    function attemptedToday(pred) {
+      return attempts.some(function (a) { return dateKey(a.at) === today && pred(a); });
+    }
+    if (item.kind === 'adaptive') return attemptedToday(function (a) { return a.testId === 'coach-adaptive'; });
+    if (item.kind === 'typing') return (ctx.typing || []).some(function (t) { return dateKey(t.at) === today; });
+    if (item.kind === 'mock') return attemptedToday(function (a) {
+      var t = (ctx.tests || root.TESTS || []).filter(function (x) { return x.id === a.testId; })[0];
+      return t && t.type === 'mock';
+    });
+    if (item.kind === 'study') return attemptedToday(function (a) {
+      return a.bySubject && a.bySubject[item.subject] && a.bySubject[item.subject].total >= 10;
+    });
+    return false;
+  }
+  function missionSummary(items, ctx) {
+    items = items || [];
+    var doneIds = items.filter(function (it) { return missionItemDone(it, ctx); })
+      .map(function (it) { return it.id; });
+    return { done: doneIds.length, total: items.length, doneIds: doneIds };
+  }
+  function mergeMissionStates(today) {
+    today = today || dateKey();
+    var state = read(KEYS.mission, {});
+    if (!state || state.date !== today) state = { date: today, done: {}, core: {} };
+    state.done = state.done || {}; state.core = state.core || {};
+    var daily = read('ssca_daily_mission_v1', {});
+    if (!daily || daily.date !== today) daily = { date: today, tasks: {} };
+    daily.tasks = daily.tasks || {};
+    var hour = read('ssca_hour_plan_v1', {});
+    if (!hour || hour.date !== today) hour = { date: today, step: 0 };
+    /* Legacy -> canonical (aaj ka tick kahin bhi ho, mission me aaye) */
+    if (daily.tasks.roz20 || hour.step >= 1) { state.core.roz20 = true; state.done.roz20 = true; }
+    if (daily.tasks.test || hour.step >= 2) state.core.test = true;
+    if (daily.tasks.notebook || hour.step >= 3) { state.core.notebook = true; state.done.revision = true; }
+    /* Aaj ka koi bhi test = core test kadam pura */
+    var attempts = root.Store && root.Store.attempts ? root.Store.attempts() : read('ssca_attempts_v1', []);
+    if ((attempts || []).some(function (a) { return dateKey(a.at) === today; })) state.core.test = true;
+    if ((attempts || []).some(function (a) {
+      return dateKey(a.at) === today &&
+        ['coach-revision', 'coach-galti-wapsi', 'wrong-retry'].indexOf(a.testId) !== -1;
+    })) { state.core.notebook = true; state.done.revision = true; }
+    if (state.done.roz20) state.core.roz20 = true;
+    if (state.done.revision) state.core.notebook = true;
+    if (state.done.adaptive || state.done.weeklymock || state.done.monthlymock) state.core.test = true;
+    /* Canonical -> legacy mirror (purani keys zinda, backup me bhi) */
+    daily.tasks.roz20 = !!state.core.roz20;
+    daily.tasks.test = !!state.core.test;
+    daily.tasks.notebook = !!state.core.notebook;
+    hour.step = state.core.roz20
+      ? (state.core.test ? (state.core.notebook ? 3 : 2) : 1)
+      : Math.min(hour.step || 0, 0);
+    write(KEYS.mission, state);
+    write('ssca_daily_mission_v1', daily);
+    write('ssca_hour_plan_v1', hour);
+    return { state: state, daily: daily, hour: hour };
+  }
+  function setMissionDone(id, checked, today) {
+    today = today || dateKey();
+    var merged = mergeMissionStates(today), state = merged.state;
+    state.done[id] = !!checked;
+    if (id === 'roz20') state.core.roz20 = !!checked;
+    if (id === 'revision') state.core.notebook = !!checked;
+    if (!checked && (id === 'adaptive' || id === 'weeklymock' || id === 'monthlymock')) {
+      /* core.test aaj ke asal attempt se phir tick ho sakta hai — woh sach hai */
+    }
+    write(KEYS.mission, state);
+    /* Legacy mirror dobara, taaki uncheck wapas zinda na ho */
+    var daily = merged.daily, hour = merged.hour;
+    daily.tasks.roz20 = !!state.core.roz20;
+    daily.tasks.test = !!state.core.test;
+    daily.tasks.notebook = !!state.core.notebook;
+    hour.step = state.core.roz20
+      ? (state.core.test ? (state.core.notebook ? 3 : 2) : 1) : 0;
+    write('ssca_daily_mission_v1', daily);
+    write('ssca_hour_plan_v1', hour);
+    return state;
+  }
+  /* Aaj ka canonical mission + summary, har page ke liye ek hi hisaab.
+     opts wahi jo generateMission ko chahiye; na mile to profile/attempts
+     storage se. */
+  function missionToday(opts) {
+    opts = opts || {};
+    var today = opts.today || dateKey();
+    var profile = opts.profile || read(KEYS.profile, null);
+    var track = (profile && profile.track) || opts.track || 'both';
+    if (!profile) profile = { track: track, hours: 4, startDate: today };
+    var attempts = opts.attempts || (root.Store && root.Store.attempts
+      ? root.Store.attempts() : read('ssca_attempts_v1', []));
+    var weights = opts.weights || subjectWeights(root.BANK || [], track);
+    var stats = opts.stats || subjectStats(attempts);
+    var due = opts.dueCount != null ? opts.dueCount : dueList(revisionQueue(), today).length;
+    var mission = generateMission({ profile: profile, weights: weights, stats: stats, dueCount: due, today: today });
+    var merged = mergeMissionStates(today);
+    var roz = read('ssca_roz20_v1', {});
+    var rozToday = Object.keys(roz || {}).filter(function (id) { return roz[id] === today; }).length;
+    var ctx = { done: merged.state.done, core: merged.state.core, attempts: attempts,
+      typing: read(KEYS.typing, []), today: today, roz20Done: rozToday >= 20 };
+    var summary = missionSummary(mission.items, ctx);
+    return { mission: mission, items: mission.items, summary: summary,
+      done: summary.done, total: summary.total, state: merged.state,
+      daily: merged.daily, hour: merged.hour, ctx: ctx, today: today };
+  }
 
   /* --- Smart Negative Marking Analyzer (pure) ---
      Asal score se mel khaata hisaab: galat ki katauti + bilkul khaali (bina E)
@@ -723,30 +905,101 @@
     return shuffled(out, seed + ':order');
   }
 
+
+  /* --- Ek galti khata (unified view, pure) ---
+     Teen purane khate ek hi sach me jude hain, koi key delete nahi hoti:
+       ssca_wrong_v1   (galat hue prashn)
+       ssca_revision_v1 (spaced-revision queue, E samet)
+       ssca_galti_v1   (4-kism khata, khula = backlog)
+     Khula backlog = teeno ka union. Sirf chhode (bina E) prashn alag
+     ginati me hain, notebook me dikhte hain par backlog nahi badhate.
+     E-only prashn (wrong me nahi, queue/khate me hai) backlog me hai. */
+  function unifiedGalti(input) {
+    input = input || {};
+    var today = input.today || dateKey();
+    var wrong = (input.wrongIds || []).filter(Boolean);
+    var skipped = (input.skippedIds || []).filter(Boolean);
+    var queue = (input.queue && typeof input.queue === 'object') ? input.queue : {};
+    var galti = (input.galti && typeof input.galti === 'object') ? input.galti : {};
+    var wrongSet = {}, skipSet = {}, queueSet = {}, kindOpenSet = {}, kindClosedSet = {};
+    wrong.forEach(function (id) { wrongSet[id] = 1; });
+    skipped.forEach(function (id) { skipSet[id] = 1; });
+    Object.keys(queue).forEach(function (id) { if (queue[id]) queueSet[id] = 1; });
+    Object.keys(galti).forEach(function (id) {
+      if (!galti[id]) return;
+      if (galti[id].closed) kindClosedSet[id] = 1; else kindOpenSet[id] = 1;
+    });
+    var dueIds = dueList(queue, today);
+    var openSet = {}, openIds = [];
+    function pushOpen(id) { if (!openSet[id]) { openSet[id] = 1; openIds.push(id); } }
+    dueIds.forEach(pushOpen);                       // due pehle — retry ka kram
+    wrong.forEach(pushOpen);
+    Object.keys(queue).forEach(pushOpen);
+    Object.keys(kindOpenSet).forEach(pushOpen);
+    var eIds = openIds.filter(function (id) {
+      return !wrongSet[id] && (queueSet[id] || kindOpenSet[id]);
+    });
+    var skippedOnlyIds = skipped.filter(function (id) { return !openSet[id]; });
+    var byKind = {}, marked = 0;
+    openIds.forEach(function (id) {
+      var k = galti[id] && galti[id].kind;
+      if (k) { byKind[k] = (byKind[k] || 0) + 1; marked++; }
+    });
+    var closedIds = Object.keys(kindClosedSet).filter(function (id) { return !openSet[id]; });
+    return {
+      openIds: openIds, open: openIds.length,
+      wrongIds: Object.keys(wrongSet), wrong: Object.keys(wrongSet).length,
+      skippedIds: Object.keys(skipSet), skipped: Object.keys(skipSet).length,
+      skippedOnlyIds: skippedOnlyIds, skippedOnly: skippedOnlyIds.length,
+      queuedIds: Object.keys(queueSet), queued: Object.keys(queueSet).length,
+      dueIds: dueIds, due: dueIds.length,
+      eIds: eIds, eOnly: eIds.length,
+      kindOpenIds: Object.keys(kindOpenSet), kindOpen: Object.keys(kindOpenSet).length,
+      closedIds: closedIds, closed: closedIds.length,
+      byKind: byKind, unmarked: openIds.length - marked,
+      notebookIds: openIds.concat(skippedOnlyIds)
+    };
+  }
+  /* Browser: teeno khate padhkar ek ginati. Store na ho to seedha key se. */
+  function galtiState(today) {
+    var wrong = root.Store && root.Store.wrongIds ? root.Store.wrongIds() : read('ssca_wrong_v1', []);
+    var skipped = root.Store && root.Store.skippedIds ? root.Store.skippedIds() : read('ssca_skipped_v1', []);
+    return unifiedGalti({
+      wrongIds: Array.isArray(wrong) ? wrong : [],
+      skippedIds: Array.isArray(skipped) ? skipped : [],
+      queue: revisionQueue(), galti: read('ssca_galti_v1', {}), today: today
+    });
+  }
+
   /* --- Auto Error Notebook aggregation (pure) --- */
-  function errorNotebook(wrongIds, skippedIds, queue, bankById, today) {
+  function errorNotebook(wrongIds, skippedIds, queue, bankById, today, galti) {
     today = today || dateKey();
-    var seen = {}, entries = [];
-    function add(id, kind) {
-      if (seen[id] || !bankById[id]) return;
-      seen[id] = 1;
+    var uni = unifiedGalti({ wrongIds: wrongIds, skippedIds: skippedIds,
+      queue: queue, galti: galti || {}, today: today });
+    var wrongSet = {}, skipOnlySet = {};
+    uni.wrongIds.forEach(function (id) { wrongSet[id] = 1; });
+    uni.skippedOnlyIds.forEach(function (id) { skipOnlySet[id] = 1; });
+    var entries = [];
+    uni.notebookIds.forEach(function (id) {
+      if (!bankById[id]) return; // bank chunk load hone par hi dikhega
       var item = (queue || {})[id];
+      var g = (galti || {})[id];
       entries.push({
-        q: bankById[id], kind: kind,
+        q: bankById[id],
+        kind: wrongSet[id] ? 'wrong' : (skipOnlySet[id] ? 'skipped' : 'e'),
         stage: item ? (item.stage || 0) : null,
+        stages: GALTI_LOOP.stages,
         due: item ? item.due : null,
-        dueToday: !!(item && item.due <= today),
-        lapses: item ? (item.lapses || 0) : 0
+        dueToday: !!(item && (!item.due || item.due <= today)),
+        lapses: item ? (item.lapses || 0) : (g ? g.lapses || 0 : 0),
+        galtiKind: g && !g.closed ? (g.kind || '') : '',
+        streak: g && !g.closed ? (g.streak || 0) : 0
       });
-    }
-    (wrongIds || []).forEach(function (id) { add(id, 'wrong'); });
-    (skippedIds || []).forEach(function (id) { add(id, 'skipped'); });
-    Object.keys(queue || {}).forEach(function (id) {
-      add(id, queue[id] && queue[id].via === 'E' ? 'e' : 'wrong');
     });
     var bySubject = {};
     entries.forEach(function (e) { bySubject[e.q.subject] = (bySubject[e.q.subject] || 0) + 1; });
-    return { entries: entries, bySubject: bySubject,
+    return { entries: entries, bySubject: bySubject, unified: uni,
+      openCount: uni.open,
       wrongCount: entries.filter(function (e) { return e.kind === 'wrong'; }).length,
       skippedCount: entries.filter(function (e) { return e.kind === 'skipped'; }).length,
       eCount: entries.filter(function (e) { return e.kind === 'e'; }).length,
@@ -864,7 +1117,18 @@
     return st.text;
   }
 
-  /* --- Progress backup merge (pure): current + imported -> merged, no data loss --- */
+  /* --- Progress backup merge (pure): current + imported -> merged, no data loss ---
+     Har key merge hoti hai, koi imported key chup-chaap nahi girti:
+     galti khata aur syllabus done_qids bhi (P0, 2026-12-22). Conflict me
+     niyam har key ke neeche likha hai. Saath me reconciliation ginati
+     (pehle / import / baad) non-enumerable __reconciliation par milti hai,
+     taaki import ke baad student ko asal ginati dikhai ja sake aur woh
+     ginati khud localStorage me key bankar na ghuse. */
+  function backupCount(v) {
+    if (Array.isArray(v)) return v.length;
+    if (v && typeof v === 'object') return Object.keys(v).length;
+    return null;
+  }
   function mergeBackup(current, imported) {
     current = current || {}; imported = imported || {};
     var out = {};
@@ -878,6 +1142,38 @@
         if (!seen[k]) { seen[k] = 1; res.push(x); }
       });
       return res;
+    }
+    function isObj(v) { return v && typeof v === 'object' && !Array.isArray(v); }
+    /* Galti khata per-prashn: kind dono me se jo bhara ho (taaza wala pehle),
+       lapses zyada wala, streak taaza ghatna wala. Band tabhi jab band
+       hone ke baad koi nayi galti na hui ho — warna khula (backlog sach). */
+    function mergeGaltiEntry(x, y) {
+      if (!x) return y;
+      if (!y) return x;
+      var xDay = [x.lastWrong || '', x.closedDay || '', x.lastCorrectDay || ''].sort().pop();
+      var yDay = [y.lastWrong || '', y.closedDay || '', y.lastCorrectDay || ''].sort().pop();
+      var fresh = yDay > xDay ? y : x, other = fresh === y ? x : y;
+      var lastWrong = [x.lastWrong || '', y.lastWrong || ''].sort().pop();
+      var closedDay = [x.closedDay || '', y.closedDay || ''].sort().pop();
+      var closed = !!(closedDay && closedDay >= lastWrong && (x.closed || y.closed));
+      var merged = {
+        kind: fresh.kind || other.kind || '',
+        streak: closed ? Math.max(x.streak || 0, y.streak || 0) : (fresh.streak || 0),
+        lapses: Math.max(x.lapses || 0, y.lapses || 0),
+        closed: closed,
+        subject: fresh.subject || other.subject || '',
+        lastWrong: lastWrong,
+        lastCorrectDay: [x.lastCorrectDay || '', y.lastCorrectDay || ''].sort().pop()
+      };
+      if (closed) merged.closedDay = closedDay;
+      return merged;
+    }
+    /* Mission/daily/hour: ek hi din ho to tick OR-merge, alag din ho to
+       taaza din (purana din ka mission aaj ka sach nahi hai). */
+    function mergeDayState(a, b, mergeSameDay) {
+      if ((b.date || '') > (a.date || '')) return b;
+      if ((a.date || '') > (b.date || '')) return a;
+      return mergeSameDay(a, b);
     }
     Object.keys(keys).forEach(function (k) {
       var a = current[k], b = imported[k];
@@ -895,18 +1191,31 @@
         out[k] = {};
         Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
           var x = a[id], y = b[id];
-          if (!x) out[k][id] = y;
-          else if (!y) out[k][id] = x;
-          else out[k][id] = (y.stage || 0) > (x.stage || 0) ? y : x;
+          if (!x) { out[k][id] = y; return; }
+          if (!y) { out[k][id] = x; return; }
+          var hi = (y.stage || 0) > (x.stage || 0) ? y
+            : (x.stage || 0) > (y.stage || 0) ? x
+            : ((y.due || '9999') < (x.due || '9999') ? y : x);
+          out[k][id] = { stage: hi.stage || 0, due: hi.due,
+            lapses: Math.max(x.lapses || 0, y.lapses || 0),
+            added: [x.added || '9999', y.added || '9999'].sort()[0] };
+          if (x.via || y.via) out[k][id].via = hi.via || x.via || y.via;
         });
-      } else if (k === 'ssca_seen_v1') {
+      } else if (k === 'ssca_galti_v1') {
         out[k] = {};
         Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
-          out[k][id] = Math.max(a[id] || 0, b[id] || 0);
+          out[k][id] = mergeGaltiEntry(a[id], b[id]);
         });
-      } else if (k === 'ssca_revision_done_v1' || k === 'ssca_last_backup_v1') {
+      } else if (k === 'ssca_seen_v1' || k === 'ssca_done_qids_v1' || k === 'ssca_answered_qids_v1') {
+        /* Syllabus progress: dono device ke kiye prashn union, taaza samay */
+        out[k] = {};
+        Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
+          out[k][id] = Math.max(+a[id] || 0, +b[id] || 0);
+        });
+      } else if (k === 'ssca_revision_done_v1' || k === 'ssca_last_backup_v1' ||
+                 k === 'ssca_install_dismissed_v1') {
         out[k] = Math.max(+a || 0, +b || 0);
-      } else if (k === 'ssca_coach_diagnostic_v1') {
+      } else if (k === 'ssca_coach_diagnostic_v1' || k === 'ssca_last_time_analysis_v1') {
         out[k] = (b.at || 0) > (a.at || 0) ? b : a;
       } else if (k === 'ssca_reports_v1') {
         out[k] = unionArr(a, b, function (x) { return x.qid + '|' + x.at; });
@@ -925,17 +1234,60 @@
           out[k][id] = a[id] && b[id] ? ((b[id].at || b[id]) > (a[id].at || a[id]) ? b[id] : a[id]) : (a[id] || b[id]);
         });
       } else if (k === 'ssca_mission_v1') {
-        out[k] = (b.date || '') > (a.date || '') ? b : a;
+        out[k] = mergeDayState(a, b, function (x, y) {
+          var done = {}, core = {};
+          [x.done || {}, y.done || {}].forEach(function (d) {
+            Object.keys(d).forEach(function (id) { done[id] = !!(done[id] || d[id]); });
+          });
+          [x.core || {}, y.core || {}].forEach(function (c) {
+            Object.keys(c).forEach(function (id) { core[id] = !!(core[id] || c[id]); });
+          });
+          return { date: x.date, done: done, core: core };
+        });
+      } else if (k === 'ssca_daily_mission_v1') {
+        out[k] = mergeDayState(a, b, function (x, y) {
+          var tasks = {};
+          [x.tasks || {}, y.tasks || {}].forEach(function (t) {
+            Object.keys(t).forEach(function (id) { tasks[id] = !!(tasks[id] || t[id]); });
+          });
+          return { date: x.date, tasks: tasks };
+        });
+      } else if (k === 'ssca_hour_plan_v1') {
+        out[k] = mergeDayState(a, b, function (x, y) {
+          return { date: x.date, step: Math.max(x.step || 0, y.step || 0) };
+        });
+      } else if (k === 'ssca_exam_date_v1' || k === 'ssca_offline_packs_v1' ||
+                 k === 'ssca_attempt_inprogress_v1') {
+        /* Per-bharti/per-test map: union, takraav me is device ka sach */
+        out[k] = isObj(a) && isObj(b) ? Object.assign({}, b, a) : a;
+      } else if (Array.isArray(a) && Array.isArray(b)) {
+        out[k] = unionArr(a, b, function (x) { return JSON.stringify(x); });
+      } else if (isObj(a) && isObj(b)) {
+        /* Anjaan map key: imported ke khaali sthan bharo, current jeete */
+        out[k] = Object.assign({}, b, a);
       } else {
-        out[k] = a; // profile/prefs: keep current device settings
+        out[k] = a; // profile/prefs/scalar: is device ki setting
       }
     });
+    var reconciliation = { keys: {} };
+    Object.keys(keys).forEach(function (k) {
+      reconciliation.keys[k] = {
+        before: backupCount(current[k]), imported: backupCount(imported[k]),
+        after: backupCount(out[k])
+      };
+    });
+    reconciliation.attempts = reconciliation.keys.ssca_attempts_v1 || null;
+    reconciliation.galti = reconciliation.keys.ssca_galti_v1 || null;
+    reconciliation.doneQids = reconciliation.keys.ssca_done_qids_v1 || null;
+    reconciliation.wrong = reconciliation.keys.ssca_wrong_v1 || null;
+    reconciliation.revision = reconciliation.keys.ssca_revision_v1 || null;
+    Object.defineProperty(out, '__reconciliation', { value: reconciliation, enumerable: false });
     return out;
   }
 
   /* --- Storage wrappers --- */
   var Coach = {
-    KEYS: KEYS, INTERVALS: INTERVALS, TRACK_SUBJECTS: TRACK_SUBJECTS, PHASES: PHASES,
+    KEYS: KEYS, INTERVALS: INTERVALS, GALTI_LOOP: GALTI_LOOP, TRACK_SUBJECTS: TRACK_SUBJECTS, PHASES: PHASES,
     dateKey: dateKey, addDays: addDays, daysBetween: daysBetween,
     subjectWeights: subjectWeights, subjectStats: subjectStats, priorityList: priorityList,
     highYield: highYield,
@@ -943,12 +1295,15 @@
     adaptiveQuestions: adaptiveQuestions, difficultyMix: difficultyMix, recentAccuracy: recentAccuracy,
     dueList: dueList, applyResultToQueue: applyResultToQueue,
     readiness: readiness, phaseForDay: phaseForDay, planDay: planDay, generateMission: generateMission,
+    missionItemDone: missionItemDone, missionSummary: missionSummary,
+    mergeMissionStates: mergeMissionStates, setMissionDone: setMissionDone, missionToday: missionToday,
+    unifiedGalti: unifiedGalti, galtiState: galtiState,
     negativeAnalysis: negativeAnalysis, bridgeQuestions: bridgeQuestions,
     weakSubtopics: weakSubtopics, subtopicDrillQuestions: subtopicDrillQuestions, isBlankAttempt: isBlankAttempt,
     sprintQuestions: sprintQuestions, errorNotebook: errorNotebook, typingVerdict: typingVerdict,
     DRILLS: DRILLS, drillQuestions: drillQuestions,
     KRUTI_MAP: KRUTI_MAP, krutiApply: krutiApply, krutiConvert: krutiConvert,
-    mergeBackup: mergeBackup,
+    mergeBackup: mergeBackup, backupCount: backupCount,
 
     profile: function () { return read(KEYS.profile, null); },
     saveProfile: function (p) { write(KEYS.profile, p); },

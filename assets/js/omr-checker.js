@@ -1,12 +1,17 @@
 /* OMR Marks Checker — CET (स्नातक स्तर).
-   नियम: 150 प्रश्न, 300 अंक, सही +2, गलत −0.67, खाली −0.67,
+   नियम: 150 प्रश्न, 300 अंक, सही +2, गलत −2/3, खाली −2/3,
    विकल्प E = 0, 15 से ज़्यादा खाली = "OMR check नहीं होगा" चेतावनी।
-   कोई login नहीं, mobile नहीं, data कहीं store नहीं होता —
-   सब कुछ इसी पेज पर, इसी समय गिना जाता है। */
+   कटौती ठीक 2/3 है (0.67 नहीं — 150 खाली = ठीक −100, −100.5 नहीं);
+   दिखाते समय 2 दशमलव तक round होता है।
+   हटाया गया प्रश्न अंक और कुल अंक (denominator) दोनों से बाहर —
+   जैसे 2 हटे तो कुल 296, qualifying सीमा भी उसी का 40%/35%।
+   कोई login नहीं, mobile नहीं; भरे उत्तर सिर्फ़ इसी device के browser
+   (localStorage) में save होते हैं ताकि refresh पर न उड़ें — server पर
+   कुछ नहीं जाता। नाम/रोल save नहीं होता। */
 (function () {
   'use strict';
-  var TOTAL = 150, MAX = 300, PLUS = 2, MINUS = 0.67;
-  var THRESHOLDS = { general: 120, scst: 105 }; /* 40% / 35% */
+  var TOTAL = 150, MAX = 300, PLUS = 2, MINUS = 2 / 3;
+  var THRESHOLDS = { general: 0.40, scst: 0.35 }; /* कुल अंक का हिस्सा */
 
   /* ---- शुद्ध गणना (node test में भी यही चलती है) ---- */
   function compute(answers, keyAnswers, deleted) {
@@ -38,23 +43,26 @@
       r.score += mark;
       r.rows.push({ q: i + 1, ans: a, key: k, kind: kind, mark: mark });
     }
+    /* हटाए गए प्रश्न denominator से बाहर: कुल अंक = (150 − हटे) × 2 */
+    r.maxScore = (TOTAL - r.deleted) * PLUS;
+    r.percent = r.maxScore ? Math.round((r.score / r.maxScore) * 1000) / 10 : 0;
     r.score = Math.round(r.score * 100) / 100;
     r.minus = Math.round(r.minus * 100) / 100;
-    r.percent = Math.round((r.score / MAX) * 1000) / 10;
     /* चेतावनी असली खाली गोलों पर है — हटाया गया प्रश्न भी खाली छूटा हो तो गिनेगा */
     r.physicalBlank = answers.filter(function (a) { return !a; }).length;
     r.blankWarning = r.physicalBlank > 15;
     r.keyValid = keyValid;
     return r;
   }
-  function statusFor(score, category) {
-    var need = THRESHOLDS[category] || THRESHOLDS.general;
-    if (score >= need) return { need: need, state: 'qualified' };
-    if (score >= need - 5) return { need: need, state: 'close' };
-    return { need: need, state: 'not' };
+  function statusFor(score, category, maxScore) {
+    var max = maxScore > 0 ? maxScore : MAX;
+    var need = Math.round(max * (THRESHOLDS[category] || THRESHOLDS.general) * 10) / 10;
+    if (score >= need) return { need: need, maxScore: max, state: 'qualified' };
+    if (score >= need - 5) return { need: need, maxScore: max, state: 'close' };
+    return { need: need, maxScore: max, state: 'not' };
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { compute: compute, statusFor: statusFor, TOTAL: TOTAL };
+    module.exports = { compute: compute, statusFor: statusFor, TOTAL: TOTAL, MINUS: MINUS };
     return;
   }
 
@@ -79,7 +87,8 @@
     banner.innerHTML = '<b>🕊️ Answer key जल्द आएगी — परीक्षा के बाद यहीं check करो।</b>' +
       '<p>अभी RSSB की आधिकारिक key नहीं आई है, इसलिए अंक अभी नहीं गिने जा सकते — ' +
       'और हम अंदाज़ वाली key लगाकर आपको गलत अंक बिल्कुल नहीं दिखाएँगे। ' +
-      'तब तक आप अपने भरे हुए उत्तर नीचे भरकर <b>कॉपी</b> या <b>PDF</b> में सुरक्षित रख लो; ' +
+      'तब तक आप अपने भरे हुए उत्तर नीचे भर दो — वे <b>इसी phone/browser में अपने-आप save</b> ' +
+      'होते रहेंगे (refresh करने पर भी नहीं उड़ेंगे), और <b>कॉपी</b> या <b>PDF</b> में भी रख सकते हो; ' +
       'key आते ही यहीं अपने-आप अंक मिल जाएँगे। घबराने की कोई बात नहीं — ' +
       'परीक्षा दे दी, यही सबसे बड़ी बात है।</p>';
   } else {
@@ -116,10 +125,53 @@
       warn.innerHTML = '⚠️ अभी <b>' + blank + ' प्रश्न खाली</b> हैं। नियम है: 15 से ज़्यादा खाली हों तो ' +
         '<b>OMR check नहीं होगा</b>। अगर सच में इतने खाली छूटे थे तो भी घबराएँ नहीं — ' +
         'आधिकारिक सूचना ही अंतिम है, और नीचे आपका संभावित अनुमान फिर भी दिखेगा। ' +
-        'अगर भरना बाकी है तो बचे प्रश्नों में E भरना खाली छोड़ने से बेहतर है (E = 0, खाली = −0.67)।';
+        'अगर भरना बाकी है तो बचे प्रश्नों में E भरना खाली छोड़ने से बेहतर है (E = 0, खाली = −2/3 ≈ −0.67)।';
     } else warn.hidden = true;
     return { att: att, e: e, blank: blank };
   }
+  /* ---- auto-save: refresh par uttar na udein (sirf isi device par) ----
+     Naam/roll save NAHI hota; uttar + tithi/shift/code/symbol/shreni. */
+  var SAVE_KEY = 'ssca_omr_answers_v1';
+  function answerString() {
+    return answers.map(function (a) { return a || '-'; }).join('');
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        answers: answerString(),
+        date: $('omr-date').value, shift: $('omr-shift').value,
+        code: $('omr-code').value, symbol: $('omr-symbol').value,
+        category: $('omr-category').value, savedAt: Date.now()
+      }));
+    } catch (e) { /* private mode: save na ho to bhi page chalega */ }
+  }
+  function paintAll() {
+    sheet.querySelectorAll('.omr-row').forEach(function (row) {
+      var q = +row.dataset.q;
+      row.querySelectorAll('.omr-bubble').forEach(function (x) {
+        x.classList.toggle('sel', x.dataset.v === answers[q]);
+      });
+      row.classList.toggle('filled', !!answers[q]);
+    });
+  }
+  function restoreState() {
+    var sv = null;
+    try { sv = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) {}
+    if (!sv || typeof sv.answers !== 'string' || sv.answers.length !== TOTAL) return false;
+    if (!/^[A-E-]+$/.test(sv.answers)) return false;
+    for (var i = 0; i < TOTAL; i++) answers[i] = sv.answers[i] === '-' ? '' : sv.answers[i];
+    if (sv.date) $('omr-date').value = sv.date;
+    if (sv.shift) $('omr-shift').value = sv.shift;
+    if (sv.code) $('omr-code').value = sv.code;
+    if (sv.symbol) $('omr-symbol').value = sv.symbol;
+    if (sv.category) $('omr-category').value = sv.category;
+    paintAll();
+    return answers.some(function (a) { return !!a; });
+  }
+  ['omr-date', 'omr-shift', 'omr-code', 'omr-symbol', 'omr-category'].forEach(function (id) {
+    $(id).addEventListener('change', saveState);
+    $(id).addEventListener('input', saveState);
+  });
   sheet.addEventListener('click', function (ev) {
     var btn = ev.target.closest('.omr-bubble'); if (!btn) return;
     var q = +btn.dataset.q, v = btn.dataset.v;
@@ -130,13 +182,16 @@
     });
     row.classList.toggle('filled', !!answers[q]);
     counters();
+    saveState();
   });
+  if (restoreState()) {
+    $('omr-copy-msg').textContent =
+      '✓ पहले भरे उत्तर इसी phone/browser से वापस आ गए हैं — refresh पर भी नहीं उड़ेंगे। ' +
+      'सब मिटाना हो तो नीचे "सब मिटाओ" दबाओ।';
+  }
   counters();
 
-  /* उत्तर कॉपी / वापस भरना (data store नहीं होता, इसलिए यह रास्ता) */
-  function answerString() {
-    return answers.map(function (a) { return a || '-'; }).join('');
-  }
+  /* उत्तर कॉपी / वापस भरना (दूसरे phone पर ले जाने का रास्ता) */
   $('omr-copy').addEventListener('click', function () {
     var s = answerString(), msg = $('omr-copy-msg');
     function done() { msg.textContent = '✓ उत्तर कॉपी हो गए। कहीं सुरक्षित रख लो — key आने पर "उत्तर वापस भरो" में चिपकाते ही शीट भर जाएगी।'; }
@@ -152,22 +207,18 @@
       return;
     }
     for (var i = 0; i < TOTAL; i++) answers[i] = raw[i] === '-' ? '' : raw[i];
-    sheet.querySelectorAll('.omr-row').forEach(function (row) {
-      var q = +row.dataset.q;
-      row.querySelectorAll('.omr-bubble').forEach(function (x) {
-        x.classList.toggle('sel', x.dataset.v === answers[q]);
-      });
-      row.classList.toggle('filled', !!answers[q]);
-    });
+    paintAll();
     counters();
-    msg.textContent = '✓ 150 उत्तर भर गए। अब नीचे "मेरा परिणाम देखो" दबाओ।';
+    saveState();
+    msg.textContent = '✓ 150 उत्तर भर गए और इसी browser में save हो गए। अब नीचे "मेरा परिणाम देखो" दबाओ।';
   });
   $('omr-clear').addEventListener('click', function () {
-    if (!confirm('सारे भरे उत्तर मिटा दें?')) return;
+    if (!confirm('सारे भरे उत्तर मिटा दें? Save हुए उत्तर भी मिट जाएँगे।')) return;
     answers.fill('');
-    sheet.querySelectorAll('.omr-bubble.sel').forEach(function (x) { x.classList.remove('sel'); });
-    sheet.querySelectorAll('.omr-row.filled').forEach(function (x) { x.classList.remove('filled'); });
+    paintAll();
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
     $('omr-report').hidden = true;
+    $('omr-copy-msg').textContent = '';
     counters();
   });
 
@@ -223,7 +274,7 @@
     var found = findKey(m.date, m.shift, m.code, m.symbol);
     var key = found ? found.key : null;
     var r = compute(answers, key ? key.answers : null, key ? key.deleted : null);
-    var st = statusFor(r.score, m.category);
+    var st = statusFor(r.score, m.category, r.maxScore);
     var today = new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
     var head = '<div class="omr-card-head"><div><h2>राजस्थान CET (स्नातक स्तर) — संभावित परिणाम पत्र</h2>' +
@@ -233,7 +284,8 @@
       '<tr><th>नाम</th><td>' + esc(m.name || '—') + '</td><th>रोल नंबर</th><td>' + esc(m.roll || '—') + '</td></tr>' +
       '<tr><th>परीक्षा तिथि</th><td>' + esc(m.dateLabel) + '</td><th>Shift</th><td>' + esc(m.shiftLabel) + '</td></tr>' +
       '<tr><th>पेपर कोड</th><td>' + esc(m.code || '—') + '</td><th>Booklet Symbol</th><td>' + esc(m.symbol || '—') + '</td></tr>' +
-      '<tr><th>श्रेणी</th><td colspan="3">' + esc(m.categoryLabel) + ' — qualifying सीमा ' + st.need + '/300 अंक</td></tr>' +
+      '<tr><th>श्रेणी</th><td colspan="3">' + esc(m.categoryLabel) + ' — qualifying सीमा ' + fmt(st.need) + '/' + r.maxScore + ' अंक' +
+      (r.deleted ? ' (हटाए गए ' + r.deleted + ' प्रश्न कुल अंक से बाहर)' : '') + '</td></tr>' +
       '</tbody></table>';
 
     var calm = '<div class="omr-calm"><b>पहले यह पढ़ो, फिर अंक देखो:</b> ' +
@@ -255,7 +307,7 @@
         '<p class="omr-note">अंक तभी गिनेंगे जब आपकी shift और symbol की आधिकारिक key आ जाएगी। ' +
         'अंदाज़ वाली key से गलत अंक दिखाना आपके साथ धोखा होगा — वह हम नहीं करेंगे।</p>';
     } else {
-      body = '<div class="omr-score"><div class="omr-score-num">' + fmt(r.score) + ' <span>/ 300</span></div>' +
+      body = '<div class="omr-score"><div class="omr-score-num">' + fmt(r.score) + ' <span>/ ' + r.maxScore + '</span></div>' +
         '<div class="omr-score-pct">संभावित अंक • ' + r.percent + '%</div>' +
         '<div class="omr-status ' + st.state + '">' +
         (st.state === 'qualified' ? '✅ संभावित स्थिति: Qualified (सीमा ' + st.need + ' से ऊपर)'
@@ -273,10 +325,10 @@
         stat(r.deleted || 0, 'हटाए गए प्रश्न') +
         stat(fmt(r.score), 'कुल संभावित अंक') + '</div>' +
         (r.blankWarning ? '<p class="omr-warn">⚠️ 15 से ज़्यादा प्रश्न खाली हैं — नियम के अनुसार <b>OMR check नहीं होगा</b>। ऊपर का अनुमान सिर्फ़ जानकारी के लिए है; आधिकारिक सूचना ही अंतिम है।</p>' : '') +
-        '<p class="omr-note">गणना: सही × 2 − (गलत + खाली) × 0.67, विकल्प E = 0। ' +
+        '<p class="omr-note">गणना: सही × 2 − (गलत + खाली) × 2/3 (ठीक, 0.67 का round नहीं), विकल्प E = 0। ' +
         'Key स्रोत: ' + esc(key.source || 'RSSB आधिकारिक key') +
         (key.updated ? ' • Key update: ' + esc(key.updated) : '') +
-        (r.deleted ? ' • हटाए गए प्रश्नों के अंक RSSB के नियम से मिलेंगे, यहाँ 0 गिने हैं — अंक बढ़ सकते हैं।' : '') + '</p>';
+        (r.deleted ? ' • हटाए गए ' + r.deleted + ' प्रश्न यहाँ अंक और कुल अंक (' + r.maxScore + ') दोनों से बाहर हैं; RSSB का आधिकारिक नियम अलग हुआ तो अंक बदल सकते हैं।' : '') + '</p>';
     }
 
     /* प्रश्न-वार समीक्षा */
@@ -297,7 +349,7 @@
 
     var foot = '<p class="omr-foot">यह संभावित (estimated) परिणाम है, आधिकारिक परिणाम नहीं है। ' +
       'अंतिम अंक RSSB की आधिकारिक key और परिणाम से ही तय होंगे। • rajasthanpyq.dpdns.org • ' +
-      'सब कुछ मुफ़्त, कोई login नहीं, आपका data कहीं store नहीं हुआ।</p>';
+      'सब कुछ मुफ़्त, कोई login नहीं; उत्तर सिर्फ़ इसी device के browser में save हैं, server पर कुछ नहीं गया।</p>';
 
     var rep = $('omr-report');
     rep.innerHTML = head + calm + body + review + foot;

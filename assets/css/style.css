@@ -151,7 +151,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 @media(max-width:860px){
   .exam-grid,.two-col{grid-template-columns:1fr}
   .attempt-grid{grid-template-columns:1fr}
-  .palette-card{position:static;order:-1}
+  .palette-card{position:static;order:2}
   .palette{grid-template-columns:repeat(10,1fr)}
   .foot-grid{grid-template-columns:1fr}
   .qtext{font-size:17px}
@@ -438,9 +438,13 @@ img,svg{max-width:100%}
 .pause-bg.strict{background:rgba(8,18,34,.97)}
 body.strict-paused #q-area,body.strict-paused .palette-card{visibility:hidden}
 
-/* Saral mode (UI bheed kam): extra CTA banner chhupao, nav chhota */
-body.simple-mode #sprint-cta, body.simple-mode #drill-cta, body.simple-mode #master-cta { display:none !important; }
-body.simple-mode nav.main a[href*="analysis"], body.simple-mode nav.main a[href*="gk-hub"] { display:none; }
+/* Saral mode (opt-in): mission + resume + bharti + revision bache,
+   baaki bheed (extra panel, banner, stats, OMR promo) chhupe */
+body.simple-mode .mission-extra, body.simple-mode #today-path,
+body.simple-mode #coach-banner, body.simple-mode #daily-hub,
+body.simple-mode .omr-promo, body.simple-mode .hero-stats { display:none !important; }
+body.simple-mode nav.main a[href*="gk-hub"],
+body.simple-mode .menu-nav a[href*="gk-hub"] { display:none; }
 .test-grid .test-card, .cat-grid .cat-card { content-visibility:auto; contain-intrinsic-size:auto 180px; }
 
 /* ===== P0 structure: bottom nav, key badge, aaj-kya-padhun ===== */
@@ -486,7 +490,6 @@ body.test-mode main{padding-top:8px}
 @media(max-width:640px){
  .header-in{gap:8px;padding:10px 0 6px}.logo b{font-size:17px}.logo span span{display:none}
  .pref-bar{margin-left:auto}.pref-btn{padding:6px 8px;font-size:13px}
- #pref-lang,#pref-simple{display:none}
  nav.main{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
  nav.main a{white-space:nowrap;padding:7px 11px}
  .hero-search{min-width:100%}.hero-primary{width:100%}
@@ -556,7 +559,7 @@ nav.main{padding-bottom:8px}
 .one-page li{margin-bottom:3px;font-size:14.5px;line-height:1.45}
 .pyq-filter{display:flex;gap:8px;flex-wrap:wrap}
 .pyq-filter input[type=search]{flex:1;min-width:200px}
-@media(max-width:640px){.pref-bar .pref-btn:nth-child(n+4){display:none}.count-big{font-size:22px}}
+@media(max-width:640px){.count-big{font-size:22px}}
 @media print{.one-page{box-shadow:none;border:none}}
 
 /* Final audit v93: slim header (logo + search + menu), coach band-khand */
@@ -710,7 +713,7 @@ a.syl-row:hover{background:#f6f9fc}
 
 /* ===== A-to-Z audit fix v112 (17-12-2026) ===== */
 /* Mobile: prashn pehle, palette baad me */
-@media(max-width:860px){.palette-card{order:0}}
+@media(max-width:860px){#q-area{order:1}.palette-card{order:2}}
 /* Dark mode contrast: gradient/button hamesha gehra neela, safed text padhne layak */
 [data-theme="dark"] header.site,[data-theme="dark"] .hero,[data-theme="dark"] .score-hero{background:linear-gradient(135deg,#073a66,#0b4f8a 60%,#0a5f5e)}
 [data-theme="dark"] .btn{background:#0b4f8a;color:#fff!important}
@@ -782,3 +785,89 @@ a.syl-row:hover{background:#f6f9fc}
   .g8-tablewrap table.analysis{min-width:520px}
   .g8-sec{padding:16px 14px}
 }
+
+/* ===== P2 touch targets >=44px (2026-12-22 audit param 17) =====
+   Har tap hone wali cheez kam-se-kam 44px unchi (aur gol/chhote button
+   44x44). Ye block file ke ant me hai taaki purane chhote size par jeete;
+   media-query wale chhote size bhi yahin dobara 44 kiye gaye hain. */
+button,summary,select,input[type="text"],input[type="search"],
+input[type="date"],input[type="number"],input[type="tel"]{min-height:44px}
+.btn,.btn.small,.chip,.pref-btn,.why-btn,.g8-chip,.header-search,
+.foot-install,.install-x,.install-main{min-height:44px}
+nav.main a,.bottom-nav a{display:inline-flex;align-items:center;min-height:44px}
+.bottom-nav a{justify-content:center}
+.search,select.sel,.hero-search input{min-height:44px}
+.pal{min-height:44px;min-width:44px}
+/* Palette column itne hi jitne 44px button fit hon — overflow nahi */
+.palette{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+.omr-bubble{width:44px;height:44px}
+.install-close{width:44px;height:44px;min-height:44px}
+.g8-district{min-height:44px;min-width:44px}
+.g8-basic summary,.pattern-wrap summary,.more-sum,.micro-sheet summary,
+.omr-import-wrap summary,details.coach-sec>summary,.pref-menu>summary{
+  min-height:44px;display:flex;align-items:center}
+.master-set,.syl-row,.cat-card,.heat{min-height:44px}
+/* Checkbox wala poora label hi tap target hai — 44px uncha, box bada */
+.mission-check,.omr-toggle,.g8-check{min-height:44px;align-items:center}
+.mission-check input,.omr-toggle input,.g8-check input{
+  width:24px;height:24px;min-height:24px;flex:none;margin-top:0}
+footer.site a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:720px){
+  .pref-btn,.chip,.btn.small{min-height:44px}
+  .pal{min-height:44px}
+  nav.main a{min-height:44px}
+}
+@media(max-width:640px){
+  /* 5 bubble x 44 + qno 30 + gap = ~280px — 320px screen par bhi fit */
+  .omr-bubble{width:44px;height:44px;font-size:15px}
+  .omr-row{gap:5px}
+  .g8-district{min-height:44px;min-width:44px}
+  .pref-btn{min-height:44px}
+}
+
+/* ===== P1 fix (22-12-2026): pehli screen, header, saral/font, player ===== */
+/* Mission+resume sabse upar; hero/stats uske neeche */
+main.home-main{padding:14px 0 2px}
+.resume-card{border:2px solid var(--saffron);margin-bottom:14px}
+.resume-card h2{margin:0 0 6px;font-size:20px}
+.resume-card p{margin:0 0 12px}
+.resume-btn{background:var(--saffron);color:#fff!important}
+#morning-msg .panel,#daily-hub .panel,#today-path .today-path{margin-bottom:14px}
+.part-head{margin-top:18px}
+/* Header mobile: nav patti gayab, link menu me; ek chhoti patti */
+.menu-nav{display:none}
+.pref-btn{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:720px){
+  nav.main{display:none}
+  .header-in{padding:8px 0;flex-wrap:nowrap}
+  .logo-mark{width:38px;height:38px;font-size:14px}
+  .logo b{font-size:16px}
+  .menu-nav{display:grid;gap:2px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+  .menu-nav a{padding:10px 8px;font-weight:700;color:var(--ink);border-radius:8px}
+  .menu-nav a.active{background:#eaf3fb;color:var(--blue-dark)}
+  .pref-menu .pref-bar{min-width:210px;max-height:80vh;overflow-y:auto}
+  .filters{top:60px}
+}
+/* Font scale asal UI par bhi lage (sirf body/qtext par nahi) */
+.btn{font-size:calc(15px*var(--fs))}
+.btn.small{font-size:calc(14px*var(--fs))}
+.chip,nav.main a,.pattern,.meta,.cat-card p{font-size:calc(14.5px*var(--fs))}
+.tcard h3{font-size:calc(17px*var(--fs))}
+.tag{font-size:calc(12.5px*var(--fs))}
+p.sub,.panel p,.today-card p{font-size:calc(15px*var(--fs))}
+.qnum,.legend,.why-row,.time-row,.syl-pct{font-size:calc(14px*var(--fs))}
+.syl-topic{font-size:calc(15.5px*var(--fs))}
+footer.site{font-size:calc(14.5px*var(--fs))}
+/* Test player: ek submit/pause upar, negative wahi dikhe */
+.attempt-head h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attempt-neg{flex:1 1 100%;font-size:13.5px;font-weight:700;color:var(--red,#c0392b)}
+.attempt-head .wrap{padding-top:8px;padding-bottom:8px;row-gap:4px}
+@media(max-width:640px){
+  .attempt-head h1{flex:1 1 100%;font-size:15px}
+  .attempt-head .btn.small{padding:8px 10px}
+}
+/* Intro start/resume sticky: fold ke neeche bhi haath me rahe */
+.intro-start-bar{position:sticky;bottom:10px;z-index:30;background:var(--card);
+  padding:10px;border:1.5px solid var(--line);border-radius:14px;
+  box-shadow:0 -4px 18px rgba(10,25,45,.14)}
+.intro-start-bar .btn{flex:1}

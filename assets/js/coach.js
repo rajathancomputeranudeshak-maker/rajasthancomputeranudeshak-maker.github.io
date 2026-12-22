@@ -116,16 +116,19 @@
     '<div class="ready-parts">' +
     ready.parts.map(function (p) {
       return '<div class="ready-part"><div class="ready-head"><b>' + p.label + '</b><span>' +
-        Math.round(p.score) + '/100 • भार ' + p.weight + '%</span></div>' +
+        Math.round(p.score) + '/100 • भार ' + p.weight + '% = <b>' + p.points + ' अंक</b></span></div>' +
         '<div class="bar"><i style="width:' + Math.min(100, p.score) + '%"></i></div>' +
         '<small>' + window.esc(p.note) + '</small></div>';
     }).join('') +
+    '<p class="sub" style="margin-top:10px"><b>सूत्र:</b> ' + window.esc(ready.formula || '') +
+    ' पाँचों हिस्सों के अंक जोड़ो — वही ऊपर का कुल ' + ready.total + ' है (round करके)।</p>' +
     '<p class="sub" style="margin-top:10px">स्तर: 0–24 शुरुआत • 25–49 तैयारी • 50–74 मज़बूत • 75–100 Selection Zone। सिलेबस का ' +
     ready.attemptedShare + '% हिस्सा शुरू, ' + ready.masteredShare + '% पक्का (70%+ सटीकता)।</p>' +
     '</div></div>';
 
   /* Mission */
-  var mission = Coach.generateMission({ profile: profile || { track: track, hours: 4, startDate: today }, weights: weights, stats: stats, dueCount: due, today: today });
+  var missionToday = Coach.missionToday({ profile: profile || { track: track, hours: 4, startDate: today }, weights: weights, stats: stats, attempts: attempts, dueCount: due, today: today });
+  var mission = missionToday.mission;
   html += '<h2 class="sec">3. आज का मिशन — दिन ' + mission.day + ' (' + mission.phase.name + ')</h2>' +
     '<p class="sub">' + phaseGoal(mission.phase) + '। मिशन आपके कमज़ोर + भारी विषयों और due रिवीजन से बना है।</p>' +
     '<div class="panel"><div id="mission-list"></div></div>';
@@ -138,7 +141,7 @@
     '<div class="btn-row"><button class="btn saffron" id="adapt-25" type="button">25 प्रश्न का टेस्ट</button>' +
     '<button class="btn" id="adapt-50" type="button">50 प्रश्न का टेस्ट</button></div></div>' +
     '<div class="panel"><h3>स्पेस्ड रिवीजन (गलती नोटबुक 2.0)</h3>' +
-    '<p>Galti Backlog नियम: हर गलती <b>48 घंटे के अंदर</b> दोहराएँ, फिर 3 दिन और 7 दिन पर। 7-दिन वाला repeat सही = प्रश्न पक्का (band)। गलत पर फिर से शुरू।</p>' +
+    '<p>Galti loop नियम: हर गलती <b>कल (48 घंटे के अंदर)</b> दोहराएँ, फिर गलती के <b>3रे और 7वें दिन</b>। 7वें दिन वाला repeat सही = प्रश्न पक्का (graduate)। बीच में गलत = loop फिर से शुरू।</p>' +
     '<p><b>' + due + ' प्रश्न</b> आज due हैं • कुल कतार में ' + Object.keys(Coach.revisionQueue()).length +
     ' • पक्के हुए (graduate) ' + Coach.revisionDone() + '</p>' +
     '<div class="btn-row"><button class="btn saffron" id="rev-btn" type="button"' + (due ? '' : ' disabled') +
@@ -166,7 +169,7 @@
       hy.subjects.slice(0, 6).map(function (e) {
         var pyqSet = (window.TESTS || []).filter(function (t) { return t.id.indexOf('pyq-topic-' + e.subject) === 0; })[0];
         return '<li><b>' + window.esc(window.subjectLabel(e.subject)) + '</b> — ' + e.trackTotal + ' PYQ' +
-          (stats[e.subject] && stats[e.subject].total >= 5
+          (stats[e.subject] && (stats[e.subject].attempted != null ? stats[e.subject].attempted : stats[e.subject].total) >= 5
             ? ', आपकी सटीकता ' + Math.round(stats[e.subject].scorePct * 100) + '%'
             : ', अभी शुरू नहीं हुआ') +
           ' <a href="tests.html?subject=' + e.subject + '">टॉपिक टेस्ट</a>' +
@@ -201,7 +204,7 @@
     '<div class="heat-grid">' +
     Object.keys(weights).sort(function (a, b) { return weights[b] - weights[a]; }).map(function (s) {
       var d = stats[s];
-      var pct = d && d.total >= 5 ? Math.round(d.scorePct * 100) : null;
+      var pct = d && (d.attempted != null ? d.attempted : d.total) >= 5 ? Math.round(d.scorePct * 100) : null;
       var cls = pct === null ? 'heat-none' : pct < 40 ? 'heat-weak' : pct < 70 ? 'heat-mid' : 'heat-strong';
       return '<a class="heat ' + cls + '" href="tests.html?subject=' + s + '"><b>' + window.esc(window.subjectLabel(s)) + '</b>' +
         '<span>' + (s === 'panchayat' && track === 'vdo' ? 'भार ' + Math.round(weights[s] * 100) + '% (syllabus floor — PYQ में अर्थ/राजनीति में गिना जाता है)' : s === 'law' && track === 'police' ? 'भार ' + Math.round(weights[s] * 100) + '% (syllabus floor)' : 'PYQ भार ' + Math.round(weights[s] * 100) + '%') +
@@ -313,27 +316,11 @@
       }).join('') + '</div>';
   }
 
-  /* ---------- Mission rendering + auto-complete ---------- */
-  var mState = Coach.missionState();
-  if (mState.date !== today) mState = { date: today, done: {} };
-  function attemptedToday(pred) {
-    return attempts.some(function (a) { return Coach.dateKey(a.at) === today && pred(a); });
-  }
-  function missionDone(item) {
-    if (mState.done[item.id]) return true;
-    if (item.kind === 'adaptive') return attemptedToday(function (a) { return a.testId === 'coach-adaptive'; });
-    if (item.kind === 'revision') return attemptedToday(function (a) { return a.testId === 'coach-revision' || a.testId === 'wrong-retry'; });
-    if (item.kind === 'typing') return Coach.typingHistory().some(function (t) { return Coach.dateKey(t.at) === today; });
-    if (item.kind === 'mock') return attemptedToday(function (a) {
-      var t = (window.TESTS || []).filter(function (x) { return x.id === a.testId; })[0];
-      return t && t.type === 'mock';
-    });
-    if (item.kind === 'study') return attemptedToday(function (a) {
-      return a.bySubject && a.bySubject[item.subject] && a.bySubject[item.subject].total >= 10;
-    });
-    return false;
-  }
+  /* ---------- Mission rendering + auto-complete ----------
+     Ek canonical mission: wahi items/ginati home hub aur din-summary me.
+     Tick ssca_mission_v1 me, purane daily/hour kadam mirror hote hain. */
   function missionAction(item) {
+    if (item.kind === 'roz20') return '<a class="btn small ghost" href="#roz20-btn">20 तथ्य खोलो</a>';
     if (item.kind === 'study') {
       var note = window.NOTES && window.NOTES[item.subject];
       return (note ? '<a class="btn small ghost note-jump" href="#notes" data-note="' + item.subject + '">नोट्स</a> ' : '') +
@@ -346,10 +333,10 @@
     return '';
   }
   function renderMission() {
-    var doneCount = 0;
-    var rows = mission.items.map(function (item) {
-      var done = missionDone(item);
-      if (done) doneCount++;
+    var cur = Coach.missionToday({ profile: profile || { track: track, hours: 4, startDate: today },
+      weights: weights, stats: stats, attempts: attempts, dueCount: due, today: today });
+    var rows = cur.items.map(function (item) {
+      var done = Coach.missionItemDone(item, cur.ctx);
       var title = item.kind === 'study'
         ? item.title + ': ' + window.subjectLabel(item.subject)
         : item.title;
@@ -359,12 +346,11 @@
         '<span class="mission-act">' + missionAction(item) + '</span></div>';
     }).join('');
     document.getElementById('mission-list').innerHTML =
-      '<p><b>आज का मिशन: ' + doneCount + '/' + mission.items.length + ' पूर्ण</b></p>' + rows +
-      '<p class="sub" style="margin-top:10px">' + (mission.items.some(function (x) { return x.kind === 'typing'; }) ? 'टेस्ट/टाइपिंग पूरे होते ही मिशन अपने आप टिक हो जाता है; पढ़ाई ब्लॉक खुद टिक करें।' : 'टेस्ट पूरे होते ही मिशन अपने आप टिक हो जाता है; पढ़ाई ब्लॉक खुद टिक करें।') + '</p>';
+      '<p><b>आज का मिशन: ' + cur.done + '/' + cur.total + ' पूर्ण</b></p>' + rows +
+      '<p class="sub" style="margin-top:10px">' + (cur.items.some(function (x) { return x.kind === 'typing'; }) ? 'टेस्ट/टाइपिंग पूरे होते ही मिशन अपने आप टिक हो जाता है; पढ़ाई ब्लॉक खुद टिक करें।' : 'टेस्ट पूरे होते ही मिशन अपने आप टिक हो जाता है; पढ़ाई ब्लॉक खुद टिक करें।') + '</p>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-mid]'), function (cb) {
       cb.addEventListener('change', function () {
-        mState.done[cb.getAttribute('data-mid')] = cb.checked;
-        Coach.saveMissionState(mState);
+        Coach.setMissionDone(cb.getAttribute('data-mid'), cb.checked, today);
         renderMission();
       });
     });

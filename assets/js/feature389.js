@@ -78,27 +78,40 @@
     return whyPromise;
   }
 
-  /* ---------- Feature 8: samay ka hisaab ---------- */
+  /* ---------- Feature 8: samay ka hisaab ----------
+     Reconcile niyam: kul samay (timeTaken) = prashnon par laga samay
+     (qTimes ka jod) + prashnon se bahar ka samay (doosri tab / strict
+     break — timer chalta raha par koi prashn khula nahi tha). Bahar wala
+     samay chhupaya nahi jata; alag row me dikhta hai taaki vishay-bar ka
+     jod kul samay se mel khaye. Non-strict Pause timer rok deta hai, isliye
+     woh kul samay me hai hi nahi. */
   function timeAnalysis(test, questions, answers, qTimes, timeTaken, totalSec) {
-    var bySubject = {}, list = [];
+    var bySubject = {}, list = [], qSum = 0;
     questions.forEach(function (q, i) {
       var sec = Math.max(0, Math.round((qTimes && qTimes[i]) || 0));
+      qSum += sec;
       var d = bySubject[q.subject] || (bySubject[q.subject] = { sec: 0, total: 0, wrong: 0 });
       d.sec += sec; d.total++;
       var verdict = answers[i] === -1 ? 'छोड़ा' : (answers[i] === q.answer ? 'सही' : 'गलत');
       if (verdict === 'गलत') d.wrong++;
       list.push({ n: i + 1, sec: sec, subject: q.subject, verdict: verdict });
     });
+    var taken = Math.max(0, Math.round(timeTaken || 0));
+    /* Rounding se qSum kul se 1-2 sec upar ja sakta hai — tab bahar=0 */
+    var otherSec = Math.max(0, taken - qSum);
     var subjects = Object.keys(bySubject).map(function (s) {
       return { subject: s, sec: bySubject[s].sec, total: bySubject[s].total, wrong: bySubject[s].wrong };
     }).sort(function (a, b) { return b.sec - a.sec; });
     var top = list.filter(function (x) { return x.sec > 0; })
       .sort(function (a, b) { return b.sec - a.sec; }).slice(0, 5);
     var advice = 'समय संतुलित रहा — ऐसे ही पहले आसान प्रश्न करके आगे बढ़ो।';
-    if (subjects.length && timeTaken > 0) {
+    if (otherSec >= 60 && taken > 0 && otherSec / taken >= 0.15) {
+      advice = 'कुल समय का ' + fmtDur(otherSec) + ' प्रश्नों से बाहर गया (दूसरी tab / strict break) — ' +
+        'असली परीक्षा में यह समय वापस नहीं मिलता, break छोटा रखो।';
+    } else if (subjects.length && qSum > 0) {
       var topSub = subjects[0];
-      var share = topSub.sec / Math.max(1, timeTaken);
-      var avg = timeTaken / Math.max(1, questions.length);
+      var share = topSub.sec / Math.max(1, qSum);
+      var avg = qSum / Math.max(1, questions.length);
       var topAvg = topSub.sec / Math.max(1, topSub.total);
       if (share >= 0.4 && subjects.length > 1) {
         advice = window.subjectLabel(topSub.subject) + ' में सबसे ज़्यादा समय गया (' + fmtDur(topSub.sec) +
@@ -111,52 +124,76 @@
     }
     return {
       testId: test.id, title: test.title, at: Date.now(),
-      timeTaken: timeTaken, totalSec: totalSec, subjects: subjects, top: top, advice: advice
+      timeTaken: taken, totalSec: totalSec, qTimeSum: qSum, otherSec: otherSec,
+      subjects: subjects, top: top, advice: advice
     };
   }
   function timeCardHtml(a) {
     if (!a) return '';
-    var subRows = (a.subjects || []).filter(function (s) { return s.sec > 0; }).slice(0, 6).map(function (s) {
-      var pct = a.timeTaken ? Math.min(100, Math.round(s.sec / a.timeTaken * 100)) : 0;
-      return '<div class="time-row"><span>' + esc(window.subjectLabel(s.subject)) + ' (' + s.total + ' प्रश्न)</span>' +
-        '<span class="bar time-bar"><i style="width:' + pct + '%"></i></span><b>' + fmtDur(s.sec) + '</b></div>';
+    /* Purane save hue analysis me otherSec nahi hai — subjects se gin lo */
+    var qSum = a.qTimeSum != null ? a.qTimeSum
+      : (a.subjects || []).reduce(function (x, s) { return x + (s.sec || 0); }, 0);
+    var otherSec = a.otherSec != null ? a.otherSec : Math.max(0, (a.timeTaken || 0) - qSum);
+    function row(label, sec) {
+      var pct = a.timeTaken ? Math.min(100, Math.round(sec / a.timeTaken * 100)) : 0;
+      return '<div class="time-row"><span>' + label + '</span>' +
+        '<span class="bar time-bar"><i style="width:' + pct + '%"></i></span><b>' +
+        fmtDur(sec) + ' (' + pct + '%)</b></div>';
+    }
+    var shown = (a.subjects || []).filter(function (s) { return s.sec > 0; });
+    var subRows = shown.slice(0, 6).map(function (s) {
+      return row(esc(window.subjectLabel(s.subject)) + ' (' + s.total + ' प्रश्न)', s.sec);
     }).join('');
+    var restSec = shown.slice(6).reduce(function (x, s) { return x + s.sec; }, 0);
+    if (restSec > 0) subRows += row('बाकी विषय', restSec);
+    if (otherSec > 0) subRows += row('प्रश्नों से बाहर (दूसरी tab / strict break)', otherSec);
     var topRows = (a.top || []).map(function (x) {
       return '<li>प्रश्न ' + x.n + ' — ' + fmtDur(x.sec) + ', ' + esc(x.verdict) +
         ' <span class="sub">(' + esc(window.subjectLabel(x.subject)) + ')</span></li>';
     }).join('');
     return '<div class="panel time-card"><h3>⏱ समय का हिसाब</h3>' +
-      '<p><b>' + fmtDur(a.timeTaken) + '</b> लगे, कुल समय <b>' + fmtDur(a.totalSec) + '</b> था।' +
-      ' Pause और दूसरी tab का समय इसमें नहीं गिना गया है।</p>' +
-      (subRows ? '<h4>विषय-वार समय — सबसे ज़्यादा समय कहाँ गया</h4>' + subRows : '') +
+      '<p><b>' + fmtDur(a.timeTaken) + '</b> लगे, कुल समय <b>' + fmtDur(a.totalSec) + '</b> था। ' +
+      'प्रश्नों पर <b>' + fmtDur(qSum) + '</b> लगे' +
+      (otherSec > 0
+        ? ', और <b>' + fmtDur(otherSec) + '</b> प्रश्नों से बाहर गया (दूसरी tab / strict break — timer चलता रहा)। ' +
+          'दोनों जोड़कर ही कुल समय बनता है।'
+        : ' — सारा समय प्रश्नों पर ही लगा।') +
+      ' बिना strict वाला Pause timer रोक देता है, इसलिए वह इस हिसाब में नहीं है।</p>' +
+      (subRows ? '<h4>विषय-वार समय — सबसे ज़्यादा समय कहाँ गया (कुल समय का %)</h4>' + subRows : '') +
       (topRows ? '<h4>समय चोर — सबसे ज़्यादा समय वाले प्रश्न</h4><ol class="time-top">' + topRows + '</ol>' : '') +
       '<p class="time-advice">💡 ' + esc(a.advice) + '</p></div>';
   }
   function saveTimeAnalysis(a) { write('ssca_last_time_analysis_v1', a); }
   function lastTimeAnalysis() { return read('ssca_last_time_analysis_v1', null); }
 
-  /* ---------- Feature 9: syllabus kitna hua ---------- */
-  function doneQids() {
-    var done = read('ssca_done_qids_v1', {});
-    if (!done || typeof done !== 'object' || Array.isArray(done)) done = {};
-    var seen = window.seenIds ? window.seenIds() : {};
-    Object.keys(seen).forEach(function (id) { if (!done[id]) done[id] = seen[id]; });
-    return done;
+  /* ---------- Feature 9: syllabus kitna hua ----------
+     Imaandar niyam (P1): sirf JAWAB diye prashn gine jaate hain —
+     blank / E / sirf dekha hua nahi. Naya khata ssca_answered_qids_v1;
+     purana ssca_done_qids_v1 chhua nahi gaya (student data delete nahi),
+     par usme blank/E bhi bhare the isliye % usse nahi banta.
+     Denominator = syllabus ke vishay (har vishay barabar bhaar),
+     bank ka aakaar (8,000+) nahi. */
+  function answeredQids() {
+    var done = read('ssca_answered_qids_v1', {});
+    return (done && typeof done === 'object' && !Array.isArray(done)) ? done : {};
   }
-  function markDone(questions) {
-    var done = read('ssca_done_qids_v1', {});
-    if (!done || typeof done !== 'object' || Array.isArray(done)) done = {};
+  function markDone(questions, answers) {
+    var done = answeredQids();
     var now = Date.now();
-    (questions || []).forEach(function (q) { if (q && q.id) done[q.id] = now; });
-    write('ssca_done_qids_v1', done);
+    (questions || []).forEach(function (q, i) {
+      if (q && q.id && answers && answers[i] >= 0) done[q.id] = now;
+    });
+    write('ssca_answered_qids_v1', done);
   }
   function syllabusData(exam) {
     var v = window.VACANCIES && window.VACANCIES[exam];
     if (!v) return null;
-    var done = doneQids();
+    var done = answeredQids();
     var attempts = window.Store ? window.Store.attempts() : [];
     var attemptedTests = {};
-    attempts.forEach(function (a) { attemptedTests[a.testId] = true; });
+    attempts.forEach(function (a) {
+      if (((a.correct || 0) + (a.wrong || 0)) > 0) attemptedTests[a.testId] = true;
+    });
     var seenSubject = {}, topics = [];
     v.sections.forEach(function (sec) {
       (sec.subjects || []).forEach(function (s) {
@@ -179,11 +216,18 @@
         });
       });
     });
-    var totalQ = topics.reduce(function (a, t) { return a + t.totalQ; }, 0);
-    var doneQ = topics.reduce(function (a, t) { return a + t.doneQ; }, 0);
+    var withPractice = topics.filter(function (t) { return t.tests && t.totalQ; });
+    var covered = withPractice.filter(function (t) { return t.doneQ > 0; }).length;
+    var answeredTotal = topics.reduce(function (a, t) { return a + t.doneQ; }, 0);
+    var pct = withPractice.length
+      ? Math.round(withPractice.reduce(function (a, t) {
+          return a + (t.totalQ ? t.doneQ / t.totalQ * 100 : 0);
+        }, 0) / withPractice.length * 100) / 100
+      : 0;
     return {
-      exam: exam, label: v.label, topics: topics, totalQ: totalQ, doneQ: doneQ,
-      pct: totalQ ? Math.min(100, Math.round(doneQ / totalQ * 1000) / 10) : 0
+      exam: exam, label: v.label, topics: topics,
+      totalTopics: topics.length, practiceTopics: withPractice.length,
+      coveredTopics: covered, answeredTotal: answeredTotal, pct: pct
     };
   }
   function syllabusHtml(exam, compact) {
@@ -192,11 +236,11 @@
     var rows = d.topics.map(function (t) {
       var right, bar;
       if (!t.tests || !t.totalQ) {
-        right = '<span class="sub">अभी शुरू नहीं — यह विषय मॉक/PYQ में आता है</span>';
+        right = '<span class="sub">टॉपिक टेस्ट अभी नहीं — यह विषय मॉक/PYQ में आता है</span>';
         bar = '<span class="bar syl-bar"><i style="width:0%"></i></span>';
       } else {
-        right = '<b>' + t.pct + '%</b> <span class="sub">(' + t.doneQ + '/' + t.totalQ + ' प्रश्न, ' +
-          t.doneTests + '/' + t.tests + ' टेस्ट)</span>';
+        right = '<b>' + t.pct + '%</b> <span class="sub">(' + t.doneQ + '/' + t.totalQ +
+          ' प्रश्नों के उत्तर दिए, ' + t.doneTests + '/' + t.tests + ' टेस्ट)</span>';
         bar = '<span class="bar syl-bar"><i style="width:' + t.pct + '%"></i></span>';
       }
       var inner = '<span class="syl-name"><b>' + esc(window.subjectLabel(t.subject)) + '</b>' +
@@ -207,8 +251,11 @@
         : '<div class="syl-row">' + inner + '</div>';
     }).join('');
     return '<section class="panel syl-panel"><h3>📚 सिलेबस कितना हुआ — ' + esc(d.label) + '</h3>' +
-      '<p class="syl-overall"><b>' + d.pct + '%</b> हो गया <span class="sub">(' + d.doneQ + '/' + d.totalQ +
-      ' टॉपिक-टेस्ट प्रश्न किए — असली किए हुए प्रश्नों से गिना है, अंदाज़ नहीं)</span></p>' +
+      '<p class="syl-overall"><b>' + d.pct + '%</b> <span class="sub">सिलेबस के ' +
+      d.practiceTopics + ' विषयों का औसत (कुल ' + d.totalTopics + ' विषय; ' +
+      d.coveredTopics + ' में उत्तर दिए, कुल ' + d.answeredTotal +
+      ' प्रश्नों के उत्तर) — हर विषय का बराबर भार है, बैंक के आकार से % नहीं बनता। ' +
+      'सिर्फ़ उत्तर दिए प्रश्न गिने हैं: blank, E या सिर्फ़ देखा हुआ नहीं।</span></p>' +
       '<div class="bar syl-main-bar"><i style="width:' + d.pct + '%"></i></div>' +
       '<p class="sub">जिस विषय का % कम है, उस पर दबाओ — सीधे उसका टॉपिक टेस्ट खुलेगा।</p>' +
       '<div class="syl-list">' + rows + '</div></section>';

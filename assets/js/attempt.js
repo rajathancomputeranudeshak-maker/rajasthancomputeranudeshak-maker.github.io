@@ -53,7 +53,12 @@
     if (attemptLive && !finished && !paused && !document.hidden) { qTimeIdx = cur; qTimeStart = Date.now(); }
   }
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) flushQTime(); else startQTime();
+    if (document.hidden) {
+      flushQTime();
+      /* Tab band/kill ho jaye to bhi qTimes+elapsed ka snapshot taaza rahe;
+         bahar bita samay Feature-8 me "prashnon se bahar" row me aayega */
+      if (attemptLive && !finished) saveAttempt();
+    } else startQTime();
   });
   var totalSec = test.minutes * 60, remain = totalSec, finished = false;
   var LETTERS = ['A', 'B', 'C', 'D'];
@@ -292,9 +297,15 @@
   }
 
   function negText() {
-    return test.negative > 0
-      ? 'प्रत्येक गलत उत्तर पर ' + (Math.round(test.negative * 100) / 100) + ' अंक कटेंगे'
+    var base = test.negative > 0
+      ? 'प्रत्येक गलत उत्तर पर −' + (Math.round(test.negative * 100) / 100) + ' अंक'
       : 'गलत उत्तर पर अंक नहीं कटेंगे';
+    var omr = introOmr === null ? omrDefault() : introOmr;
+    if (omr && !(isIA2023 && introIa === 'plain')) {
+      var perQ = test.perQ || (test.marks / Math.max(1, questions.length));
+      base += ' • E पर कटौती नहीं, बिल्कुल खाली पर −' + r2(perQ / 3) + ' अंक';
+    }
+    return base;
   }
 
   function microSheetHtml() {
@@ -375,11 +386,11 @@
         ? '<div class="note resume-note"><b>अधूरा attempt मिला:</b> ' + savedDone + '/' + questions.length +
           ' उत्तर दिए' + (savedE ? ', ' + savedE + ' पर E चिह्नित' : '') + ', ' + window.fmtTime(savedRemain) +
           ' समय बचा है' + (saved.paused ? ' (Pause किया हुआ था)' : '') + '।</div>' +
-          '<div class="btn-row"><button class="btn saffron" id="resume-btn" type="button">Resume karein (' +
-          savedDone + ' answered, ' + window.fmtTime(savedRemain) + ' time bacha)</button>' +
-          '<button class="btn ghost" id="fresh-btn" type="button">Naya shuru karein</button>' +
+          '<div class="btn-row intro-start-bar"><button class="btn saffron" id="resume-btn" type="button">Resume करें (' +
+          savedDone + ' उत्तर दिए, ' + window.fmtTime(savedRemain) + ' समय बचा)</button>' +
+          '<button class="btn ghost" id="fresh-btn" type="button">नया शुरू करें</button>' +
           '<a class="btn ghost" href="tests.html">वापस टेस्ट सूची</a></div>'
-        : '<div class="btn-row"><button class="btn saffron" id="start-btn" type="button">टेस्ट शुरू करें</button>' +
+        : '<div class="btn-row intro-start-bar"><button class="btn saffron" id="start-btn" type="button">टेस्ट शुरू करें</button>' +
           '<a class="btn ghost" href="tests.html">वापस टेस्ट सूची</a></div>') +
       (past.length ? '<h3 style="margin-top:24px">पिछले प्रयास</h3><table class="analysis"><tr><th>तारीख़</th><th>स्कोर</th><th>सटीकता</th></tr>' +
         past.slice().reverse().map(function (a) {
@@ -461,6 +472,8 @@
     segmentStart = (paused && !strictMode) ? null : Date.now();
     document.getElementById('attempt-head').hidden = false;
     document.getElementById('attempt-title').textContent = test.title;
+    var negEl = document.getElementById('attempt-neg');
+    if (negEl) negEl.textContent = 'नेगेटिव मार्किंग: ' + negText();
     app.innerHTML =
       '<div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div>' +
       '<div class="attempt-grid"><div id="q-area"></div>' +
@@ -473,22 +486,17 @@
       '<span><i></i>अभी देखा नहीं</span></div>' +
       '<p id="pal-summary" style="font-size:14px;color:var(--muted)"></p>' +
       (roundMode ? '<div class="round-bar" id="round-bar"></div>' : '') +
-      '<button class="btn ghost" id="pause-side" type="button" style="width:100%;margin-bottom:8px">Pause करें</button>' +
-      '<button class="btn saffron" id="submit-side" type="button" style="width:100%">टेस्ट जमा करें</button></aside></div>' +
+      '<p class="sub" style="margin:8px 0 0">Pause और जमा ऊपर की पट्टी से होगा — एक ही जगह।</p></aside></div>' +
       '<div class="sticky-bar" id="sticky-bar">' +
       '<button class="btn ghost small" id="sticky-prev" type="button">← पिछला</button>' +
       '<span class="sticky-info" id="sticky-info"></span>' +
-      '<button class="btn small" id="sticky-next" type="button">अगला →</button>' +
-      '<button class="btn saffron small" id="sticky-submit" type="button">जमा करें</button></div>';
+      '<button class="btn small" id="sticky-next" type="button">अगला →</button></div>';
     document.body.classList.add('attempt-live');
     document.getElementById('sticky-prev').addEventListener('click', function () { goTo(cur - 1); });
     document.getElementById('sticky-next').addEventListener('click', function () {
-      if (cur < questions.length - 1) goTo(cur + 1); else askSubmit();
+      if (cur < questions.length - 1) goTo(cur + 1);
     });
-    document.getElementById('sticky-submit').addEventListener('click', askSubmit);
-    document.getElementById('submit-side').addEventListener('click', askSubmit);
     renderRoundBar();
-    document.getElementById('pause-side').addEventListener('click', pauseAttempt);
     bindLangBtn(function () { start2(); });
     renderQ(); renderPalette(); tick(); startQTime();
     clearInterval(timerInt); clearInterval(autosaveInt);
@@ -513,9 +521,7 @@
       ? 'प्रश्न छिपा दिए गए हैं, लेकिन timer चल रहा है — असली परीक्षा में break का समय भी गिना जाता है। तैयार हों तो Resume करें।'
       : 'Timer रुका हुआ है और आपका attempt save हो गया है। तैयार हों तो Resume करें — समय वहीं से आगे बढ़ेगा जहाँ रुका था।';
     var pt = document.getElementById('pause-top');
-    if (pt) pt.textContent = paused ? 'Resume' : (strictMode ? 'Break (timer चलेगा)' : 'Pause');
-    var ps = document.getElementById('pause-side');
-    if (ps) ps.textContent = strictMode ? 'Break लें (timer चलेगा, प्रश्न छिपेंगे)' : 'Pause करें';
+    if (pt) pt.textContent = paused ? 'Resume करें' : (strictMode ? 'Break (timer चलेगा)' : 'Pause करें');
   }
   function pauseAttempt() {
     if (!attemptLive || finished || paused) return;
@@ -583,7 +589,7 @@
       '<span style="flex:1"></span>' +
       (cur < questions.length - 1
         ? '<button class="btn small" id="next-btn" type="button">अगला →</button>'
-        : '<button class="btn saffron small" id="finish-btn" type="button">टेस्ट जमा करें</button>') +
+        : '<span class="sub" style="align-self:center">आख़िरी प्रश्न — जमा ऊपर की पट्टी से करें ↑</span>') +
       '</div></div>';
 
     Array.prototype.forEach.call(document.querySelectorAll('.opt'), function (b) {
@@ -598,8 +604,6 @@
     if (prev) prev.addEventListener('click', function () { goTo(cur - 1); });
     var next = document.getElementById('next-btn');
     if (next) next.addEventListener('click', function () { goTo(cur + 1); });
-    var fin = document.getElementById('finish-btn');
-    if (fin) fin.addEventListener('click', askSubmit);
     document.getElementById('clear-btn').addEventListener('click', function () {
       answers[cur] = -1; eMarked[cur] = false; renderQ(); renderPalette(); saveAttempt();
     });
@@ -610,7 +614,7 @@
     var sp = document.getElementById('sticky-prev'), sn = document.getElementById('sticky-next'),
         si = document.getElementById('sticky-info');
     if (sp) sp.disabled = cur === 0;
-    if (sn) sn.textContent = cur < questions.length - 1 ? 'अगला →' : 'जमा करें';
+    if (sn) { sn.textContent = cur < questions.length - 1 ? 'अगला →' : 'आख़िरी प्रश्न'; sn.disabled = cur >= questions.length - 1; }
     if (si) si.textContent = (cur + 1) + ' / ' + questions.length;
   }
 
@@ -728,9 +732,9 @@
     var correct = 0, wrong = 0, skipped = 0, wrongIds = [], rightIds = [], skippedIds = [];
     var bySubject = {};
     questions.forEach(function (q, i) {
-      var s = bySubject[q.subject] || (bySubject[q.subject] = { total: 0, correct: 0, wrong: 0, skipped: 0 });
+      var s = bySubject[q.subject] || (bySubject[q.subject] = { total: 0, correct: 0, wrong: 0, skipped: 0, e: 0 });
       s.total++;
-      if (answers[i] === -1) { skipped++; s.skipped++; skippedIds.push(q.id); }
+      if (answers[i] === -1) { skipped++; s.skipped++; if (omrMode && eMarked[i]) s.e++; skippedIds.push(q.id); }
       else if (answers[i] === q.answer) { correct++; s.correct++; rightIds.push(q.id); }
       else { wrong++; s.wrong++; wrongIds.push(q.id); }
     });
@@ -757,7 +761,7 @@
         strictMode: strictMode, iaMode: isIA2023 ? iaMode : null
       });
     }
-    if (timeA && window.F389) { window.F389.saveTimeAnalysis(timeA); window.F389.markDone(questions); }
+    if (timeA && window.F389) { window.F389.saveTimeAnalysis(timeA); window.F389.markDone(questions, answers); }
     if (window.AppF) window.AppF.recordFinish(test, percent);
     if (window.Coach) {
       window.Coach.recordResult(test, questions, answers, eMarked);

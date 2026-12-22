@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v142'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v143'; /* cache version — sw.js aur offline pack isi se milte hain */
 
   /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
      baat source-tag me nahi (Vishal, 17-12-2026). Asal source data bank me
@@ -58,7 +58,7 @@
     web:        { label: 'Internet, Web & IoT', group: 'computer' },
     itdev:      { label: 'IT Developments & Mental Ability', group: 'computer' },
     pedagogy:   { label: 'शिक्षाशास्त्र (Pedagogy)', group: 'pedagogy' },
-    current:    { label: 'करेंट अफेयर्स (मई–दिसंबर 2026)', group: 'gk' },
+    current:    { label: 'करेंट अफेयर्स (ताज़ा महीने)', group: 'gk' },
     'rajasthan-gk': { label: 'राजस्थान GK (Rajasthan GK)', group: 'gk' },
     'india-gk': { label: 'भारत GK (India GK)', group: 'gk' }
   };
@@ -66,7 +66,7 @@
   /* --- Assemble full bank (chunks may be lazy-loaded; see loadBank) --- */
   function buildBank() {
     /* Sirf asal PYQ + Current Affairs. AI practice prashn hata diye gaye
-       (2026-12-16, Vishal ka aadesh) — bank = 17,367 PYQ + 300 CA. */
+       (2026-12-16, Vishal ka aadesh) — bank = asal PYQ + CA (ginati SITE_COUNTS se). */
     var bank = [];
     (window.QUESTIONS_CURRENT || []).forEach(function (q) { bank.push(q); });
     (window.QUESTIONS_POLICE_PYQ || []).forEach(function (q) { bank.push(q); });
@@ -161,12 +161,59 @@
     return window.bankLoaded() ? window.BANK.length
       : (window.BANK_INDEX ? window.BANK_INDEX.total : window.BANK.length);
   };
+  /* Ginati ka EK source: SITE_COUNTS (auto-generated) + asal test data se
+     gin kar. Haath se likhi stale ginati (purana CA/GK pool) kahin nahi. */
+  window.hubUniqueQ = function (hub) {
+    var seen = {}, n = 0;
+    (window.GK_HUB_TESTS || []).forEach(function (t) {
+      if (t.hub !== hub) return;
+      (t.qids || []).forEach(function (id) { if (!seen[id]) { seen[id] = 1; n++; } });
+    });
+    return n;
+  };
+  window.caCounts = function () {
+    var tests = window.TESTS || [];
+    var months = tests.filter(function (t) { return /^ca-\d{4}-\d\d$/.test(t.id); })
+      .sort(function (a, b) { return a.id.localeCompare(b.id); });
+    var mixed = tests.filter(function (t) { return /^ca-mixed-/.test(t.id); });
+    var pyqTopic = tests.filter(function (t) {
+      return t.subject === 'current' && t.id.indexOf('ca-') !== 0;
+    });
+    var uniq = {};
+    months.forEach(function (t) { (t.qids || []).forEach(function (id) { uniq[id] = 1; }); });
+    var total = (window.SITE_COUNTS && window.SITE_COUNTS.caTotal) || Object.keys(uniq).length;
+    var MN = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+    function mLabel(id) { var p = id.split('-'); return MN[(+p[2]) - 1] + ' ' + p[1]; }
+    var latest = months.length ? months[months.length - 1] : null;
+    var now = new Date();
+    var latestRunning = !!latest && latest.id ===
+      'ca-' + now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+    return {
+      total: total, months: months.length, mixed: mixed.length,
+      caTests: months.length + mixed.length,
+      pyqTopic: pyqTopic.length,
+      pyqTopicQ: pyqTopic.reduce(function (a, t) { return a + (t.qids || []).length; }, 0),
+      range: months.length ? (mLabel(months[0].id) + '–' + mLabel(latest.id)) : '',
+      latestLabel: latest ? mLabel(latest.id) : '',
+      latestQ: latest ? (latest.qids || []).length : 0,
+      latestRunning: latestRunning
+    };
+  };
+  window.caNote = function () {
+    var c = window.caCounts();
+    return 'करेंट अफेयर्स: ' + c.caTests + ' CA टेस्ट / ' + c.total + ' प्रश्न (' +
+      c.months + ' महीना-वार + ' + c.mixed + ' Mixed Mock) + ' + c.pyqTopic +
+      ' PYQ करेंट-अफेयर्स टॉपिक टेस्ट (' + c.pyqTopicQ + ' प्रश्न) = सूची में कुल ' +
+      (c.caTests + c.pyqTopic) + ' • ' + c.range +
+      (c.latestRunning ? ' (' + c.latestLabel + ' अभी चल रहा है, ' + c.latestQ + ' प्रश्न)' : '') +
+      ' • हर सोमवार update, पुराना महीना हटता है';
+  };
   window.subjectCount = function (s) {
-    /* Rajasthan GK card = GK Special hub pool (tag-based, alag subject nahi);
-       CA card = 300 month-wise CA prashn (472 me PYQ current bhi hai). */
-    if (s === 'rajasthan-gk') return (window.GK_HUB && window.GK_HUB.rajasthan && window.GK_HUB.rajasthan.pool) || 7719;
-    if (s === 'india-gk') return (window.GK_HUB && window.GK_HUB.india && window.GK_HUB.india.pool) || 532;
-    if (s === 'current') return 300;
+    /* GK hub card = hub mock me asal alag prashn (data se gina, pool label nahi);
+       CA card = SITE_COUNTS.caTotal. */
+    if (s === 'rajasthan-gk') return window.hubUniqueQ('rajasthan');
+    if (s === 'india-gk') return window.hubUniqueQ('india');
+    if (s === 'current') return window.caCounts().total;
     if (window.bankLoaded()) return window.BANK.filter(function (q) { return q.subject === s; }).length;
     return (window.BANK_INDEX && window.BANK_INDEX.bySubject[s]) || 0;
   };
@@ -188,8 +235,7 @@
   };
   /* English version mile to {q, options}, warna null (imaandar label ke liye).
      PYQ ka stored text pehle se English hai (asli paper bilingual tha);
-     data/questions-en.js mein sirf 2 Hindi PYQ + 300 CA ke anuvaad hain
-     (AI practice hataye gaye; kul 302 entry). */
+     data/questions-en.js mein Hindi PYQ + CA ke anuvaad hain. */
   /* Stored text pehle se shudh English hai (Devanagari 0, Roman-Hindi shabd nahi)
      to wahi English hai — alag anuvaad file me dohraane ki zaroorat nahi.
      Isse English-stored asal PYQ English mode me aa jaate hain. */
@@ -212,7 +258,7 @@
   window.hasEnglish = function (q) {
     if (!q) return false;
     if (window.QUESTIONS_EN && window.QUESTIONS_EN[q.id]) return true;
-    if (q.id && q.id.indexOf('ca-') === 0) return true; /* 300 CA ke anuvaad file me hain */
+    if (q.id && q.id.indexOf('ca-') === 0) return true; /* CA ke anuvaad file me hain */
     if (q.lang === 'hi') return false;
     return storedEnglish(q);
   };
@@ -328,7 +374,7 @@
     'ssca_mission_v1', 'ssca_typing_v1', 'ssca_revision_done_v1', 'ssca_last_backup_v1',
     'ssca_master_v1', 'ssca_reports_v1', 'ssca_flash_v1', 'ssca_roz20_v1', 'ssca_target_pct_v1',
     'ssca_attempt_inprogress_v1', 'ssca_exam_date_v1', 'ssca_offline_packs_v1', 'ssca_typing_last_passage_v1',
-    'ssca_done_qids_v1', 'ssca_last_time_analysis_v1', 'ssca_my_exam_v1',
+    'ssca_done_qids_v1', 'ssca_answered_qids_v1', 'ssca_last_time_analysis_v1', 'ssca_my_exam_v1',
     'ssca_daily_mission_v1', 'ssca_hour_plan_v1', 'ssca_install_dismissed_v1', 'ssca_galti_v1'];
   window.Backup = {
     keys: BACKUP_KEYS,
@@ -464,7 +510,7 @@
   prefs.font = [0.92, 1, 1.14].indexOf(prefs.font) !== -1 ? prefs.font : 1;
   prefs.lang = prefs.lang === 'en' ? 'en' : 'hi';
   prefs.qlang = prefs.qlang === 'en' ? 'en' : 'hi';
-  prefs.simple = prefs.simple !== false; /* naye vidyarthi ke liye saral mode default */
+  prefs.simple = prefs.simple === true; /* saral mode opt-in: chalu ho to asal me panel chhupe */
   window.Prefs = {
     get: function () { return prefs; },
     set: function (patch) {
@@ -489,7 +535,12 @@
     syllabus: ['सिलेबस', 'Syllabus'], progress: ['मेरी प्रगति', 'My Progress'],
     tagline: ['टेस्ट सीरीज़ — पाँच भर्तियाँ, पूरा सिलेबस', 'Test Series — five recruitments, full syllabus'],
     notebook: ['गलती रजिस्टर', 'Error Notebook'],
-    loading: ['लोड हो रहा है…', 'Loading…']
+    loading: ['लोड हो रहा है…', 'Loading…'],
+    today: ['आज की पढ़ाई', 'Today'], revision: ['Revision', 'Revision'],
+    notes: ['80/20 नोट्स', '80/20 Notes'], gkhub: ['GK Hub', 'GK Hub'],
+    ca: ['करेंट अफेयर्स', 'Current Affairs'], omr: ['OMR Checker', 'OMR Checker'],
+    mypadhai: ['मेरी पढ़ाई', 'My Study'], search: ['🔍 खोजो', '🔍 Search'],
+    menu: ['☰ मेनू', '☰ Menu'], myexam: ['मेरी भर्ती', 'My Exam'], todayShort: ['आज', 'Today']
   };
   window.t = function (key) {
     var e = I18N[key]; if (!e) return key;
@@ -557,24 +608,35 @@
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
       '<a class="logo" href="./"><span class="logo-mark">PYQ</span><span><b>Rajasthan PYQ</b><span>पाँच भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
-      '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">🔍 खोजो</a>' +
-      '<details class="pref-menu"><summary class="pref-btn" title="Display settings">☰ मेनू</summary>' +
+      '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">' + window.t('search') + '</a>' +
+      '<details class="pref-menu"><summary class="pref-btn" title="Display settings">' + window.t('menu') + '</summary>' +
       '<div class="pref-bar" role="group" aria-label="Display settings">' +
+      '<nav class="menu-nav" aria-label="मुख्य नेविगेशन (मेनू)">' +
+      navLink('index.html', window.t('today')) +
+      navLink('tests.html', window.t('tests')) +
+      navLink('pyq.html', window.t('pyq')) +
+      navLink('notes.html', window.t('notes')) +
+      navLink('gk-hub.html', window.t('gkhub')) +
+      navLink('current-affairs.html', window.t('ca')) +
+      navLink('omr-checker.html', window.t('omr')) +
+      navLink('coach.html', window.t('coach')) +
+      navLink('meri-padhai.html', window.t('mypadhai')) +
+      '</nav>' +
       '<button type="button" class="pref-btn" id="pref-theme" title="Dark / Light mode">' + (prefs.theme === 'dark' ? '☀ Light' : '🌙 Dark') + '</button>' +
       '<button type="button" class="pref-btn" id="pref-font-down" title="Font छोटा">A−</button>' +
       '<button type="button" class="pref-btn" id="pref-font-up" title="Font बड़ा">A+</button>' +
       '<button type="button" class="pref-btn" id="pref-lang" title="UI language (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी' : 'English UI') + '</button>' +
       '<button type="button" class="pref-btn" id="pref-simple" title="Saral mode: kam bheed, sirf zaroori cheezein">' + (prefs.simple ? 'सभी फीचर' : 'सरल मोड') + '</button>' +
       '</div></details></div><nav class="main" aria-label="मुख्य नेविगेशन">' +
-      navLink('index.html', 'आज की पढ़ाई') +
-      navLink('index.html#part-revision', 'Revision') +
+      navLink('index.html', window.t('today')) +
+      navLink('index.html#part-revision', window.t('revision')) +
       navLink('tests.html', window.t('tests')) +
       navLink('pyq.html', window.t('pyq')) +
-      navLink('notes.html', '80/20 नोट्स') + navLink('gk-hub.html', 'GK Hub') +
-      navLink('current-affairs.html', 'करेंट अफेयर्स') +
-      navLink('omr-checker.html', 'OMR Checker') +
+      navLink('notes.html', window.t('notes')) + navLink('gk-hub.html', window.t('gkhub')) +
+      navLink('current-affairs.html', window.t('ca')) +
+      navLink('omr-checker.html', window.t('omr')) +
       navLink('coach.html', window.t('coach')) +
-      navLink('meri-padhai.html', 'मेरी पढ़ाई') +
+      navLink('meri-padhai.html', window.t('mypadhai')) +
       '</nav></div>';
     document.getElementById('pref-theme').addEventListener('click', function () {
       window.Prefs.set({ theme: prefs.theme === 'dark' ? 'light' : 'dark' }); location.reload();
@@ -636,11 +698,11 @@
     var bn = document.createElement('nav');
     bn.className = 'bottom-nav'; bn.setAttribute('aria-label', 'मुख्य नेविगेशन (मोबाइल)');
     bn.innerHTML =
-      navLink('index.html', '🏠<span>आज</span>') +
-      navLink(myExamHref(), '📝<span>मेरी भर्ती</span>') +
+      navLink('index.html', '🏠<span>' + window.t('todayShort') + '</span>') +
+      navLink(myExamHref(), '📝<span>' + window.t('myexam') + '</span>') +
       navLink('revision.html', '📄<span>Revision</span>') +
       navLink('current-affairs.html', '📰<span>CA</span>') +
-      navLink('coach.html', '🎯<span>कोच</span>');
+      navLink('coach.html', '🎯<span>' + (prefs.lang === 'en' ? 'Coach' : 'कोच') + '</span>');
     document.body.appendChild(bn);
     document.body.classList.add('has-bottom-nav');
   }

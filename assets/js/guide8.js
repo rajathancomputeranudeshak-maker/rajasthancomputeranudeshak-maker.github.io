@@ -74,8 +74,24 @@
     return true;
   }
   function galtiSummary() {
+    /* Ek backlog ginati: wrong + revision queue (E samet) + kism-khata
+       ka union (Coach.unifiedGalti). Kism-band alag, loop-graduate alag —
+       khula prashn kisi bhi khate me ho, ginati me ek hi baar aayega. */
     var g = galtiAll(), out = { open: 0, closed: 0, unmarked: 0, byKind: {}, openIds: [] };
     Object.keys(KINDS).forEach(function (k) { out.byKind[k] = 0; });
+    if (root.Coach && root.Coach.unifiedGalti) {
+      var uni = root.Coach.unifiedGalti({
+        wrongIds: root.Store && root.Store.wrongIds ? root.Store.wrongIds() : read('ssca_wrong_v1', []),
+        skippedIds: root.Store && root.Store.skippedIds ? root.Store.skippedIds() : read('ssca_skipped_v1', []),
+        queue: root.Coach.revisionQueue ? root.Coach.revisionQueue() : read('ssca_revision_v1', {}),
+        galti: g
+      });
+      out.open = uni.open; out.openIds = uni.openIds;
+      out.closed = uni.closed; out.unmarked = uni.unmarked;
+      out.due = uni.due; out.eOnly = uni.eOnly;
+      Object.keys(out.byKind).forEach(function (k) { out.byKind[k] = uni.byKind[k] || 0; });
+      return out;
+    }
     Object.keys(g).forEach(function (id) {
       var it = g[id]; if (!it) return;
       if (it.closed) { out.closed++; return; }
@@ -93,7 +109,7 @@
         esc(KINDS[k].label.split(' — ')[0]) + '</button>';
     }).join('');
     return '<div class="g8-galti"><span>Ye galti kis kism ki thi?</span><div class="g8-chips">' + chips + '</div>' +
-      '<small>Do alag din lagatar sahi hote hi ye khata band ho jayega' +
+      '<small>Do alag din lagatar sahi hote hi kism-khata band ho jayega (revision loop 7ve din sahi par pura hoga)' +
       (g.streak ? ' — abhi ' + g.streak + '/2 sahi ho chuke hain' : '') + '.</small></div>';
   }
   function bindGalti(rootEl) {
@@ -148,7 +164,11 @@
     var isWrongOrE = userAns !== q.answer;
     var pts = notesPointsFor(q);
     var method = METHOD[q.subject] || 'Vidhi: sahi jawab ka tathya ek line me likhkar yaad karo, phir dekho baaki vikalp kis tathya se kat-te hain.';
-    var inner = '<div class="expl"><b>व्याख्या:</b> ' + esc(q.explanation || '') + '</div>' +
+    /* English mode me English vyakhya mile to wahi (data/questions-en.js
+       ka expl, Hindi vyakhya ka anuvaad); warna Hindi vyakhya hi dikhegi,
+       jhootha English daava nahi. */
+    var enExpl = (root.Prefs && root.Prefs.get().qlang === 'en' && root.QUESTIONS_EN && root.QUESTIONS_EN[q.id] && root.QUESTIONS_EN[q.id].expl) || '';
+    var inner = '<div class="expl"><b>' + (enExpl ? 'Explanation:' : 'व्याख्या:') + '</b> ' + esc(enExpl || q.explanation || '') + '</div>' +
       '<p class="g8-basic-meta"><b>Vishay:</b> ' + esc(subjectLabel(q.subject)) +
       (q.subtopic ? ' • <b>Upvishay:</b> ' + esc(q.subtopic) : '') + '</p>' +
       (pts.length ? '<ul class="g8-points">' + pts.map(function (x) {
@@ -483,7 +503,7 @@
           (galti.unmarked ? '<tr><td>Kism nahi chuni</td><td>' + galti.unmarked + '</td><td>Result ke hal me har galti ki kism chuno.</td></tr>' : '') +
           '</table></div>' +
           (galti.open ? '<p><button type="button" class="btn" id="g8-galti-retry">Khuli galtiyaan phir se karo (' + Math.min(galti.open, 50) + ')</button></p>' : '')
-        : '<p>Abhi koi galti darj nahi. Test do — galat ya E wala prashn apne aap yahan aayega, aur do alag din lagatar sahi hote hi band ho jayega.</p>') +
+        : '<p>Abhi koi galti darj nahi. Test do — galat ya E wala prashn apne aap yahan aayega. Do alag din lagatar sahi = kism-khata band; revision loop kal, 3re aur 7ve din chalega.</p>') +
       '</section>' +
 
       '<section class="panel g8-sec" id="g8-kamzori"><h3>🎯 Kamzori ki 4 pehchan</h3>' +

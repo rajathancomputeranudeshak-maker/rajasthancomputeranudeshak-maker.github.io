@@ -47,21 +47,35 @@ var days={}; attempts.forEach(function(a){if(a.at)days[dayKey(a.at)]=1;});
 var streak=0,d=new Date(); if(!days[dayKey()])d.setDate(d.getDate()-1);
 while(days[dayKey(d)]){streak++;d.setDate(d.getDate()-1);}
 var today=dayKey(), doneToday=attempts.filter(function(a){return dayKey(a.at)===today;}).length;
-var wrong=window.Store?window.Store.wrongIds().length:0;
-var mission=read('ssca_daily_mission_v1',{});
-if(mission.date!==today){mission={date:today,tasks:{roz20:false,test:false,notebook:false}};write('ssca_daily_mission_v1',mission);}
-if(doneToday>0&&!mission.tasks.test){mission.tasks.test=true;write('ssca_daily_mission_v1',mission);}
-var tasks=[['roz20','रोज़ 20 तथ्य (5 मिनट)','coach.html#roz20-btn'],['test','एक टेस्ट (टॉपिक या पेपर)',myExam?'vacancy.html?exam='+myExam:'tests.html'],['notebook','गलती रजिस्टर: '+wrong+' प्रश्न दोहराओ','progress.html#notebook']];
-var doneCount=tasks.filter(function(t){return mission.tasks[t[0]];}).length;
+var galti=window.Coach&&window.Coach.galtiState?window.Coach.galtiState():{open:0,due:0};
+var wrong=galti.open;
+/* Ek canonical mission (coach wala hi): home par alag /3 ginati nahi.
+   Purane daily/hour kadam Coach.mergeMissionStates se mirror hote hain. */
+var mt=window.Coach&&window.Coach.missionToday?window.Coach.missionToday({track:myExam||undefined,attempts:attempts}):null;
+var missionItems=mt?mt.items:[];
+var doneCount=mt?mt.done:0, missionTotal=mt?mt.total:0;
+function missionLink(item){
+ if(item.kind==='roz20')return 'coach.html#roz20-btn';
+ if(item.kind==='study')return 'tests.html?subject='+item.subject;
+ if(item.kind==='revision')return 'progress.html#notebook';
+ if(item.kind==='typing')return 'coach.html#typing';
+ if(item.kind==='mock')return 'tests.html?type=mock';
+ return 'coach.html';
+}
+var tasks=missionItems.map(function(item){
+ var label=item.kind==='study'?item.title+': '+window.subjectLabel(item.subject):item.title;
+ if(item.kind==='revision')label+=' ('+galti.open+' गलती खुले, '+galti.due+' आज due)';
+ return [item.id,label+' — '+item.detail,missionLink(item),window.Coach.missionItemDone(item,mt.ctx)];
+});
 /* Score graph: last 10 attempts percent, inline SVG */
 var last=attempts.slice(-10);
 var graph=last.length?'<svg viewBox="0 0 300 80" class="score-graph" role="img" aria-label="स्कोर ग्राफ">'+last.map(function(a,i){var x=15+i*(270/Math.max(1,last.length-1||1)),y=70-(Math.max(0,Math.min(100,a.percent||0))/100)*60;return '<circle cx="'+x+'" cy="'+y+'" r="4"><title>'+(a.percent||0)+'%</title></circle>';}).join('')+'<polyline fill="none" points="'+last.map(function(a,i){var x=15+i*(270/Math.max(1,last.length-1||1)),y=70-(Math.max(0,Math.min(100,a.percent||0))/100)*60;return x+','+y;}).join(' ')+'"/></svg><p class="sub">आख़िरी '+last.length+' टेस्ट का स्कोर %</p>'
 :'<p class="sub">पहला टेस्ट देते ही यहाँ स्कोर ग्राफ बनेगा।</p>';
 var encourage=attempts.length===0?'पहला कदम आज ही उठाओ — एक छोटा टेस्ट ही शुरुआत है।':streak>=3?'लगातार '+streak+' दिन! यही रफ़्तार Selection तक ले जाती है।':doneToday>0?'आज पढ़ाई हो चुकी है — मिशन पूरा करके दिन पक्का करो।':'कल की पढ़ाई को आज आगे बढ़ाओ, streak मत टूटने दो।';
-hub.innerHTML='<section class="panel daily-hub"><h2>🔥 '+streak+' दिन की streak • आज का मिशन '+doneCount+'/3</h2><p class="encourage">'+encourage+'</p>'
-+(doneCount<3?'<p class="sub">आज का मिशन बाकी है — 3 छोटे काम, एक बैठक में पूरे।</p>':'<p class="sub">आज का मिशन पूरा! कल फिर मिलते हैं।</p>')
-+'<ul class="mission-list">'+tasks.map(function(t){return '<li><label><input type="checkbox" data-task="'+t[0]+'"'+(mission.tasks[t[0]]?' checked':'')+'> '+t[1]+'</label> <a href="'+t[2]+'">खोलो →</a></li>';}).join('')+'</ul>'
+hub.innerHTML='<section class="panel daily-hub"><h2>🔥 '+streak+' दिन की streak • आज का मिशन '+doneCount+'/'+missionTotal+'</h2><p class="encourage">'+encourage+'</p>'
++(doneCount<missionTotal?'<p class="sub">आज का मिशन बाकी है — कोच वाला ही मिशन, यहाँ भी वही गिनती।</p>':'<p class="sub">आज का मिशन पूरा! कल फिर मिलते हैं।</p>')
++'<ul class="mission-list">'+tasks.map(function(t){return '<li><label><input type="checkbox" data-task="'+t[0]+'"'+(t[3]?' checked':'')+'> '+t[1]+'</label> <a href="'+t[2]+'">खोलो →</a></li>';}).join('')+'</ul>'
 +graph
 +'<p class="sub">रैंक/percentile: सर्वर और लॉगिन नहीं है, इसलिए असली रैंक नहीं दिखाई जा सकती — झूठी रैंक नहीं बनाई गई। अपनी प्रगति ऊपर ग्राफ में देखो।</p></section>';
-hub.querySelectorAll('[data-task]').forEach(function(c){c.onchange=function(){mission.tasks[c.dataset.task]=c.checked;write('ssca_daily_mission_v1',mission);location.reload();};});
+hub.querySelectorAll('[data-task]').forEach(function(c){c.onchange=function(){if(window.Coach&&window.Coach.setMissionDone)window.Coach.setMissionDone(c.dataset.task,c.checked);location.reload();};});
 })();

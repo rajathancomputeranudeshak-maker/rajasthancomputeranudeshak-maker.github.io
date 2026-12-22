@@ -179,20 +179,20 @@
     attempts.forEach(function (a) { days[window.Coach.dateKey(a.at)] = 1; });
     var streak = 0, dk = today;
     while (days[dk]) { streak++; dk = window.Coach.addDays(dk, -1); }
+    /* Ek mission ginati: denominator aaj ke kul items, done-map ki lambai
+       nahi (P0 bug: 2/5 ki jagah 0/5). Coach page wahi summary dikhata hai. */
     var missionDone = 0, missionTotal = 0;
     try {
-      var ms = window.Coach.missionState();
-      if (ms && ms.date === today && ms.done) {
-        missionTotal = Object.keys(ms.done).length;
-        missionDone = Object.keys(ms.done).filter(function (k) { return ms.done[k]; }).length;
-      }
+      var mt = window.Coach.missionToday({ track: track, weights: weights, stats: stats,
+        attempts: attempts, dueCount: due, today: today });
+      missionDone = mt.done; missionTotal = mt.total;
     } catch (e) {}
 
     /* Score Blueprint rows */
     var targetPct = read('ssca_target_pct_v1', 70);
     var bpRows = Object.keys(weights).sort(function (a, b) { return weights[b] - weights[a]; }).map(function (s) {
       var w = weights[s], d = stats[s];
-      var acc = d && d.total >= 5 ? d.scorePct : null;
+      var acc = d && (d.attempted != null ? d.attempted : d.total) >= 5 ? d.scorePct : null;
       var now = acc === null ? 0 : w * maxMarks * acc;
       var tgt = w * maxMarks * (targetPct / 100);
       return { s: s, w: w, acc: acc, now: now, tgt: tgt, gap: Math.max(0, tgt - now) };
@@ -256,7 +256,7 @@
       '<button class="btn saffron" type="button" id="roz20-btn">आज के 20 तथ्य खोलें</button>' +
       '<div id="roz20-list" style="margin-top:12px"></div></div>' +
       '<div class="panel"><h3>🃏 Flashcards — याद है / भूल गया</h3>' +
-      '<p>गलत + revision-due + Master Pack प्रश्नों के cards। "भूल गया" वाला प्रश्न revision कतार में जाएगा (48 घंटे में फिर आएगा)।</p>' +
+      '<p>गलत + revision-due + Master Pack प्रश्नों के cards। "भूल गया" वाला प्रश्न revision कतार में जाएगा — कल (48 घंटे के अंदर), फिर गलती के 3रे और 7वें दिन फिर आएगा।</p>' +
       '<button class="btn saffron" type="button" id="flash-btn">Flashcards शुरू करें (20 cards)</button>' +
       '<div id="flash-area" style="margin-top:12px"></div></div></div>';
 
@@ -274,7 +274,7 @@
       window.fmtTime(tTime) + '। Streak: <b>' + streak + ' दिन</b>।' +
       (missionTotal ? ' मिशन: ' + missionDone + '/' + missionTotal + ' पूरे।' : '') + '</p>' +
       '<p><b>कल का plan:</b> ' +
-      (due ? due + ' revision प्रश्न (48-घंटे नियम) पहले, फिर ' : '') +
+      (due ? due + ' revision प्रश्न (गलती loop: कल, फिर 3रे और 7वें दिन) पहले, फिर ' : '') +
       prio.slice(0, 2).map(function (p) { return esc(window.subjectLabel(p.subject)); }).join(' + ') +
       ' का टॉपिक टेस्ट, Master Pack का अगला सेट, Trap Drill।</p>' +
       '<p class="sub">गलत प्रश्न report: <b>' + reps.length + '</b> सेव हैं। ' +
@@ -383,7 +383,7 @@
   function startFlashcards(ctx) {
     var area = document.getElementById('flash-area');
     var dueIds = window.Coach.dueIds ? window.Coach.dueIds(50) : [];
-    var wrong = window.Store.wrongIds();
+    var wrong = window.Coach && window.Coach.galtiState ? window.Coach.galtiState().openIds : window.Store.wrongIds();
     var mpIds = window.MASTER_PACK ? Object.keys(window.MASTER_PACK.scores) : [];
     var poolIds = [], seenId = {};
     dueIds.concat(wrong).forEach(function (id) { if (!seenId[id]) { seenId[id] = 1; poolIds.push(id); } });
@@ -396,7 +396,7 @@
     function show() {
       if (idx >= deck.length) {
         area.innerHTML = '<p><b>Flashcards पूरे!</b> याद था: ' + known + ' • भूल गए: ' + forgot +
-          (forgot ? ' — भूले हुए प्रश्न revision कतार में हैं, 48 घंटे में फिर आएँगे।' : '') + '</p>';
+          (forgot ? ' — भूले हुए प्रश्न revision कतार में हैं — कल (48 घंटे के अंदर), फिर 3रे और 7वें दिन फिर आएँगे।' : '') + '</p>';
         return;
       }
       var q = deck[idx];
