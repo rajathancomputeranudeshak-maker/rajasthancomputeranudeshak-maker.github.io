@@ -51,6 +51,17 @@
     sortSel.value = state.sort;
     sortSel.addEventListener('change', function () { state.sort = sortSel.value; state.page = 1; render(); });
   }
+  /* "Sabse zyada naye prashn pehle" asal qids maangta hai — page meta se
+     khulta hai, ye sort chune tabhi poora tests.js lazy-load hoga. */
+  function ensureUnseenData() {
+    if (state.sort !== 'unseen-first' || window.TESTS_FULL || !window.loadTestsFull) return;
+    var line = document.getElementById('count-line');
+    if (line) line.textContent = 'नए प्रश्नों का हिसाब लोड हो रहा है…';
+    window.loadTestsFull().then(function () { if (state.sort === 'unseen-first') render(); })
+      .catch(function () {
+        if (line) line.textContent = 'नए प्रश्नों का हिसाब लोड नहीं हुआ — internet check करके sort दोबारा चुनो।';
+      });
+  }
 
   var searchEl = document.getElementById('f-search'); if (state.q) searchEl.value = params.get('q');
   searchEl.addEventListener('input', function (e) {
@@ -66,6 +77,7 @@
   }
 
   function render() {
+    ensureUnseenData();
     rebuildSubjects();
     var done = attemptedIds();
     var base = (window.TESTS || []).concat(window.GK_HUB_TESTS || []).filter(function (t) {
@@ -92,6 +104,8 @@
         }
         if (state.sort === 'unseen-first' && window.testUniqueUnseen) {
           var ua = window.testUniqueUnseen(a.t).unseen, ub = window.testUniqueUnseen(b.t).unseen;
+          if (ua == null) ua = window.testQCount ? window.testQCount(a.t) : 0;
+          if (ub == null) ub = window.testQCount ? window.testQCount(b.t) : 0;
           return ub !== ua ? ub - ua : a.i - b.i;
         }
         var da = done[a.t.id] ? 1 : 0, db = done[b.t.id] ? 1 : 0;

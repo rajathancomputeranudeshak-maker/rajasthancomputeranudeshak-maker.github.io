@@ -58,7 +58,7 @@ var dates=read('ssca_exam_date_v1',{});
 var examDate=exam?(dates[exam]||''):'';
 var daysLeft=null;
 if(examDate){daysLeft=Math.ceil((new Date(examDate+'T00:00:00')-new Date(dayKey()+'T00:00:00'))/86400000);}
-var examPyqQ=0; if(exam)tests.forEach(function(t){if(t.type==='pyq'&&t.exam===exam)examPyqQ+=t.qids.length;});
+var examPyqQ=0; if(exam)tests.forEach(function(t){if(t.type==='pyq'&&t.exam===exam)examPyqQ+=(window.testQCount?window.testQCount(t):(t.qids||[]).length);});
 var dailyQ=daysLeft&&daysLeft>0?Math.max(20,Math.min(150,Math.ceil(examPyqQ/daysLeft))):null;
 var countdown='<h3>⏳ Exam Countdown</h3>'+
  (examDate&&daysLeft!=null&&daysLeft>=0

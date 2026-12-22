@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v143'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v144'; /* cache version — sw.js aur offline pack isi se milte hain */
 
   /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
      baat source-tag me nahi (Vishal, 17-12-2026). Asal source data bank me
@@ -161,6 +161,49 @@
     return window.bankLoaded() ? window.BANK.length
       : (window.BANK_INDEX ? window.BANK_INDEX.total : window.BANK.length);
   };
+  /* --- Tests metadata / full lazy-load (2026-12-22 tech) ---
+     List/count wale page data/tests-meta.js (184 KB, qids/note nahi,
+     qcount+unique sahit) load karte hain; data/tests.js (942 KB) sirf
+     coach/test page par pehle se, baaki jagah loadTestsFull() se tabhi
+     jab asal qids chahiye (syllabus %, unseen-sort, offline pack).
+     Full load par qids/note unhi meta objects me merge hote hain, taaki
+     pehle se pakde hue reference (home/tests list) bhi sahi rahein.
+     Student data isse kabhi chhua/delete nahi hota. */
+  window.testQCount = function (t) {
+    if (!t) return 0;
+    if (t.qids) return t.qids.length;
+    return t.qcount || 0;
+  };
+  window.TESTS_FULL = !!(window.TESTS && window.TESTS.length && window.TESTS[0].qids);
+  var testsFullPromise = null;
+  window.loadTestsFull = function () {
+    if (window.TESTS_FULL) return Promise.resolve(window.TESTS);
+    if (testsFullPromise) return testsFullPromise;
+    var meta = window.TESTS || null;
+    testsFullPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = ROOT + 'data/tests.js?' + window.SITE_VER;
+      s.onload = function () {
+        var full = window.TESTS || [];
+        if (meta && meta.length) {
+          var byId = {};
+          meta.forEach(function (t) { byId[t.id] = t; });
+          full.forEach(function (f) {
+            var m = byId[f.id];
+            if (m) { m.qids = f.qids; m.note = f.note; m.qcount = f.qids.length; }
+            else meta.push(f); /* meta stale ho to naya test gayab nahi hoga */
+          });
+          window.TESTS = meta;
+        }
+        window.TESTS_FULL = true;
+        window.TESTS_META_ONLY = false;
+        resolve(window.TESTS);
+      };
+      s.onerror = function () { testsFullPromise = null; reject(new Error('tests data load failed')); };
+      document.head.appendChild(s);
+    });
+    return testsFullPromise;
+  };
   /* Ginati ka EK source: SITE_COUNTS (auto-generated) + asal test data se
      gin kar. Haath se likhi stale ginati (purana CA/GK pool) kahin nahi. */
   window.hubUniqueQ = function (hub) {
@@ -181,7 +224,12 @@
     });
     var uniq = {};
     months.forEach(function (t) { (t.qids || []).forEach(function (id) { uniq[id] = 1; }); });
-    var total = (window.SITE_COUNTS && window.SITE_COUNTS.caTotal) || Object.keys(uniq).length;
+    /* Meta page par qids nahi: SITE_COUNTS asal ginati hai; woh bhi na ho
+       to month qcount ka jod (mahine aapas me dohraate nahi — data se
+       jaancha: 309 slot = 309 unique). */
+    var total = (window.SITE_COUNTS && window.SITE_COUNTS.caTotal) ||
+      Object.keys(uniq).length ||
+      months.reduce(function (a, t) { return a + window.testQCount(t); }, 0);
     var MN = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
     function mLabel(id) { var p = id.split('-'); return MN[(+p[2]) - 1] + ' ' + p[1]; }
     var latest = months.length ? months[months.length - 1] : null;
@@ -192,10 +240,10 @@
       total: total, months: months.length, mixed: mixed.length,
       caTests: months.length + mixed.length,
       pyqTopic: pyqTopic.length,
-      pyqTopicQ: pyqTopic.reduce(function (a, t) { return a + (t.qids || []).length; }, 0),
+      pyqTopicQ: pyqTopic.reduce(function (a, t) { return a + window.testQCount(t); }, 0),
       range: months.length ? (mLabel(months[0].id) + '–' + mLabel(latest.id)) : '',
       latestLabel: latest ? mLabel(latest.id) : '',
-      latestQ: latest ? (latest.qids || []).length : 0,
+      latestQ: latest ? window.testQCount(latest) : 0,
       latestRunning: latestRunning
     };
   };
@@ -344,6 +392,17 @@
     return seenCacheMap;
   };
   window.testUniqueUnseen = function (t) {
+    /* Meta-only test (qids load nahi): total/unique meta se pakke hain.
+       Unseen tabhi pakka jab student ne kuch dekha hi nahi (seen khaali);
+       warna andaz nahi — unseen/seen null, card woh hissa nahi dikhayega.
+       Asal unseen chahiye to pehle loadTestsFull(). */
+    if (t && !t.qids && t.qcount != null) {
+      var seenMap = window.seenIds();
+      var seenEmpty = !Object.keys(seenMap).length;
+      var uniqN = t.unique != null ? t.unique : t.qcount;
+      return { total: t.qcount, unique: uniqN,
+        unseen: seenEmpty ? uniqN : null, seen: seenEmpty ? 0 : null, partial: !seenEmpty };
+    }
     var qids = (t && t.qids) || [];
     var uniq = {}, seen = window.seenIds(), unseen = 0, seenCount = 0;
     qids.forEach(function (id) {

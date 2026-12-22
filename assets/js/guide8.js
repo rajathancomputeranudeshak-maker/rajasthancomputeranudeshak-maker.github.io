@@ -247,8 +247,9 @@
     var mocks = (root.TESTS || []).filter(function (t) { return t.type === 'mock' && t.exam === bharti; });
     if (!mocks.length) return null;
     var t = mocks[0];
-    return { q: t.qids.length, marks: t.marks, minutes: t.minutes,
-      negative: t.negative || 0, perQ: t.perQ || t.marks / t.qids.length };
+    var qn = root.testQCount ? root.testQCount(t) : (t.qids || []).length;
+    return { q: qn, marks: t.marks, minutes: t.minutes,
+      negative: t.negative || 0, perQ: t.perQ || (qn ? t.marks / qn : 1) };
   }
   /* Lakshya = kul ank ka 55/70/85% (abhyaas lakshya, cutoff ka daava nahi).
      Galat ka andaz prayas ke ~15% par rakha; sahi = (lakshya + galat×negative)/perQ. */
@@ -545,10 +546,10 @@
       (paper
         ? '<p>' + (isSunday ? '<b>Aaj Ravivaar hai — asal paper ka din!</b>' :
             'Agla Ravivaar: <b>' + sun.toLocaleDateString('hi-IN', { day: 'numeric', month: 'long' }) + '</b>') +
-          '<br>Is hafte ka paper: <b>' + esc(paper.title) + '</b> (' + paper.qids.length + ' prashn • ' +
+          '<br>Is hafte ka paper: <b>' + esc(paper.title) + '</b> (' + (root.testQCount ? root.testQCount(paper) : (paper.qids || []).length) + ' prashn • ' +
           paper.marks + ' ank • ' + paper.minutes + ' minute)</p>' +
           '<div class="btn-row"><a class="btn" href="test.html?id=' + encodeURIComponent(paper.id) + '">Paper online do</a>' +
-          '<button type="button" class="btn ghost" id="g8-omr-print">🖨 Printable OMR (' + paper.qids.length + ')</button>' +
+          '<button type="button" class="btn ghost" id="g8-omr-print">🖨 Printable OMR (' + (root.testQCount ? root.testQCount(paper) : (paper.qids || []).length) + ')</button>' +
           '<a class="btn ghost" href="omr-checker.html">OMR Checker</a></div>' +
           '<p class="g8-note">Hafte bhar mock abhyaas hai, Ravivaar pareeksha — asal paper, asal samay, beech me rukna nahi.</p>'
         : '<p>Is bharti ka asal paper data me nahi mila.</p>') +
@@ -596,7 +597,7 @@
     });
     var omrBtn = document.getElementById('g8-omr-print');
     if (omrBtn && paper) omrBtn.addEventListener('click', function () {
-      if (!printOMR(paper.qids.length, paper.title)) {
+      if (!printOMR((root.testQCount ? root.testQCount(paper) : (paper.qids || []).length), paper.title)) {
         omrBtn.textContent = 'Popup band hai — browser me allow karo';
       }
     });

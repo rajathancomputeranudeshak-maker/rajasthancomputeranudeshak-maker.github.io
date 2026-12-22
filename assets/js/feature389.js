@@ -203,7 +203,7 @@
           return t.type === 'topic' && t.subject === s && window.vacancyAllowsTest(exam, t);
         });
         var qset = {};
-        tests.forEach(function (t) { t.qids.forEach(function (id) { qset[id] = true; }); });
+        tests.forEach(function (t) { (t.qids || []).forEach(function (id) { qset[id] = true; }); });
         var totalQ = Object.keys(qset).length;
         var doneQ = Object.keys(qset).filter(function (id) { return done[id]; }).length;
         var doneTests = tests.filter(function (t) { return attemptedTests[t.id]; }).length;
@@ -230,7 +230,7 @@
       coveredTopics: covered, answeredTotal: answeredTotal, pct: pct
     };
   }
-  function syllabusHtml(exam, compact) {
+  function syllabusHtmlFull(exam, compact) {
     var d = syllabusData(exam);
     if (!d) return '';
     var rows = d.topics.map(function (t) {
@@ -259,6 +259,43 @@
       '<div class="bar syl-main-bar"><i style="width:' + d.pct + '%"></i></div>' +
       '<p class="sub">जिस विषय का % कम है, उस पर दबाओ — सीधे उसका टॉपिक टेस्ट खुलेगा।</p>' +
       '<div class="syl-list">' + rows + '</div></section>';
+  }
+  /* Syllabus % asal topic-qids se banta hai. Meta page (vacancy/progress)
+     par poora tests.js pehle se load nahi hota: panel screen ke paas aaye
+     tabhi loadTestsFull() chalega, phir asal % bharega. Galat 0% kabhi
+     nahi dikhega — tab tak saaf "लोड हो रहा है" placeholder rahega. */
+  function bindSyllabusLazy() {
+    var els = document.querySelectorAll('[data-f389-lazy]:not([data-f389-bound])');
+    Array.prototype.forEach.call(els, function (el) {
+      el.setAttribute('data-f389-bound', '1');
+      var parts = el.getAttribute('data-f389-lazy').split('|');
+      var exam = parts[0], compact = parts[1] === '1';
+      var started = false;
+      function fill() {
+        if (started) return; started = true;
+        window.loadTestsFull().then(function () {
+          if (el.parentNode) el.outerHTML = syllabusHtmlFull(exam, compact);
+        }).catch(function () {
+          started = false;
+          el.innerHTML = '<p class="sub">सिलेबस % लोड नहीं हुआ — internet check करके ' +
+            '<button type="button" class="btn ghost small" data-f389-retry>दोबारा कोशिश करो</button></p>';
+          var b = el.querySelector('[data-f389-retry]');
+          if (b) b.addEventListener('click', fill);
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fill(); }
+        }, { rootMargin: '400px' });
+        io.observe(el);
+      } else fill();
+    });
+  }
+  function syllabusHtml(exam, compact) {
+    if (window.TESTS_FULL || !window.loadTestsFull) return syllabusHtmlFull(exam, compact);
+    setTimeout(bindSyllabusLazy, 0);
+    return '<section class="panel syl-panel" data-f389-lazy="' + exam + '|' + (compact ? '1' : '0') + '">' +
+      '<h3>📚 सिलेबस कितना हुआ</h3><p class="sub">लोड हो रहा है…</p></section>';
   }
   function allSyllabusHtml() {
     var order = window.VACANCY_ORDER || [];

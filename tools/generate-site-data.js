@@ -1,7 +1,9 @@
-/* Ginati + key-status ka EK auto-source.
+/* Ginati + key-status + tests-meta ka EK auto-source.
    Chalao: node tools/generate-site-data.js
-   Ye data/site-counts.js aur data/key-status.js asal bank/tests se gin kar
-   dobara banata hai. Haath se ginati kahin mat likho — yahi P0 niyam hai.
+   Ye data/site-counts.js, data/key-status.js aur data/tests-meta.js asal
+   bank/tests se gin kar dobara banata hai. Haath se ginati kahin mat likho —
+   yahi P0 niyam hai. tests.js badle (CA/mock/topic) to ye chalana zaroori
+   hai, warna meta purana reh jayega (tools/test-tests-meta.js pakad lega).
    Key-status har prashn ke source label se banta hai, andaaz se nahi:
    final-key shabd = final, primary/provisional/model = primary,
    pending/not-cross-checked ya koi spasht label nahi = milan baki. */
@@ -35,7 +37,7 @@ function classify(q) {
   return 'pending';
 }
 const LABEL = { final:'अंतिम कुंजी से मिलान ✓', primary:'प्राथमिक/मॉडल कुंजी — अंतिम मिलान बाकी',
-  cross:'आधिकारिक कुंजी से cross-check', pending:'कुंजी-मिलान बाकी' };
+  cross:'cross-check मिलान ✓ (भरोसेमंद source)', pending:'कुंजी-मिलान बाकी' };
 const keyStatus = {}, summary = { final:0, primary:0, cross:0, pending:0, papers:0 };
 tests.filter(t => t.type === 'pyq').forEach(t => {
   const c = { final:0, primary:0, cross:0, pending:0 };
@@ -50,4 +52,20 @@ const counts = { total: bank.length, pyqTotal: bank.length - ca, caTotal: ca,
 const head = '/* AUTO-GENERATED — haath se mat badlo. node tools/generate-site-data.js chalao. */\n';
 fs.writeFileSync(path.join(root,'data/site-counts.js'), head + 'window.SITE_COUNTS = ' + JSON.stringify(counts) + ';\n');
 fs.writeFileSync(path.join(root,'data/key-status.js'), head + 'window.KEY_STATUS = ' + JSON.stringify(keyStatus) + ';\nwindow.KEY_STATUS_SUMMARY = ' + JSON.stringify(summary) + ';\n');
+/* tests-meta: data/tests.js (942 KB) ka halka roop — qids aur note nahi,
+   unki jagah qcount + unique (asal qids se gina). List/count wale page
+   yahi load karte hain; qids chahiye to common.js loadTestsFull() se
+   asal data/tests.js lazy-load hokar inhi objects me merge ho jaata hai.
+   Field kram asal test jaisa hi, qcount/unique aakhir me. */
+const meta = (window.TESTS || []).map(t => {
+  const m = {};
+  Object.keys(t).forEach(k => { if (k !== 'qids' && k !== 'note') m[k] = t[k]; });
+  m.qcount = t.qids.length;
+  m.unique = new Set(t.qids).size;
+  return m;
+});
+fs.writeFileSync(path.join(root, 'data/tests-meta.js'),
+  head + '/* qids/note nahi — sirf metadata + qcount/unique. Poora data: data/tests.js (loadTestsFull). */\n' +
+  'window.TESTS = ' + JSON.stringify(meta) + ';\nwindow.TESTS_META_ONLY = true;\n');
 console.log(JSON.stringify(counts, null, 1));
+console.log('tests-meta:', meta.length, 'tests');

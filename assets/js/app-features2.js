@@ -98,7 +98,7 @@
       return t.type === 'mock' && (t.exam === track || (track === 'both' && (t.exam === 'suchna' || t.exam === 'anudeshak' || t.exam === 'both')));
     });
     var pyqs = tests.filter(function (t) {
-      return t.type === 'pyq' && t.qids && t.qids.length >= 90 &&
+      return t.type === 'pyq' && (window.testQCount ? window.testQCount(t) : (t.qids || []).length) >= 90 &&
         (t.exam === track || (track === 'both' && (t.exam === 'suchna' || t.exam === 'anudeshak' || t.exam === 'both')));
     });
     var doneOn = {};
@@ -109,8 +109,8 @@
     /* Unseen-first: jis mock me sabse zyada naye (na dekhe) prashn hain woh pehle;
        barabari par seeded kram taaki calendar stable rahe. PYQ rotation waisa hi. */
     var mockOrder = seededShuffle(mocks, 'mockcal:' + track).map(function (t, i) {
-      var uu = window.testUniqueUnseen ? window.testUniqueUnseen(t) : { unseen: t.qids.length };
-      return { t: t, i: i, unseen: uu.unseen };
+      var uu = window.testUniqueUnseen ? window.testUniqueUnseen(t) : { unseen: null };
+      return { t: t, i: i, unseen: uu.unseen != null ? uu.unseen : (window.testQCount ? window.testQCount(t) : 0) };
     }).sort(function (a, b) { return b.unseen - a.unseen || a.i - b.i; })
       .map(function (x) { return x.t; });
     var pyqOrder = seededShuffle(pyqs, 'pyqcal:' + track);
@@ -188,6 +188,13 @@
     return { chunks: Object.keys(need), tests: tcount, qids: qcount };
   }
   function downloadPack(exam, btn, statusEl) {
+    /* Chunk ginati asal qids se hai — meta page se aaye to pehle full. */
+    if (!window.TESTS_FULL && window.loadTestsFull) {
+      if (statusEl) statusEl.textContent = 'Test data load ho raha hai…';
+      window.loadTestsFull().then(function () { downloadPack(exam, btn, statusEl); })
+        .catch(function () { if (statusEl) statusEl.textContent = 'Load nahi hua — internet check karke dobara try karo.'; });
+      return;
+    }
     var info = examChunks(exam);
     var core = ['index.html', 'coach.html', 'tests.html', 'test.html', 'pyq.html', 'analysis.html',
       'syllabus.html', 'progress.html', 'assets/css/style.css?v=' + CACHE_VER.slice(1),
@@ -195,7 +202,7 @@
       'assets/js/coach-core.js?v=' + CACHE_VER.slice(1), 'assets/js/app-features.js?v=' + CACHE_VER.slice(1),
       'assets/js/app-features2.js?v=' + CACHE_VER.slice(1), 'assets/js/attempt.js?v=' + CACHE_VER.slice(1),
       'assets/js/coach.js?v=' + CACHE_VER.slice(1), 'assets/js/figure.js?v=' + CACHE_VER.slice(1),
-      'data/bank-index.js?v=' + CACHE_VER.slice(1), 'data/tests.js?v=' + CACHE_VER.slice(1),
+      'data/bank-index.js?v=' + CACHE_VER.slice(1), 'data/tests.js?v=' + CACHE_VER.slice(1), 'data/tests-meta.js?v=' + CACHE_VER.slice(1),
       'data/notes.js?v=' + CACHE_VER.slice(1), 'data/pyq-repeat.js?v=' + CACHE_VER.slice(1),
       'data/master-pack.js?v=' + CACHE_VER.slice(1), 'data/taaza-aankade.js?v=' + CACHE_VER.slice(1),
       'vacancy.html','gk-hub.html','notes.html','current-affairs.html','revision.html','omr-checker.html',
@@ -282,7 +289,7 @@
           (r.isSunday ? ' 📜 PYQ' : '') + '</td><td>' +
           (r.test ? '<a href="test.html?id=' + encodeURIComponent(r.test.id) + '">' + esc(r.test.title) + '</a>' +
             (r.test.type === 'mock' && window.testUniqueUnseen
-              ? ' <small>(' + window.testUniqueUnseen(r.test).unseen + '/' + r.test.qids.length + ' नए प्रश्न)</small>' : '') : '—') +
+              ? ' <small>(' + window.testUniqueUnseen(r.test).unseen + '/' + (window.testQCount ? window.testQCount(r.test) : (r.test.qids || []).length) + ' नए प्रश्न)</small>' : '') : '—') +
           '</td><td>' + (r.done ? '✓ दिया (' + r.done.percent + '%)' : r.isToday ? 'आज देना है' : 'आने वाला') + '</td></tr>';
       }).join('') + '</table></div>';
 
