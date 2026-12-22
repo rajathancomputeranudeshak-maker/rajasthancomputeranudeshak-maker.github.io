@@ -60,3 +60,1344 @@ window.QUESTIONS_EN = {"ca-ind-001":{"options":["General Anil Chauhan","Admiral 
   };
   Object.keys(X).forEach(function (id) { if (E[id]) E[id].expl = X[id]; });
 })();
+
+/* 2026-12-22 raat batch: Suchna Sahayak 2023 ke pure 133 prashnon ki
+   English vyakhya (Hindi vyakhya ka anuvaad, naya tathya nahi).
+   q/options bank se exact copy hain taaki English mode na toote.
+   English expl kul: 50 se 183. */
+(function () {
+  var E = window.QUESTIONS_EN = window.QUESTIONS_EN || {};
+  var X = {
+ "pyq-suchna2023-001": {
+  "q": "The instructions or data fetched from the memory is stored in the ______ to decode and execute.",
+  "options": [
+   "MAR",
+   "MDR",
+   "PC",
+   "ROM"
+  ],
+  "expl": "Data or instructions fetched from memory are first held in the MDR (Memory Data Register), from where the CPU decodes and executes them. The MAR holds only the address, the PC holds the next instruction's address, and ROM is permanent storage, so MDR is correct."
+ },
+ "pyq-suchna2023-002": {
+  "q": "A child looks right and left before crossing the road; on observing no vehicle, he crosses and reaches school. What action of algorithm is represented?",
+  "options": [
+   "Input",
+   "Output",
+   "Selection",
+   "Repetition"
+  ],
+  "expl": "The child first checks a condition — whether a vehicle is coming — and decides accordingly. Choosing a path based on a condition is Selection in an algorithm; Input takes data, Output gives the result, and Repetition repeats an action."
+ },
+ "pyq-suchna2023-003": {
+  "q": "______ converts analogue voice signals into digital and transmits them over the broadband line.",
+  "options": [
+   "Video conferencing",
+   "VOIP",
+   "Chatting",
+   "Website"
+  ],
+  "expl": "VoIP (Voice over Internet Protocol) converts analogue voice into digital packets and sends them over broadband/internet. Video conferencing is mainly video, chatting is written messages, and a website is a collection of web pages, so VoIP is correct."
+ },
+ "pyq-suchna2023-004": {
+  "q": "Excel sheet: row1 A=60,C=75,E=IF(A1=C1,\"T\",\"F\"); row2 A=70,C=70,E=IF(A2=C2,\"T\",\"F\"); row3 B=A3,D=A3,E=IF(B3=D3,\"T\",\"F\"). Output in column 5?",
+  "options": [
+   "F, F, F",
+   "T, T, F",
+   "F, T, T",
+   "T, T, T"
+  ],
+  "expl": "In an IF formula, a true condition gives T and a false one gives F. Row 1: 60 is not equal to 75, so F; row 2: 70 = 70, so T; row 3: B3 and D3 both equal A3, so T. The order is F, T, T."
+ },
+ "pyq-suchna2023-005": {
+  "q": "All components which make up the processor condensed to fit in a smartphone is known as ______.",
+  "options": [
+   "Touch on a chip",
+   "Memory on a chip",
+   "Processor on a chip",
+   "System on a chip"
+  ],
+  "expl": "In a smartphone, the CPU, GPU, memory controller and other system components are combined on a single chip, called a System on a Chip (SoC). A chip with only a processor or only memory does not give the full meaning, so SoC is correct."
+ },
+ "pyq-suchna2023-006": {
+  "q": "______ is an example of impact printers.",
+  "options": [
+   "Laser printer",
+   "Inkjet printer",
+   "Deskjet printer",
+   "Dot matrix printer"
+  ],
+  "expl": "In a dot matrix printer, pins strike a ribbon to form dots on paper, so it is an impact printer. Laser, inkjet and deskjet printers print without physical striking, so they are non-impact."
+ },
+ "pyq-suchna2023-007": {
+  "q": "On a cheque book some information is same on all pages but one number is printed in serial order and cannot be changed. Identify this specialised feature.",
+  "options": [
+   "OMR Code",
+   "BAR Code",
+   "QR Code",
+   "MICR Code"
+  ],
+  "expl": "The special code printed in magnetic ink on a cheque is the MICR (Magnetic Ink Character Recognition) code, which banks read by machine. OMR is for marks, barcode for lines and QR code for a two-dimensional pattern, so MICR Code is correct."
+ },
+ "pyq-suchna2023-128": {
+  "q": "Representation of data in a graphical manner is an important feature of Excel. Identify it. Also give the name of the component depicted below — (figure mein categories A, B aur C ke maan horizontal axis se upar uthte hue vertical rectangles se dikhaye gaye hain)",
+  "options": [
+   "Image, Bar",
+   "Image, Column",
+   "Graph, Bar",
+   "Graph, Column"
+  ],
+  "expl": "Excel's feature for showing data graphically is the Graph (Chart). In the figure the rectangles are vertical, so it is a Column chart; in a Bar chart the rectangles are horizontal. The final answer key also accepts Graph, Column."
+ },
+ "pyq-suchna2023-008": {
+  "q": "How many layers are there in OSI Model?",
+  "options": [
+   "3",
+   "7",
+   "4",
+   "6"
+  ],
+  "expl": "The OSI (Open Systems Interconnection) model has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation and Application. Four layers belong to the TCP/IP model, so 7 is correct."
+ },
+ "pyq-suchna2023-009": {
+  "q": "Which is the first ever arch dam in India?",
+  "options": [
+   "Hirakud Dam",
+   "Bhakra Nangal Dam",
+   "Mahabali Dam",
+   "Idukki Dam"
+  ],
+  "expl": "The Idukki Dam in Kerala, on the Periyar river, is regarded as India's first arch dam. Hirakud and Bhakra Nangal are not arch dams, so Idukki Dam is correct."
+ },
+ "pyq-suchna2023-010": {
+  "q": "Which day of the week is on 20 October? I. First Sunday of this month falls on 1 October. II. Year is 2023.",
+  "options": [
+   "Statement I alone sufficient",
+   "Statement II alone sufficient",
+   "Both together necessary",
+   "Both together not sufficient"
+  ],
+  "expl": "From statement I, 1 October is a Sunday, so 8, 15 and 22 October are also Sundays. Hence 20 October is a Friday and the year is not needed; statement I alone is sufficient."
+ },
+ "pyq-suchna2023-011": {
+  "q": "LCD panels or flat panel display uses the property of ______.",
+  "options": [
+   "Filter",
+   "Thickness",
+   "Light",
+   "Size"
+  ],
+  "expl": "In an LCD, the liquid crystal layer controls the passage of light according to electrical signals, forming letters and images. As per the final answer key, the main property here is Light; filter, thickness or size do not by themselves explain the display principle."
+ },
+ "pyq-suchna2023-012": {
+  "q": "______ is complete software of a third party installed on host computer and used by browser for multiple functionalities.",
+  "options": [
+   "Firewall",
+   "Add on",
+   "Plug-in",
+   "Extension"
+  ],
+  "expl": "A plug-in is complete third-party software installed on the host computer so the browser can do extra work such as playing media. A firewall is for security, while extensions/add-ons are generally small components inside the browser, so by the textbook definition Plug-in is correct."
+ },
+ "pyq-suchna2023-013": {
+  "q": "Organising data so information is relative to multiple files using a search method; most important feature to filter data is?",
+  "options": [
+   "Access, Query",
+   "Word, Find",
+   "PowerPoint, Selection",
+   "Access, Find"
+  ],
+  "expl": "In MS Access, a Query searches, sorts and filters data from several tables/files by condition. Word's Find only searches a document and PowerPoint is for presentations, so the Access-Query pair is correct."
+ },
+ "pyq-suchna2023-014": {
+  "q": "Myopia is another name for which defect?",
+  "options": [
+   "Long-sightedness",
+   "Short-sightedness",
+   "Colour-blindness",
+   "Haemophilia"
+  ],
+  "expl": "In myopia, nearby objects are seen clearly but distant ones are blurred, so it is called short-sightedness. Long-sightedness is the opposite, while colour-blindness concerns colour vision and haemophilia is a blood disorder."
+ },
+ "pyq-suchna2023-015": {
+  "q": "Binary file contains machine readable characters in ______ and ______ format.",
+  "options": [
+   "1, 0",
+   "Alphabets and Numbers",
+   "Special characters and Numbers",
+   "Alphabets and Special characters"
+  ],
+  "expl": "A binary file is made of machine-readable sequences of 0 and 1. Letters, digits or special characters are ultimately stored in these two bits, so the answer is 1, 0."
+ },
+ "pyq-suchna2023-016": {
+  "q": "Every NIC card has a unique MAC address of ______ bits.",
+  "options": [
+   "48",
+   "96",
+   "128",
+   "256"
+  ],
+  "expl": "Every NIC has a unique 48-bit MAC address, usually written as 12 hexadecimal digits. A 128-bit address belongs to IPv6, so 48 is correct."
+ },
+ "pyq-suchna2023-017": {
+  "q": "If 4 students sit on one bench, 1 bench remains unoccupied. If 3 sit on one bench, 23 students remain standing. Number of students?",
+  "options": [
+   "48",
+   "78",
+   "104",
+   "110"
+  ],
+  "expl": "Let the number of benches be x. With 4 per bench the students are 4(x-1), and with 3 per bench they are 3x+23. From 4x-4 = 3x+23, x = 27, so the students number 4 x 26 = 104."
+ },
+ "pyq-suchna2023-018": {
+  "q": "Find missing number: 1,4,7,12,18 / 2,20,56,156,?",
+  "options": [
+   "215",
+   "188",
+   "342",
+   "472"
+  ],
+  "expl": "Each term of the second series is the square of the corresponding first-series term plus that term: 1+1=2, 16+4=20 and 144+12=156. So the last term is 324+18 = 342."
+ },
+ "pyq-suchna2023-019": {
+  "q": "When user initiates multiple processes, computer follows FIFO method. Expansion of FIFO is?",
+  "options": [
+   "Formula In Formula Out",
+   "First In First Out",
+   "Figure In Figure Out",
+   "Flash In Flash Out"
+  ],
+  "expl": "FIFO stands for First In First Out: the process or task that comes first is executed or leaves first. It is a queue-like arrangement; the other options are made-up expansions."
+ },
+ "pyq-suchna2023-020": {
+  "q": "Statement: 'BURBURRY' brand purses are for the rich. Assumptions: I. Many people like to be labelled rich. II. One is not rich without that purse.",
+  "options": [
+   "Only I implicit",
+   "Only II implicit",
+   "Neither implicit",
+   "Both implicit"
+  ],
+  "expl": "The advertisement assumes many people like to be labelled rich, so assumption I is implicit. But it does not say nobody can be rich without that purse, so assumption II is too broad and only I is correct."
+ },
+ "pyq-suchna2023-021": {
+  "q": "Five Olympic rings are Red, Green, Yellow, Blue and ______.",
+  "options": [
+   "Indigo",
+   "Violet",
+   "Orange",
+   "Black"
+  ],
+  "expl": "The five Olympic ring colours are blue, yellow, black, green and red. Red, green, yellow and blue are given, so the remaining colour is Black; indigo, violet and orange are not among the rings."
+ },
+ "pyq-suchna2023-022": {
+  "q": "Pen drive can be used in ______ port.",
+  "options": [
+   "SSD",
+   "USB",
+   "UBS",
+   "SD"
+  ],
+  "expl": "A pen drive is a USB flash drive and plugs into a USB port. SSD is a storage device, SD is a memory card type and UBS is not a standard port, so USB is correct."
+ },
+ "pyq-suchna2023-023": {
+  "q": "Virtual memory is a memory management technique where -",
+  "options": [
+   "Main memory used as secondary",
+   "Only secondary memory used",
+   "Secondary memory used as main memory",
+   "Data transfer restricted"
+  ],
+  "expl": "In virtual memory, part of secondary memory (hard disk/SSD) is used like main memory, so programs larger than RAM can run. It is not a process of turning main memory into secondary memory, so the second statement is correct."
+ },
+ "pyq-suchna2023-024": {
+  "q": "Which is not a logical operator?",
+  "options": [
+   "Check",
+   "AND",
+   "OR",
+   "NOT"
+  ],
+  "expl": "AND, OR and NOT are the basic logical operators working on true/false values. Check is not a logical operator, so it is the exception asked for."
+ },
+ "pyq-suchna2023-025": {
+  "q": "Which geometrical figure represents Input/Output operation of an algorithm?",
+  "options": [
+   "Diagonal",
+   "Circle",
+   "Rectangle",
+   "Parallelogram"
+  ],
+  "expl": "In a flowchart, Input/Output is shown by a parallelogram. A rectangle is for process, a circle for connector and a diamond for decision, so parallelogram is correct."
+ },
+ "pyq-suchna2023-026": {
+  "q": "Dot matrix printers print one ______ at a time.",
+  "options": [
+   "Word",
+   "Page",
+   "Character",
+   "Line"
+  ],
+  "expl": "A dot matrix printer is a serial/character printer that prints one character at a time. A page printer prints a whole page and a line printer a whole line, so Character is correct here."
+ },
+ "pyq-suchna2023-027": {
+  "q": "Find missing term: 3, 4, 12, ____, 196, 1005",
+  "options": [
+   "80",
+   "60",
+   "45",
+   "35"
+  ],
+  "expl": "The series follows x1+1, x2+4, x3+9, x4+16 and x5+25: 3, 4, 12, 45, 196, 1005. So the missing term is 12x3+9 = 45."
+ },
+ "pyq-suchna2023-028": {
+  "q": "Cookies that help terminate a financial session on time-out are known as ______ cookies.",
+  "options": [
+   "e-commerce",
+   "Session",
+   "Authentication",
+   "e-banking"
+  ],
+  "expl": "A session cookie is temporary and is removed when the browser session ends or times out, helping close a financial session on time. Permanent authentication/e-commerce cookies serve other purposes, so Session is correct."
+ },
+ "pyq-suchna2023-029": {
+  "q": "Rightmost bit of a binary number is ______.",
+  "options": [
+   "LBB",
+   "LSB",
+   "MBB",
+   "MSB"
+  ],
+  "expl": "The rightmost bit of a binary number has the least place value, so it is the LSB (Least Significant Bit). The leftmost bit is the MSB; LBB and MBB are not standard terms."
+ },
+ "pyq-suchna2023-030": {
+  "q": "Ram is father of Mala, Rakesh is son of Sheela, Vijay is brother of Ram, Mala is sister of Rakesh. How is Sheela related to Vijay?",
+  "options": [
+   "Sister",
+   "Mother",
+   "Aunt",
+   "Sister-in-law"
+  ],
+  "expl": "Mala and Rakesh are siblings; Ram is Mala's father, so Sheela is Ram's wife and the children's mother. Vijay is Ram's brother, so Ram's wife Sheela is Vijay's sister-in-law."
+ },
+ "pyq-suchna2023-031": {
+  "q": "Binary search assumes items in array are ______.",
+  "options": [
+   "Unsorted",
+   "Sorted",
+   "Checked",
+   "Selected"
+  ],
+  "expl": "Binary search compares with the middle element and halves the search area, which is possible only if the array is already sorted. In an unsorted array the middle element gives no direction, so Sorted is a necessary condition."
+ },
+ "pyq-suchna2023-032": {
+  "q": "Search engines use ______ data where data is generated from data itself, such as logical database designs.",
+  "options": [
+   "Operational",
+   "Non-operational",
+   "Meta",
+   "None of these"
+  ],
+  "expl": "Data that gives information about data, such as database structure, field type or file size, is called metadata. Operational data is actual transaction data, so Meta is correct here."
+ },
+ "pyq-suchna2023-033": {
+  "q": "How many total medals did India win in Asian Games 2023?",
+  "options": [
+   "112",
+   "109",
+   "105",
+   "107"
+  ],
+  "expl": "At the Asian Games 2023 (Hangzhou), India won 107 medals in total: 28 gold, 38 silver and 41 bronze. So the correct total is 107."
+ },
+ "pyq-suchna2023-034": {
+  "q": "Algorithm: repeatedly find smallest unsorted item and swap with first unsorted item. Which sorting?",
+  "options": [
+   "Binary",
+   "Insertion",
+   "Selection",
+   "Bubble"
+  ],
+  "expl": "In this method, at each step the smallest element of the unsorted part is selected and swapped with the first element of that part. This act of selecting is the identity of Selection Sort; in bubble sort neighbouring elements swap and in insertion sort an element is placed at its correct position."
+ },
+ "pyq-suchna2023-035": {
+  "q": "Ravi and Gaurav are brothers. Divya and Tanya are sisters. Ravi's son is Tanya's brother. How is Gaurav related to Divya?",
+  "options": [
+   "Father",
+   "Brother",
+   "Grandfather",
+   "Uncle"
+  ],
+  "expl": "Ravi's child is Tanya's sibling and Divya and Tanya are sisters, so Divya is Ravi's daughter. Gaurav is Ravi's brother, so he is Divya's uncle."
+ },
+ "pyq-suchna2023-036": {
+  "q": "Who won Mr. Bikana title in International Camel Festival 2023, Bikaner?",
+  "options": [
+   "Kamal Siddu",
+   "Rajesh Meena",
+   "Avinash Singh",
+   "Ravindra Joshi"
+  ],
+  "expl": "At the International Camel Festival 2023 in Bikaner, the Mr. Bikana title went to Ravindra Joshi, as given in the final answer key. The other names were not winners of this title."
+ },
+ "pyq-suchna2023-037": {
+  "q": "______ button of mouse displays menu list of commands related to selected graphic component.",
+  "options": [
+   "Left",
+   "Centre",
+   "Right",
+   "Diode"
+  ],
+  "expl": "Right-clicking a graphic component or object opens a context menu of related commands. The left button is for normal selection/clicking, so Right is correct."
+ },
+ "pyq-suchna2023-038": {
+  "q": "If + means ×, × means –, ÷ means + and – means ÷, then value of 225 ÷ 25 + 4 × 10 – 5 × 20 is?",
+  "options": [
+   "1700",
+   "-10",
+   "303",
+   "250"
+  ],
+  "expl": "Changing the signs gives 225+25x4-10/5-20. By BODMAS, multiplication and division first: 25x4=100 and 10/5=2, then 225+100-2-20 = 303."
+ },
+ "pyq-suchna2023-039": {
+  "q": "Unscramble and find odd one: NPE, LINCEP, RERASE, KOBO, LALB",
+  "options": [
+   "LINCEP",
+   "RERASE",
+   "LALB",
+   "NPE"
+  ],
+  "expl": "Unscrambled: NPE=PEN, LINCEP=PENCIL, RERASE=ERASER and KOBO=BOOK, all related to study. LALB=BALL is a sports item, so it is the odd one out."
+ },
+ "pyq-suchna2023-040": {
+  "q": "Which is not a search engine?",
+  "options": [
+   "www",
+   "duckduckgo.com",
+   "bing.com",
+   "yahoo.com"
+  ],
+  "expl": "DuckDuckGo, Bing and Yahoo are search engines that find web pages and show results. www (World Wide Web) is not itself a search engine but the system of web resources, so www is the exception."
+ },
+ "pyq-suchna2023-041": {
+  "q": "FAN : IDQ :: SAT : ?",
+  "options": [
+   "TDU",
+   "WDX",
+   "UDV",
+   "VDW"
+  ],
+  "expl": "From FAN to IDQ each letter moves 3 places forward: F to I, A to D, N to Q. Applying the same rule to SAT gives S to V, A to D, T to W, i.e. VDW."
+ },
+ "pyq-suchna2023-042": {
+  "q": "Unauthorised real-time interception/monitoring of private communication over network is called -",
+  "options": [
+   "Eavesdropping",
+   "Snooping",
+   "Phishing",
+   "Virus"
+  ],
+  "expl": "Listening to or monitoring private communication in real time without permission is Eavesdropping. Phishing steals information by deception and a virus is a harmful program, so Eavesdropping is correct."
+ },
+ "pyq-suchna2023-043": {
+  "q": "Which is used while working on touch pad?",
+  "options": [
+   "Finger",
+   "Pencil",
+   "Stylus",
+   "Gloves"
+  ],
+  "expl": "A laptop touch pad senses finger touch and movement to move the pointer. A pencil or ordinary gloves do not work properly on it and a stylus is mainly for touch screens, so Finger is correct."
+ },
+ "pyq-suchna2023-044": {
+  "q": "In http://www.ncert.nic.in/textbook/textbook.htm, domain name and requested web page are: 1.ncert.nic.in 2.http 3.textbook 4.textbook.htm 5.www",
+  "options": [
+   "1, 5",
+   "2, 3",
+   "4, 5",
+   "1, 4"
+  ],
+  "expl": "In the URL, ncert.nic.in is the domain name identifying the server/institution. The requested web page at the end is textbook.htm; http is the protocol and www a prefix, so the pair 1, 4 is correct."
+ },
+ "pyq-suchna2023-045": {
+  "q": "Without an IDE, developer has to select, deploy, integrate and manage all tools _______.",
+  "options": [
+   "Virtually",
+   "Graphically",
+   "Separately",
+   "None of these"
+  ],
+  "expl": "An IDE integrates tools such as editor, compiler and debugger; without it, the developer must select, install and manage all tools separately. So Separately fits the blank, not Virtually or Graphically."
+ },
+ "pyq-suchna2023-046": {
+  "q": "Preprocessors in C are defined with _______ character.",
+  "options": [
+   "/",
+   "#",
+   "*",
+   "$"
+  ],
+  "expl": "In C, preprocessor directives begin with #, such as #include and #define. Slash is for comments/division, star for multiplication/pointer, and $ is not a standard C preprocessor symbol, so # is correct."
+ },
+ "pyq-suchna2023-047": {
+  "q": "Menu tab of MS-Word used to add a table in document?",
+  "options": [
+   "Add",
+   "Insert",
+   "File",
+   "Page"
+  ],
+  "expl": "In MS Word, the option to add a table is in the Tables group of the Insert tab. The File tab is for document management and there are no standard Add/Page tabs, so Insert is correct."
+ },
+ "pyq-suchna2023-048": {
+  "q": "On dividing _______ binary number by 11, output is 10.",
+  "options": [
+   "111",
+   "011",
+   "110",
+   "101"
+  ],
+  "expl": "The option 110 has decimal value 6 and 11 has value 3; 6/3 = 2, whose binary form is 10. Dividing the other options by 11 does not give 10, so 110 is correct."
+ },
+ "pyq-suchna2023-049": {
+  "q": "Cost of 4 shirts and 2 pants is Rs 3000. Cost of 6 shirts and 3 pants?",
+  "options": [
+   "3800",
+   "5500",
+   "4500",
+   "4200"
+  ],
+  "expl": "6 shirts and 3 pants are exactly one and a half times 4 shirts and 2 pants. So the cost is also 3000 x 1.5 = 4500 rupees; individual prices are not needed."
+ },
+ "pyq-suchna2023-050": {
+  "q": "STATIONARY is written TATSOIYRAN. How is ADVANTAGES written?",
+  "options": [
+   "AVDATNSEGA",
+   "AVDANSESGA",
+   "SEGATNAVDA",
+   "DVAANTGASE"
+  ],
+  "expl": "In the official key's pattern, the last four letters come reversed and the middle letter-pairs swap. Applying this to ADVANTAGES gives AVDATN+SEGA = AVDATNSEGA, so that option is accepted as correct."
+ },
+ "pyq-suchna2023-051": {
+  "q": "Web based IDEs develop interactive websites. _______ is an example.",
+  "options": [
+   "Microsoft Visual Studio Code",
+   "Ruby",
+   "Python",
+   "HTML"
+  ],
+  "expl": "Ruby and Python are programming languages and HTML is a markup language, while Visual Studio Code is a code editor/IDE. It mainly runs on desktop, yet among the given options and as per the final key it is the only IDE example."
+ },
+ "pyq-suchna2023-052": {
+  "q": "In mesh topology, number of wires for n computers formula is _______.",
+  "options": [
+   "(n*(n-1))/2",
+   "(n+(n-1))/2",
+   "(n*(n+1))/2",
+   "(n+(n+1))/2"
+  ],
+  "expl": "In mesh topology there is one wire between every pair of n computers, i.e. the number of ways to choose 2 from n. So the formula is n(n-1)/2; n(n+1)/2 would also count self-connections, which do not exist."
+ },
+ "pyq-suchna2023-053": {
+  "q": "Arrange alphabetically: ANUJ, ANKIT, ASHISH, BABY, BUSY. Middle word?",
+  "options": [
+   "ANKIT",
+   "ASHISH",
+   "BABY",
+   "BUSY"
+  ],
+  "expl": "Alphabetically the order is ANKIT, ANUJ, ASHISH, BABY, BUSY, since words starting with AN come before AS and B words come later. The middle of five words is the third, ASHISH."
+ },
+ "pyq-suchna2023-054": {
+  "q": "Two numbers ratio 12:13, HCF 11. Numbers are -",
+  "options": [
+   "144 and 169",
+   "121 and 169",
+   "132 and 143",
+   "121 and 144"
+  ],
+  "expl": "Taking the numbers as 12k and 13k, their HCF is k; here HCF = 11, so k = 11. Hence the numbers are 12x11 = 132 and 13x11 = 143."
+ },
+ "pyq-suchna2023-055": {
+  "q": "An _______ is homogenous structure and starts with _______ index.",
+  "options": [
+   "Strings, one",
+   "Dictionary, zero",
+   "Array, zero",
+   "Array, one"
+  ],
+  "expl": "An array is a homogeneous structure of elements of the same type and in languages like C/Java its index starts from 0. So the first element is array[0]; the Array, one option is wrong for this reason."
+ },
+ "pyq-suchna2023-056": {
+  "q": "_______ is standard machine language into which Java source is compiled.",
+  "options": [
+   "Interpreter",
+   "Object Oriented",
+   "Bytecode",
+   "Assembly"
+  ],
+  "expl": "Java source code is first compiled into Bytecode, which the JVM then runs according to the machine. This bytecode makes Java platform-independent; assembly belongs to a specific processor, so Bytecode is correct."
+ },
+ "pyq-suchna2023-057": {
+  "q": "(111111000101101001)2 = (_______)16",
+  "options": [
+   "2E158",
+   "2E159",
+   "3F158",
+   "3F169"
+  ],
+  "expl": "Grouping the binary number into 4 bits from the right gives 0011 1111 0001 0110 1001. Their hex values are 3, F, 1, 6, 9, so the answer is 3F169."
+ },
+ "pyq-suchna2023-058": {
+  "q": "2021 census is India's 16th. First census in India took place in?",
+  "options": [
+   "1872",
+   "1950",
+   "1856",
+   "1962"
+  ],
+  "expl": "India's first census was held in 1872 under Lord Mayo, while regular decennial censuses began in 1881. So the correct year is 1872."
+ },
+ "pyq-suchna2023-059": {
+  "q": "Round robin is a method of _______ scheduling.",
+  "options": [
+   "Preemptive",
+   "Non-preemptive",
+   "Both",
+   "Neither"
+  ],
+  "expl": "In Round Robin each process gets a fixed time quantum, and when it expires the CPU is taken away and given to the next process. This interruption makes it Preemptive scheduling."
+ },
+ "pyq-suchna2023-060": {
+  "q": "MS-DOS BIOS tasks: 1.Rest of OS pulled 2.Boot loader 3.Stores in main memory 4.Loads into main memory 5.Self-test. Correct sequence?",
+  "options": [
+   "5,4,2,3,1",
+   "2,5,3,4,1",
+   "5,2,4,1,3",
+   "2,3,5,1,4"
+  ],
+  "expl": "The boot process starts with the self-test (POST), then the boot loader loads the OS into main memory and the remaining part is set up. As per the final answer key, the correct sequence is 5, 2, 4, 1, 3."
+ },
+ "pyq-suchna2023-061": {
+  "q": "Justice Augustine George Masih became _______ Chief Justice of Rajasthan High Court.",
+  "options": [
+   "43",
+   "40",
+   "41",
+   "42"
+  ],
+  "expl": "Justice Augustine George Masih became the 41st Chief Justice of the Rajasthan High Court. As per the final key, 41 is correct."
+ },
+ "pyq-suchna2023-062": {
+  "q": "Which topology is least secured and reliable?",
+  "options": [
+   "Mesh",
+   "Star",
+   "Tree",
+   "Bus"
+  ],
+  "expl": "In bus topology all computers connect to one main cable; if the cable fails or collisions occur, the whole network is affected and data reaches everyone. Mesh and star are comparatively more reliable, so Bus is the least secure/reliable."
+ },
+ "pyq-suchna2023-063": {
+  "q": "Gateway for simple Internet connectivity at homes is -",
+  "options": [
+   "Internet Service Provider (ISP)",
+   "Server",
+   "LAN",
+   "WAN"
+  ],
+  "expl": "Home internet service is provided by an Internet Service Provider (ISP), which connects the home modem/router to the internet. A LAN is a network inside the home and a WAN covers a wide area; neither is the service provider, so ISP is correct."
+ },
+ "pyq-suchna2023-064": {
+  "q": "Relational operators accessed by ALU give maximum _______ possible outputs.",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "expl": "A relational operator's comparison gives only True or False, such as 5>3 true and 2>3 false. So the maximum possible outputs are 2."
+ },
+ "pyq-suchna2023-065": {
+  "q": "_______ extracts destination address from packet and sends signals only to selected device.",
+  "options": [
+   "Wires",
+   "Server",
+   "Switch",
+   "Hub"
+  ],
+  "expl": "A switch reads the destination MAC address of a frame and sends it only to the relevant device's port. A hub sends data to all ports, so the selective device is the Switch."
+ },
+ "pyq-suchna2023-066": {
+  "q": "In C loop, _______ statement immediately exits loop skipping rest of body.",
+  "options": [
+   "if",
+   "else",
+   "continue",
+   "break"
+  ],
+  "expl": "In C, break immediately ends the loop and takes control outside it, skipping the rest of the body. Continue only skips the current iteration and starts the next, so break is correct."
+ },
+ "pyq-suchna2023-067": {
+  "q": "Convert fractional binary 0.1011 to decimal.",
+  "options": [
+   "6875",
+   "0.6875",
+   "0.6900",
+   "6900"
+  ],
+  "expl": "The binary fraction 0.1011 equals 1/2 + 0/4 + 1/8 + 1/16. The sum is 0.5 + 0 + 0.125 + 0.0625 = 0.6875, so the decimal form is 0.6875."
+ },
+ "pyq-suchna2023-068": {
+  "q": "Madhu cycled 5 km south, right 6 km, right 5 km, right 7 km. Distance from start?",
+  "options": [
+   "23 km",
+   "1 km",
+   "11 km",
+   "13 km"
+  ],
+  "expl": "Madhu goes 5 km south, then right i.e. west 6 km, then right i.e. north 5 km, and finally right i.e. east 7 km. North-south movement cancels and 1 km remains east-west, so the distance from the start is 1 km."
+ },
+ "pyq-suchna2023-129": {
+  "q": "Dev works on an Excel sheet. He writes a formula as shown in the figure — =SUM($A1:$A124) (row A ke columns 1 se 124 tak ka sum; A se pehle $ laga hai). He copies the same formula for the remaining 9 (nine) rows. What will the output be?",
+  "options": [
+   "Excel will show the same output in every cell.",
+   "Excel will show a different output for every formula.",
+   "The formula is wrong.",
+   "An error will be shown."
+  ],
+  "expl": "In the formula, $A is an absolute reference, so even when copied to the remaining 9 rows the sum is always of columns 1-124 of row A. Hence every cell shows the same output; the formula is neither wrong nor an error."
+ },
+ "pyq-suchna2023-069": {
+  "q": "Optical mouse has light emitting device known as _______.",
+  "options": [
+   "Switch",
+   "Triode",
+   "Diode",
+   "Bulb"
+  ],
+  "expl": "An optical mouse has an LED, a Light Emitting Diode, which emits light, and a sensor reads the reflection from the surface to detect movement. A triode is an old electronic component and a bulb is not used for this, so Diode is correct."
+ },
+ "pyq-suchna2023-070": {
+  "q": "_______ keyboard uses fixed QWERTY layout, safer than normal hardware against keylogger.",
+  "options": [
+   "On screen",
+   "Online virtual",
+   "Software",
+   "Semi-soft"
+  ],
+  "expl": "An on-screen keyboard appears on the screen and letters are chosen by mouse/touch, so it is considered relatively safer against keyloggers that record physical key presses. As per the final key, the answer is On screen."
+ },
+ "pyq-suchna2023-071": {
+  "q": "17 March 2023: 19 new districts, 3 new divisions announced. Which is not a new Division?",
+  "options": [
+   "Sikar",
+   "Dungarpur",
+   "Banswara",
+   "Pali"
+  ],
+  "expl": "In the announcement of 17 March 2023, Sikar, Banswara and Pali were among the new divisions. Dungarpur was not declared a new division, so it answers which is not a new division."
+ },
+ "pyq-suchna2023-072": {
+  "q": "Which MLA got best MLA 2023 award by Rajasthan Assembly on 20 March 2023?",
+  "options": [
+   "Ganesh Ghoghru",
+   "Ameen Khan",
+   "Anita Bhadel",
+   "Kailash Chandra"
+  ],
+  "expl": "The Best MLA 2023 award by the Rajasthan Assembly on 20 March 2023 was given to Anita Bhadel, as in the final answer key. The other MLAs were not recipients of this award."
+ },
+ "pyq-suchna2023-073": {
+  "q": "IDE suite consolidates basic tools required to write and _______ software.",
+  "options": [
+   "Play",
+   "Test",
+   "Design",
+   "Delete"
+  ],
+  "expl": "An IDE provides tools in one place not only to write software but also to compile, debug and Test it. Play or Delete is not the IDE's basic purpose, so Test is the correct word."
+ },
+ "pyq-suchna2023-074": {
+  "q": "All information on internet is passed using _______ switching method.",
+  "options": [
+   "Portable",
+   "Packets",
+   "Pouch",
+   "Primary"
+  ],
+  "expl": "On the internet, data is broken into small Packets, sent, and reassembled at the destination; this is packet switching. Portable, pouch or primary are not standard switching methods."
+ },
+ "pyq-suchna2023-075": {
+  "q": "To display list of online sites in Word for research paper, best feature is?",
+  "options": [
+   "Linking",
+   "Bullets",
+   "Numbering",
+   "Graph"
+  ],
+  "expl": "To list online sites in a research paper, the Linking/hyperlink feature that makes their addresses clickable is most suitable. Bullets and numbering only format the list and do not connect to websites, so Linking is correct."
+ },
+ "pyq-suchna2023-076": {
+  "q": "_______ is mechanism by which one class acquires properties of another class.",
+  "options": [
+   "Class",
+   "Encapsulation",
+   "Inheritance",
+   "Polymorphism"
+  ],
+  "expl": "In Inheritance, one class acquires the properties and methods of another class and reuses them. Encapsulation concerns hiding data and polymorphism the different forms of the same action, so Inheritance is correct."
+ },
+ "pyq-suchna2023-077": {
+  "q": "LAN centres on 1st and 4th floor, signals take time. Hardware to improve transmission?",
+  "options": [
+   "Modem",
+   "Repeater",
+   "Router",
+   "Computer"
+  ],
+  "expl": "A repeater receives a weakened signal, strengthens it and sends it onward, improving transmission over distance. A modem changes the signal form and a router chooses paths between networks, so Repeater is suitable here."
+ },
+ "pyq-suchna2023-078": {
+  "q": "Six boys A-F born different years in 6-year span; A older than C; B older than D,E; F 2 years older than D; A born 1952/53; oldest born 1950; F oldest. Correct statement?",
+  "options": [
+   "C born 1954",
+   "A born 1952",
+   "D born 1951",
+   "B born 1951"
+  ],
+  "expl": "The eldest, F, was born in 1950 and is 2 years older than D, so D was born in 1952. A would be born in 1953 and B must be older than D and E, so the remaining suitable year 1951 is B's; hence B born 1951 is correct."
+ },
+ "pyq-suchna2023-079": {
+  "q": "20% of 500 equals x% of 400. x = ?",
+  "options": [
+   "23",
+   "24",
+   "25",
+   "26"
+  ],
+  "expl": "20% of 500 is 100. If x% of 400 is also 100, then x = (100/400) x 100 = 25, so the answer is 25."
+ },
+ "pyq-suchna2023-080": {
+  "q": "Every OS has _______ permanently residing in main memory for basic functions.",
+  "options": [
+   "Centre",
+   "Kernel",
+   "Hardware",
+   "Node"
+  ],
+  "expl": "The Kernel is the core part of the operating system, residing in main memory and handling basic process, memory and hardware functions. Centre or node is not the name of this permanent core, so Kernel is correct."
+ },
+ "pyq-suchna2023-081": {
+  "q": "Temperature : Thermometer :: ? : ?",
+  "options": [
+   "Water : Milk",
+   "Length : Scale",
+   "Bank : Money",
+   "Height : Barometer"
+  ],
+  "expl": "A thermometer measures temperature; similarly, a scale measures length. A barometer measures air pressure, not height, so Length : Scale is the correct analogy."
+ },
+ "pyq-suchna2023-082": {
+  "q": "TELEPHONE coded FOPIQFMFU. MYSORE coded as?",
+  "options": [
+   "NZTPSF",
+   "FSPTZN",
+   "FSPZTN",
+   "NFSPZT"
+  ],
+  "expl": "Reversing TELEPHONE and moving each letter one place forward gives FOPIQFMFU. Reversing MYSORE gives EROSYM, and +1 gives FSPTZN, so that is the correct code."
+ },
+ "pyq-suchna2023-083": {
+  "q": "Which comes under remote login? 1.Video conferencing 2.Talking on phone 3.Telnet 4.Any PC",
+  "options": [
+   "Only 1",
+   "1 and 2",
+   "Only 3",
+   "3 and 4"
+  ],
+  "expl": "Telnet is a remote login protocol for logging into and operating a distant computer. Video conferencing and talking on the phone are not remote login, so only statement 3 is correct."
+ },
+ "pyq-suchna2023-084": {
+  "q": "First Lokayukta of Rajasthan?",
+  "options": [
+   "D. P. Gupta",
+   "M. L. Joshi",
+   "K. S. Sidhu",
+   "I. D. Dua"
+  ],
+  "expl": "The first Lokayukta of Rajasthan was Justice I. D. Dua, who took office in 1973. The other names belong to later Lokayuktas/officials, so I. D. Dua is correct."
+ },
+ "pyq-suchna2023-085": {
+  "q": "Find surface area of cuboid. I. l+b+h=20 cm. II. Diagonal=5 root5 cm.",
+  "options": [
+   "I alone sufficient",
+   "II alone sufficient",
+   "Both together necessary",
+   "Both not sufficient"
+  ],
+  "expl": "A cuboid's surface area is 2(lb+bh+hl), and (l+b+h) squared equals l squared + b squared + h squared + 2(lb+bh+hl). Statement I gives the sum and statement II's diagonal gives the sum of squares, so both together are necessary."
+ },
+ "pyq-suchna2023-086": {
+  "q": "_______ is separation of logical view of data from its implementation.",
+  "options": [
+   "Control Structure",
+   "Data Abstraction",
+   "Testing",
+   "Initialisation"
+  ],
+  "expl": "In Data Abstraction, the user sees the logical form of data while its internal storage implementation stays hidden. This separation of logical view and implementation is its definition."
+ },
+ "pyq-suchna2023-087": {
+  "q": "3 1/8 + 1 3/2 + 3 3/4 = ?",
+  "options": [
+   "5 19/8",
+   "7 19/8",
+   "6 19/8",
+   "7 17/8"
+  ],
+  "expl": "Converting to fractions: 25/8 + 5/2 + 15/4 = 25/8 + 20/8 + 30/8 = 75/8 = 9.375. The option 7 19/8 also equals 7 + 2.375 = 9.375, so despite its unusual form it is correct."
+ },
+ "pyq-suchna2023-088": {
+  "q": "Expression to check age1, age2, age3 all equal?",
+  "options": [
+   "age1 = age2 = age3",
+   "age1 == age2 and age2 == age3",
+   "age1 != age2 != age3",
+   "age1 = age2 and age2 = age3"
+  ],
+  "expl": "Checking equality needs the == operator and joining both conditions needs and: age1 == age2 and age2 == age3. A single = assigns a value and != checks inequality, so the second option is correct."
+ },
+ "pyq-suchna2023-089": {
+  "q": "Odd one out: (6,8,100),(5,9,99),(3,9,90),(7,8,113)",
+  "options": [
+   "(6,8,100)",
+   "(5,9,99)",
+   "(3,9,90)",
+   "(7,8,113)"
+  ],
+  "expl": "In the other groups, the sum of squares of the first two numbers is the third: 36+64=100, 9+81=90 and 49+64=113. But 25+81=106, not 99, so (5,9,99) is the odd one out."
+ },
+ "pyq-suchna2023-090": {
+  "q": "In LAN, connectivity using Wi-Fi or _______ cables.",
+  "options": [
+   "TV",
+   "Radio",
+   "Mobile",
+   "Ethernet"
+  ],
+  "expl": "In a LAN, wired connectivity is through Ethernet cable, while wireless uses Wi-Fi. TV, radio or mobile cable are not standard LAN medium categories, so Ethernet is correct."
+ },
+ "pyq-suchna2023-091": {
+  "q": "Solid state memory sticks in various storage sizes are -",
+  "options": [
+   "Cache",
+   "Compact Drive",
+   "Pen Drives",
+   "Printer"
+  ],
+  "expl": "A pen drive is a solid-state storage stick with flash memory, available in various capacities. Cache is the CPU's fast temporary memory and a printer is an output device, so Pen Drives is correct."
+ },
+ "pyq-suchna2023-092": {
+  "q": "Four persons each shake hands with every other. Total handshakes?",
+  "options": [
+   "10",
+   "12",
+   "6",
+   "5"
+  ],
+  "expl": "Each handshake is a pair of two persons; among 4 persons the number of pairs is (4x3)/2 = 6. So there are 6 handshakes in total, not 12, because A-B and B-A are the same handshake."
+ },
+ "pyq-suchna2023-093": {
+  "q": "NetBeans visual drag-drop front-end components example is _______.",
+  "options": [
+   "Debugger",
+   "Plug ins",
+   "Radio buttons",
+   "Keypad"
+  ],
+  "expl": "In NetBeans' GUI designer, components such as radio buttons, text fields and buttons are dragged and dropped to build the front-end. A debugger and plug-in are not visual GUI components, so Radio buttons is the correct example."
+ },
+ "pyq-suchna2023-094": {
+  "q": "_______ signals are discrete and generated by digital modulations.",
+  "options": [
+   "Analog",
+   "Digital",
+   "Noise",
+   "Bandwidth"
+  ],
+  "expl": "A digital signal has discrete values, generally 0 and 1 levels, and can be produced by digital modulation. An analogue signal changes continuously, so Digital is correct here."
+ },
+ "pyq-suchna2023-095": {
+  "q": "QR has three distinct squares: two at top sides, last at _______ of bottom.",
+  "options": [
+   "Left",
+   "Top",
+   "Right",
+   "Center"
+  ],
+  "expl": "Of the QR code's three large position markers, two are at the top corners and the third is at the bottom left. Scanners identify the QR's orientation from these; the bottom right corner stays empty, so Left is correct."
+ },
+ "pyq-suchna2023-096": {
+  "q": "_______ protects trusted private network from untrusted outside network.",
+  "options": [
+   "Bridge",
+   "Cookies",
+   "Firewall",
+   "SSL"
+  ],
+  "expl": "A firewall controls traffic by rules between a trusted private network and an untrusted outside network. Cookies store data and SSL encrypts communication, so the protective wall is the Firewall."
+ },
+ "pyq-suchna2023-097": {
+  "q": "HLL program steps: 1.Compiled to object 2.Source loaded 3.Compiler reads 4.Machine routines 5.Compiler removed. Correct sequence?",
+  "options": [
+   "2,3,1,4,5",
+   "5,4,3,2,1",
+   "3,2,1,4,5",
+   "4,5,1,2,3"
+  ],
+  "expl": "First the source program is loaded, then the compiler reads it and converts it to object/machine form, after which machine routines run and finally the compiler can be removed. So the correct sequence is 2, 3, 1, 4, 5."
+ },
+ "pyq-suchna2023-130": {
+  "q": "There are 6,000 teachers in all in a state. Their district-wise distribution (pie chart) is: A 14%, B 16%, C 28%, D 15%, E 21%, F 6%. How many teachers should be sent from district C to district F so that the number of teachers of both the districts becomes equal?",
+  "options": [
+   "1020",
+   "660",
+   "960",
+   "840"
+  ],
+  "expl": "Teachers in district C = 28% of 6000 = 1680 and in F = 6% of 6000 = 360. The difference is 1320; to equalise, half the difference, i.e. 660 teachers, must move from C to F, leaving 1020 in each district."
+ },
+ "pyq-suchna2023-131": {
+  "q": "There are 6,000 teachers in all in a state. Their district-wise distribution (pie chart) is: A 14%, B 16%, C 28%, D 15%, E 21%, F 6%. If the number of teachers of district C is doubled and the number of teachers of district D is made three times, then what will the difference between the number of teachers of the two districts be?",
+  "options": [
+   "960",
+   "720",
+   "840",
+   "660"
+  ],
+  "expl": "District C has 28% of 6000 = 1680 teachers; doubled, that is 3360. District D has 15% of 6000 = 900; tripled, that is 2700. The difference is 3360 - 2700 = 660."
+ },
+ "pyq-suchna2023-132": {
+  "q": "There are 6,000 teachers in all in a state. Their district-wise distribution (pie chart) is: A 14%, B 16%, C 28%, D 15%, E 21%, F 6%. What will the ratio of the number of teachers of district C to that of district B be?",
+  "options": [
+   "5 : 4",
+   "6 : 4",
+   "7 : 4",
+   "4 : 7"
+  ],
+  "expl": "District C's share is 28% and B's is 16%, so the ratio of teachers is also 28 : 16. Dividing both by 4 gives 7 : 4."
+ },
+ "pyq-suchna2023-133": {
+  "q": "There are 6,000 teachers in all in a state. Their district-wise distribution (pie chart) is: A 14%, B 16%, C 28%, D 15%, E 21%, F 6%. What will the ratio of the number of teachers of districts E and D to the number of teachers of districts B, A and F be?",
+  "options": [
+   "1 : 1",
+   "2 : 3",
+   "3 : 2",
+   "3 : 4"
+  ],
+  "expl": "E + D together are 21% + 15% = 36% and B + A + F together are 16% + 14% + 6% = 36%. Both groups are equal, so the ratio is 1 : 1."
+ },
+ "pyq-suchna2023-098": {
+  "q": "Operating system allows file system to -",
+  "options": [
+   "Rearrange characters",
+   "Create/access/maintain directory and protect files",
+   "Change extension",
+   "Transfer files"
+  ],
+  "expl": "The operating system's file system makes it possible to create, access and maintain directories and to handle file protection/permissions. Rearranging letters or changing extensions is not its basic function, so the second option is correct."
+ },
+ "pyq-suchna2023-099": {
+  "q": "IPSEC, IP encapsulation and tunneling technologies used in _______ only.",
+  "options": [
+   "Intranet",
+   "TCP",
+   "VPN",
+   "Internet"
+  ],
+  "expl": "IPsec, IP encapsulation and tunneling are used to create a secure tunnel in a Virtual Private Network (VPN). TCP is only a transport protocol and a general intranet/internet is not the specific name of these technologies, so VPN is correct."
+ },
+ "pyq-suchna2023-100": {
+  "q": "Wrong number: 145, 122, 92, 82, 65, 50",
+  "options": [
+   "65",
+   "92",
+   "82",
+   "122"
+  ],
+  "expl": "The differences should decrease as 23, 21, 19, 17, 15: 145-23=122, 122-21=101, 101-19=82, 82-17=65, 65-15=50. So 92 is the wrong number; 101 should be in its place."
+ },
+ "pyq-suchna2023-101": {
+  "q": "Can we create mp4 file of PowerPoint presentation?",
+  "options": [
+   "Only slides",
+   "Only mp3",
+   "Only animation",
+   "We can create mp4"
+  ],
+  "expl": "A PowerPoint presentation can be exported as an MP4 video through File, Export, including slides, animation and timings. So options limited to slides or mp3 are wrong and We can create mp4 is correct."
+ },
+ "pyq-suchna2023-102": {
+  "q": "If file mode is 'r', we can only _______ file contents.",
+  "options": [
+   "read",
+   "write",
+   "delete",
+   "overwrite"
+  ],
+  "expl": "File mode r means read-only; the file's contents can only be read. Writing or overwriting needs modes such as w or a, so read is correct."
+ },
+ "pyq-suchna2023-103": {
+  "q": "A,B,C,D,E around circular table facing centre; D between A and E, C between B and E clockwise. Immediate left of B?",
+  "options": [
+   "C",
+   "D",
+   "E",
+   "A"
+  ],
+  "expl": "From the given neighbour conditions, the circular seating order puts C immediately to the left of B. With everyone facing the centre, left and right must be understood opposite to the order, so the answer is C."
+ },
+ "pyq-suchna2023-104": {
+  "q": "Full form of WYSIWYG is _______.",
+  "options": [
+   "What you Set is what you Get",
+   "What you See is what you Get",
+   "What you Simplify is what you Generate",
+   "What you Send is what you Generate"
+  ],
+  "expl": "WYSIWYG stands for What You See Is What You Get: what appears on screen while editing is what the final output looks like. Expansions with Set, Simplify or Send are wrong."
+ },
+ "pyq-suchna2023-105": {
+  "q": "Text editors, libraries, compilers, testing platforms available in _______ framework of IDE.",
+  "options": [
+   "Multiple",
+   "Different",
+   "Single",
+   "None of these"
+  ],
+  "expl": "An IDE makes text editor, libraries, compiler and testing platform available in a single framework. This integration is the IDE's main feature, so Single is correct, not Multiple or Different."
+ },
+ "pyq-suchna2023-106": {
+  "q": "Angle to tree top 60 degrees; moving away angle changes; breadth of river? I. Changed angle 30 degrees. II. Moved 40 m away, angle 30 degrees.",
+  "options": [
+   "I alone sufficient",
+   "II alone sufficient",
+   "Both necessary",
+   "Both not sufficient"
+  ],
+  "expl": "Statement II gives the 40 m distance and the changed 30 degree angle, while the initial 60 degree angle is in the question. From these, trigonometry gives the height and the river's breadth; statement I, giving only an angle, provides no scale, so II alone is sufficient."
+ },
+ "pyq-suchna2023-107": {
+  "q": "Memory device composed of transistors/capacitors, fast data access - who am I? (final key)",
+  "options": [
+   "Dynamic ROM",
+   "Static RAM",
+   "Dynamic RAM",
+   "Static ROM"
+  ],
+  "expl": "The mention of capacitors in the question suggests DRAM, but pointing to fast data access and a transistor-based structure, the final answer key accepts Static RAM. SRAM is built from flip-flops and is faster than DRAM, so by the key this is the answer."
+ },
+ "pyq-suchna2023-108": {
+  "q": "Rashi twice as old as Sunita; 3 years ago three times as old. Rashi now?",
+  "options": [
+   "12 years",
+   "8 years",
+   "6 years",
+   "7 years"
+  ],
+  "expl": "Let Sunita's age be x, so Rashi's age is 2x; three years ago 2x-3 = 3(x-3). This gives x = 6, so Rashi's present age is 12 years."
+ },
+ "pyq-suchna2023-109": {
+  "q": "Data transmission via modem: data first converted to _______ from _______. (final key)",
+  "options": [
+   "Analog, Analog",
+   "Analog, Digital",
+   "Digital, Analog",
+   "Digital, Digital"
+  ],
+  "expl": "A modem converts the computer's digital data into an analogue signal fit for a telephone line, called modulation. The question asks converted to ___ from ___, so the order is Analog, Digital; on receipt, demodulation reverses the process."
+ },
+ "pyq-suchna2023-110": {
+  "q": "Octal number system base is _______.",
+  "options": [
+   "10",
+   "8",
+   "16",
+   "4"
+  ],
+  "expl": "The octal number system has 8 digits, 0 to 7, so its base is 8. Base 10 is decimal, 16 hexadecimal and 4 quaternary."
+ },
+ "pyq-suchna2023-111": {
+  "q": "Earth=Water, Water=Sky, Sky=Land, Land=Roof. Where would bird fly?",
+  "options": [
+   "Sky",
+   "Land",
+   "Water",
+   "Roof"
+  ],
+  "expl": "A bird actually flies in the Sky, and in the code language Sky is called Land. So the answer is not the real place but its code name, Land."
+ },
+ "pyq-suchna2023-112": {
+  "q": "Student behaving rudely, physically hurting others. I. Expel. II. Counsellor sessions.",
+  "options": [
+   "Only I",
+   "Only II",
+   "Both I and II",
+   "None"
+  ],
+  "expl": "A student behaving rudely and hurting others should first be understood and reformed through counsellor sessions. Direct expulsion is a harsh step giving no chance to reform, so only II is correct."
+ },
+ "pyq-suchna2023-113": {
+  "q": "fact(N): if N=0 return 1 else return N*fact(N-1). Example of _______.",
+  "options": [
+   "Selection",
+   "Sorting",
+   "Recursion",
+   "Displacement"
+  ],
+  "expl": "fact(N) calls its own smaller form fact(N-1) and stops at N=0; a function calling itself is Recursion. It is not sorting or selection, so Recursion is correct."
+ },
+ "pyq-suchna2023-114": {
+  "q": "Repeated division by 2 converts _______ to _______.",
+  "options": [
+   "Decimal, Binary",
+   "Binary, Decimal",
+   "Decimal, Decimal",
+   "Binary, Binary"
+  ],
+  "expl": "Repeatedly dividing a decimal number by 2 and writing the remainders in reverse order gives its binary form. So the conversion is from Decimal to Binary, not the reverse."
+ },
+ "pyq-suchna2023-115": {
+  "q": "_______ analog signal and _______ digital signal example respectively.",
+  "options": [
+   "Smell, scanning",
+   "Scanning, smell",
+   "Smell, speech",
+   "Word document, speech"
+  ],
+  "expl": "A quantity like smell changes continuously, so it is an analogue signal example; scanning converts an object into digital pixels/data, so it belongs to the digital side. As per the final key, the pair Smell, scanning is correct."
+ },
+ "pyq-suchna2023-116": {
+  "q": "Ravi/Kunal: Hockey,Volleyball. Sachin/Ravi: Hockey,Baseball. Gaurav/Kunal: Cricket,Volleyball. Sachin/Gaurav/Mohan: Football,Baseball. Good in Baseball,Cricket,Volleyball,Football?",
+  "options": [
+   "Sachin",
+   "Kunal",
+   "Gaurav",
+   "Ravi"
+  ],
+  "expl": "Gaurav appears with Kunal in cricket and volleyball and in the Sachin-Mohan group in football and baseball. Thus he is good at all four games — baseball, cricket, volleyball and football — so Gaurav is correct."
+ },
+ "pyq-suchna2023-117": {
+  "q": "Ascending order of (.01)^3, 0.0011, .0012, -1.0, 0.15 - last number?",
+  "options": [
+   "(.01)^3",
+   ".0012",
+   "0.15",
+   "-1.0"
+  ],
+  "expl": "Among the values, -1.0 is smallest, followed by (.01) cubed = 0.000001, 0.0011 and 0.0012. The largest number is 0.15, so it comes last in ascending order."
+ },
+ "pyq-suchna2023-118": {
+  "q": "Cost of fencing rectangle at Rs10/m. I. Length 30 m. II. Breadth twice length.",
+  "options": [
+   "I alone sufficient",
+   "II alone sufficient",
+   "Both together necessary",
+   "Both not sufficient"
+  ],
+  "expl": "Fencing cost comes from the perimeter 2(length+breadth) x 10 rupees. Statement I gives the length and statement II the breadth relation; neither alone gives the perimeter, so both together are necessary."
+ },
+ "pyq-suchna2023-119": {
+  "q": "Smallest 6-digit number exactly divisible by 201 is -",
+  "options": [
+   "100500",
+   "100098",
+   "100089",
+   "100299"
+  ],
+  "expl": "The smallest 6-digit number is 100000; 201x497 = 99897 and the next multiple is 201x498 = 100098. So the smallest 6-digit number exactly divisible by 201 is 100098."
+ },
+ "pyq-suchna2023-120": {
+  "q": "May 2017 malware infected ~2 lakh computers, demanded Bitcoin, made victims cry. Known as _______.",
+  "options": [
+   "Wanna Cry",
+   "Baby Cry",
+   "Crypto Cry",
+   "Node Cry"
+  ],
+  "expl": "The WannaCry ransomware that spread in May 2017 infected about two lakh computers and demanded Bitcoin ransom. The word cry and the ransom incident identify it; Baby Cry, Crypto Cry or Node Cry are not real names."
+ },
+ "pyq-suchna2023-121": {
+  "q": "IDE stands for Integrated Development _______.",
+  "options": [
+   "Enterprises",
+   "Environment",
+   "Evolution",
+   "Educational"
+  ],
+  "expl": "IDE stands for Integrated Development Environment, where tools to write, run and debug code are available together. Enterprises, Evolution or Educational are not part of this technical term."
+ },
+ "pyq-suchna2023-122": {
+  "q": "If 15a+15b=750, average of a and b?",
+  "options": [
+   "30",
+   "45",
+   "25",
+   "15"
+  ],
+  "expl": "Dividing 15a+15b = 750 by 15 gives a+b = 50. The average of two numbers is (a+b)/2 = 50/2 = 25, so the answer is 25."
+ },
+ "pyq-suchna2023-123": {
+  "q": "No cap is socks. Some caps are gloves. Conclusions I.All gloves socks II.All socks gloves III.Some gloves caps",
+  "options": [
+   "Only I",
+   "Only II",
+   "Only III",
+   "None"
+  ],
+  "expl": "The converse of Some caps are gloves, namely Some gloves are caps, is always true, so conclusion III follows. Nothing is given about all gloves or all socks, so I and II do not follow."
+ },
+ "pyq-suchna2023-124": {
+  "q": "_______ grants legal rights to creators for original work.",
+  "options": [
+   "IPR",
+   "Copyright",
+   "Trademark",
+   "Licensing"
+  ],
+  "expl": "Copyright gives creators legal rights over original literary, artistic or creative work. A trademark is for brand identity and IPR is the broader category of these rights, so the specific answer is Copyright."
+ },
+ "pyq-suchna2023-125": {
+  "q": "Greatest possible length measuring 80 m 64 cm and 96 m?",
+  "options": [
+   "384 cm",
+   "960 cm",
+   "840 cm",
+   "480 cm"
+  ],
+  "expl": "80 m 64 cm = 8064 cm and 96 m = 9600 cm; the greatest length measuring both exactly is their HCF. The HCF of 8064 and 9600 is 384 cm, so that is the maximum measure."
+ },
+ "pyq-suchna2023-126": {
+  "q": "IDE is environment of tools like _______.",
+  "options": [
+   "Text Editor",
+   "Debugger",
+   "Compiler",
+   "All of these"
+  ],
+  "expl": "An IDE integrates all the basic software development tools, including text editor, compiler and debugger. So an option limited to one tool is incomplete and All of these is correct."
+ },
+ "pyq-suchna2023-127": {
+  "q": "Which is not a way to protect system from malware?",
+  "options": [
+   "Opening pop-ups",
+   "Firewall protection",
+   "Avoid public Wi-Fi",
+   "Regular backup"
+  ],
+  "expl": "Opening unknown pop-ups can open malware or fraud sites, so it is not a way to protect a system. A firewall, caution on public Wi-Fi and regular backups help security, so Opening pop-ups is the exception."
+ }
+};
+  Object.keys(X).forEach(function (id) { E[id] = X[id]; });
+})();
