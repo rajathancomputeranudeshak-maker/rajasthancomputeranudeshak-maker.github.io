@@ -2117,7 +2117,7 @@ Object.assign(window.NOTES, {
     cur.sections = [
       { h: 'नियम — क्या पढ़ना है, क्या नहीं', points: [
         'केवल राजस्थान (विशेष बल) + भारत। विश्व करेंट अफेयर्स शून्य — PYQ साक्ष्य में विश्व प्रश्न नहीं मिले, इसलिए समय वहाँ न लगाएँ।',
-        'केवल पिछले 6–8 माह के तथ्य परीक्षा उपयोगी हैं। वर्तमान बैंक मई–दिसंबर 2026: कुल 300 प्रश्न (राजस्थान 185, भारत 115, विश्व 0), हर प्रश्न पर माह अंकित।',
+        'केवल पिछले 6–8 माह के तथ्य परीक्षा उपयोगी हैं। वर्तमान बैंक मई–दिसंबर 2026: कुल 309 प्रश्न (राजस्थान 190, भारत 119, विश्व 0), हर प्रश्न पर माह अंकित।',
         'जनवरी–अप्रैल 2026 के माह-प्रश्न समय-सीमा से बाहर हो चुके हैं; उस अवधि के स्थायी तथ्य (बजट 11 फरवरी 2026, युवा स्वरोज़गार 15 जनवरी 2026) अर्थव्यवस्था नोट्स में सुरक्षित हैं — वही पढ़ें।',
         'प्राथमिकता क्रम: योजना व flagship कार्यक्रम > बजट व आर्थिक समीक्षा आँकड़े > सरकारी डेटा व रैंकिंग > नियुक्ति > पुरस्कार > खेल > विज्ञान-तकनीक।'
       ]},
@@ -2152,7 +2152,7 @@ Object.assign(window.NOTES, {
           .replace('☐ प्रमुख योजनाएँ (योजना-विषय): लाभार्थी, राशि, प्रारंभ वर्ष व लक्ष्य।',
             '☑ प्रमुख योजनाएँ (योजना-विषय) ✓ तैयार: लाडो, आयुष्मान आरोग्य व दुर्घटना बीमा, पालनहार, किसान सम्मान, पेंशन, कन्यादान, रसोई गैस, अनुप्रति, युवा स्वरोज़गार — लाभार्थी, राशि, प्रारंभ वर्ष व लक्ष्य सहित।')
           .replace('☐ जनवरी–दिसंबर 2026 राजस्थान व भारत करेंट अफेयर्स; विश्व करेंट अफेयर्स शून्य।',
-            '☑ करेंट अफेयर्स ✓ तैयार: मई–दिसंबर 2026 माह-वार बैंक 300 प्रश्न (राजस्थान 185, भारत 115, विश्व 0); जनवरी–अप्रैल के स्थायी तथ्य बजट-योजना नोट्स में; विश्व करेंट अफेयर्स शून्य।');
+            '☑ करेंट अफेयर्स ✓ तैयार: मई–दिसंबर 2026 माह-वार बैंक 309 प्रश्न (राजस्थान 190, भारत 119, विश्व 0); जनवरी–अप्रैल के स्थायी तथ्य बजट-योजना नोट्स में; विश्व करेंट अफेयर्स शून्य।');
       });
     });
   }
@@ -2174,3 +2174,145 @@ Object.assign(window.NOTES, {
 (window.NOTES["history"]||{sections:[]}).sections.push({h:"PYQ बार-बार — प्राचीन स्थल, अभिलेख व खेजड़ली (तीसरी परत)",points:["आहड़ उदयपुर में आयड़ नदी किनारे ताम्रपाषाणिक आहड़-बनास संस्कृति का स्थल है; ताँबे के कारण इसे ताम्रवती कहा गया और यहाँ काले-लाल मृदभांड मिले। ⚠ जाल: आहड़ हड़प्पा स्थल नहीं, ताम्रपाषाणिक स्थल है।", "गणेश्वर सीकर में कांतली नदी किनारे है; यहाँ ताँबे की वस्तुएँ मिलीं और इसे ताम्र संस्कृतियों की जननी कहा जाता है। ⚠ जाल: गणेश्वर उदयपुर में नहीं, सीकर में है।", "बालाथल उदयपुर व गिलुंड राजसमंद आहड़ संस्कृति के स्थल हैं; बालाथल से किलेबंद बस्ती के साक्ष्य मिले। ⚠ जाल: गिलुंड उदयपुर जिले में नहीं, राजसमंद में है।", "बागोर भीलवाड़ा में कोठारी नदी किनारे मध्यपाषाणिक स्थल है; यहाँ लघु पाषाण उपकरण और पशुपालन के प्रारंभिक साक्ष्य मिले। ⚠ जाल: बागोर ताम्रपाषाणिक नहीं, मध्यपाषाणिक स्थल है।", "घोसुंडी अभिलेख चित्तौड़गढ़ क्षेत्र से मिला, संस्कृत भाषा व ब्राह्मी लिपि में है और भागवत संप्रदाय का प्राचीन अभिलेखीय साक्ष्य देता है। ⚠ जाल: घोसुंडी अभिलेख चौहान वंशावली का नहीं है।", "बिजौलिया अभिलेख 1170 ई. का है, चौहान शासक सोमेश्वर के काल में बना और चौहान वंशावली की जानकारी देता है। ⚠ जाल: बिजौलिया अभिलेख भागवत धर्म का साक्ष्य नहीं है, वह घोसुंडी है।", "खेजड़ली बलिदान 1730 में जोधपुर क्षेत्र में हुआ; अमृता देवी बिश्नोई के नेतृत्व में खेजड़ी वृक्षों की रक्षा में 363 बिश्नोई शहीद हुए, उस समय मारवाड़ के शासक अभय सिंह थे। ⚠ जाल: खेजड़ली घटना चिपको आंदोलन से पहले की है, 1973 की नहीं।", "एकीकरण का अंतिम चरण 1 नवंबर 1956 को पूरा हुआ, जब अजमेर-मेरवाड़ा व आबू क्षेत्र राजस्थान में मिले और सिरोंज मध्य प्रदेश को गया। ⚠ जाल: राजस्थान दिवस 1 नवंबर नहीं, 30 मार्च है।"]});
 (window.NOTES["culture"]||{sections:[]}).sections.push({h:"PYQ बार-बार — लोक नाट्य, वाद्य व त्योहार-तिथि (तीसरी परत)",points:["ख्याल लोक नाट्य — कुचामनी ख्याल लच्छीराम व कुचामन से, शेखावाटी ख्याल नानूराम से, अलीबख्श ख्याल मुंडावर अलवर से और तुर्रा-कलंगी मेवाड़ में शिव-शक्ति संवाद से जुड़ा है। ⚠ जाल: कुचामनी ख्याल बीकानेर का नहीं है।", "रम्मत बीकानेर-जैसलमेर क्षेत्र का होली पर होने वाला लोक नाट्य है; तमाशा जयपुर का भट्ट परिवार से जुड़ा है; नौटंकी भरतपुर-धौलपुर पूर्वी क्षेत्र में प्रचलित है। ⚠ जाल: तमाशा बीकानेर का नहीं, जयपुर का है।", "वाद्य-समुदाय सुमेलन — कामायचा मांगणियार समुदाय का, सिंधी सारंगी लंगा समुदाय की, रावणहत्था पाबूजी के भोपों का और जंतर देवनारायणजी के भोपों का वाद्य है। ⚠ जाल: जंतर पाबूजी का नहीं, देवनारायणजी का वाद्य है।", "वाद्य वर्ग — कामायचा व रावणहत्था तत, अलगोजा सुषिर, नगाड़ा व ढोलक अवनद्ध, खड़ताल व मोरचंग घन वाद्य हैं; भपंग अलवर-मेवात क्षेत्र का वाद्य है। ⚠ जाल: अलगोजा तत वाद्य नहीं, सुषिर वाद्य है।", "फड़ चित्रकला के शाहपुरा भीलवाड़ा के कलाकार श्रीलाल जोशी को 2006 में पद्मश्री मिला। ⚠ जाल: फड़ का केंद्र नाथद्वारा नहीं, शाहपुरा है; नाथद्वारा पिछवाई का है।", "कठपुतली नट-भाट समुदायों की डोर कठपुतली कला है, जिसमें अमर सिंह राठौड़ की कथा प्रसिद्ध है और उदयपुर इसका प्रमुख केंद्र है। ⚠ जाल: कठपुतली छाया नाट्य नहीं, डोर से चलने वाली कला है।", "तृतीया त्योहार क्रम — गणगौर चैत्र शुक्ल तृतीया, आखा तीज वैशाख शुक्ल तृतीया, छोटी तीज श्रावण शुक्ल तृतीया और कजली तीज भाद्रपद कृष्ण तृतीया को बूंदी में प्रसिद्ध है। ⚠ जाल: कजली तीज श्रावण में नहीं, भाद्रपद कृष्ण पक्ष में है।", "स्वांग बहरूपिया कला है; भीलवाड़ा के जानकीलाल भांड इसके प्रसिद्ध कलाकार हैं। ⚠ जाल: स्वांग ख्याल की शैली नहीं, वेश बदलकर अभिनय की कला है।"]});
 (window.NOTES["polity"]||{sections:[]}).sections.push({h:"PYQ बार-बार — प्रशासनिक ढाँचा व संवैधानिक पद (तीसरी परत)",points:["राजस्थान विधानसभा में प्रोटेम अध्यक्ष राज्यपाल द्वारा नियुक्त होता है, नए विधायकों को शपथ दिलाता है और अध्यक्ष के चुनाव तक कार्यवाही चलाता है। ⚠ जाल: प्रोटेम अध्यक्ष स्थायी अध्यक्ष नहीं होता।", "राजस्थान मंत्रिपरिषद का अधिकतम आकार विधानसभा की 15 प्रतिशत अर्थात मुख्यमंत्री सहित 30 और न्यूनतम 12 है; यह व्यवस्था 91वें संशोधन से अनुच्छेद 164(1A) में है। ⚠ जाल: 30 की सीमा मंत्रियों की है, मुख्यमंत्री उससे अलग नहीं गिना जाता।", "RPSC के अध्यक्ष व सदस्य राज्यपाल द्वारा अनुच्छेद 316 के तहत नियुक्त होते हैं; कार्यकाल 6 वर्ष या 62 वर्ष आयु, जो पहले हो। ⚠ जाल: RPSC सदस्य की आयु सीमा 65 वर्ष नहीं, 62 वर्ष है; 65 संघ लोक सेवा आयोग की है।", "जिला कलेक्टर जिले का प्रशासनिक प्रमुख होता है; राजस्व, जिला मजिस्ट्रेट के रूप में कानून-व्यवस्था समन्वय, चुनाव व आपदा प्रबंधन उसके प्रमुख कार्य हैं। ⚠ जाल: जिला पुलिस का प्रमुख कलेक्टर नहीं, पुलिस अधीक्षक होता है।", "उपखंड अधिकारी उपखंड स्तर पर, तहसीलदार तहसील स्तर पर राजस्व कार्य देखता है और पटवारी पटवार हल्के के भूमि अभिलेख रखता है। ⚠ जाल: पटवारी तहसील का प्रमुख नहीं, सबसे निचली राजस्व इकाई का कर्मचारी है।", "संभाग प्रशासनिक इकाई है, संवैधानिक इकाई नहीं; संभागीय आयुक्त व्यवस्था 1962 में समाप्त कर 1987 में पुनः लागू हुई। ⚠ जाल: संभाग का उल्लेख संविधान में नहीं है।", "पंचायत व नगर निकाय चुनाव राज्य निर्वाचन आयोग कराता है, जबकि लोकसभा व विधानसभा चुनाव भारत निर्वाचन आयोग कराता है। ⚠ जाल: पंचायत चुनाव भारत निर्वाचन आयोग नहीं कराता।", "राजस्थान उच्च न्यायालय का उद्घाटन 29 अगस्त 1949 को जोधपुर में हुआ और प्रथम मुख्य न्यायाधीश कमला कांत वर्मा थे। ⚠ जाल: उच्च न्यायालय की प्रधान पीठ जयपुर में नहीं, जोधपुर में है।"]});
+
+/* 2026-12-22 audit fix (P1 notes): patle computer section sirf maujooda asal
+   PYQ prashnon ki vyakhyaon ke tathyon se bhare gaye — naya tathya invent
+   nahi. Duplicate generic heading vishay-specific, stale ginati bank-index
+   ki asal ginati se (reasoning 965, CA 309, kul 17,676). */
+(function () {
+  var N = window.NOTES || {};
+  var LABEL = { fundamentals: 'कंप्यूटर मूलभूत', office: 'MS Office', geography: 'भूगोल', culture: 'कला-संस्कृति', science: 'सामान्य विज्ञान', history: 'इतिहास', polity: 'राजव्यवस्था', economy: 'अर्थव्यवस्था', dsa: 'DSA', security: 'Network Security', sad: 'System Analysis & Design', web: 'Internet/Web/IoT', pedagogy: 'शिक्षाशास्त्र', law: 'कानून', hindi: 'हिंदी' };
+  Object.keys(N).forEach(function (k) {
+    var d = N[k]; if (!d || !d.sections) return;
+    var seen = {};
+    d.sections.forEach(function (s) {
+      if (/^परीक्षा ट्रिक$/.test(s.h)) s.h = 'परीक्षा ट्रिक — ' + (LABEL[k] || k);
+      if (/^अंतिम दोहराव — कथन जाँच(ें)?$/.test(s.h)) s.h = 'अंतिम दोहराव — ' + (LABEL[k] || k) + ' कथन जाँचें';
+      if (seen[s.h]) { seen[s.h]++; s.h = s.h + ' (' + seen[s.h] + ')'; } else seen[s.h] = 1;
+      s.points = s.points.map(function (p) {
+        return p.replace(/17,367 वास्तविक PYQ \+ 300 करेंट अफेयर्स \(कुल 17,667\)/g, '17,367 वास्तविक PYQ + 309 करेंट अफेयर्स (कुल 17,676)')
+          .replace(/17,367 वास्तविक PYQ \+ 300 करेंट अफेयर्स = 17,667/g, '17,367 वास्तविक PYQ + 309 करेंट अफेयर्स = 17,676')
+          .replace(/968 PYQ/g, '965 PYQ')
+          .replace(/कंप्यूटर व MS Office \(972 PYQ/g, 'कंप्यूटर व MS Office (960 PYQ')
+          .replace(/राजस्थान भूगोल के 2,556 PYQ/g, 'राजस्थान भूगोल के 2,545 PYQ')
+          .replace(/\(2,556 PYQ;/g, '(2,545 PYQ;')
+          .replace(/\(1,752 PYQ;/g, '(1,747 PYQ;')
+          .replace(/\(1,626 PYQ;/g, '(1,620 PYQ;')
+          .replace(/\(1,270 PYQ;/g, '(1,268 PYQ;')
+          .replace(/हिंदी व्याकरण \(1,695 PYQ;/g, 'हिंदी व्याकरण (1,690 PYQ;')
+          .replace(/अंग्रेज़ी \(850 PYQ;/g, 'अंग्रेज़ी (849 PYQ;');
+      });
+    });
+    if (d.title) d.title = d.title.replace(/968 PYQ/g, '965 PYQ');
+  });
+  if (window.MAKKHAN_CHECKLIST) window.MAKKHAN_CHECKLIST.aadhar = '17,367 वास्तविक PYQ + 309 करेंट अफेयर्स = 17,676 प्रश्न';
+  function add(sub, head, pts) {
+    var d = N[sub]; if (!d) return;
+    for (var i = 0; i < d.sections.length; i++) {
+      if (d.sections[i].h === head) {
+        pts.forEach(function (p) { if (d.sections[i].points.indexOf(p) === -1) d.sections[i].points.push(p); });
+        return;
+      }
+    }
+  }
+  /* DBMS — asal PYQ: Anudeshak 2022/2026 Paper-II, Suchna 2023, LDC 2018 */
+  add('dbms', 'Keys', [
+    'Closure से superkey जाँचें: {A,C} से A→B, B→D, CD→E मिलकर सभी attribute आ जाएँ तो {A,C} superkey है (अनुदेशक 2026 PYQ)।',
+    'Super key में primary key के सभी attribute होने चाहिए — primary key VY हो तो Y-रहित VWXZ super key नहीं है।']);
+  add('dbms', 'Normalization', [
+    'Update anomaly: एक ही customer की जानकारी कई tuples में हो तो phone बदलने पर सब tuples बदलने पड़ते हैं, एक छूटा तो असंगति (अनुदेशक 2026 PYQ)।',
+    'A→B, B→C और A ही candidate key हो तो transitive dependency के कारण उच्चतम normal form 2NF है, 3NF नहीं।']);
+  add('dbms', 'SQL', [
+    'AVG aggregate function है — पंक्तियों के समूह पर औसत; SELECT/CREATE aggregate नहीं हैं।',
+    'बिना WHERE के DELETE तालिका की सभी पंक्तियाँ हटाता है, पर संरचना बनी रहती है; DROP व ALTER schema बदलने वाले DDL हैं।',
+    'Select व Project unary operator हैं (एक relation पर); Union व Product binary हैं।']);
+  add('dbms', 'Transaction और ACID', [
+    'REPEATABLE READ dirty read व non-repeatable read रोकता है, पर phantom read संभव रहता है; SERIALIZABLE उसे भी रोकता है (अनुदेशक 2026 PYQ)।',
+    'COMMIT TCL है; LOCK TABLE DML-संबंधी और REVOKE DDL समूह में गिना गया है (अनुदेशक 2022 PYQ सुमेलन)।']);
+  add('dbms', 'ER Model और अन्य', [
+    'View आभासी (virtual) तालिका है — भौतिक रूप से संग्रहीत नहीं होती; materialized view को ताज़ा रखने के लिए trigger प्रयुक्त होता है।',
+    'NoSQL प्रकार: Redis key-value, MongoDB/CouchDB document, Cassandra/HBase column-family; मित्रता जैसे संबंध-प्रधान डेटा के लिए graph database उपयुक्त है।',
+    'Physical data independence: disk पर storage structure बदलने से application नहीं बदलना पड़ता; logical बदलाव के लिए logical independence चाहिए।']);
+  /* OS — asal PYQ: Anudeshak 2022/2026, Suchna 2023, CET 2022 */
+  add('os', 'Process और Scheduling', [
+    'Process की 5 अवस्थाएँ: New, Ready, Running, Waiting, Terminated। Disk I/O माँगने पर running process Blocked (Waiting) में जाता है, I/O पूरा होने पर Ready में आता है।',
+    'सभी process समय 0 पर हों तो Non-preemptive SJF का average waiting time न्यूनतम होता है; Round Robin preemptive है — time quantum समाप्त होते ही CPU अगले process को मिलता है।']);
+  add('os', 'Memory Management', [
+    "Belady's anomaly FIFO page replacement में होती है — frames बढ़ाने पर भी page faults बढ़ सकते हैं; LRU/Optimal में नहीं।",
+    'LRU में सबसे लंबे समय से अप्रयुक्त page हटाया जाता है; page RAM में न हो तो page fault होता है।']);
+  add('os', 'Deadlock', [
+    'Race condition: साझा वस्तु पर एक साथ पहुँच से परिणाम समय-क्रम पर निर्भर हो जाए।',
+    'Counting semaphore: P संक्रिया मान घटाती है, V बढ़ाती है — प्रारंभ 8, 12 P और 7 V के बाद मान 8−12+7 = 3।']);
+  add('os', 'Computer Organization', [
+    'Kernel OS का मूल भाग है जो main memory में स्थायी रहता है; bootstrap loader ROM में रहता है ताकि चालू होते ही चल सके।',
+    'Spooler job queue बनाकर प्रबंधन करता है; NTFS = New Technology File System (Microsoft); वर्तमान directory से पथ relative path name कहलाता है।',
+    'Indexed allocation में index block से direct access मिलता है और external fragmentation नहीं होता; differential backup में अंतिम full backup के बाद के बदलाव आते हैं।']);
+  /* Networks — asal PYQ: Anudeshak 2022/2026, Suchna 2023, CET 2022 */
+  add('networks', 'OSI और TCP/IP मॉडल', [
+    'Network Layer logical addressing (IP) और networks के बीच routing करती है; Layer-2 switch MAC address table से frame सही port पर भेजता है।',
+    'संचार नियमों का समूह protocol कहलाता है; क्रम: स्रोत → ट्रांसमीटर → चैनल → रिसीवर → उपयोगकर्ता।']);
+  add('networks', 'TCP बनाम UDP', [
+    'UDP में TCP की flow control और retransmission सुविधा नहीं होती; UDP checksum से error detection फिर भी संभव है (अनुदेशक 2026 PYQ)।',
+    'TCP connection समाप्ति FIN flag से शुरू होती है; SYN स्थापना, RST आकस्मिक reset के लिए है।',
+    'Congestion avoidance में cwnd प्रति RTT लगभग एक MSS बढ़ता है; slow start में लगभग दोगुना होता है।']);
+  add('networks', 'IP और Addressing', [
+    'IPv4 header न्यूनतम 20 byte: HLEN=2 अर्थात 8 byte header वाला packet अस्वीकार होगा (अनुदेशक 2022 PYQ)।',
+    'Internet पर डेटा packets में बँटकर जाता है (packet switching); repeater कमज़ोर signal को पुनः शक्तिशाली बनाकर आगे भेजता है।']);
+  add('networks', 'प्रोटोकॉल और Port', [
+    'SMTP मेल भेजता/स्थानांतरित करता है; IMAP व POP मेल प्राप्त करने के protocol हैं। Telnet remote login का protocol है।',
+    'Checksum त्रुटि की पहचान करता है, सुधार नहीं करता; FTP के transmission mode: stream, block, compressed।']);
+  add('networks', 'Topology और माध्यम', [
+    'Mesh में n computers के wires = n(n−1)/2; 20 nodes के star (20 links) से पूर्ण mesh (190) बनाने में 170 अतिरिक्त links लगेंगे।',
+    'Bus topology सबसे कम सुरक्षित/विश्वसनीय है — मुख्य cable खराब तो पूरा network प्रभावित; switch destination MAC देखकर केवल संबंधित device को भेजता है, hub सबको।']);
+  /* DSA / Security / SAD / Web / IT — asal PYQ tathya */
+  add('dsa', 'Complexity', [
+    'केवल head pointer वाली singly linked list के अंत में insertion worst-case O(n) है — अंत तक traverse करना पड़ता है; tail pointer हो तो O(1)।',
+    'Adjacency matrix की space O(V²) है; O(V+E) adjacency list की है — sparse graph में list कुशल।']);
+  add('dsa', 'Tree व Graph', [
+    'Root height 0 और कुल height 4 वाले complete binary tree में nodes न्यूनतम 16, अधिकतम 31 होते हैं (अनुदेशक 2026 PYQ)।',
+    'BST में दो संतानों वाला node हटाने पर inorder predecessor या successor स्थान लेता है; linear doubly linked list में NULL pointer कुल 2 होते हैं (पहले का prev, अंतिम का next)।']);
+  add('dsa', 'Sorting व Searching', [
+    'Selection Sort: हर चरण में unsorted भाग का सबसे छोटा तत्व चुनकर पहले unsorted तत्व से बदलना — यही पहचान है।',
+    'Bubble Sort के एक pass में सबसे बड़ा तत्व अंत में पहुँच जाता है।']);
+  add('dsa', 'परीक्षा ट्रिक — DSA', [
+    'Postfix stack से बाएँ से दाएँ: 6 2 3 + * 4 − = 6×(2+3)−4 = 26; prefix दाएँ से बाएँ हल करना आसान रहता है।']);
+  add('security', 'मूल अवधारणाएँ', [
+    'Encryption से पहले का मूल संदेश plain text, बाद में cipher text कहलाता है; RSA asymmetric है, AES/DES/3DES symmetric।',
+    'Black Hat Hacker दुर्भावना से अनधिकृत प्रवेश करता है; White Hat अधिकृत सुरक्षा परीक्षण करता है।']);
+  add('security', 'हमले (Attacks)', [
+    'Rootkit OS को बदलकर स्वयं को छिपाता है और attacker को स्थायी privileged access देता है।',
+    'Eavesdropping: निजी संचार को बिना अनुमति वास्तविक समय में सुनना/monitor करना; WannaCry (मई 2017) Bitcoin फिरौती वाला ransomware था।']);
+  add('security', 'सुरक्षा उपाय', [
+    'Packet-filtering firewall IP, port व protocol देखकर stateless filtering करता है; connection state नहीं रखता।',
+    'VPN में IPsec, IP encapsulation व tunneling से सुरक्षित सुरंग बनती है; on-screen keyboard भौतिक keylogger से अपेक्षाकृत सुरक्षित है।']);
+  add('security', 'परीक्षा ट्रिक — Network Security', [
+    'Virus जीवन-चक्र: Dormant, Propagation, Triggering, Execution — Start कोई चरण नहीं है।',
+    'Password cracking: syllable, brute-force व hybrid — तीनों प्रकार हैं; Wi-Fi सुरक्षा जाँच का उपकरण Aircrack-ng है।']);
+  add('sad', 'SDLC मॉडल', [
+    'COCOMO लागत आकलन मॉडल है, software process model नहीं; operational feasibility जाँचती है कि प्रणाली उपयोग में प्रभावी रहेगी या नहीं।',
+    'Agile मूल्य: customer collaboration over contract negotiation; feasibility study में algorithm optimization नहीं होता।']);
+  add('sad', 'DFD व ER Diagram', [
+    'DFD black hole: केवल inbound flow, outbound नहीं — डेटा अंदर आता है, बाहर कुछ नहीं निकलता।',
+    'Decision table: ऊपर-बाएँ condition stub, ऊपर-दाएँ condition entry, नीचे-बाएँ action stub, नीचे-दाएँ action entry।']);
+  add('sad', 'Testing व Maintenance', [
+    'Equivalence class partitioning black-box तकनीक है; statement/branch/path coverage white-box हैं।',
+    'एक ही module का गहन परीक्षण Gorilla testing है; नए OS/hardware से संगतता adaptive maintenance है।']);
+  add('sad', 'परीक्षा ट्रिक — System Analysis & Design', [
+    'Requirement measurable होनी चाहिए — "reasonable time" अस्पष्ट है, "95% उत्तर 2 second में" मापनीय है।',
+    'UML: dashed arrow = dependency; object की states (Created→Submitted→Approved→Shipped) State Machine Diagram में दिखती हैं।']);
+  add('web', 'Web मूलभूत', [
+    'Well-formed XML में ठीक एक root element होता है; XML tags case-sensitive हैं और user-defined tags बन सकते हैं।',
+    'Dynamic web page उपयोगकर्ता अनुसार अलग दिखता है; bullet list के लिए <ul> और dropdown के लिए <select> tag है।']);
+  add('web', 'Internet सेवाएँ', [
+    'Search engine में crawler pages एकत्र करता है, indexer searchable index बनाता है; browser caching से पुनः visit तेज़ होता है।',
+    'Session cookie अस्थायी होती है — session/time-out पर हट जाती है; www स्वयं search engine नहीं है।']);
+  add('web', 'IoT', [
+    'Plug-in तीसरे पक्ष का पूर्ण software है जो host पर स्थापित होकर browser को अतिरिक्त कार्य देता है; extension सामान्यतः browser के भीतर का छोटा घटक है।']);
+  add('web', 'परीक्षा ट्रिक — Internet/Web/IoT', [
+    'Web page स्थानांतरण का protocol HTTP है; HTML markup भाषा है, protocol नहीं।',
+    'URL में domain server की पहचान करता है और अंत का भाग माँगा गया web page होता है (ncert.nic.in / textbook.htm)।']);
+  add('itdev', 'मुख्य अवधारणाएँ', [
+    'n qubits में 2ⁿ basis states होते हैं — 5 qubits में 32; supervised learning में labeled उदाहरण (input के साथ सही output) दिए जाते हैं।',
+    'Edge computing processing को IoT sensors के निकट ले जाती है — latency व bandwidth घटते हैं; utility-based agent अवस्था की वांछनीयता से निर्णय लेता है।',
+    'Voice Assistant speech recognition व NLP से आदेश समझता है; metadata डेटा के बारे में जानकारी है, जैसे database संरचना।']);
+})();

@@ -6,18 +6,63 @@
   var wrong = window.Store.wrongIds().filter(function (id) { return window.BANK_BY_ID[id]; });
   var skippedIds = (window.Store.skippedIds ? window.Store.skippedIds() : []).filter(function (id) { return window.BANK_BY_ID[id]; });
   var queue = window.Coach ? window.Coach.revisionQueue() : {};
+  var galtiKhata = {};
+  try { galtiKhata = JSON.parse(localStorage.getItem('ssca_galti_v1') || '{}') || {}; } catch (e) {}
   var notebook = window.Coach
-    ? window.Coach.errorNotebook(wrong, skippedIds, queue, window.BANK_BY_ID)
-    : { entries: [], bySubject: {}, wrongCount: wrong.length, skippedCount: skippedIds.length, dueCount: 0 };
+    ? window.Coach.errorNotebook(wrong, skippedIds, queue, window.BANK_BY_ID, null, galtiKhata)
+    : { entries: [], bySubject: {}, wrongCount: wrong.length, skippedCount: skippedIds.length, eCount: 0, openCount: wrong.length, dueCount: 0 };
+  /* Galti register download: print ke alawa asal file (offline padhne ke liye) */
+  function downloadNotebook() {
+    var rows = notebook.entries.map(function (e, i) {
+      var q = e.q, dq = window.displayQ ? window.displayQ(q) : q;
+      var kind = e.kind === 'wrong' ? 'गलत हुआ था' : e.kind === 'e' ? 'E चिह्नित था' : 'छोड़ा था';
+      var status = e.dueToday ? 'आज रिवीजन due' : e.due ? 'रिवीजन: ' + e.due + ' (stage ' + ((e.stage || 0) + 1) + '/' + (e.stages || 3) + ')' : 'रिवीजन कतार में नहीं';
+      return '<section><h3>' + (i + 1) + '. ' + window.esc(window.subjectLabel(q.subject)) + ' — ' + kind + ' • ' + status + '</h3>' +
+        '<p>' + window.esc(dq.q) + '</p><ol type="A">' +
+        dq.options.map(function (o, j) { return '<li' + (j === q.answer ? ' style="font-weight:700"' : '') + '>' + window.esc(o) + (j === q.answer ? ' ✓ सही उत्तर' : '') + '</li>'; }).join('') +
+        '</ol><p><b>व्याख्या:</b> ' + window.esc(q.explanation || '') + '</p></section>';
+    }).join('');
+    var html = '<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>गलती रजिस्टर</title>' +
+      '<style>body{font-family:sans-serif;max-width:820px;margin:24px auto;padding:0 16px;line-height:1.55}section{border-bottom:1px solid #ccc;padding:14px 0}h3{margin:0 0 6px}</style></head><body>' +
+      '<h1>गलती रजिस्टर — ' + notebook.openCount + ' खुली गलती, ' + notebook.dueCount + ' आज due</h1>' +
+      '<p>Galti loop: कल (48 घंटे के अंदर), फिर गलती के 3रे और 7वें दिन। Download: ' + new Date().toLocaleString('hi-IN') + '</p>' +
+      rows + '</body></html>';
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'galti-register-' + new Date().toISOString().slice(0, 10) + '.html';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function bindNotebook() {
+    var dl = document.getElementById('nb-download');
+    if (dl) dl.addEventListener('click', downloadNotebook);
+    var pr = document.getElementById('nb-print');
+    if (pr && !pr.__bound) { pr.__bound = true; pr.addEventListener('click', function () { window.print(); }); }
+  }
+  function importMsg(merged) {
+    var r = merged.__reconciliation || {};
+    function after(x) { return x && x.after != null ? x.after : null; }
+    var parts = [];
+    if (after(r.attempts) != null) parts.push('कुल प्रयास ' + after(r.attempts));
+    if (after(r.galti) != null) parts.push('गलती खाता ' + after(r.galti) + ' प्रविष्टि');
+    if (after(r.doneQids) != null) parts.push('सिलेबस किए प्रश्न ' + after(r.doneQids));
+    if (after(r.wrong) != null) parts.push('गलत प्रश्न ' + after(r.wrong));
+    if (after(r.revision) != null) parts.push('रिवीजन कतार ' + after(r.revision));
+    return 'बैकअप import हो गया (' + (merged.__importedKeys || 0) + ' प्रकार का data' +
+      (parts.length ? ' — merge के बाद: ' + parts.join(', ') : '') +
+      (merged.__exportedAt ? ', backup तारीख़ ' + new Date(merged.__exportedAt).toLocaleDateString('hi-IN') : '') +
+      ') — पेज refresh हो रहा है…';
+  }
 
-  if (!attempts.length && !wrong.length && !skippedIds.length) {
+  if (!attempts.length && !notebook.entries.length) {
   
   /* --- Auto Error Notebook (गलती रजिस्टर) --- */
   var LETTERS = ['A', 'B', 'C', 'D'];
   function nbEntryHtml(e) {
     var q = e.q;
     var status = e.dueToday ? '<span class="verdict no">आज रिवीजन due</span>'
-      : e.due ? '<span class="verdict skip">रिवीजन: ' + e.due + ' (stage ' + ((e.stage || 0) + 1) + '/5)</span>'
+      : e.due ? '<span class="verdict skip">रिवीजन: ' + e.due + ' (stage ' + ((e.stage || 0) + 1) + '/' + (e.stages || 3) + ')</span>'
       : '<span class="verdict skip">रिवीजन कतार में नहीं</span>';
     return '<div class="nb-entry" data-subject="' + q.subject + '">' +
       '<div class="qnum">' + window.esc(window.subjectLabel(q.subject)) + ' • ' +
@@ -29,12 +74,14 @@
       '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
   }
   var nbHtml = '<h2 class="sec" id="notebook">गलती रजिस्टर (Auto Error Notebook)</h2>' +
-    '<p class="sub">आपके हर गलत और छोड़े हुए सवाल का personal register — सही उत्तर, व्याख्या और Galti Backlog revision (48 घंटे, फिर 3 और 7 दिन) की स्थिति के साथ। सही करते जाने पर सवाल रजिस्टर से हटते जाएँगे।</p>';
+    '<p class="sub">आपके हर गलत, E चिह्नित और छोड़े हुए सवाल का एक ही personal register — सही उत्तर, व्याख्या और Galti loop (कल यानी 48 घंटे के अंदर, फिर गलती के 3रे और 7वें दिन) की स्थिति के साथ। सही करते जाने पर सवाल रजिस्टर से हटते जाएँगे।</p>';
   if (!notebook.entries.length) {
     nbHtml += '<div class="empty"><h3>रजिस्टर खाली है</h3><p>टेस्ट दें — गलत/छोड़े सवाल अपने आप यहाँ जुड़ जाएँगे।</p></div>';
   } else {
     nbHtml += '<div class="stat-grid">' +
+      '<div class="stat"><b>' + notebook.openCount + '</b><span>खुली गलती (एक खाता)</span></div>' +
       '<div class="stat"><b>' + notebook.wrongCount + '</b><span>गलत सवाल</span></div>' +
+      '<div class="stat"><b>' + notebook.eCount + '</b><span>E चिह्नित सवाल</span></div>' +
       '<div class="stat"><b>' + notebook.skippedCount + '</b><span>छोड़े सवाल</span></div>' +
       '<div class="stat"><b>' + notebook.dueCount + '</b><span>आज रिवीजन due</span></div></div>' +
       '<div class="filters no-print"><div class="filter-row"><span class="flabel">विषय</span>' +
@@ -43,6 +90,7 @@
         return '<option value="' + s + '">' + window.esc(window.subjectLabel(s)) + ' (' + notebook.bySubject[s] + ')</option>';
       }).join('') + '</select>' +
       '<button class="btn small" id="nb-print" type="button">🖨 Print / PDF</button>' +
+      '<button class="btn small" id="nb-download" type="button">⬇ गलती रजिस्टर Download</button>' +
       (wrong.length ? '<a class="btn saffron small" href="test.html?id=wrong-retry">गलत सवालों का अभ्यास (' + wrong.length + ')</a>' : '') +
       '</div></div><div id="nb-list">' + notebook.entries.map(nbEntryHtml).join('') + '</div>';
   }
@@ -94,7 +142,7 @@
     if (ci) ci.addEventListener('click', function () {
       try {
         var merged2 = window.Backup.importCode(document.getElementById('backup-code-input').value);
-        document.getElementById('backup-msg').textContent = 'Code से restore हो गया (' + (merged2.__importedKeys || 0) + ' प्रकार का data) — पेज refresh हो रहा है…';
+        document.getElementById('backup-msg').textContent = importMsg(merged2);
         setTimeout(function () { location.reload(); }, 900);
       } catch (e) { document.getElementById('backup-msg').textContent = e.message || 'Code सही नहीं है।'; }
     });
@@ -110,10 +158,7 @@
         }
         try {
           var merged = window.Backup.importData(parsed);
-          document.getElementById('backup-msg').textContent = 'बैकअप import हो गया (' +
-            (merged.__importedKeys || 0) + ' प्रकार का data' +
-            (merged.__exportedAt ? ', backup तारीख़ ' + new Date(merged.__exportedAt).toLocaleDateString('hi-IN') : '') +
-            ') — पेज refresh हो रहा है…';
+          document.getElementById('backup-msg').textContent = importMsg(merged);
           setTimeout(function () { location.reload(); }, 900);
         } catch (e) {
           document.getElementById('backup-msg').textContent = e.message || 'यह सही बैकअप file नहीं है।';
@@ -124,7 +169,7 @@
   app.innerHTML = backupHtml + (window.F389 && window.F389.lastTimeAnalysis() ? window.F389.timeCardHtml(window.F389.lastTimeAnalysis()) : '') + (window.F389 ? window.F389.allSyllabusHtml() : '') + '<div class="empty"><h3>अभी कोई टेस्ट नहीं दिया है</h3>' +
       '<p>पहला टॉपिक टेस्ट दें — स्कोर, कमज़ोर विषय और गलत प्रश्न यहाँ दिखने लगेंगे।</p>' +
       '<p><a class="btn" href="tests.html">टेस्ट शुरू करें</a></p></div>' + nbHtml;
-    bindBackup();
+    bindBackup(); bindNotebook();
     return;
   }
 
@@ -160,7 +205,7 @@
   function nbEntryHtml(e) {
     var q = e.q;
     var status = e.dueToday ? '<span class="verdict no">आज रिवीजन due</span>'
-      : e.due ? '<span class="verdict skip">रिवीजन: ' + e.due + ' (stage ' + ((e.stage || 0) + 1) + '/5)</span>'
+      : e.due ? '<span class="verdict skip">रिवीजन: ' + e.due + ' (stage ' + ((e.stage || 0) + 1) + '/' + (e.stages || 3) + ')</span>'
       : '<span class="verdict skip">रिवीजन कतार में नहीं</span>';
     return '<div class="nb-entry" data-subject="' + q.subject + '">' +
       '<div class="qnum">' + window.esc(window.subjectLabel(q.subject)) + ' • ' +
@@ -172,12 +217,14 @@
       '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
   }
   var nbHtml = '<h2 class="sec" id="notebook">गलती रजिस्टर (Auto Error Notebook)</h2>' +
-    '<p class="sub">आपके हर गलत और छोड़े हुए सवाल का personal register — सही उत्तर, व्याख्या और Galti Backlog revision (48 घंटे, फिर 3 और 7 दिन) की स्थिति के साथ। सही करते जाने पर सवाल रजिस्टर से हटते जाएँगे।</p>';
+    '<p class="sub">आपके हर गलत, E चिह्नित और छोड़े हुए सवाल का एक ही personal register — सही उत्तर, व्याख्या और Galti loop (कल यानी 48 घंटे के अंदर, फिर गलती के 3रे और 7वें दिन) की स्थिति के साथ। सही करते जाने पर सवाल रजिस्टर से हटते जाएँगे।</p>';
   if (!notebook.entries.length) {
     nbHtml += '<div class="empty"><h3>रजिस्टर खाली है</h3><p>टेस्ट दें — गलत/छोड़े सवाल अपने आप यहाँ जुड़ जाएँगे।</p></div>';
   } else {
     nbHtml += '<div class="stat-grid">' +
+      '<div class="stat"><b>' + notebook.openCount + '</b><span>खुली गलती (एक खाता)</span></div>' +
       '<div class="stat"><b>' + notebook.wrongCount + '</b><span>गलत सवाल</span></div>' +
+      '<div class="stat"><b>' + notebook.eCount + '</b><span>E चिह्नित सवाल</span></div>' +
       '<div class="stat"><b>' + notebook.skippedCount + '</b><span>छोड़े सवाल</span></div>' +
       '<div class="stat"><b>' + notebook.dueCount + '</b><span>आज रिवीजन due</span></div></div>' +
       '<div class="filters no-print"><div class="filter-row"><span class="flabel">विषय</span>' +
@@ -186,6 +233,7 @@
         return '<option value="' + s + '">' + window.esc(window.subjectLabel(s)) + ' (' + notebook.bySubject[s] + ')</option>';
       }).join('') + '</select>' +
       '<button class="btn small" id="nb-print" type="button">🖨 Print / PDF</button>' +
+      '<button class="btn small" id="nb-download" type="button">⬇ गलती रजिस्टर Download</button>' +
       (wrong.length ? '<a class="btn saffron small" href="test.html?id=wrong-retry">गलत सवालों का अभ्यास (' + wrong.length + ')</a>' : '') +
       '</div></div><div id="nb-list">' + notebook.entries.map(nbEntryHtml).join('') + '</div>';
   }
@@ -237,7 +285,7 @@
     if (ci) ci.addEventListener('click', function () {
       try {
         var merged2 = window.Backup.importCode(document.getElementById('backup-code-input').value);
-        document.getElementById('backup-msg').textContent = 'Code से restore हो गया (' + (merged2.__importedKeys || 0) + ' प्रकार का data) — पेज refresh हो रहा है…';
+        document.getElementById('backup-msg').textContent = importMsg(merged2);
         setTimeout(function () { location.reload(); }, 900);
       } catch (e) { document.getElementById('backup-msg').textContent = e.message || 'Code सही नहीं है।'; }
     });
@@ -253,10 +301,7 @@
         }
         try {
           var merged = window.Backup.importData(parsed);
-          document.getElementById('backup-msg').textContent = 'बैकअप import हो गया (' +
-            (merged.__importedKeys || 0) + ' प्रकार का data' +
-            (merged.__exportedAt ? ', backup तारीख़ ' + new Date(merged.__exportedAt).toLocaleDateString('hi-IN') : '') +
-            ') — पेज refresh हो रहा है…';
+          document.getElementById('backup-msg').textContent = importMsg(merged);
           setTimeout(function () { location.reload(); }, 900);
         } catch (e) {
           document.getElementById('backup-msg').textContent = e.message || 'यह सही बैकअप file नहीं है।';
@@ -270,7 +315,7 @@
     '<div class="stat"><b>' + Object.keys(testsDone).length + '</b><span>अलग टेस्ट दिए</span></div>' +
     '<div class="stat"><b>' + avg + '%</b><span>औसत स्कोर</span></div>' +
     '<div class="stat"><b>' + best + '%</b><span>सर्वश्रेष्ठ स्कोर</span></div>' +
-    '<div class="stat"><b>' + wrong.length + '</b><span>गलत प्रश्न नोटबुक में</span></div></div>' +
+    '<div class="stat"><b>' + notebook.openCount + '</b><span>खुली गलती (एक खाता)</span></div></div>' +
     (wrong.length
       ? '<div class="panel" style="margin-bottom:18px"><h3>गलत प्रश्न नोटबुक</h3>' +
         '<p>ये प्रश्न आपके पिछले टेस्टों में गलत हुए थे। सही करते ही सूची से हट जाएँगे।</p>' +
@@ -293,13 +338,20 @@
   });
   var nbPrint = document.getElementById('nb-print');
   if (nbPrint) nbPrint.addEventListener('click', function () { window.print(); });
-  bindBackup();
+  bindBackup(); bindNotebook();
   var clearBtn = document.getElementById('clear-wrong');
   if (clearBtn) clearBtn.addEventListener('click', function () {
     if (confirm('गलत प्रश्नों की नोटबुक साफ़ कर दें?')) { window.Store.clearWrong(); location.reload(); }
   });
   }
-  var nbIds = window.Store.wrongIds().concat(window.Store.skippedIds ? window.Store.skippedIds() : []);
+  /* E-only / kism-khata prashn bhi load hon — warna notebook se gayab rahte the */
+  var nbQueue = window.Coach ? window.Coach.revisionQueue() : {};
+  var nbGalti = {};
+  try { nbGalti = JSON.parse(localStorage.getItem('ssca_galti_v1') || '{}') || {}; } catch (e) {}
+  var nbIds = window.Store.wrongIds()
+    .concat(window.Store.skippedIds ? window.Store.skippedIds() : [])
+    .concat(Object.keys(nbQueue))
+    .concat(Object.keys(nbGalti).filter(function (id) { return nbGalti[id] && !nbGalti[id].closed; }));
   var needBank = nbIds.some(function (id) { return !window.BANK_BY_ID[id]; });
   if (needBank && window.loadForQids) {
     app.innerHTML = '<div class="empty"><h3>गलती रजिस्टर लोड हो रहा है…</h3></div>';

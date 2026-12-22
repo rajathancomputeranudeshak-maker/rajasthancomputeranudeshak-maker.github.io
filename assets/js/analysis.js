@@ -20,9 +20,13 @@
     return ' style="background:rgba(11,79,138,' + a.toFixed(2) + ');color:' + (a > 0.42 ? '#fff' : 'inherit') + ';font-weight:700"';
   }
   function topicLinks(subject) {
-    var t = (window.TESTS || []).filter(function (x) { return x.id.indexOf('pyq-topic-' + subject) === 0; })[0];
-    var html = '<a href="tests.html?subject=' + subject + '">टॉपिक टेस्ट</a>';
-    if (t) html += ' • <a href="test.html?id=' + encodeURIComponent(t.id) + '">PYQ सेट</a>';
+    /* Asal id 'topic-pyq-<subject>-N' hai (purana 'pyq-topic-' prefix
+       kabhi match nahi hota tha). DSA/SAD/IT jaise vishay ka topic test
+       hai hi nahi — khaali list ka link dene ke bajaye saaf likho. */
+    var list = (window.TESTS || []).filter(function (x) { return x.type === 'topic' && x.subject === subject; });
+    if (!list.length) return '<span class="sub">टॉपिक टेस्ट नहीं — मॉक/PYQ पेपर में</span>';
+    var html = '<a href="tests.html?subject=' + subject + '">टॉपिक टेस्ट (' + list.length + ')</a>';
+    html += ' • <a href="test.html?id=' + encodeURIComponent(list[0].id) + '">पहला PYQ सेट</a>';
     return html;
   }
   function pct1(n, total) { return Math.round(1000 * n / Math.max(1, total)) / 10; }
@@ -104,7 +108,7 @@
     }).join('');
     var suComp = ['fundamentals','office','programming','dsa','os','networks','security','dbms','sad','web','itdev','reasoning']
       .reduce(function (x, s) { return x + (su.c[s] || 0); }, 0);
-    return '<h2 class="sec">कंप्यूटर अनुदेशक + सूचना सहायक — पेपर-वार PYQ Heatmap</h2>' +
+    return '<h2 class="sec">कंप्यूटर अनुदेशक + सूचना सहायक — पेपर-वार PYQ ताप-मानचित्र</h2>' +
       '<p class="sub">रंग जितना गहरा, उस विषय से उतने ज़्यादा असली PYQ। कुल ' +
       papers.reduce(function (x, p) { return x + p.total; }, 0) + ' सत्यापित PYQ पर आधारित। ' +
       'सूचना सहायक 2023 में Computer + Reasoning = ' + suComp + '/' + su.total +
@@ -146,10 +150,10 @@
         '<td>' + trend + '</td><td>' + topicLinks(s) + '</td></tr>';
     }).join('');
     return '<h2 class="sec"' + (anchor ? ' id="' + anchor + '"' : '') + '>' + title + '</h2><p class="sub">' + note +
-      ' कुल <b>' + grand + ' असली PYQ</b> से गिना गया। Trend = सबसे पुराने बनाम सबसे नए पेपर में विषय का हिस्सा (2% से ज़्यादा बदलाव पर बढ़ा/घटा)।</p>' +
+      ' कुल <b>' + grand + ' असली PYQ</b> से गिना गया। रुझान = सबसे पुराने बनाम सबसे नए पेपर में विषय का हिस्सा (2% से ज़्यादा बदलाव पर बढ़ा/घटा)।</p>' +
       '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>विषय</th>' +
       papers.map(function (p) { return '<th>' + p.label + '<br>(' + p.total + ')</th>'; }).join('') +
-      '<th>कुल</th><th>भार</th><th>Trend</th><th>अभ्यास</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      '<th>कुल</th><th>भार</th><th>रुझान</th><th>अभ्यास</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   /* Paanchon bharti heatmap: subject x exam (aggregate real PYQ, share %) */
@@ -197,7 +201,7 @@
         '<td><b>' + tot + '</b></td><td>' + topicLinks(sub) + '</td></tr>';
     }).join('');
     var grand = groups.reduce(function (x, g) { return x + g.total; }, 0);
-    return '<h2 class="sec">पाँचों भर्तियों का PYQ Heatmap — विषय × भर्ती</h2>' +
+    return '<h2 class="sec">पाँचों भर्तियों का PYQ ताप-मानचित्र — विषय × भर्ती</h2>' +
       '<p class="sub">सूचना सहायक, कंप्यूटर अनुदेशक, पुलिस कांस्टेबल, पटवार और VDO — पाँचों के कुल <b>' + grand +
       ' असली PYQ</b> से गिना गया। हर खाने में प्रश्न-संख्या और उस भर्ती के कुल PYQ में उसका हिस्सा (%) है; रंग हिस्सा (%) के हिसाब से गहरा होता है, ताकि अलग-अलग कुल वाले पेपरों की तुलना सही हो।</p>' +
       '<div style="overflow-x:auto"><table class="analysis heatmap"><thead><tr><th>विषय</th>' +
@@ -262,14 +266,14 @@
         '<td>' + window.esc(byExamText(e.byExam)) + '</td>' +
         '<td>' + topicLinks(e.subject) + '</td></tr>';
     }).join('');
-    return '<h2 class="sec">बार-बार आने वाले विषय (High-Yield)</h2>' +
+    return '<h2 class="sec">बार-बार आने वाले विषय (सबसे अधिक लाभ)</h2>' +
       '<p class="sub">पाँचों भर्तियों के कुल <b>' + R.generatedFrom + ' असली PYQ</b> गिनकर बनाया गया — practice प्रश्न शामिल नहीं। ' +
-      'यह ranking पाँचों भर्तियों के वर्तमान PYQ पर बनी है; PYQ Library इसमें शामिल नहीं है। पुलिस के PYQ सबसे ज़्यादा हैं, इसलिए पुलिस-भारी उपविषय ऊपर दिखेंगे; ' +
+      'यह क्रम-सूची पाँचों भर्तियों के वर्तमान PYQ पर बनी है; PYQ Library इसमें शामिल नहीं है। पुलिस के PYQ सबसे ज़्यादा हैं, इसलिए पुलिस-भारी उपविषय ऊपर दिखेंगे; ' +
       'अपनी भर्ती के कॉलम पर ध्यान दें। उपविषय का नाम डेटा में जैसा दर्ज है वैसा ही गिना गया है — हिंदी/English नाम वाला एक ही उपविषय अलग-अलग गिना जा सकता है।</p>' +
       '<h3>Top 30 उपविषय — सबसे ज़्यादा बार आए</h3>' +
       '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>#</th><th>उपविषय</th><th>कुल बार</th>' +
       '<th>किस भर्ती में कितने</th><th>फैलाव</th><th>अभ्यास</th></tr></thead><tbody>' + subRows + '</tbody></table></div>' +
-      '<h3 style="margin-top:18px">विषय Repeat Ranking (Top 15)</h3>' +
+      '<h3 style="margin-top:18px">विषय दोहराव क्रम (शीर्ष 15)</h3>' +
       '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>#</th><th>विषय</th><th>कुल PYQ</th>' +
       '<th>हिस्सा (कुल ' + R.generatedFrom + ' में)</th><th>किस भर्ती में कितने</th><th>अभ्यास</th></tr></thead><tbody>' +
       subjRows + '</tbody></table></div>';
@@ -277,17 +281,17 @@
 
   document.getElementById('analysis-root').innerHTML = highYieldHtml() + fiveExamHeatmapHtml() + heatmapHtml() + allExamsHtml() +
     compareTable('कंप्यूटर अनुदेशक Paper I — 2022 vs 2026',
-      '2022 Paper I के <b>' + p1a.total + '/95 valid</b> और 2026 Paper I के <b>' + p1b.total + '/98 valid</b> सत्यापित प्रश्न हैं (बचे हुए आकृति वाले प्रश्न और हटाए गए/bonus छोड़कर)।',
+      '2022 पेपर-I के <b>' + p1a.total + '/95 वैध</b> और 2026 पेपर-I के <b>' + p1b.total + '/98 वैध</b> सत्यापित प्रश्न हैं (बचे हुए आकृति वाले प्रश्न और हटाए गए/bonus छोड़कर)।',
       p1a, p1b, gkSubjects) +
     compareTable('कंप्यूटर अनुदेशक Paper II — 2022 vs 2026',
-      'दोनों पेपर लगभग पूरे हैं: 2022 के ' + p2a.total + ' प्रश्न (4 हटाए गए/bonus छोड़े गए) और 2026 के पूरे ' + p2b.total + ' प्रश्न। Mental Ability के प्रश्न Pedagogy में गिने गए हैं।',
+      'दोनों पेपर लगभग पूरे हैं: 2022 के ' + p2a.total + ' प्रश्न (4 हटाए गए/bonus छोड़े गए) और 2026 के पूरे ' + p2b.total + ' प्रश्न। मानसिक योग्यता के प्रश्न शिक्षाशास्त्र में गिने गए हैं।',
       p2a, p2b, compSubjects) +
     '<h2 class="sec">अगली भर्ती की प्राथमिकता (डेटा-आधारित)</h2>' +
     '<p class="sub">2022 + 2026 दोनों पेपरों में मिलाकर जिस विषय से सबसे ज़्यादा प्रश्न आए, वही सबसे ऊपर। पहले इन विषयों को पक्का करें।</p>' +
     '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>#</th><th>विषय</th><th>कुल PYQ</th><th>भार (कुल ' + grandT + ' PYQ में हिस्सा)</th><th>अभ्यास</th></tr></thead><tbody>' +
     priority + '</tbody></table></div>' +
     '<h2 class="sec">सूचना सहायक 2023 — विषय-वार भार</h2>' +
-    '<p class="sub">असली पेपर (परीक्षा 21 Jan 2024) के ' + su.total + '/143 valid प्रश्नों का विश्लेषण (7 हटाए गए/bonus और 10 आकृति/ग्राफ वाले प्रश्न छोड़े गए)।</p>' +
+    '<p class="sub">असली पेपर (परीक्षा 21 Jan 2024) के ' + su.total + '/143 वैध प्रश्नों का विश्लेषण (7 हटाए गए/bonus और 10 आकृति/ग्राफ वाले प्रश्न छोड़े गए)।</p>' +
     '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>विषय</th><th>प्रश्न</th><th>हिस्सा</th><th>अभ्यास</th></tr></thead><tbody>' +
     suRows + '</tbody></table></div>';
 })();

@@ -11,7 +11,7 @@
     page: 1
   };
   function pageSize() { return window.innerWidth <= 720 ? 12 : 24; }
-  var CA_NOTE = 'करेंट अफेयर्स: 13 CA टेस्ट / 309 प्रश्न (8 महीना-वार + 5 Mixed Mock) + 2 PYQ करेंट-अफेयर्स टॉपिक टेस्ट (33 प्रश्न) = सूची में कुल 15 • मई–दिसंबर 2026 (दिसंबर अभी चल रहा है) • अंतिम अपडेट: 17 दिसंबर 2026 • हर सोमवार update';
+  var CA_NOTE = window.caNote ? window.caNote() : 'करेंट अफेयर्स — महीना-वार टेस्ट';
 
   function chips(elId, options, key) {
     var el = document.getElementById(elId);

@@ -61,7 +61,7 @@
   /* ---------- 14. 28+3 Sprint: exam se peeche gin kar plan ---------- */
   function sprintPhase(daysLeft) {
     if (daysLeft > 31) return { name: 'नींव (Sprint से पहले)', target: 65, note: 'अभी 28+3 Sprint शुरू नहीं हुआ — कमज़ोर विषय और Master Pack पर ध्यान दें। Sprint exam से 31 दिन पहले अपने आप शुरू होगा।' };
-    if (daysLeft > 14) return { name: 'Secure चरण', target: 65, note: 'पहले सुरक्षित अंक पक्के करें — भारी विषय, रोज़ एक फुल मॉक, गलती backlog 48 घंटे में साफ़।' };
+    if (daysLeft > 14) return { name: 'Secure चरण', target: 65, note: 'पहले सुरक्षित अंक पक्के करें — भारी विषय, रोज़ एक फुल मॉक, गलती का पहला repeat 48 घंटे के अंदर (फिर 3रे और 7वें दिन)।' };
     if (daysLeft > 3) return { name: 'Push चरण', target: 80, note: 'अब अंक बढ़ाने का समय — Trap Drill, High-Yield revision, मॉक में गति + सटीकता दोनों।' };
     if (daysLeft >= 0) return { name: 'आख़िरी 3 दिन', target: 80, note: 'नया कुछ नहीं — सिर्फ़ revision, PYQ paper, Taaza Aankade और नींद। हल्का मॉक ही दें।' };
     return { name: 'Exam हो चुका', target: 0, note: 'ये तारीख़ बीत चुकी है — नई exam तारीख़ डालें।' };
@@ -307,7 +307,7 @@
 
     /* 17. CA Hub */
     html += '<h2 class="sec" id="ca-hub">17. CA Hub — Current Affairs विषय-वार</h2>' +
-      '<p class="sub">13 CA टेस्ट / 300 CA प्रश्न (8 महीना-वार + 5 Mixed Mock; मई–दिसंबर 2026, दिसंबर अभी चल रहा है, Rajasthan 185 + India 115, World 0) + 2 PYQ टॉपिक टेस्ट विषय के हिसाब से बँटे हुए — ' +
+      '<p class="sub">' + (window.caNote ? window.caNote() : 'करेंट अफेयर्स') + ' (राजस्थान + भारत, World 0) — विषय के हिसाब से बँटे हुए: ' +
       'योजना, पुरस्कार, सम्मेलन, खेल, बजट। जिस विषय में कमज़ोरी हो, उसी की 20 प्रश्न drill दें (difficulty formula के साथ)।</p>' +
       '<div class="panel"><button class="btn saffron" type="button" id="ca-load">CA Hub खोलें</button>' +
       '<div id="ca-hub-area" style="margin-top:12px"></div></div>';

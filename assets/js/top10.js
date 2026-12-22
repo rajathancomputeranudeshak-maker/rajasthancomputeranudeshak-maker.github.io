@@ -8,7 +8,8 @@ function esc(s){return window.esc?window.esc(s):String(s==null?'':s);}
 function dayKey(t){var d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 var exam=read('ssca_my_exam_v1',null); if(!EXAMS[exam])exam=null;
 var attempts=window.Store?window.Store.attempts():[];
-var wrong=window.Store?window.Store.wrongIds():[];
+var galtiState=window.Coach&&window.Coach.galtiState?window.Coach.galtiState():{openIds:window.Store?window.Store.wrongIds():[],open:0,due:0};
+var wrong=galtiState.openIds; /* ek khata: wrong+queue(E)+kism, due pehle */
 var due=(window.Coach&&window.Coach.dueCount)?window.Coach.dueCount():0;
 var tests=window.TESTS||[]; var testById={}; tests.forEach(function(t){testById[t.id]=t;});
 
@@ -23,10 +24,10 @@ var weak=null;
 if(window.Coach&&window.Coach.subjectStats){
  var stats=window.Coach.subjectStats(attempts);
  Object.keys(stats).forEach(function(s){var d=stats[s];
-  if(d.total>=5&&(!weak||d.scorePct<weak.d.scorePct))weak={s:s,d:d};});
+  if((d.attempted!=null?d.attempted:d.total)>=5&&(!weak||d.scorePct<weak.d.scorePct))weak={s:s,d:d};});
 }
 var weakHtml=weak
- ?'<h3>🎯 मेरी कमज़ोरी: '+esc(window.subjectLabel(weak.s))+'</h3><p>इस विषय में '+weak.d.correct+'/'+weak.d.total+' सही ('+Math.round(weak.d.scorePct*100)+'%) — सबसे कम। आज का टेस्ट यही रखो।</p><a class="btn small" href="tests.html?subject='+weak.s+'">आज का कमज़ोरी टेस्ट →</a>'
+ ?'<h3>🎯 मेरी कमज़ोरी: '+esc(window.subjectLabel(weak.s))+'</h3><p>इस विषय में '+weak.d.correct+'/'+(weak.d.total-(weak.d.e||0))+' सही ('+Math.round(weak.d.scorePct*100)+'%, विकल्प E बाहर) — सबसे कम। आज का टेस्ट यही रखो।</p><a class="btn small" href="tests.html?subject='+weak.s+'">आज का कमज़ोरी टेस्ट →</a>'
  :'<h3>🎯 मेरी कमज़ोरी</h3><p>अभी data नहीं है — एक-दो टेस्ट देते ही सबसे कमज़ोर विषय यहाँ अपने-आप दिखेगा।</p><a class="btn small" href="coach.html">स्तर जाँचो →</a>';
 
 /* Score ladder */
@@ -73,13 +74,12 @@ var countdown='<h3>⏳ Exam Countdown</h3>'+
 /* Galti Wapsi */
 var galti='<h3>↩️ गलती वापसी</h3><p>'+(wrong.length||due
  ?'गलती रजिस्टर में <b>'+wrong.length+' प्रश्न</b>'+(due?', आज <b>'+due+' Revision due</b>':'')+' — कल की गलतियाँ आज सबसे पहले।'
- :'अभी कोई गलती दर्ज नहीं — टेस्ट देते ही गलत प्रश्न यहाँ अपने-आप आएँगे और दो बार सही होने तक लौटेंगे।')+'</p>'+
+ :'अभी कोई गलती दर्ज नहीं — टेस्ट देते ही गलत/E प्रश्न यहाँ अपने-आप आएँगे और कल, 3रे व 7वें दिन लौटेंगे।')+'</p>'+
  (wrong.length?'<button class="btn small" type="button" id="galti-btn">गलतियाँ हल करो →</button> ':'')+
  '<a class="btn ghost small" href="progress.html#notebook">गलती रजिस्टर खोलो</a>';
 
 /* Aaj ka 1 Ghanta flow */
-var plan=read('ssca_hour_plan_v1',{});
-if(plan.date!==dayKey()){plan={date:dayKey(),step:0};write('ssca_hour_plan_v1',plan);}
+var plan=window.Coach&&window.Coach.mergeMissionStates?window.Coach.mergeMissionStates(dayKey()).hour:read('ssca_hour_plan_v1',{date:dayKey(),step:0});
 var hour='<h3>⏰ आज का 1 घंटा</h3><p>एक बटन — 20 तथ्य + 1 टॉपिक टेस्ट + गलती Revision। सोचना नहीं, बस शुरू करो।</p>'+
  '<ol class="hour-steps"><li class="'+(plan.step>0?'done':'')+'">20 तथ्य (5 मिनट)</li>'+
  '<li class="'+(plan.step>1?'done':'')+'">1 टॉपिक टेस्ट'+(weak?' ('+esc(window.subjectLabel(weak.s))+')':'')+'</li>'+
@@ -91,12 +91,12 @@ var hour='<h3>⏰ आज का 1 घंटा</h3><p>एक बटन — 20 �
 var part1=document.getElementById('part-aaj');
 if(part1){
  part1.innerHTML='<h2 class="sec part-head">1️⃣ आज की पढ़ाई</h2><div class="top10-grid">'+
-  '<section class="panel">'+hour+'</section>'+
-  '<section class="panel">'+countdown+'</section>'+
-  '<section class="panel">'+weakHtml+'</section>'+
-  '<section class="panel">'+galti+'</section>'+
-  '<section class="panel">'+ladder+'</section>'+
-  '<section class="panel">'+race+'</section></div>';
+  '<section class="panel mission-main">'+hour+'</section>'+
+  '<section class="panel mission-extra">'+countdown+'</section>'+
+  '<section class="panel mission-extra">'+weakHtml+'</section>'+
+  '<section class="panel mission-extra">'+galti+'</section>'+
+  '<section class="panel mission-extra">'+ladder+'</section>'+
+  '<section class="panel mission-extra">'+race+'</section></div>';
  var dc=document.getElementById('top10-exam-date');
  if(dc)dc.onchange=function(){if(!exam){alert('पहले नीचे अपनी भर्ती चुनो, फिर तारीख़ भरो।');return;}
   dates[exam]=dc.value;write('ssca_exam_date_v1',dates);location.reload();};
@@ -107,7 +107,7 @@ if(part1){
   window.loadBank().then(function(){
    var qs=wrong.map(function(id){return window.BANK_BY_ID[id];}).filter(Boolean).slice(0,30);
    if(!qs.length){location.href='progress.html#notebook';return;}
-   window.launchCoachTest('galti-wapsi','गलती वापसी — '+qs.length+' प्रश्न',qs,Math.max(10,qs.length),0.3333,'कल की गलतियाँ आज पहले। दो बार सही होने तक ये लौटेंगी।');
+   window.launchCoachTest('galti-wapsi','गलती वापसी — '+qs.length+' प्रश्न',qs,Math.max(10,qs.length),0.3333,'कल की गलतियाँ आज पहले। Galti loop: कल, फिर 3रे और 7वें दिन।');
   }).catch(function(){location.href='progress.html#notebook';});
  }
  var gb=document.getElementById('galti-btn'); if(gb)gb.onclick=launchWrong;
@@ -123,14 +123,14 @@ if(part1){
      facts.map(function(q){return '<li><b>'+esc(window.displayQ?window.displayQ(q).q:q.q)+'</b><br>उत्तर: '+esc(window.displayQ?window.displayQ(q).options[q.answer]:q.options[q.answer])+'<br><span class="sub">'+esc(q.explanation)+' ('+esc(window.cleanSource ? window.cleanSource(q.source) : q.source)+')</span></li>';}).join('')+
      '</ol><button class="btn" type="button" id="hour-next">तथ्य पढ़ लिए — टॉपिक टेस्ट पर चलो →</button>';
     hb.style.display='none';
-    document.getElementById('hour-next').onclick=function(){plan.step=1;write('ssca_hour_plan_v1',plan);location.reload();};
+    document.getElementById('hour-next').onclick=function(){if(window.Coach&&window.Coach.setMissionDone)window.Coach.setMissionDone('roz20',true,dayKey());else{plan.step=1;write('ssca_hour_plan_v1',plan);}location.reload();};
    }).catch(function(){hb.disabled=false;hb.textContent='फिर कोशिश करो';});
   }else if(plan.step===1){
-   plan.step=2;write('ssca_hour_plan_v1',plan);
+   /* Test diye bina kadam pura nahi: wapas aane par aaj ke attempt se tick hoga */
    location.href=weak?('tests.html?subject='+weak.s):(exam?('vacancy.html?exam='+exam):'tests.html?type=topic');
   }else{
-   plan.step=3;write('ssca_hour_plan_v1',plan);
-   if(wrong.length)launchWrong(); else location.reload();
+   if(wrong.length)launchWrong();
+   else{if(window.Coach&&window.Coach.setMissionDone)window.Coach.setMissionDone('revision',true,dayKey());location.reload();}
   }
  };
 }
@@ -139,7 +139,7 @@ if(part1){
 var part3=document.getElementById('part-revision');
 if(part3){
  part3.innerHTML='<h2 class="sec part-head">3️⃣ Revision</h2><div class="top10-grid">'+
-  '<section class="panel"><h3>📕 गलती रजिस्टर</h3><p>'+wrong.length+' गलत प्रश्न — दो बार सही होने तक लौटते हैं।</p><a class="btn small" href="progress.html#notebook">खोलो →</a></section>'+
+  '<section class="panel"><h3>📕 गलती रजिस्टर</h3><p>'+wrong.length+' खुली गलती — कल, 3रे और 7वें दिन लौटती हैं।</p><a class="btn small" href="progress.html#notebook">खोलो →</a></section>'+
   '<section class="panel"><h3>⚡ रोज़ 20 तथ्य</h3><p>सबसे ज़्यादा दोहराए जाने वाले 20 तथ्य, 5 मिनट।</p><a class="btn small" href="coach.html#roz20-btn">आज के 20 खोलो →</a></section>'+
   '<section class="panel"><h3>📄 1-Page Revision</h3><p>हर विषय का एक पेज — परीक्षा से पहले वाली रात के लिए।</p><a class="btn small" href="revision.html">1-Page खोलो →</a></section>'+
   '<section class="panel"><h3>📰 करेंट अफेयर्स</h3><p>महीना-दर-महीना, राजस्थान + भारत। World CA नहीं।</p><a class="btn small" href="current-affairs.html">CA पेज खोलो →</a></section></div>';

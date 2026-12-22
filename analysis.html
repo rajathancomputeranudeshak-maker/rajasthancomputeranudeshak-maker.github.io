@@ -20,28 +20,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
 <script>try{var _p=JSON.parse(localStorage.getItem('ssca_prefs_v1')||'{}');document.documentElement.setAttribute('data-theme',_p.theme==='dark'?'dark':'light');document.documentElement.style.setProperty('--fs',[0.92,1,1.14].indexOf(_p.font)!==-1?_p.font:1);}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=142">
+<link rel="stylesheet" href="assets/css/style.css?v=143">
 </head>
 <body>
 <header class="site" id="site-header"></header>
 <main>
   <div class="wrap">
-    <h2 class="sec" style="margin-top:0">PYQ Analysis — किस विषय से कितने प्रश्न आए?</h2>
+    <h2 class="sec" style="margin-top:0">PYQ विश्लेषण — किस विषय से कितने प्रश्न आए?</h2>
     <p class="sub">नीचे के सारे आँकड़े इस वेबसाइट पर मौजूद <b>असली PYQ प्रश्नों</b> से गिने गए हैं — कोई अंदाज़ा नहीं। जहाँ पेपर आंशिक है, वहाँ साफ़ लिखा है।</p>
     <div id="analysis-root"></div>
     <div class="note">यह विश्लेषण तैयारी की प्राथमिकता तय करने के लिए है, गारंटी नहीं। बोर्ड हर भर्ती में विषयों का अनुपात बदल सकता है — इसलिए पूरा सिलेबस कवर करें, भारी विषयों को पहले और ज़्यादा समय दें।</div>
-    <section class="card"><h2>🔧 Sudhar Suchi — kya theek kiya gaya</h2><div id="sudhar-suchi"></div></section>
+    <section class="card"><h2>🔧 सुधार सूची — क्या ठीक किया गया</h2><div id="sudhar-suchi"></div></section>
   </div>
 </main>
 <footer class="site" id="site-footer"></footer>
 
-<script defer src="data/bank-index.js?v=142"></script>
-<script defer src="data/tests.js?v=142"></script>
-<script defer src="data/pyq-repeat.js?v=142"></script>
-<script defer src="data/vacancy.js?v=142"></script>
-<script defer src="data/site-counts.js?v=142"></script>
-<script defer src="assets/js/common.js?v=142"></script>
-<script defer src="data/sudhar-suchi.js?v=142"></script><script defer src="assets/js/analysis.js?v=142"></script><script defer>document.addEventListener("DOMContentLoaded",function(){document.getElementById("sudhar-suchi").innerHTML=(window.SUDHAR_SUCHI||[]).filter(function(e){return !/kunji|cross-check|cross-milan|final key|provisional|pending/i.test((e.category||"")+" "+(e.detail||""));}).map(function(e){return "<p><b>"+e.date+"</b> ["+e.category+"] "+e.qid+" — "+e.detail+"</p>"}).join("")||"Abhi koi entry nahi";});</script>
-<script defer src="assets/js/guide8.js?v=142"></script>
+<script defer src="data/bank-index.js?v=143"></script>
+<script defer src="data/tests.js?v=143"></script>
+<script defer src="data/pyq-repeat.js?v=143"></script>
+<script defer src="data/vacancy.js?v=143"></script>
+<script defer src="data/site-counts.js?v=143"></script>
+<script defer src="assets/js/common.js?v=143"></script>
+<script defer src="data/sudhar-suchi.js?v=143"></script><script defer src="assets/js/analysis.js?v=143"></script><script defer>document.addEventListener("DOMContentLoaded",function(){document.getElementById("sudhar-suchi").innerHTML=(window.SUDHAR_SUCHI||[]).filter(function(e){return !/kunji|cross-check|cross-milan|final key|provisional|pending/i.test((e.category||"")+" "+(e.detail||""));}).map(function(e){return "<p><b>"+e.date+"</b> ["+e.category+"] "+e.qid+" — "+e.detail+"</p>"}).join("")||"अभी कोई प्रविष्टि नहीं";});</script>
+<script defer src="assets/js/guide8.js?v=143"></script>
 </body>
 </html>

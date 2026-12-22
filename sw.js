@@ -1,24 +1,34 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v142';
+var CACHE = 'ssca-test-series-v143';
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
   'tests.html', 'test.html', 'pyq.html', 'analysis.html',
   'syllabus.html', 'progress.html', 'gk-hub.html', 'notes.html',
-  '404.html','current-affairs.html','revision.html','omr-checker.html','meri-padhai.html','assets/js/omr-checker.js?v=142','data/omr-keys.js?v=142','assets/js/top10.js?v=142','assets/js/ux-upgrade.js?v=142','assets/js/ca-page.js?v=142','assets/js/revision.js?v=142', 'assets/css/style.css?v=142', 'assets/icons/icon-maskable.svg', 'assets/icons/icon.svg',
-  'assets/js/analysis.js?v=142', 'assets/js/app-features.js?v=142', 'assets/js/app-features2.js?v=142', 'assets/js/attempt.js?v=142',
-  'assets/js/cards.js?v=142', 'assets/js/coach-core.js?v=142', 'assets/js/coach.js?v=142','assets/js/coach-collapse.js?v=142', 'assets/js/common.js?v=142',
-  'assets/js/figure.js?v=142', 'assets/js/gk-hub.js?v=142', 'assets/js/home.js?v=142', 'assets/js/notes8020.js?v=142', 'assets/js/book-bhugol.js?v=142',
-  'assets/js/progress.js?v=142', 'assets/js/pyq.js?v=142', 'assets/js/syllabus.js?v=142', 'assets/js/tests.js?v=142',
-  'assets/js/vacancy.js?v=142', 'assets/js/feature389.js?v=142', 'assets/js/guide8.js?v=142', 'data/bank-index.js?v=142', 'data/site-counts.js?v=142', 'data/gk-hub-data.js?v=142', 'data/master-pack.js?v=142',
-  'data/notes-india.js?v=142', 'data/notes.js?v=142', 'data/pyq-links.js?v=142', 'data/pyq-repeat.js?v=142',
-  'data/sudhar-suchi.js?v=142', 'data/taaza-aankade.js?v=142', 'data/tests.js?v=142', 'data/vacancy.js?v=142',
+  '404.html','current-affairs.html','revision.html','omr-checker.html','meri-padhai.html','assets/js/omr-checker.js?v=143','data/omr-keys.js?v=143','assets/js/top10.js?v=143','assets/js/ux-upgrade.js?v=143','assets/js/ca-page.js?v=143','assets/js/revision.js?v=143', 'assets/css/style.css?v=143', 'assets/icons/icon-maskable.svg', 'assets/icons/icon.svg',
+  'assets/js/analysis.js?v=143', 'assets/js/app-features.js?v=143', 'assets/js/app-features2.js?v=143', 'assets/js/attempt.js?v=143',
+  'assets/js/cards.js?v=143', 'assets/js/coach-core.js?v=143', 'assets/js/coach.js?v=143','assets/js/coach-collapse.js?v=143', 'assets/js/common.js?v=143',
+  'assets/js/figure.js?v=143', 'assets/js/gk-hub.js?v=143', 'assets/js/home.js?v=143', 'assets/js/notes8020.js?v=143', 'assets/js/book-bhugol.js?v=143',
+  'assets/js/progress.js?v=143', 'assets/js/pyq.js?v=143', 'assets/js/syllabus.js?v=143', 'assets/js/tests.js?v=143',
+  'assets/js/vacancy.js?v=143', 'assets/js/feature389.js?v=143', 'assets/js/guide8.js?v=143', 'data/bank-index.js?v=143', 'data/site-counts.js?v=143', 'data/gk-hub-data.js?v=143',
+  'data/pyq-links.js?v=143', 'data/vacancy.js?v=143',
   'favicon.svg', 'manifest.webmanifest'
-  /* Question-bank chunks precache nahi (slow network par fast install);
-     loadBank() par runtime-cache ho jaate hain, phir test offline chalte hain. */
+  /* Bhaari data precache nahi (2026-12-22 audit: precache 2.96MB tha):
+     data/tests.js, notes.js, notes-india.js, pyq-repeat.js,
+     master-pack.js, sudhar-suchi.js, taaza-aankade.js aur question-bank
+     chunks pehli baar page khulne par runtime-cache ho jaate hain,
+     phir woh page offline chalta hai. Precache sirf halka shell hai
+     taaki slow network par install tez aur pakka ho. */
 ];
 self.addEventListener('install', function (event) {
-  event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }).then(function () { return self.skipWaiting(); }));
+  /* Resilient precache: ek file 404/fail ho to poora SW nahi marega —
+     har file alag cache hoti hai, fail wali chhod di jaati hai aur
+     agle online visit par runtime-cache se bhar jaati hai. */
+  event.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(PRECACHE.map(function (u) {
+      return c.add(u).catch(function () { return null; });
+    }));
+  }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (event) {
   event.waitUntil(caches.keys().then(function (keys) {

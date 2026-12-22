@@ -16,6 +16,19 @@
         (uu.unique !== uu.total ? ' (कुल ' + uu.total + ' में)' : '') + '</span>' +
         '<span>नए <b>' + uu.unseen + '</b></span><span>पहले देखे <b>' + uu.seen + '</b></span></div>';
     }
+    /* Chhota pool imaandari (2026-12-22 audit): DBMS/OS jaise vishay me
+       topic test me kam prashn hain kyunki baaki asal PYQ paper/mock me
+       hain aur dohraav max-2 niyam hai — card par saaf likho, bada
+       coverage ka jhootha bharosa nahi. Ginati BANK_INDEX se. */
+    var poolHtml = '';
+    /* poolTotal sirf unhi chhote-pool topic test par hai jahan vishay ka
+       ek hi topic test hai (data/tests.js) — aakhri partial test par
+       galat label na lage isliye BANK_INDEX fallback nahi. */
+    var poolTotal = t.poolTotal;
+    if (t.type === 'topic' && t.qids.length < 10 && poolTotal && t.qids.length < poolTotal) {
+      poolHtml = '<div class="meta"><span>छोटा पूल: इस विषय के कुल <b>' + poolTotal +
+        '</b> असली प्रश्नों में से टॉपिक टेस्ट में <b>' + t.qids.length + '</b> — बाकी PYQ पेपर/मॉक में हैं (दोहराव अधिकतम 2 बार का नियम)</span></div>';
+    }
     return '<article class="tcard">' +
       '<div class="tags"><span class="tag ' + t.type + '">' + (TYPE_LABEL[t.type] || t.type || '') + '</span>' +
       '<span class="tag plain">' + ((t.subject === 'current' && examCtx && EXAM_LABEL[examCtx]) ? EXAM_LABEL[examCtx] : (EXAM_LABEL[t.exam] || t.exam || '')) + (t.subject ? ' • ' + window.esc(window.subjectLabel(t.subject)) : '') + '</span>' +
@@ -24,7 +37,7 @@
       '<div class="meta"><span><b>' + t.qids.length + '</b> प्रश्न</span>' +
       '<span><b>' + ((t.marks > 0 && !(t.perQ > 0 && t.marks < t.perQ * t.qids.length - Math.max(0.51, t.perQ * t.qids.length * 0.01))) ? t.marks : Math.round((t.perQ || 1) * t.qids.length * 100) / 100) + '</b> अंक</span>' +
       '<span><b>' + t.minutes + '</b> मिनट</span>' +
-      '<span>' + neg + '</span></div>' + uuHtml +
+      '<span>' + neg + '</span></div>' + poolHtml + uuHtml +
       (best ? '<div class="best">सर्वश्रेष्ठ स्कोर: ' + best.score + '/' + best.maxScore + ' (' + best.percent + '%) • ' + attempts + ' प्रयास</div>' : '') +
       '<div class="spacer"></div>' +
       '<a class="btn" href="test.html?id=' + encodeURIComponent(t.id) + '">' +

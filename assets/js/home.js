@@ -16,6 +16,30 @@
     '<div class="hstat free"><b>100% FREE</b><span>लॉगिन नहीं, पेमेंट नहीं</span></div>' +
     '<div class="hstat"><b>0</b><span>AI-प्रश्न</span></div>' +
     '<p class="hero-break">' + fmt(SC.byType.topic) + ' टॉपिक टेस्ट • ' + fmt(SC.byType.mock) + ' फुल मॉक • ' + fmt(SC.byType.pyq) + ' PYQ पेपर</p>';
+  /* Resume card: adhoora attempt sabse upar (mission se bhi pehle).
+     Sirf asal test-list wala attempt; student data kabhi delete nahi. */
+  (function () {
+    var el = document.getElementById('resume-card');
+    if (!el) return;
+    var map = {};
+    try { map = JSON.parse(localStorage.getItem('ssca_attempt_inprogress_v1') || '{}') || {}; } catch (e) { map = {}; }
+    var byId = {};
+    tests.forEach(function (t) { byId[t.id] = t; });
+    var best = null;
+    Object.keys(map).forEach(function (id) {
+      var sv = map[id], t = byId[id];
+      if (!t || !sv || !Array.isArray(sv.answers) || !Array.isArray(sv.qids)) return;
+      if (!best || (sv.savedAt || 0) > (best.sv.savedAt || 0)) best = { t: t, sv: sv };
+    });
+    if (!best) return;
+    var answered = best.sv.answers.filter(function (a) { return a >= 0; }).length;
+    el.innerHTML = '<section class="panel resume-card"><h2>▶ अधूरा टेस्ट जारी रखो</h2>' +
+      '<p><b>' + window.esc(best.t.title) + '</b> — ' + answered + '/' + best.sv.qids.length +
+      ' उत्तर दिए हैं। वहीं से आगे बढ़ो जहाँ छोड़ा था।</p>' +
+      '<a class="btn hero-primary resume-btn" href="test.html?id=' + encodeURIComponent(best.t.id) +
+      '">Resume करो →</a></section>';
+  })();
+
   function cats(elId, groups) {
     var html = '';
     Object.keys(window.SUBJECTS).forEach(function (s) {
@@ -74,7 +98,7 @@
   if (tp) {
     var attempts = window.Store.attempts();
     var due = (window.Coach && window.Coach.dueCount) ? window.Coach.dueCount() : 0;
-    var wrong = window.Store.wrongIds().length;
+    var wrong = window.Coach && window.Coach.galtiState ? window.Coach.galtiState().open : window.Store.wrongIds().length;
     var steps;
     if (!attempts.length) {
       steps = [
