@@ -25,7 +25,7 @@
       render();
     });
   }
-  chips('f-exam', [['all', 'सभी'], ['suchna', 'सूचना सहायक'], ['anudeshak', 'कंप्यूटर अनुदेशक'], ['police', 'पुलिस कांस्टेबल'], ['patwar', 'पटवार'], ['vdo', 'VDO'], ['library', 'PYQ Library']], 'exam');
+  chips('f-exam', [['all', 'सभी'], ['cetgrad', 'CET स्नातक'], ['cetsr', 'CET 12वीं'], ['suchna', 'सूचना सहायक'], ['anudeshak', 'कंप्यूटर अनुदेशक'], ['police', 'पुलिस कांस्टेबल'], ['patwar', 'पटवार'], ['vdo', 'VDO'], ['library', 'PYQ Library']], 'exam');
   chips('f-type', [['all', 'सभी'], ['topic', 'टॉपिक टेस्ट'], ['mock', 'फुल मॉक'], ['pyq', 'PYQ टेस्ट']], 'type');
   chips('f-status', [['all', 'सभी'], ['attempted', 'दिए हुए'], ['pending', 'बाकी']], 'status');
 

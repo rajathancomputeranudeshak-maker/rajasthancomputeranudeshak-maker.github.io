@@ -1,4 +1,4 @@
-/* Vacancy Lock — paanch bharti, har ek alag. Mix nahi.
+/* Vacancy Lock — har bharti alag, level mix nahi. 25 Dec 2026: Vishal ke aadesh par CET Graduation + CET Senior Secondary library ke asal paper se judi.
    allowed = syllabus subjects; commonTopic = 'both' topic tests jo is bharti
    me dikhenge (sirf common subject, level-lock wale subject apne alag tests se).
    Cross-check sources web/YouTube-channel analysis se liye gaye hain; antim
@@ -74,9 +74,42 @@ window.VACANCIES = {
     ],
     important: 'PYQ 478: Geography 15.3%, Maths 14.6%, Hindi 12.6%, Culture 10.7%, English 10.5%। 90/200 अंक राजस्थान भूगोल-अर्थ-इतिहास-संस्कृति से। Web cross-check: VDO में Reasoning खंड नहीं, Panchayati Raj कृषि/अर्थ खंड के अंदर आता है — दोनों बातें lock में लागू हैं।',
     sources: [['Testkart — VDO syllabus', 'https://testkart.in/exams/rajasthan-gram-vikas-adhikari/syllabus'], ['ExamSyllabusHub — VDO', 'https://examsyllabushub.com/rajasthan-vdo-syllabus/']]
+  }  ,
+  cetgrad: {
+    label: 'CET स्नातक स्तर (Graduation Level)', pattern: '150 प्रश्न • 300 अंक • 3 घंटे • गलत पर −2/3 • विकल्प E = 0',
+    allowed: ['history','culture','geography','polity','economy','science','reasoning','numeracy','hindi','english','fundamentals','current','district','india-gk','office'],
+    commonTopic: ['history','culture','geography','polity','economy','science','reasoning','numeracy','fundamentals','current','district','india-gk','office'],
+    sections: [
+      { title: 'भारत व राजस्थान का इतिहास', subjects: ['history'], topics: ['राष्ट्रीय आंदोलन, 1857 में राजस्थान, प्रजामंडल, एकीकरण','सामाजिक-धार्मिक सुधार आंदोलन, स्वतंत्रता संग्राम के प्रमुख चरण'] },
+      { title: 'राजस्थान कला, संस्कृति व विरासत', subjects: ['culture','district'], topics: ['कालिबंगा, आहड़, गणेश्वर, बैराठ सभ्यताएँ','दुर्ग, महल, चित्रकला, हस्तशिल्प, लोक देवता/संत, मेले-त्योहार','राजस्थानी साहित्य, बोलियाँ, जिला विशेष'] },
+      { title: 'भूगोल — भारत व राजस्थान', subjects: ['geography'], topics: ['भारत: पर्वत, पठार, नदियाँ, जलवायु, मृदा','राजस्थान: भौतिक प्रदेश, नदियाँ-झीलें, खनिज, कृषि, जनजातियाँ, पर्यटन'] },
+      { title: 'राजनीति व अर्थव्यवस्था', subjects: ['polity','economy','india-gk'], topics: ['भारतीय राजनीतिक व्यवस्था, राजस्थान प्रशासन, पंचायती राज','राजस्थान अर्थव्यवस्था: कृषि, सिंचाई परियोजनाएँ, उद्योग, योजनाएँ, सहकारिता'] },
+      { title: 'विज्ञान व तकनीक', subjects: ['science'], topics: ['भौतिक-रासायनिक परिवर्तन, पोषण-स्वास्थ्य, पर्यावरण','ICT, रक्षा व अंतरिक्ष तकनीक, कृषि-पशुपालन'] },
+      { title: 'तर्कशक्ति व गणित', subjects: ['reasoning','numeracy'], topics: ['श्रृंखला, कोडिंग, रक्त संबंध, दिशा, बैठक व्यवस्था','प्रतिशत, ब्याज, अनुपात, औसत, समय-कार्य, क्षेत्रमिति'] },
+      { title: 'सामान्य हिंदी व English', subjects: ['hindi','english'], topics: ['हिंदी व्याकरण: संधि, समास, उपसर्ग-प्रत्यय, शब्द-शुद्धि','English grammar, vocabulary, translation, comprehension'] },
+      { title: 'कंप्यूटर ज्ञान व करेंट अफेयर्स', subjects: ['fundamentals','office','current'], topics: ['Computer basics, hardware-software, OS, MS Office','करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं'] }
+    ],
+    important: 'असली PYQ 1,049 (8 पेपर): भूगोल 17.4%, अर्थव्यवस्था 11.2%, इतिहास 10.8%, संस्कृति 10.4%, हिंदी 9.3% — राजस्थान GK ही सबसे बड़ा खंड है। RSSB खंड-वार प्रश्न-संख्या नहीं देता; भार हमारे पेपरों से गिना है।',
+    sources: [['Testkart — CET Graduation syllabus', 'https://testkart.in/exams/rajasthan-cet-graduates/syllabus'], ['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
+  },
+  cetsr: {
+    label: 'CET वरिष्ठ माध्यमिक स्तर (12वीं)', pattern: '150 प्रश्न • 300 अंक • 3 घंटे • गलत पर −2/3 • विकल्प E = 0',
+    allowed: ['science','numeracy','reasoning','hindi','english','geography','culture','history','polity','economy','fundamentals','current','district','india-gk','office','panchayat'],
+    commonTopic: ['science','numeracy','reasoning','geography','culture','history','polity','economy','fundamentals','current','district','india-gk','office'],
+    sections: [
+      { title: 'रोज़मर्रा विज्ञान (10वीं स्तर)', subjects: ['science'], topics: ['भौतिकी: गति, बल, ऊर्जा, प्रकाश, विद्युत','रसायन: अम्ल-क्षार, धातु, कार्बन यौगिक','जीव विज्ञान: कोशिका, मानव तंत्र, रोग, पर्यावरण'] },
+      { title: 'मानसिक योग्यता व गणित', subjects: ['reasoning','numeracy'], topics: ['श्रृंखला, कोडिंग-डिकोडिंग, रक्त संबंध, घड़ी-कैलेंडर','प्रतिशत, लाभ-हानि, ब्याज, अनुपात, समय-दूरी, क्षेत्रमिति, DI'] },
+      { title: 'राजस्थान GK — इतिहास, संस्कृति, भूगोल', subjects: ['history','culture','geography','district'], topics: ['राजस्थान इतिहास, कला-संस्कृति, लोक देवता, मेले-त्योहार','राजस्थान भूगोल: प्रदेश, नदियाँ, खनिज, कृषि, जिला विशेष'] },
+      { title: 'राजनीति, अर्थव्यवस्था व करेंट अफेयर्स', subjects: ['polity','economy','current','india-gk','panchayat'], topics: ['भारतीय संविधान, पंचायती राज, राजस्थान प्रशासन','योजनाएँ, बजट, आर्थिक समीक्षा, राजस्थान + भारत CA'] },
+      { title: 'सामान्य हिंदी व English', subjects: ['hindi','english'], topics: ['हिंदी व्याकरण व शब्द-ज्ञान','English: tenses, voice, narration, articles, translation'] },
+      { title: 'कंप्यूटर ज्ञान', subjects: ['fundamentals','office'], topics: ['Computer संगठन, RAM/ROM, input-output, file system','OS, MS Word/Excel/PowerPoint मूलभूत'] }
+    ],
+    important: 'असली PYQ 1,489 (12 पेपर): विज्ञान 18.4% सबसे बड़ा, गणित 11.9%, हिंदी 11.6%, भूगोल 10.7%, English 9.3% — 10वीं स्तर की विज्ञान + गणित ही खेल है। RSSB खंड-वार संख्या नहीं देता; भार हमारे पेपरों से गिना है।',
+    sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   }
+
 };
-window.VACANCY_ORDER = ['suchna','anudeshak','police','patwar','vdo'];
+window.VACANCY_ORDER = ['cetgrad','cetsr','suchna','anudeshak','police','patwar','vdo'];
 /* Test is vacancy me dikhega ya nahi — lock ka ekmatra niyam */
 window.vacancyAllowsTest = function (exam, t) {
   var v = window.VACANCIES[exam];
