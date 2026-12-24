@@ -51,6 +51,5 @@
     '<p class="prem-quote">“' + quote + '”</p>' +
     '<div class="btn-row"><a class="btn" href="#part-aaj">▶ आज की पढ़ाई शुरू करो</a>' +
     '<a class="btn ghost" href="revision.html">गलती वापसी</a></div>' +
-    '<p class="prem-free">✓ सब कुछ 100% FREE • लॉगिन वैकल्पिक • पेमेंट नहीं</p>' +
     '</div></section>';
 })();

@@ -924,3 +924,15 @@ header.site,.hero{background:linear-gradient(135deg,#0F172A,#1E3A5F 62%,#0F766E)
 .prem-quote{color:var(--muted);font-style:italic}
 .prem-free{color:var(--green);font-weight:800;font-size:13.5px}
 @media(max-width:640px){.premium-card{flex-direction:row;gap:12px}.prem-ring{width:80px;height:80px}.prem-body h2{font-size:18px}}
+/* v158: footer bharti samuh, mission auto-status, notes search/bookmark */
+.foot-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+.foot-group{margin:6px 0}
+.foot-group summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:36px}
+.foot-group ul{margin:2px 0 8px;padding-left:18px}
+.mission-status{font-size:20px;flex:none;line-height:1.2}
+.notes-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.notes-tools input[type="search"]{flex:1;min-width:min(280px,100%);min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;background:var(--card);color:var(--ink)}
+.note-hit{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.note-hit small{color:var(--muted)}

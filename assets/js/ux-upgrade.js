@@ -1,6 +1,6 @@
 /* UX upgrade: onboarding, daily habit hub. Sirf maujuda data/progress use hota hai. */
 (function(){'use strict';
-var EXAMS=[['suchna','सूचना सहायक'],['anudeshak','कंप्यूटर अनुदेशक'],['police','पुलिस कांस्टेबल'],['patwar','पटवार'],['vdo','VDO']];
+var EXAMS=(window.VACANCY_ORDER||['suchna','anudeshak','police','patwar','vdo']).map(function(k){return [k,window.VACANCIES?window.VACANCIES[k].label:k];});
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function dayKey(t){var d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -74,8 +74,7 @@ var graph=last.length?'<svg viewBox="0 0 300 80" class="score-graph" role="img" 
 var encourage=attempts.length===0?'पहला कदम आज ही उठाओ — एक छोटा टेस्ट ही शुरुआत है।':streak>=3?'लगातार '+streak+' दिन! यही रफ़्तार Selection तक ले जाती है।':doneToday>0?'आज पढ़ाई हो चुकी है — मिशन पूरा करके दिन पक्का करो।':'कल की पढ़ाई को आज आगे बढ़ाओ, streak मत टूटने दो।';
 hub.innerHTML='<section class="panel daily-hub"><h2>🔥 '+streak+' दिन की streak • आज का मिशन '+doneCount+'/'+missionTotal+'</h2><p class="encourage">'+encourage+'</p>'
 +(doneCount<missionTotal?'<p class="sub">आज का मिशन बाकी है — कोच वाला ही मिशन, यहाँ भी वही गिनती।</p>':'<p class="sub">आज का मिशन पूरा! कल फिर मिलते हैं।</p>')
-+'<ul class="mission-list">'+tasks.map(function(t){return '<li><label><input type="checkbox" data-task="'+t[0]+'"'+(t[3]?' checked':'')+'> '+t[1]+'</label> <a href="'+t[2]+'">खोलो →</a></li>';}).join('')+'</ul>'
++'<ul class="mission-list">'+tasks.map(function(t){return '<li><span class="mission-status">'+(t[3]?'✅':'○')+'</span> '+t[1]+' <a href="'+t[2]+'">खोलो →</a></li>';}).join('')+'</ul><p class="sub">टिक भरना नहीं है — काम होते ही मिशन अपने आप पूरा दिखेगा।</p>'
 +graph
-+'<p class="sub">रैंक/percentile: सर्वर और लॉगिन नहीं है, इसलिए असली रैंक नहीं दिखाई जा सकती — झूठी रैंक नहीं बनाई गई। अपनी प्रगति ऊपर ग्राफ में देखो।</p></section>';
-hub.querySelectorAll('[data-task]').forEach(function(c){c.onchange=function(){if(window.Coach&&window.Coach.setMissionDone)window.Coach.setMissionDone(c.dataset.task,c.checked);location.reload();};});
++'<p class="sub">रैंक/percentile नहीं दिखाया जाता — सबके अंक एक जगह नहीं गिने जाते, इसलिए झूठी रैंक नहीं बनाई गई। अपनी प्रगति ऊपर ग्राफ में देखो।</p></section>';
 })();

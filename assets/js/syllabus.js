@@ -122,4 +122,48 @@
     row('district', 'जिला विशेष — राजस्थान के जिले (भूगोल खंड का भाग)', 'vdo'),
     row('fundamentals', 'बेसिक कंप्यूटर (10 अंक / 8 प्रश्न)', 'vdo')
   ].join('');
+  /* Baaki 18 bharti: pattern/syllabus vacancy data (data/vacancy.js) se,
+     ginati tests-meta se — haath ki ginati nahi. */
+  var DETAILED = ['suchna', 'anudeshak', 'police', 'patwar', 'vdo'];
+  var order = window.VACANCY_ORDER || [];
+  var jump = document.getElementById('syl-jump');
+  if (jump && order.length) {
+    jump.innerHTML = order.map(function (k) {
+      return '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="#' + k + '">' +
+        window.esc(window.VACANCIES[k].label) + '</a>';
+    }).join('');
+  }
+  var rest = document.getElementById('syl-rest');
+  if (rest && order.length) {
+    rest.innerHTML = order.filter(function (k) { return DETAILED.indexOf(k) === -1; }).map(function (k) {
+      var v = window.VACANCIES[k];
+      var pyq = (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === k; });
+      var pyqQ = pyq.reduce(function (a, t) { return a + (t.qcount || (t.qids || []).length); }, 0);
+      var mocks = (window.TESTS || []).filter(function (t) { return t.type === 'mock' && t.exam === k; }).length;
+      var secs = (v.sections || []).map(function (sec) {
+        var subs = (sec.subjects || []).map(function (sub) {
+          return '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="tests.html?exam=' +
+            k + '&subject=' + sub + '">' + window.esc(window.subjectLabel(sub)) + '</a>';
+        }).join('');
+        return '<h4>' + window.esc(sec.title) + '</h4>' +
+          (sec.topics && sec.topics.length
+            ? '<ul>' + sec.topics.map(function (tp) { return '<li>' + window.esc(tp) + '</li>'; }).join('') + '</ul>' : '') +
+          (subs ? '<p>' + subs + '</p>' : '');
+      }).join('');
+      var src = (v.sources || []).map(function (x) {
+        return '<a href="' + window.esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + window.esc(x[0]) + ' \u2197</a>';
+      }).join(' \u2022 ');
+      return '<section class="panel" id="' + k + '" style="margin-top:16px"><h3>' + window.esc(v.label) + '</h3>' +
+        '<ul class="pattern"><li><span>परीक्षा पैटर्न</span><b>' + window.esc(v.pattern) + '</b></li>' +
+        '<li><span>यहाँ उपलब्ध</span><b>' + pyq.length + ' असली PYQ पेपर (' + pyqQ + ' प्रश्न)' +
+        (mocks ? ' \u2022 ' + mocks + ' फुल मॉक' : ' \u2022 फुल मॉक अभी नहीं (पेपर कम हैं)') + '</b></li></ul>' +
+        secs +
+        (v.important ? '<p style="font-size:14px;color:var(--muted)">' + window.esc(v.important) + '</p>' : '') +
+        '<div class="btn-row" style="margin-top:12px"><a class="btn" href="vacancy.html?exam=' + k + '">भर्ती पेज — सारे टेस्ट</a>' +
+        '<a class="btn ghost" href="tests.html?exam=' + k + '">टेस्ट सूची</a>' +
+        '<a class="btn ghost" href="coach.html">चयन कोच</a></div>' +
+        (src ? '<p style="font-size:14px;color:var(--muted)">स्रोत: ' + src + '</p>' : '') +
+        '</section>';
+    }).join('');
+  }
 })();

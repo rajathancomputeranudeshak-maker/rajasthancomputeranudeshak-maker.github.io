@@ -69,6 +69,11 @@
       '<a class="btn" href="' + window.esc(p.url) + '" target="_blank" rel="noopener noreferrer">पेपर खोलें / डाउनलोड करें ↗</a></article>';
   }
   var links = window.PYQ_LINKS || [];
+  var sh = document.getElementById('pyq-suchna-h'), ah = document.getElementById('pyq-anudeshak-h');
+  if (sh) sh.textContent = 'सूचना सहायक — पिछले पेपर (आधिकारिक लिंक: ' +
+    links.filter(function (x) { return x.exam === 'suchna'; }).length + ')';
+  if (ah) ah.textContent = 'कंप्यूटर अनुदेशक — पिछले पेपर (आधिकारिक लिंक: ' +
+    links.filter(function (x) { return x.exam === 'anudeshak'; }).length + ')';
   var sEl = document.getElementById('pyq-suchna'), aEl = document.getElementById('pyq-anudeshak');
   if (sEl) sEl.innerHTML = links.filter(function (p) { return p.exam === 'suchna'; }).map(card).join('') ||
     '<div class="empty">लिंक शीघ्र जोड़े जाएँगे।</div>';

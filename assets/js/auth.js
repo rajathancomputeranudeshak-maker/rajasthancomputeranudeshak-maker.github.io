@@ -17,7 +17,8 @@
     'ssca_master_v1', 'ssca_reports_v1', 'ssca_flash_v1', 'ssca_roz20_v1', 'ssca_target_pct_v1',
     'ssca_attempt_inprogress_v1', 'ssca_exam_date_v1', 'ssca_offline_packs_v1', 'ssca_typing_last_passage_v1',
     'ssca_done_qids_v1', 'ssca_answered_qids_v1', 'ssca_last_time_analysis_v1', 'ssca_my_exam_v1',
-    'ssca_daily_mission_v1', 'ssca_hour_plan_v1', 'ssca_install_dismissed_v1', 'ssca_galti_v1'];
+    'ssca_daily_mission_v1', 'ssca_hour_plan_v1', 'ssca_install_dismissed_v1', 'ssca_galti_v1',
+    'ssca_profile_v1', 'ssca_notes_bookmarks_v1', 'ssca_omr_answers_v1'];
   var SESSION_KEY = 'ssca_auth_session_v1';
 
   function cfg() {
@@ -293,7 +294,8 @@
     a.style.minHeight = '44px';
     a.style.display = 'inline-flex';
     a.style.alignItems = 'center';
-    a.textContent = u ? ('👤 ' + String(u.email || 'Account').split('@')[0]) : '👤 लॉगिन';
+    var prof = read('ssca_profile_v1', null);
+    a.textContent = u ? ('👤 ' + ((prof && prof.name) || String(u.email || 'Account').split('@')[0])) : '👤 लॉगिन';
     a.title = u ? 'Mera account aur progress sync' : 'Login karo — progress har phone me surakshit';
     var search = bar.querySelector('.header-search');
     if (search) bar.insertBefore(a, search); else bar.appendChild(a);

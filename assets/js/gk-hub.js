@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var HUB = window.GK_HUB || {};
-  var TESTS = window.GK_HUB_TESTS || []; if(!TESTS.length && !window.__gkRetry){window.__gkRetry=1;var sc=document.createElement('script');sc.src='data/gk-hub-data.js?'+(window.SITE_VER||'v157');sc.onload=function(){if(window.GK_HUB_TESTS&&window.GK_HUB_TESTS.length)location.reload();};sc.onerror=function(){};document.head.appendChild(sc);}
+  var TESTS = window.GK_HUB_TESTS || []; if(!TESTS.length && !window.__gkRetry){window.__gkRetry=1;var sc=document.createElement('script');sc.src='data/gk-hub-data.js?'+(window.SITE_VER||'v158');sc.onload=function(){if(window.GK_HUB_TESTS&&window.GK_HUB_TESTS.length)location.reload();};sc.onerror=function(){};document.head.appendChild(sc);}
   var esc = window.esc || function (s) { return String(s == null ? '' : s); };
   function cards(elId, list) {
     var el = document.getElementById(elId);
@@ -55,10 +55,16 @@
   ];
   var indCatsEl = document.getElementById('ind-cats');
   if (indCatsEl) {
+    /* Bharat vishay ke alag topic test nahi hain (history/geography aadi ke
+       topic test Rajasthan ke hain) — card India mock par hi jayega,
+       ginati hub mock ke asal prashno se (data/gk-hub-data.js). */
+    var indBy = (HUB.mockBySubject && HUB.mockBySubject.india) || {};
     indCatsEl.innerHTML = IND_SUBJECTS.map(function (s) {
-      return '<a class="cat-card" href="tests.html?subject=' + s[0] + '"><h3>' + esc(s[1]) + '</h3>' +
-        '<div class="en">टॉपिक टेस्ट देखें</div></a>';
-    }).join('');
+      return '<a class="cat-card" href="#india-gk"><h3>' + esc(s[1]) + '</h3>' +
+        '<div class="en">भारत GK mock में ' + (indBy[s[0]] || 0) + ' प्रश्न — mock देखें</div></a>';
+    }).join('') +
+      '<a class="cat-card" href="tests.html?subject=india-gk"><h3>भारत GK टॉपिक टेस्ट</h3>' +
+      '<div class="en">अलग PYQ टेस्ट देखें</div></a>';
   }
   cards('ind-mocks', indTests);
 })();

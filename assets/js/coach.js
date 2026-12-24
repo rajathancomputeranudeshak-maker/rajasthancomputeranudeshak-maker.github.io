@@ -8,7 +8,7 @@
   /* Exam chunav sync: home onboarding (ssca_my_exam_v1) <-> coach profile.
      Home par Constable chuna ho to coach automatic Constable par khule,
      aur coach ka chunav home par bhi dikhe. */
-  var EXAM5 = ['suchna', 'anudeshak', 'police', 'patwar', 'vdo'];
+  var EXAM5 = (window.VACANCY_ORDER || ['suchna', 'anudeshak', 'police', 'patwar', 'vdo']).slice();
   var myExamRaw = null, myExam = null;
   try {
     myExamRaw = localStorage.getItem('ssca_my_exam_v1');
@@ -37,9 +37,14 @@
   var hy = Coach.highYield ? Coach.highYield(track) : null;
   var hyTop = {};
   if (hy) hy.subjects.slice(0, 5).forEach(function (e) { hyTop[e.subject] = e.trackTotal; });
-  var isPolice = track === 'police' || track === 'patwar' || track === 'vdo'; /* no typing/drills tracks */
-  function phaseGoal(ph) { return isPolice ? ph.goal.replace(' और टाइपिंग', '') : ph.goal; }
+  var showTyping = track === 'suchna' || track === 'both' || track === 'ldc';
+  var showDrills = track === 'anudeshak' || track === 'both';
+  var isPolice = !showTyping; /* purana naam: typing/drill chhupane ke liye */
+  function phaseGoal(ph) { return showTyping ? ph.goal : ph.goal.replace(' और टाइपिंग', ''); }
   var TRACK_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक' };
+  (window.VACANCY_ORDER || []).forEach(function (k) {
+    if (!TRACK_LABEL[k]) TRACK_LABEL[k] = window.VACANCIES[k].label;
+  });
 
   function launchDynamic(kind, title, questions, minutes, negative) {
     var test = {
@@ -68,7 +73,19 @@
     try { sessionStorage.setItem('ssca_dynamic_test', JSON.stringify(test)); } catch (e) {}
     location.href = 'test.html?id=coach-' + kind;
   }
-  function negForTrack() { return track === 'suchna' ? 0 : track === 'police' ? 0.25 : track === 'patwar' ? 0.6667 : track === 'vdo' ? 0.4167 : 0.3333; }
+  function negForTrack() {
+    if (track === 'suchna') return 0;
+    if (track === 'police') return 0.25;
+    if (track === 'patwar') return 0.6667;
+    if (track === 'vdo') return 0.4167;
+    if (track === 'anudeshak' || track === 'both') return 0.3333;
+    /* Generic bharti: usi bharti ke mock/paper pattern se negative anupaat
+       (dynamic test perQ=1 hai, isliye negative/perQ). */
+    var pat = (window.TESTS || []).filter(function (t) { return t.type === 'mock' && t.exam === track; })[0] ||
+      (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === track; })[0];
+    if (pat && pat.perQ > 0) return Math.round((pat.negative / pat.perQ) * 10000) / 10000;
+    return 0.3333;
+  }
 
   /* ---------- Hero stats ---------- */
   var day = profile ? Coach.planDay(profile, today) : 0;
@@ -87,7 +104,7 @@
   html += '<h2 class="sec">1. आपकी तैयारी की सेटिंग</h2>' +
     '<div class="panel"><div class="coach-form">' +
     '<label>लक्ष्य भर्ती<select class="sel" id="cf-track">' +
-    ['suchna', 'anudeshak', 'police', 'patwar', 'vdo', 'both'].map(function (t) {
+    EXAM5.concat(['both']).map(function (t) {
       return '<option value="' + t + '"' + (track === t ? ' selected' : '') + '>' + TRACK_LABEL[t] + '</option>';
     }).join('') + '</select></label>' +
     '<label>रोज़ पढ़ाई के घंटे<select class="sel" id="cf-hours">' +
@@ -164,7 +181,7 @@
     var hyExamText = hy.exams.map(function (x) { return TRACK_LABEL[x] || x; }).join(' + ');
     html += '<h2 class="sec">High-Yield Revision — बार-बार आने वाले विषय</h2>' +
       '<p class="sub">' + window.esc(hyExamText) + ' के असली PYQ गिनकर: जो विषय/उपविषय बार-बार आए, उनका revision सबसे पहले पक्का करें ' +
-      '(कुल ' + hy.generatedFrom + ' PYQ, मुख्य पाँच भर्ती)। <a href="analysis.html">पूरी High-Yield तालिका देखें</a></p>' +
+      '(कुल ' + hy.generatedFrom + ' PYQ)। <a href="analysis.html">पूरी High-Yield तालिका देखें</a></p>' +
       '<div class="panel"><h3>आपकी भर्ती के Top विषय (PYQ में कितनी बार)</h3><ol class="focus-list">' +
       hy.subjects.slice(0, 6).map(function (e) {
         var pyqSet = (window.TESTS || []).filter(function (t) { return t.id.indexOf('pyq-topic-' + e.subject) === 0; })[0];
@@ -191,7 +208,7 @@
   }
 
   /* Hard-mode Paper II drills (Anudeshak only; police track par hide) */
-  if (!isPolice) html += '<h2 class="sec">4.5 Hard-Mode Drills — Paper II Special</h2>' +
+  if (showDrills) html += '<h2 class="sec">4.5 Hard-Mode Drills — Paper II Special</h2>' +
     '<p class="sub">20 hard सवाल, 15 मिनट, −1/3 नेगेटिव। रोज़ नया सेट (date-seeded)।</p>' +
     '<div class="panel"><div class="drill-btns">' +
     Object.keys(Coach.DRILLS).map(function (k) {
@@ -251,7 +268,7 @@
   /* Typing (police track par hide — typing sirf Suchna qualifying hai) */
   var typingHist = Coach.typingHistory();
   var bestWpm = typingHist.reduce(function (a, t) { return Math.max(a, t.wpm || 0); }, 0);
-  if (!isPolice) html += '<h2 class="sec" id="typing">8. टाइपिंग अभ्यास (सूचना सहायक qualifying)</h2>' +
+  if (showTyping) html += '<h2 class="sec" id="typing">8. टाइपिंग अभ्यास (सूचना सहायक qualifying)</h2>' +
     '<p class="sub">लक्ष्य: हिंदी + English दोनों में <b>20 WPM</b>। हिंदी के दो mode हैं: <b>Unicode/Mangal</b> (InScript/मोबाइल हिंदी कीबोर्ड) और <b>Kruti Dev 010 (Remington)</b> — Kruti mode में English keyboard की keys असली Remington layout से हिंदी अक्षर बनाएँगी (d=क, k=ा, f=ि पहले, Z=रेफ़ बाद में)।' +
     (bestWpm ? ' आपका सर्वश्रेष्ठ: <b>' + bestWpm + ' WPM</b>।' : '') + '</p>' +
     '<div class="panel">' +
@@ -341,19 +358,13 @@
         ? item.title + ': ' + window.subjectLabel(item.subject)
         : item.title;
       return '<div class="mission-item' + (done ? ' done' : '') + '">' +
-        '<label class="mission-check"><input type="checkbox" data-mid="' + item.id + '"' + (done ? ' checked' : '') + '>' +
-        '<span><b>' + window.esc(title) + '</b><br><small>' + window.esc(item.detail) + ' • ' + window.esc(item.reason) + '</small></span></label>' +
+        '<span class="mission-check"><span class="mission-status" aria-label="' + (done ? 'पूरा' : 'बाकी') + '">' + (done ? '✅' : '○') + '</span>' +
+        '<span><b>' + window.esc(title) + '</b><br><small>' + window.esc(item.detail) + ' • ' + window.esc(item.reason) + '</small></span></span>' +
         '<span class="mission-act">' + missionAction(item) + '</span></div>';
     }).join('');
     document.getElementById('mission-list').innerHTML =
       '<p><b>आज का मिशन: ' + cur.done + '/' + cur.total + ' पूर्ण</b></p>' + rows +
-      '<p class="sub" style="margin-top:10px">' + (cur.items.some(function (x) { return x.kind === 'typing'; }) ? 'टेस्ट/टाइपिंग पूरे होते ही मिशन अपने आप टिक हो जाता है; पढ़ाई ब्लॉक खुद टिक करें।' : 'टेस्ट पूरे होते ही मिशन अपने आप टिक हो जाता है; पढ़ाई ब्लॉक खुद टिक करें।') + '</p>';
-    Array.prototype.forEach.call(document.querySelectorAll('[data-mid]'), function (cb) {
-      cb.addEventListener('change', function () {
-        Coach.setMissionDone(cb.getAttribute('data-mid'), cb.checked, today);
-        renderMission();
-      });
-    });
+      '<p class="sub" style="margin-top:10px">टिक भरना नहीं है — टेस्ट, टाइपिंग और रिवीजन पूरे होते ही मिशन अपने आप पूरा दिखेगा। पढ़ाई ब्लॉक उस विषय के 10+ प्रश्नों के टेस्ट से पूरा होगा।</p>';
     bindActions();
   }
 
@@ -376,8 +387,8 @@
 
   /* ---------- Notes ---------- */
   var noteSubjects = Object.keys(window.NOTES || {});
-  if (isPolice) {
-    var trackSubjects = (Coach.TRACK_SUBJECTS && Coach.TRACK_SUBJECTS[track]) || [];
+  if (track !== 'both') {
+    var trackSubjects = Coach.trackSubjects ? Coach.trackSubjects(track) : ((Coach.TRACK_SUBJECTS && Coach.TRACK_SUBJECTS[track]) || []);
     noteSubjects = noteSubjects.filter(function (s) { return trackSubjects.indexOf(s) !== -1; });
     var firstNote = track === 'patwar' ? 'hindi' : track === 'vdo' ? 'panchayat' : 'law';
     noteSubjects.sort(function (a, b) { return (b === firstNote) - (a === firstNote); });
@@ -532,7 +543,7 @@
   document.getElementById('cf-track').addEventListener('change', saveCoachSetting);
 
   /* ---------- Typing module ---------- */
-  if (!isPolice) {
+  if (showTyping) {
   var PASSAGES = {
     en: [
       'The Rajasthan Public Service Commission conducts examinations for various posts in the state government. Candidates must prepare systematically, revise regularly and practice previous year questions to understand the pattern of the examination and improve speed and accuracy.',

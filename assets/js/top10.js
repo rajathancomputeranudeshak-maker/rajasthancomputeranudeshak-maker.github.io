@@ -2,6 +2,7 @@
    Sab kuch asal progress data se; koi jhoothi rank/date nahi. */
 (function(){'use strict';
 var EXAMS={suchna:['सूचना सहायक',100],anudeshak:['कंप्यूटर अनुदेशक',200],police:['पुलिस कांस्टेबल',150],patwar:['पटवार',300],vdo:['VDO',200]};
+(window.VACANCY_ORDER||[]).forEach(function(k){if(!EXAMS[k]){var pat=(window.TESTS||[]).filter(function(x){return x.type==='mock'&&x.exam===k;})[0]||(window.TESTS||[]).filter(function(x){return x.type==='pyq'&&x.exam===k;})[0];EXAMS[k]=[window.VACANCIES[k].label,pat?pat.marks:100];}});
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function esc(s){return window.esc?window.esc(s):String(s==null?'':s);}

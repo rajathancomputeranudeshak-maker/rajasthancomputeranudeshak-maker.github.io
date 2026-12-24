@@ -65,7 +65,9 @@
   /* OMR Option-E: in bhartiyon me E rule raha hai, isliye default on; police me off.
      'both' = Suchna + Anudeshak, isliye on. User intro par toggle kar sakta hai. */
   function omrDefault() {
-    return ['anudeshak', 'suchna', 'patwar', 'vdo', 'both', 'gk'].indexOf(test.exam) !== -1;
+    return ['anudeshak', 'suchna', 'patwar', 'vdo', 'both', 'gk',
+      'chaturth', 'cetgrad', 'cetsr', 'grade2', 'lab', 'jail', 'lecturer',
+      'vanrakshak', 'vanpal', 'agri', 'mahila', 'jracct', 'reet', 'ras'].indexOf(test.exam) !== -1;
   }
   var omrMode = omrDefault(), introOmr = null;
   var roundMode = false, introRound = null, curRound = 1;
@@ -605,9 +607,11 @@
     var next = document.getElementById('next-btn');
     if (next) next.addEventListener('click', function () { goTo(cur + 1); });
     document.getElementById('clear-btn').addEventListener('click', function () {
+      if (paused) return;
       answers[cur] = -1; eMarked[cur] = false; renderQ(); renderPalette(); saveAttempt();
     });
     document.getElementById('mark-btn').addEventListener('click', function () {
+      if (paused) return;
       marked[cur] = !marked[cur]; renderQ(); renderPalette(); saveAttempt();
     });
     if (window.AppF) window.AppF.bindReports(document.getElementById('q-area'));
@@ -702,6 +706,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (!attemptLive || finished || paused) return;
+    var tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
     var confirmBg = document.getElementById('confirm-bg');
     if (confirmBg && confirmBg.classList.contains('show')) return; /* modal khula: peeche jawab na badle */
     if (e.key >= '1' && e.key <= '4') {
@@ -896,10 +902,10 @@
       (strictMode ? '<div class="note"><b>Strict Mock Mode</b> में दिया गया — pause पर भी timer चला, असली परीक्षा जैसा दबाव।</div>' : '') +
       (timeA && window.F389 ? window.F389.timeCardHtml(timeA) : '') +
       '<p><a class="btn" href="#solutions-wrap">▼ सभी हल (व्याख्या सहित) देखो</a></p>' +
-      '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div><div id="solutions-wrap">' + solutionsHtml() + '</div>' +
       negHtml +
       '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का टॉपिक टेस्ट दें।</p>' +
-      '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>';
+      '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>' +
+      '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div><div id="solutions-wrap">' + solutionsHtml() + '</div>';
     function bindBridge() {
       Array.prototype.forEach.call(app.querySelectorAll('[data-bridge]'), function (b) {
         b.addEventListener('click', function () {

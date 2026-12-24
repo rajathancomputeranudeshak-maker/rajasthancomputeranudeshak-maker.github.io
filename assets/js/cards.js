@@ -36,7 +36,7 @@
     }
     return '<article class="tcard">' +
       '<div class="tags"><span class="tag ' + t.type + '">' + (TYPE_LABEL[t.type] || t.type || '') + '</span>' +
-      '<span class="tag plain">' + ((t.subject === 'current' && examCtx && EXAM_LABEL[examCtx]) ? EXAM_LABEL[examCtx] : (EXAM_LABEL[t.exam] || t.exam || '')) + (t.subject ? ' • ' + window.esc(window.subjectLabel(t.subject)) : '') + '</span>' +
+      '<span class="tag plain">' + ((t.subject === 'current' && examCtx && EXAM_LABEL[examCtx]) ? EXAM_LABEL[examCtx] : (t.subject === 'current' ? 'सभी भर्तियाँ' : (EXAM_LABEL[t.exam] || t.exam || ''))) + (t.subject ? ' • ' + window.esc(window.subjectLabel(t.subject)) : '') + '</span>' +
       '</div>' +
       '<h3>' + window.esc(t.title) + '</h3>' +
       '<div class="meta"><span><b>' + qn + '</b> प्रश्न</span>' +

@@ -11,7 +11,7 @@
 (function (root) {
   'use strict';
   var GALTI_KEY = 'ssca_galti_v1';
-  var BHARTI = ['suchna', 'anudeshak', 'police', 'patwar', 'vdo'];
+  var BHARTI = (root.VACANCY_ORDER || ['suchna', 'anudeshak', 'police', 'patwar', 'vdo']).slice();
   var KINDS = {
     silly:   { label: 'Silly — jaante hue chook', ilaaj: 'Prashn dobara padho, “nahi hai” wale shabd par nishan lagao.' },
     concept: { label: 'Concept — samajh hi nahi tha', ilaaj: 'Pehle 80/20 note / Basic box padho, phir usi upvishay ke prashn karo.' },
@@ -33,7 +33,10 @@
   }
   function myExam() {
     var e = read('ssca_my_exam_v1', null);
-    return BHARTI.indexOf(e) !== -1 ? e : 'police';
+    if (BHARTI.indexOf(e) !== -1) return e;
+    var prof = read('ssca_profile_v1', null);
+    if (prof && BHARTI.indexOf(prof.exam) !== -1) return prof.exam;
+    return 'police';
   }
 
   /* ---------- 1. Galti 4 kism + do baar lagatar sahi = band ---------- */
@@ -245,6 +248,7 @@
   /* ---------- 4. Score Blueprint har bharti (asal mock pattern se) ---------- */
   function mockPattern(bharti) {
     var mocks = (root.TESTS || []).filter(function (t) { return t.type === 'mock' && t.exam === bharti; });
+    if (!mocks.length) mocks = (root.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === bharti; });
     if (!mocks.length) return null;
     var t = mocks[0];
     var qn = root.testQCount ? root.testQCount(t) : (t.qids || []).length;
@@ -313,9 +317,18 @@
     var allowed = (root.VACANCIES && root.VACANCIES[bharti] && root.VACANCIES[bharti].allowed) || [];
     var want = (subjects && subjects.length ? subjects : allowed)
       .filter(function (s) { return allowed.indexOf(s) !== -1; });
+    /* Usi bharti ke asal paper ke qids (library paper bhi bharti ke naam
+       par hai to wahi uska asal PYQ hai); exam-tag purani 5 ke liye. */
+    var own = {}, ownN = 0;
+    (root.TESTS || []).forEach(function (t) {
+      if (t.type === 'pyq' && t.exam === bharti && t.qids) {
+        t.qids.forEach(function (id) { if (!own[id]) { own[id] = 1; ownN++; } });
+      }
+    });
     return (root.BANK || []).filter(function (q) {
       if (want.indexOf(q.subject) === -1) return false;
       if (q.subject === 'current') return !pyqOnly; /* Hard Challenge me sirf asal PYQ, CA nahi */
+      if (ownN) return !!own[q.id];
       return Array.isArray(q.exam) && q.exam.indexOf(bharti) !== -1;
     });
   }
@@ -349,7 +362,9 @@
     return shuffled(out.slice(0, count), seedStr + ':order');
   }
   function launchApnaMock(bharti, subjects, count, level) {
-    return root.loadBank().then(function () {
+    var prep = root.loadBank();
+    if (root.loadTestsFull) prep = prep.then(function () { return root.loadTestsFull().catch(function () {}); });
+    return prep.then(function () {
       var pool = poolFor(bharti, subjects, level === 'hard');
       if (level && level !== 'mix') pool = pool.filter(function (q) { return q.difficulty === level; });
       if (pool.length < 10) throw new Error('Is level par sirf ' + pool.length + ' prashn mile — vishay badhao ya level badlo. Aasan prashn chhupakar nahi milaye jayenge.');

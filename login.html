@@ -57,6 +57,11 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
       <p class="sub" id="account-email"></p>
       <p class="status" data-auth-status></p>
       <div class="msg" id="account-msg" role="status"></div>
+      <label for="profile-name">आपका नाम</label>
+      <input id="profile-name" type="text" autocomplete="name" maxlength="60" placeholder="जैसे: राहुल शर्मा">
+      <label for="profile-exam">मेरी भर्ती</label>
+      <select id="profile-exam" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text)"></select>
+      <button class="main-btn" id="profile-save" type="button">नाम और भर्ती Save करो</button>
       <button class="main-btn" id="sync-btn" type="button">अभी Progress Sync करो</button>
       <a class="guest" href="index.html">पढ़ाई पर वापस जाओ →</a>
       <button class="link-btn" id="logout-btn" type="button">Logout करो (प्रगति इस फोन में रहेगी)</button>
@@ -75,7 +80,8 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
         <input id="email" type="email" autocomplete="email" required placeholder="aapka@email.com">
         <label for="password">Password</label>
         <div class="pw-row">
-          <input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="कम से कम 6 अक्षर">
+          <input id="password" type="password" autocomplete="current-password" required placeholder="अपना password">
+          <p class="sub" id="pw-hint" hidden style="margin:6px 0 0">नया password कम से कम <b>8 अक्षर</b> का रखो — अक्षर + अंक मिलाकर मज़बूत बनेगा।</p>
           <button type="button" id="pw-toggle" aria-label="Password दिखाओ या छिपाओ">दिखाओ</button>
         </div>
         <button class="main-btn" id="submit-btn" type="submit">लॉगिन करो</button>
@@ -95,16 +101,25 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
       <div class="msg" id="recovery-msg" role="alert"></div>
       <form id="recovery-form">
         <label for="new-password">नया Password</label>
-        <input id="new-password" type="password" autocomplete="new-password" required minlength="6" placeholder="कम से कम 6 अक्षर">
+        <input id="new-password" type="password" autocomplete="new-password" required minlength="8" placeholder="कम से कम 8 अक्षर">
         <button class="main-btn" type="submit">Password बदल दो</button>
       </form>
     </div>
   </main>
+  <footer style="text-align:center;margin-top:18px;color:var(--muted);font-size:.92rem">
+    <a href="index.html" style="color:var(--brand)">होम</a> •
+    <a href="privacy.html" style="color:var(--brand)">Privacy</a> •
+    <a href="legal.html#disclaimer" style="color:var(--brand)">Disclaimer</a> •
+    <a href="legal.html#terms" style="color:var(--brand)">Terms</a> •
+    <a href="legal.html#copyright" style="color:var(--brand)">Copyright</a>
+    <p>यह स्वतंत्र अभ्यास वेबसाइट है — RSSB/RPSC/राजस्थान सरकार से संबंध नहीं। सब कुछ FREE, login वैकल्पिक।</p>
+  </footer>
 </div>
 
-<script src="data/auth-config.js?v=157"></script>
-<script defer src="assets/js/views.js?v=157"></script>
-<script src="assets/js/auth.js?v=157"></script>
+<script src="data/auth-config.js?v=158"></script>
+<script src="data/vacancy.js?v=158"></script>
+<script defer src="assets/js/views.js?v=158"></script>
+<script src="assets/js/auth.js?v=158"></script>
 <script>
 (function () {
   'use strict';
@@ -143,6 +158,26 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   if (user) {
     show('account-box');
     $('account-email').textContent = user.email || '';
+    var prof = {};
+    try { prof = JSON.parse(localStorage.getItem('ssca_profile_v1') || '{}') || {}; } catch (e) {}
+    var myExam = null;
+    try { myExam = JSON.parse(localStorage.getItem('ssca_my_exam_v1')); } catch (e) {}
+    $('profile-name').value = prof.name || '';
+    var examSel = $('profile-exam');
+    examSel.innerHTML = '<option value="">— भर्ती चुनो —</option>' + (window.VACANCY_ORDER || []).map(function (k) {
+      return '<option value="' + k + '">' + window.VACANCIES[k].label + '</option>';
+    }).join('');
+    examSel.value = prof.exam || myExam || '';
+    $('profile-save').addEventListener('click', function () {
+      var name = $('profile-name').value.trim().slice(0, 60);
+      var exam = examSel.value;
+      try {
+        localStorage.setItem('ssca_profile_v1', JSON.stringify({ name: name, exam: exam, updatedAt: Date.now() }));
+        if (exam) localStorage.setItem('ssca_my_exam_v1', JSON.stringify(exam));
+      } catch (e) {}
+      msg('account-msg', 'Save हो गया ✓ नाम और भर्ती इस phone में सुरक्षित हैं और sync में भी जाएँगे। कुछ भी मिटा नहीं।', true);
+      if (window.Auth.scheduleSync) window.Auth.scheduleSync();
+    });
     document.querySelector('[data-auth-status]').textContent = window.Auth.statusText();
     $('sync-btn').addEventListener('click', function () {
       var btn = $('sync-btn'); btn.disabled = true;
@@ -166,6 +201,9 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     $('auth-title').textContent = m === 'login' ? 'वापस स्वागत है 👋' : 'Free Account बनाओ 🎯';
     $('submit-btn').textContent = m === 'login' ? 'लॉगिन करो' : 'Account बनाओ — Free';
     $('password').setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
+    if (m === 'signup') { $('password').setAttribute('minlength', '8'); $('password').placeholder = 'कम से कम 8 अक्षर'; }
+    else { $('password').removeAttribute('minlength'); $('password').placeholder = 'अपना password'; }
+    $('pw-hint').hidden = m !== 'signup';
     $('reset-btn').hidden = m !== 'login';
   }
   $('tab-login').addEventListener('click', function () { setMode('login'); });

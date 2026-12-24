@@ -274,6 +274,7 @@
     var found = findKey(m.date, m.shift, m.code, m.symbol);
     var key = found ? found.key : null;
     var r = compute(answers, key ? key.answers : null, key ? key.deleted : null);
+    if (key && !r.keyValid) key = null; /* kharab/adhoori key par ank nahi ginne */
     var st = statusFor(r.score, m.category, r.maxScore);
     var today = new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 

@@ -13,7 +13,6 @@
     '<div class="hstat"><b>' + fmt(SC.testsTotal) + '</b><span>कुल टेस्ट</span></div>' +
     '<div class="hstat"><b>' + fmt(SC.total) + '</b><span>प्रश्न (' + fmt(SC.pyqTotal) + ' असली PYQ + ' + fmt(SC.caTotal) + ' CA)</span></div>' +
     '<div class="hstat"><b>' + (window.VACANCY_ORDER ? window.VACANCY_ORDER.length : 23) + '</b><span>भर्तियाँ</span></div>' +
-    '<div class="hstat free"><b>100% FREE</b><span>लॉगिन वैकल्पिक, पेमेंट नहीं</span></div>' +
     '<div class="hstat"><b>0</b><span>AI-प्रश्न</span></div>' +
     '<p class="hero-break">' + fmt(SC.byType.topic) + ' टॉपिक टेस्ट • ' + fmt(SC.byType.mock) + ' फुल मॉक • ' + fmt(SC.byType.pyq) + ' PYQ पेपर</p>';
   /* Resume card: adhoora attempt sabse upar (mission se bhi pehle).

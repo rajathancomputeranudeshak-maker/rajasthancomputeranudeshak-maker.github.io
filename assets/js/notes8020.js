@@ -13,7 +13,28 @@ if(heroStats){
  var secs=0,pts=0;avail.forEach(function(o){var d=data(o[0]);secs+=d.sections.length;d.sections.forEach(function(s){pts+=s.points.length;});});
  heroStats.innerHTML='<div class="hero-stats"><div class="hstat"><b>'+avail.length+'</b><span>विषय</span></div><div class="hstat"><b>'+secs+'</b><span>पेज (टॉपिक)</span></div><div class="hstat"><b>'+pts+'</b><span>शॉर्ट नोट पॉइंट</span></div></div>';
 }
-var cur=ORDER[0][0], page=0, PER=12; function pages(d){var out=[];d.sections.forEach(function(sec){for(var i=0;i<sec.points.length;i+=PER)out.push({h:sec.h,points:sec.points.slice(i,i+PER)});});return out;}
+var cur=ORDER[0][0], page=0, PER=12;
+var hashSub=(location.hash||'').replace('#',''); if(hashSub&&data(hashSub))cur=hashSub;
+function bookmarks(){try{var v=JSON.parse(localStorage.getItem('ssca_notes_bookmarks_v1')||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
+function saveBookmarks(b){try{localStorage.setItem('ssca_notes_bookmarks_v1',JSON.stringify(b.slice(0,100)));}catch(e){}}
+function searchNotes(q){
+ q=q.trim().toLowerCase(); if(q.length<2)return[];
+ var words=q.split(/\s+/), out=[];
+ ORDER.forEach(function(o){var d=data(o[0]); if(!d)return;
+  d.sections.forEach(function(sec,si){sec.points.forEach(function(p){
+   var hay=(o[1]+' '+sec.h+' '+p).toLowerCase();
+   if(words.every(function(w){return hay.indexOf(w)!==-1;}))
+    out.push({sub:o[0],label:o[1],sec:si,h:sec.h,point:p});
+  });});
+ });
+ return out.slice(0,30);
+}
+function gotoSection(sub,secIdx){
+ cur=sub; var d=data(cur), PGS=pages(d), acc=0, target=0;
+ for(var i=0;i<d.sections.length;i++){var n=Math.ceil(d.sections[i].points.length/PER);
+  if(i===secIdx){target=acc;break;} acc+=n;}
+ page=target; render(); window.scrollTo(0,0);
+} function pages(d){var out=[];d.sections.forEach(function(sec){for(var i=0;i<sec.points.length;i+=PER)out.push({h:sec.h,points:sec.points.slice(i,i+PER)});});return out;}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function render(){
  var chips=ORDER.filter(function(o){return data(o[0]);}).map(function(o){
@@ -21,14 +42,40 @@ function render(){
  var d=data(cur), PGS=pages(d), total=PGS.length; if(page>=total)page=total-1; if(page<0)page=0;
  var s=PGS[page];
  var topics=PGS.map(function(x,i){return '<button class="chip'+(i===page?' active':'')+'" data-page="'+i+'" style="margin:2px;font-size:.85em">'+(i+1)+'. '+esc(x.h)+'</button>';}).join('');
- app.innerHTML='<div class="panel"><h2>विषय चुनें (80/20 क्रम — भारत GK पहले)</h2><label>विषय: <select id="n-subsel" class="sel">'+ORDER.filter(function(o){return data(o[0]);}).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[2]+' '+o[1]+'</option>';}).join('')+'</select></label><details><summary>सभी विषय बटन से चुनो</summary><div>'+chips+'</div></details></div>'
+ var bm=bookmarks();
+ var bmHtml=bm.length?'<div class="panel"><h2>🔖 मेरे Bookmark ('+bm.length+')</h2>'+bm.map(function(b,i){
+   return '<button class="note-hit" data-bm="'+i+'"><b>'+esc(b.label)+'</b> — '+esc(b.h)+'<br><small>'+esc(b.point||'')+'</small></button>';
+ }).join('')+'</div>':'';
+ app.innerHTML='<div class="panel"><h2>🔎 नोट्स में खोजो</h2><div class="notes-tools">'+
+  '<input type="search" id="n-search" placeholder="शब्द लिखो — जैसे: अनुच्छेद 370, झील, संधि" aria-label="नोट्स खोजो">'+
+  '<span class="sub" id="n-search-count"></span></div><div id="n-results"></div></div>'+bmHtml+
+  '<div class="panel"><h2>विषय चुनें (80/20 क्रम — भारत GK पहले)</h2><label>विषय: <select id="n-subsel" class="sel">'+ORDER.filter(function(o){return data(o[0]);}).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[2]+' '+o[1]+'</option>';}).join('')+'</select></label><details><summary>सभी विषय बटन से चुनो</summary><div>'+chips+'</div></details></div>'
  +'<div class="panel"><h2>'+esc(d.title)+'</h2><div>'+topics+'</div>'
- +'<h3 style="margin-top:14px">पेज '+(page+1)+' / '+total+' — '+esc(s.h)+'</h3><ul>'
+ +'<h3 style="margin-top:14px">पेज '+(page+1)+' / '+total+' — '+esc(s.h)+'</h3>'+
+ '<p><button class="btn ghost small" id="n-bookmark" type="button">🔖 इस पेज को Bookmark करो</button></p><ul>'
  +s.points.map(function(p){return '<li style="margin:8px 0;line-height:1.7">'+esc(p)+'</li>';}).join('')+'</ul>'
  +'<div style="display:flex;justify-content:space-between;margin-top:16px">'
  +'<button class="btn" id="n-prev" '+(page===0?'disabled':'')+'>← पिछला पेज</button>'
  +'<span>पेज '+(page+1)+' / '+total+'</span>'
  +'<button class="btn" id="n-next" '+(page>=total-1?'disabled':'')+'>अगला पेज →</button></div></div>';
+ var searchEl=document.getElementById('n-search');
+ if(searchEl)searchEl.oninput=function(){
+  var hits=searchNotes(searchEl.value);
+  document.getElementById('n-search-count').textContent=searchEl.value.trim().length<2?'':hits.length+' परिणाम';
+  document.getElementById('n-results').innerHTML=hits.map(function(h,i){
+   return '<button class="note-hit" data-hit="'+i+'"><b>'+esc(h.label)+'</b> — '+esc(h.h)+'<br>'+esc(h.point)+'</button>';
+  }).join('')||(searchEl.value.trim().length>=2?'<p class="sub">कोई नोट नहीं मिला — शब्द बदलकर देखो।</p>':'');
+  app.querySelectorAll('[data-hit]').forEach(function(b){b.onclick=function(){var h=hits[+b.dataset.hit];gotoSection(h.sub,h.sec);};});
+ };
+ app.querySelectorAll('[data-bm]').forEach(function(b){b.onclick=function(){var x=bookmarks()[+b.dataset.bm];if(x)gotoSection(x.sub,x.sec);};});
+ var bmBtn=document.getElementById('n-bookmark');
+ if(bmBtn)bmBtn.onclick=function(){
+  var label=(ORDER.filter(function(o){return o[0]===cur;})[0]||[])[1]||cur;
+  var secIdx=data(cur).sections.findIndex(function(sec){return sec.h===s.h;});
+  var list=bookmarks().filter(function(x){return !(x.sub===cur&&x.h===s.h);});
+  list.unshift({sub:cur,label:label,sec:Math.max(0,secIdx),h:s.h,point:(s.points[0]||'').slice(0,120),at:Date.now()});
+  saveBookmarks(list); bmBtn.textContent='✓ Bookmark हो गया';
+ };
  var sel=document.getElementById('n-subsel'); if(sel)sel.onchange=function(){cur=sel.value;page=0;render();}; app.querySelectorAll('[data-sub]').forEach(function(b){b.onclick=function(){cur=b.dataset.sub;page=0;render();window.scrollTo(0,0);};});
  app.querySelectorAll('[data-page]').forEach(function(b){b.onclick=function(){page=+b.dataset.page;render();};});
  var pv=document.getElementById('n-prev'),nx=document.getElementById('n-next');

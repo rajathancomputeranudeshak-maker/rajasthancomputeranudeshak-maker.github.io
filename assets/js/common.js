@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v157'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v158'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -454,7 +454,8 @@
     'ssca_master_v1', 'ssca_reports_v1', 'ssca_flash_v1', 'ssca_roz20_v1', 'ssca_target_pct_v1',
     'ssca_attempt_inprogress_v1', 'ssca_exam_date_v1', 'ssca_offline_packs_v1', 'ssca_typing_last_passage_v1',
     'ssca_done_qids_v1', 'ssca_answered_qids_v1', 'ssca_last_time_analysis_v1', 'ssca_my_exam_v1',
-    'ssca_daily_mission_v1', 'ssca_hour_plan_v1', 'ssca_install_dismissed_v1', 'ssca_galti_v1'];
+    'ssca_daily_mission_v1', 'ssca_hour_plan_v1', 'ssca_install_dismissed_v1', 'ssca_galti_v1',
+    'ssca_profile_v1', 'ssca_notes_bookmarks_v1', 'ssca_omr_answers_v1'];
   window.Backup = {
     keys: BACKUP_KEYS,
     exportData: function () {
@@ -737,38 +738,47 @@
   }
   var footer = document.getElementById('site-footer');
   if (footer) {
+    /* 23 bharti saaf samuh me (details me band, footer lamba nahi);
+       padhai ke mukhya link hamesha dikhte hain. */
+    var FOOT_BHARTI = [
+      ['CET व सामान्य', [['chaturth','चतुर्थ श्रेणी'],['cetgrad','CET स्नातक'],['cetsr','CET 12वीं'],['ldc','LDC / कनिष्ठ सहायक'],['jracct','कनिष्ठ लेखाकार'],['eoro','EO / RO']]],
+      ['पुलिस व वर्दी', [['police','पुलिस कांस्टेबल'],['si','पुलिस SI'],['jail','जेल प्रहरी'],['vanrakshak','वन रक्षक'],['vanpal','वनपाल']]],
+      ['अध्यापक', [['reet','REET / तृतीय श्रेणी'],['grade2','2nd Grade'],['lecturer','स्कूल व्याख्याता'],['lab','प्रयोगशाला सहायक']]],
+      ['ग्रामीण व अन्य', [['patwar','पटवार'],['vdo','VDO'],['pashu','पशु परिचर'],['agri','कृषि पर्यवेक्षक'],['mahila','महिला पर्यवेक्षक'],['ras','RAS प्रारम्भिक']]],
+      ['कंप्यूटर', [['suchna','सूचना सहायक'],['anudeshak','कंप्यूटर अनुदेशक']]]
+    ];
+    var bhartiHtml = FOOT_BHARTI.map(function (g) {
+      return '<details class="foot-group"><summary>' + g[0] + ' (' + g[1].length + ')</summary><ul>' +
+        g[1].map(function (b) {
+          return '<li><a href="vacancy.html?exam=' + b[0] + '">' + b[1] + '</a></li>';
+        }).join('') + '</ul></details>';
+    }).join('');
     footer.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
-      '<div><h4>सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस कांस्टेबल • पटवार • VDO टेस्ट सीरीज़</h4>' +
-      '<p>राजस्थान की तेईस भर्तियों — चतुर्थ श्रेणी, CET (स्नातक व 12वीं), 2nd Grade व स्कूल व्याख्याता, प्रयोगशाला सहायक, जेल प्रहरी, वन रक्षक-वनपाल, कृषि व महिला पर्यवेक्षक, कनिष्ठ लेखाकार, EO/RO, LDC, पुलिस SI व कांस्टेबल, पशु परिचर, REET, RAS, सूचना सहायक, कंप्यूटर अनुदेशक, पटवार और VDO — के सिलेबस पर आधारित टॉपिक टेस्ट, फुल मॉक टेस्ट और पिछले वर्षों के पेपर (PYQ)।</p></div>' +
-      '<div><h4>टेस्ट</h4><ul>' +
-      '<li><a href="vacancy.html?exam=suchna">सूचना सहायक — भर्ती पेज</a></li>' +
-      '<li><a href="vacancy.html?exam=anudeshak">कंप्यूटर अनुदेशक — भर्ती पेज</a></li>' +
-      '<li><a href="vacancy.html?exam=police">पुलिस कांस्टेबल — भर्ती पेज</a></li>' +
-      '<li><a href="vacancy.html?exam=patwar">पटवार — भर्ती पेज</a></li>' +
-      '<li><a href="vacancy.html?exam=vdo">VDO — भर्ती पेज</a></li>' +
+      '<div><h4>राजस्थान की 23 भर्तियों की टेस्ट सीरीज़</h4>' +
+      '<p>सिलेबस-आधारित टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर — हर भर्ती अलग, level mix नहीं। सब कुछ FREE, login वैकल्पिक।</p>' +
+      '<p><a href="syllabus.html">सभी 23 भर्तियों का सिलेबस →</a></p></div>' +
+      '<div><h4>भर्तियाँ (23)</h4>' + bhartiHtml + '</div>' +
+      '<div><h4>पढ़ाई</h4><ul>' +
       '<li><a href="tests.html?type=mock">फुल मॉक टेस्ट</a></li>' +
       '<li><a href="pyq.html">PYQ पेपर</a></li>' +
-      '<li><a href="analysis.html">PYQ Analysis</a></li>' +
+      '<li><a href="coach.html">चयन कोच</a></li>' +
+      '<li><a href="notes.html">80/20 नोट्स</a></li>' +
       '<li><a href="gk-hub.html">GK Special Hub</a></li>' +
       '<li><a href="current-affairs.html">करेंट अफेयर्स</a></li>' +
       '<li><a href="revision.html">1-Page Revision</a></li>' +
-      '<li><a href="omr-checker.html">CET OMR Marks Checker</a></li>' +
-      '<li><a href="notes.html">80/20 नोट्स</a></li>' +
-      '<li><a href="syllabus.html">सिलेबस</a></li>' +
-      '<li><a href="progress.html">मेरी प्रगति</a></li>' +
-      '<li><a href="coach.html">चयन कोच (Selection Coach)</a></li>' +
+      '<li><a href="omr-checker.html">CET OMR Checker</a></li>' +
       '<li><a href="meri-padhai.html#g8-hard">🔥 Hard Challenge</a></li>' +
-      '<li><a href="privacy.html">Privacy — गोपनीयता</a></li>' +
-      '<li><a href="legal.html#disclaimer">Disclaimer</a></li>' +
-      '<li><a href="legal.html#terms">Terms of Use</a></li>' +
-      '<li><a href="legal.html#copyright">Copyright / DMCA</a></li></ul></div>' +
-      '<div><h4>संपर्क</h4><ul>' +
+      '<li><a href="analysis.html">PYQ Analysis</a></li>' +
+      '<li><a href="progress.html">मेरी प्रगति</a></li></ul></div>' +
+      '<div><h4>संपर्क व नियम</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
-      '<li><button type="button" class="foot-install" id="foot-install">📲 App Install करो — बिल्कुल Free</button></li>' +
       '<li>Instagram: <a href="https://www.instagram.com/vishalvaishnav7023" target="_blank" rel="noopener noreferrer">vishalvaishnav7023</a></li>' +
-      '</ul></div></div>' +
+      '<li><button type="button" class="foot-install" id="foot-install">📲 App Install करो — बिल्कुल Free</button></li>' +
+      '<li><a href="login.html">लॉगिन / मेरा Account</a></li>' +
+      '<li><a href="privacy.html">Privacy — गोपनीयता</a></li>' +
+      '<li><a href="legal.html#disclaimer">Disclaimer</a> • <a href="legal.html#terms">Terms</a> • <a href="legal.html#copyright">Copyright / DMCA</a></li></ul></div></div>' +
       '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (<span data-count="pyqTotal">—</span>) और करेंट अफेयर्स (<span data-count="caTotal">—</span>) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
       '</div>';
   }

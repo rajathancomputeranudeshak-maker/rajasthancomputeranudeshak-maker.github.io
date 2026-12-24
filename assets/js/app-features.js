@@ -128,6 +128,14 @@
   /* ---------- Score Blueprint data ---------- */
   var EXAM_MAX = { suchna: 100, anudeshak: 200, police: 150, patwar: 300, vdo: 200, both: 200 };
   var EXAM_NEG = { suchna: 0, anudeshak: 0.3333, police: 0.25, patwar: 0.6667, vdo: 0.4167, both: 0.3333 };
+  (window.VACANCY_ORDER || []).forEach(function (k) {
+    var pat = (window.TESTS || []).filter(function (t) { return t.type === 'mock' && t.exam === k; })[0] ||
+      (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === k; })[0];
+    if (pat) {
+      if (EXAM_MAX[k] == null) EXAM_MAX[k] = pat.marks;
+      if (EXAM_NEG[k] == null && pat.perQ > 0) EXAM_NEG[k] = Math.round(pat.negative / pat.perQ * 10000) / 10000;
+    }
+  });
 
   /* ---------- Printable OMR ---------- */
   function printOMR(count, title) {

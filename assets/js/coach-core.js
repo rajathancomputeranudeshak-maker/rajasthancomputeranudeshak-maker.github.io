@@ -85,11 +85,65 @@
       'panchayat', 'history', 'culture', 'district', 'polity', 'fundamentals']
   };
 
+  var LEGACY_TRACKS = ['suchna', 'anudeshak', 'police', 'patwar', 'vdo', 'both'];
+  /* 23 bharti track: purani 5 ke vishay upar pakke; baaki 18 ke vishay
+     vacancy data (data/vacancy.js allowed) se — level mix nahi. */
+  function trackSubjects(track) {
+    if (TRACK_SUBJECTS[track]) return TRACK_SUBJECTS[track].slice();
+    var v = root.VACANCIES && root.VACANCIES[track];
+    if (v && v.allowed) return v.allowed.slice();
+    return TRACK_SUBJECTS.both.slice();
+  }
+  function isGenericTrack(track) {
+    return LEGACY_TRACKS.indexOf(track) === -1 &&
+      !!(root.VACANCIES && root.VACANCIES[track]);
+  }
+  /* Usi bharti ke asal PYQ paper ke qids (tests.js/meta se; meta me qids
+     nahi hote to khaali — tab pool exam-tag par girta hai). */
+  var ownCache = {};
+  function ownQids(track) {
+    var tests = root.TESTS || [];
+    var key = track + ':' + tests.length + ':' + (tests[0] && tests[0].qids ? 1 : 0);
+    if (ownCache[key]) return ownCache[key];
+    var set = {}, n = 0;
+    tests.forEach(function (t) {
+      if (t.type === 'pyq' && t.exam === track && t.qids) {
+        t.qids.forEach(function (id) { if (!set[id]) { set[id] = 1; n++; } });
+      }
+    });
+    ownCache = {}; ownCache[key] = n ? set : null;
+    return ownCache[key];
+  }
+
   /* PYQ weightage per subject for a track, computed from transcribed PYQ data.
      Latest Anudeshak papers (2026) count double. +1 smoothing so syllabus
      subjects absent in one paper still get a small share. Returns shares summing to 1. */
   function subjectWeights(bank, track) {
-    var subjects = TRACK_SUBJECTS[track] || TRACK_SUBJECTS.both;
+    var subjects = trackSubjects(track);
+    if (isGenericTrack(track)) {
+      /* Generic bhaar: usi bharti ke asal PYQ paper me vishay ki ginati
+         (+1 smoothing). CA ka apna paper nahi hota, isliye syllabus
+         floor ~4% — andaz ka bhaar nahi, saaf floor hai. Bank load na
+         ho to vacancy section ke vishay-kram se halka bhaar. */
+      var own = ownQids(track), raw = {}, ownTotal = 0;
+      subjects.forEach(function (x) { raw[x] = 1; });
+      (bank || []).forEach(function (q) {
+        if (own && own[q.id] && raw[q.subject] != null) { raw[q.subject]++; ownTotal++; }
+      });
+      if (!ownTotal) {
+        var secs = (root.VACANCIES[track].sections || []);
+        secs.forEach(function (sec) {
+          (sec.subjects || []).forEach(function (x) { if (raw[x] != null) raw[x] += 2; });
+        });
+      } else if (raw.current != null) {
+        raw.current += Math.max(1, Math.round(ownTotal * 0.04));
+      }
+      var totG = 0;
+      subjects.forEach(function (x) { totG += raw[x]; });
+      var wg = {};
+      subjects.forEach(function (x) { wg[x] = raw[x] / totG; });
+      return wg;
+    }
     function rawFor(papers) { // papers: {pyqPaper: multiplier}
       var c = {};
       subjects.forEach(function (s) { c[s] = 1; });
@@ -220,8 +274,7 @@
   function highYield(track, repeat) {
     repeat = repeat || root.PYQ_REPEAT;
     if (!repeat || !repeat.subjects) return null;
-    var exams = track === 'both' ? ['suchna', 'anudeshak']
-      : (['suchna', 'anudeshak', 'police', 'patwar', 'vdo'].indexOf(track) !== -1 ? [track] : ['suchna', 'anudeshak']);
+    var exams = track === 'both' ? ['suchna', 'anudeshak'] : [track];
     function trackTotal(e) {
       return exams.reduce(function (a, x) { return a + ((e.byExam || {})[x] || 0); }, 0);
     }
@@ -290,6 +343,17 @@
     vdo: { fundamentals: 1, hindi: 1, english: 1, panchayat: 1 }
   };
   function poolFor(bank, track, subject) {
+    if (isGenericTrack(track)) {
+      /* Pool sirf usi bharti ke asal PYQ (+ CA, jo sab bharti ke liye hai).
+         Doosri bharti/library ka prashn level mix karke nahi aayega. */
+      var own = ownQids(track);
+      return bank.filter(function (q) {
+        if (q.subject !== subject || !usableQ(q)) return false;
+        if (subject === 'current') return true;
+        if (own) return !!own[q.id];
+        return (q.exam || []).indexOf(track) !== -1;
+      });
+    }
     var locked = LEVEL_LOCK[track] && LEVEL_LOCK[track][subject];
     if (locked) {
       var own = bank.filter(function (q) {
@@ -323,13 +387,22 @@
         .filter(function (x) { return x !== 'law' && alloc[x] > 1; })[0];
       if (donor) { var take = Math.min(need, alloc[donor] - 1); alloc[donor] -= take; alloc.law += take; }
     }
-    var out = [];
+    var out = [], usedD = {};
     Object.keys(alloc).forEach(function (s) {
       if (!alloc[s]) return;
       var pool = poolFor(bank, track, s);
-      out = out.concat(pickByDifficulty(pool, alloc[s], { easy: 0.4, medium: 0.45, hard: 0.15 }, seedStr + ':' + s));
+      pickByDifficulty(pool, alloc[s], { easy: 0.4, medium: 0.45, hard: 0.15 }, seedStr + ':' + s)
+        .forEach(function (q) { if (!usedD[q.id]) { usedD[q.id] = 1; out.push(q); } });
     });
-    return shuffled(out, seedStr + ':order');
+    if (out.length < n) { /* kisi vishay ka pool chhota ho to usi bharti ke baaki vishayo se bharo */
+      var fillPool = [];
+      trackSubjects(track).forEach(function (s) {
+        poolFor(bank, track, s).forEach(function (q) { if (!usedD[q.id]) fillPool.push(q); });
+      });
+      pickByDifficulty(fillPool, n - out.length, { easy: 0.4, medium: 0.45, hard: 0.15 }, seedStr + ':fill')
+        .forEach(function (q) { if (!usedD[q.id] && out.length < n) { usedD[q.id] = 1; out.push(q); } });
+    }
+    return shuffled(out.slice(0, n), seedStr + ':order');
   }
 
   function recentAccuracy(attempts, lastN) {
@@ -380,7 +453,9 @@
       }
     }
     if (out.length < n) { // last resort: allow recently seen
-      shuffled(bank.filter(function (q) { return usableQ(q) && !used[q.id] && (TRACK_SUBJECTS[track] || []).indexOf(q.subject) !== -1; }), seedStr + ':relax')
+      shuffled(trackSubjects(track).reduce(function (acc, s) {
+        return acc.concat(poolFor(bank, track, s).filter(function (q) { return !used[q.id]; }));
+      }, []), seedStr + ':relax')
         .forEach(function (q) { if (out.length < n && !used[q.id]) { used[q.id] = 1; out.push(q); } });
     }
     return shuffled(out.slice(0, n), seedStr + ':order');
@@ -590,7 +665,7 @@
     if (opts.dueCount > 0) {
       items.push({ id: 'revision', kind: 'revision', title: 'रिवीजन सेट', detail: Math.min(opts.dueCount, 50) + ' प्रश्न due हैं', reason: 'गलत हुए प्रश्न सही समय पर दोहराने से याद पक्की होती है' });
     }
-    if (profile.track === 'suchna' || profile.track === 'both') {
+    if (profile.track === 'suchna' || profile.track === 'both' || profile.track === 'ldc') {
       items.push({ id: 'typing', kind: 'typing', title: 'टाइपिंग अभ्यास', detail: 'हिंदी + English, लक्ष्य 20 WPM', reason: 'सूचना सहायक में टाइपिंग qualifying है — रोज़ अभ्यास ज़रूरी' });
     }
     if (day % 30 === 0) items.push({ id: 'monthlymock', kind: 'mock', title: 'मासिक फुल मॉक', detail: 'पूरा पेपर, असली समय में', reason: 'हर 30 दिन में असली परीक्षा जैसा मॉक' });
@@ -614,8 +689,10 @@
      aaj ke items ki kul sankhya, done-map ki lambai kabhi nahi. */
   function missionItemDone(item, ctx) {
     ctx = ctx || {};
-    var done = ctx.done || {}, core = ctx.core || {};
-    if (done[item.id]) return true;
+    var core = ctx.core || {};
+    /* Manual tick nahi: pura hona sirf asal kaam (attempt/typing/roz20)
+       se banta hai. Purana done-map data surakshit rehta hai, par tick
+       ka sach nahi banta. */
     if (item.kind === 'roz20') return !!(core.roz20 || ctx.roz20Done);
     if (item.kind === 'revision') return !!core.notebook;
     var attempts = ctx.attempts || [], today = ctx.today || dateKey();
@@ -649,10 +726,12 @@
     daily.tasks = daily.tasks || {};
     var hour = read('ssca_hour_plan_v1', {});
     if (!hour || hour.date !== today) hour = { date: today, step: 0 };
-    /* Legacy -> canonical (aaj ka tick kahin bhi ho, mission me aaye) */
-    if (daily.tasks.roz20 || hour.step >= 1) { state.core.roz20 = true; state.done.roz20 = true; }
-    if (daily.tasks.test || hour.step >= 2) state.core.test = true;
-    if (daily.tasks.notebook || hour.step >= 3) { state.core.notebook = true; state.done.revision = true; }
+    /* Automatic: purane manual tick (daily/hour) sach nahi bante — core
+       sirf asal attempt/roz20 kaam se banta hai. Legacy keys neeche
+       mirror hoti rehti hain, data delete nahi hota. */
+    var rozMap = read('ssca_roz20_v1', {});
+    var rozTodayN = Object.keys(rozMap || {}).filter(function (id) { return rozMap[id] === today; }).length;
+    if (rozTodayN >= 20) { state.core.roz20 = true; state.done.roz20 = true; }
     /* Aaj ka koi bhi test = core test kadam pura */
     var attempts = root.Store && root.Store.attempts ? root.Store.attempts() : read('ssca_attempts_v1', []);
     if ((attempts || []).some(function (a) { return dateKey(a.at) === today; })) state.core.test = true;
@@ -660,9 +739,8 @@
       return dateKey(a.at) === today &&
         ['coach-revision', 'coach-galti-wapsi', 'wrong-retry'].indexOf(a.testId) !== -1;
     })) { state.core.notebook = true; state.done.revision = true; }
-    if (state.done.roz20) state.core.roz20 = true;
-    if (state.done.revision) state.core.notebook = true;
-    if (state.done.adaptive || state.done.weeklymock || state.done.monthlymock) state.core.test = true;
+    if (state.core.roz20) state.done.roz20 = true;
+    if (state.core.notebook) state.done.revision = true;
     /* Canonical -> legacy mirror (purani keys zinda, backup me bhi) */
     daily.tasks.roz20 = !!state.core.roz20;
     daily.tasks.test = !!state.core.test;
@@ -886,11 +964,11 @@
       var progressed = false;
       for (var i = 0; i < subjects.length && out.length < n; i++) {
         var s = subjects[i];
-        var pool = (bank || []).filter(function (q) {
-          return q.subject === s && usableQ(q) && !used[q.id] && q.difficulty === 'hard';
+        var pool = poolFor(bank || [], track || 'both', s).filter(function (q) {
+          return !used[q.id] && q.difficulty === 'hard';
         });
-        if (!pool.length) pool = (bank || []).filter(function (q) {
-          return q.subject === s && usableQ(q) && !used[q.id] && q.difficulty !== 'easy';
+        if (!pool.length) pool = poolFor(bank || [], track || 'both', s).filter(function (q) {
+          return !used[q.id] && q.difficulty !== 'easy';
         });
         if (!pool.length) continue;
         var pick = shuffled(pool, seed + ':' + s + ':' + guard)[0];
@@ -1290,6 +1368,7 @@
     KEYS: KEYS, INTERVALS: INTERVALS, GALTI_LOOP: GALTI_LOOP, TRACK_SUBJECTS: TRACK_SUBJECTS, PHASES: PHASES,
     dateKey: dateKey, addDays: addDays, daysBetween: daysBetween,
     subjectWeights: subjectWeights, subjectStats: subjectStats, priorityList: priorityList,
+    trackSubjects: trackSubjects, isGenericTrack: isGenericTrack, poolFor: poolFor,
     highYield: highYield,
     allocate: allocate, diagnosticQuestions: diagnosticQuestions,
     adaptiveQuestions: adaptiveQuestions, difficultyMix: difficultyMix, recentAccuracy: recentAccuracy,
@@ -1354,7 +1433,7 @@
         if (!prof) write(KEYS.profile, { track: test.exam || 'both', hours: 4, startDate: today });
         /* Home onboarding se sync: diagnostic jis bharti ka tha wahi
            home par bhi chuni hui dikhe (sirf 5 asal bharti). */
-        if (['suchna', 'anudeshak', 'police', 'patwar', 'vdo'].indexOf(test.exam) !== -1) {
+        if (test.exam && test.exam !== 'both' && root.VACANCIES && root.VACANCIES[test.exam]) {
           write('ssca_my_exam_v1', test.exam);
         }
       }

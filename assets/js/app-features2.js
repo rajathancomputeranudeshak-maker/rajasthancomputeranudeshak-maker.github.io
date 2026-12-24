@@ -8,7 +8,7 @@
   var KEYS = {
     examDate: 'ssca_exam_date_v1', offline: 'ssca_offline_packs_v1'
   };
-  var CACHE_VER = window.SITE_VER || 'v157'; /* purana v82 tha — offline pack galat version ki files lata tha */
+  var CACHE_VER = window.SITE_VER || 'v158'; /* purana v82 tha — offline pack galat version ki files lata tha */
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
@@ -39,6 +39,12 @@
   }
   var EXAM_MAX = { suchna: 100, anudeshak: 200, police: 150, patwar: 300, vdo: 200, both: 200 };
   var EXAM_LABEL = { suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक' };
+  (window.VACANCY_ORDER || []).forEach(function (k) {
+    if (!EXAM_LABEL[k]) EXAM_LABEL[k] = window.VACANCIES[k].label;
+    var pat = (window.TESTS || []).filter(function (t) { return t.type === 'mock' && t.exam === k; })[0] ||
+      (window.TESTS || []).filter(function (t) { return t.type === 'pyq' && t.exam === k; })[0];
+    if (pat && EXAM_MAX[k] == null) EXAM_MAX[k] = pat.marks;
+  });
 
   /* ---------- CA category (CA Hub + Taaza dono ke liye ek hi niyam) ---------- */
   var CA_CATS = {
@@ -325,7 +331,7 @@
       '<p class="sub">अपनी भर्ती का pack एक बार download करें — उसके सारे टेस्ट, PYQ और नोट्स browser cache में सेव हो जाएँगे। ' +
       'गाँव/धीमे net में भी टेस्ट खुलेंगे। Pack सिर्फ़ आपके phone/computer में रहता है।</p>' +
       '<div class="panel"><div class="btn-row" id="offline-btns">' +
-      ['suchna', 'anudeshak', 'police', 'patwar', 'vdo'].map(function (e) {
+      (window.VACANCY_ORDER || ['suchna', 'anudeshak', 'police', 'patwar', 'vdo']).map(function (e) {
         var info = examChunks(e);
         var p = packs[e];
         return '<button class="btn" type="button" data-pack="' + e + '">⬇ ' + EXAM_LABEL[e] +
