@@ -1,4 +1,4 @@
-/* Vacancy Lock — har bharti alag, level mix nahi. 25 Dec 2026: Vishal ke aadesh par CET dono + LDC + SI + Pashu Parichar + REET + RAS Pre library ke asal paper se jude.
+/* Vacancy Lock — har bharti alag, level mix nahi. 25 Dec 2026: Vishal ke aadesh par CET dono + LDC + SI + Pashu Parichar + REET + RAS Pre + Chaturth Shreni library ke asal paper se jude.
    allowed = syllabus subjects; commonTopic = 'both' topic tests jo is bharti
    me dikhenge (sirf common subject, level-lock wale subject apne alag tests se).
    Cross-check sources web/YouTube-channel analysis se liye gaye hain; antim
@@ -185,8 +185,27 @@ window.VACANCIES = {
     sources: [['RPSC आधिकारिक वेबसाइट', 'https://rpsc.rajasthan.gov.in']]
   }
 
+  ,
+  chaturth: {
+    label: 'चतुर्थ श्रेणी कर्मचारी (Class IV)', pattern: 'एक पेपर • 120 प्रश्न • 200 अंक • 2 घंटे • माध्यमिक (10वीं) स्तर • गलत पर प्रश्न के अंक का −1/3 • विकल्प E = 0',
+    allowed: ['hindi','english','geography','history','culture','district','polity','science','current','fundamentals','numeracy'],
+    commonTopic: ['geography','history','culture','district','polity','science','current','fundamentals','numeracy'],
+    sections: [
+      { title: 'सामान्य हिंदी — 20 प्रश्न', subjects: ['hindi'], topics: ['संधि, समास, उपसर्ग-प्रत्यय, पर्यायवाची-विलोम','शब्द/वाक्य शुद्धि, मुहावरे-लोकोक्तियाँ, एक शब्द'] },
+      { title: 'General English — 15 प्रश्न', subjects: ['english'], topics: ['Grammar: tenses, articles, prepositions, voice','Vocabulary, synonym-antonym, translation'] },
+      { title: 'सामान्य ज्ञान — राजस्थान भूगोल (20 प्रश्न)', subjects: ['geography','district'], topics: ['स्थिति-विस्तार, भौतिक प्रदेश, नदियाँ-झीलें, जलवायु, मृदा','खनिज, वन-वन्यजीव, जनसंख्या, जिला विशेष'] },
+      { title: 'सामान्य ज्ञान — इतिहास, कला-संस्कृति (20 प्रश्न)', subjects: ['history','culture'], topics: ['राजस्थान इतिहास: राजवंश, 1857, आंदोलन, एकीकरण','लोक देवता/संत, मेले-त्योहार, लोक नृत्य-संगीत, चित्रकला, बोलियाँ, साहित्य'] },
+      { title: 'संविधान व राजस्थान प्रशासन (10 प्रश्न)', subjects: ['polity'], topics: ['भारतीय संविधान की मूल बातें, मौलिक अधिकार','राज्यपाल, विधानसभा, पंचायती राज, जिला प्रशासन'] },
+      { title: 'सामान्य विज्ञान (5 प्रश्न) व बेसिक कंप्यूटर (5 प्रश्न)', subjects: ['science','fundamentals'], topics: ['रोज़मर्रा विज्ञान: भौतिक-रासायनिक परिवर्तन, मानव शरीर, स्वास्थ्य','Computer परिचय, RAM/ROM, input-output, MS Office मूलभूत'] },
+      { title: 'करेंट अफेयर्स — 10 प्रश्न', subjects: ['current'], topics: ['करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं','योजनाएँ व संस्थाएँ'] },
+      { title: 'गणित — 15 प्रश्न (माध्यमिक स्तर)', subjects: ['numeracy'], topics: ['प्रतिशत, अनुपात, औसत, लाभ-हानि, ब्याज','LCM-HCF, क्षेत्रफल-आयतन, समय-दूरी'] }
+    ],
+    important: 'असली PYQ 637 (6 पेपर, सितंबर 2025): हिंदी 18.4% सबसे बड़ा, भूगोल 17.1%, संस्कृति 14.1%, गणित 13.2%, English 13.2%। यह राजस्थान की सबसे बड़ी भर्ती है — पिछले चक्र में 24.71 लाख आवेदन आए थे। 10% से ज़्यादा प्रश्न खाली छोड़ने पर अयोग्य हो जाते हैं, इसलिए विकल्प E भरना ज़रूरी है। हिंदी/English के अलग टॉपिक टेस्ट नहीं हैं — वे मॉक/PYQ में मिलेंगे, दूसरी भर्ती का level mix नहीं किया गया है।',
+    sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
+  }
+
 };
-window.VACANCY_ORDER = ['cetgrad','cetsr','ldc','si','pashu','reet','ras','suchna','anudeshak','police','patwar','vdo'];
+window.VACANCY_ORDER = ['chaturth','cetgrad','cetsr','ldc','si','pashu','reet','ras','suchna','anudeshak','police','patwar','vdo'];
 /* Test is vacancy me dikhega ya nahi — lock ka ekmatra niyam */
 window.vacancyAllowsTest = function (exam, t) {
   var v = window.VACANCIES[exam];
