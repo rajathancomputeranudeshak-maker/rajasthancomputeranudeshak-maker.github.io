@@ -103,11 +103,15 @@
     var s = session();
     headers['Authorization'] = 'Bearer ' + (opts.token || (s && s.access_token) || c.anonKey);
     Object.keys(opts.headers || {}).forEach(function (k) { headers[k] = opts.headers[k]; });
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
     return fetch(c.url + path, {
       method: opts.method || 'GET',
       headers: headers,
+      signal: ctrl ? ctrl.signal : undefined,
       body: opts.body == null ? undefined : JSON.stringify(opts.body)
-    }).then(function (res) {
+    }).then(function (r) { if (timer) clearTimeout(timer); return r; },
+            function (e) { if (timer) clearTimeout(timer); throw e; }).then(function (res) {
       return res.text().then(function (text) {
         var data = null;
         try { data = text ? JSON.parse(text) : null; } catch (e) {}
@@ -129,19 +133,30 @@
     if (m.indexOf('already registered') !== -1 || m.indexOf('already exists') !== -1) return 'Is email se account pehle se hai. Login karo, ya password reset karo.';
     if (m.indexOf('email not confirmed') !== -1) return 'Email confirm nahi hua hai. Apne email me aaya confirm link dabao, phir login karo.';
     if (m.indexOf('password') !== -1 && m.indexOf('at least') !== -1) return 'Password chhota hai — kam se kam 6 akshar ka rakho.';
-    if (m.indexOf('rate limit') !== -1 || status === 429) return 'Bahut zyada koshish ho gayi. Thodi der ruk kar dobara try karo.';
+    if (m.indexOf('weak') !== -1) return 'Password kamzor hai — lamba password rakho, akshar+ank milakar.';
+    if (m.indexOf('invalid email') !== -1 || m.indexOf('unable to validate email') !== -1) return 'Email sahi nahi lag raha. Dobara check karo.';
+    if (m.indexOf('signup') !== -1 && m.indexOf('disabled') !== -1) return 'Naya account abhi band hai. Bina login padhai jaari hai.';
+    if (m.indexOf('rate limit') !== -1 || m.indexOf('too many') !== -1 || status === 429) return 'Bahut zyada koshish ho gayi. Thodi der ruk kar dobara try karo.';
     if (status === 503 || status === 502 || status === 504) return 'Login server abhi so raha hai. Padhai bina login jaari rakho, progress is device me surakshit hai.';
     return 'Kuch gadbad hui: ' + msg;
   }
 
+  var refreshing = null;
   function refreshIfNeeded() {
     var s = session();
     if (!s || !s.refresh_token) return Promise.resolve(s);
     if (s.expires_at && s.expires_at - Math.floor(Date.now() / 1000) > 120) return Promise.resolve(s);
-    return api('/auth/v1/token?grant_type=refresh_token', {
+    if (refreshing) return refreshing;
+    refreshing = api('/auth/v1/token?grant_type=refresh_token', {
       method: 'POST', token: cfg().anonKey, body: { refresh_token: s.refresh_token }
-    }).then(function (data) { saveSession(data); return session(); })
-      .catch(function () { clearSession(); return null; });
+    }).then(function (data) { refreshing = null; saveSession(data); return session(); })
+      .catch(function (e) {
+        refreshing = null;
+        /* Sirf asal invalid-token par logout; network/pause par session rakho */
+        if (e && (e.status === 400 || e.status === 401)) { clearSession(); return null; }
+        return session();
+      });
+    return refreshing;
   }
 
   /* ---------- Progress snapshot / sync ---------- */
@@ -200,7 +215,15 @@
           });
         });
     }).catch(function (e) {
-      syncing = false; setStatus('error');
+      syncing = false;
+      if (!syncNow._retried) {
+        syncNow._retried = true;
+        return new Promise(function (res) { setTimeout(res, 3000); })
+          .then(function () { return syncNow(); })
+          .then(function (r) { syncNow._retried = false; return r; },
+                function (e2) { syncNow._retried = false; setStatus('error'); throw e2; });
+      }
+      setStatus('error');
       throw e;
     });
   }
