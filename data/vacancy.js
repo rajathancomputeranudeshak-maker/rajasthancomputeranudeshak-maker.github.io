@@ -1,4 +1,4 @@
-/* Vacancy Lock — har bharti alag, level mix nahi. 25 Dec 2026: Vishal ke aadesh par CET Graduation + CET Senior Secondary library ke asal paper se judi.
+/* Vacancy Lock — har bharti alag, level mix nahi. 25 Dec 2026: Vishal ke aadesh par CET dono + LDC + SI + Pashu Parichar library ke asal paper se jude.
    allowed = syllabus subjects; commonTopic = 'both' topic tests jo is bharti
    me dikhenge (sirf common subject, level-lock wale subject apne alag tests se).
    Cross-check sources web/YouTube-channel analysis se liye gaye hain; antim
@@ -107,9 +107,54 @@ window.VACANCIES = {
     important: 'असली PYQ 1,489 (12 पेपर): विज्ञान 18.4% सबसे बड़ा, गणित 11.9%, हिंदी 11.6%, भूगोल 10.7%, English 9.3% — 10वीं स्तर की विज्ञान + गणित ही खेल है। RSSB खंड-वार संख्या नहीं देता; भार हमारे पेपरों से गिना है।',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   }
+  ,
+  ldc: {
+    label: 'LDC / कनिष्ठ सहायक (Clerk Grade-II)', pattern: 'Paper I + II • हर पेपर 150 प्रश्न / 100 अंक / 3 घंटे • गलत पर −1/3 • फिर Hindi+English टाइपिंग',
+    allowed: ['history','culture','geography','economy','science','numeracy','hindi','english','current','district','india-gk','polity'],
+    commonTopic: ['history','culture','geography','economy','science','numeracy','current','district','india-gk','polity'],
+    sections: [
+      { title: 'Paper I — सामान्य ज्ञान (राजस्थान + भारत)', subjects: ['geography','history','culture','economy','district','india-gk','current'], topics: ['राजस्थान भूगोल: प्रदेश, जलवायु, मृदा, खनिज, वन, जल संसाधन, जनसंख्या, जनजातियाँ','राजस्थान इतिहास व कला-संस्कृति: लोक देवता/संत, मेले-त्योहार, बोलियाँ, साहित्य','कृषि, सिंचाई परियोजनाएँ, उद्योग, योजनाएँ, पंचायती राज','करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं'] },
+      { title: 'Paper I — रोज़मर्रा विज्ञान', subjects: ['science'], topics: ['भौतिक व रासायनिक परिवर्तन, धातु-अधातु, कार्बन यौगिक','प्रकाश, विद्युत, अंतरिक्ष व IT','आनुवंशिकी, पर्यावरण, मानव शरीर, स्वास्थ्य व रोग'] },
+      { title: 'Paper I — गणित (माध्यमिक स्तर)', subjects: ['numeracy'], topics: ['वैदिक गणित, वर्ग-वर्गमूल, बीजगणित','प्रतिशत, अनुपात, ब्याज, लाभ-हानि','ज्यामिति, क्षेत्रमिति, त्रिकोणमिति, सांख्यिकी'] },
+      { title: 'Paper II — सामान्य हिंदी (75 प्रश्न)', subjects: ['hindi'], topics: ['संधि, समास, उपसर्ग-प्रत्यय, पर्यायवाची-विलोम, शब्द-युग्म','शब्द/वाक्य शुद्धि, मुहावरे-लोकोक्तियाँ, एक शब्द','पारिभाषिक शब्दावली, कार्यालयी पत्र, अनुवाद'] },
+      { title: 'Paper II — General English (75 प्रश्न)', subjects: ['english'], topics: ['Tenses, voice, narration, articles, prepositions','Synonym-antonym, idioms, one-word substitution','Translation व comprehension'] },
+      { title: 'Phase II — टाइपिंग (कंप्यूटर पर)', subjects: [], topics: ['हिंदी गति + दक्षता, English गति + दक्षता — हर भाग 25 अंक / 10 मिनट','हर पेपर में न्यूनतम 40% (Phase I) ज़रूरी है'] }
+    ],
+    important: 'असली PYQ 757 (6 पेपर): हिंदी 24.6% + English 23.0% — Paper II ही आधी लड़ाई है; विज्ञान 12.9%, गणित 11.9%, भूगोल 8.1%। विकल्प E = प्रश्न नहीं किया, खाली छोड़ने पर भी −1/3 लगता है।',
+    sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
+  },
+  si: {
+    label: 'राजस्थान पुलिस SI / प्लाटून कमांडर', pattern: 'Paper I हिंदी + Paper II GK & GS • हर पेपर 100 प्रश्न / 200 अंक / 2 घंटे • गलत पर −2/3 • फिर PET + साक्षात्कार',
+    allowed: ['hindi','history','culture','geography','polity','economy','science','reasoning','numeracy','current','law','district'],
+    commonTopic: ['history','culture','geography','polity','economy','science','reasoning','numeracy','current','district'],
+    sections: [
+      { title: 'Paper I — सामान्य हिंदी (100 प्रश्न / 200 अंक)', subjects: ['hindi'], topics: ['संधि, समास, उपसर्ग-प्रत्यय, शब्द-रचना','संज्ञा, सर्वनाम, विशेषण, क्रिया, अव्यय','पर्यायवाची, विलोम, शब्द-युग्म, एक शब्द, मुहावरे-लोकोक्तियाँ','वाक्य शुद्धि, विराम चिह्न, कार्यालयी हिंदी व अनुवाद'] },
+      { title: 'Paper II — राजस्थान इतिहास, कला-संस्कृति, भूगोल', subjects: ['history','culture','geography','district'], topics: ['राजस्थान इतिहास, स्वतंत्रता आंदोलन, एकीकरण','कला, साहित्य, लोक संस्कृति, विरासत','भारत व विश्व भूगोल, राजस्थान भूगोल, जिला विशेष'] },
+      { title: 'Paper II — राजनीति, प्रशासन व कानून', subjects: ['polity','law'], topics: ['भारतीय संविधान, शासन व्यवस्था, नए आपराधिक कानून','राजस्थान राजनीतिक-प्रशासनिक व्यवस्था'] },
+      { title: 'Paper II — अर्थव्यवस्था व करेंट अफेयर्स', subjects: ['economy','current'], topics: ['आर्थिक अवधारणाएँ, राजस्थान अर्थव्यवस्था व योजनाएँ','करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं'] },
+      { title: 'Paper II — विज्ञान, तर्क व गणित', subjects: ['science','reasoning','numeracy'], topics: ['सामान्य विज्ञान व तकनीक','तर्कशक्ति व मानसिक योग्यता, मूल गणित'] },
+      { title: 'PET व साक्षात्कार', subjects: [], topics: ['शारीरिक दक्षता परीक्षा (qualifying/अंक-आधारित, अधिसूचना अनुसार)','हर पेपर में न्यूनतम 36% और कुल 40% ज़रूरी है'] }
+    ],
+    important: 'असली PYQ 873 (11 पेपर): हिंदी अकेले 51.1% — Paper I ही आधा खेल है; राजनीति 9.9%, भूगोल 9.7%, विज्ञान 6.6%। हर प्रश्न 2 अंक का है, गलत पर −2/3 — तुक्का महँगा पड़ता है।',
+    sources: [['RPSC आधिकारिक वेबसाइट', 'https://rpsc.rajasthan.gov.in']]
+  },
+  pashu: {
+    label: 'पशु परिचर (Animal Attendant)', pattern: 'एक पेपर • 150 प्रश्न • 150 अंक • 3 घंटे • गलत पर −0.25 • न्यूनतम 40%',
+    allowed: ['geography','history','culture','science','numeracy','current','district','polity','economy','india-gk'],
+    commonTopic: ['geography','history','culture','science','numeracy','current','district','polity','economy','india-gk'],
+    sections: [
+      { title: 'राजस्थान भूगोल', subjects: ['geography','district'], topics: ['स्थिति-विस्तार, भौतिक प्रदेश, मृदा, वनस्पति व वन संरक्षण','जलवायु, जल संसाधन, नदियाँ-झीलें, सिंचाई परियोजनाएँ','जनसंख्या, परिवहन, जिला विशेष'] },
+      { title: 'राजस्थान इतिहास, कला-संस्कृति', subjects: ['history','culture'], topics: ['प्रमुख घटनाएँ, स्वतंत्रता आंदोलन, एकीकरण, प्रसिद्ध व्यक्तित्व','लोक संस्कृति, वेशभूषा, वाद्य, लोक देवता, बोलियाँ, मेले-त्योहार','आभूषण, हस्तकला, स्थापत्य, संगीत-नृत्य-नाटक, पर्यटन स्थल'] },
+      { title: 'सामान्य विज्ञान व पशुपालन', subjects: ['science'], topics: ['भौतिक-रासायनिक परिवर्तन, धातु-अधातु, प्रकाश के नियम','आनुवंशिकी की मूल शब्दावली, मानव शरीर, रोग','पशुपालन: प्रजनन, पाचन, श्वसन, प्रमुख रोग, पशु उत्पादों का पोषण-मूल्य','मुर्गीपालन, पशु कृषि, वन्यजीव व वन्यजीव संसाधन'] },
+      { title: 'गणित (माध्यमिक स्तर)', subjects: ['numeracy'], topics: ['LCM-HCF, औसत, लाभ-हानि, प्रतिशत','साधारण व चक्रवृद्धि ब्याज, अनुपात-समानुपात'] },
+      { title: 'करेंट अफेयर्स', subjects: ['current','polity','economy','india-gk'], topics: ['प्रमुख समसामयिक घटनाएँ: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं','योजनाएँ व संस्थाएँ'] }
+    ],
+    important: 'असली PYQ 789 (6 पेपर): विज्ञान+पशुपालन 32.7% सबसे बड़ा, भूगोल 22.0%, गणित 18.8%, संस्कृति 17.7%। RSSB खंड-वार प्रश्न-संख्या नहीं देता; भार हमारे पेपरों से गिना है। विकल्प E = प्रश्न नहीं किया।',
+    sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
+  }
 
 };
-window.VACANCY_ORDER = ['cetgrad','cetsr','suchna','anudeshak','police','patwar','vdo'];
+window.VACANCY_ORDER = ['cetgrad','cetsr','ldc','si','pashu','suchna','anudeshak','police','patwar','vdo'];
 /* Test is vacancy me dikhega ya nahi — lock ka ekmatra niyam */
 window.vacancyAllowsTest = function (exam, t) {
   var v = window.VACANCIES[exam];
