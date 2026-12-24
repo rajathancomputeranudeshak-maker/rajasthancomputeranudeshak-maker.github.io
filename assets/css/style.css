@@ -882,3 +882,45 @@ body{line-height:1.65}
 .err-toast{position:fixed;left:12px;right:12px;bottom:76px;z-index:200;background:#7a1f1f;color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;box-shadow:0 8px 28px rgba(0,0,0,.28);display:flex;gap:10px;align-items:center;justify-content:space-between}
 .err-toast button{background:#fff;color:#7a1f1f;border:0;border-radius:9px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer;flex:none}
 @media(max-width:720px){.qtext{font-size:calc(19px*var(--fs))}.opt{font-size:calc(16.5px*var(--fs))}}
+
+/* ===== v152 Ultra-Premium Design System (25 Dec 2026) =====
+   Rang: Deep Slate/Navy #0F172A, Off-White #F8FAFC, Emerald #10B981, Amber #F59E0B.
+   Purane variable naam wahi, sirf maan premium — koi feature nahi tootta. */
+:root{
+  --blue:#1D4ED8; --blue-dark:#0F172A; --teal:#0F766E; --saffron:#D97706;
+  --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --bg:#F8FAFC; --card:#FFFFFF;
+  --green:#059669; --red:#DC2626; --amber:#F59E0B; --emerald:#10B981; --navy:#0F172A;
+  --radius:16px; --shadow:0 4px 18px rgba(15,23,42,.07);
+}
+header.site,.hero{background:linear-gradient(135deg,#0F172A,#1E3A5F 62%,#0F766E)}
+.btn{border-radius:12px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s ease,background .12s ease}
+.btn:active{transform:scale(.98)}
+.exam-card,.panel,.tcard{border-radius:16px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Sepia Reading mode: aankh ke liye naram, lambe notes ke liye */
+[data-theme="sepia"]{
+  --blue:#92400E; --blue-dark:#451A03; --teal:#166534; --saffron:#B45309;
+  --ink:#3F2D1E; --muted:#7C6A58; --line:#E7DCC8; --bg:#F7F0E1; --card:#FFF9EC;
+  --green:#15803D; --red:#B91C1C; --amber:#D97706;
+  --shadow:0 4px 18px rgba(69,26,3,.10);
+}
+[data-theme="sepia"] header.site,[data-theme="sepia"] .hero{background:linear-gradient(135deg,#451A03,#92400E 62%,#166534)}
+[data-theme="sepia"] .btn.ghost,[data-theme="sepia"] .chip,[data-theme="sepia"] .opt,[data-theme="sepia"] .pal{background:var(--card);color:var(--ink)}
+[data-theme="sepia"] .opt.correct{background:#DCFCE7}
+[data-theme="sepia"] .opt.wrong{background:#FEE2E2}
+[data-theme="sepia"] .sol .expl,[data-theme="sepia"] .nb-entry .expl{background:#FBF3DF}
+[data-theme="sepia"] .tag{background:#F3E8CF;color:#451A03}
+/* Premium streak / progress ring card */
+.premium-card{display:flex;gap:18px;align-items:center;border:2px solid var(--amber);margin-bottom:14px}
+.prem-ring{width:96px;height:96px;flex:none;transform:rotate(-90deg)}
+.prem-ring-bg{fill:none;stroke:var(--line);stroke-width:9}
+.prem-ring-fg{fill:none;stroke:var(--emerald,#10B981);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.prem-ring-num{font-size:19px;font-weight:800;fill:var(--ink);text-anchor:middle;transform:rotate(90deg);transform-origin:42px 42px}
+.prem-ring-lbl{font-size:10.5px;fill:var(--muted);text-anchor:middle;transform:rotate(90deg);transform-origin:42px 42px}
+.prem-body h2{margin:0 0 4px;font-size:20px}
+.prem-body p{margin:4px 0}
+.prem-streak{color:var(--saffron);font-weight:700}
+.prem-quote{color:var(--muted);font-style:italic}
+.prem-free{color:var(--green);font-weight:800;font-size:13.5px}
+@media(max-width:640px){.premium-card{flex-direction:row;gap:12px}.prem-ring{width:80px;height:80px}.prem-body h2{font-size:18px}}

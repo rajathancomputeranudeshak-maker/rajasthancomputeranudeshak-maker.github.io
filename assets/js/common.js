@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v151'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v152'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -585,7 +585,7 @@
   /* --- Preferences: theme, font size, UI language (persisted) --- */
   var PKEY = 'ssca_prefs_v1';
   var prefs = read(PKEY, {}) || {};
-  prefs.theme = prefs.theme === 'dark' ? 'dark' : 'light';
+  prefs.theme = (prefs.theme === 'dark' || prefs.theme === 'sepia') ? prefs.theme : 'light';
   prefs.font = [0.92, 1, 1.14, 1.28].indexOf(prefs.font) !== -1 ? prefs.font : 1;
   prefs.lang = prefs.lang === 'en' ? 'en' : 'hi';
   prefs.qlang = prefs.qlang === 'en' ? 'en' : 'hi';
@@ -702,7 +702,7 @@
       navLink('coach.html', window.t('coach')) +
       navLink('meri-padhai.html', window.t('mypadhai')) +
       '</nav>' +
-      '<button type="button" class="pref-btn" id="pref-theme" title="Dark / Light mode">' + (prefs.theme === 'dark' ? '☀ Light' : '🌙 Dark') + '</button>' +
+      '<button type="button" class="pref-btn" id="pref-theme" title="Light / Dark / Reading (Sepia) mode">' + (prefs.theme === 'dark' ? '📖 Reading' : (prefs.theme === 'sepia' ? '☀ Light' : '🌙 Dark')) + '</button>' +
       '<button type="button" class="pref-btn" id="pref-font-down" title="Font छोटा">A−</button>' +
       '<button type="button" class="pref-btn" id="pref-font-up" title="Font बड़ा">A+</button>' +
       '<button type="button" class="pref-btn" id="pref-lang" title="UI language (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी' : 'English UI') + '</button>' +
@@ -720,7 +720,7 @@
       '</nav></div>';
     var fb=document.getElementById('pref-font-big'); if(fb) fb.addEventListener('click', function(){ window.Prefs.set({ font: prefs.font < 1 ? 1 : (prefs.font < 1.14 ? 1.14 : 1.28) }); });
     document.getElementById('pref-theme').addEventListener('click', function () {
-      window.Prefs.set({ theme: prefs.theme === 'dark' ? 'light' : 'dark' }); location.reload();
+      window.Prefs.set({ theme: prefs.theme === 'light' ? 'dark' : (prefs.theme === 'dark' ? 'sepia' : 'light') }); location.reload();
     });
     document.getElementById('pref-font-up').addEventListener('click', function () {
       window.Prefs.set({ font: prefs.font < 1 ? 1 : (prefs.font < 1.14 ? 1.14 : 1.28) });
@@ -759,7 +759,10 @@
       '<li><a href="progress.html">मेरी प्रगति</a></li>' +
       '<li><a href="coach.html">चयन कोच (Selection Coach)</a></li>' +
       '<li><a href="meri-padhai.html#g8-hard">🔥 Hard Challenge</a></li>' +
-      '<li><a href="privacy.html">Privacy — गोपनीयता</a></li></ul></div>' +
+      '<li><a href="privacy.html">Privacy — गोपनीयता</a></li>' +
+      '<li><a href="legal.html#disclaimer">Disclaimer</a></li>' +
+      '<li><a href="legal.html#terms">Terms of Use</a></li>' +
+      '<li><a href="legal.html#copyright">Copyright / DMCA</a></li></ul></div>' +
       '<div><h4>संपर्क</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
@@ -781,11 +784,11 @@
     var bn = document.createElement('nav');
     bn.className = 'bottom-nav'; bn.setAttribute('aria-label', 'मुख्य नेविगेशन (मोबाइल)');
     bn.innerHTML =
-      navLink('index.html', '🏠<span>' + window.t('todayShort') + '</span>') +
-      navLink(myExamHref(), '📝<span>' + window.t('myexam') + '</span>') +
-      navLink('revision.html', '📄<span>Revision</span>') +
-      navLink('current-affairs.html', '📰<span>CA</span>') +
-      navLink('coach.html', '🎯<span>' + (prefs.lang === 'en' ? 'Coach' : 'कोच') + '</span>');
+      navLink('index.html', '🏠<span>होम</span>') +
+      navLink(myExamHref(), '📝<span>भर्ती</span>') +
+      navLink('pyq.html', '📚<span>PYQ Bank</span>') +
+      navLink('revision.html', '❌<span>मेरी गलती</span>') +
+      navLink('progress.html', '👤<span>प्रगति</span>');
     document.body.appendChild(bn);
     document.body.classList.add('has-bottom-nav');
   }
