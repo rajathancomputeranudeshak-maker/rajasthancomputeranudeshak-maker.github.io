@@ -612,7 +612,7 @@
     tests: ['टेस्ट सीरीज़', 'Test Series'], pyq: ['PYQ (पिछले पेपर)', 'PYQ Papers'],
     analysis: ['PYQ Analysis', 'PYQ Analysis'],
     syllabus: ['सिलेबस', 'Syllabus'], progress: ['मेरी प्रगति', 'My Progress'],
-    tagline: ['टेस्ट सीरीज़ — पाँच भर्तियाँ, पूरा सिलेबस', 'Test Series — five recruitments, full syllabus'],
+    tagline: ['टेस्ट सीरीज़ — बारह भर्तियाँ, पूरा सिलेबस', 'Test Series — twelve recruitments, full syllabus'],
     notebook: ['गलती रजिस्टर', 'Error Notebook'],
     loading: ['लोड हो रहा है…', 'Loading…'],
     today: ['आज की पढ़ाई', 'Today'], revision: ['Revision', 'Revision'],
@@ -686,7 +686,7 @@
   if (header) {
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
-      '<a class="logo" href="./"><span class="logo-mark">PYQ</span><span><b>Rajasthan PYQ</b><span>पाँच भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
+      '<a class="logo" href="./"><span class="logo-mark">PYQ</span><span><b>Rajasthan PYQ</b><span>बारह भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
       '<button type="button" class="pref-btn" id="pref-font-big" title="Akshar bade karo" aria-label="Akshar bade karo">A+</button>' +
       '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">' + window.t('search') + '</a>' +
       '<details class="pref-menu"><summary class="pref-btn" title="Display settings">' + window.t('menu') + '</summary>' +
@@ -740,7 +740,7 @@
     footer.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
       '<div><h4>सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस कांस्टेबल • पटवार • VDO टेस्ट सीरीज़</h4>' +
-      '<p>राजस्थान की पाँच भर्तियों — सूचना सहायक (Informatics Assistant), बेसिक कंप्यूटर अनुदेशक, राजस्थान पुलिस कांस्टेबल, पटवार और VDO (ग्राम विकास अधिकारी) — के सिलेबस पर आधारित टॉपिक टेस्ट, फुल मॉक टेस्ट और पिछले वर्षों के पेपर (PYQ)।</p></div>' +
+      '<p>राजस्थान की बारह भर्तियों — CET (स्नातक व 12वीं), LDC, पुलिस SI, पशु परिचर, REET अध्यापक, RAS प्रारम्भिक, सूचना सहायक, बेसिक कंप्यूटर अनुदेशक, पुलिस कांस्टेबल, पटवार और VDO — के सिलेबस पर आधारित टॉपिक टेस्ट, फुल मॉक टेस्ट और पिछले वर्षों के पेपर (PYQ)।</p></div>' +
       '<div><h4>टेस्ट</h4><ul>' +
       '<li><a href="vacancy.html?exam=suchna">सूचना सहायक — भर्ती पेज</a></li>' +
       '<li><a href="vacancy.html?exam=anudeshak">कंप्यूटर अनुदेशक — भर्ती पेज</a></li>' +

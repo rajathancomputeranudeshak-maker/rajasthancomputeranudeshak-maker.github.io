@@ -1,4 +1,4 @@
-/* Vacancy Lock — har bharti alag, level mix nahi. 25 Dec 2026: Vishal ke aadesh par CET dono + LDC + SI + Pashu Parichar library ke asal paper se jude.
+/* Vacancy Lock — har bharti alag, level mix nahi. 25 Dec 2026: Vishal ke aadesh par CET dono + LDC + SI + Pashu Parichar + REET + RAS Pre library ke asal paper se jude.
    allowed = syllabus subjects; commonTopic = 'both' topic tests jo is bharti
    me dikhenge (sirf common subject, level-lock wale subject apne alag tests se).
    Cross-check sources web/YouTube-channel analysis se liye gaye hain; antim
@@ -153,8 +153,40 @@ window.VACANCIES = {
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   }
 
+  ,
+  reet: {
+    label: 'REET / तृतीय श्रेणी अध्यापक (Level-1 व 2)', pattern: 'REET Mains: 150 प्रश्न • 300 अंक • 2.5 घंटे • गलत पर प्रश्न के अंक का −1/3 • विकल्प E = 0 | पात्रता (REET): 150 प्रश्न • 150 अंक • 2.5 घंटे',
+    allowed: ['pedagogy','history','geography','culture','polity','economy','district','science','numeracy','hindi','english','sanskrit','fundamentals','current','india-gk','law','panchayat'],
+    commonTopic: ['history','geography','culture','polity','economy','district','science','numeracy','fundamentals','current','india-gk','sanskrit'],
+    sections: [
+      { title: 'REET Mains — राजस्थान भूगोल, इतिहास व संस्कृति (common खंड)', subjects: ['geography','history','culture','district'], topics: ['राजस्थान भूगोल: प्रदेश, नदियाँ, जलवायु, मृदा, खनिज, कृषि, जनसंख्या','राजस्थान इतिहास: राजवंश, 1857, किसान/जनजाति आंदोलन, प्रजामंडल, एकीकरण','कला-संस्कृति: लोक देवता/संत, मेले-त्योहार, लोक नृत्य-संगीत, चित्रकला, बोलियाँ, साहित्य','जिला विशेष'] },
+      { title: 'REET Mains — राजस्थान सामान्य ज्ञान व शिक्षा परिदृश्य', subjects: ['polity','economy','law','panchayat','india-gk','current'], topics: ['राजस्थान प्रशासन, पंचायती राज, योजनाएँ','शिक्षा से जुड़े कानून व नीतियाँ: RTE Act, शिक्षा नीति, विद्यालय प्रबंधन','करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं'] },
+      { title: 'शैक्षिक मनोविज्ञान, नीतियाँ व शिक्षाशास्त्र (Pedagogy)', subjects: ['pedagogy','fundamentals'], topics: ['बाल विकास व अधिगम सिद्धांत, शिक्षण विधियाँ','मूल्यांकन, समावेशी शिक्षा, ICT व शैक्षिक तकनीक'] },
+      { title: 'Level-1 विषय ज्ञान (कक्षा 1–5)', subjects: ['hindi','english','numeracy','science'], topics: ['हिंदी व English भाषा-शिक्षण','गणित व पर्यावरण अध्ययन, उनकी शिक्षण विधियाँ सहित'] },
+      { title: 'Level-2 विषय ज्ञान (कक्षा 6–8, चुना विषय)', subjects: ['science','numeracy','hindi','english','sanskrit'], topics: ['विज्ञान-गणित / सामाजिक विज्ञान / हिंदी / English / संस्कृत / उर्दू / पंजाबी / सिंधी — अपने विषय का पेपर ही करो, विषय आपस में नहीं मिलाए गए हैं','हर विषय के असली पेपर नीचे PYQ सूची में अलग-अलग हैं'] },
+      { title: 'REET पात्रता परीक्षा (eligibility)', subjects: ['pedagogy','hindi','english','numeracy','science'], topics: ['Level-1: बाल विकास 30 + भाषा-I 30 + भाषा-II 30 + गणित 30 + पर्यावरण 30','Level-2: बाल विकास 30 + भाषा-I 30 + भाषा-II 30 + विषय 60','पात्रता पास करना Mains (भर्ती) के लिए ज़रूरी है'] }
+    ],
+    important: 'असली PYQ 1,585 (18 पेपर: Mains 16 + पात्रता 2): शिक्षाशास्त्र 21.2% सबसे बड़ा, संस्कृति 15.5%, भूगोल 14.3%, इतिहास 9.5%, हिंदी 9.5%। Mains में हर प्रश्न 2 अंक का है और गलत पर −1/3 कटता है — तुक्का महँगा है। Level-1, Level-2 और हर विषय के पेपर अलग-अलग रखे हैं, level mix नहीं है।',
+    sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in'], ['माध्यमिक शिक्षा बोर्ड, राजस्थान (पात्रता)', 'https://rajeduboard.rajasthan.gov.in']]
+  },
+  ras: {
+    label: 'RAS प्रारम्भिक (RPSC)', pattern: 'एक पेपर (सामान्य ज्ञान व सामान्य विज्ञान) • 150 प्रश्न • 200 अंक • 3 घंटे • गलत पर प्रश्न के अंक का −1/3 • पाँचवाँ विकल्प = प्रश्न नहीं किया',
+    allowed: ['history','culture','geography','polity','economy','science','reasoning','numeracy','current','district','india-gk','law','fundamentals'],
+    commonTopic: ['history','culture','geography','polity','economy','science','reasoning','numeracy','current','district','india-gk','fundamentals'],
+    sections: [
+      { title: 'इतिहास — भारत व राजस्थान', subjects: ['history','culture','district'], topics: ['प्राचीन से आधुनिक भारत, राष्ट्रीय आंदोलन','राजस्थान इतिहास, कला-संस्कृति, साहित्य, विरासत, जिला विशेष'] },
+      { title: 'भूगोल — विश्व, भारत व राजस्थान', subjects: ['geography'], topics: ['भौतिक भूगोल, जलवायु, पर्यावरण','भारत व राजस्थान: प्रदेश, नदियाँ, कृषि, खनिज, जनसंख्या'] },
+      { title: 'राजनीति व प्रशासन', subjects: ['polity','law','india-gk'], topics: ['भारतीय संविधान, शासन व्यवस्था, न्यायपालिका','राजस्थान राजनीतिक-प्रशासनिक व्यवस्था, पंचायती राज'] },
+      { title: 'अर्थव्यवस्था', subjects: ['economy','current'], topics: ['भारतीय व राजस्थान अर्थव्यवस्था, बजट, योजनाएँ','आर्थिक समीक्षा व करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं'] },
+      { title: 'सामान्य विज्ञान व तकनीक', subjects: ['science','fundamentals'], topics: ['भौतिकी, रसायन, जीव विज्ञान (स्नातक स्तर की सामान्य समझ)','अंतरिक्ष, रक्षा, ICT व नई तकनीक'] },
+      { title: 'तर्कशक्ति, गणित व आँकड़े', subjects: ['reasoning','numeracy'], topics: ['तार्किक तर्क, विश्लेषणात्मक क्षमता','मूल गणित व Data Interpretation'] }
+    ],
+    important: 'असली PYQ 1,001 (11 पेपर, 2008–2024): भूगोल 19.8% सबसे बड़ा, इतिहास 17.1%, विज्ञान 16.1%, राजनीति 15.5%, संस्कृति 8.6%। प्रारम्भिक सिर्फ़ screening है — अंक merit में नहीं जुड़ते, पर कट-ऑफ यही तय करता है। खाली छोड़ने पर भी −1/3 लगता है, इसलिए पाँचवाँ विकल्प भरना ज़रूरी है।',
+    sources: [['RPSC आधिकारिक वेबसाइट', 'https://rpsc.rajasthan.gov.in']]
+  }
+
 };
-window.VACANCY_ORDER = ['cetgrad','cetsr','ldc','si','pashu','suchna','anudeshak','police','patwar','vdo'];
+window.VACANCY_ORDER = ['cetgrad','cetsr','ldc','si','pashu','reet','ras','suchna','anudeshak','police','patwar','vdo'];
 /* Test is vacancy me dikhega ya nahi — lock ka ekmatra niyam */
 window.vacancyAllowsTest = function (exam, t) {
   var v = window.VACANCIES[exam];

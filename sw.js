@@ -1,17 +1,17 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v154';
+var CACHE = 'ssca-test-series-v155';
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
   'tests.html', 'test.html', 'pyq.html', 'analysis.html',
   'syllabus.html', 'progress.html', 'gk-hub.html', 'notes.html',
-  '404.html','login.html','privacy.html','legal.html','assets/js/premium.js?v=154','assets/js/auth.js?v=154','assets/js/views.js?v=154','data/auth-config.js?v=154','current-affairs.html','revision.html','omr-checker.html','meri-padhai.html','assets/js/omr-checker.js?v=154','data/omr-keys.js?v=154','assets/js/top10.js?v=154','assets/js/ux-upgrade.js?v=154','assets/js/ca-page.js?v=154','assets/js/revision.js?v=154', 'assets/css/style.css?v=154', 'assets/icons/icon-maskable.svg', 'assets/icons/icon.svg',
-  'assets/js/analysis.js?v=154', 'assets/js/app-features.js?v=154', 'assets/js/app-features2.js?v=154', 'assets/js/attempt.js?v=154',
-  'assets/js/cards.js?v=154', 'assets/js/coach-core.js?v=154', 'assets/js/coach.js?v=154','assets/js/coach-collapse.js?v=154', 'assets/js/common.js?v=154',
-  'assets/js/figure.js?v=154', 'assets/js/gk-hub.js?v=154', 'assets/js/home.js?v=154', 'assets/js/notes8020.js?v=154', 'assets/js/book-bhugol.js?v=154',
-  'assets/js/progress.js?v=154', 'assets/js/pyq.js?v=154', 'assets/js/syllabus.js?v=154', 'assets/js/tests.js?v=154',
-  'assets/js/vacancy.js?v=154', 'assets/js/feature389.js?v=154', 'assets/js/guide8.js?v=154', 'data/bank-index.js?v=154', 'data/site-counts.js?v=154', 'data/gk-hub-data.js?v=154', 'data/tests-meta.js?v=154',
-  'data/pyq-links.js?v=154', 'data/vacancy.js?v=154',
+  '404.html','login.html','privacy.html','legal.html','assets/js/premium.js?v=155','assets/js/auth.js?v=155','assets/js/views.js?v=155','data/auth-config.js?v=155','current-affairs.html','revision.html','omr-checker.html','meri-padhai.html','assets/js/omr-checker.js?v=155','data/omr-keys.js?v=155','assets/js/top10.js?v=155','assets/js/ux-upgrade.js?v=155','assets/js/ca-page.js?v=155','assets/js/revision.js?v=155', 'assets/css/style.css?v=155', 'assets/icons/icon-maskable.svg', 'assets/icons/icon.svg',
+  'assets/js/analysis.js?v=155', 'assets/js/app-features.js?v=155', 'assets/js/app-features2.js?v=155', 'assets/js/attempt.js?v=155',
+  'assets/js/cards.js?v=155', 'assets/js/coach-core.js?v=155', 'assets/js/coach.js?v=155','assets/js/coach-collapse.js?v=155', 'assets/js/common.js?v=155',
+  'assets/js/figure.js?v=155', 'assets/js/gk-hub.js?v=155', 'assets/js/home.js?v=155', 'assets/js/notes8020.js?v=155', 'assets/js/book-bhugol.js?v=155',
+  'assets/js/progress.js?v=155', 'assets/js/pyq.js?v=155', 'assets/js/syllabus.js?v=155', 'assets/js/tests.js?v=155',
+  'assets/js/vacancy.js?v=155', 'assets/js/feature389.js?v=155', 'assets/js/guide8.js?v=155', 'data/bank-index.js?v=155', 'data/site-counts.js?v=155', 'data/gk-hub-data.js?v=155', 'data/tests-meta.js?v=155',
+  'data/pyq-links.js?v=155', 'data/vacancy.js?v=155',
   'favicon.svg', 'manifest.webmanifest'
   /* Bhaari data precache nahi (2026-12-22 audit: precache 2.96MB tha):
      data/tests.js (942 KB; halka tests-meta.js precache me hai taaki
