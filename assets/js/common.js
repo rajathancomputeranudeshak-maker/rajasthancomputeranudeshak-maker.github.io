@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v150'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v151'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -757,7 +757,9 @@
       '<li><a href="notes.html">80/20 नोट्स</a></li>' +
       '<li><a href="syllabus.html">सिलेबस</a></li>' +
       '<li><a href="progress.html">मेरी प्रगति</a></li>' +
-      '<li><a href="coach.html">चयन कोच (Selection Coach)</a></li></ul></div>' +
+      '<li><a href="coach.html">चयन कोच (Selection Coach)</a></li>' +
+      '<li><a href="meri-padhai.html#g8-hard">🔥 Hard Challenge</a></li>' +
+      '<li><a href="privacy.html">Privacy — गोपनीयता</a></li></ul></div>' +
       '<div><h4>संपर्क</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +

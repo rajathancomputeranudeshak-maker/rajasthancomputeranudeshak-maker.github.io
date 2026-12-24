@@ -309,13 +309,13 @@
 
   /* ---------- 6. Apna Mock Banao (bharti lock: sirf usi bharti ke tag wale
      asal PYQ + CA; library ka prashn bharti mock me nahi ghusega) ---------- */
-  function poolFor(bharti, subjects) {
+  function poolFor(bharti, subjects, pyqOnly) {
     var allowed = (root.VACANCIES && root.VACANCIES[bharti] && root.VACANCIES[bharti].allowed) || [];
     var want = (subjects && subjects.length ? subjects : allowed)
       .filter(function (s) { return allowed.indexOf(s) !== -1; });
     return (root.BANK || []).filter(function (q) {
       if (want.indexOf(q.subject) === -1) return false;
-      if (q.subject === 'current') return true; /* CA sab bharti me, niyam ke andar */
+      if (q.subject === 'current') return !pyqOnly; /* Hard Challenge me sirf asal PYQ, CA nahi */
       return Array.isArray(q.exam) && q.exam.indexOf(bharti) !== -1;
     });
   }
@@ -348,20 +348,28 @@
     }
     return shuffled(out.slice(0, count), seedStr + ':order');
   }
-  function launchApnaMock(bharti, subjects, count) {
+  function launchApnaMock(bharti, subjects, count, level) {
     return root.loadBank().then(function () {
-      var pool = poolFor(bharti, subjects);
-      if (pool.length < 10) throw new Error('Is chunav me sirf ' + pool.length + ' prashn mile — vishay badhao ya sankhya ghatao.');
+      var pool = poolFor(bharti, subjects, level === 'hard');
+      if (level && level !== 'mix') pool = pool.filter(function (q) { return q.difficulty === level; });
+      if (pool.length < 10) throw new Error('Is level par sirf ' + pool.length + ' prashn mile — vishay badhao ya level badlo. Aasan prashn chhupakar nahi milaye jayenge.');
       var n = Math.min(count, pool.length);
-      var qs = pickMock(pool, n, 'apna:' + bharti + ':' + Date.now());
+      var qs;
+      if (level && level !== 'mix') {
+        var seen2 = root.seenIds ? root.seenIds() : {};
+        qs = pool.slice().sort(function (a, b) { return (seen2[a.id] ? 1 : 0) - (seen2[b.id] ? 1 : 0); }).slice(0, n);
+      } else {
+        qs = pickMock(pool, n, 'apna:' + bharti + ':' + Date.now());
+      }
       var p = mockPattern(bharti) || { perQ: 1, negative: 0.3333, minutes: n, q: n };
       var minutes = Math.max(5, Math.round(n * (p.minutes / p.q)));
-      var test = { id: 'coach-apna-mock', title: 'Apna Mock — ' + bhartiLabel(bharti) + ' (' + n + ' prashn)',
+      var levelLabel = level === 'hard' ? 'Hard Challenge' : level === 'easy' ? 'Aasan Level' : level === 'medium' ? 'Madhyam Level' : 'Apna Mock';
+      var test = { id: 'coach-apna-mock', title: levelLabel + ' — ' + bhartiLabel(bharti) + ' (' + n + ' prashn)',
         type: 'coach', exam: bharti, subject: null, paper: 'Apna Mock',
         qids: qs.map(function (q) { return q.id; }),
         marks: Math.round(n * p.perQ * 100) / 100, minutes: minutes,
         negative: p.negative, perQ: p.perQ, coachKind: 'apna-mock',
-        note: 'Tumhare chune vishay, usi bharti ke asal PYQ se. Difficulty lagbhag 25/35/40.' };
+        note: level === 'hard' ? 'Sirf hard asal PYQ, usi bharti ke. CA aur aasan prashn nahi milaye gaye.' : 'Tumhare chune vishay, usi bharti ke asal PYQ se.' };
       try { root.sessionStorage.setItem('ssca_dynamic_test', JSON.stringify(test)); } catch (e) {}
       root.location.href = 'test.html?id=coach-apna-mock';
       return test;
@@ -537,10 +545,20 @@
       '<div class="g8-subjects">' + allowed.map(function (s) {
         return '<label class="g8-check"><input type="checkbox" class="g8-apna-sub" value="' + s + '"> ' + esc(subjectLabel(s)) + '</label>';
       }).join('') + '</div>' +
-      '<p><label>Prashn <select class="sel" id="g8-apna-count">' +
+      '<p><label>Level <select class="sel" id="g8-apna-level">' +
+      '<option value="mix" selected>Samanya (25/35/40)</option><option value="easy">Aasan</option>' +
+      '<option value="medium">Madhyam</option><option value="hard">Kathin — sirf hard PYQ</option></select></label> ' +
+      '<label>Prashn <select class="sel" id="g8-apna-count">' +
       [10, 25, 50, 100].map(function (n) { return '<option value="' + n + '"' + (n === 25 ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
       '</select></label> <button type="button" class="btn saffron" id="g8-apna-go">Mock shuru karo</button></p>' +
       '<p class="g8-note" id="g8-apna-msg" role="status"></p></section>' +
+
+      '<section class="panel g8-sec" id="g8-hard"><h3>🔥 Hard Challenge Mode</h3>' +
+      '<p class="g8-note">Sirf <b>hard asal PYQ</b>, tumhari bharti ke. Aasan prashn chhupakar nahi milaya jayega; pool kam ho to saaf bata diya jayega.</p>' +
+      '<p><label>Prashn <select class="sel" id="g8-hard-count">' +
+      [10, 25, 50].map(function (n) { return '<option value="' + n + '"' + (n === 25 ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
+      '</select></label> <button type="button" class="btn saffron" id="g8-hard-go">🔥 Hard Challenge shuru karo</button></p>' +
+      '<p class="g8-note" id="g8-hard-msg" role="status"></p></section>' +
 
       '<section class="panel g8-sec" id="g8-ravivaar"><h3>📅 Ravivaar asal paper + OMR</h3>' +
       (paper
@@ -591,8 +609,16 @@
       var count = +document.getElementById('g8-apna-count').value;
       var msg = document.getElementById('g8-apna-msg');
       go.disabled = true; msg.textContent = 'Prashn chune ja rahe hain…';
-      launchApnaMock(bharti, subs, count).catch(function (e) {
+      launchApnaMock(bharti, subs, count, document.getElementById('g8-apna-level').value).catch(function (e) {
         go.disabled = false; msg.textContent = e.message;
+      });
+    });
+    var hardGo = document.getElementById('g8-hard-go');
+    if (hardGo) hardGo.addEventListener('click', function () {
+      var msg = document.getElementById('g8-hard-msg');
+      hardGo.disabled = true; msg.textContent = 'Hard PYQ chune ja rahe hain…';
+      launchApnaMock(bharti, [], +document.getElementById('g8-hard-count').value, 'hard').catch(function (e) {
+        hardGo.disabled = false; msg.textContent = e.message;
       });
     });
     var omrBtn = document.getElementById('g8-omr-print');
