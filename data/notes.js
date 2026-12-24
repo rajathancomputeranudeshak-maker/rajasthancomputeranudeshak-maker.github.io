@@ -3261,3 +3261,109 @@ Object.assign(window.NOTES, {
     'राष्ट्रीय ग्राम स्वराज अभियान पंचायतों की क्षमता-विकास से जुड़ा है; ग्राम पंचायत विकास योजना (GPDP) ग्राम सभा से स्वीकृत होती है।',
     'प्रधानमंत्री आवास योजना-ग्रामीण में लाभार्थी चयन सामाजिक-आर्थिक जाति जनगणना (SECC) आँकड़ों के आधार पर होता है।']);
 })();
+
+/* 2026-12-24 batch: computer-vishay ke patle (5-6 bullet) 18 section gehre. */
+(function () {
+  var N = window.NOTES || {};
+  function add(sub, head, pts) {
+    var d = N[sub]; if (!d) return;
+    for (var i = 0; i < d.sections.length; i++) {
+      if (d.sections[i].h === head) {
+        pts.forEach(function (p) { if (d.sections[i].points.indexOf(p) === -1) d.sections[i].points.push(p); });
+        return;
+      }
+    }
+  }
+  /* ---- DBMS ---- */
+  add('dbms', 'Keys', [
+    'Candidate key में आने वाला attribute prime attribute, और जो किसी candidate key में न हो वह non-prime attribute कहलाता है।',
+    'Candidate key न्यूनतम होती है — एक भी attribute हटाने पर uniqueness की गारंटी खत्म हो जाती है; closure K+ सारे attribute दे, पर किसी proper subset का closure पूरा न हो, तभी K candidate key है।',
+    'Referential integrity: foreign key का मान या तो संदर्भित table की primary key में मौजूद हो, या NULL हो (यदि column में NULL की अनुमति हो)।',
+    'Surrogate key system द्वारा बनाई कृत्रिम key है (जैसे auto-increment ID); natural key वास्तविक attribute (जैसे roll number) पर आधारित होती है।']);
+  add('dbms', 'Normalization', [
+    'Insertion anomaly: बिना संबंधित जानकारी के नया record जोड़ न पाना; deletion anomaly: एक record हटाने पर दूसरी जानकारी भी खो जाना।',
+    'क्रम याद रखें: BCNF हो तो 3NF, 3NF हो तो 2NF, 2NF हो तो 1NF अपने आप होता है; 4NF multivalued dependency और 5NF join dependency हटाता है।',
+    'BCNF decomposition में dependency preservation की गारंटी हमेशा नहीं मिलती, जबकि 3NF में lossless-join के साथ dependency-preserving decomposition संभव है।',
+    'Decomposition का लक्ष्य lossless join है — तोड़े हुए table जोड़ने पर मूल relation ही मिले, अतिरिक्त नकली (spurious) tuple न बनें।']);
+  add('dbms', 'Transaction और ACID', [
+    'ROLLBACK बिना commit हुए बदलाव undo करता है; SAVEPOINT तक partial rollback करके transaction आगे भी जारी रखा जा सकता है।',
+    'Dirty read: बिना commit हुआ data पढ़ना; non-repeatable read: एक ही row दोबारा पढ़ने पर बदला मान मिलना; phantom read: दोबारा खोज पर नई row दिखना।',
+    'Two-phase locking (2PL): growing phase में lock लिए जाते हैं, shrinking phase में छोड़े जाते हैं; strict 2PL में write lock commit/abort तक रखा जाता है।',
+    'Conflict serializability की जाँच precedence graph से होती है — graph acyclic हो तो schedule conflict-serializable है, cycle हो तो नहीं।']);
+  /* ---- Programming ---- */
+  add('programming', 'C भाषा', [
+    'C भाषा Dennis Ritchie ने Bell Labs में 1972 में बनाई थी; यह Unix operating system के विकास से जुड़ी है।',
+    '= assignment है और == तुलना (comparison) — दोनों का अंतर जाल है; % केवल पूर्णांक (integer) पर चलता है और int/int में दशमलव भाग कट जाता है।',
+    'do-while का body कम से कम एक बार अवश्य चलता है क्योंकि शर्त अंत में जाँची जाती है; while और for में शर्त पहले जाँची जाती है।',
+    'Header file जोड़ी: string.h में strlen, strcpy, strcmp; math.h में sqrt, pow — printf/scanf वाली stdio.h से अलग याद रखें।']);
+  /* ---- Networks ---- */
+  add('networks', 'OSI और TCP/IP मॉडल', [
+    'हर परत के data का नाम (PDU): Physical पर bit, Data Link पर frame, Network पर packet, Transport पर segment।',
+    'Presentation परत encryption, compression और format translation करती है; Session परत session बनाना, synchronization/checkpoint और dialog control संभालती है।',
+    'Transport परत end-to-end delivery, port addressing और segmentation/reassembly करती है; Application परत HTTP, FTP, SMTP जैसी उपयोगकर्ता सेवाएँ देती है।',
+    'Encapsulation में हर परत अपना header जोड़ती है (Data Link परत trailer भी); प्राप्तकर्ता पर decapsulation में ये उल्टा क्रम से हटते हैं।']);
+  add('networks', 'TCP बनाम UDP', [
+    'Header आकार: TCP का header कम से कम 20 byte (options से बढ़ सकता है), UDP का header स्थिर 8 byte होता है।',
+    'TCP connection three-way handshake से बनता है: SYN, फिर SYN-ACK, फिर ACK — क्रम उल्टा करने का जाल आता है।',
+    'TCP byte-stream है, message की सीमा नहीं रखता; UDP में हर datagram की सीमा बनी रहती है।',
+    'TCP में sequence number और ACK से क्रम और पुनःप्रसारण (retransmission) होता है; receiver window flow control करके भेजनेवाले को प्राप्तकर्ता की क्षमता से तेज़ भेजने से रोकता है।']);
+  add('networks', 'IP और Addressing', [
+    'IPv4 class पहले octet से: A 1–126, B 128–191, C 192–223, D 224–239 (multicast), E 240–255 (आरक्षित/प्रयोगिक)।',
+    'Usable host = 2^h − 2 (h = host bit); /24 में 254 host मिलते हैं क्योंकि network पते में host bit सारे 0 और broadcast पते में सारे 1 होते हैं।',
+    'NAT (Network Address Translation) private IP को public IP में बदलता है, इसलिए एक public पते को कई device साझा कर सकते हैं।',
+    'IPv6 पता hexadecimal समूहों में लिखा जाता है और लगातार zero समूहों को :: से संक्षिप्त करते हैं; IPv6 में broadcast नहीं होता, multicast और anycast होते हैं।']);
+  /* ---- OS ---- */
+  add('os', 'Process और Scheduling', [
+    'सूत्र: turnaround time = completion − arrival; waiting time = turnaround − burst; response time = पहली बार CPU मिलना − arrival।',
+    'Context switch में process की स्थिति save/restore होती है — यह overhead है, इस समय उपयोगी काम नहीं होता।',
+    'SRTF (Shortest Remaining Time First) SJF का preemptive रूप है — कम remaining time वाला process आने पर CPU उसे मिल सकता है।',
+    'Scheduler तीन: long-term admission और multiprogramming की degree तय करता है, short-term ready queue से CPU देता है, medium-term swapping करता है।']);
+  add('os', 'Memory Management', [
+    'Paging में internal fragmentation होता है; segmentation और variable partition में external fragmentation — segment table में base और limit रहते हैं।',
+    'Optimal page replacement भविष्य में सबसे देर से उपयोग होने वाला page हटाता है; व्यवहार में इसे लागू करना संभव नहीं, यह केवल तुलना का benchmark है।',
+    'TLB page table की cache है — TLB hit पर पता-अनुवाद तेज़ होता है, miss पर page table देखना पड़ता है।']);
+  /* ---- Fundamentals ---- */
+  add('fundamentals', 'पीढ़ियाँ, प्रकार और जनक', [
+    'Intel 4004 (1971) पहला वाणिज्यिक microprocessor था — चौथी पीढ़ी के personal computer का आधार यही बना।',
+    'PARAM 8000 C-DAC द्वारा 1991 में बनाया गया था — भारत के पहले supercomputer के रूप में इसका वर्ष के साथ स्मरण रखें।',
+    'Alan Turing computer science के जनक माने जाते हैं; Artificial Intelligence शब्द का श्रेय John McCarthy को जाता है, 1956 के Dartmouth सम्मेलन से यह प्रसिद्ध हुआ।']);
+  add('fundamentals', 'हार्डवेयर — CPU, इनपुट, आउटपुट', [
+    'Register जोड़ी: Program Counter अगले instruction का पता, Instruction Register वर्तमान instruction रखता है; MAR में memory का पता और MDR में data रहता है।',
+    'Bus तीन प्रकार की: address bus स्थान (पता), data bus data, और control bus read/write जैसे संकेत ले जाती है।',
+    'Cache स्तर: L1 सबसे छोटी, सबसे तेज़ और CPU के सबसे पास; उसके बाद L2, फिर L3 बड़ी पर धीमी होती है।',
+    'Port पहचान: HDMI digital audio-video दोनों ले जाता है, VGA केवल analog video; USB data के साथ power भी देता है।']);
+  add('fundamentals', 'स्मृति और भंडारण — इकाई क्रम', [
+    'TB के आगे का क्रम: 1 PB = 1024 TB, 1 EB = 1024 PB, उसके बाद ZB और YB आते हैं।',
+    'EPROM पराबैंगनी (UV) किरणों से और EEPROM विद्युत संकेत से मिटाया जा सकता है; flash memory EEPROM-आधारित है — pen drive और SSD में यही होती है।',
+    'Optical disc जोड़ी: CD-ROM केवल पढ़ना, CD-R एक बार लिखना, CD-RW बार-बार लिखना-मिटना।',
+    'Magnetic tape sequential (क्रमिक) access देती है, इसलिए backup/archive में उपयोग होती है; HDD और SSD direct (random) access देते हैं।']);
+  add('fundamentals', 'इंटरनेट, वेब और सुरक्षा मूलभूत', [
+    'Browser (Chrome, Firefox) web page खोलता है, search engine (Google, Bing) जानकारी खोजता है — दोनों अलग हैं, यही जाल आता है।',
+    'DNS domain नाम को IP पते में बदलता है; ISP (Internet Service Provider) internet सेवा देने वाली संस्था है।',
+    'Bandwidth Mbps में bit प्रति second है, जबकि file का आकार MB में byte में होता है — 1 byte = 8 bit, इसलिए 8 Mbps पर 1 MB सैद्धांतिक रूप से लगभग 1 second में उतरता है।',
+    'Cookie website द्वारा browser में रखी छोटी जानकारी है; cache तेज़ loading के लिए रखी अस्थायी प्रतिलिपि है — दोनों एक नहीं।']);
+  /* ---- MS Office ---- */
+  add('office', 'MS Word — दस्तावेज़ के तथ्य', [
+    'Word के पाँच view: Read Mode, Print Layout, Web Layout, Outline और Draft।',
+    'Footnote उसी page के नीचे आता है, endnote दस्तावेज़ के अंत में — दोनों का स्थान उल्टा करने का जाल बनता है।',
+    'Shortcut जोड़ी: Shift+F3 अक्षर-case बदलता है (बड़ा/छोटा/title क्रम से), Ctrl+K hyperlink जोड़ता है।',
+    'Track Changes Review tab में होता है — बदलाव Accept करने पर स्थायी और Reject करने पर हट जाता है; comment इससे अलग है।']);
+  add('office', 'MS Excel — सूत्र सुमेलन तालिका', [
+    'सांख्यिकी विस्तार: MEDIAN माध्यिका, MODE.SNGL सबसे अधिक दोहराया मान, LARGE k-वाँ सबसे बड़ा और SMALL k-वाँ सबसे छोटा मान देता है।',
+    'गणित विस्तार: MOD शेषफल, ABS निरपेक्ष मान, INT नीचे के पूर्णांक तक, PRODUCT सबका गुणनफल देता है।',
+    'IFERROR त्रुटि आने पर वैकल्पिक मान देता है; SUMIFS और COUNTIFS एक से अधिक शर्तों के साथ योग और गणना करते हैं।',
+    'पाठ विस्तार: PROPER हर शब्द का पहला अक्षर बड़ा करता है, EXACT case-sensitive तुलना करता है, SUBSTITUTE पुराने पाठ को नए पाठ से बदलता है।']);
+  /* ---- DSA ---- */
+  add('dsa', 'Complexity', [
+    'संकेत तीन: Big-O ऊपरी सीमा (worst case), Omega निचली सीमा (best case), Theta सटीक सीमा देता है।',
+    'वृद्धि क्रम: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2^n) < O(n!) — धीरे से तेज़ बढ़ने का यही क्रम है।',
+    'Space complexity में input के अलावा auxiliary space गिना जाता है; recursion में call stack की गहराई के अनुसार अतिरिक्त space लगता है।']);
+  add('dsa', 'Tree व Graph', [
+    'Full binary tree में हर node के 0 या 2 child होते हैं; perfect binary tree में सारी leaf एक ही स्तर पर होती हैं; complete binary tree में अंतिम स्तर बाएँ से भरा होता है।',
+    'Heap complete binary tree है — max-heap में root सबसे बड़ा, min-heap में सबसे छोटा; 0-based array में i के child 2i+1 और 2i+2 पर होते हैं।',
+    'Minimum Spanning Tree: Kruskal किनारों को वज़न-क्रम में बिना cycle बनाए जोड़ता है, Prim एक node से बढ़ता है; n node के spanning tree में n−1 किनारे होते हैं।']);
+  add('dsa', 'Sorting व Searching', [
+    'Insertion Sort लगभग sorted या छोटे data पर तेज़ है — best case O(n), stable और in-place है।',
+    'Selection Sort में तुलनाएँ हर स्थिति में n(n−1)/2 होती हैं, पर swap अधिकतम n−1 ही होते हैं।',
+    'Counting Sort का समय O(n+k) है (k = मान-परास); Radix Sort अंक-दर-अंक stable sort का उपयोग करता है — दोनों तुलना-आधारित नहीं हैं।']);
+})();
