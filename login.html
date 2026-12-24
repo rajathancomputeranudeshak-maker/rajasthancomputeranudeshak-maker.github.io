@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>लॉगिन — Rajasthan PYQ टेस्ट सीरीज़</title>
+<meta name="description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। बिना लॉगिन भी पढ़ाई जारी है।">
+<meta name="theme-color" content="#0b4f8a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<script>try{var _p=JSON.parse(localStorage.getItem('ssca_prefs_v1')||'{}');document.documentElement.setAttribute('data-theme',_p.theme==='dark'?'dark':'light');}catch(e){}</script>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#14202e;--muted:#5a6b7d;--line:#d8e2ee;--brand:#0b4f8a;--brand2:#e87722;--ok:#137333;--err:#b3261e}
+html[data-theme="dark"]{--bg:#0e1620;--card:#16222f;--text:#e8eff7;--muted:#a7b7c7;--line:#2a3a4c;--brand:#4da3e8;--ok:#5fc98a;--err:#f2a49e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:460px;margin:0 auto;padding:20px 16px 48px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0}
+.logo-mark{background:var(--brand);color:#fff;font-weight:800;border-radius:10px;padding:8px 10px}
+.top b{font-size:1.05rem}.top span{display:block;color:var(--muted);font-size:.82rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:0 8px 28px rgba(11,79,138,.08)}
+h1{font-size:1.45rem;margin:.1em 0 .3em}
+.sub{color:var(--muted);margin:.2em 0 1em}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text)}
+input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
+.pw-row{position:relative}.pw-row button{position:absolute;right:6px;top:6px;min-height:40px;border:0;background:transparent;color:var(--brand);font:inherit;font-weight:700;cursor:pointer;padding:0 10px}
+.main-btn{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:14px;background:var(--brand2);color:#fff;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer}
+.main-btn:disabled{opacity:.55;cursor:wait}
+.link-btn{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--brand);font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.msg{border-radius:12px;padding:12px 14px;margin:14px 0;display:none}
+.msg.ok{display:block;background:rgba(19,115,51,.12);color:var(--ok)}
+.msg.err{display:block;background:rgba(179,38,30,.12);color:var(--err)}
+.guest{display:block;text-align:center;margin-top:18px;min-height:48px;line-height:48px;border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none;font-weight:700}
+.points{margin:18px 2px 0;padding-left:20px;color:var(--muted)}
+.points li{margin:6px 0}
+.status{color:var(--muted);font-size:.92rem;margin-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="logo-mark">PYQ</span><div><b>Rajasthan PYQ</b><span>पाँच भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></div></div>
+
+  <main class="card">
+    <div id="setup-box" hidden>
+      <h1>लॉगिन जल्द आ रहा है</h1>
+      <p class="sub">लॉगिन का setup अभी बाकी है, इसलिए यहाँ कोई नकली लॉगिन नहीं दिखाया जा रहा। आपकी पढ़ाई और प्रगति इस फोन में सुरक्षित है।</p>
+      <a class="guest" href="index.html">बिना लॉगिन पढ़ाई जारी रखो →</a>
+    </div>
+
+    <div id="account-box" hidden>
+      <h1>मेरा Account</h1>
+      <p class="sub" id="account-email"></p>
+      <p class="status" data-auth-status></p>
+      <div class="msg" id="account-msg" role="status"></div>
+      <button class="main-btn" id="sync-btn" type="button">अभी Progress Sync करो</button>
+      <a class="guest" href="index.html">पढ़ाई पर वापस जाओ →</a>
+      <button class="link-btn" id="logout-btn" type="button">Logout करो (प्रगति इस फोन में रहेगी)</button>
+    </div>
+
+    <div id="auth-box" hidden>
+      <h1 id="auth-title">वापस स्वागत है 👋</h1>
+      <p class="sub">लॉगिन बिल्कुल <b>FREE</b> है। लॉगिन से आपकी प्रगति — टेस्ट, गलती रजिस्टर, मिशन — हर फोन में सुरक्षित रहेगी। बिना लॉगिन भी पढ़ाई जारी है।</p>
+      <div class="tabs" role="tablist" aria-label="Login ya naya account">
+        <button type="button" id="tab-login" aria-selected="true">लॉगिन</button>
+        <button type="button" id="tab-signup" aria-selected="false">नया Account</button>
+      </div>
+      <div class="msg" id="auth-msg" role="alert"></div>
+      <form id="auth-form">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="aapka@email.com">
+        <label for="password">Password</label>
+        <div class="pw-row">
+          <input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="कम से कम 6 अक्षर">
+          <button type="button" id="pw-toggle" aria-label="Password दिखाओ या छिपाओ">दिखाओ</button>
+        </div>
+        <button class="main-btn" id="submit-btn" type="submit">लॉगिन करो</button>
+      </form>
+      <button class="link-btn" id="reset-btn" type="button">Password भूल गए?</button>
+      <a class="guest" href="index.html">बिना लॉगिन पढ़ाई जारी रखो →</a>
+      <ul class="points">
+        <li>कोई payment नहीं, कोई card नहीं — हमेशा free।</li>
+        <li>इस फोन की पुरानी प्रगति लॉगिन पर जुड़ जाएगी, मिटेगी नहीं।</li>
+        <li>Password हम नहीं देखते — सुरक्षित server पर रहता है।</li>
+      </ul>
+    </div>
+
+    <div id="recovery-box" hidden>
+      <h1>नया Password बनाओ</h1>
+      <p class="sub">Email वाले link से आप यहाँ आए हैं। नया password लिखो, फिर लॉगिन करो।</p>
+      <div class="msg" id="recovery-msg" role="alert"></div>
+      <form id="recovery-form">
+        <label for="new-password">नया Password</label>
+        <input id="new-password" type="password" autocomplete="new-password" required minlength="6" placeholder="कम से कम 6 अक्षर">
+        <button class="main-btn" type="submit">Password बदल दो</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script src="data/auth-config.js?v=147"></script>
+<script src="assets/js/auth.js?v=147"></script>
+<script>
+(function () {
+  'use strict';
+  var mode = 'login';
+  function $(id) { return document.getElementById(id); }
+  function show(id) {
+    ['setup-box', 'account-box', 'auth-box', 'recovery-box'].forEach(function (x) {
+      $(x).hidden = x !== id;
+    });
+  }
+  function msg(id, text, ok) {
+    var el = $(id);
+    el.textContent = text;
+    el.className = 'msg ' + (ok ? 'ok' : 'err');
+  }
+
+  /* Password-reset link: URL hash me access_token + type=recovery aata hai */
+  var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var recoveryToken = hash.get('type') === 'recovery' ? hash.get('access_token') : null;
+
+  if (!window.Auth || !window.Auth.configured()) { show('setup-box'); return; }
+  if (recoveryToken) {
+    show('recovery-box');
+    $('recovery-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      window.Auth.updatePassword($('new-password').value, recoveryToken).then(function () {
+        history.replaceState(null, '', location.pathname);
+        show('auth-box');
+        msg('auth-msg', 'Password बदल गया ✓ अब नए password से लॉगिन करो।', true);
+      }).catch(function (err) { msg('recovery-msg', err.message, false); });
+    });
+    return;
+  }
+
+  var user = window.Auth.user();
+  if (user) {
+    show('account-box');
+    $('account-email').textContent = user.email || '';
+    document.querySelector('[data-auth-status]').textContent = window.Auth.statusText();
+    $('sync-btn').addEventListener('click', function () {
+      var btn = $('sync-btn'); btn.disabled = true;
+      window.Auth.syncNow().then(function (r) {
+        btn.disabled = false;
+        msg('account-msg', 'Sync हो गया ✓ कुल ' + (r ? r.mergedKeys : 0) + ' progress हिस्से सुरक्षित हैं, ' +
+          (r ? r.attempts : 0) + ' टेस्ट attempt समेत। कुछ भी मिटा नहीं।', true);
+      }).catch(function (err) { btn.disabled = false; msg('account-msg', err.message, false); });
+    });
+    $('logout-btn').addEventListener('click', function () {
+      window.Auth.signOut().then(function () { location.reload(); });
+    });
+    return;
+  }
+
+  show('auth-box');
+  function setMode(m) {
+    mode = m;
+    $('tab-login').setAttribute('aria-selected', m === 'login' ? 'true' : 'false');
+    $('tab-signup').setAttribute('aria-selected', m === 'signup' ? 'true' : 'false');
+    $('auth-title').textContent = m === 'login' ? 'वापस स्वागत है 👋' : 'Free Account बनाओ 🎯';
+    $('submit-btn').textContent = m === 'login' ? 'लॉगिन करो' : 'Account बनाओ — Free';
+    $('password').setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
+    $('reset-btn').hidden = m !== 'login';
+  }
+  $('tab-login').addEventListener('click', function () { setMode('login'); });
+  $('tab-signup').addEventListener('click', function () { setMode('signup'); });
+  $('pw-toggle').addEventListener('click', function () {
+    var p = $('password');
+    p.type = p.type === 'password' ? 'text' : 'password';
+    $('pw-toggle').textContent = p.type === 'password' ? 'दिखाओ' : 'छिपाओ';
+  });
+
+  $('auth-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('email').value.trim();
+    var password = $('password').value;
+    var btn = $('submit-btn'); btn.disabled = true;
+    btn.textContent = 'रुको, हो रहा है…';
+    var work = mode === 'login' ? window.Auth.signIn(email, password) : window.Auth.signUp(email, password);
+    work.then(function (r) {
+      if (r && r.confirmEmail) {
+        btn.disabled = false; setMode('login');
+        msg('auth-msg', 'Account बन गया ✓ अपने email में आया confirm link दबाओ, फिर यहाँ लॉगिन करो। इस फोन की प्रगति लॉगिन पर जुड़ जाएगी।', true);
+        return;
+      }
+      msg('auth-msg', 'हो गया ✓ प्रगति sync हो गई, कुछ भी मिटा नहीं। पढ़ाई पर ले जा रहे हैं…', true);
+      setTimeout(function () { location.href = 'index.html'; }, 900);
+    }).catch(function (err) {
+      btn.disabled = false; setMode(mode);
+      msg('auth-msg', err.message, false);
+    });
+  });
+
+  $('reset-btn').addEventListener('click', function () {
+    var email = $('email').value.trim();
+    if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो, फिर "Password भूल गए?" दबाओ।', false); $('email').focus(); return; }
+    window.Auth.resetPassword(email).then(function () {
+      msg('auth-msg', 'Password बदलने का link ' + email + ' पर भेज दिया ✓ Email check करो (spam folder भी)।', true);
+    }).catch(function (err) { msg('auth-msg', err.message, false); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v146'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v147'; /* cache version — sw.js aur offline pack isi se milte hain */
 
   /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
      baat source-tag me nahi (Vishal, 17-12-2026). Asal source data bank me
@@ -797,7 +797,7 @@
       '<h3>📲 Rajasthan PYQ App — बिल्कुल Free</h3>' +
       '<p>Play Store की ज़रूरत नहीं है। यही website phone में app बनकर install हो जाएगी — icon home screen पर, बिना browser के खुलेगी, और एक बार खुले test offline भी चलेंगे।</p>' +
       '<ol>' + steps + '</ol>' +
-      '<p class="install-note">कोई login नहीं, कोई payment नहीं, कोई extra जगह नहीं घेरता।</p></div>';
+      '<p class="install-note">Login वैकल्पिक है, कोई payment नहीं, कोई extra जगह नहीं घेरता।</p></div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) { if (e.target === box || e.target.className === 'install-close') box.remove(); });
   }
@@ -836,6 +836,21 @@
     });
   }
 
+
+
+  /* Login (Supabase Free, optional): config + auth loader — har page par
+     header button + progress sync. Login page par ye pehle se loaded hai,
+     wahan dobara load nahi karna. Fail ho to guest mode, site nahi rukti. */
+  if (page !== 'login.html') {
+    var authCfg = document.createElement('script');
+    authCfg.src = ROOT + 'data/auth-config.js?' + window.SITE_VER;
+    authCfg.onload = function () {
+      var authJs = document.createElement('script');
+      authJs.src = ROOT + 'assets/js/auth.js?' + window.SITE_VER;
+      document.head.appendChild(authJs);
+    };
+    document.head.appendChild(authCfg);
+  }
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
