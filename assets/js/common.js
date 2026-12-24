@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v147'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v148'; /* cache version — sw.js aur offline pack isi se milte hain */
 
   /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
      baat source-tag me nahi (Vishal, 17-12-2026). Asal source data bank me
@@ -848,6 +848,9 @@
       var authJs = document.createElement('script');
       authJs.src = ROOT + 'assets/js/auth.js?' + window.SITE_VER;
       document.head.appendChild(authJs);
+      var viewsJs = document.createElement('script');
+      viewsJs.src = ROOT + 'assets/js/views.js?' + window.SITE_VER;
+      document.head.appendChild(viewsJs);
     };
     document.head.appendChild(authCfg);
   }
