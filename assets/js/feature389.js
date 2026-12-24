@@ -58,7 +58,7 @@
     if (window.OPTION_WHY && window.OPTION_WHY.__complete) return Promise.resolve(window.OPTION_WHY);
     if (whyPromise) return whyPromise;
     var root = window.SITE_ROOT || './';
-    var ver = window.SITE_VER || 'v137';
+    var ver = window.SITE_VER || 'v157';
     function one(src) {
       return new Promise(function (resolve, reject) {
         var sc = document.createElement('script');
@@ -304,7 +304,7 @@
     if (my && order.indexOf(my) !== -1) {
       order = [my].concat(order.filter(function (e) { return e !== my; }));
     }
-    return '<h2 class="sec">सिलेबस कितना हुआ — पाँचों भर्तियाँ</h2>' +
+    return '<h2 class="sec">सिलेबस कितना हुआ — मुख्य पाँच भर्तियाँ</h2>' +
       order.map(function (e) { return syllabusHtml(e, true); }).join('');
   }
 

@@ -1,6 +1,6 @@
-# सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस कांस्टेबल • पटवार • VDO टेस्ट सीरीज़
+# Rajasthan PYQ — राजस्थान की 23 भर्तियों की टेस्ट सीरीज़
 
-राजस्थान की पाँच भर्तियों के लिए टेस्ट-सीरीज़ वेबसाइट:
+राजस्थान की 23 भर्तियों के लिए मुफ़्त टेस्ट-सीरीज़ वेबसाइट (चतुर्थ श्रेणी, CET स्नातक व 12वीं, 2nd Grade, प्रयोगशाला सहायक, जेल प्रहरी, स्कूल व्याख्याता, वन रक्षक, वनपाल, कृषि पर्यवेक्षक, महिला पर्यवेक्षक, कनिष्ठ लेखाकार, EO/RO, LDC, पुलिस SI, पशु परिचर, REET, RAS, सूचना सहायक, कंप्यूटर अनुदेशक, पुलिस कांस्टेबल, पटवार, VDO)। मुख्य पाँच का pattern:
 
 1. **सूचना सहायक (Informatics Assistant, RSSB)** — एक लिखित पेपर (150 प्रश्न, 100 अंक, 3 घंटे) + हिंदी/English टाइपिंग टेस्ट (20 WPM, qualifying)
 2. **बेसिक कंप्यूटर अनुदेशक (Basic Computer Instructor, RSSB)** — Paper I (राजस्थान GK + General Ability) और Paper II (Pedagogy + Mental Ability + Computer), प्रत्येक 100 प्रश्न / 100 अंक / 2 घंटे, गलत उत्तर पर −1/3 अंक
@@ -10,7 +10,7 @@
 
 ## क्या है
 
-> **वर्तमान स्थिति (cache v113, option-why batch 6 + Feature 3-8-9, 2026-12-17): menu 14→5 + mobile bottom nav, home पर "आज क्या पढ़ूँ" रास्ता, ginati ka ek auto-source (data/site-counts.js — node tools/generate-site-data.js se banta hai, haath se ginati nahi), kunji-label student ko nahi dikhta (andar ka hisaab: 180 me 130 antim-kunji milan, 25 prathmik/model, 25 cross-check, 0 milan baki), vikalp-vyakhya 3,059/17,667 prashn par jaanch kar. बैंक 17,667 = 17,367 असली PYQ + 300 करेंट अफेयर्स; AI से बनाए practice/अभ्यास प्रश्न हटा दिए गए हैं। हर प्रश्न पूरी वेबसाइट में ज़्यादा से ज़्यादा 2 बार आता है — 1 बार असली पेपर/CA-महीना टेस्ट में + 1 बार टॉपिक/मॉक/GK Special/Master Pack में से किसी एक में। कुल टेस्ट 689 = 469 टॉपिक (8 CA-महीना सहित) + 40 फुल मॉक + 180 PYQ पेपर टेस्ट। नीचे cache-वार पुरानी entries ऐतिहासिक हैं — उनमें दिए bank/test आँकड़े उस समय के हैं, वर्तमान संख्या नहीं।**
+> **वर्तमान स्थिति (cache v157, 2026-12-25): 23 भर्ती, कुल टेस्ट 704 = 469 टॉपिक + 55 मॉक + 180 PYQ पेपर (PYQ Library में 28 पेपर बचे, बाकी अपनी-अपनी भर्ती में)। बैंक 17,676 = 17,367 असली PYQ + 309 करेंट अफेयर्स (राजस्थान 190, भारत 119, विश्व 0); AI practice प्रश्न नहीं हैं, AI प्रश्न सिर्फ़ करेंट अफेयर्स के। विकल्प-व्याख्या 17,307/17,676 (97.9%, बाकी 369 संदेह पर छोड़े), नोट्स 2,504 बिंदु। कुंजी-मिलान अंदर का हिसाब: 180 में 130 अंतिम, 25 प्राथमिक/model, 25 cross-check, 0 बाकी — student को label नहीं दिखता। Login (Supabase, वैकल्पिक) + views counter live हैं, सब कुछ 100% मुफ़्त। Ginati ka ek auto-source: data/site-counts.js (node tools/generate-site-data.js), haath se ginati nahi. नीचे cache-वार पुरानी entries ऐतिहासिक हैं — उनमें दिए आँकड़े उस समय के हैं, वर्तमान संख्या नहीं।**
 
 
 - **PYQ Library Batch K (cache v45)**: 8 paper / 796 naye PYQ (CET Sr Sec 2022 134E/134F 11-02-2023, REET Mains 2022 L2 Urdu/Punjabi/Sindhi common sections, CET Grad 2024 B23, CET Sr Sec 2024 R15/T19) — CA/figure/deleted/passage chhodkar, 1 internal duplicate hataya; chunk-3 size ke kaaran naya `questions-library-pyq-4.js` (640KB); Library kul 69 paper / 6,780 PYQ, bank 39,887, kul PYQ 10,642. Caveat: 134E/F official final-key PDF direct verify baaki (final-key transcription cross-check), Sindhi official PDF direct verify baaki, REET bhasha section Q66-135 shamil nahi

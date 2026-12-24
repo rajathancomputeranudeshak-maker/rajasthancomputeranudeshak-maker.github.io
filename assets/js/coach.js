@@ -164,7 +164,7 @@
     var hyExamText = hy.exams.map(function (x) { return TRACK_LABEL[x] || x; }).join(' + ');
     html += '<h2 class="sec">High-Yield Revision — बार-बार आने वाले विषय</h2>' +
       '<p class="sub">' + window.esc(hyExamText) + ' के असली PYQ गिनकर: जो विषय/उपविषय बार-बार आए, उनका revision सबसे पहले पक्का करें ' +
-      '(कुल ' + hy.generatedFrom + ' PYQ, पाँचों भर्ती)। <a href="analysis.html">पूरी High-Yield तालिका देखें</a></p>' +
+      '(कुल ' + hy.generatedFrom + ' PYQ, मुख्य पाँच भर्ती)। <a href="analysis.html">पूरी High-Yield तालिका देखें</a></p>' +
       '<div class="panel"><h3>आपकी भर्ती के Top विषय (PYQ में कितनी बार)</h3><ol class="focus-list">' +
       hy.subjects.slice(0, 6).map(function (e) {
         var pyqSet = (window.TESTS || []).filter(function (t) { return t.id.indexOf('pyq-topic-' + e.subject) === 0; })[0];

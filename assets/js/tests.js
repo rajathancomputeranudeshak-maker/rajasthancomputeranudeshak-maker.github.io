@@ -25,7 +25,7 @@
       render();
     });
   }
-  chips('f-exam', [['all', 'सभी'], ['chaturth', 'चतुर्थ श्रेणी'], ['cetgrad', 'CET स्नातक'], ['cetsr', 'CET 12वीं'], ['ldc', 'LDC'], ['si', 'पुलिस SI'], ['pashu', 'पशु परिचर'], ['reet', 'REET अध्यापक'], ['ras', 'RAS प्रारम्भिक'], ['suchna', 'सूचना सहायक'], ['anudeshak', 'कंप्यूटर अनुदेशक'], ['police', 'पुलिस कांस्टेबल'], ['patwar', 'पटवार'], ['vdo', 'VDO'], ['library', 'PYQ Library']], 'exam');
+  chips('f-exam', [['all', 'सभी'], ['chaturth', 'चतुर्थ श्रेणी'], ['cetgrad', 'CET स्नातक'], ['cetsr', 'CET 12वीं'], ['ldc', 'LDC'], ['si', 'पुलिस SI'], ['pashu', 'पशु परिचर'], ['reet', 'REET अध्यापक'], ['ras', 'RAS प्रारम्भिक'], ['grade2', '2nd Grade अध्यापक'], ['lab', 'प्रयोगशाला सहायक'], ['jail', 'जेल प्रहरी'], ['lecturer', 'स्कूल व्याख्याता'], ['vanrakshak', 'वन रक्षक'], ['vanpal', 'वनपाल'], ['agri', 'कृषि पर्यवेक्षक'], ['mahila', 'महिला पर्यवेक्षक'], ['jracct', 'कनिष्ठ लेखाकार'], ['eoro', 'EO/RO'], ['suchna', 'सूचना सहायक'], ['anudeshak', 'कंप्यूटर अनुदेशक'], ['police', 'पुलिस कांस्टेबल'], ['patwar', 'पटवार'], ['vdo', 'VDO'], ['library', 'PYQ Library']], 'exam');
   chips('f-type', [['all', 'सभी'], ['topic', 'टॉपिक टेस्ट'], ['mock', 'फुल मॉक'], ['pyq', 'PYQ टेस्ट']], 'type');
   chips('f-status', [['all', 'सभी'], ['attempted', 'दिए हुए'], ['pending', 'बाकी']], 'status');
 

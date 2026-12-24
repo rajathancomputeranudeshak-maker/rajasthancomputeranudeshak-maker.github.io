@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v153'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v157'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -612,7 +612,7 @@
     tests: ['टेस्ट सीरीज़', 'Test Series'], pyq: ['PYQ (पिछले पेपर)', 'PYQ Papers'],
     analysis: ['PYQ Analysis', 'PYQ Analysis'],
     syllabus: ['सिलेबस', 'Syllabus'], progress: ['मेरी प्रगति', 'My Progress'],
-    tagline: ['टेस्ट सीरीज़ — तेरह भर्तियाँ, पूरा सिलेबस', 'Test Series — thirteen recruitments, full syllabus'],
+    tagline: ['टेस्ट सीरीज़ — तेईस भर्तियाँ, पूरा सिलेबस', 'Test Series — twenty-three recruitments, full syllabus'],
     notebook: ['गलती रजिस्टर', 'Error Notebook'],
     loading: ['लोड हो रहा है…', 'Loading…'],
     today: ['आज की पढ़ाई', 'Today'], revision: ['Revision', 'Revision'],
@@ -686,7 +686,7 @@
   if (header) {
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
-      '<a class="logo" href="./"><span class="logo-mark">PYQ</span><span><b>Rajasthan PYQ</b><span>तेरह भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
+      '<a class="logo" href="./"><span class="logo-mark">PYQ</span><span><b>Rajasthan PYQ</b><span>तेईस भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
       '<button type="button" class="pref-btn" id="pref-font-big" title="Akshar bade karo" aria-label="Akshar bade karo">A+</button>' +
       '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">' + window.t('search') + '</a>' +
       '<details class="pref-menu"><summary class="pref-btn" title="Display settings">' + window.t('menu') + '</summary>' +
@@ -740,7 +740,7 @@
     footer.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
       '<div><h4>सूचना सहायक • कंप्यूटर अनुदेशक • पुलिस कांस्टेबल • पटवार • VDO टेस्ट सीरीज़</h4>' +
-      '<p>राजस्थान की तेरह भर्तियों — चतुर्थ श्रेणी कर्मचारी, CET (स्नातक व 12वीं), LDC, पुलिस SI, पशु परिचर, REET अध्यापक, RAS प्रारम्भिक, सूचना सहायक, बेसिक कंप्यूटर अनुदेशक, पुलिस कांस्टेबल, पटवार और VDO — के सिलेबस पर आधारित टॉपिक टेस्ट, फुल मॉक टेस्ट और पिछले वर्षों के पेपर (PYQ)।</p></div>' +
+      '<p>राजस्थान की तेईस भर्तियों — चतुर्थ श्रेणी, CET (स्नातक व 12वीं), 2nd Grade व स्कूल व्याख्याता, प्रयोगशाला सहायक, जेल प्रहरी, वन रक्षक-वनपाल, कृषि व महिला पर्यवेक्षक, कनिष्ठ लेखाकार, EO/RO, LDC, पुलिस SI व कांस्टेबल, पशु परिचर, REET, RAS, सूचना सहायक, कंप्यूटर अनुदेशक, पटवार और VDO — के सिलेबस पर आधारित टॉपिक टेस्ट, फुल मॉक टेस्ट और पिछले वर्षों के पेपर (PYQ)।</p></div>' +
       '<div><h4>टेस्ट</h4><ul>' +
       '<li><a href="vacancy.html?exam=suchna">सूचना सहायक — भर्ती पेज</a></li>' +
       '<li><a href="vacancy.html?exam=anudeshak">कंप्यूटर अनुदेशक — भर्ती पेज</a></li>' +
@@ -776,7 +776,7 @@
   fixRootLinks(footer);
   window.fillCounts();
   function myExamHref(){try{var e=JSON.parse(localStorage.getItem('ssca_my_exam_v1'));
-    if(['suchna','anudeshak','police','patwar','vdo'].indexOf(e)!==-1)return 'vacancy.html?exam='+e;}catch(x){}
+    if(window.VACANCIES && window.VACANCIES[e])return 'vacancy.html?exam='+e;}catch(x){}
     return 'index.html';}
   /* Mobile bottom nav — wahi 5 mukhya raste, angutha-pahunch me */
   if (page === 'test.html' && document.body) document.body.classList.add('test-mode');
@@ -787,7 +787,7 @@
       navLink('index.html', '🏠<span>होम</span>') +
       navLink(myExamHref(), '📝<span>भर्ती</span>') +
       navLink('pyq.html', '📚<span>PYQ Bank</span>') +
-      navLink('revision.html', '❌<span>मेरी गलती</span>') +
+      navLink('progress.html#notebook', '❌<span>मेरी गलती</span>') +
       navLink('progress.html', '👤<span>प्रगति</span>');
     document.body.appendChild(bn);
     document.body.classList.add('has-bottom-nav');
