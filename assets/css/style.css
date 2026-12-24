@@ -871,3 +871,14 @@ footer.site{font-size:calc(14.5px*var(--fs))}
   padding:10px;border:1.5px solid var(--line);border-radius:14px;
   box-shadow:0 -4px 18px rgba(10,25,45,.14)}
 .intro-start-bar .btn{flex:1}
+
+/* ===== v150 Premium readability: bade akshar, saaf padhai (user feedback 25 Dec) ===== */
+body{line-height:1.65}
+.qtext{font-size:calc(19.5px*var(--fs));line-height:1.7;letter-spacing:.1px}
+.opt{font-size:calc(17px*var(--fs));line-height:1.65;padding:16px 16px}
+.sol .expl{font-size:calc(16px*var(--fs));line-height:1.7}
+.note-points,.focus-list{font-size:calc(16.5px*var(--fs));line-height:1.75}
+.tcard h3{font-size:calc(18px*var(--fs))}
+.err-toast{position:fixed;left:12px;right:12px;bottom:76px;z-index:200;background:#7a1f1f;color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;box-shadow:0 8px 28px rgba(0,0,0,.28);display:flex;gap:10px;align-items:center;justify-content:space-between}
+.err-toast button{background:#fff;color:#7a1f1f;border:0;border-radius:9px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer;flex:none}
+@media(max-width:720px){.qtext{font-size:calc(19px*var(--fs))}.opt{font-size:calc(16.5px*var(--fs))}}

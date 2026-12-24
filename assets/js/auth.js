@@ -132,7 +132,7 @@
     if (m.indexOf('invalid login credentials') !== -1) return 'Email ya password galat hai. Dobara check karo, ya "Password bhool gaye?" se naya bana lo.';
     if (m.indexOf('already registered') !== -1 || m.indexOf('already exists') !== -1) return 'Is email se account pehle se hai. Login karo, ya password reset karo.';
     if (m.indexOf('email not confirmed') !== -1) return 'Email confirm nahi hua hai. Apne email me aaya confirm link dabao, phir login karo.';
-    if (m.indexOf('password') !== -1 && m.indexOf('at least') !== -1) return 'Password chhota hai — kam se kam 6 akshar ka rakho.';
+    if (m.indexOf('password') !== -1 && m.indexOf('at least') !== -1) return 'Password chhota hai — kam se kam 8 akshar ka rakho.';
     if (m.indexOf('weak') !== -1) return 'Password kamzor hai — lamba password rakho, akshar+ank milakar.';
     if (m.indexOf('invalid email') !== -1 || m.indexOf('unable to validate email') !== -1) return 'Email sahi nahi lag raha. Dobara check karo.';
     if (m.indexOf('signup') !== -1 && m.indexOf('disabled') !== -1) return 'Naya account abhi band hai. Bina login padhai jaari hai.';

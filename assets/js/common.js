@@ -5,7 +5,27 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v149'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v150'; /* cache version — sw.js aur offline pack isi se milte hain */
+  /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
+     Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
+  (function () {
+    var shown = false;
+    function note(kind, msg) {
+      try {
+        var k = 'ssca_err_log_v1', a = JSON.parse(localStorage.getItem(k) || '[]');
+        a.push({ t: Date.now(), page: location.pathname, kind: kind, msg: String(msg || '').slice(0, 200) });
+        localStorage.setItem(k, JSON.stringify(a.slice(-10)));
+      } catch (e) {}
+      if (shown || !document.body) return; shown = true;
+      var d = document.createElement('div'); d.className = 'err-toast'; d.setAttribute('role', 'alert');
+      d.innerHTML = '<span>कुछ गड़बड़ हुई, पर आपकी प्रगति सुरक्षित है। पेज फिर से खोलो।</span><button type="button">फिर खोलो</button>';
+      d.querySelector('button').addEventListener('click', function () { location.reload(); });
+      document.body.appendChild(d);
+      setTimeout(function () { if (d.parentNode) d.remove(); shown = false; }, 12000);
+    }
+    window.addEventListener('error', function (e) { note('error', e.message); });
+    window.addEventListener('unhandledrejection', function (e) { note('promise', e.reason && e.reason.message); });
+  })();
 
   /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
      baat source-tag me nahi (Vishal, 17-12-2026). Asal source data bank me
@@ -566,7 +586,7 @@
   var PKEY = 'ssca_prefs_v1';
   var prefs = read(PKEY, {}) || {};
   prefs.theme = prefs.theme === 'dark' ? 'dark' : 'light';
-  prefs.font = [0.92, 1, 1.14].indexOf(prefs.font) !== -1 ? prefs.font : 1;
+  prefs.font = [0.92, 1, 1.14, 1.28].indexOf(prefs.font) !== -1 ? prefs.font : 1;
   prefs.lang = prefs.lang === 'en' ? 'en' : 'hi';
   prefs.qlang = prefs.qlang === 'en' ? 'en' : 'hi';
   prefs.simple = prefs.simple === true; /* saral mode opt-in: chalu ho to asal me panel chhupe */
@@ -667,6 +687,7 @@
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
       '<a class="logo" href="./"><span class="logo-mark">PYQ</span><span><b>Rajasthan PYQ</b><span>पाँच भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
+      '<button type="button" class="pref-btn" id="pref-font-big" title="Akshar bade karo" aria-label="Akshar bade karo">A+</button>' +
       '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">' + window.t('search') + '</a>' +
       '<details class="pref-menu"><summary class="pref-btn" title="Display settings">' + window.t('menu') + '</summary>' +
       '<div class="pref-bar" role="group" aria-label="Display settings">' +
@@ -697,14 +718,15 @@
       navLink('coach.html', window.t('coach')) +
       navLink('meri-padhai.html', window.t('mypadhai')) +
       '</nav></div>';
+    var fb=document.getElementById('pref-font-big'); if(fb) fb.addEventListener('click', function(){ window.Prefs.set({ font: prefs.font < 1 ? 1 : (prefs.font < 1.14 ? 1.14 : 1.28) }); });
     document.getElementById('pref-theme').addEventListener('click', function () {
       window.Prefs.set({ theme: prefs.theme === 'dark' ? 'light' : 'dark' }); location.reload();
     });
     document.getElementById('pref-font-up').addEventListener('click', function () {
-      window.Prefs.set({ font: prefs.font < 1 ? 1 : 1.14 });
+      window.Prefs.set({ font: prefs.font < 1 ? 1 : (prefs.font < 1.14 ? 1.14 : 1.28) });
     });
     document.getElementById('pref-font-down').addEventListener('click', function () {
-      window.Prefs.set({ font: prefs.font > 1 ? 1 : 0.92 });
+      window.Prefs.set({ font: prefs.font > 1.14 ? 1.14 : (prefs.font > 1 ? 1 : 0.92) });
     });
     document.getElementById('pref-lang').addEventListener('click', function () {
       window.Prefs.set({ lang: prefs.lang === 'en' ? 'hi' : 'en' }); location.reload();

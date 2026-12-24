@@ -794,7 +794,7 @@
       return '<div class="sol"><div class="qnum">प्रश्न ' + (i + 1) + ' • ' + window.esc(window.subjectLabel(q.subject)) + ' ' + verdict +
         (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') +
         (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
-        '<div class="qtext" style="font-size:16.5px">' + richText(v.q) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
+        '<div class="qtext">' + richText(v.q) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
         '<div class="opts">' + v.options.map(function (o, di) {
           var oi = optionPerms[i][di];
           var cls = 'opt' + (oi === q.answer ? ' correct' : (oi === answers[i] ? ' wrong' : ''));
