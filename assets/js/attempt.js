@@ -368,7 +368,7 @@
         : '<b>हर प्रयास में प्रश्न और विकल्प shuffle होंगे</b> — रटकर नहीं, समझकर हल करें। सही उत्तर A–D चारों में संतुलित variety से बँटे रहेंगे' +
           (test.exam === 'police' && test.type === 'mock' ? ' (Part A/B/C का क्रम बना रहेगा, shuffle part के अंदर होगा)' : '') + '।') + '</p>' +
       '<p>निर्देश: हर प्रश्न के 4 विकल्प हैं। प्रश्न पैलेट से किसी भी प्रश्न पर जा सकते हैं, संदेह वाले प्रश्न को “Review के लिए चिह्नित” कर सकते हैं। समय समाप्त होते ही टेस्ट अपने आप जमा हो जाएगा। अंत में हर प्रश्न का सही उत्तर और हिंदी व्याख्या मिलेगी। आपका attempt अपने आप save होता रहेगा — पेज बंद हो जाए तो यहीं से Resume कर सकते हैं।</p>' +
-      microSheetHtml() +
+      '<div id="micro-sheet-slot">' + microSheetHtml() + '</div>' +
       (questions.length >= 50
         ? '<label class="omr-toggle"><input type="checkbox" id="round-toggle"' + (introRound ? ' checked' : '') + '>' +
           '<span><b>3-Round Mode (असली परीक्षा की रणनीति)</b><br><small>Round 1: सिर्फ़ पक्के प्रश्न • Round 2: 50-50 (Review चिह्नित) प्रश्न • ' +
@@ -962,6 +962,20 @@
   }
 
   showIntro();
+  /* v163 speed: data/notes.js (739 KB) aur data/master-pack.js (130 KB)
+     test khulne ke liye nahi chahiye — notes sirf topic-test micro-sheet/
+     Basic box me, master-pack sirf solution ke Master chip me (dono
+     guarded). Isliye upfront hata kar idle samay me load; notes aate hi
+     micro-sheet slot bhar jaata hai. data/pyq-repeat.js test page par
+     koi istemaal hi nahi karta tha (sirf coach/analysis) — poori tarah
+     hataya. Student data isse chhua nahi jaata. */
+  if (window.loadDataLazy) {
+    if (!window.NOTES) window.loadDataLazy('data/notes.js').then(function () {
+      var slot = document.getElementById('micro-sheet-slot');
+      if (slot && !slot.innerHTML) slot.innerHTML = microSheetHtml();
+    });
+    if (!window.MASTER_PACK) window.loadDataLazy('data/master-pack.js');
+  }
   }
   function neededQids() {
     var id = new URLSearchParams(location.search).get('id') || '';

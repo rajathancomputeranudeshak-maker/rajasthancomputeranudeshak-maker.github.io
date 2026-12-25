@@ -86,12 +86,26 @@
   }
   function qChips(q) { return masterChip(q) + staleChip(q); }
 
-  /* ---------- Galat prashn report ---------- */
+  /* ---------- Galat prashn report (v163 imaandar rasta) ----------
+     Pehle report sirf phone me save hota tha, kahin bheja nahi jaata tha,
+     par button 'Report bheja gaya' kehta tha — galat daava tha.
+     Ab: report phone me save + WhatsApp khulta hai (site par pehle se
+     public sampark number, footer/legal me wahi hai). Report tabhi
+     pahunchegi jab student WhatsApp me 'bhejen' dabaye — shabd wahi
+     kehte hain. Sandesh me sirf prashn ID, prashn, srot aur student ka
+     likha kaaran jaata hai; naam/score/pragati nahi. WhatsApp par
+     student ka number dikhega jaise har WhatsApp sandesh me — prompt
+     me ye saaf likha hai, bhejna student ke haath me hai. */
+  var REPORT_WA = '916367180391';
   function reports() { return read(KEYS.reports, []); }
+  function reportWaUrl(lines) {
+    return 'https://wa.me/' + REPORT_WA + '?text=' + encodeURIComponent(lines.join('\n'));
+  }
   function reportBtn(qid) {
     var done = reports().some(function (r) { return r.qid === qid; });
-    return ' <button type="button" class="btn small ghost report-btn" data-report="' + esc(qid) + '">' +
-      (done ? '✓ Report भेजा गया' : '⚑ गलत प्रश्न report करें') + '</button>';
+    return ' <button type="button" class="btn small ghost report-btn" data-report="' + esc(qid) + '"' +
+      ' title="Report phone me save hoga aur WhatsApp khulega — bhejna aapke haath me hai">' +
+      (done ? '✓ Report सेव है — फिर भेजें?' : '⚑ गलत प्रश्न report करें') + '</button>';
   }
   function bindReports(root) {
     Array.prototype.forEach.call((root || document).querySelectorAll('[data-report]'), function (b) {
@@ -99,14 +113,23 @@
       b.addEventListener('click', function () {
         var qid = b.getAttribute('data-report');
         var q = window.BANK_BY_ID && window.BANK_BY_ID[qid];
-        var reason = window.prompt('इस प्रश्न में क्या ग़लती है? (उत्तर गलत / विकल्प गलत / व्याख्या गलत / अन्य)\nप्रश्न: ' +
-          (q ? String(q.q).slice(0, 120) : qid), '');
+        var reason = window.prompt('इस प्रश्न में क्या ग़लती है? (उत्तर गलत / विकल्प गलत / व्याख्या गलत / अन्य)\n' +
+          'प्रश्न: ' + (q ? String(q.q).slice(0, 120) : qid) + '\n\n' +
+          'OK दबाने पर report आपके phone में सेव होगा और WhatsApp खुलेगा — वहाँ “भेजें” दबाने पर ही report हम तक पहुँचेगी। ' +
+          'आपका नाम या score नहीं जाएगा; WhatsApp पर आपका नंबर दिखेगा, जैसे किसी भी WhatsApp संदेश में।', '');
         if (reason === null) return;
         var all = reports();
         all.push({ qid: qid, reason: String(reason || 'बिना कारण'), at: Date.now(),
           source: q ? q.source : '', subject: q ? q.subject : '' });
         write(KEYS.reports, all);
-        b.textContent = '✓ Report सेव हो गया';
+        var src = q && q.source ? (window.cleanSource ? window.cleanSource(q.source) : q.source) : '';
+        var lines = ['⚑ गलत प्रश्न report — Rajasthan PYQ',
+          'प्रश्न ID: ' + qid,
+          'प्रश्न: ' + (q ? String(q.q).slice(0, 200) : qid)];
+        if (src) lines.push('स्रोत: ' + src);
+        lines.push('ग़लती: ' + String(reason || 'बिना कारण'));
+        window.open(reportWaUrl(lines), '_blank', 'noopener');
+        b.textContent = '✓ Report सेव — WhatsApp में भेजना न भूलें';
       });
     });
   }
@@ -285,9 +308,11 @@
       (due ? due + ' revision प्रश्न (गलती loop: कल, फिर 3रे और 7वें दिन) पहले, फिर ' : '') +
       prio.slice(0, 2).map(function (p) { return esc(window.subjectLabel(p.subject)); }).join(' + ') +
       ' का टॉपिक टेस्ट, Master Pack का अगला सेट, Trap Drill।</p>' +
-      '<p class="sub">गलत प्रश्न report: <b>' + reps.length + '</b> सेव हैं। ' +
-      (reps.length ? '<button class="btn small" type="button" id="report-export">Report file download करें</button> ' +
-        '<button class="btn small ghost" type="button" id="report-clear">साफ़ करें</button>' : 'किसी प्रश्न में ग़लती दिखे तो हल के नीचे ⚑ बटन से report करें।') +
+      '<p class="sub">गलत प्रश्न report: <b>' + reps.length + '</b> आपके phone में सेव हैं। ' +
+      'सेव होना भेजा जाना नहीं है — report हम तक तभी पहुँचेगी जब WhatsApp में “भेजें” दबाएँगे। ' +
+      (reps.length ? '<button class="btn small" type="button" id="report-wa">सभी report WhatsApp से भेजो</button> ' +
+        '<button class="btn small ghost" type="button" id="report-export">Report file download करें</button> ' +
+        '<button class="btn small ghost" type="button" id="report-clear">साफ़ करें</button>' : 'किसी प्रश्न में ग़लती दिखे तो हल के नीचे ⚑ बटन से report करें — WhatsApp खुलेगा, भेजना आपके हाथ में है।') +
       '</p></div></div>';
 
     el.innerHTML = html;
@@ -383,6 +408,16 @@
       a.href = URL.createObjectURL(blob);
       a.download = 'galat-prashn-report-' + today + '.json';
       a.click(); URL.revokeObjectURL(a.href);
+    });
+    var waBtn = document.getElementById('report-wa');
+    if (waBtn) waBtn.addEventListener('click', function () {
+      var lines = ['⚑ गलत प्रश्न report — Rajasthan PYQ (' + reports().length + ' प्रश्न)'];
+      reports().forEach(function (r, i) {
+        lines.push((i + 1) + '. ID: ' + r.qid + ' — ग़लती: ' + String(r.reason || 'बिना कारण').slice(0, 120));
+      });
+      var text = lines.join('\n');
+      if (text.length > 1800) text = text.slice(0, 1800) + '\n…(बाकी report file download करके भेजें)';
+      window.open('https://wa.me/' + REPORT_WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
     var clr = document.getElementById('report-clear');
     if (clr) clr.addEventListener('click', function () { write(KEYS.reports, []); location.reload(); });

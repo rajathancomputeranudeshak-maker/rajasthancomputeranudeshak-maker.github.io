@@ -176,10 +176,13 @@
     '<button class="btn" id="sprint-btn" type="button">आज का Sprint शुरू करें (20 प्रश्न • 15 मिनट)</button></div>';
 
   /* High-Yield Revision: PYQ repeat-frequency (data/pyq-repeat.js), track-wise.
-     Additive section only — readiness/mission formula untouched. */
-  if (hy && hy.subjects.length) {
+     Additive section only — readiness/mission formula untouched.
+     v163 speed: pyq-repeat.js (354 KB) upfront nahi — idle load ke baad
+     ye section slot me bhar jaata hai; coach ka baaki hissa turant khulta hai. */
+  function hySectionHtml() {
+    if (!hy || !hy.subjects.length) return '';
     var hyExamText = hy.exams.map(function (x) { return TRACK_LABEL[x] || x; }).join(' + ');
-    html += '<h2 class="sec">High-Yield Revision — बार-बार आने वाले विषय</h2>' +
+    return '<h2 class="sec">High-Yield Revision — बार-बार आने वाले विषय</h2>' +
       '<p class="sub">' + window.esc(hyExamText) + ' के असली PYQ गिनकर: जो विषय/उपविषय बार-बार आए, उनका revision सबसे पहले पक्का करें ' +
       '(कुल ' + hy.generatedFrom + ' PYQ)। <a href="analysis.html">पूरी High-Yield तालिका देखें</a></p>' +
       '<div class="panel"><h3>आपकी भर्ती के Top विषय (PYQ में कितनी बार)</h3><ol class="focus-list">' +
@@ -206,6 +209,7 @@
         : 'आज कोई प्रश्न due नहीं है — ऊपर के High-Yield विषयों का टॉपिक टेस्ट दें।') +
       '</p></div>';
   }
+  html += '<div id="hy-slot">' + hySectionHtml() + '</div>';
 
   /* Hard-mode Paper II drills (Anudeshak only; police track par hide) */
   if (showDrills) html += '<h2 class="sec">4.5 Hard-Mode Drills — Paper II Special</h2>' +
@@ -490,6 +494,15 @@
   if (revBtn) revBtn.addEventListener('click', function () { startRevision(this); });
   var hyRevBtn = document.getElementById('hy-rev-btn');
   if (hyRevBtn) hyRevBtn.addEventListener('click', function () { startRevision(this); });
+  if (!hy && window.loadDataLazy) window.loadDataLazy('data/pyq-repeat.js').then(function () {
+    hy = Coach.highYield ? Coach.highYield(track) : null;
+    var slot = document.getElementById('hy-slot');
+    if (slot && hy) {
+      slot.innerHTML = hySectionHtml();
+      var b = document.getElementById('hy-rev-btn');
+      if (b) b.addEventListener('click', function () { startRevision(this); });
+    }
+  });
   var weakBtn = document.getElementById('weak-sub-btn');
   if (weakBtn) weakBtn.addEventListener('click', function () {
     withBank(weakBtn, function () {

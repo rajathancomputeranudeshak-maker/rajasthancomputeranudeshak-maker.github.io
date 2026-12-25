@@ -1,9 +1,20 @@
-/* v162 Share — WhatsApp / Telegram / Copy / Native. Koi student data nahi:
-   sirf page ka saaf URL (vacancy exam / test id param rakha, baaki query hataya). */
+/* v163 Share — WhatsApp / Telegram / Copy / Native. Koi student data nahi:
+   sirf page ka saaf URL (test id param rakha, baaki query hataya).
+   Bharti share static bharti/<slug>.html par jaata hai — WhatsApp crawler
+   JS nahi padhta, vacancy.html?exam= par har bharti ka preview ek jaisa
+   (generic) aata tha; static page par usi bharti ka title/photo aata hai. */
 (function () {
   'use strict';
   function cleanUrl() {
     var u = new URL(location.href);
+    var page = u.pathname.split('/').pop() || 'index.html';
+    var exam = u.searchParams.get('exam');
+    if (page === 'vacancy.html' && exam && /^[a-z0-9]+$/.test(exam) &&
+        window.VACANCIES && window.VACANCIES[exam]) {
+      u.pathname = u.pathname.replace(/vacancy\.html$/, 'bharti/' + exam + '.html');
+      u.search = ''; u.hash = '';
+      return u.toString();
+    }
     var keep = {};
     ['exam', 'id'].forEach(function (k) { if (u.searchParams.get(k)) keep[k] = u.searchParams.get(k); });
     u.search = ''; u.hash = '';
