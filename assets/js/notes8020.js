@@ -34,7 +34,7 @@ function gotoSection(sub,secIdx){
  for(var i=0;i<d.sections.length;i++){var n=Math.ceil(d.sections[i].points.length/PER);
   if(i===secIdx){target=acc;break;} acc+=n;}
  page=target; render(); window.scrollTo(0,0);
-} function pages(d){var out=[];d.sections.forEach(function(sec){for(var i=0;i<sec.points.length;i+=PER)out.push({h:sec.h,points:sec.points.slice(i,i+PER)});});return out;}
+} function pages(d){var out=[];d.sections.forEach(function(sec){var parts=Math.ceil(sec.points.length/PER);for(var i=0;i<sec.points.length;i+=PER)out.push({h:sec.h+(parts>1?' (भाग '+(i/PER+1)+'/'+parts+')':''),points:sec.points.slice(i,i+PER)});});return out;}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function render(){
  var chips=ORDER.filter(function(o){return data(o[0]);}).map(function(o){

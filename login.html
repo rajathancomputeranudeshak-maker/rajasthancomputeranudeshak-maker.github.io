@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>लॉगिन — Rajasthan PYQ टेस्ट सीरीज़</title>
+<title>लॉगिन — Rajasthan PYQ — 23 भर्तियाँ</title>
 <meta name="description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। बिना लॉगिन भी पढ़ाई जारी है।">
 <meta name="theme-color" content="#0b4f8a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -116,10 +116,10 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   </footer>
 </div>
 
-<script src="data/auth-config.js?v=158"></script>
-<script src="data/vacancy.js?v=158"></script>
-<script defer src="assets/js/views.js?v=158"></script>
-<script src="assets/js/auth.js?v=158"></script>
+<script src="data/auth-config.js?v=159"></script>
+<script src="data/vacancy.js?v=159"></script>
+<script defer src="assets/js/views.js?v=159"></script>
+<script src="assets/js/auth.js?v=159"></script>
 <script>
 (function () {
   'use strict';
@@ -139,17 +139,20 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   /* Password-reset link: URL hash me access_token + type=recovery aata hai */
   var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
   var recoveryToken = hash.get('type') === 'recovery' ? hash.get('access_token') : null;
+  var hashError = hash.get('error_description') || hash.get('error');
 
   if (!window.Auth || !window.Auth.configured()) { show('setup-box'); return; }
   if (recoveryToken) {
     show('recovery-box');
     $('recovery-form').addEventListener('submit', function (e) {
       e.preventDefault();
+      var rbtn = e.target.querySelector('button[type="submit"]');
+      rbtn.disabled = true;
       window.Auth.updatePassword($('new-password').value, recoveryToken).then(function () {
         history.replaceState(null, '', location.pathname);
         show('auth-box');
         msg('auth-msg', 'Password बदल गया ✓ अब नए password से लॉगिन करो।', true);
-      }).catch(function (err) { msg('recovery-msg', err.message, false); });
+      }).catch(function (err) { rbtn.disabled = false; msg('recovery-msg', err.message, false); });
     });
     return;
   }
@@ -174,11 +177,20 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
       try {
         localStorage.setItem('ssca_profile_v1', JSON.stringify({ name: name, exam: exam, updatedAt: Date.now() }));
         if (exam) localStorage.setItem('ssca_my_exam_v1', JSON.stringify(exam));
+        else localStorage.removeItem('ssca_my_exam_v1');
       } catch (e) {}
       msg('account-msg', 'Save हो गया ✓ नाम और भर्ती इस phone में सुरक्षित हैं और sync में भी जाएँगे। कुछ भी मिटा नहीं।', true);
       if (window.Auth.scheduleSync) window.Auth.scheduleSync();
     });
     document.querySelector('[data-auth-status]').textContent = window.Auth.statusText();
+    window.Auth.syncNow().then(function () {
+      document.querySelector('[data-auth-status]').textContent = window.Auth.statusText();
+      if (document.activeElement === $('profile-name') || document.activeElement === examSel) return;
+      var p2 = {};
+      try { p2 = JSON.parse(localStorage.getItem('ssca_profile_v1') || '{}') || {}; } catch (e) {}
+      if (p2.name) $('profile-name').value = p2.name;
+      if (p2.exam) examSel.value = p2.exam;
+    }).catch(function () {});
     $('sync-btn').addEventListener('click', function () {
       var btn = $('sync-btn'); btn.disabled = true;
       window.Auth.syncNow().then(function (r) {
@@ -194,6 +206,10 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   }
 
   show('auth-box');
+  if (hashError) {
+    history.replaceState(null, '', location.pathname);
+    msg('auth-msg', 'Email wala link purana ho gaya hai ya pehle istemal ho chuka hai. Neeche email likhkar "Password bhool gaye?" se naya link mangao.', false);
+  }
   function setMode(m) {
     mode = m;
     $('tab-login').setAttribute('aria-selected', m === 'login' ? 'true' : 'false');
@@ -216,7 +232,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
 
   $('auth-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var email = $('email').value.trim();
+    var email = $('email').value.trim().toLowerCase();
     var password = $('password').value;
     var btn = $('submit-btn'); btn.disabled = true;
     btn.textContent = 'रुको, हो रहा है…';
@@ -227,7 +243,9 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
         msg('auth-msg', 'Account बन गया ✓ अपने email में आया confirm link दबाओ, फिर यहाँ लॉगिन करो। इस फोन की प्रगति लॉगिन पर जुड़ जाएगी।', true);
         return;
       }
-      msg('auth-msg', 'हो गया ✓ प्रगति sync हो गई, कुछ भी मिटा नहीं। पढ़ाई पर ले जा रहे हैं…', true);
+      msg('auth-msg', r && r.syncError
+        ? 'Login हो गया ✓ Sync अभी नहीं हो पाया — प्रगति इस phone में सुरक्षित है, बाद में अपने आप sync होगी। पढ़ाई पर ले जा रहे हैं…'
+        : 'हो गया ✓ प्रगति sync हो गई, कुछ भी मिटा नहीं। पढ़ाई पर ले जा रहे हैं…', true);
       setTimeout(function () { location.href = 'index.html'; }, 900);
     }).catch(function (err) {
       btn.disabled = false; setMode(mode);
@@ -236,11 +254,17 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   });
 
   $('reset-btn').addEventListener('click', function () {
-    var email = $('email').value.trim();
+    var email = $('email').value.trim().toLowerCase();
     if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो, फिर "Password भूल गए?" दबाओ।', false); $('email').focus(); return; }
+    var rbtn = $('reset-btn');
+    rbtn.disabled = true; rbtn.textContent = 'Link bheja ja raha hai…';
     window.Auth.resetPassword(email).then(function () {
-      msg('auth-msg', 'Password बदलने का link ' + email + ' पर भेज दिया ✓ Email check करो (spam folder भी)।', true);
-    }).catch(function (err) { msg('auth-msg', err.message, false); });
+      msg('auth-msg', 'Agar is email se account hai to password बदलने का link भेज दिया ✓ Email check करो (spam folder भी)। Link na aaye to ek ghante baad dobara try karo — email bhejne ki seema hoti hai, baar-baar dabane se link aur der se aayega.', true);
+      setTimeout(function () { rbtn.disabled = false; rbtn.textContent = 'Password भूल गए?'; }, 60000);
+    }).catch(function (err) {
+      rbtn.disabled = false; rbtn.textContent = 'Password भूल गए?';
+      msg('auth-msg', err.message, false);
+    });
   });
 })();
 </script>

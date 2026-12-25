@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v158'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v159'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -111,7 +111,7 @@
     'data/questions-library-pyq.js', 'data/questions-library-pyq-2.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js', 'data/questions-library-pyq-9.js'
   ];
   function chunkForQid(id) {
-    if (/^(jamadar2025|si2025p2-0604|reet2024l1|reet2024l2s2)-/.test(id)) return 'data/questions-library-pyq-9.js';
+    if (/^(ras2026|sl2025b|jamadar2025|si2025h0604|si2025p2-0604|reet2024l1|reet2024l2s2)-/.test(id)) return 'data/questions-library-pyq-9.js';
     if (!id) return null;
     if (/^si2025p2-0504-q(004|018|024|028)$/.test(id) || /^(animal2024y11|animal2024b14|animal2024z10|ldc2018p2|supw2024x31|lab2022geo|lab2026geo|pti2022p2|pyq-lib-si-2025-p1-hindi)-/.test(id) || (/^computor2024-/.test(id) && +id.split('-q')[1] > 20) || /^lab2026-p2-/.test(id) || (/^lab2022sci-p2-/.test(id) && +id.split('-q')[1] > 40) || (/^(tax2018p1|tax2018p2|ldc2018p1)-/.test(id) && +id.split('-q')[1] > 20)) return 'data/questions-library-pyq-8.js';
     if (/^(animal2024x12|animal2024c09|cl2014gs|sl2025c|pti2022p1|fg2022-132a|si2025p2-0504|rpsc-hm2018p1|animal2024a13|supw2019|ras2012|ras2010|ras2008)-/.test(id) || (/^sl2024b-/.test(id) && +id.split('-q')[1] > 10) || (/^lsa2022-/.test(id) && +id.split('-q')[1] > 20) || (/^lab2022sci-p2-/.test(id) && +id.split('-q')[1] > 20)) return 'data/questions-library-pyq-7.js';
@@ -269,10 +269,11 @@
   };
   window.caNote = function () {
     var c = window.caCounts();
-    return 'करेंट अफेयर्स: ' + c.caTests + ' CA टेस्ट / ' + c.total + ' प्रश्न (' +
-      c.months + ' महीना-वार + ' + c.mixed + ' Mixed Mock) + ' + c.pyqTopic +
-      ' PYQ करेंट-अफेयर्स टॉपिक टेस्ट (' + c.pyqTopicQ + ' प्रश्न) = सूची में कुल ' +
-      (c.caTests + c.pyqTopic) + ' • ' + c.range +
+    return 'करेंट अफेयर्स: कुल ' + c.total + ' अलग प्रश्न — ' + c.months +
+      ' महीना-वार टेस्ट और ' + c.mixed + ' Mixed Mock में (Mixed Mock में ' +
+      'उन्हीं प्रश्नों का दोहराव है, नए प्रश्न नहीं जुड़ते)। इससे अलग ' +
+      c.pyqTopic + ' PYQ करेंट-अफेयर्स टॉपिक टेस्ट (' + c.pyqTopicQ +
+      ' प्रश्न) भी हैं • ' + c.range +
       (c.latestRunning ? ' (' + c.latestLabel + ' अभी चल रहा है, ' + c.latestQ + ' प्रश्न)' : '') +
       ' • हर सोमवार update, पुराना महीना हटता है';
   };
@@ -856,6 +857,7 @@
   window.addEventListener('appinstalled', function () {
     try { localStorage.setItem('ssca_app_installed_v1', '1'); } catch (e) {}
     var bar = document.getElementById('install-bar'); if (bar) bar.remove();
+    document.body.classList.remove('has-install-bar');
   });
   var footInstall = document.getElementById('foot-install');
   if (footInstall) footInstall.addEventListener('click', startInstall);
@@ -866,10 +868,11 @@
     bar.innerHTML = '<button type="button" class="install-main" id="install-main">📲 App Install करो — Free</button>' +
       '<button type="button" class="install-x" id="install-x" aria-label="अभी नहीं">✕</button>';
     document.body.appendChild(bar);
+    document.body.classList.add('has-install-bar');
     document.getElementById('install-main').addEventListener('click', startInstall);
     document.getElementById('install-x').addEventListener('click', function () {
       try { localStorage.setItem('ssca_install_dismissed_v1', String(Date.now())); } catch (e) {}
-      bar.remove();
+      bar.remove(); document.body.classList.remove('has-install-bar');
     });
   }
 

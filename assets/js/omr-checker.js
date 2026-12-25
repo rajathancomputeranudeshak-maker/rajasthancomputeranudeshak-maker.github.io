@@ -84,6 +84,12 @@
   var keyIds = Object.keys(DATA.keys || {});
   var banner = $('omr-key-banner');
   if (!keyIds.length) {
+    var rBtn = $('omr-result-btn');
+    if (rBtn) { rBtn.disabled = true; rBtn.textContent = 'Answer key आने पर परिणाम मिलेगा'; rBtn.title = 'आधिकारिक key आने से पहले अंक नहीं गिने जाते'; }
+    var pBtn = $('omr-pdf-btn');
+    if (pBtn) pBtn.textContent = '📄 अपने उत्तर PDF में रखो';
+  }
+  if (!keyIds.length) {
     banner.innerHTML = '<b>🕊️ Answer key जल्द आएगी — परीक्षा के बाद यहीं check करो।</b>' +
       '<p>अभी RSSB की आधिकारिक key नहीं आई है, इसलिए अंक अभी नहीं गिने जा सकते — ' +
       'और हम अंदाज़ वाली key लगाकर आपको गलत अंक बिल्कुल नहीं दिखाएँगे। ' +
@@ -210,7 +216,7 @@
     paintAll();
     counters();
     saveState();
-    msg.textContent = '✓ 150 उत्तर भर गए और इसी browser में save हो गए। अब नीचे "मेरा परिणाम देखो" दबाओ।';
+    msg.textContent = '✓ 150 उत्तर भर गए और इसी browser में save हो गए। ' + (keyIds.length ? 'अब नीचे "मेरा परिणाम देखो" दबाओ।' : 'Answer key आते ही यहीं अंक गिन जाएँगे।');
   });
   $('omr-clear').addEventListener('click', function () {
     if (!confirm('सारे भरे उत्तर मिटा दें? Save हुए उत्तर भी मिट जाएँगे।')) return;

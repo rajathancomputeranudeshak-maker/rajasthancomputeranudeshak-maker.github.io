@@ -37,8 +37,8 @@
     return JSON.stringify(v);
   }
   function mergeValue(local, remote) {
-    if (local == null) return remote;
-    if (remote == null) return local;
+    if (local == null || local === '') return remote;
+    if (remote == null || remote === '') return local;
     if (Array.isArray(local) && Array.isArray(remote)) {
       var seen = {}, out = [];
       local.concat(remote).forEach(function (item) {
@@ -60,24 +60,185 @@
     if (typeof local === 'boolean' && typeof remote === 'boolean') return local || remote;
     return local; /* scalar takraav me is device ka taaza maan */
   }
+
+  /* Per-key merge — backup import (coach-core) wale hi niyam.
+     Generic recursive merge KHATARNAK tha: in-progress test ke positional
+     answers/marked array union se lambai badal jaati thi aur resume toot
+     jaata tha; khaali local naam cloud ke naam ko mita deta tha; purane din
+     ke mission tick aaj me ghus jaate the. Isliye har key ka apna niyam. */
+  function unionBy(a, b, keyFn) {
+    var seen = {}, out = [];
+    (Array.isArray(a) ? a : []).concat(Array.isArray(b) ? b : []).forEach(function (x) {
+      var k; try { k = keyFn(x); } catch (e) { k = stable(x); }
+      if (!seen[k]) { seen[k] = 1; out.push(x); }
+    });
+    return out;
+  }
+  function mergeGaltiEntry(x, y) {
+    if (!x) return y;
+    if (!y) return x;
+    var xDay = [x.lastWrong || '', x.closedDay || '', x.lastCorrectDay || ''].sort().pop();
+    var yDay = [y.lastWrong || '', y.closedDay || '', y.lastCorrectDay || ''].sort().pop();
+    var fresh = yDay > xDay ? y : x, other = fresh === y ? x : y;
+    var lastWrong = [x.lastWrong || '', y.lastWrong || ''].sort().pop();
+    var closedDay = [x.closedDay || '', y.closedDay || ''].sort().pop();
+    var closed = !!(closedDay && closedDay >= lastWrong && (x.closed || y.closed));
+    var merged = {
+      kind: fresh.kind || other.kind || '',
+      streak: closed ? Math.max(x.streak || 0, y.streak || 0) : (fresh.streak || 0),
+      lapses: Math.max(x.lapses || 0, y.lapses || 0),
+      closed: closed,
+      subject: fresh.subject || other.subject || '',
+      lastWrong: lastWrong,
+      lastCorrectDay: [x.lastCorrectDay || '', y.lastCorrectDay || ''].sort().pop()
+    };
+    if (closed) merged.closedDay = closedDay;
+    return merged;
+  }
+  function mergeDayState(a, b, sameDay) {
+    if ((b.date || '') > (a.date || '')) return b;
+    if ((a.date || '') > (b.date || '')) return a;
+    return sameDay(a, b);
+  }
+  function orMap(x, y) {
+    var out = {};
+    [x || {}, y || {}].forEach(function (d) {
+      Object.keys(d).forEach(function (id) { out[id] = !!(out[id] || d[id]); });
+    });
+    return out;
+  }
+  function mergeKey(k, a, b) { /* a = local (is device), b = remote (cloud) */
+    if (a == null) return b;
+    if (b == null) return a;
+    switch (k) {
+      case 'ssca_attempts_v1':
+        return unionBy(a, b, function (x) { return x.testId + '|' + x.at + '|' + x.score; })
+          .sort(function (x, y) { return x.at - y.at; });
+      case 'ssca_wrong_v1': case 'ssca_skipped_v1': case 'ssca_notes_bookmarks_v1':
+        return unionBy(a, b, function (x) { return stable(x); });
+      case 'ssca_typing_v1':
+        return unionBy(a, b, function (x) { return x.at + '|' + x.lang + '|' + x.wpm; })
+          .sort(function (x, y) { return x.at - y.at; }).slice(-100);
+      case 'ssca_reports_v1':
+        return unionBy(a, b, function (x) { return x.qid + '|' + x.at; });
+      case 'ssca_revision_v1': {
+        var rev = {};
+        Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
+          var x = a[id], y = b[id];
+          if (!x) { rev[id] = y; return; }
+          if (!y) { rev[id] = x; return; }
+          var hi = (y.stage || 0) > (x.stage || 0) ? y
+            : (x.stage || 0) > (y.stage || 0) ? x
+            : ((y.due || '9999') < (x.due || '9999') ? y : x);
+          rev[id] = { stage: hi.stage || 0, due: hi.due,
+            lapses: Math.max(x.lapses || 0, y.lapses || 0),
+            added: [x.added || '9999', y.added || '9999'].sort()[0] };
+          if (x.via || y.via) rev[id].via = hi.via || x.via || y.via;
+        });
+        return rev;
+      }
+      case 'ssca_galti_v1': {
+        var gal = {};
+        Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
+          gal[id] = mergeGaltiEntry(a[id], b[id]);
+        });
+        return gal;
+      }
+      case 'ssca_seen_v1': case 'ssca_done_qids_v1': case 'ssca_answered_qids_v1': {
+        var seenMap = {};
+        Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
+          seenMap[id] = Math.max(+a[id] || 0, +b[id] || 0);
+        });
+        return seenMap;
+      }
+      case 'ssca_revision_done_v1': case 'ssca_last_backup_v1': case 'ssca_install_dismissed_v1':
+        return Math.max(+a || 0, +b || 0);
+      case 'ssca_coach_diagnostic_v1': case 'ssca_last_time_analysis_v1': case 'ssca_omr_answers_v1':
+        /* Poora record ek saath — taaza savedAt/at wala jeete, aadha-aadha nahi */
+        return ((b.savedAt || b.at || 0) > (a.savedAt || a.at || 0)) ? b : a;
+      case 'ssca_master_v1': {
+        var mas = {};
+        Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
+          var x = a[id], y = b[id];
+          if (!x) mas[id] = y;
+          else if (!y) mas[id] = x;
+          else mas[id] = { rounds: Math.max(x.rounds || 0, y.rounds || 0),
+            best: Math.max(x.best || 0, y.best || 0), lastAt: Math.max(x.lastAt || 0, y.lastAt || 0) };
+        });
+        return mas;
+      }
+      case 'ssca_flash_v1': case 'ssca_roz20_v1': {
+        var fl = {};
+        Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
+          fl[id] = a[id] && b[id]
+            ? (((b[id].at || b[id]) > (a[id].at || a[id])) ? b[id] : a[id])
+            : (a[id] || b[id]);
+        });
+        return fl;
+      }
+      case 'ssca_mission_v1':
+        return mergeDayState(a, b, function (x, y) {
+          return { date: x.date, done: orMap(x.done, y.done), core: orMap(x.core, y.core) };
+        });
+      case 'ssca_daily_mission_v1':
+        return mergeDayState(a, b, function (x, y) {
+          return { date: x.date, tasks: orMap(x.tasks, y.tasks) };
+        });
+      case 'ssca_hour_plan_v1':
+        return mergeDayState(a, b, function (x, y) {
+          return { date: x.date, step: Math.max(x.step || 0, y.step || 0) };
+        });
+      case 'ssca_attempt_inprogress_v1': {
+        /* Per test poora save — taaza savedAt wala; answers array kabhi union nahi */
+        if (!isPlainObject(a) || !isPlainObject(b)) return a;
+        var inp = {};
+        Object.keys(b).concat(Object.keys(a)).forEach(function (id) {
+          var x = a[id], y = b[id];
+          inp[id] = (x && y) ? (((y.savedAt || 0) > (x.savedAt || 0)) ? y : x) : (x || y);
+        });
+        return inp;
+      }
+      case 'ssca_exam_date_v1': case 'ssca_offline_packs_v1': case 'ssca_typing_last_passage_v1':
+        return (isPlainObject(a) && isPlainObject(b)) ? Object.assign({}, b, a) : a;
+      case 'ssca_profile_v1':
+        /* Naam+bharti: taaza updatedAt wala poora jeete; bina samay ke
+           khaali field bhare hue ko nahi mitayega */
+        if (isPlainObject(a) && isPlainObject(b) && (a.updatedAt || b.updatedAt)) {
+          return (b.updatedAt || 0) > (a.updatedAt || 0) ? b : a;
+        }
+        return mergeValue(a, b);
+      case 'ssca_my_exam_v1':
+        return a || b;
+      default:
+        if (Array.isArray(a) && Array.isArray(b)) return unionBy(a, b, stable);
+        if (isPlainObject(a) && isPlainObject(b)) return mergeValue(a, b);
+        return a === '' ? b : a;
+    }
+  }
   function mergeProgress(local, remote) {
     var out = {};
     local = isPlainObject(local) ? local : {};
     remote = isPlainObject(remote) ? remote : {};
-    Object.keys(remote).forEach(function (k) {
-      if (PROGRESS_KEYS.indexOf(k) !== -1) out[k] = remote[k];
+    PROGRESS_KEYS.forEach(function (k) {
+      var hasL = Object.prototype.hasOwnProperty.call(local, k);
+      var hasR = Object.prototype.hasOwnProperty.call(remote, k);
+      if (hasL && hasR) out[k] = mergeKey(k, local[k], remote[k]);
+      else if (hasL) out[k] = local[k];
+      else if (hasR) out[k] = remote[k];
     });
-    Object.keys(local).forEach(function (k) {
-      if (PROGRESS_KEYS.indexOf(k) === -1) return;
-      out[k] = Object.prototype.hasOwnProperty.call(out, k)
-        ? mergeValue(local[k], out[k]) : local[k];
-    });
+    /* Profile cloud se taaza aaya ho to meri-bharti bhi usi ki rakho,
+       warna purani bharti naam ke saath takrayegi */
+    var lp = local.ssca_profile_v1, rp = remote.ssca_profile_v1;
+    if (isPlainObject(lp) && isPlainObject(rp) &&
+        (rp.updatedAt || 0) > (lp.updatedAt || 0) && rp.exam) {
+      out.ssca_my_exam_v1 = rp.exam;
+    }
     return out;
   }
 
   /* Node test ke liye (browser me ye hissa chalta nahi) */
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { mergeProgress: mergeProgress, mergeValue: mergeValue, PROGRESS_KEYS: PROGRESS_KEYS };
+    module.exports = { mergeProgress: mergeProgress, mergeValue: mergeValue, mergeKey: mergeKey, PROGRESS_KEYS: PROGRESS_KEYS };
     return;
   }
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -137,9 +298,12 @@
     if (m.indexOf('weak') !== -1) return 'Password kamzor hai — lamba password rakho, akshar+ank milakar.';
     if (m.indexOf('invalid email') !== -1 || m.indexOf('unable to validate email') !== -1) return 'Email sahi nahi lag raha. Dobara check karo.';
     if (m.indexOf('signup') !== -1 && m.indexOf('disabled') !== -1) return 'Naya account abhi band hai. Bina login padhai jaari hai.';
-    if (m.indexOf('rate limit') !== -1 || m.indexOf('too many') !== -1 || status === 429) return 'Bahut zyada koshish ho gayi. Thodi der ruk kar dobara try karo.';
+    if (m.indexOf('rate limit') !== -1 || m.indexOf('too many') !== -1 || status === 429) return 'Bahut zyada koshish ho gayi, ya email bhejne ki seema poori ho gayi. Ek ghante baad dobara try karo — tab tak bina login padhai jaari hai.';
+    if (m.indexOf('token') !== -1 && (m.indexOf('expired') !== -1 || m.indexOf('invalid') !== -1 || m.indexOf('not found') !== -1)) return 'Ye link purana ho gaya hai ya pehle istemal ho chuka hai. "Password bhool gaye?" se naya link mangao.';
+    if (m.indexOf('same password') !== -1 || m.indexOf('different from the old') !== -1) return 'Naya password purane se alag rakho.';
+    if (m.indexOf('session') !== -1 && m.indexOf('not found') !== -1) return 'Login ka samay khatm ho gaya. Dobara login karo — progress is device me surakshit hai.';
     if (status === 503 || status === 502 || status === 504) return 'Login server abhi so raha hai. Padhai bina login jaari rakho, progress is device me surakshit hai.';
-    return 'Kuch gadbad hui: ' + msg;
+    return 'Kuch gadbad hui, dobara try karo. (' + msg + ')';
   }
 
   var refreshing = null;
@@ -148,13 +312,20 @@
     if (!s || !s.refresh_token) return Promise.resolve(s);
     if (s.expires_at && s.expires_at - Math.floor(Date.now() / 1000) > 120) return Promise.resolve(s);
     if (refreshing) return refreshing;
+    var usedToken = s.refresh_token;
     refreshing = api('/auth/v1/token?grant_type=refresh_token', {
-      method: 'POST', token: cfg().anonKey, body: { refresh_token: s.refresh_token }
+      method: 'POST', token: cfg().anonKey, body: { refresh_token: usedToken }
     }).then(function (data) { refreshing = null; saveSession(data); return session(); })
       .catch(function (e) {
         refreshing = null;
-        /* Sirf asal invalid-token par logout; network/pause par session rakho */
-        if (e && (e.status === 400 || e.status === 401)) { clearSession(); return null; }
+        /* Sirf asal invalid-token par logout; network/pause par session rakho.
+           Dusre tab ne isi beech refresh kar liya ho to uska naya token
+           purane ki nakami par mat mitao. */
+        if (e && (e.status === 400 || e.status === 401)) {
+          var now = session();
+          if (now && now.refresh_token && now.refresh_token !== usedToken) return now;
+          clearSession(); return null;
+        }
         return session();
       });
     return refreshing;
@@ -171,7 +342,26 @@
       if (PROGRESS_KEYS.indexOf(k) !== -1) write(k, data[k]);
     });
   }
-  var syncing = false, lastSync = 0, syncStatus = 'guest';
+  var syncing = false, syncPromise = null, syncStatus = 'guest';
+  var lastSync = 0;
+  try { lastSync = +localStorage.getItem('ssca_last_sync_v1') || 0; } catch (e) {}
+  function progressHash(data) {
+    var s = stable(data || {}), h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return String(h) + ':' + s.length;
+  }
+  function markSynced(merged) {
+    lastSync = Date.now();
+    try {
+      localStorage.setItem('ssca_last_sync_v1', String(lastSync));
+      localStorage.setItem('ssca_last_sync_hash_v1', progressHash(merged));
+    } catch (e) {}
+  }
+  function localDirty() {
+    try {
+      return localStorage.getItem('ssca_last_sync_hash_v1') !== progressHash(localProgress());
+    } catch (e) { return true; }
+  }
   function setStatus(st) {
     syncStatus = st;
     document.querySelectorAll('[data-auth-status]').forEach(function (el) {
@@ -190,67 +380,90 @@
 
   /* Cloud se laao, local se merge karo, merged dono jagah likho.
      Koi key delete nahi hoti; ginati reconciliation ke liye laut-ti hai. */
-  function syncNow() {
-    if (!configured() || syncing) return Promise.resolve(null);
-    syncing = true; setStatus('syncing');
+  function syncOnce() {
     return refreshIfNeeded().then(function (s) {
-      if (!s || !s.user) { syncing = false; setStatus('guest'); return null; }
-      var before = localProgress();
+      if (!s || !s.user) { setStatus('guest'); return null; }
       return api('/rest/v1/progress?select=data,updated_at&user_id=eq.' + encodeURIComponent(s.user.id))
         .then(function (rows) {
           var remote = (rows && rows[0] && rows[0].data) || {};
+          /* Taaza local padho — GET ke dauraan hui padhai purane snapshot
+             se dab na jaye */
+          var before = localProgress();
           var merged = mergeProgress(before, remote);
           applyProgress(merged);
+          var result = {
+            localKeys: Object.keys(before).length,
+            remoteKeys: Object.keys(remote).length,
+            mergedKeys: Object.keys(merged).length,
+            attempts: Array.isArray(merged.ssca_attempts_v1) ? merged.ssca_attempts_v1.length : 0
+          };
+          if (stable(merged) === stable(remote)) {
+            /* Cloud pehle se barabar hai — poora data dobara upar mat bhejo
+               (free seema aur student ka data, dono bachte hain) */
+            markSynced(merged); setStatus('done');
+            return result;
+          }
           return api('/rest/v1/progress', {
             method: 'POST',
             headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
             body: [{ user_id: s.user.id, data: merged, updated_at: new Date().toISOString() }]
           }).then(function () {
-            lastSync = Date.now(); syncing = false; setStatus('done');
-            return {
-              localKeys: Object.keys(before).length,
-              remoteKeys: Object.keys(remote).length,
-              mergedKeys: Object.keys(merged).length,
-              attempts: Array.isArray(merged.ssca_attempts_v1) ? merged.ssca_attempts_v1.length : 0
-            };
+            markSynced(merged); setStatus('done');
+            return result;
           });
         });
-    }).catch(function (e) {
-      syncing = false;
-      if (!syncNow._retried) {
-        syncNow._retried = true;
-        return new Promise(function (res) { setTimeout(res, 3000); })
-          .then(function () { return syncNow(); })
-          .then(function (r) { syncNow._retried = false; return r; },
-                function (e2) { syncNow._retried = false; setStatus('error'); throw e2; });
-      }
-      setStatus('error');
-      throw e;
     });
+  }
+  function syncNow() {
+    if (!configured()) return Promise.resolve(null);
+    if (syncPromise) return syncPromise; /* chal raha sync hi lautao, logout usi ka intezaar karega */
+    syncing = true; setStatus('syncing');
+    syncPromise = syncOnce().catch(function (e) {
+      /* Ek baar 3 second ruk kar dobara — asthaayi network jhatka */
+      return new Promise(function (res) { setTimeout(res, 3000); })
+        .then(syncOnce)
+        .catch(function (e2) { setStatus('error'); throw e2; });
+    }).then(function (r) {
+      syncing = false; syncPromise = null; return r;
+    }, function (e) {
+      syncing = false; syncPromise = null; throw e;
+    });
+    return syncPromise;
   }
 
   var syncTimer = null;
   function scheduleSync() {
     if (!configured() || !session()) return;
+    if (!localDirty()) return; /* badlaav nahi to server ko pareshan mat karo */
     clearTimeout(syncTimer);
     syncTimer = setTimeout(function () { syncNow().catch(function () {}); }, 4000);
   }
 
   /* ---------- Auth kriyaayein ---------- */
+  /* Login ho gaya par sync atka to login FAIL mat dikhao — session surakshit
+     hai, sync baad me khud hoga. Pehle yahi galti student ko "login nahi
+     hua" dikhati thi jabki login ho chuka hota tha. */
+  function afterAuth(data) {
+    saveSession(data);
+    return syncNow().then(
+      function (r) { return { session: true, sync: r }; },
+      function () { return { session: true, sync: null, syncError: true }; });
+  }
   function signUp(email, password) {
     return api('/auth/v1/signup', { method: 'POST', token: cfg().anonKey, body: { email: email, password: password } })
       .then(function (data) {
-        if (data && data.access_token) { saveSession(data); return syncNow().then(function (r) { return { session: true, sync: r }; }); }
+        if (data && data.access_token) return afterAuth(data);
+        var u = (data && data.user) || data || {};
+        if (Array.isArray(u.identities) && u.identities.length === 0) {
+          throw new Error('Is email se account pehle se hai. Login karo, ya password reset karo.');
+        }
         return { session: false, confirmEmail: true };
       });
   }
   function signIn(email, password) {
     return api('/auth/v1/token?grant_type=password', {
       method: 'POST', token: cfg().anonKey, body: { email: email, password: password }
-    }).then(function (data) {
-      saveSession(data);
-      return syncNow().then(function (r) { return { session: true, sync: r }; });
-    });
+    }).then(afterAuth);
   }
   function resetPassword(email) {
     var redirect = location.origin + location.pathname.replace(/[^/]*$/, '') + 'login.html';
@@ -305,9 +518,17 @@
     paintHeader();
     if (!configured()) { setStatus('guest'); return; }
     if (session()) {
-      syncNow().catch(function () {});
+      /* Har page par poora data mat kheecho: badlaav ho, ya aakhri sync
+         5 minute se purana ho (dusre phone ki progress laane ke liye),
+         tabhi sync. Warna free seema + student data dono barbaad. */
+      if (localDirty() || Date.now() - lastSync > 5 * 60 * 1000) {
+        syncNow().then(paintHeader).catch(function () {});
+      }
       document.addEventListener('visibilitychange', function () {
-        if (document.hidden) scheduleSync();
+        if (document.hidden && localDirty()) syncNow().catch(function () {});
+      });
+      window.addEventListener('pagehide', function () {
+        if (localDirty()) syncNow().catch(function () {});
       });
       setInterval(scheduleSync, 5 * 60 * 1000);
     }

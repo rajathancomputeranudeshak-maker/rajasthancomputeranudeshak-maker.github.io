@@ -16,7 +16,7 @@ var tests=window.TESTS||[]; var testById={}; tests.forEach(function(t){testById[
 
 /* 9. Morning message */
 var h=new Date().getHours();
-var greet=h<12?'सुप्रभात':(h<17?'नमस्ते':'शुभ संध्या');
+var greet=(h>=5&&h<12)?'सुप्रभात':(h>=12&&h<17)?'नमस्ते':(h>=17&&h<22)?'शुभ संध्या':'शुभ रात्रि';
 var el=document.getElementById('morning-msg');
 if(el)el.innerHTML='<section class="panel morning"><h2>'+greet+'! आज का मिशन तैयार है।</h2><p>'+(attempts.length?'कल की पढ़ाई को आज आगे बढ़ाओ — पहले गलती वापसी, फिर नया टेस्ट।':'पहला कदम: अपनी भर्ती चुनो, फिर "आज का 1 घंटा" दबाओ — सोचना नहीं पड़ेगा।')+'</p></section>';
 

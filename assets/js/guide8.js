@@ -384,7 +384,7 @@
         qids: qs.map(function (q) { return q.id; }),
         marks: Math.round(n * p.perQ * 100) / 100, minutes: minutes,
         negative: p.negative, perQ: p.perQ, coachKind: 'apna-mock',
-        note: level === 'hard' ? 'Sirf hard asal PYQ, usi bharti ke. CA aur aasan prashn nahi milaye gaye.' : 'Tumhare chune vishay, usi bharti ke asal PYQ se.' };
+        note: level === 'hard' ? 'सिर्फ़ hard असली PYQ, उसी भर्ती के। CA और आसान प्रश्न नहीं मिलाए गए।' : 'Tumhare chune vishay, usi bharti ke asal PYQ se.' };
       try { root.sessionStorage.setItem('ssca_dynamic_test', JSON.stringify(test)); } catch (e) {}
       root.location.href = 'test.html?id=coach-apna-mock';
       return test;
@@ -569,7 +569,7 @@
       '<p class="g8-note" id="g8-apna-msg" role="status"></p></section>' +
 
       '<section class="panel g8-sec" id="g8-hard"><h3>🔥 Hard Challenge Mode</h3>' +
-      '<p class="g8-note">Sirf <b>hard asal PYQ</b>, tumhari bharti ke. Aasan prashn chhupakar nahi milaya jayega; pool kam ho to saaf bata diya jayega.</p>' +
+      '<p class="g8-note">सिर्फ़ <b>hard असली PYQ</b>, तुम्हारी भर्ती के। आसान प्रश्न छिपाकर नहीं मिलाया जाएगा; pool कम हो तो साफ़ बता दिया जाएगा।</p>' +
       '<p><label>Prashn <select class="sel" id="g8-hard-count">' +
       [10, 25, 50].map(function (n) { return '<option value="' + n + '"' + (n === 25 ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
       '</select></label> <button type="button" class="btn saffron" id="g8-hard-go">🔥 Hard Challenge shuru karo</button></p>' +

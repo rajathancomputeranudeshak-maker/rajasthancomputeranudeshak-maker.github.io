@@ -30,3 +30,12 @@ create policy "progress_update_own"
 grant select, insert, update on public.progress to authenticated;
 
 -- Delete policy jaan-boojh kar NAHI di gayi: progress galti se delete nahi hogi.
+
+-- (25 Dec 2026 login audit) Ek student ki progress par aakaar-seema:
+-- koi kharab/abuse wala account 500MB free jagah na bhar de.
+-- Chalane se pehle check karo koi asal row isse badi to nahi:
+--   select user_id, pg_column_size(data) from public.progress
+--   order by 2 desc limit 5;
+-- Phir ye chalao (ek hi baar; dobara chalane par error aaye to chhod do):
+--   alter table public.progress
+--     add constraint progress_data_size check (pg_column_size(data) <= 4194304);
