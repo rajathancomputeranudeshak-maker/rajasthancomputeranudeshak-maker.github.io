@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v172'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v173'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -720,6 +720,7 @@
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
       '<a class="logo" href="./"><img class="logo-mark" src="' + ROOT + 'assets/logo-mark.svg" alt="Rajasthan PYQ logo" width="58" height="39"><span><b>Rajasthan PYQ</b><span>तेईस भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
+      '<a class="header-tg" href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer" title="Telegram Channel Join करो" aria-label="Telegram Channel Join करो"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg><span class="tg-txt">Telegram Join</span></a>' +
       '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">' + window.t('search') + '</a>' +
       '<details class="pref-menu"><summary class="pref-btn" title="दिखावट की सेटिंग">' + window.t('menu') + '</summary>' +
       '<div class="pref-bar" role="group" aria-label="दिखावट की सेटिंग">' +
@@ -802,6 +803,8 @@
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
       '<li>Instagram: <a href="https://www.instagram.com/vishalvaishnav7023" target="_blank" rel="noopener noreferrer">vishalvaishnav7023</a></li>' +
+      '<li style="margin-top:10px"><a class="btn telegram" href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Telegram Channel Join करो</a></li>' +
+      '<li>Telegram: <a href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer">@rajasthanpyqv</a> — रोज़ की अपडेट यहीं मिलेगी</li>' +
       '<li><button type="button" class="foot-install" id="foot-install">📲 App Install करो — बिल्कुल Free</button></li>' +
       '<li><a href="login.html">लॉगिन / मेरा Account</a></li>' +
       '<li><a href="privacy.html">Privacy — गोपनीयता</a></li>' +

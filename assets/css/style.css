@@ -52,6 +52,12 @@ p.sub{color:var(--muted);margin:0 0 16px}
 .btn.ghost{background:#fff;color:var(--blue)!important;border:1.5px solid var(--blue)}
 .btn.ghost:hover{background:#eaf3fb}
 .btn.small{padding:7px 14px;font-size:14px}
+.btn.telegram{background:linear-gradient(135deg,#2aabee,#1b7fb8);box-shadow:0 4px 14px rgba(34,158,217,.35);display:inline-flex;align-items:center;gap:8px}
+.btn.telegram:hover{background:linear-gradient(135deg,#229ed9,#166a99)}
+.tg-ico{flex:none}
+.header-tg{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#2aabee,#1b7fb8);color:#fff!important;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(34,158,217,.4)}
+.header-tg:hover{text-decoration:none;filter:brightness(1.08)}
+@media(max-width:560px){.header-tg{padding:8px 11px}.header-tg .tg-txt{display:none}.hero-cta .btn.telegram{flex:1 1 100%;justify-content:center;min-height:50px;font-size:16px}}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap}
 /* Category chips / filters */

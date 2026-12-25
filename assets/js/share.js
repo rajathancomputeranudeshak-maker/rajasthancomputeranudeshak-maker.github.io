@@ -46,9 +46,10 @@
     bar.id = 'share-bar'; bar.className = 'wrap'; bar.setAttribute('aria-label', 'दोस्तों को भेजो');
     bar.innerHTML =
       '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:14px 0">' +
+      '<a class="btn small telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/rajasthanpyqv"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Channel Join करो</a>' +
       '<span style="font-weight:700">📤 दोस्तों को भेजो — मुफ़्त है:</span>' +
       '<a class="btn small" style="background:#25d366;color:#fff" target="_blank" rel="noopener noreferrer" href="' + wa + '">WhatsApp</a>' +
-      '<a class="btn small" style="background:#229ed9;color:#fff" target="_blank" rel="noopener noreferrer" href="' + tg + '">Telegram</a>' +
+      '<a class="btn small" style="background:#229ed9;color:#fff" target="_blank" rel="noopener noreferrer" href="' + tg + '">Telegram पर भेजो</a>' +
       '<button type="button" class="btn ghost small" id="share-copy">🔗 Link Copy</button>' +
       (navigator.share ? '<button type="button" class="btn ghost small" id="share-native">और Apps…</button>' : '') +
       '</div>';

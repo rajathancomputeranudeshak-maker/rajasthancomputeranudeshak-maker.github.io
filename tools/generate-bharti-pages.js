@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://rajasthanpyq.dpdns.org';
-const VER = 'v170';
+const VER = 'v173';
 
 global.window = {};
 require(path.join(ROOT, 'data/vacancy.js'));
@@ -161,6 +161,7 @@ function pageHtml(slug) {
 '    <a class="btn ghost" href="../pyq.html">PYQ पेपर</a>\n' +
 '    <a class="btn ghost" href="../syllabus.html">सिलेबस</a>\n' +
 '    <a class="btn ghost" href="../coach.html">चयन कोच</a>\n' +
+'    <a class="btn telegram" href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Telegram Channel Join करो</a>\n' +
 '  </div>\n' +
 (v.important
   ? '  <section class="panel"><h3>PYQ पेपर से सीख — कहाँ सबसे ज़्यादा अंक हैं</h3><p>' + esc(v.important) + '</p></section>\n'
@@ -170,9 +171,10 @@ sectionsHtml + '\n' +
 '  <h2 class="sec">आम सवाल</h2>\n' +
 faqHtml + '\n' +
 '  <section class="wrap" aria-label="दोस्तों को भेजो"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:14px 0">' +
+'<a class="btn small telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/rajasthanpyqv"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Channel Join करो</a>' +
 '<span style="font-weight:700">📤 दोस्तों को भेजो — मुफ़्त है:</span>' +
 '<a class="btn small" style="background:#25d366;color:#fff" target="_blank" rel="noopener noreferrer" href="' + esc(waShare) + '">WhatsApp</a>' +
-'<a class="btn small" style="background:#229ed9;color:#fff" target="_blank" rel="noopener noreferrer" href="' + esc(tgShare) + '">Telegram</a>' +
+'<a class="btn small" style="background:#229ed9;color:#fff" target="_blank" rel="noopener noreferrer" href="' + esc(tgShare) + '">Telegram पर भेजो</a>' +
 '<button type="button" class="btn ghost small" id="share-copy">🔗 Link Copy</button>' +
 '</div></section>\n' +
 '  <h2 class="sec">बाकी भर्तियाँ</h2>\n  <p>' + otherLinks + '</p>\n' +
@@ -182,6 +184,7 @@ faqHtml + '\n' +
 'परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें।</p>' +
 '<p>संपर्क: WhatsApp <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a> • ' +
 'Instagram <a href="https://www.instagram.com/vishalvaishnav7023" target="_blank" rel="noopener noreferrer">vishalvaishnav7023</a> • ' +
+'Telegram <a href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer">@rajasthanpyqv</a> • ' +
 '<a href="../privacy.html">Privacy</a> • <a href="../legal.html">नियम व Disclaimer</a></p>' +
 '</div></footer>\n' +
 '<script defer src="../data/site-counts.js?' + VER + '"></script>\n' +
