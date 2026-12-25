@@ -1033,3 +1033,14 @@ table.analysis.vac-analysis thead th:first-child{z-index:2;background:#eef4fa}
 [id]{scroll-margin-top:112px}@media(max-width:720px){html{scroll-padding-top:104px}[id]{scroll-margin-top:104px}}
 
 .omr-warn,.note{font-size:calc(15.5px*var(--fs,1));line-height:1.65}
+
+/* v185: header A-/A+ joda + mobile desktop suchna patti */
+.font-pair{display:inline-flex;gap:4px;flex:none}
+.font-pair .font-btn{padding:7px 10px;font-weight:800}
+.desktop-notice{display:flex;align-items:center;gap:10px;background:#fff7e0;color:#5b4300;border-bottom:1px solid #f0d48a;padding:10px 14px;font-size:14px;line-height:1.55}
+[data-theme="dark"] .desktop-notice{background:#2a2410;color:#f5df9a;border-bottom-color:#5b4a14}
+[data-theme="sepia"] .desktop-notice{background:#f3e8cf;color:#5b4300}
+.desktop-notice span{flex:1}
+.desktop-notice-x{flex:none;background:transparent;border:1px solid currentColor;color:inherit;border-radius:999px;width:34px;height:34px;font-size:15px;font-weight:800;cursor:pointer}
+@media(max-width:720px){.font-pair .font-btn{padding:7px 8px;font-size:13px}.header-search{padding:7px 8px}}
+@media(max-width:420px){.logo b{font-size:14px}.header-tg{padding:7px}.font-pair .font-btn{padding:7px 6px}}

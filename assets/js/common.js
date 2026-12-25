@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v184'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v185'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -619,7 +619,7 @@
   var PKEY = 'ssca_prefs_v1';
   var prefs = read(PKEY, {}) || {};
   prefs.theme = (prefs.theme === 'dark' || prefs.theme === 'sepia') ? prefs.theme : 'light';
-  prefs.font = [0.92, 1, 1.14, 1.28].indexOf(prefs.font) !== -1 ? prefs.font : 1;
+  prefs.font = [0.85, 0.92, 1, 1.14, 1.28].indexOf(prefs.font) !== -1 ? prefs.font : 1;
   prefs.lang = prefs.lang === 'en' ? 'en' : 'hi';
   prefs.qlang = prefs.qlang === 'en' ? 'en' : 'hi';
   prefs.simple = prefs.simple === true; /* saral mode opt-in: chalu ho to asal me panel chhupe */
@@ -725,6 +725,7 @@
       '<div class="wrap"><div class="header-in">' +
       '<a class="logo" href="./"><img class="logo-mark" src="' + ROOT + 'assets/logo-mark.svg" alt="Rajasthan PYQ logo" width="58" height="39"><span><b>Rajasthan PYQ</b><span>तेईस भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
       '<a class="header-tg" href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer" title="Telegram Channel Join करो" aria-label="Telegram Channel Join करो"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg><span class="tg-txt">Telegram Join</span></a>' +
+      '<span class="font-pair" role="group" aria-label="अक्षर का आकार"><button type="button" class="pref-btn font-btn" id="hdr-font-down" title="अक्षर छोटे करो" aria-label="अक्षर छोटे करो">A−</button><button type="button" class="pref-btn font-btn" id="hdr-font-up" title="अक्षर बड़े करो" aria-label="अक्षर बड़े करो">A+</button></span>' +
       '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">' + window.t('search') + '</a>' +
       '<details class="pref-menu"><summary class="pref-btn" title="दिखावट की सेटिंग">' + window.t('menu') + '</summary>' +
       '<div class="pref-bar" role="group" aria-label="दिखावट की सेटिंग">' +
@@ -755,12 +756,34 @@
     document.getElementById('pref-theme').addEventListener('click', function () {
       window.Prefs.set({ theme: prefs.theme === 'light' ? 'dark' : (prefs.theme === 'dark' ? 'sepia' : 'light') }); location.reload();
     });
-    document.getElementById('pref-font-up').addEventListener('click', function () {
-      window.Prefs.set({ font: prefs.font < 1 ? 1 : (prefs.font < 1.14 ? 1.14 : 1.28) });
-    });
-    document.getElementById('pref-font-down').addEventListener('click', function () {
-      window.Prefs.set({ font: prefs.font > 1.14 ? 1.14 : (prefs.font > 1 ? 1 : 0.92) });
-    });
+    function fontUp() {
+      window.Prefs.set({ font: prefs.font < 0.92 ? 0.92 : (prefs.font < 1 ? 1 : (prefs.font < 1.14 ? 1.14 : 1.28)) });
+    }
+    function fontDown() {
+      window.Prefs.set({ font: prefs.font > 1.14 ? 1.14 : (prefs.font > 1 ? 1 : (prefs.font > 0.92 ? 0.92 : 0.85)) });
+    }
+    document.getElementById('pref-font-up').addEventListener('click', fontUp);
+    document.getElementById('pref-font-down').addEventListener('click', fontDown);
+    document.getElementById('hdr-font-up').addEventListener('click', fontUp);
+    document.getElementById('hdr-font-down').addEventListener('click', fontDown);
+    /* Mobile suchna patti: desktop/laptop salah + A-/A+ jaankari.
+       Sirf mobile, test page par nahi, band karne par 7 din chup. */
+    try {
+      var noticeKey = 'ssca_desktop_notice_until';
+      var noticeUntil = Number(localStorage.getItem(noticeKey) || 0);
+      if (window.innerWidth <= 820 && page !== 'test.html' && Date.now() > noticeUntil) {
+        var notice = document.createElement('div');
+        notice.className = 'desktop-notice';
+        notice.setAttribute('role', 'note');
+        notice.innerHTML = '<span>🖥️ <b>बेहतर अनुभव के लिए</b> इस site को <b>Desktop site / Laptop</b> में खोलो — mobile पर सुधार चल रहा है। अक्षर छोटे-बड़े करने के लिए ऊपर <b>A− / A+</b> दबाओ।</span>' +
+          '<button type="button" class="desktop-notice-x" aria-label="सूचना बंद करो">✕</button>';
+        header.insertAdjacentElement('afterend', notice);
+        notice.querySelector('.desktop-notice-x').addEventListener('click', function () {
+          try { localStorage.setItem(noticeKey, String(Date.now() + 7 * 24 * 60 * 60 * 1000)); } catch (e) {}
+          notice.remove();
+        });
+      }
+    } catch (e) {}
     document.getElementById('pref-lang').addEventListener('click', function () {
       window.Prefs.set({ lang: prefs.lang === 'en' ? 'hi' : 'en' }); location.reload();
     });
