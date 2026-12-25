@@ -701,6 +701,9 @@ body.test-mode .install-bar{display:none!important}
 .time-advice{background:#fff8ec;border:1px solid #f0dcb4;border-radius:10px;padding:10px 12px;margin-bottom:0}
 [data-theme="dark"] .time-advice{background:#2a2110;border-color:#5a4a1f}
 .syl-panel{margin:14px 0}
+.syl-other{margin:14px 0}
+.syl-other summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.syl-pick{width:100%;min-height:44px;font-size:16px;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:var(--ink)}
 .syl-overall{font-size:17px;margin:6px 0}
 .syl-overall b{font-size:26px;color:var(--blue)}
 .syl-main-bar{height:13px;margin:8px 0 4px}

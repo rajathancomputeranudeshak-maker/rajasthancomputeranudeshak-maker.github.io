@@ -298,15 +298,53 @@
     return '<section class="panel syl-panel" data-f389-lazy="' + exam + '|' + (compact ? '1' : '0') + '">' +
       '<h3>📚 सिलेबस कितना हुआ</h3><p class="sub">लोड हो रहा है…</p></section>';
   }
-  function allSyllabusHtml() {
-    var order = window.VACANCY_ORDER || [];
+  /* Vishal aadesh 2026-12-26: jo bharti chuni hai sirf usi ka syllabus %.
+     Baaki bharti band option ke andar — mood ke hisab se select karke
+     ek-ek karke dekho, page neeche lamba nahi hoga. */
+  function myExamKey() {
     var my = null;
-    try { my = JSON.parse(localStorage.getItem('ssca_my_exam_v1') || 'null'); } catch (e) { my = localStorage.getItem('ssca_my_exam_v1'); }
-    if (my && order.indexOf(my) !== -1) {
-      order = [my].concat(order.filter(function (e) { return e !== my; }));
+    try { my = JSON.parse(localStorage.getItem('ssca_my_exam_v1') || 'null'); }
+    catch (e) { my = localStorage.getItem('ssca_my_exam_v1'); }
+    return (my && (window.VACANCY_ORDER || []).indexOf(my) !== -1) ? my : null;
+  }
+  function otherBhartiHtml(exclude) {
+    var order = (window.VACANCY_ORDER || []).filter(function (e) { return e !== exclude; });
+    var opts = order.map(function (e) {
+      var v = window.VACANCIES && window.VACANCIES[e];
+      return '<option value="' + esc(e) + '">' + esc(v ? v.label : e) + '</option>';
+    }).join('');
+    setTimeout(bindSyllabusPicker, 0);
+    return '<details class="panel syl-other"><summary>🔀 मूड के हिसाब से दूसरी भर्ती का सिलेबस देखो</summary>' +
+      '<p class="sub">एक भर्ती चुनो — सिर्फ़ उसी का सिलेबस % खुलेगा, बाकी बंद रहेंगे।</p>' +
+      '<select class="syl-pick" data-syl-pick aria-label="दूसरी भर्ती चुनो">' +
+      '<option value="">— भर्ती चुनो —</option>' + opts + '</select>' +
+      '<div data-syl-pick-box></div></details>';
+  }
+  function bindSyllabusPicker() {
+    var sels = document.querySelectorAll('[data-syl-pick]:not([data-syl-bound])');
+    Array.prototype.forEach.call(sels, function (sel) {
+      sel.setAttribute('data-syl-bound', '1');
+      sel.addEventListener('change', function () {
+        var box = sel.parentNode.querySelector('[data-syl-pick-box]');
+        if (!box) return;
+        box.innerHTML = sel.value ? syllabusHtml(sel.value, true) : '';
+        bindSyllabusLazy();
+      });
+    });
+  }
+  function allSyllabusHtml() {
+    var my = myExamKey();
+    if (!my) {
+      return '<h2 class="sec">सिलेबस कितना हुआ</h2>' +
+        '<section class="panel syl-panel"><p>पहले अपनी भर्ती चुनो — फिर यहाँ सिर्फ़ उसी भर्ती का सिलेबस % दिखेगा। ' +
+        'अभी किसी एक भर्ती का देखना हो तो नीचे से चुन लो।</p></section>' +
+        otherBhartiHtml(null);
     }
-    return '<h2 class="sec">सिलेबस कितना हुआ — सभी 23 भर्तियाँ (आपकी भर्ती सबसे ऊपर)</h2>' +
-      order.map(function (e) { return syllabusHtml(e, true); }).join('');
+    var v = window.VACANCIES && window.VACANCIES[my];
+    return '<h2 class="sec">सिलेबस कितना हुआ — आपकी भर्ती' +
+      (v ? ' (' + esc(v.label) + ')' : '') + '</h2>' +
+      syllabusHtml(my, true) +
+      otherBhartiHtml(my);
   }
 
   window.F389 = {
