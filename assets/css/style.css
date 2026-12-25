@@ -948,3 +948,9 @@ header.site,.hero{background:linear-gradient(135deg,#0F172A,#1E3A5F 62%,#0F766E)
 /* v171 logo */
 img.logo-mark{width:58px;height:39px;padding:0;object-fit:cover;border-radius:9px;background:#faf6eb}
 @media(max-width:560px){img.logo-mark{width:48px;height:32px}}
+/* v174 logo sudhar: name pura dikhe, mark crop nahi */
+.logo{flex:none;min-width:0}
+.logo b{white-space:nowrap}
+img.logo-mark{object-fit:contain;padding:2px;box-sizing:border-box}
+@media(max-width:720px){.header-in{gap:6px}.logo{gap:7px}img.logo-mark{width:44px;height:30px}.logo b{font-size:15.5px}.header-tg{padding:7px 9px}.header-search,.pref-menu>summary{padding:7px 9px;font-size:13px}}
+@media(max-width:380px){img.logo-mark{width:38px;height:26px}.logo b{font-size:14.5px}}
