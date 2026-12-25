@@ -1,5 +1,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm');
-const root=process.argv[2]; const out=process.argv[3];
+/* Chalao: node tools/gen-bank-index.js [root] [out] — bina arg apni staging. */
+const root=process.argv[2]||path.join(__dirname,'..');
+const out=process.argv[3]||path.join(root,'data/bank-index.js');
 const window={}; const ctx=vm.createContext({window,console});
 const CHUNKS=['data/questions-current.js','data/pyq.js','data/questions-police-pyq.js','data/questions-police-pyq-b.js','data/questions-patwar-pyq.js','data/questions-vdo-pyq.js','data/questions-library-pyq.js','data/questions-library-pyq-b.js','data/questions-library-pyq-2.js','data/questions-library-pyq-2b.js','data/questions-library-pyq-3.js','data/questions-library-pyq-4.js','data/questions-library-pyq-4b.js','data/questions-library-pyq-5.js','data/questions-library-pyq-5b.js','data/questions-library-pyq-6.js','data/questions-library-pyq-7.js','data/questions-library-pyq-8.js','data/questions-library-pyq-9.js'];
 CHUNKS.forEach(r=>vm.runInContext(fs.readFileSync(path.join(root,r),'utf8'),ctx,{filename:r}));
@@ -22,10 +24,15 @@ console.log('papers',Object.keys(pyqByPaper).length);
 vm.runInContext(fs.readFileSync(path.join(root,'data/tests.js'),'utf8'),ctx);
 const byId={}; bank.forEach(q=>byId[q.id]=q);
 const pyqByExamSubject={};
+/* v182: pyqByTest — har PYQ paper-test ki vishay-ginati (test id se).
+   Analysis/vacancy page isi se har bharti ka paper-war hisaab banate hain,
+   poora bank load kiye bina; PAPER_MAP ke adhoore nakse par nirbharta khatm. */
+const pyqByTest={};
 (window.TESTS||[]).forEach(t=>{ if(t.type!=='pyq')return;
   const m=pyqByExamSubject[t.exam]=pyqByExamSubject[t.exam]||{};
-  [...new Set(t.qids||[])].forEach(id=>{ const q=byId[id]; if(q)m[q.subject]=(m[q.subject]||0)+1; }); });
-const idx={total:bank.length,pyqTotal,bySubject,pyqBySubject,pyqByPaper,pyqByExamSubject};
+  const tm=pyqByTest[t.id]={};
+  [...new Set(t.qids||[])].forEach(id=>{ const q=byId[id]; if(q){m[q.subject]=(m[q.subject]||0)+1; tm[q.subject]=(tm[q.subject]||0)+1;} }); });
+const idx={total:bank.length,pyqTotal,bySubject,pyqBySubject,pyqByPaper,pyqByExamSubject,pyqByTest};
 const head='/* Lightweight bank index — counts only. v168: bank se dobara gina; pyqByExamSubject sahit; kul ginati site-counts.js se jaancho.\n   FIX (P0 2026-12-25): pyqByPaper wapas joda — vacancy.js/analysis.js isi se PYQ\n   analysis banate hain; iske bina vacancy.html poora khaali pad jaata tha.\n   Bank badle to ye file pyqByPaper sahit dobara banao (scratch gen script). */\n';
 fs.writeFileSync(out, head+'window.BANK_INDEX = '+JSON.stringify(idx)+';\n');
 console.log('wrote',out,fs.statSync(out).size,'bytes');

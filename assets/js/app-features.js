@@ -77,10 +77,36 @@
     }
     return '';
   }
+  /* Master Pack bharti-lock (v182): har bharti ka apna pack, sirf usi ke
+     asal PYQ se. 'both' track = Suchna + Anudeshak ke set ek ke baad ek. */
+  function masterFor(track) {
+    var mp = window.MASTER_PACK;
+    if (!mp) return null;
+    if (!mp.byExam) return mp; /* purana data roop, suraksha ke liye */
+    if (track === 'both') {
+      var a = mp.byExam.suchna, b = mp.byExam.anudeshak;
+      if (!a || !b) return a || b || null;
+      var scores = {};
+      [a, b].forEach(function (x) {
+        Object.keys(x.scores).forEach(function (id) {
+          if (!scores[id] || x.scores[id][0] > scores[id][0]) scores[id] = x.scores[id];
+        });
+      });
+      return { pool: a.pool + b.pool, total: a.total + b.total, scores: scores, sets: a.sets.concat(b.sets) };
+    }
+    return mp.byExam[track] || null;
+  }
   function masterChip(q) {
     var mp = window.MASTER_PACK;
-    if (!q || !mp || !mp.scores[q.id]) return '';
-    var s = mp.scores[q.id];
+    if (!q || !mp) return '';
+    var s = null;
+    if (mp.byExam) {
+      Object.keys(mp.byExam).forEach(function (e) {
+        var x = mp.byExam[e].scores[q.id];
+        if (x && (!s || x[0] > s[0])) s = x;
+      });
+    } else if (mp.scores) s = mp.scores[q.id];
+    if (!s) return '';
     return ' <span class="tag master" title="80/20 Master Pack repeat-score">⭐ Master ' +
       '★'.repeat(s[1]) + ' (' + s[0] + ')</span>';
   }
@@ -134,17 +160,26 @@
     });
   }
 
-  /* ---------- Master Pack tracking (3 round) ---------- */
+  /* ---------- Master Pack tracking (3 round) ----------
+     Pragati bharti-wise alag key me (st[track][setNo]); purani bina-bharti
+     wali pragati (st[setNo]) mitegi nahi, waisi ki waisi rehti hai. */
   function masterState() { return read(KEYS.master, {}); }
   function recordFinish(test, percent) {
     if (!test || !test.coachKind || test.coachKind.indexOf('master-') !== 0) return;
-    var setNo = test.coachKind.slice(7);
+    var rest = test.coachKind.slice(7);
+    var m = rest.match(/^([a-z]+)-(\d+)$/);
     var st = masterState();
-    var e = st[setNo] || { rounds: 0, best: 0, lastAt: 0 };
+    var bucket = st;
+    var setNo = rest;
+    if (m) {
+      if (!st[m[1]] || typeof st[m[1]] !== 'object') st[m[1]] = {};
+      bucket = st[m[1]]; setNo = m[2];
+    }
+    var e = bucket[setNo] || { rounds: 0, best: 0, lastAt: 0 };
     e.rounds = Math.min(3, (e.rounds || 0) + 1);
     e.best = Math.max(e.best || 0, percent || 0);
     e.lastAt = Date.now();
-    st[setNo] = e;
+    bucket[setNo] = e;
     write(KEYS.master, st);
   }
 
@@ -195,8 +230,9 @@
     var track = ctx.track, weights = ctx.weights, stats = ctx.stats,
         attempts = ctx.attempts, due = ctx.due, prio = ctx.prio;
     var today = todayKey();
-    var mp = window.MASTER_PACK;
-    var mst = masterState();
+    var mp = masterFor(track);
+    var mstAll = masterState();
+    var mst = (mstAll[track] && typeof mstAll[track] === 'object') ? mstAll[track] : {};
     var setsDone = mp ? mp.sets.filter(function (_, i) { return mst[i + 1] && mst[i + 1].rounds >= 1; }).length : 0;
     var sets3 = mp ? mp.sets.filter(function (_, i) { return mst[i + 1] && mst[i + 1].rounds >= 3; }).length : 0;
     var reps = reports();
@@ -238,19 +274,19 @@
     var negLeak = Math.round(mockWrong * (EXAM_NEG[track] || 0) * 10) / 10;
 
     var html = '';
-    html += '<h2 class="sec" id="master-pack">9. 80/20 Master Pack — सबसे ज़्यादा दोहराए जाने वाले ' + (mp ? mp.total.toLocaleString('en-IN') : '') + ' प्रश्न</h2>' +
-      '<p class="sub">' + (((window.SITE_COUNTS && window.SITE_COUNTS.total) || (window.BANK_INDEX && window.BANK_INDEX.total) || 0)).toLocaleString('en-IN') + ' प्रश्नों में से repeat-score (उपविषय/विषय कितनी बार PYQ में आया) के हिसाब से चुने गए top ' + (mp ? mp.total.toLocaleString('en-IN') : '') + ' — ' +
+    html += '<h2 class="sec" id="master-pack">9. 80/20 Master Pack — ' + esc(ctx.trackLabel) + ' के सबसे ज़्यादा दोहराए जाने वाले ' + (mp ? mp.total.toLocaleString('en-IN') : '') + ' प्रश्न</h2>' +
+      '<p class="sub">सिर्फ़ ' + esc(ctx.trackLabel) + ' के अपने ' + (mp && mp.pool ? mp.pool.toLocaleString('en-IN') : '') + ' असली PYQ में से repeat-score (उपविषय/विषय इसी भर्ती में कितनी बार आया) के हिसाब से चुने गए top ' + (mp ? mp.total.toLocaleString('en-IN') : '') + ' — दूसरी भर्ती के प्रश्न इसमें नहीं मिलते। ' +
       (mp ? mp.sets.length : 0) + ' सेट × 50 प्रश्न (आख़िरी सेट छोटा हो सकता है)। नियम: हर सेट <b>3 बार</b> करें — ' +
       'पहली बार सीखना, दूसरी बार गति, तीसरी बार पक्का। प्रगति: <b>' + setsDone + '/' + (mp ? mp.sets.length : 0) + ' सेट शुरू, ' + sets3 + '/' + (mp ? mp.sets.length : 0) + ' तीनों round पूरे</b>।</p>' +
       '<div class="panel"><div class="master-grid" id="master-grid">' +
-      (mp ? mp.sets.map(function (_, i) {
+      (mp ? mp.sets.map(function (set, i) {
         var e = mst[i + 1];
         var dots = [1, 2, 3].map(function (r) {
           return '<i class="round-dot' + (e && e.rounds >= r ? ' on' : '') + '"></i>';
         }).join('');
         return '<button type="button" class="master-set" data-master="' + (i + 1) + '"><b>सेट ' + (i + 1) + '</b>' +
           '<span class="round-dots">' + dots + '</span>' +
-          (e && e.best ? '<small>best ' + e.best + '%</small>' : '<small>50 प्रश्न</small>') + '</button>';
+          (e && e.best ? '<small>best ' + e.best + '%</small>' : '<small>' + set.length + ' प्रश्न</small>') + '</button>';
       }).join('') : '<p>Master Pack data load नहीं हुआ।</p>') +
       '</div></div>';
 
@@ -326,8 +362,8 @@
         var qids = mp.sets[n - 1];
         var e = mst[n];
         var round = Math.min(3, ((e && e.rounds) || 0) + 1);
-        ctx.launchDynamic('master-' + n, '80/20 Master Pack — सेट ' + n + ' (Round ' + round + '/3)',
-          qids.map(function (id) { return { id: id }; }), 50, ctx.negForTrack());
+        ctx.launchDynamic('master-' + track + '-' + n, '80/20 Master Pack (' + ctx.trackLabel + ') — सेट ' + n + ' (Round ' + round + '/3)',
+          qids.map(function (id) { return { id: id }; }), qids.length, ctx.negForTrack());
       });
     });
     function withBank(btn, fn) {
@@ -429,7 +465,8 @@
     var area = document.getElementById('flash-area');
     var dueIds = window.Coach.dueIds ? window.Coach.dueIds(50) : [];
     var wrong = window.Coach && window.Coach.galtiState ? window.Coach.galtiState().openIds : window.Store.wrongIds();
-    var mpIds = window.MASTER_PACK ? Object.keys(window.MASTER_PACK.scores) : [];
+    var mpPack = masterFor(ctx && ctx.track);
+    var mpIds = mpPack ? Object.keys(mpPack.scores) : [];
     var poolIds = [], seenId = {};
     dueIds.concat(wrong).forEach(function (id) { if (!seenId[id]) { seenId[id] = 1; poolIds.push(id); } });
     seededShuffle(mpIds, 'flash:' + todayKey()).forEach(function (id) {
@@ -488,6 +525,6 @@
     KEYS: KEYS, PATTERNS: PATTERNS, patternOf: patternOf, isTrap: isTrap,
     trapNote: trapNote, qChips: qChips, reportBtn: reportBtn, bindReports: bindReports,
     recordFinish: recordFinish, printOMR: printOMR, renderCoach: renderCoach,
-    masterState: masterState, reports: reports
+    masterState: masterState, masterFor: masterFor, reports: reports
   };
 })();

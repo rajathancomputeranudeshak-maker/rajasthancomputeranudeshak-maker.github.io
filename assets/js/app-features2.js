@@ -107,6 +107,18 @@
       return t.type === 'pyq' && (window.testQCount ? window.testQCount(t) : (t.qids || []).length) >= 90 &&
         (t.exam === track || (track === 'both' && (t.exam === 'suchna' || t.exam === 'anudeshak' || t.exam === 'both')));
     });
+    if (!pyqs.length) {
+      /* Vanpal jaisi bharti me 90+ ka paper nahi — Ravivaar ke liye sabse
+         bada asal paper fallback, khaali din nahi. */
+      var own = tests.filter(function (t) {
+        return t.type === 'pyq' &&
+          (t.exam === track || (track === 'both' && (t.exam === 'suchna' || t.exam === 'anudeshak' || t.exam === 'both')));
+      }).sort(function (a, b) {
+        return (window.testQCount ? window.testQCount(b) : (b.qids || []).length) -
+          (window.testQCount ? window.testQCount(a) : (a.qids || []).length);
+      });
+      if (own.length) pyqs = [own[0]];
+    }
     var doneOn = {};
     (ctx.attempts || []).forEach(function (a) {
       doneOn[a.testId + '|' + (window.Coach ? window.Coach.dateKey(a.at) : '')] = a;
@@ -295,8 +307,8 @@
     /* 15. Roz mock calendar */
     var cal = mockCalendar(ctx, 14);
     var DAY_HI = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
-    html += '<h2 class="sec" id="mock-calendar">15. रोज़ का Full Mock — 14 दिन का Calendar</h2>' +
-      '<p class="sub">रोज़ एक फुल मॉक (' + esc(ctx.trackLabel) + '), <b>रविवार को असली PYQ paper</b>। ' +
+    html += '<h2 class="sec" id="mock-calendar">15. रोज़ का मॉक टेस्ट — 14 दिन का Calendar</h2>' +
+      '<p class="sub">रोज़ एक मॉक (' + esc(ctx.trackLabel) + '), <b>रविवार को असली PYQ paper</b>। ' +
       'मॉक असली PYQ से भर्ती-पैटर्न पर बने हैं (कठिनाई असली पेपर जैसी है, हर मॉक में formula exact नहीं बैठता), calendar में दोहराए नहीं जाते, और <b>जिस मॉक में सबसे ज़्यादा नए (न देखे) प्रश्न हैं वह पहले</b> आता है।</p>' +
       '<div class="panel"><table class="analysis"><tr><th>तारीख़</th><th>दिन</th><th>आज का टेस्ट</th><th>स्थिति</th></tr>' +
       cal.map(function (r) {

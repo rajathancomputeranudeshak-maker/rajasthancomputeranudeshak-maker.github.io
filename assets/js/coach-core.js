@@ -299,7 +299,11 @@
       }).filter(function (e) { return e.trackTotal > 0; })
         .sort(function (a, b) { return b.trackTotal - a.trackTotal || b.total - a.total; });
     }
-    return { generatedFrom: repeat.generatedFrom, exams: exams,
+    /* Kul ginati usi bharti ki — poori site ki nahi (v182, 23 bharti) */
+    var trackPyq = exams.reduce(function (a, x) {
+      return a + ((repeat.exams && repeat.exams[x]) || 0);
+    }, 0);
+    return { generatedFrom: trackPyq || repeat.generatedFrom, exams: exams,
       subjects: ranked(repeat.subjects), subtopics: ranked(repeat.subtopics) };
   }
 

@@ -84,11 +84,23 @@
     vdo: [['vdop2021s1','Pre 2021 S1'],['vdop2021s3','Pre 2021 28Dec'],['vdom2021','Mains 2021'],['vdo2025','2025']]
   };
   function analysisHtml() {
-    var papers = (PAPER_MAP[exam] || []).map(function (x) {
-      var c = ((window.BANK_INDEX && window.BANK_INDEX.pyqByPaper) || {})[x[0]] || {};
+    /* v182: saare paper pyqByTest se (test id ki vishay-ginati) — purana
+       PAPER_MAP kuch bharti me adhoora tha (grade2 10/14, jracct 1/2).
+       Label me saal + paper kram; poora naam neeche PYQ suchi me hai. */
+    var byTest = (window.BANK_INDEX && window.BANK_INDEX.pyqByTest) || {};
+    var papers = pyq.map(function (t, i) {
+      var c = byTest[t.id] || {};
       var total = 0; Object.keys(c).forEach(function (s) { total += c[s]; });
-      return { c: c, total: total, label: x[1] };
+      var yr = (String(t.title || '').match(/20\d\d/) || [''])[0];
+      return { c: c, total: total, label: (yr ? yr + ' ' : '') + 'पेपर ' + (i + 1) };
     }).filter(function (x) { return x.total > 0; });
+    if (!papers.length) {
+      papers = (PAPER_MAP[exam] || []).map(function (x) {
+        var c = ((window.BANK_INDEX && window.BANK_INDEX.pyqByPaper) || {})[x[0]] || {};
+        var total = 0; Object.keys(c).forEach(function (s) { total += c[s]; });
+        return { c: c, total: total, label: x[1] };
+      }).filter(function (x) { return x.total > 0; });
+    }
     if (!papers.length) return '';
     var agg = {}, grand = 0, subjects = [];
     papers.forEach(function (pp) { grand += pp.total; Object.keys(pp.c).forEach(function (s) {
@@ -129,10 +141,10 @@
     '</p></section>' +
     (window.F389 ? window.F389.syllabusHtml(exam, false) : '') +
     '<h2 class="sec" id="syllabus">सिलेबस — खंड-वार, विषय-वार</h2>' + sections + analysisHtml() +
-    '<h2 class="sec">फुल मॉक (अपने ' + mock.length + ' + GK Special ' + (window.GK_HUB_TESTS || []).length + ')</h2>' +
+    '<h2 class="sec">मॉक टेस्ट (अपने ' + mock.length + ' + GK Special ' + (window.GK_HUB_TESTS || []).length + ')</h2>' +
     (mock.length
       ? '<div class="test-grid">' + mock.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>'
-      : '<p class="sub">इस भर्ती का अपना फुल मॉक अभी नहीं बना है (असली PYQ pool छोटा है) — नीचे GK Special मॉक से अभ्यास करो, झूठा मॉक नहीं बनाया गया है।</p>') +
+      : '<p class="sub">इस भर्ती का अपना मॉक अभी नहीं बना है (असली PYQ pool छोटा है) — नीचे GK Special मॉक से अभ्यास करो, झूठा मॉक नहीं बनाया गया है।</p>') +
     '<p style="margin-top:12px"><a class="btn ghost" href="tests.html?type=mock&exam=' + exam + '&subject=rajasthan-gk">राजस्थान GK Special मॉक →</a> ' +
     '<a class="btn ghost" href="tests.html?type=mock&exam=' + exam + '&subject=india-gk">भारत GK Special मॉक →</a></p>' +
     '<h2 class="sec">PYQ पेपर (' + pyq.length + ')</h2><div class="test-grid">' + pyq.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +

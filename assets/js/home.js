@@ -185,7 +185,7 @@
   var el = document.getElementById('master-cta');
   if (!el) return;
   el.innerHTML = '<div class="sprint-banner"><div style="flex:1;min-width:240px">' +
-    '<h3>⭐ 80/20 Master Pack — सबसे ज़्यादा दोहराए जाने वाले प्रश्न</h3>' +
-    '<p>57 सेट, कुल 2,802 प्रश्न, हर सेट 3 round। Pattern/Trap Drill, Score Blueprint, रोज़ 20 तथ्य और Flashcards भी चयन कोच में हैं।</p></div>' +
+    '<h3>⭐ 80/20 Master Pack — हर भर्ती का अपना, उसी के सबसे ज़्यादा दोहराए जाने वाले प्रश्न</h3>' +
+    '<p>सभी 23 भर्तियों का अलग Master Pack — सिर्फ़ उसी भर्ती के असली PYQ से, 50-50 के सेट, हर सेट 3 round। Pattern/Trap Drill, Score Blueprint, रोज़ 20 तथ्य और Flashcards भी चयन कोच में हैं।</p></div>' +
     '<a class="btn saffron" href="coach.html#master-pack">Master Pack खोलें</a></div>';
 })();
