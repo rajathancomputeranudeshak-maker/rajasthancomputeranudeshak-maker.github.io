@@ -23,9 +23,22 @@
 
   function cfg() {
     var c = (typeof window !== 'undefined' && window.AUTH_CONFIG) || {};
-    return { url: String(c.url || '').replace(/\/+$/, ''), anonKey: String(c.anonKey || '') };
+    return { url: String(c.url || '').replace(/\/+$/, ''), anonKey: String(c.anonKey || ''),
+      googleEnabled: c.googleEnabled === true,
+      turnstileSiteKey: String(c.turnstileSiteKey || '') };
   }
   function configured() { var c = cfg(); return !!(c.url && c.anonKey); }
+  /* Config-gated: dashboard setup na ho to ye dono false rahenge aur
+     login page par Google button / captcha dikhega hi nahi. */
+  function googleEnabled() { return configured() && cfg().googleEnabled; }
+  function turnstileSiteKey() { return configured() ? cfg().turnstileSiteKey : ''; }
+  /* Captcha token Supabase REST body me is naam se jaata hai.
+     Token ek-baar ka hota hai (300 second seema) — har koshish ke baad
+     widget reset karke naya token lena padta hai (login.html karta hai). */
+  function withCaptcha(body, captchaToken) {
+    if (captchaToken) body.gotrue_meta_security = { captcha_token: captchaToken };
+    return body;
+  }
 
   /* ---------- Merge: kuch bhi delete nahi ---------- */
   function isPlainObject(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
@@ -298,6 +311,7 @@
     if (m.indexOf('weak') !== -1) return 'Password kamzor hai — lamba password rakho, akshar+ank milakar.';
     if (m.indexOf('invalid email') !== -1 || m.indexOf('unable to validate email') !== -1) return 'Email sahi nahi lag raha. Dobara check karo.';
     if (m.indexOf('signup') !== -1 && m.indexOf('disabled') !== -1) return 'Naya account abhi band hai. Bina login padhai jaari hai.';
+    if (m.indexOf('captcha') !== -1) return 'Suraksha jaanch (captcha) poori nahi hui. Neeche wala box tick karke dobara try karo — bina login padhai jaari hai.';
     if (m.indexOf('rate limit') !== -1 || m.indexOf('too many') !== -1 || status === 429) return 'Bahut zyada koshish ho gayi, ya email bhejne ki seema poori ho gayi. Ek ghante baad dobara try karo — tab tak bina login padhai jaari hai.';
     if (m.indexOf('token') !== -1 && (m.indexOf('expired') !== -1 || m.indexOf('invalid') !== -1 || m.indexOf('not found') !== -1)) return 'Ye link purana ho gaya hai ya pehle istemal ho chuka hai. "Password bhool gaye?" se naya link mangao.';
     if (m.indexOf('same password') !== -1 || m.indexOf('different from the old') !== -1) return 'Naya password purane se alag rakho.';
@@ -449,8 +463,8 @@
       function (r) { return { session: true, sync: r }; },
       function () { return { session: true, sync: null, syncError: true }; });
   }
-  function signUp(email, password) {
-    return api('/auth/v1/signup', { method: 'POST', token: cfg().anonKey, body: { email: email, password: password } })
+  function signUp(email, password, captchaToken) {
+    return api('/auth/v1/signup', { method: 'POST', token: cfg().anonKey, body: withCaptcha({ email: email, password: password }, captchaToken) })
       .then(function (data) {
         if (data && data.access_token) return afterAuth(data);
         var u = (data && data.user) || data || {};
@@ -460,15 +474,43 @@
         return { session: false, confirmEmail: true };
       });
   }
-  function signIn(email, password) {
+  function signIn(email, password, captchaToken) {
     return api('/auth/v1/token?grant_type=password', {
-      method: 'POST', token: cfg().anonKey, body: { email: email, password: password }
+      method: 'POST', token: cfg().anonKey, body: withCaptcha({ email: email, password: password }, captchaToken)
     }).then(afterAuth);
   }
-  function resetPassword(email) {
+  function resetPassword(email, captchaToken) {
     var redirect = location.origin + location.pathname.replace(/[^/]*$/, '') + 'login.html';
     return api('/auth/v1/recover?redirect_to=' + encodeURIComponent(redirect), {
-      method: 'POST', token: cfg().anonKey, body: { email: email }
+      method: 'POST', token: cfg().anonKey, body: withCaptcha({ email: email }, captchaToken)
+    });
+  }
+  /* Google login (Supabase OAuth, implicit flow — SDK nahi hai isliye
+     seedha authorize URL). Wapas login.html par hash me access_token +
+     refresh_token aata hai; handleOAuthReturn use turant saaf karke
+     session banata hai. Captcha Google par nahi lagta (Google khud
+     jaanch karta hai; Supabase captcha sirf email wale raaston par hai). */
+  function signInWithGoogle(next) {
+    if (!googleEnabled()) return false;
+    var redirect = location.origin + location.pathname.replace(/[^/]*$/, '') + 'login.html' +
+      (next ? '?next=' + encodeURIComponent(next) : '');
+    location.href = cfg().url + '/auth/v1/authorize?provider=google&redirect_to=' +
+      encodeURIComponent(redirect);
+    return true;
+  }
+  /* login.html load par bulao. Hash me OAuth token ho to session + sync,
+     warna null. Recovery token (type=recovery) ko haath nahi lagata. */
+  function handleOAuthReturn() {
+    var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var accessToken = hash.get('access_token');
+    if (!accessToken || hash.get('type') === 'recovery') return Promise.resolve(null);
+    /* Token URL me ek pal bhi na rahe — history se bhi saaf */
+    history.replaceState(null, '', location.pathname + location.search);
+    var data = { access_token: accessToken, refresh_token: hash.get('refresh_token') || '',
+      expires_in: +hash.get('expires_in') || 3600 };
+    return api('/auth/v1/user', { token: accessToken }).then(function (u) {
+      data.user = u;
+      return afterAuth(data);
     });
   }
   function updatePassword(newPassword, accessToken) {
@@ -544,6 +586,8 @@
     configured: configured,
     user: function () { var s = session(); return (s && s.user) || null; },
     signUp: signUp, signIn: signIn, signOut: signOut,
+    googleEnabled: googleEnabled, turnstileSiteKey: turnstileSiteKey,
+    signInWithGoogle: signInWithGoogle, handleOAuthReturn: handleOAuthReturn,
     resetPassword: resetPassword, updatePassword: updatePassword,
     syncNow: syncNow, scheduleSync: scheduleSync, statusText: statusText,
     saveProfile: saveProfile, uploadPhoto: uploadPhoto, photoUrl: photoUrl

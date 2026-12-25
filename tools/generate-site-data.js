@@ -13,11 +13,14 @@ const root = path.join(__dirname, '..');
 const window = {};
 const ctx = vm.createContext({ window, console });
 function load(rel) { vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), ctx, { filename: rel }); }
-const CHUNKS = ['data/questions-current.js','data/pyq.js','data/questions-police-pyq.js',
- 'data/questions-patwar-pyq.js','data/questions-vdo-pyq.js','data/questions-library-pyq.js',
- 'data/questions-library-pyq-2.js','data/questions-library-pyq-3.js','data/questions-library-pyq-4.js',
- 'data/questions-library-pyq-5.js','data/questions-library-pyq-6.js','data/questions-library-pyq-7.js',
- 'data/questions-library-pyq-8.js','data/questions-library-pyq-9.js'];
+/* common.js BANK_CHUNKS wali hi suchi — v160 split ke -b hisse sahit */
+const CHUNKS = ['data/questions-current.js', 'data/pyq.js', 'data/questions-police-pyq.js',
+ 'data/questions-police-pyq-b.js', 'data/questions-patwar-pyq.js', 'data/questions-vdo-pyq.js',
+ 'data/questions-library-pyq.js', 'data/questions-library-pyq-b.js', 'data/questions-library-pyq-2.js',
+ 'data/questions-library-pyq-2b.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js',
+ 'data/questions-library-pyq-4b.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-5b.js',
+ 'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js',
+ 'data/questions-library-pyq-9.js'];
 CHUNKS.forEach(load); load('data/tests.js'); load('data/gk-hub-data.js');
 const bank = [].concat(window.QUESTIONS_CURRENT||[], window.QUESTIONS_POLICE_PYQ||[],
   window.QUESTIONS_PATWAR_PYQ||[], window.QUESTIONS_VDO_PYQ||[],

@@ -4,6 +4,25 @@
   var exam = params.get('exam') || 'police';
   if (!window.VACANCIES[exam]) exam = 'police';
   var v = window.VACANCIES[exam];
+  (function () {
+    var label = v.label;
+    var t = label + ' — टेस्ट सीरीज़, सिलेबस, PYQ पेपर | Rajasthan PYQ';
+    var d = label + ' की मुफ़्त तैयारी: सिलेबस-आधारित टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर — सिर्फ़ इसी भर्ती के level पर, mix नहीं।';
+    var url = 'https://rajasthanpyq.dpdns.org/vacancy.html?exam=' + exam;
+    document.title = t;
+    function setMeta(sel, attr, val) {
+      var el = document.querySelector(sel);
+      if (!el) { el = document.createElement('meta'); document.head.appendChild(el); }
+      el.setAttribute(attr, val);
+    }
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', d);
+    var can = document.querySelector('link[rel="canonical"]'); if (can) can.setAttribute('href', url);
+    setMeta('meta[property="og:title"]', 'content', t);
+    setMeta('meta[property="og:description"]', 'content', d);
+    setMeta('meta[property="og:url"]', 'content', url);
+    setMeta('meta[name="twitter:title"]', 'content', t);
+    setMeta('meta[name="twitter:description"]', 'content', d);
+  })();
   var tests = (window.TESTS || []).filter(function (t) { return window.vacancyAllowsTest(exam, t); });
   var topic = tests.filter(function (t) { return t.type === 'topic'; });
   var mock = tests.filter(function (t) { return t.type === 'mock' && t.exam === exam; });

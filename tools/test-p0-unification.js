@@ -194,16 +194,23 @@ ok('backup merge galti/syllabus/mission + reconciliation', () => {
 /* 7. PYQ-current label sach: dono test asal PYQ, repeat max-2 */
 ok('topic-pyq-current asal PYQ, repeat max-2', () => {
   global.window = global;
+  /* common.js BANK_CHUNKS wali hi suchi — v160 split ke -b hisse sahit,
+     warna bank 13,364 ginata hai (asal 18,339). Naya chunk jude to
+     yahan + generate-site-data + generate-pyq-repeat, teeno me jodo. */
   const chunks = ['data/questions-current.js', 'data/pyq.js', 'data/questions-police-pyq.js',
-    'data/questions-patwar-pyq.js', 'data/questions-vdo-pyq.js']
-    .concat(Array.from({ length: 9 }, (_, i) => 'data/questions-library-pyq' + (i ? '-' + (i + 1) : '') + '.js'));
+    'data/questions-police-pyq-b.js', 'data/questions-patwar-pyq.js', 'data/questions-vdo-pyq.js',
+    'data/questions-library-pyq.js', 'data/questions-library-pyq-b.js', 'data/questions-library-pyq-2.js',
+    'data/questions-library-pyq-2b.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js',
+    'data/questions-library-pyq-4b.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-5b.js',
+    'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js',
+    'data/questions-library-pyq-9.js'];
   chunks.forEach((c) => require(path.join(root, c)));
   require(path.join(root, 'data/tests.js'));
   const bank = [].concat(global.QUESTIONS_CURRENT || [], global.QUESTIONS_POLICE_PYQ || [],
     global.QUESTIONS_PATWAR_PYQ || [], global.QUESTIONS_VDO_PYQ || [],
     global.QUESTIONS_LIBRARY_PYQ || [], global.QUESTIONS_PYQ || []);
   const byId = {}; bank.forEach((q) => { byId[q.id] = q; });
-  assert.strictEqual(bank.length, 18339); /* 25-12-2026 v160: + Lecturer Group-D 87 + SI re-exam Hindi 99 */
+  assert.strictEqual(bank.length, 18429); /* 25-12-2026 v160: + Lecturer Group-D 87 + SI re-exam Hindi 99 */
   const occ = {};
   global.TESTS.forEach((t) => t.qids.forEach((id) => { occ[id] = (occ[id] || 0) + 1; }));
   assert.strictEqual(Math.max.apply(null, Object.values(occ)), 2);

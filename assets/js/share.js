@@ -1,0 +1,60 @@
+/* v162 Share — WhatsApp / Telegram / Copy / Native. Koi student data nahi:
+   sirf page ka saaf URL (vacancy exam / test id param rakha, baaki query hataya). */
+(function () {
+  'use strict';
+  function cleanUrl() {
+    var u = new URL(location.href);
+    var keep = {};
+    ['exam', 'id'].forEach(function (k) { if (u.searchParams.get(k)) keep[k] = u.searchParams.get(k); });
+    u.search = ''; u.hash = '';
+    Object.keys(keep).forEach(function (k) { u.searchParams.set(k, keep[k]); });
+    return u.toString();
+  }
+  function shareText() {
+    var page = location.pathname.split('/').pop() || 'index.html';
+    var exam = new URLSearchParams(location.search).get('exam');
+    var label = (exam && window.VACANCIES && window.VACANCIES[exam]) ? window.VACANCIES[exam].label : null;
+    if (page === 'vacancy.html' && label)
+      return '📚 ' + label + ' की मुफ़्त तैयारी — सिलेबस, टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर एक ही जगह। Rajasthan PYQ पर बिल्कुल FREE:';
+    if (page === 'test.html')
+      return '📝 ये टेस्ट करके देखो — असली PYQ प्रश्न, टाइमर और पूरा विश्लेषण के साथ। Rajasthan PYQ पर बिल्कुल FREE:';
+    if (page === 'omr-checker.html')
+      return '🧮 CET OMR Marks Checker — 150 उत्तर भरो, संभावित अंक तुरंत जानो। बिल्कुल FREE, login नहीं:';
+    return '📚 राजस्थान की 23 भर्तियों की मुफ़्त टेस्ट सीरीज़ — असली PYQ पेपर, टॉपिक टेस्ट, फुल मॉक और नोट्स। बिल्कुल FREE:';
+  }
+  window.shareResultText = function (score, total, testTitle) {
+    /* Result share ke liye hook — sirf student ke dabane par, score usi ka bheja hua. */
+    return '🏆 मैंने "' + testTitle + '" में ' + score + '/' + total + ' अंक बनाए! तुम भी करके देखो — Rajasthan PYQ पर बिल्कुल FREE:';
+  };
+  function build() {
+    if (document.getElementById('share-bar')) return;
+    var url = cleanUrl(), text = shareText();
+    var wa = 'https://wa.me/?text=' + encodeURIComponent(text + '\n' + url);
+    var tg = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+    var bar = document.createElement('section');
+    bar.id = 'share-bar'; bar.className = 'wrap'; bar.setAttribute('aria-label', 'दोस्तों को भेजो');
+    bar.innerHTML =
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:14px 0">' +
+      '<span style="font-weight:700">📤 दोस्तों को भेजो — मुफ़्त है:</span>' +
+      '<a class="btn small" style="background:#25d366;color:#fff" target="_blank" rel="noopener noreferrer" href="' + wa + '">WhatsApp</a>' +
+      '<a class="btn small" style="background:#229ed9;color:#fff" target="_blank" rel="noopener noreferrer" href="' + tg + '">Telegram</a>' +
+      '<button type="button" class="btn ghost small" id="share-copy">🔗 Link Copy</button>' +
+      (navigator.share ? '<button type="button" class="btn ghost small" id="share-native">और Apps…</button>' : '') +
+      '</div>';
+    var footer = document.getElementById('site-footer');
+    if (footer && footer.parentNode) footer.parentNode.insertBefore(bar, footer);
+    else document.body.appendChild(bar);
+    var copy = document.getElementById('share-copy');
+    if (copy) copy.addEventListener('click', function () {
+      var done = function () { copy.textContent = '✅ Copy हो गया'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + '\n' + url).then(done, done);
+      else done();
+    });
+    var nat = document.getElementById('share-native');
+    if (nat) nat.addEventListener('click', function () {
+      navigator.share({ title: document.title, text: text, url: url }).catch(function () {});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();

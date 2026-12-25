@@ -30,6 +30,10 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
 .pw-row{position:relative}.pw-row button{position:absolute;right:6px;top:6px;min-height:40px;border:0;background:transparent;color:var(--brand);font:inherit;font-weight:700;cursor:pointer;padding:0 10px}
 .main-btn{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:14px;background:var(--brand2);color:#fff;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer}
 .main-btn:disabled{opacity:.55;cursor:wait}
+.google-btn{width:100%;min-height:54px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:inherit;font-size:1.02rem;font-weight:800;cursor:pointer}
+.or-row{display:flex;align-items:center;gap:12px;color:var(--muted);margin:16px 0 2px;font-size:.9rem}
+.or-row:before,.or-row:after{content:"";flex:1;border-top:1px solid var(--line)}
+#turnstile-box{margin:16px 0 0;display:flex;justify-content:center}
 .link-btn{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--brand);font:inherit;font-weight:700;cursor:pointer;min-height:44px}
 .msg{border-radius:12px;padding:12px 14px;margin:14px 0;display:none}
 .msg.ok{display:block;background:rgba(19,115,51,.12);color:var(--ok)}
@@ -40,6 +44,18 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
 .status{color:var(--muted);font-size:.92rem;margin-top:12px}
 [hidden]{display:none!important}
 </style>
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="लॉगिन — Rajasthan PYQ — 23 भर्तियाँ">
+<meta property="og:description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। Demo free है, पूरा content free login से खुलेगा।">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rajasthanpyq.dpdns.org/assets/og-image.svg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Rajasthan PYQ">
+<meta property="og:locale" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="लॉगिन — Rajasthan PYQ — 23 भर्तियाँ">
+<meta name="twitter:description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। Demo free है, पूरा content free login से खुलेगा।">
+<meta name="twitter:image" content="https://rajasthanpyq.dpdns.org/assets/og-image.svg">
 </head>
 <body>
 <div class="wrap">
@@ -76,6 +92,10 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     <div id="auth-box" hidden>
       <h1 id="auth-title">वापस स्वागत है 👋</h1>
       <p class="sub">लॉगिन बिल्कुल <b>FREE</b> है। लॉगिन से आपकी प्रगति — टेस्ट, गलती रजिस्टर, मिशन — हर फोन में सुरक्षित रहेगी। Demo free है, पूरा content free login से खुलेगा।</p>
+      <div id="google-box" hidden>
+        <button class="google-btn" id="google-btn" type="button">Google से लॉगिन करो</button>
+        <div class="or-row">या email से</div>
+      </div>
       <div class="tabs" role="tablist" aria-label="Login ya naya account">
         <button type="button" id="tab-login" aria-selected="true">लॉगिन</button>
         <button type="button" id="tab-signup" aria-selected="false">नया Account</button>
@@ -90,6 +110,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
           <p class="sub" id="pw-hint" hidden style="margin:6px 0 0">नया password कम से कम <b>8 अक्षर</b> का रखो — अक्षर + अंक मिलाकर मज़बूत बनेगा।</p>
           <button type="button" id="pw-toggle" aria-label="Password दिखाओ या छिपाओ">दिखाओ</button>
         </div>
+        <div id="turnstile-box" hidden></div>
         <button class="main-btn" id="submit-btn" type="submit">लॉगिन करो</button>
       </form>
       <button class="link-btn" id="reset-btn" type="button">Password भूल गए?</button>
@@ -122,10 +143,10 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   </footer>
 </div>
 
-<script src="data/auth-config.js?v=161"></script>
-<script src="data/vacancy.js?v=161"></script>
-<script defer src="assets/js/views.js?v=161"></script>
-<script src="assets/js/auth.js?v=161"></script>
+<script src="data/auth-config.js?v=162"></script>
+<script src="data/vacancy.js?v=162"></script>
+<script defer src="assets/js/views.js?v=162"></script>
+<script src="assets/js/auth.js?v=162"></script>
 <script>
 (function () {
   'use strict';
@@ -140,6 +161,37 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     var el = $(id);
     el.textContent = text;
     el.className = 'msg ' + (ok ? 'ok' : 'err');
+  }
+
+  /* Turnstile captcha — sirf config me site key ho tabhi script load hota
+     hai aur widget dikhta hai. Key na ho to kuch load nahi, kuch toot-ta
+     nahi. Token ek-baar ka hai: har koshish ke baad reset. */
+  var captchaToken = '', captchaWidget = null;
+  function captchaReady() {
+    return !window.Auth || !window.Auth.turnstileSiteKey || !window.Auth.turnstileSiteKey() || !!captchaToken;
+  }
+  function captchaReset() {
+    captchaToken = '';
+    if (captchaWidget !== null && window.turnstile) {
+      try { window.turnstile.reset(captchaWidget); } catch (e) {}
+    }
+  }
+  function initCaptcha() {
+    var key = window.Auth && window.Auth.turnstileSiteKey ? window.Auth.turnstileSiteKey() : '';
+    if (!key) return;
+    $('turnstile-box').hidden = false;
+    var sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    sc.async = true;
+    sc.onload = function () {
+      captchaWidget = window.turnstile.render('#turnstile-box', {
+        sitekey: key, theme: 'auto', language: 'hi',
+        callback: function (t) { captchaToken = t; },
+        'expired-callback': function () { captchaToken = ''; },
+        'error-callback': function () { captchaToken = ''; }
+      });
+    };
+    document.head.appendChild(sc);
   }
 
   /* Password-reset link: URL hash me access_token + type=recovery aata hai */
@@ -159,6 +211,20 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
         show('auth-box');
         msg('auth-msg', 'Password बदल गया ✓ अब नए password से लॉगिन करो।', true);
       }).catch(function (err) { rbtn.disabled = false; msg('recovery-msg', err.message, false); });
+    });
+    return;
+  }
+
+  /* Google se wapas aaye ho to hash wala token session banta hai,
+     phir page reload hokar account box dikhata hai (next surakshit). */
+  if (window.Auth.handleOAuthReturn && hash.get('access_token') && !recoveryToken) {
+    show('auth-box');
+    msg('auth-msg', 'Google login ho raha hai, ruko…', true);
+    window.Auth.handleOAuthReturn().then(function () {
+      var nx = new URLSearchParams(location.search).get('next');
+      location.href = (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//') === -1) ? nx : 'login.html';
+    }).catch(function () {
+      msg('auth-msg', 'Google login poora nahi ho paya. Dobara try karo, ya email se login karo — bina login padhai jaari hai.', false);
     });
     return;
   }
@@ -225,6 +291,15 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   }
 
   show('auth-box');
+  if (window.Auth.googleEnabled && window.Auth.googleEnabled()) {
+    $('google-box').hidden = false;
+    $('google-btn').addEventListener('click', function () {
+      var nx = new URLSearchParams(location.search).get('next');
+      window.Auth.signInWithGoogle(
+        (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//') === -1) ? nx : '');
+    });
+  }
+  initCaptcha();
   if (hashError) {
     history.replaceState(null, '', location.pathname);
     msg('auth-msg', 'Email wala link purana ho gaya hai ya pehle istemal ho chuka hai. Neeche email likhkar "Password bhool gaye?" se naya link mangao.', false);
@@ -253,9 +328,11 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     e.preventDefault();
     var email = $('email').value.trim().toLowerCase();
     var password = $('password').value;
+    if (!captchaReady()) { msg('auth-msg', 'Pehle neeche wali suraksha jaanch (captcha) poori karo, phir dobara dabao.', false); return; }
     var btn = $('submit-btn'); btn.disabled = true;
     btn.textContent = 'रुको, हो रहा है…';
-    var work = mode === 'login' ? window.Auth.signIn(email, password) : window.Auth.signUp(email, password);
+    var work = mode === 'login' ? window.Auth.signIn(email, password, captchaToken) : window.Auth.signUp(email, password, captchaToken);
+    captchaReset(); /* token ek-baar ka — agli koshish ke liye naya */
     work.then(function (r) {
       if (r && r.confirmEmail) {
         btn.disabled = false; setMode('login');
@@ -275,9 +352,10 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   $('reset-btn').addEventListener('click', function () {
     var email = $('email').value.trim().toLowerCase();
     if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो, फिर "Password भूल गए?" दबाओ।', false); $('email').focus(); return; }
+    if (!captchaReady()) { msg('auth-msg', 'Pehle neeche wali suraksha jaanch (captcha) poori karo, phir "Password bhool gaye?" dabao.', false); return; }
     var rbtn = $('reset-btn');
     rbtn.disabled = true; rbtn.textContent = 'Link bheja ja raha hai…';
-    window.Auth.resetPassword(email).then(function () {
+    var resetWork = window.Auth.resetPassword(email, captchaToken); captchaReset(); resetWork.then(function () {
       msg('auth-msg', 'Agar is email se account hai to password बदलने का link भेज दिया ✓ Email check करो (spam folder भी)। Link na aaye to ek ghante baad dobara try karo — email bhejne ki seema hoti hai, baar-baar dabane se link aur der se aayega.', true);
       setTimeout(function () { rbtn.disabled = false; rbtn.textContent = 'Password भूल गए?'; }, 60000);
     }).catch(function (err) {

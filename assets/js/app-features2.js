@@ -8,7 +8,7 @@
   var KEYS = {
     examDate: 'ssca_exam_date_v1', offline: 'ssca_offline_packs_v1'
   };
-  var CACHE_VER = window.SITE_VER || 'v161'; /* purana v82 tha — offline pack galat version ki files lata tha */
+  var CACHE_VER = window.SITE_VER || 'v162'; /* purana v82 tha — offline pack galat version ki files lata tha */
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
@@ -188,7 +188,17 @@
       (t.qids || []).forEach(function (id) {
         qcount++;
         var c = window.chunkForQid ? window.chunkForQid(id) : null;
-        if (c) need[c] = true;
+        if (c) {
+          need[c] = true;
+          /* v160 split: asal chunk ke saath uska -b hissa bhi, warna
+             offline pack me aadhe prashn gayab rahenge */
+          var SPLIT_B = { 'data/questions-police-pyq.js': 'data/questions-police-pyq-b.js',
+            'data/questions-library-pyq.js': 'data/questions-library-pyq-b.js',
+            'data/questions-library-pyq-2.js': 'data/questions-library-pyq-2b.js',
+            'data/questions-library-pyq-4.js': 'data/questions-library-pyq-4b.js',
+            'data/questions-library-pyq-5.js': 'data/questions-library-pyq-5b.js' };
+          if (SPLIT_B[c]) need[SPLIT_B[c]] = true;
+        }
       });
     });
     return { chunks: Object.keys(need), tests: tcount, qids: qcount };
@@ -220,7 +230,7 @@
       'assets/js/pyq.js?v=' + CACHE_VER.slice(1), 'assets/js/syllabus.js?v=' + CACHE_VER.slice(1),
       'assets/js/tests.js?v=' + CACHE_VER.slice(1), 'assets/js/analysis.js?v=' + CACHE_VER.slice(1),
       'assets/js/coach-collapse.js?v=' + CACHE_VER.slice(1), 'assets/js/home.js?v=' + CACHE_VER.slice(1),
-      'data/questions-hi-1.js?v=' + CACHE_VER.slice(1), 'data/questions-hi-2.js?v=' + CACHE_VER.slice(1), 'data/questions-hi-3.js?v=' + CACHE_VER.slice(1), 'data/questions-hi-4.js?v=' + CACHE_VER.slice(1), 'data/option-why.js?v=' + CACHE_VER.slice(1), 'data/option-why-2.js?v=' + CACHE_VER.slice(1), 'data/option-why-3.js?v=' + CACHE_VER.slice(1), 'data/option-why-4.js?v=' + CACHE_VER.slice(1), 'data/site-counts.js?v=' + CACHE_VER.slice(1),
+      'data/questions-hi-1.js?v=' + CACHE_VER.slice(1), 'data/questions-hi-2.js?v=' + CACHE_VER.slice(1), 'data/questions-hi-3.js?v=' + CACHE_VER.slice(1), 'data/questions-hi-4.js?v=' + CACHE_VER.slice(1), 'data/option-why.js?v=' + CACHE_VER.slice(1), 'data/option-why-b.js?v=' + CACHE_VER.slice(1), 'data/option-why-2.js?v=' + CACHE_VER.slice(1), 'data/option-why-2b.js?v=' + CACHE_VER.slice(1), 'data/option-why-3.js?v=' + CACHE_VER.slice(1), 'data/option-why-3b.js?v=' + CACHE_VER.slice(1), 'data/option-why-4.js?v=' + CACHE_VER.slice(1), 'data/option-why-4b.js?v=' + CACHE_VER.slice(1), 'data/site-counts.js?v=' + CACHE_VER.slice(1),
       'data/gk-hub-data.js?v=' + CACHE_VER.slice(1), 'data/vacancy.js?v=' + CACHE_VER.slice(1),
       'data/notes-india.js?v=' + CACHE_VER.slice(1), 'data/omr-keys.js?v=' + CACHE_VER.slice(1),
       'data/sudhar-suchi.js?v=' + CACHE_VER.slice(1), 'favicon.svg', 'manifest.webmanifest'];

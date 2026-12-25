@@ -58,7 +58,7 @@
     if (window.OPTION_WHY && window.OPTION_WHY.__complete) return Promise.resolve(window.OPTION_WHY);
     if (whyPromise) return whyPromise;
     var root = window.SITE_ROOT || './';
-    var ver = window.SITE_VER || 'v161';
+    var ver = window.SITE_VER || 'v162';
     function one(src) {
       return new Promise(function (resolve, reject) {
         var sc = document.createElement('script');
