@@ -481,6 +481,19 @@
   }
   renderMission();
   bindActions();
+  /* v165: tests.js (993 KB) coach upfront se hata — meta (189 KB) pehle,
+     poora data idle me loadTestsFull se; aane par weights/mission taaza.
+     Meta par ownQids fallback pehle se hai, isliye pehla render rukta nahi. */
+  if (window.loadTestsFull && !window.TESTS_FULL) {
+    var idleTests = window.requestIdleCallback || function (fn) { setTimeout(fn, 1200); };
+    idleTests(function () {
+      window.loadTestsFull().then(function () {
+        weights = Coach.subjectWeights(window.BANK, track);
+        prio = Coach.priorityList(weights, stats);
+        if (document.getElementById('mission-list')) renderMission();
+      }).catch(function () {});
+    });
+  }
 
   document.getElementById('diag-btn').addEventListener('click', function () {
     var btn = this;
