@@ -58,7 +58,7 @@
     if (window.OPTION_WHY && window.OPTION_WHY.__complete) return Promise.resolve(window.OPTION_WHY);
     if (whyPromise) return whyPromise;
     var root = window.SITE_ROOT || './';
-    var ver = window.SITE_VER || 'v159';
+    var ver = window.SITE_VER || 'v160';
     function one(src) {
       return new Promise(function (resolve, reject) {
         var sc = document.createElement('script');
@@ -69,7 +69,7 @@
       });
     }
     whyPromise = one('data/option-why.js').then(function () {
-      return Promise.all([one('data/option-why-2.js'), one('data/option-why-3.js'), one('data/option-why-4.js')]);
+      return Promise.all([one('data/option-why-b.js'), one('data/option-why-2.js'), one('data/option-why-2b.js'), one('data/option-why-3.js'), one('data/option-why-3b.js'), one('data/option-why-4.js'), one('data/option-why-4b.js')]);
     }).then(function () {
       window.OPTION_WHY = window.OPTION_WHY || {};
       window.OPTION_WHY.__complete = true;
