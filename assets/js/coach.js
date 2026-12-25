@@ -389,8 +389,10 @@
       '<table class="analysis"><tr><th>दिन</th><th>पढ़ाई फोकस</th><th>चरण</th></tr>' + rows + '</table>';
   })();
 
-  /* ---------- Notes ---------- */
-  var noteSubjects = Object.keys(window.NOTES || {});
+  /* ---------- Notes (v164: notes.js lazy, coach pehla load halka) ---------- */
+  var noteSubjects = [], currentNote = null, renderNotes = function () {};
+  function initNotes() {
+  noteSubjects = Object.keys(window.NOTES || {});
   if (track !== 'both') {
     var trackSubjects = Coach.trackSubjects ? Coach.trackSubjects(track) : ((Coach.TRACK_SUBJECTS && Coach.TRACK_SUBJECTS[track]) || []);
     noteSubjects = noteSubjects.filter(function (s) { return trackSubjects.indexOf(s) !== -1; });
@@ -400,8 +402,8 @@
   if (window.NOTES && window.NOTES.makkhan) {
     noteSubjects = ['makkhan'].concat(noteSubjects.filter(function (s) { return s !== 'makkhan'; }));
   }
-  var currentNote = noteSubjects[0];
-  function renderNotes() {
+  currentNote = noteSubjects[0];
+  renderNotes = function () {
     document.getElementById('note-chips').innerHTML = noteSubjects.map(function (s) {
       return '<button type="button" class="chip' + (s === currentNote ? ' on' : '') + '" data-note-chip="' + s + '">' +
         window.esc(s === 'makkhan' ? 'मक्खन चेकलिस्ट' : window.subjectLabel(s)) + '</button>';
@@ -421,6 +423,13 @@
     });
   }
   renderNotes();
+  }
+  if (window.NOTES) { initNotes(); }
+  else if (window.loadDataLazy) {
+    var nv = document.getElementById('note-view');
+    if (nv) nv.innerHTML = '<p>नोट्स लोड हो रहे हैं…</p>';
+    window.loadDataLazy('data/notes.js').then(function () { initNotes(); bindNoteJumps(); });
+  }
   function bindNoteJumps() {
     Array.prototype.forEach.call(document.querySelectorAll('.note-jump'), function (a) {
       a.addEventListener('click', function () {
