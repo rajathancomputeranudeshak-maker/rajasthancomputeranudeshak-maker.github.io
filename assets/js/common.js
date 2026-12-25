@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v168'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v169'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -720,10 +720,9 @@
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
       '<a class="logo" href="./"><span class="logo-mark">PYQ</span><span><b>Rajasthan PYQ</b><span>तेईस भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
-      '<button type="button" class="pref-btn" id="pref-font-big" title="Akshar bade karo" aria-label="Akshar bade karo">A+</button>' +
       '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">' + window.t('search') + '</a>' +
-      '<details class="pref-menu"><summary class="pref-btn" title="Display settings">' + window.t('menu') + '</summary>' +
-      '<div class="pref-bar" role="group" aria-label="Display settings">' +
+      '<details class="pref-menu"><summary class="pref-btn" title="दिखावट की सेटिंग">' + window.t('menu') + '</summary>' +
+      '<div class="pref-bar" role="group" aria-label="दिखावट की सेटिंग">' +
       '<nav class="menu-nav" aria-label="मुख्य नेविगेशन (मेनू)">' +
       navLink('index.html', window.t('today')) +
       navLink('tests.html', window.t('tests')) +
@@ -735,23 +734,19 @@
       navLink('coach.html', window.t('coach')) +
       navLink('meri-padhai.html', window.t('mypadhai')) +
       '</nav>' +
-      '<button type="button" class="pref-btn" id="pref-theme" title="Light / Dark / Reading (Sepia) mode">' + (prefs.theme === 'dark' ? '📖 Reading' : (prefs.theme === 'sepia' ? '☀ Light' : '🌙 Dark')) + '</button>' +
-      '<button type="button" class="pref-btn" id="pref-font-down" title="Font छोटा">A−</button>' +
-      '<button type="button" class="pref-btn" id="pref-font-up" title="Font बड़ा">A+</button>' +
-      '<button type="button" class="pref-btn" id="pref-lang" title="UI language (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी' : 'English UI') + '</button>' +
-      '<button type="button" class="pref-btn" id="pref-simple" title="Saral mode: kam bheed, sirf zaroori cheezein">' + (prefs.simple ? 'सभी फीचर' : 'सरल मोड') + '</button>' +
+      '<button type="button" class="pref-btn" id="pref-theme" title="हल्का / गहरा / पढ़ने का मोड">' + (prefs.theme === 'dark' ? '📖 Reading' : (prefs.theme === 'sepia' ? '☀ Light' : '🌙 Dark')) + '</button>' +
+      '<button type="button" class="pref-btn" id="pref-font-down" title="अक्षर छोटे करो">A−</button>' +
+      '<button type="button" class="pref-btn" id="pref-font-up" title="अक्षर बड़े करो">A+</button>' +
+      '<button type="button" class="pref-btn" id="pref-lang" title="स्क्रीन की भाषा (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी' : 'English UI') + '</button>' +
+      '<button type="button" class="pref-btn" id="pref-simple" title="सरल मोड: कम भीड़, सिर्फ़ ज़रूरी चीज़ें">' + (prefs.simple ? 'सभी फीचर' : 'सरल मोड') + '</button>' +
       '</div></details></div><nav class="main" aria-label="मुख्य नेविगेशन">' +
       navLink('index.html', window.t('today')) +
-      navLink('index.html#part-revision', window.t('revision')) +
       navLink('tests.html', window.t('tests')) +
       navLink('pyq.html', window.t('pyq')) +
-      navLink('notes.html', window.t('notes')) + navLink('gk-hub.html', window.t('gkhub')) +
-      navLink('current-affairs.html', window.t('ca')) +
-      navLink('omr-checker.html', window.t('omr')) +
+      navLink('notes.html', window.t('notes')) +
       navLink('coach.html', window.t('coach')) +
       navLink('meri-padhai.html', window.t('mypadhai')) +
       '</nav></div>';
-    var fb=document.getElementById('pref-font-big'); if(fb) fb.addEventListener('click', function(){ window.Prefs.set({ font: prefs.font < 1 ? 1 : (prefs.font < 1.14 ? 1.14 : 1.28) }); });
     document.getElementById('pref-theme').addEventListener('click', function () {
       window.Prefs.set({ theme: prefs.theme === 'light' ? 'dark' : (prefs.theme === 'dark' ? 'sepia' : 'light') }); location.reload();
     });
