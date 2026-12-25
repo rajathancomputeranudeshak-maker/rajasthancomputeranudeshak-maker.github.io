@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>लॉगिन — Rajasthan PYQ — 23 भर्तियाँ</title>
-<meta name="description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। बिना लॉगिन भी पढ़ाई जारी है।">
+<meta name="description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। Demo free है, पूरा content free login से खुलेगा।">
 <meta name="theme-color" content="#0b4f8a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -49,7 +49,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     <div id="setup-box" hidden>
       <h1>लॉगिन जल्द आ रहा है</h1>
       <p class="sub">लॉगिन का setup अभी बाकी है, इसलिए यहाँ कोई नकली लॉगिन नहीं दिखाया जा रहा। आपकी पढ़ाई और प्रगति इस फोन में सुरक्षित है।</p>
-      <a class="guest" href="index.html">बिना लॉगिन पढ़ाई जारी रखो →</a>
+      <a class="guest" href="index.html">Demo पढ़ाई देखो →</a>
     </div>
 
     <div id="account-box" hidden>
@@ -57,11 +57,17 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
       <p class="sub" id="account-email"></p>
       <p class="status" data-auth-status></p>
       <div class="msg" id="account-msg" role="status"></div>
+      <div style="text-align:center"><img id="profile-photo" alt="मेरी photo" width="96" height="96" style="border-radius:50%;object-fit:cover;display:none;margin:0 auto">
+      <label for="profile-photo-file" style="display:inline-block;margin-top:8px;color:var(--brand);cursor:pointer">📷 Photo बदलो</label>
+      <input id="profile-photo-file" type="file" accept="image/*" hidden>
+      <p class="sub" style="margin:4px 0">Photo सिर्फ़ आपको दिखती है, server पर सुरक्षित है।</p></div>
       <label for="profile-name">आपका नाम</label>
       <input id="profile-name" type="text" autocomplete="name" maxlength="60" placeholder="जैसे: राहुल शर्मा">
       <label for="profile-exam">मेरी भर्ती</label>
       <select id="profile-exam" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text)"></select>
-      <button class="main-btn" id="profile-save" type="button">नाम और भर्ती Save करो</button>
+      <label for="profile-district">जिला (वैकल्पिक)</label>
+      <input id="profile-district" type="text" maxlength="60" placeholder="जैसे: जयपुर">
+      <button class="main-btn" id="profile-save" type="button">Profile Save करो</button>
       <button class="main-btn" id="sync-btn" type="button">अभी Progress Sync करो</button>
       <a class="guest" href="index.html">पढ़ाई पर वापस जाओ →</a>
       <button class="link-btn" id="logout-btn" type="button">Logout करो (प्रगति इस फोन में रहेगी)</button>
@@ -69,7 +75,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
 
     <div id="auth-box" hidden>
       <h1 id="auth-title">वापस स्वागत है 👋</h1>
-      <p class="sub">लॉगिन बिल्कुल <b>FREE</b> है। लॉगिन से आपकी प्रगति — टेस्ट, गलती रजिस्टर, मिशन — हर फोन में सुरक्षित रहेगी। बिना लॉगिन भी पढ़ाई जारी है।</p>
+      <p class="sub">लॉगिन बिल्कुल <b>FREE</b> है। लॉगिन से आपकी प्रगति — टेस्ट, गलती रजिस्टर, मिशन — हर फोन में सुरक्षित रहेगी। Demo free है, पूरा content free login से खुलेगा।</p>
       <div class="tabs" role="tablist" aria-label="Login ya naya account">
         <button type="button" id="tab-login" aria-selected="true">लॉगिन</button>
         <button type="button" id="tab-signup" aria-selected="false">नया Account</button>
@@ -87,7 +93,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
         <button class="main-btn" id="submit-btn" type="submit">लॉगिन करो</button>
       </form>
       <button class="link-btn" id="reset-btn" type="button">Password भूल गए?</button>
-      <a class="guest" href="index.html">बिना लॉगिन पढ़ाई जारी रखो →</a>
+      <a class="guest" href="index.html">Demo पढ़ाई देखो →</a>
       <ul class="points">
         <li>कोई payment नहीं, कोई card नहीं — हमेशा free।</li>
         <li>इस फोन की पुरानी प्रगति लॉगिन पर जुड़ जाएगी, मिटेगी नहीं।</li>
@@ -112,14 +118,14 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     <a href="legal.html#disclaimer" style="color:var(--brand)">Disclaimer</a> •
     <a href="legal.html#terms" style="color:var(--brand)">Terms</a> •
     <a href="legal.html#copyright" style="color:var(--brand)">Copyright</a>
-    <p>यह स्वतंत्र अभ्यास वेबसाइट है — RSSB/RPSC/राजस्थान सरकार से संबंध नहीं। सब कुछ FREE, login वैकल्पिक।</p>
+    <p>यह स्वतंत्र अभ्यास वेबसाइट है — RSSB/RPSC/राजस्थान सरकार से संबंध नहीं। सब कुछ FREE — demo बिना login, पूरा content free login से।</p>
   </footer>
 </div>
 
-<script src="data/auth-config.js?v=160"></script>
-<script src="data/vacancy.js?v=160"></script>
-<script defer src="assets/js/views.js?v=160"></script>
-<script src="assets/js/auth.js?v=160"></script>
+<script src="data/auth-config.js?v=161"></script>
+<script src="data/vacancy.js?v=161"></script>
+<script defer src="assets/js/views.js?v=161"></script>
+<script src="assets/js/auth.js?v=161"></script>
 <script>
 (function () {
   'use strict';
@@ -165,7 +171,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     try { prof = JSON.parse(localStorage.getItem('ssca_profile_v1') || '{}') || {}; } catch (e) {}
     var myExam = null;
     try { myExam = JSON.parse(localStorage.getItem('ssca_my_exam_v1')); } catch (e) {}
-    $('profile-name').value = prof.name || '';
+    $('profile-name').value = prof.name || ''; $('profile-district').value = prof.district || ''; if(window.Auth.photoUrl)window.Auth.photoUrl().then(function(u){if(u){var im=$('profile-photo');im.src=u;im.style.display='block';}});
     var examSel = $('profile-exam');
     examSel.innerHTML = '<option value="">— भर्ती चुनो —</option>' + (window.VACANCY_ORDER || []).map(function (k) {
       return '<option value="' + k + '">' + window.VACANCIES[k].label + '</option>';
@@ -175,7 +181,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
       var name = $('profile-name').value.trim().slice(0, 60);
       var exam = examSel.value;
       try {
-        localStorage.setItem('ssca_profile_v1', JSON.stringify({ name: name, exam: exam, updatedAt: Date.now() }));
+        var old={}; try{old=JSON.parse(localStorage.getItem('ssca_profile_v1')||'{}')||{};}catch(e){} old.name=name; old.exam=exam; old.district=$('profile-district').value.trim().slice(0,60); old.updatedAt=Date.now(); localStorage.setItem('ssca_profile_v1', JSON.stringify(old)); if(window.Auth.saveProfile)window.Auth.saveProfile(old);
         if (exam) localStorage.setItem('ssca_my_exam_v1', JSON.stringify(exam));
         else localStorage.removeItem('ssca_my_exam_v1');
       } catch (e) {}
@@ -191,6 +197,19 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
       if (p2.name) $('profile-name').value = p2.name;
       if (p2.exam) examSel.value = p2.exam;
     }).catch(function () {});
+    $('profile-photo-file').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      msg('account-msg', 'Photo save हो रही है…', true);
+      window.Auth.uploadPhoto(f).then(function (path) {
+        var old={}; try{old=JSON.parse(localStorage.getItem('ssca_profile_v1')||'{}')||{};}catch(x){}
+        old.photoPath=path; old.updatedAt=Date.now();
+        try{localStorage.setItem('ssca_profile_v1',JSON.stringify(old));}catch(x){}
+        if(window.Auth.saveProfile)window.Auth.saveProfile(old);
+        return window.Auth.photoUrl();
+      }).then(function(u){ if(u){var im=$('profile-photo');im.src=u;im.style.display='block';}
+        msg('account-msg','Photo save हो गई ✓',true);
+      }).catch(function(err){ msg('account-msg', err.message, false); });
+    });
     $('sync-btn').addEventListener('click', function () {
       var btn = $('sync-btn'); btn.disabled = true;
       window.Auth.syncNow().then(function (r) {
@@ -246,7 +265,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
       msg('auth-msg', r && r.syncError
         ? 'Login हो गया ✓ Sync अभी नहीं हो पाया — प्रगति इस phone में सुरक्षित है, बाद में अपने आप sync होगी। पढ़ाई पर ले जा रहे हैं…'
         : 'हो गया ✓ प्रगति sync हो गई, कुछ भी मिटा नहीं। पढ़ाई पर ले जा रहे हैं…', true);
-      setTimeout(function () { location.href = 'index.html'; }, 900);
+      var nx=new URLSearchParams(location.search).get('next'); setTimeout(function () { location.href = (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//')===-1) ? nx : 'index.html'; }, 900);
     }).catch(function (err) {
       btn.disabled = false; setMode(mode);
       msg('auth-msg', err.message, false);

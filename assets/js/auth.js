@@ -483,12 +483,70 @@
     }).then(done);
   }
 
+
+  /* Profile (photo + basic) server par — profiles table + private
+     avatars bucket (tools/supabase-profile.sql). Table na bani ho to
+     chup-chaap local profile chalti rahe, site kabhi na ruke. */
+  function saveProfile(prof) {
+    var s = session(); if (!s || !s.user) return Promise.resolve(false);
+    return refreshIfNeeded().then(function () {
+      return api('/rest/v1/profiles?on_conflict=user_id', {
+        method: 'POST',
+        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: { user_id: s.user.id, display_name: String(prof.name || '').slice(0, 60),
+          exam: String(prof.exam || '').slice(0, 40),
+          district: String(prof.district || '').slice(0, 60),
+          photo_path: prof.photoPath || null, updated_at: new Date().toISOString() }
+      });
+    }).then(function () { return true; }).catch(function () { return false; });
+  }
+  function uploadPhoto(file) {
+    var s = session(); if (!s || !s.user) return Promise.reject(new Error('Pehle login karo.'));
+    return new Promise(function (resolve, reject) {
+      var img = new Image(); var url = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var side = Math.min(img.width, img.height);
+        var cv = document.createElement('canvas'); cv.width = cv.height = 256;
+        cv.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
+        cv.toBlob(function (blob) {
+          if (!blob) { reject(new Error('Photo taiyaar nahi hui.')); return; }
+          refreshIfNeeded().then(function () {
+            var c = cfg(); var cur = session();
+            return fetch(c.url + '/storage/v1/object/avatars/' + s.user.id + '/avatar.jpg', {
+              method: 'POST',
+              headers: { 'apikey': c.anonKey, 'Authorization': 'Bearer ' + cur.access_token,
+                'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
+              body: blob
+            });
+          }).then(function (r) {
+            if (!r.ok) throw new Error('Photo server par save nahi hui — setup baaki ho sakta hai. Profile baaki save hai.');
+            resolve(s.user.id + '/avatar.jpg');
+          }).catch(reject);
+        }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Photo khul nahi payi.')); };
+      img.src = url;
+    });
+  }
+  function photoUrl() {
+    var s = session(); if (!s || !s.user) return Promise.resolve(null);
+    return refreshIfNeeded().then(function () {
+      return api('/storage/v1/object/sign/avatars/' + s.user.id + '/avatar.jpg', {
+        method: 'POST', body: { expiresIn: 3600 }
+      });
+    }).then(function (d) {
+      return d && d.signedURL ? cfg().url + '/storage/v1' + d.signedURL : null;
+    }).catch(function () { return null; });
+  }
+
   window.Auth = {
     configured: configured,
     user: function () { var s = session(); return (s && s.user) || null; },
     signUp: signUp, signIn: signIn, signOut: signOut,
     resetPassword: resetPassword, updatePassword: updatePassword,
-    syncNow: syncNow, scheduleSync: scheduleSync, statusText: statusText
+    syncNow: syncNow, scheduleSync: scheduleSync, statusText: statusText,
+    saveProfile: saveProfile, uploadPhoto: uploadPhoto, photoUrl: photoUrl
   };
 
   /* ---------- Header me ek chhota login button (sirf config hone par) ---------- */

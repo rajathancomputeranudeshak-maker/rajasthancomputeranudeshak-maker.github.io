@@ -111,7 +111,7 @@
         (lastB ? 'पिछला बैकअप ' + backupAgeDays + ' दिन पुराना है (7 दिन से ज़्यादा)' : 'अभी तक कोई बैकअप नहीं लिया गया है') +
         '। अभी नीचे से बैकअप download करके सुरक्षित जगह रखें — device/browser बदलते ही बिना backup के सारी progress जा सकती है।</div>'
       : '') +
-    '<p><b>ईमानदार नोट:</b> Login उपलब्ध है और बिल्कुल वैकल्पिक है — <a href="login.html">login</a> किया हो तो प्रगति आपके account में sync होती है और दूसरे phone पर भी मिलती है; बिना login प्रगति सिर्फ़ इसी browser/device में रहती है। <span data-auth-status></span> ' +
+    '<p><b>ईमानदार नोट:</b> Login बिल्कुल free है — पूरा content उसी से खुलता है — <a href="login.html">login</a> किया हो तो प्रगति आपके account में sync होती है और दूसरे phone पर भी मिलती है; बिना login प्रगति सिर्फ़ इसी browser/device में रहती है। <span data-auth-status></span> ' +
     'इसलिए <b>backup file भी रखना सबसे सुरक्षित है</b> — login न हो तो दूसरे phone/browser पर ले जाने का यही रास्ता है। Browser data clear करना, phone बदलना या browser हटाना बिना login/backup के attempts, गलती रजिस्टर, revision और coach profile मिटा सकता है। ' +
     'वही file import करने से सब वापस आ जाता है (merge होता है, पुराना data नहीं मिटता)।</p>' +
     '<p><b>पिछला बैकअप:</b> ' + (lastB

@@ -45,8 +45,10 @@
       '<span>' + neg + '</span></div>' + poolHtml + uuHtml +
       (best ? '<div class="best">सर्वश्रेष्ठ स्कोर: ' + best.score + '/' + best.maxScore + ' (' + best.percent + '%) • ' + attempts + ' प्रयास</div>' : '') +
       '<div class="spacer"></div>' +
-      '<a class="btn" href="test.html?id=' + encodeURIComponent(t.id) + '">' +
-      (attempts ? 'फिर से टेस्ट दें' : 'टेस्ट शुरू करें') + '</a></article>';
+      (window.Focus && !window.Focus.canStart(t.id)
+        ? '<a class="btn" href="' + window.Focus.loginUrl('test.html?id=' + t.id) + '">🔒 Free login से खोलो</a>'
+        : '<a class="btn" href="test.html?id=' + encodeURIComponent(t.id) + '">' +
+          (attempts ? 'फिर से टेस्ट दें' : (window.Focus && !window.Focus.loggedIn() ? 'Demo टेस्ट शुरू करें' : 'टेस्ट शुरू करें')) + '</a>') + '</article>';
   };
   window.EXAM_LABEL = EXAM_LABEL;
   window.TYPE_LABEL = TYPE_LABEL;

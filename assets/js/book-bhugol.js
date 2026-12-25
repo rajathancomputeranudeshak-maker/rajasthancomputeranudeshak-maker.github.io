@@ -8,7 +8,7 @@ function loadPart(i){
  return new Promise(function(resolve,reject){
   if(window.BOOK_BHUGOL_PARTS&&window.BOOK_BHUGOL_PARTS[i])return resolve();
   var s=document.createElement('script');
-  s.src='data/book-bhugol-'+i+'.js?' + (window.SITE_VER || 'v160') + '';
+  s.src='data/book-bhugol-'+i+'.js?' + (window.SITE_VER || 'v161') + '';
   s.onload=resolve; s.onerror=reject;
   document.head.appendChild(s);
  });

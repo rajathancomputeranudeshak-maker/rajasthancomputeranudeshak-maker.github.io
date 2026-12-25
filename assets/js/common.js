@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v160'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v161'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -763,7 +763,7 @@
     footer.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
       '<div><h4>राजस्थान की 23 भर्तियों की टेस्ट सीरीज़</h4>' +
-      '<p>सिलेबस-आधारित टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर — हर भर्ती अलग, level mix नहीं। सब कुछ FREE, login वैकल्पिक।</p>' +
+      '<p>सिलेबस-आधारित टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर — हर भर्ती अलग, level mix नहीं। सब कुछ FREE — demo बिना login, पूरा content free login से।</p>' +
       '<p><a href="syllabus.html">सभी 23 भर्तियों का सिलेबस →</a></p></div>' +
       '<div><h4>भर्तियाँ (23)</h4>' + bhartiHtml + '</div>' +
       '<div><h4>पढ़ाई</h4><ul>' +
