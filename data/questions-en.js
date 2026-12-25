@@ -1687,3 +1687,2304 @@ window.QUESTIONS_EN = {"ca-ind-001":{"options":["General Anil Chauhan","Admiral 
   };
   Object.keys(X).forEach(function (id) { E[id] = Object.assign({}, E[id] || {}, X[id]); });
 })();
+
+/* English explanation batch 2026-12-25 — Anudeshak PYQ 155 + CA 129 (Hindi vyakhya ka wafadar anuvaad, naya tathya nahi) */
+(function () {
+  var E = window.QUESTIONS_EN = window.QUESTIONS_EN || {};
+  var X = {
+ "pyq-anu2026p2-091": {
+  "q": "Which SQL clause is used to restrict rows before they are grouped in a GROUP BY query?",
+  "options": [
+   "WHERE",
+   "HAVING",
+   "FILTER",
+   "LIMIT"
+  ],
+  "expl": "The WHERE clause filters individual rows before GROUP BY, so only rows satisfying the condition enter the grouping. HAVING filters after groups are formed, on group-level or aggregate conditions. LIMIT restricts the number of results, so the pre-grouping filter is WHERE."
+ },
+ "pyq-anu2026p2-092": {
+  "q": "Relation R contains 200 tuples and relation S contains 100 tuples. Attribute A is the primary key of relation S. What is the maximum possible number of tuples in the result of the equi-join R ⋈ R.A=S.A S?",
+  "options": [
+   "200",
+   "100",
+   "20,000",
+   "Cannot be determined"
+  ],
+  "expl": "A is the primary key of S, so each value of A occurs in at most one tuple of S. Hence each tuple of R can match at most one tuple of S in the equi-join. R has 200 tuples, so the result has at most 200 tuples; 20,000 would arise from an unconditional Cartesian product."
+ },
+ "pyq-anu2026p2-093": {
+  "q": "In MS Word 2019, which keyboard shortcut applies italic formatting to selected text?",
+  "options": [
+   "Ctrl + I",
+   "Alt + B",
+   "Ctrl + U",
+   "Alt + I"
+  ],
+  "expl": "In MS Word, Ctrl+I applies or removes italic formatting on the selected text. Ctrl+U is for underline and Ctrl+B for bold, while Alt+I is not the standard italic shortcut. Hence the correct keyboard shortcut is Ctrl+I."
+ },
+ "pyq-anu2026p2-094": {
+  "q": "In the affective domain of learning, the emphasis is on:",
+  "options": [
+   "Attitudes, values, and feelings",
+   "Knowledge and intellectual abilities",
+   "Physical skills and coordination",
+   "Numerical reasoning"
+  ],
+  "expl": "The affective domain emphasises learning related to feelings, attitudes, values, interests and motivation. Knowledge and intellectual abilities belong to the cognitive domain, and physical skills and coordination to the psychomotor domain. Hence the correct option is attitudes, values, and feelings."
+ },
+ "pyq-anu2026p2-095": {
+  "q": "Which of the following image formats supports lossless compression and transparency?",
+  "options": [
+   "JPEG",
+   "PNG",
+   "MPEG",
+   "MP3"
+  ],
+  "expl": "PNG uses lossless compression, so image quality is not lost, and it also supports transparency through the alpha channel. JPEG uses lossy compression and gives no transparency; MPEG is a video and MP3 an audio format. Hence the correct image format is PNG."
+ },
+ "pyq-anu2026p2-096": {
+  "q": "Which of the following cryptosystems is based on asymmetric-key cryptography?",
+  "options": [
+   "RSA",
+   "AES",
+   "DES",
+   "3DES"
+  ],
+  "expl": "RSA is an asymmetric-key cryptosystem, using a mathematically related public key and private key pair. AES, DES and 3DES are symmetric-key systems in which the same secret key is shared for encryption and decryption. Hence the example of asymmetric cryptography is RSA."
+ },
+ "pyq-anu2026p2-097": {
+  "q": "Consider the page reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3 and assume that the system has 3 page frames. How many page faults occur when the LRU (Least Recently Used) page replacement algorithm is used?",
+  "options": [
+   "9",
+   "8",
+   "7",
+   "10"
+  ],
+  "expl": "With 3 frames under LRU, page faults occur at 7, 0, 1, 2, 3, 4, 2, 3 and 0, because at each fault the least recently used page is removed. The remaining accesses in the reference string are hits on pages already in frames. Hence the total page faults are 9."
+ },
+ "pyq-anu2026p2-098": {
+  "q": "A LAN contains 20 nodes, connected to a central hub (the hub itself is not one of the 20 nodes) in a star topology. If the same 20 nodes are reconfigured into a fully connected mesh network, the number of additional physical links required is:",
+  "options": [
+   "19",
+   "190",
+   "170",
+   "171"
+  ],
+  "expl": "In the star topology, 20 physical links already exist to connect the 20 nodes to the hub. In a fully connected mesh each node connects to the other 19, so total links = 20×19/2 = 190. Additional links = 190−20 = 170; 190 is the total, not the additional number."
+ },
+ "pyq-anu2026p2-099": {
+  "q": "Which one of the following statements correctly distinguishes the HLOOKUP and VLOOKUP functions in MS Excel with respect to the direction in which they search for the lookup value?",
+  "options": [
+   "HLOOKUP searches vertically down a column, whereas VLOOKUP searches horizontally across a row.",
+   "HLOOKUP and VLOOKUP perform identical operations and differ only in their names.",
+   "HLOOKUP is used for retrieving data for horizontal charts, whereas VLOOKUP is used for retrieving data for vertical charts.",
+   "HLOOKUP searches across the first row of a table, whereas VLOOKUP searches down the first column of a table."
+  ],
+  "expl": "In HLOOKUP, 'H' stands for horizontal: it searches the lookup value left to right in the first row of the table and returns a value from the specified row. In VLOOKUP, 'V' is vertical: it searches top to bottom in the first column and returns a value from the specified column. Hence the last statement correctly distinguishes the two."
+ },
+ "pyq-anu2026p2-100": {
+  "q": "In the ethical hacking lifecycle, port scanning and operating system fingerprinting of a live target system are carried out during which phase?",
+  "options": [
+   "Active Reconnaissance",
+   "Passive Reconnaissance",
+   "Exploitation",
+   "Reporting"
+  ],
+  "expl": "In Active Reconnaissance the ethical hacker directly contacts the live target system to collect information such as port scanning, OS fingerprinting and banner grabbing, so the activity can be detected. In passive reconnaissance information is taken from public sources without touching the target directly. Exploitation means using a weakness and reporting means presenting findings, so the correct phase is Active Reconnaissance."
+ },
+ "pyq-anu2022p1-001": {
+  "q": "Which one of the following is not correctly matched?",
+  "options": [
+   "DOTS - Tuberculosis",
+   "AB+ Blood group - Universal Donor",
+   "DPT - Vaccine",
+   "Adrenaline - Hormone"
+  ],
+  "expl": "The AB+ blood group is the universal recipient, not the universal donor; the universal donor is O−. DOTS–tuberculosis, DPT–vaccine and adrenaline–hormone are all correctly matched pairs."
+ },
+ "pyq-anu2022p1-002": {
+  "q": "Match the following - Mine: (A) Degana (B) Mando-ki-pal (C) Jhamar Kotra (D) Goth-Manglod; Mineral: (1) Tungsten (2) Florspar (3) Rock Phosphate (4) Gypsum. Correct code is -",
+  "options": [
+   "A-I, B-II, C-IV, D-III",
+   "A-I, B-II, C-III, D-IV",
+   "A-II, B-I, C-III, D-IV",
+   "A-IV, B-II, C-III, D-I"
+  ],
+  "expl": "Degana is known for tungsten, Mando-ki-pal for fluorspar, Jhamar Kotra for rock phosphate and Goth-Manglod for gypsum. Hence the correct code is A-I, B-II, C-III, D-IV."
+ },
+ "pyq-anu2022p1-003": {
+  "q": "What will come in place of question mark (?) in the following series? P3C, R5F, T8I, V12L,....?.....",
+  "options": [
+   "X17O",
+   "X17M",
+   "Y17O",
+   "Y17M"
+  ],
+  "expl": "The first letter increases by 2 in the order P, R, T, V, the number increases by 2, 3, 4, 5, and the last letter increases by 3 in the order C, F, I, L. Hence the next term is X17O."
+ },
+ "pyq-anu2022p1-005": {
+  "q": "Find the odd one out -",
+  "options": [
+   "G29M",
+   "T36P",
+   "D22R",
+   "V24B"
+  ],
+  "expl": "T(20)+P(16)=36, D(4)+R(18)=22 and V(22)+B(2)=24 — in all three, the sum of the letter positions equals the middle number. G(7)+M(13)=20, not 29; hence G29M is the odd one out."
+ },
+ "pyq-anu2022p1-006": {
+  "q": "Rajasthan's famous folk art \"Bewan\" is -",
+  "options": [
+   "A temple shaped figure made of wood with doors.",
+   "A sword shaped figure made of wood which is used in Ramleela drama.",
+   "Presenting the life of a folk deity through paintings on a khadi cloth.",
+   "A throne made of wood on which the idol of Thakurji is adorned and seated."
+  ],
+  "expl": "Bewan is a wooden throne on which the idol of Thakurji is seated. It belongs to the wood-craft folk tradition; painting on khadi cloth is Phad painting."
+ },
+ "pyq-anu2022p1-007": {
+  "q": "Where is Lok Kala Mandal located?",
+  "options": [
+   "Bikaner",
+   "Jodhpur",
+   "Udaipur",
+   "Jaipur"
+  ],
+  "expl": "Lok Kala Mandal is a cultural institution located in Udaipur, founded in 1952 by Devilal Samar. It researches the folk culture of Rajasthan, Gujarat and Madhya Pradesh."
+ },
+ "pyq-anu2022p1-008": {
+  "q": "Which scholar made a scientific division of Rajasthani painting style in his book",
+  "options": [
+   "Dr. Shridhar Andhare",
+   "Ananda Coomaraswamy",
+   "Dr. Fayaz Ali",
+   "Eric Dickinson"
+  ],
+  "expl": "Ananda Coomaraswamy presented a scientific classification of the Rajasthani painting style in his book. He is counted among the leading scholars of Indian art."
+ },
+ "pyq-anu2022p1-009": {
+  "q": "In 17th century's \"Sisodia-Rathore Alliance\", the ruler of Mewar was -",
+  "options": [
+   "Maharana Raj Singh - I",
+   "Maharana Amar Singh - II",
+   "Maharana Jagat Singh - I",
+   "Maharana Sangram Singh - II"
+  ],
+  "expl": "At the time of the 17th-century Sisodia–Rathore alliance, the ruler of Mewar was Maharana Raj Singh I. He had taken over the rule of Mewar in 1652."
+ },
+ "pyq-anu2022p1-010": {
+  "q": "Pancreatic juice contains which enzyme that breaks down emulsified fats?",
+  "options": [
+   "Pepsin",
+   "Trypsin",
+   "Amylase",
+   "Lipase"
+  ],
+  "expl": "The lipase enzyme of pancreatic juice breaks emulsified fats into fatty acids and glycerol. Pepsin and trypsin digest proteins, and amylase digests starch."
+ },
+ "pyq-anu2022p1-012": {
+  "q": "Pre-Cambrian rocks of Rajasthan are basically described by -",
+  "options": [
+   "A.M.Heron",
+   "La Touche",
+   "M.S.Khurana",
+   "C.A.Hacket"
+  ],
+  "expl": "The basic description of Rajasthan's Pre-Cambrian rocks was given by the geologist A. M. Heron. He was associated with the Geological Survey of India."
+ },
+ "pyq-anu2022p1-013": {
+  "q": "Involuntary actions like blood pressure and vomiting are controlled by which part of the hindbrain?",
+  "options": [
+   "Cerebrum",
+   "Pons",
+   "Medulla oblongata",
+   "Cerebellum"
+  ],
+  "expl": "Involuntary actions such as blood pressure, vomiting and salivation are controlled by the medulla oblongata. The cerebellum performs the work of balance and coordination."
+ },
+ "pyq-anu2022p1-014": {
+  "q": "Find the wrong number in the series - 2880, 480, 92, 24, 8, 4, 4",
+  "options": [
+   "4",
+   "8",
+   "92",
+   "480"
+  ],
+  "expl": "The series follows the pattern ÷6, ÷5, ÷4, ÷3, ÷2, ÷1 in order: 2880, 480, 96, 24, 8, 4, 4. The given 92 breaks this pattern; the correct value should be 96."
+ },
+ "pyq-anu2022p1-016": {
+  "q": "On 19 December, 2021 which scheme has been started by the department of Women and Child Development in Rajasthan?",
+  "options": [
+   "Jagrati Bal Vikas Yojana",
+   "Udaan ke Sath Shakti Yojana",
+   "Balika Vikas Yojana",
+   "I Am Shakti Udaan Yojana"
+  ],
+  "expl": "On 19 December 2021 the Women and Child Development Department launched the 'I Am Shakti Udaan Yojana', under which adolescent girls are given free sanitary napkins. ₹200 crore was allocated for it in the first phase."
+ },
+ "pyq-anu2022p1-017": {
+  "q": "Who is called the 'forgotten Hero of Marwar'?",
+  "options": [
+   "Rao Gangdev",
+   "Maharaja Ajit Singh",
+   "Rao Chandrasen",
+   "Sur Singh"
+  ],
+  "expl": "Rao Chandrasen is called the 'forgotten hero of Marwar'. He struggled against the Mughals for a long time, yet received comparatively little place in history."
+ },
+ "pyq-anu2022p1-018": {
+  "q": "Sarvottam Vilas, Gaj Vilas, and Jawahar Vilas is situated in which of the following forts?",
+  "options": [
+   "Jalore fort",
+   "Mehrangarh fort",
+   "Sonargarh fort",
+   "Bala Quila"
+  ],
+  "expl": "Sarvottam Vilas, Gaj Vilas and Jawahar Vilas are located in the Sonargarh fort of Jaisalmer. Sonargarh is the famous fort built of yellow stone."
+ },
+ "pyq-anu2022p1-019": {
+  "q": "Which is not correct?",
+  "options": [
+   "Mechanized agriculture is practised in Ganganagar district.",
+   "Humid south-eastern plain is suitable for soybean cultivation.",
+   "Mahi-Kanchan is a high-yielding variety of rice in Rajasthan.",
+   "Suratgarh agriculture farm is established with the help of Russia."
+  ],
+  "expl": "Mahi-Kanchan is not a rice variety but an improved variety of maize; Mahi-Dhawal and Megha are also maize varieties. The remaining three statements are correct, so the third statement is wrong."
+ },
+ "pyq-anu2022p1-020": {
+  "q": "Which of the following pairs (Book – Author) is not correctly matched?",
+  "options": [
+   "Suraj Prakash - Karnidan",
+   "Kirtar Bavni - Kavi Isardas",
+   "Desh Darpan - Shankardan Samaur",
+   "Ragunath Rupak - Mancharam Sevag"
+  ],
+  "expl": "The author of Kirtar Bavni is the poet Dursa Aadha, not Isardas; Isardas's famous work is 'Hariras'. Hence this pair is not correctly matched."
+ },
+ "pyq-anu2022p1-021": {
+  "q": "Which one of the following is not an antioxidant?",
+  "options": [
+   "Vitamin E",
+   "Lycopene",
+   "Aspartame",
+   "Selenium"
+  ],
+  "expl": "Aspartame is an artificial sweetener, not an antioxidant. Vitamin E, lycopene and selenium act as antioxidants."
+ },
+ "pyq-anu2022p1-027": {
+  "q": "A cube is coloured blue on all faces. It is cut into 64 small cubes of equal size. How many cubes have only one face coloured?",
+  "options": [
+   "24",
+   "8",
+   "16",
+   "4"
+  ],
+  "expl": "64 small cubes make 4 cubes along each edge; cubes with one face coloured lie in the middle of the faces: 6×(4−2)² = 24. Hence the answer is 24."
+ },
+ "pyq-anu2022p1-032": {
+  "q": "What will be the difference between the first digit of the highest number as well as of the lowest number after the positions of the first two digits in each number of the following series 738, 429, 156, 273, 894 are reversed?",
+  "options": [
+   "4",
+   "7",
+   "5",
+   "6"
+  ],
+  "expl": "Reversing the first two digits gives the numbers 378, 249, 516, 723, 984; the highest is 984 and the lowest is 249. The difference of the first digits is 9−2 = 7."
+ },
+ "pyq-anu2022p1-033": {
+  "q": "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z If the second half of the English alphabet is reversed then which letter will be 4th to the right of 20th letter from the right?",
+  "options": [
+   "E",
+   "K",
+   "F",
+   "U"
+  ],
+  "expl": "Reversing the second half gives the order A–M followed by Z Y X W V U T S R Q P O N. The 20th letter from the right is G, and the fourth letter to its right is K."
+ },
+ "pyq-anu2022p1-035": {
+  "q": "Which organism causes the Kala-azar disease ?",
+  "options": [
+   "Plasmodium",
+   "Amoeba",
+   "Leishmania",
+   "Planaria"
+  ],
+  "expl": "Kala-azar is caused by the protozoan parasite Leishmania, which spreads through the bite of the sandfly. Plasmodium is the cause of malaria."
+ },
+ "pyq-anu2022p1-041": {
+  "q": "How many times in a day are the hands of a clock straight?",
+  "options": [
+   "22 times",
+   "48 times",
+   "24 times",
+   "44 times"
+  ],
+  "expl": "The hands of a clock coincide 22 times and are opposite 22 times in 12 hours; in both positions they form a straight line. Hence in 24 hours they are straight 44 times in total."
+ },
+ "pyq-anu2022p1-042": {
+  "q": "When did Maharana Pratap establish his new capital at Chavand?",
+  "options": [
+   "1576 AD",
+   "1594 AD",
+   "1582 AD",
+   "1585 AD"
+  ],
+  "expl": "After the battle of Haldighati, Maharana Pratap made Chavand his new capital in 1585 AD. It was from Chavand that he carried on the campaign to recover Mewar."
+ },
+ "pyq-anu2022p1-045": {
+  "q": "The escape velocity of the earth is -",
+  "options": [
+   "11.9 km/sec",
+   "13.6 km/sec",
+   "19.2 km/sec",
+   "11.2 km/sec"
+  ],
+  "expl": "The escape velocity of the Earth is 11.2 km/second; an object thrown at this velocity becomes free of the Earth's gravity. Hence the correct option is 11.2 km/sec."
+ },
+ "pyq-anu2022p1-046": {
+  "q": "Red and yellow soil is found in which district of Rajasthan?",
+  "options": [
+   "Sawai Madhopur-Kota-Bhundi-Bhilwara",
+   "Sirohi-Ajmer-Tonk-Jaipur",
+   "Sawai Madhopur-Sirohi-Bhilwara-Ajmer",
+   "Ajmer-Sirohi-Dungarpur-Banswara"
+  ],
+  "expl": "Red and yellow soil is found in the Sirohi, Bhilwara, Sawai Madhopur and Ajmer districts. Medium black soil is found in the Kota–Bundi region."
+ },
+ "pyq-anu2022p2-001": {
+  "q": "Which type of research can be done for the solution of problem related to understanding of difficult concepts in the class?",
+  "options": [
+   "Case study",
+   "Action research",
+   "Interaction analysis",
+   "Fundamental research"
+  ],
+  "expl": "Action research is the most suitable for solving an immediate classroom problem. Fundamental research is for building theory, whereas the quick solution of a classroom problem comes from action research."
+ },
+ "pyq-anu2022p2-002": {
+  "q": "To increase the \"Critical thinking\" ability among students, which of the following teaching method is most effective?",
+  "options": [
+   "Project based teaching learning",
+   "Lecture method",
+   "Lecture cum demonstration method",
+   "Inductive-deductive method"
+  ],
+  "expl": "In project-based learning students themselves search, analyse and decide, which increases critical thinking. The lecture method is teacher-centred; in project work students themselves raise questions and reach conclusions."
+ },
+ "pyq-anu2022p2-003": {
+  "q": "You have realised that two students of your class always create a problem in classroom management. What efforts would be made by you?",
+  "options": [
+   "Ask them to stand at the back in the class and punish them",
+   "Observe them continuously by assigning them small projects",
+   "Give no attention on them",
+   "Ask them to go out of the class"
+  ],
+  "expl": "Giving small projects and observing continuously keeps the students busy and also reveals the cause of the problem. Punishment or neglect does not improve behaviour; small projects give energy a constructive direction."
+ },
+ "pyq-anu2022p2-004": {
+  "q": "What are the applications of \"Essay Questions\"?",
+  "options": [
+   "Check person's ability to make comparison",
+   "Apply principles of new situations",
+   "Communication of ideas",
+   "All of the above"
+  ],
+  "expl": "Essay questions test all three — comparison, application of principles, and expression of ideas. Compared with objective questions, essay questions test higher-level abilities."
+ },
+ "pyq-anu2022p2-005": {
+  "q": "Sneha correctly remembers that her father's birthday is before 16th June but after 11th June whereas, her younger brother correctly remembers that their father's birthday is after 13th June but before 18th June and her elder brother correctly remembers that their father's birthday is on an even date. On what date in June, is definitely their father's birthday?",
+  "options": [
+   "16th",
+   "12th",
+   "14th",
+   "Data inadequate"
+  ],
+  "expl": "According to Sneha the date is between 12 and 15, according to the younger brother between 14 and 17; the common dates are 14 and 15, of which only 14 is even. Hence the father's birthday is 14 June."
+ },
+ "pyq-anu2022p2-007": {
+  "q": "Which conclusion can be drawn from the given statements? Statements : (A) Teaching is an art. (B) Drawing is also an art. Conclusions : (I) All artists are teachers. (II) All artists know to draw pictures.",
+  "options": [
+   "Only conclusion (I) follows",
+   "Only conclusion (II) follows",
+   "Neither conclusion (I) nor (II) follows",
+   "Both conclusion (I) and (II) follows"
+  ],
+  "expl": "It does not follow from the two statements that all artists are teachers or that all artists can draw pictures. From 'teaching is an art' and 'drawing is an art' no conclusion about all artists follows."
+ },
+ "pyq-anu2022p2-008": {
+  "q": "Study the following data and answer the question. Share of books in a library (pie chart): Tamil 27%, Kannada 23%, English 20%, Telugu 16%, Hindi 14%. Books in bad condition (percentage of that language's books): Kannada 2, English 1, Hindi 6, Telugu 4, Tamil 8. If the number of Kannada books in bad condition is 92, then total number of English books in the library will be :",
+  "options": [
+   "1200",
+   "1600",
+   "4800",
+   "4000"
+  ],
+  "expl": "2% of the Kannada books = 92, so Kannada books are 4600, which is 23% of the total; total books are 20,000. English books are 20% of the total = 4000. That is, the bad-condition percentage applies to that language's books, not to total books — this is the key to the question."
+ },
+ "pyq-anu2022p2-009": {
+  "q": "If P×Q means P is the brother of Q, P÷Q means P is the son of Q and P+Q means P is the sister of Q, then P is the nephew of Q can be represented as -",
+  "options": [
+   "P×R÷Q",
+   "P+R×Q÷R",
+   "P÷R×P+R",
+   "P÷R+Q"
+  ],
+  "expl": "P ÷ R means P is the son of R and R + Q means R is the sister of Q; hence P is the nephew of Q. In the other options the relation becomes brother/sister or son, not nephew."
+ },
+ "pyq-anu2022p2-010": {
+  "q": "Find the wrong term of the following number series - 325, 259, 204, 160, 125, 105, 94",
+  "options": [
+   "259",
+   "204",
+   "160",
+   "125"
+  ],
+  "expl": "The differences should decrease in the order 66, 55, 44, 33, 22, 11, giving the series 325, 259, 204, 160, 127, 105, 94. The given 125 breaks this pattern, so it is the wrong term. The difference decreases by 11 each time — 66, 55, 44, 33, 22, 11 — check in this order."
+ },
+ "pyq-anu2022p2-011": {
+  "q": "If 'air' is called 'green', 'green' is called 'red', 'red' is called 'sea', 'sea' is called 'blue', 'blue' is called 'water' and 'water' is called 'pink', then what is the colour of grass?",
+  "options": [
+   "Green",
+   "Air",
+   "Red",
+   "Pink"
+  ],
+  "expl": "The colour of grass is green, and here green is called red. First identify the real colour (green), then see its name in the code language."
+ },
+ "pyq-anu2022p2-012": {
+  "q": "In the following question, certain pairs of words are given, out of which the words in all pairs except one, bear a certain relationship. Choose the odd pair.",
+  "options": [
+   "Crime : Punishment",
+   "Judgement : Advocate",
+   "Enterprise : Success",
+   "Exercise : Health"
+  ],
+  "expl": "In the other pairs the first is the cause/effect of the second, whereas judgement and advocate have no such relation. Judgement is given by the judge, not the advocate; the remaining pairs have a cause–effect relation."
+ },
+ "pyq-anu2022p2-013": {
+  "q": "What will be post order traversal of a binary Tree T, if preorder and inorder traversals of T are given by ABCDEF and BADCFE respectively?",
+  "options": [
+   "BDFECA",
+   "BCFDEA",
+   "BFDECA",
+   "BEFDCA"
+  ],
+  "expl": "The first letter of preorder, A, is the root; the left subtree is only B and the right subtree has the C-D-E-F structure, giving postorder BDFECA."
+ },
+ "pyq-anu2022p2-014": {
+  "q": "Which of the following e-mail protocol is used to move messages through the internet from source to destination?",
+  "options": [
+   "SMTP",
+   "IMAP",
+   "POP",
+   "UDP"
+  ],
+  "expl": "SMTP (Simple Mail Transfer Protocol) is used to send/transfer e-mail. IMAP and POP are protocols for receiving mail, not sending it."
+ },
+ "pyq-anu2022p2-016": {
+  "q": "Which of the following is not related to format of animation?",
+  "options": [
+   "Flic Format (FLI/FLC)",
+   "MPEG (.mpg)",
+   "Quick time (QT/Moov)",
+   "Amiga (SGI)"
+  ],
+  "expl": "FLI/FLC, MPEG and QuickTime are animation/video formats; Amiga (SGI) is not an animation format. SGI is Silicon Graphics' image format, not an animation format."
+ },
+ "pyq-anu2022p2-017": {
+  "q": "Which of the following is not a valid file extension of an audio file?",
+  "options": [
+   ".wav",
+   ".mp3",
+   ".mid",
+   ".rar"
+  ],
+  "expl": ".rar is the extension of a compressed file, not an audio file. .wav, .mp3 and .mid are all three audio formats; .rar is an archive format."
+ },
+ "pyq-anu2022p2-018": {
+  "q": "Consider the following statements regarding key - (I) A super key is an attribute or combination of attributes that uniquely identifies records in a RDBMS table. (II) A candidate key is a subset of a super key. (III) All super keys are candidate keys but vice versa is not true.",
+  "options": [
+   "Only (I) is true",
+   "Only (II) is true",
+   "(I) and (III) are true",
+   "(I) and (II) are true"
+  ],
+  "expl": "According to the official key only statement I is taken as correct; a candidate key is a minimal super key — every candidate key is a super key, but not every super key is a candidate key; therefore statement III is wrong."
+ },
+ "pyq-anu2022p2-019": {
+  "q": "Which is not a type of NoSQL?",
+  "options": [
+   "CouchDB",
+   "MongoDB",
+   "HBase",
+   "QBase"
+  ],
+  "expl": "CouchDB, MongoDB and HBase are NoSQL databases; QBase is not a NoSQL database. CouchDB is document-based, MongoDB is document-based and HBase is column-based NoSQL."
+ },
+ "pyq-anu2022p2-020": {
+  "q": "Identify the most accurate statement about the application of XML -",
+  "options": [
+   "XML must be used to produce XML and HTML output.",
+   "XML cannot specify or contain presentation information.",
+   "XML is used to describe hierarchically organized information.",
+   "XML performs the conversion of information between different e-business applications."
+  ],
+  "expl": "The main use of XML is to describe hierarchically organised information. In XML, data is described in hierarchical form through user-defined tags."
+ },
+ "pyq-anu2022p2-021": {
+  "q": "To maintain materialized view in RDBMS, we use -",
+  "options": [
+   "Trigger",
+   "Pointer",
+   "Clone object",
+   "None"
+  ],
+  "expl": "A trigger is used to keep a materialized view updated when the base table changes. When the base table changes, the trigger automatically keeps the materialized view fresh."
+ },
+ "pyq-anu2022p2-023": {
+  "q": "Which of the following statement contains an error?",
+  "options": [
+   "Select * from emp where empid = 10003;",
+   "Select empid from emp where empid = 1006;",
+   "Select empid from emp;",
+   "Select empid where empid = 10009 and last name = 'GELLER';"
+  ],
+  "expl": "The fourth statement has no FROM clause and the space in 'last name' is also erroneous. In the remaining three statements the FROM clause is correct; in the fourth, FROM itself is absent."
+ },
+ "pyq-anu2022p2-025": {
+  "q": "A black hole in a DFD is -",
+  "options": [
+   "A data store with no in bound flows",
+   "A data store with only in bound flows",
+   "A data store with more than one in bound flow",
+   "None of these"
+  ],
+  "expl": "A process that has only inbound flow and no outbound flow is called a black hole. In a black hole data comes in but nothing comes out."
+ },
+ "pyq-anu2022p2-026": {
+  "q": "Which one of the following is not a software process model?",
+  "options": [
+   "Linear sequential model",
+   "Prototype model",
+   "The spiral model",
+   "COCOMO model"
+  ],
+  "expl": "COCOMO is a cost estimation model, not a software process model. Linear sequential, Prototype and Spiral are process models; COCOMO is a cost-estimation model."
+ },
+ "pyq-anu2022p2-028": {
+  "q": "In Excel 2016, if you want to insert 3 columns between Column G and H you would -",
+  "options": [
+   "Select column G and right click and select insert for 3 times",
+   "Select column H and right click and select insert for three times",
+   "Select column E, F and G and right click and select insert for three times",
+   "Select column D, E and F and right click and select insert for three times"
+  ],
+  "expl": "New columns are added to the left of the selected column, so column H must be selected and insert done three times. Insert always adds a new column to the left of the selected column."
+ },
+ "pyq-anu2022p2-029": {
+  "q": "An IP packet has arrived with the first 8 bits as 01000010. Which of the following is correct?",
+  "options": [
+   "The number of hops this packet can travel is 2",
+   "The total no. of bytes in header is 16 bytes",
+   "The upper layer protocol is ICMP",
+   "The receiver rejects the packet"
+  ],
+  "expl": "The first 4 bits are version=4 and the next 4 bits HLEN=2; the header would be 8 bytes, less than the minimum 20 bytes, so the packet will be rejected. HLEN=2 means a header of 2×4=8 bytes, below the 20-byte minimum — the packet is treated as corrupt."
+ },
+ "pyq-anu2022p2-030": {
+  "q": "Which of the following is a combinational logic circuit that has 2^n input lines and a single output line?",
+  "options": [
+   "Multiplexer",
+   "Demultiplexer",
+   "Encoder",
+   "Decoder"
+  ],
+  "expl": "A multiplexer selects one of many inputs and gives a single output. With n select lines, one of 2^n inputs is chosen; a demultiplexer does the reverse."
+ },
+ "pyq-anu2022p2-031": {
+  "q": "The commonly used protocol for webpage transfer is -",
+  "options": [
+   "HTML",
+   "HTTP",
+   "WML",
+   "WTTP"
+  ],
+  "expl": "The HTTP protocol is used for transferring web pages. HTML is a markup language, not a protocol; the transfer is done by HTTP."
+ },
+ "pyq-anu2022p2-032": {
+  "q": "The correct statement regarding WiFi and Wi-Max technology is/are - (I) WiFi uses radio waves to create wireless connection, WiMax uses spectrum to deliver connection. (II) WiFi is defined under IEEE 802.11x standards, while WiMax is defined under IEEE 803.16y standards (III) WiMax covers comparatively larger area than WiFi.",
+  "options": [
+   "Only (II)",
+   "Only (I) and (II)",
+   "Only (I) and (III)",
+   "(I), (II) and (III)"
+  ],
+  "expl": "The WiMax standard is IEEE 802.16, not 803.16y; hence only I and III are correct. The WiMax area is much larger than WiFi's."
+ },
+ "pyq-anu2022p2-033": {
+  "q": "Which of the following are correct statements with respect to XML? (i) It is used to display data only. (ii) XML can be used as a database. (iii) XPATH is used to store the IP address of the server. (iv) XLL defination is used along with XML to specify the links with other documents.",
+  "options": [
+   "Only (i) and (ii)",
+   "Only (i), (ii) and (iii)",
+   "Only (ii), (iii) and (iv)",
+   "Only (ii) and (iv)"
+  ],
+  "expl": "XML can help in data storage and XLL is for links; hence ii and iv are correct. XML is not only for display, and XPath navigates an XML document, it does not store an IP address."
+ },
+ "pyq-anu2022p2-034": {
+  "q": "Consider the given binary search tree: root 50; left child 30 with children 15 (having children 10 and 25) and 43 (having children 36 and 48); right child 63 with children 59 and 77 (having children 73 and 81). If the root node will be deleted, the new root can be -",
+  "options": [
+   "43 or 48",
+   "63 or 81",
+   "48 or 59",
+   "30 or 63"
+  ],
+  "expl": "On deleting the root, the inorder predecessor 48 or the successor 59 can become the new root. On deleting a node with two children, the inorder predecessor (48) or successor (59) takes its place."
+ },
+ "pyq-anu2022p2-035": {
+  "q": "What would be the prefix notation for the given equation? (a+(b/c) *(d^e)-f)",
+  "options": [
+   "+-a*/^bcdef",
+   "-+a*b/c^def",
+   "-+a*/bc^def",
+   "-+fa*/bc^de"
+  ],
+  "expl": "First b/c and d^e, then multiplication, then addition to a and subtraction of f give the prefix -+a*/bc^def. By precedence, b/c and d^e come first, then multiplication, then addition–subtraction."
+ },
+ "pyq-anu2022p2-036": {
+  "q": "Consider the following stack - # define SIZE 11 Struct STACK { int arr [SIZE]; int top = -1; } What would be the maximum value of top that does not cause the overflow of the stack?",
+  "options": [
+   "8",
+   "9",
+   "11",
+   "10"
+  ],
+  "expl": "In a stack of 11 elements the indices run from 0 to 10, so the maximum value of top is 10. In SIZE 11 the valid indices are 0–10; at top=10 the stack becomes full."
+ },
+ "pyq-anu2022p2-038": {
+  "q": "In MS-PowerPoint we can run slide show from beginning using ............ key and from current slide using .......... key.",
+  "options": [
+   "F5, F7",
+   "F6, F8",
+   "F7, Shift + F7",
+   "F5, Shift + F5"
+  ],
+  "expl": "F5 runs the show from the beginning and Shift+F5 from the current slide."
+ },
+ "pyq-anu2022p2-039": {
+  "q": "Which of the following view is most suitable to rearrange slide in MS-PowerPoint?",
+  "options": [
+   "Slide Sorter",
+   "Notes Page",
+   "Normal",
+   "Slide Show"
+  ],
+  "expl": "In Slide Sorter view slides can be dragged to change their order. In Slide Sorter all slides appear as thumbnails, so reordering is easy."
+ },
+ "pyq-anu2022p2-040": {
+  "q": "In context of memory card, SD and MMC stands for -",
+  "options": [
+   "Secure Digital, Multimedia Card",
+   "Secure Data, Memory Management Card",
+   "Safe Data, Mega Memory Card",
+   "Safe Digits, Multimedia Card"
+  ],
+  "expl": "SD stands for Secure Digital and MMC for Multimedia Card. SD = Secure Digital and MMC = MultiMedia Card — both are memory cards."
+ },
+ "pyq-anu2022p2-041": {
+  "q": "In MS-Word 'Gutter' is related to -",
+  "options": [
+   "Orientation",
+   "Page size",
+   "Margins",
+   "Equation"
+  ],
+  "expl": "Gutter is the extra margin left at the edge of the page for binding. Gutter gives extra space on the binding side so that text is not pressed into the stitching."
+ },
+ "pyq-anu2022p2-042": {
+  "q": "In context of MS-Word, fill in the blank - \"Create a ................ to assign a name to a specific point in a document\".",
+  "options": [
+   "ClipArt",
+   "Cross-reference",
+   "Hyperlink",
+   "Bookmark"
+  ],
+  "expl": "A Bookmark names a place in the document and lets you reach it quickly. A Hyperlink takes you to another place, whereas a Bookmark names the place."
+ },
+ "pyq-anu2022p2-044": {
+  "q": "Which of the following is not a system software?",
+  "options": [
+   "Programming language translators",
+   "Utility programs",
+   "Database software",
+   "Operating system"
+  ],
+  "expl": "Database software is application software; the rest are system software. Database software (such as MS Access) is application software; translators, utilities and the OS are system software."
+ },
+ "pyq-anu2022p2-046": {
+  "q": "Which of the following is not a first generation computer?",
+  "options": [
+   "ENIAC",
+   "PDP-11",
+   "UNIVAC-I",
+   "IBM-701"
+  ],
+  "expl": "PDP-11 is not a first-generation computer; the rest are first-generation machines. ENIAC, UNIVAC-I and IBM-701 are first-generation machines with vacuum tubes; PDP-11 is a later minicomputer."
+ },
+ "pyq-anu2022p2-047": {
+  "q": "Which of the following is used by banking industry to handle large volume of cheques?",
+  "options": [
+   "Digitizer",
+   "MICR",
+   "Barcode reader",
+   "Captcha"
+  ],
+  "expl": "MICR technology is used to read the magnetic ink printed on cheques. MICR reads the code line printed in magnetic ink on the cheque."
+ },
+ "pyq-anu2022p2-048": {
+  "q": "If three threads are trying to share a single object at the same time which condition will arise in the scenario?",
+  "options": [
+   "Time-lapse",
+   "Critical situation",
+   "Race condition",
+   "Recursion"
+  ],
+  "expl": "A result changing with the time order of access to a shared resource is called a race condition. Simultaneous access to a shared object makes the result depend on the time order — that is a race condition."
+ },
+ "pyq-anu2022p2-050": {
+  "q": "In decision table left-lower quadrant is called -",
+  "options": [
+   "Condition entry",
+   "Condition stub",
+   "Action entry",
+   "Action stub"
+  ],
+  "expl": "The lower-left part of a decision table contains the action stub (the list of actions). Top-left is the condition stub, top-right the condition entry and bottom-right the action entry."
+ },
+ "pyq-anu2022p2-051": {
+  "q": "In context of information gathering, ranking scale questions ask the respondants to -",
+  "options": [
+   "Choose one among given answer choices",
+   "Rank list of items in order of importance",
+   "Mark a level of satisfaction on a given scale",
+   "Say Yes or No"
+  ],
+  "expl": "In a ranking scale the respondent places items in order of importance. Measuring satisfaction is a rating scale; giving an order is a ranking scale."
+ },
+ "pyq-anu2022p2-052": {
+  "q": "A relation in which every non-key attribute is fully functionally dependent on the primary key and which has no transitive dependencies is in -",
+  "options": [
+   "5NF",
+   "3NF",
+   "4NF",
+   "BCNF"
+  ],
+  "expl": "Absence of transitive dependency is the condition for 3NF. The full dependency of 2NF together with absence of transitive dependency makes 3NF."
+ },
+ "pyq-anu2022p2-053": {
+  "q": "Which one is measure of software complexity?",
+  "options": [
+   "Number of lines of code (LOC)",
+   "Number of man years",
+   "Number of function points (FP)",
+   "All of the above"
+  ],
+  "expl": "LOC, man-years and function points are all measures of software size/complexity."
+ },
+ "pyq-anu2022p2-054": {
+  "q": "The test levels are performed in which of the following order?",
+  "options": [
+   "Unit, Integration, System, Acceptance",
+   "It is based on nature of the project",
+   "Unit, Integration, Acceptance, System",
+   "Unit, System, Integration, Acceptance"
+  ],
+  "expl": "The order of testing is Unit → Integration → System → Acceptance. Testing grows from small scope to large scope — from unit to acceptance."
+ },
+ "pyq-anu2022p2-055": {
+  "q": "Which testing focuses on heavily testing of one particular module?",
+  "options": [
+   "Gorilla testing",
+   "Fuzz testing",
+   "Inter system testing",
+   "Breadth testing"
+  ],
+  "expl": "Heavy testing of a single module is called Gorilla testing. In fuzz testing random inputs are given; heavy testing of one module is Gorilla testing."
+ },
+ "pyq-anu2022p2-056": {
+  "q": "The first step to the system study project is to -",
+  "options": [
+   "Define system performance criteria",
+   "Describe information needs",
+   "Staff for the study project",
+   "Announce the study project"
+  ],
+  "expl": "The first step of a system study is to describe the information needs. Understanding what information the system will give is the first step of the study; this is the answer accepted in the final key."
+ },
+ "pyq-anu2022p2-057": {
+  "q": "Which of the following memory is used to minimize memory-processor speed mismatch?",
+  "options": [
+   "UVEPROM",
+   "Flash memory",
+   "DVD",
+   "Cache memory"
+  ],
+  "expl": "Cache memory reduces the speed mismatch between the processor and main memory. Cache sits between the CPU and main memory and bridges the speed gap."
+ },
+ "pyq-anu2022p2-058": {
+  "q": "Which of the following methods will create string in Java? I : String S = \"Hello Java\"; II : String S2 = New string (\"Hello Java\");",
+  "options": [
+   "Only I",
+   "Only II",
+   "Both I and II",
+   "Neither I nor II"
+  ],
+  "expl": "In Java, 'New' and 'string' (small s) are invalid; only statement I is correct. In Java the keyword is 'new' (small) and the class is 'String' (capital S); statement II as printed is invalid."
+ },
+ "pyq-anu2022p2-059": {
+  "q": "Which of the following are line printer and page printer respectively?",
+  "options": [
+   "Laser Printer, Dot - Matrix Printer",
+   "Drum Printer, Band Printer",
+   "Drum Printer, Laser Printer",
+   "Laser Printer, Chain Printer"
+  ],
+  "expl": "A drum printer prints one line and a laser printer one page at a time."
+ },
+ "pyq-anu2022p2-060": {
+  "q": "If SQL command DELETE FROM EMPLOYEE; is executed on relation EMPLOYEE having 'n' tuple in it, .............. will be deleted from relation EMPLOYEE.",
+  "options": [
+   "Zero tuples",
+   "Only first tuple",
+   "All 'n' tuples",
+   "Only last tuple"
+  ],
+  "expl": "DELETE without WHERE removes all rows of the table. Without WHERE, DELETE removes all rows, but the table structure remains."
+ },
+ "pyq-anu2022p2-061": {
+  "q": "Which of the following is valid pair of schema change statements in SQL?",
+  "options": [
+   "DELETE, ALTER",
+   "DROP, UPDATE",
+   "DROP, ALTER",
+   "DELETE, UPDATE"
+  ],
+  "expl": "DROP and ALTER are both DDL commands that change the schema. DELETE and UPDATE change data, not the schema; DROP and ALTER are DDL."
+ },
+ "pyq-anu2022p2-062": {
+  "q": "Choose true statement : I - Binary search is faster than linear search. II - Binary search may not be applied on all the input lists on which linear search can be applied.",
+  "options": [
+   "Only I",
+   "Only II",
+   "Both I and II",
+   "Neither I nor II"
+  ],
+  "expl": "Binary search is faster but applies only to a sorted list. Binary search is O(log n) but demands a sorted list, so it does not apply to every list."
+ },
+ "pyq-anu2022p2-063": {
+  "q": "LB and UB are lower bound and upper bound of a linear array LA. Consider following algorithm - 1. Repeat for K = LB to UB apply PROCESS to LA [K] 2. Exit The algorithm ............... the array LA.",
+  "options": [
+   "sorts",
+   "searches",
+   "traverses",
+   "merges"
+  ],
+  "expl": "Viewing each element of an array one by one is called traversal. Applying PROCESS to each element once is traversal, not searching or sorting."
+ },
+ "pyq-anu2022p2-064": {
+  "q": "In context with Relational Algebra, which of the following are Unary operators? 1. Select 2. Project 3. Union 4. Product",
+  "options": [
+   "1 and 3 only",
+   "2 and 4 only",
+   "1 and 2 only",
+   "All are binary"
+  ],
+  "expl": "Select and Project apply to a single relation, so they are unary. Union and Product apply to two relations, so they are binary; Select and Project are unary."
+ },
+ "pyq-anu2022p2-065": {
+  "q": "Which of the following database object does not physically exist?",
+  "options": [
+   "Base table",
+   "Index",
+   "View",
+   "None of the above"
+  ],
+  "expl": "A view is a virtual table that is not physically stored. A view is a virtual table defined by a query; its data is not stored separately."
+ },
+ "pyq-anu2022p2-066": {
+  "q": "Which of the following is not a super key in a relational schema with attributes V, W, X, Y, Z and primary key VY?",
+  "options": [
+   "VXYZ",
+   "VWXZ",
+   "VWXY",
+   "VWXYZ"
+  ],
+  "expl": "A super key must contain both attributes V and Y of the primary key; VWXZ does not have Y. Both attributes of the primary key VY are compulsory in a super key; Y is absent in VWXZ."
+ },
+ "pyq-anu2022p2-067": {
+  "q": "Match the following - List-I: (a) DDL (b) DML (c) TCL (d) Binary operation; List-II: (i) LOCK TABLE (ii) COMMIT (iii) Natural Difference (iv) REVOKE",
+  "options": [
+   "a-(ii), b-(i), c-(iii), d-(iv)",
+   "a-(i), b-(ii), c-(iv), d-(iii)",
+   "a-(iii), b-(ii), c-(i), d-(iv)",
+   "a-(iv), b-(i), c-(ii), d-(iii)"
+  ],
+  "expl": "REVOKE belongs to the DDL group, LOCK TABLE to DML, COMMIT to TCL and difference is a binary operation."
+ },
+ "pyq-anu2022p2-069": {
+  "q": "Which of the operations constitute a basic set of operations for manipulating relational data?",
+  "options": [
+   "Predicate calculus",
+   "Relational calculus",
+   "Relational algebra",
+   "None of these"
+  ],
+  "expl": "Relational algebra gives the basic operations for manipulating relational data. Relational algebra gives procedural operations — select, project, union, difference, product."
+ },
+ "pyq-anu2022p2-070": {
+  "q": "Network layer firewall works as a -",
+  "options": [
+   "Frame filter",
+   "Packet filter",
+   "Both (A) and (B)",
+   "None of these"
+  ],
+  "expl": "A firewall working at the network layer is called a packet filter. A packet filter stops/allows packets by looking at IP address, port and protocol; a frame filter belongs to the data-link level."
+ },
+ "pyq-anu2022p2-071": {
+  "q": "................. is malicious software that alters the regular functionality of an OS, takes full control on the targeted system and acts as the system administrator on the victim's system.",
+  "options": [
+   "Spyware",
+   "Virus",
+   "Rootkit",
+   "Trojan horse"
+  ],
+  "expl": "A rootkit alters the OS, takes full control and hides itself. A rootkit alters the OS, takes administrator-level control and hides itself."
+ },
+ "pyq-anu2022p2-072": {
+  "q": "Hacktivism is -",
+  "options": [
+   "a process of break into systems and dig out its information and make it public.",
+   "gaining access to systems with an intention to fix the identified weaknesses.",
+   "a test technique for an existing internet infrastructure and to find its loopholes.",
+   "the act of hacking a computer system, for politically or socially motivated purpose."
+  ],
+  "expl": "Hacking done for a political/social purpose is called hacktivism. Hacktivism = hacking + activism, that is, hacking with a political/social purpose."
+ },
+ "pyq-anu2022p2-073": {
+  "q": "Identify the oldest phone hacking technique used by hackers to make free calls?",
+  "options": [
+   "Spamming",
+   "Phreaking",
+   "Cracking",
+   "Phishing"
+  ],
+  "expl": "Hacking the telephone system for free calls is called phreaking. Phreaking is a technique from before computer hacking, in which telephone switching tones were misused."
+ },
+ "pyq-anu2022p2-074": {
+  "q": "A RAM chip has a capacity of 1024 words of 8 bits each (1k×8). The no. of 2×4 decoders with enable line needed to construct a 16k×16 RAM from 1k×8 RAM is -",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "expl": "32 chips are needed for 16k×16; the decoder tree for chip selection needs 5 decoders in total. 16 rows of 1k×8 chips are needed for 16k×16; 4-to-16 selection is made with 1+4=5 decoders."
+ },
+ "pyq-anu2022p2-075": {
+  "q": "A tiny bootstrap loader program is situated in -",
+  "options": [
+   "Hard disk",
+   "ROM",
+   "BIOS",
+   "None of these"
+  ],
+  "expl": "The bootstrap loader is situated in ROM so that it can run as soon as the computer is switched on. To run even before reading the disk, the bootstrap loader stays in ROM."
+ },
+ "pyq-anu2022p2-076": {
+  "q": "Which one of the following is usually used in the process of Wi-fi hacking?",
+  "options": [
+   "Aircrack - ng",
+   "Wireshark",
+   "Norton",
+   "All of the above"
+  ],
+  "expl": "Aircrack-ng is the well-known tool for Wi-Fi network security testing/hacking. Wireshark only captures traffic and Norton is an antivirus; the key-breaking tool is Aircrack-ng."
+ },
+ "pyq-anu2022p2-077": {
+  "q": "In the ................ encoding scheme, each 24 bits become four 6 bit chunks, and eventually are sent as 32 bits.",
+  "options": [
+   "8 bit",
+   "binary",
+   "base 64",
+   "quoted - printable"
+  ],
+  "expl": "In Base-64, 3 bytes (24 bits) change into 4 characters (32 bits). In Base-64 each 6-bit group is sent as one printable character (8 bits)."
+ },
+ "pyq-anu2022p2-079": {
+  "q": "Check sum is used for -",
+  "options": [
+   "error correction",
+   "error detection",
+   "Both (A) and (B)",
+   "None of these"
+  ],
+  "expl": "A checksum detects an error, it does not correct it. Correction needs an additional code."
+ },
+ "pyq-anu2022p2-080": {
+  "q": "What will be the output list after completing first pass of bubble sort on input array 32, 51, 27, 85, 66, 23, 13, 57?",
+  "options": [
+   "32, 27, 51, 66, 23, 13, 57, 85",
+   "32, 51, 27, 66, 23, 13, 57, 85",
+   "27, 33, 51, 23, 13, 57, 66, 85",
+   "23, 13, 27, 33, 51, 57, 66, 85"
+  ],
+  "expl": "In the first pass the largest element 85 reaches the end, and adjacent swaps give the order 32, 27, 51, 66, 23, 13, 57, 85. In one pass the largest element 85 reaches the end and the 51↔27 swap takes place."
+ },
+ "pyq-anu2022p2-081": {
+  "q": "In context of MS-Excel, find the odd one out -",
+  "options": [
+   "Portrait",
+   "Scenario Manager",
+   "Goal seek",
+   "Data table"
+  ],
+  "expl": "Scenario Manager, Goal Seek and Data Table are What-If analysis tools; Portrait is page orientation."
+ },
+ "pyq-anu2022p2-082": {
+  "q": "A special software to create a job queue is called -",
+  "options": [
+   "Linkage editor",
+   "Interpreter",
+   "Drive",
+   "Spooler"
+  ],
+  "expl": "A spooler creates and manages a job queue. A spooler queues jobs such as printing so that the device settles them one by one."
+ },
+ "pyq-anu2022p2-083": {
+  "q": "What are the forms of password cracking techniques?",
+  "options": [
+   "Attack syllable",
+   "Attack brute forcing",
+   "Attack hybrid",
+   "All of the above"
+  ],
+  "expl": "Syllable, brute-force and hybrid — all three are types of password cracking."
+ },
+ "pyq-anu2022p2-084": {
+  "q": "Choose the incorrect statement -",
+  "options": [
+   "If a method is declared as final, that method cannot be overridden in sub class.",
+   "Finalize() is a method of java, which is called by garbage collector thread before removing an object from the memory.",
+   "If a class is declared final, it cannot be inherited. If you do so it will give you compile-time error.",
+   "If we declare any variable as final, the value of the variable can be modified in final method."
+  ],
+  "expl": "The value of a final variable cannot be changed; hence the fourth statement is wrong. A final variable cannot be reassigned anywhere; the remaining three statements are true in Java."
+ },
+ "pyq-anu2022p2-085": {
+  "q": "How many states can be processed in operating system?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "expl": "In the standard model there are 5 states — New, Ready, Running, Waiting and Terminated."
+ },
+ "pyq-anu2022p2-088": {
+  "q": "Which of the following statements is/are true regarding JAVA? A. Constants that cannot be changed are declared using the 'Static' keyword. B. A class can only inherit one class but can implement multiple interfaces.",
+  "options": [
+   "A is true",
+   "B is true",
+   "Both (A) and (B) are true",
+   "Neither (A) nor (B) is true"
+  ],
+  "expl": "In Java a class can extend only one class but can implement many interfaces; a constant needs static final. A constant is made with 'final', not 'static'; extending one class and implementing many interfaces is possible in Java."
+ },
+ "pyq-anu2022p2-089": {
+  "q": "In Artificial intelligence (AI) which agent deals with happy and unhappy state?",
+  "options": [
+   "Simple reflex agent",
+   "Model based agent",
+   "Learning agent",
+   "Utility based agent"
+  ],
+  "expl": "A utility-based agent decides on the basis of the desirability (utility) of each state. The utility function tells how desirable ('happy') a state is."
+ },
+ "pyq-anu2022p2-090": {
+  "q": "In SQL ............ is an aggregate function.",
+  "options": [
+   "SELECT",
+   "CREATE",
+   "AVG",
+   "MODIFY"
+  ],
+  "expl": "AVG is an aggregate function that finds the average. AVG finds the average over a group of rows; SELECT and CREATE are statements, not aggregate functions."
+ },
+ "pyq-anu2022p2-092": {
+  "q": "Assume that p and q are non-zero positive integers, what does the following program segment perform? while (p != 0) { if (p > q) p = p - q; else q = q - p; } printf(\"%d\", p);",
+  "options": [
+   "Subtract small number from large number",
+   "Compute GCD of the given numbers",
+   "Compute LCM of the given numbers",
+   "The loop will run infinitely"
+  ],
+  "expl": "When p = q, q becomes 0 and then p never becomes 0; the loop runs infinitely. As soon as p = q, q = 0, then p = p − 0 never changes p and the loop runs infinitely."
+ },
+ "pyq-anu2022p2-093": {
+  "q": "Command to open Snipping tool menu to take a screenshot of only a section of your screen -",
+  "options": [
+   "Window key + Ctrl + S",
+   "Window key + Shift + S",
+   "Window key + Alt + X",
+   "Ctrl + Shift + K"
+  ],
+  "expl": "Win+Shift+S takes a snip of a part of the screen. Win+Shift+S opens the snipping overlay from which a part of the screen can be selected."
+ },
+ "pyq-anu2022p2-094": {
+  "q": "Find x = ? If (356)₈ = (x)₁₆",
+  "options": [
+   "EE",
+   "EA",
+   "7E",
+   "A8"
+  ],
+  "expl": "First convert the octal number to decimal: (356)₈ = 3×64 + 5×8 + 6 = 192 + 40 + 6 = 238. Now converting 238 to hexadecimal, 238 = 14×16 + 14, and the digit for 14 is E, so the answer is (EE)₁₆."
+ },
+ "pyq-anu2022p2-095": {
+  "q": "Which statement is/are true about Exception handling? i. There can be try block without catch block but vice versa is not possible. ii. There is no limit on the number of catch block corresponding to a try block. iii. The object must be created of a specific class of which the error has occurred otherwise runtime error will occur. iv. To execute a code with each and every run of program, the code is written in finally block.",
+  "options": [
+   "i, ii and iv",
+   "Only ii",
+   "Only iii",
+   "ii and iv Only"
+  ],
+  "expl": "try-finally is possible, many catch blocks can exist and finally always runs. try can remain with only finally, the number of catch blocks is unlimited and finally always runs."
+ },
+ "pyq-anu2022p2-096": {
+  "q": "Which phase is not included in Virus Life Cycle?",
+  "options": [
+   "Dormant",
+   "Execution",
+   "Start",
+   "Triggering"
+  ],
+  "expl": "The virus life cycle has Dormant, Propagation, Triggering and Execution phases; Start is not a phase."
+ },
+ "pyq-anu2022p2-098": {
+  "q": "In C, what are the various types of real data type (floating point data type)?",
+  "options": [
+   "float, long double",
+   "long double, short int",
+   "float, double, long double",
+   "short int, double long int, float"
+  ],
+  "expl": "In C, float, double and long double are real number types. short int is an integer type; the real types are float, double and long double."
+ },
+ "pyq-anu2022p2-099": {
+  "q": "What is the result after execution of the following code if 'a' is 10, 'b' is 5 and 'c' is 10? if ((a > b) && (a <= c)) a = a + 1; else c = c + 1;",
+  "options": [
+   "a = 10, c = 10",
+   "a = 11, c = 10",
+   "a = 10, c = 11",
+   "a = 11, c = 11"
+  ],
+  "expl": "a>b and a<=c are both true, so a=11 and c will remain 10. 10 > 5 and 10 ≤ 10 are both true, therefore a = 11 and c = 10 will remain."
+ },
+ "pyq-anu2022p2-100": {
+  "q": "Which of the following declarations is incorrect in python language?",
+  "options": [
+   "xyzp = 5,000,000",
+   "xyzp = 5000 6000 7000 8000",
+   "x, y, z, p = 5000, 6000, 7000, 8000",
+   "x_y_z_p = 5,000,000"
+  ],
+  "expl": "Giving many values without commas is invalid in Python. Forms with commas make a tuple and multiple assignment is valid; values separated only by spaces are a syntax error."
+ },
+ "pyq-anu2022p1-047": {
+  "q": "Which of these statements is/are not true in relation to \"Gentlemen agreement\"? (1) This agreement was done in 1942 A.D. (2) It is related to the princely state of Jhalawar. (3) According to this agreement the princely government will not help the British in future. Choose the correct code -",
+  "options": [
+   "(1) and (2)",
+   "Only (2)",
+   "Only (3)",
+   "None of these"
+  ],
+  "expl": "The Gentlemen's Agreement of 1942 was between Hiralal Shastri of the Jaipur Prajamandal and Jaipur's Prime Minister Mirza Ismail, not related to Jhalawar. Therefore only statement (2) is false; (1) and (3) are correct."
+ },
+ "pyq-anu2022p1-049": {
+  "q": "Haveli painting belongs to which century?",
+  "options": [
+   "17th century",
+   "20th century",
+   "18th century",
+   "19th century"
+  ],
+  "expl": "Haveli painting is regarded as a product of the 19th century, when murals were made on the havelis of regions such as Shekhawati. The 17th–18th centuries are linked with the flourishing of other Rajasthani styles, so those options are wrong."
+ },
+ "pyq-anu2022p1-050": {
+  "q": "In which part of the body do women wear \"Damana\" ornament?",
+  "options": [
+   "Finger",
+   "Nose",
+   "Ears",
+   "Feet"
+  ],
+  "expl": "Damana (Damni) is an ornament worn on the finger. Nath/bulak is for the nose, jhumka for the ear and payal for the feet, so the remaining options are wrong."
+ },
+ "pyq-anu2022p1-051": {
+  "q": "On the second day of marriage, reception and feast is organised for the newly weds by the groom's side. What is it called?",
+  "options": [
+   "Ku",
+   "Badhar",
+   "Aulandi",
+   "Aano"
+  ],
+  "expl": "The reception and feast organised by the groom's side for the newlyweds on the second day of marriage is called Badhar. Aulandi etc. are names of other wedding rituals, so they do not fit this definition."
+ },
+ "pyq-anu2022p1-052": {
+  "q": "Match the following - Institution: (A) Rajasthan Seva Sangh (B) Desh Hitaishini Sabha (C) Veer Bharat Sabha (D) Sarv Hitaishini Sabha; Founder: (1) Vijay Singh Pathik, Ram Narayan Choudhary, Hari Bhai Kinker (2) Kesari Singh Barhath (3) Swami Gopaldas (4) Maharana Sajjan Singh. Choose the correct code -",
+  "options": [
+   "A-1, B-4, C-2, D-3",
+   "A-4, B-2, C-3, D-1",
+   "A-3, B-1, C-2, D-4",
+   "A-1, B-2, C-3, D-4"
+  ],
+  "expl": "Rajasthan Seva Sangh–Pathik etc. (1), Desh Hitaishini Sabha–Maharana Sajjan Singh (4), Veer Bharat Sabha–Kesari Singh Barhath (2), Sarv Hitaishini Sabha–Swami Gopaldas (3). Hence A-1, B-4, C-2, D-3 is correct."
+ },
+ "pyq-anu2022p1-053": {
+  "q": "Which one of the following pairs (Archaeological Site - Related District) is not correctly matched?",
+  "options": [
+   "Sunari - Jhunjhunu",
+   "Gilund - Rajsamand",
+   "Ojhiyana - Chittorgarh",
+   "Jodhpura - Jaipur"
+  ],
+  "expl": "Ojhiyana is not in Chittorgarh, so this is the mismatched pair. Sunari–Jhunjhunu, Gilund–Rajsamand and Jodhpura–Jaipur are correct pairs."
+ },
+ "pyq-anu2022p1-054": {
+  "q": "Which of the following pairs (Currency - Issuers) is not correctly matched?",
+  "options": [
+   "Akhaishahi - Jaisalmer",
+   "Jhadshahi - Jaipur",
+   "Vijaishahi - Bikaner",
+   "Gajshahi - Jodhpur"
+  ],
+  "expl": "The Vijaishahi coin was not of Bikaner, so this pair is wrong. Akhaishahi–Jaisalmer, Jhadshahi–Jaipur and Gajshahi–Jodhpur are correct pairs."
+ },
+ "pyq-anu2022p1-055": {
+  "q": "Which of the following statements is/are true in relation to Abhaneri? (1) The Harshat Mata temple here was built by the Feudal Chauhan's of Pratiharas. (2) The Chand Baori of Abhaneri is world famous. (3) There is a famous temple of goddess Pippalada. Choose the correct code",
+  "options": [
+   "Only (2)",
+   "(1) and (2)",
+   "(1), (2) and (3)",
+   "Only (3)"
+  ],
+  "expl": "The Harshat Mata temple of Abhaneri was built by the Chauhan feudatories of the Pratiharas and Chand Baori is world-famous. The Pippalada Mata temple is not linked with Abhaneri, so statement (3) is wrong."
+ },
+ "pyq-anu2022p1-056": {
+  "q": "Who is the brand ambassador of Beti Bachao Beti Padhao campaign in Rajasthan?",
+  "options": [
+   "Sarika Gupta",
+   "Avani Lekhara",
+   "Mithali Raj",
+   "Gulabo Sapera"
+  ],
+  "expl": "The brand ambassador of the Beti Bachao Beti Padhao campaign in Rajasthan was Paralympic gold medallist Avani Lekhara. Mithali Raj is linked with cricket and Gulabo Sapera with folk dance, so those options are wrong."
+ },
+ "pyq-anu2022p1-058": {
+  "q": "Batool Begum is related to which singing tradition of Rajasthan?",
+  "options": [
+   "Gandharva Gaan",
+   "Qawwali singing",
+   "Mand singing",
+   "Phad singing"
+  ],
+  "expl": "Batool Begum is a famous singer of Rajasthan's Mand singing tradition. Qawwali, Phad and Gandharva singing are other traditions, so the remaining options are wrong."
+ },
+ "pyq-anu2022p1-059": {
+  "q": "Where \"Rajiv Gandhi Fintech Digital Institute\" is to be established?",
+  "options": [
+   "Jaipur",
+   "Jodhpur",
+   "Kota",
+   "Udaipur"
+  ],
+  "expl": "The Rajiv Gandhi Fintech Digital Institute was to be established in Jodhpur. Jaipur, Kota and Udaipur are known for other institutions and are not the answer to this question."
+ },
+ "pyq-anu2022p1-060": {
+  "q": "Who has been awarded the Sahitya Akademi Award 2021 for Rajasthani language?",
+  "options": [
+   "Anuradha Sharma",
+   "Namita Gokhale",
+   "Meethesh Nirmohi",
+   "Raj Rahi"
+  ],
+  "expl": "The Sahitya Akademi Award 2021 for the Rajasthani language went to Meethesh Nirmohi. The other names are linked with other languages/years, so they are wrong."
+ },
+ "pyq-anu2022p1-061": {
+  "q": "The foundation stone of world's third largest cricket stadium was laid on 5th Feb, 2022 at -",
+  "options": [
+   "Chonp (Jaipur)",
+   "Sanganer",
+   "Jodhpur",
+   "Kishangarh"
+  ],
+  "expl": "The foundation stone of the world's third largest cricket stadium was laid on 5 February 2022 at Chonp (Jaipur). Sanganer, Jodhpur and Kishangarh are wrong options."
+ },
+ "pyq-anu2022p1-062": {
+  "q": "Which district of Rajasthan has got the second place in the country under the \"Prime Ministers Housing Scheme\" in June 2021?",
+  "options": [
+   "Jaipur",
+   "Dungarpur",
+   "Ajmer",
+   "Jodhpur"
+  ],
+  "expl": "In June 2021, Dungarpur district got second place in the country under the Pradhan Mantri Awas Yojana. Jaipur, Ajmer and Jodhpur are not linked with this achievement."
+ },
+ "pyq-anu2022p1-063": {
+  "q": "When was the \"Jaipur Theater Fest\" organized in Jaipur?",
+  "options": [
+   "January, 2022",
+   "March, 2022",
+   "April, 2022",
+   "May, 2022"
+  ],
+  "expl": "The Jaipur Theater Fest was organised in April 2022. January, March and May 2022 are wrong options; this is a pure current-affairs fact of that time."
+ },
+ "pyq-anu2022p1-064": {
+  "q": "Which of the following forests are often called the \"Lungs of the Planet\"?",
+  "options": [
+   "Tundra forest",
+   "Taiga forest",
+   "Monsoon forest",
+   "Amazon rain forests"
+  ],
+  "expl": "The Amazon rain forests are called the 'lungs of the Earth' because of their vast oxygen production. Tundra, taiga and monsoon forests are not given this title."
+ },
+ "pyq-anu2022p1-065": {
+  "q": "Which is called the emergency hormone in the human body?",
+  "options": [
+   "Thyroxin",
+   "Insulin",
+   "Adrenaline",
+   "Progesterone"
+  ],
+  "expl": "Adrenaline increases heart rate and blood pressure in an emergency situation, so it is called the emergency hormone. Thyroxin is linked with metabolism, insulin with sugar and progesterone with reproduction."
+ },
+ "pyq-anu2022p1-066": {
+  "q": "Which statement is correct about Bhakra Canal project? (A) It is a joint project of Punjab-Haryana-Rajasthan. (B) It provides irrigation to Hanumangarh district. (C) Rajasthan's share is 17.22%. (D) It irrigates 2.3 Lakh Hectare of agricultural land. Correct code is -",
+  "options": [
+   "A, B and C",
+   "B and C",
+   "A, B and D",
+   "B, C and D"
+  ],
+  "expl": "Bhakra is a joint project of Punjab–Haryana–Rajasthan, gives irrigation to Hanumangarh and irrigates 2.3 lakh hectares of land. Rajasthan's share is not 17.22% (it is 15.22%), so C is wrong and the correct code is A, B, D."
+ },
+ "pyq-anu2022p1-067": {
+  "q": "Which is not correctly matched?",
+  "options": [
+   "EA'd climate region - Eastern Rajasthan",
+   "DB'w climate region - Northern Rajasthan",
+   "DA'w climate region - Mid-Rajasthan",
+   "CA'w climate region - South-eastern Rajasthan"
+  ],
+  "expl": "In Thornthwaite's classification the EA'd hot desert region is western Rajasthan (Jaisalmer–Barmer), not eastern. DB'w northern, DA'w central and CA'w south-eastern Rajasthan are correct pairs."
+ },
+ "pyq-anu2022p1-068": {
+  "q": "According to census 2011, which district had the lowest sex ratio in the age group of 0 to 6 in Rajasthan?",
+  "options": [
+   "Jhunjhunu",
+   "Dholpur",
+   "Ganganagar",
+   "Dausa"
+  ],
+  "expl": "In Census 2011 the lowest sex ratio in the 0–6 age group was in Jhunjhunu district. The ratio in Dholpur, Ganganagar and Dausa was higher than this."
+ },
+ "pyq-anu2022p1-069": {
+  "q": "Match the following - District: (A) Banswara (B) Jaisalmer (C) Dholpur (D) Ganganagar; Latitude/Longitude: (I) 30°12' N (II) 69°30' E (III) 23°3' N (IV) 78°17' E. Correct code is -",
+  "options": [
+   "A-III, B-II, C-I, D-IV",
+   "A-III, B-II, C-IV, D-I",
+   "A-II, B-III, C-IV, D-I",
+   "A-I, B-II, C-IV, D-III"
+  ],
+  "expl": "Banswara is linked with 23°3' north latitude, Jaisalmer with 69°30' east longitude, Dholpur with 78°17' east longitude and Ganganagar with 30°12' north latitude. Hence A-III, B-II, C-IV, D-I is correct."
+ },
+ "pyq-anu2022p1-070": {
+  "q": "√(2+√3) . √(2+√(2+√3)) . √(2+√(2+√(2+√3))) . √(2-√(2+√(2+√3))) is equal to -",
+  "options": [
+   "1",
+   "2",
+   "4",
+   "√6"
+  ],
+  "expl": "Applying (a+b)(a−b)=a²−b² to the last two factors and simplifying in order, the whole expression becomes (2+√3)(2−√3)=1. Therefore 2, 4 and √6 are wrong."
+ },
+ "pyq-anu2022p1-071": {
+  "q": "If in a certain code language \"DELHI\" is coded as \"CCIDD\", \"SIGHT\" is coded as \"RGDDO\", then in the same code language \"BOMBAY\" will be coded as -",
+  "options": [
+   "ANIYWS",
+   "ANKYUR",
+   "AMJXVS",
+   "AMJXVR"
+  ],
+  "expl": "In the code the letters move back by −1, −2, −3, −4, −5 positions in order: DELHI→CCIDD. By the same rule BOMBAY→AMJXVS is formed; the last letter with −6 will be S, not R."
+ },
+ "pyq-anu2022p1-074": {
+  "q": "There are 120 students in a class, who read Maths or History or English. It is known that no student can read all three subjects. 24 read only Maths and History, 8 read only History and English and 21 read only Maths and English. 32 read only Maths and 13 only History. If 9 of the students who read only Maths start to read all three subjects, then find the percentage of students who read History?",
+  "options": [
+   "50%",
+   "60%",
+   "40%",
+   "None of these"
+  ],
+  "expl": "History readers were first 13+24+8=45; with 9 more joining they became 54. Percentage = 54/120×100 = 45%, which is not among the given options, so 'None of these' is correct."
+ },
+ "pyq-anu2022p1-075": {
+  "q": "A question and two statements are given below. You have to decide which statement is sufficient to answer the given question. How many doctors are working in a village? Statements: I. There is one doctor per one thousand villagers. II. There are 20 wards in the village. Each ward has number of doctors equal to total number of wards.",
+  "options": [
+   "Only I is sufficient",
+   "Only II is sufficient",
+   "Both I and II are sufficient together",
+   "Neither I nor II is sufficient"
+  ],
+  "expl": "From statement II, each ward has 20 doctors and the total becomes 20×20=400 doctors. In statement I the village population is unknown, so it alone is not sufficient."
+ },
+ "pyq-anu2022p1-076": {
+  "q": "If the 25th of October in a year is Thursday, then number of Mondays in that month is equal to -",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "expl": "If 25 October is Thursday, 4 October will also be Thursday, that is, 1 October is Monday. Mondays will fall on 1, 8, 15, 22, 29 — 5 in total."
+ },
+ "pyq-anu2022p1-077": {
+  "q": "In the question below, three statements I, II, and III are given. You are required to find out which of the given statement is/are sufficient to answer the question. How is Q related to T? I. M and R are brothers. II. S has two sons and one daughter, R being one of the sons. III. S is the mother of T and married to Q.",
+  "options": [
+   "I and III",
+   "Only III",
+   "I and II",
+   "II and III"
+  ],
+  "expl": "From statement III alone it is clear that S is T's mother and is married to Q, that is, Q is T's father. Statements I and II are not needed for this relation."
+ },
+ "pyq-anu2022p1-078": {
+  "q": "In the question given below two statements are given, which are followed by two conclusions I and II. You have to take the statements to be true even if they seem to be at variance with known facts. Statements: All cakes are desks. All desks are toffies. Conclusions: I. All toffies are cakes. II. Some toffies are cakes.",
+  "options": [
+   "only conclusion I follows",
+   "only conclusion II follows",
+   "Both conclusions I and II follow",
+   "Neither conclusion I nor conclusion II follows"
+  ],
+  "expl": "All cakes are desks and all desks are toffies, so some toffies are definitely cakes — conclusion II is correct. It is not necessary that all toffies are cakes, so conclusion I is wrong."
+ },
+ "pyq-anu2022p1-079": {
+  "q": "How many such pairs of letters are there in the word 'FOREIGN', each of which has as many letters between its two letters as they have between them in the English alphabet?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "Nil"
+  ],
+  "expl": "Only 2 pairs in the word keep the distance between the letters equal to their distance in the alphabet. Checking in both forward and backward directions is the trick of this question."
+ },
+ "pyq-anu2022p1-080": {
+  "q": "How many 3's are there in the given sequence which are neither preceded by 6 nor immediately followed by 9? Series: 9366395937891639639",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "expl": "3 occurs five times in the series, but the condition (not preceded by 6, not followed by 9) is fulfilled only 2 times. The remaining 3s are either after 6 or before 9."
+ },
+ "pyq-anu2022p1-088": {
+  "q": "Select the correct alternative that shares the same relationship as the given pair below - Fog: Visibility :: AIDS: ?",
+  "options": [
+   "Health",
+   "Resistance",
+   "Virus",
+   "Death"
+  ],
+  "expl": "Fog reduces visibility; in the same way AIDS reduces the body's resistance. Virus is the cause, not the relation, so that option is wrong."
+ },
+ "pyq-anu2022p1-090": {
+  "q": "A group of 630 children are arranged in rows for a group photo session. Each row contains three less children than the row in front of it. What number of rows is not possible?",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "expl": "Arrangements with a whole number of children are possible in 3, 4 and 5 rows. In 6 rows, with average 105 and difference 3, the first row comes to 112.5 children, which is impossible."
+ },
+ "pyq-anu2022p1-091": {
+  "q": "Mr. X walked 75 m towards North. Then he turned to left and walked 25m. He turned left again and walked 80m. Then he turned to right at an angle of 45°. In which direction was he moving finally?",
+  "options": [
+   "North-East",
+   "North-West",
+   "South-East",
+   "South-West"
+  ],
+  "expl": "After walking west by turning left from north, then south by turning left again, turning right by 45° makes the direction south-west. The distances are unnecessary for the direction."
+ },
+ "pyq-anu2022p1-093": {
+  "q": "The following table shows number of registered vehicles in a city (in lakhs) in different years. Car: 1990-91 = 4.77, 2000-01 = 9.27, 2010-11 = 25.38; Bus: 1.02, 1.71, 3.51; Truck: 2.46, 5.04, 11.04; Bike: 0.81, 2.85, 45.27; Others: 0.12, 1.08, 11.82; Total: 9.18, 19.95, 97.02. If percentage of increase of total number of vehicles from 2000-01 to 2010-11 is made equal to percentage of increase of total number of vehicles from 1990-91 to 2000-01, then total number of vehicles in 2010-11 would be equal to (in lakhs)?",
+  "options": [
+   "42",
+   "42.5",
+   "43.95",
+   "43.36"
+  ],
+  "expl": "The increase from 1990-91 to 2000-01 is (19.95−9.18)/9.18×100 ≈ 117.32%. Applying the same increase to 19.95 gives 19.95×2.1732 ≈ 43.36 lakh."
+ },
+ "ca-ind-027": {
+  "expl": "In the 72nd National Film Awards announced in July 2026, 'Article 370' was the Best Feature Film."
+ },
+ "ca-ind-028": {
+  "expl": "Mammootty (Bramayugam) and Kartik Aaryan shared the Best Actor award."
+ },
+ "ca-ind-029": {
+  "expl": "Sarnath was inscribed as India's 45th UNESCO World Heritage Site."
+ },
+ "ca-ind-030": {
+  "expl": "On 7 July 2026 in Jakarta, President Prabowo Subianto conferred this honour."
+ },
+ "ca-ind-031": {
+  "expl": "Prahlad Joshi took charge as Education Minister on 26 July 2026."
+ },
+ "ca-ind-032": {
+  "expl": "Anurag Jain was appointed Chief Executive Officer of NITI Aayog."
+ },
+ "ca-ind-033": {
+  "expl": "Mirabai Chanu lifted a total of 190 kg to win her third consecutive Commonwealth gold, in the women's 48 kg class."
+ },
+ "ca-ind-034": {
+  "expl": "India won by 270 runs; Yastika Bhatia scored the first women's Test century at Lord's and Kranti Goud was player of the match."
+ },
+ "ca-ind-036": {
+  "expl": "Anahat Singh created history by winning gold at the 2026 World Junior Squash Championship."
+ },
+ "ca-ind-037": {
+  "expl": "On 17 July 2026 the Centre notified the commencement of both Acts, making the anti-doping system statutory."
+ },
+ "ca-ind-038": {
+  "expl": "The conference was held in Jaipur on 1–2 July 2026 and the National e-Governance Awards were given."
+ },
+ "ca-ind-039": {
+  "expl": "Under the Viksit Bharat–G RAM G (VB-G RAM G) system, 125 days of employment guarantee and an allocation of ₹95,692 crore were announced."
+ },
+ "ca-ind-041": {
+  "expl": "Seven boxing golds were the best performance at a single Commonwealth Games."
+ },
+ "ca-ind-043": {
+  "expl": "For the first time since 2014 the Khel Ratna was not given; 17 Arjuna Awards were announced."
+ },
+ "ca-ind-044": {
+  "expl": "On 1 August 2026 in Pune, National Security Advisor Ajit Doval received this award."
+ },
+ "ca-ind-045": {
+  "expl": "Theoretical physicist Prof. Deepak Dhar received the ICTP Dirac Medal 2026."
+ },
+ "ca-ind-047": {
+  "expl": "Of the 78 gallantry awards, 13 were posthumous, including 9 Kirti Chakras."
+ },
+ "ca-ind-048": {
+  "expl": "INS Nipun is the second Nistar-class diving support vessel."
+ },
+ "ca-ind-049": {
+  "expl": "The PM Surya Sarovar scheme was approved for 5,000 MW floating solar with storage."
+ },
+ "ca-ind-050": {
+  "expl": "Non-fossil capacity became more than 54% of the total about 552 GW and more than 60% of the 2030 target of 500 GW, reaching 300.50 GW."
+ },
+ "ca-ind-051": {
+  "expl": "UPI completed ten years and more than 2,400 crore transactions were recorded in August."
+ },
+ "ca-ind-052": {
+  "expl": "The ₹84,084 crore scheme will promote offshore exploration till 31 March 2031."
+ },
+ "ca-ind-053": {
+  "expl": "EOS-05 (GISAT-1A), launched by GSLV-F17, is India's first imaging satellite for geosynchronous orbit."
+ },
+ "ca-ind-054": {
+  "expl": "The 2,367 kg EOS-05 was placed from Sriharikota into sub-geosynchronous transfer orbit."
+ },
+ "ca-ind-055": {
+  "expl": "In the week ended 4 September, reserves rose by 44.9 billion dollars to 785.71 billion dollars."
+ },
+ "ca-ind-056": {
+  "expl": "JCR raised India's rating from BBB+ to A-, citing growth and fiscal reform; the outlook is stable."
+ },
+ "ca-ind-057": {
+  "expl": "From 17 September 2026 the EPFO wage ceiling became ₹25,000, increasing provident fund coverage."
+ },
+ "ca-ind-058": {
+  "expl": "The Digital India Land Records Modernization Programme 3.0, of ₹565.50 crore, will build a GIS-enabled land stack."
+ },
+ "ca-ind-059": {
+  "expl": "In September 2026 about 30 lakh traditional artisans were registered under PM Vishwakarma."
+ },
+ "ca-ind-060": {
+  "expl": "Kavach 4.0 is the advanced version of Indian Railways' automatic train protection system; the answer is South Central Railway."
+ },
+ "ca-ind-061": {
+  "expl": "Against the eight-year target of 2,000 km, India achieved 1,000 km of quantum-secure communication."
+ },
+ "ca-ind-063": {
+  "expl": "In Samarkand India retained the Nona Gaprindashvili Trophy for the combined best performance — silver in Open, bronze in Women."
+ },
+ "ca-ind-064": {
+  "expl": "On 22 September 2026 at Ekta Nagar, Gujarat, Anant Nag received this highest film honour."
+ },
+ "ca-ind-065": {
+  "expl": "Deendayal, Jawaharlal Nehru, Paradip and Mundra were first notified as mega ports; the answer is Chennai."
+ },
+ "ca-ind-067": {
+  "expl": "India won both men's and women's hockey gold in the same edition; the answer is Malaysia."
+ },
+ "ca-ind-068": {
+  "expl": "India won 114 medals including 30 gold, 35 silver and 49 bronze and finished fourth."
+ },
+ "ca-ind-070": {
+  "expl": "The 20th flight of GSLV, GSLV-F18, placed NVS-03 in geosynchronous transfer orbit."
+ },
+ "ca-ind-071": {
+  "expl": "NVS-03 has L1, L5 and S band payloads with an indigenous atomic clock."
+ },
+ "ca-ind-072": {
+  "expl": "Ashutosh Dixit took over as Chief of the Air Staff in place of Amar Preet Singh."
+ },
+ "ca-ind-073": {
+  "expl": "In WIPO's GII 2026 India ranked 38th among 139 economies and first among lower-middle-income economies."
+ },
+ "ca-ind-074": {
+  "expl": "On 20 October 2026 New Zealand eliminated duty on 100% of Indian goods."
+ },
+ "ca-ind-075": {
+  "expl": "The Union Cabinet extended NSAP for 2026–31 under the name PMSSY, the Pradhan Mantri Samajik Sahayata Yojana."
+ },
+ "ca-ind-076": {
+  "expl": "Prof. Ashok Sen of ICTS-TIFR was honoured for his contribution to string theory."
+ },
+ "ca-ind-077": {
+  "expl": "With about 440 registered space startups, the space economy was estimated at 9 billion US dollars."
+ },
+ "ca-ind-078": {
+  "expl": "The Portuguese-French film 'Aquí' is directed by Tiago Guedes; the festival concluded in Panaji, Goa."
+ },
+ "ca-ind-079": {
+  "expl": "Rishabh Shetty received the honour for 'Kantara: A Legend – Chapter 1' at the 57th IFFI."
+ },
+ "ca-ind-083": {
+  "expl": "The Construction and Infrastructure Equipment manufacturing scheme of ₹11,000 crore will be run by the Ministry of Heavy Industries over eight years."
+ },
+ "ca-ind-085": {
+  "expl": "India fell five places to 28th in CCPI 2027 and remained in the 'medium' category."
+ },
+ "ca-ind-087": {
+  "expl": "In the 10th edition 60 national awards were given; Navi Mumbai was first in the Super Swachh League, Surat second and Vijayawada third."
+ },
+ "ca-ind-088": {
+  "expl": "'Vindhyagiri', handed over to the Navy on 27 November 2026, is the seventh and last Project 17A ship — a 6,670-tonne Nilgiri-class stealth frigate built by GRSE Kolkata."
+ },
+ "ca-ind-089": {
+  "expl": "The first Dr. Bhupen Hazarika National Award, instituted by the Assam government, was given to Usha Mangeshkar on 29 November 2026 in New Delhi."
+ },
+ "ca-ind-091": {
+  "expl": "India's HDI was 0.700, ranked 127th of 193; India entered the high human development category for the first time and Iceland was at the top."
+ },
+ "ca-ind-092": {
+  "expl": "Dr. Jagannath Nayak, Director General of Missiles and Strategic Systems, took over as DRDO Chairman on 2 December 2026."
+ },
+ "ca-ind-093": {
+  "expl": "Olympic bronze medallist shooter Gagan Narang succeeded P. T. Usha as IOA president."
+ },
+ "ca-ind-094": {
+  "expl": "On 7 December 2026 Wing Commander Khushboo Gupta took command of a frontline helicopter unit, the first woman to command an IAF operational flying unit."
+ },
+ "ca-ind-095": {
+  "expl": "1990-batch IFS officer Pawan Kapoor will take charge as Foreign Secretary after Vikram Misri on 30 December 2026."
+ },
+ "ca-ind-096": {
+  "expl": "AITA made Rohan Bopanna Davis Cup captain in place of Rohit Rajpal."
+ },
+ "ca-ind-098": {
+  "expl": "In Geneva, Uzbekistan's Javokhir Sindarov beat D. Gukesh 7.5–5.5 to become World Chess Champion 2026."
+ },
+ "ca-ind-099": {
+  "expl": "The 8th Khelo India Youth Games began in Hyderabad; from 11 December about 5,914 players are taking part in 29 sports across six Telangana cities."
+ },
+ "ca-ind-100": {
+  "expl": "With NVS-03 becoming operational on 3 December 2026, NavIC has four operational satellites, restoring its independent position, navigation and timing service."
+ },
+ "ca-ind-101": {
+  "expl": "On 5 May 2026 the Cabinet approved the ₹5,659.22 crore Mission for Cotton Productivity (2026-27 to 2030-31); with 498 lakh bales production, the target is to raise lint productivity from 440 to 755 kg/hectare. Exam trick: cotton mission = 440→755."
+ },
+ "ca-ind-102": {
+  "expl": "The May 2026 surface coal/lignite gasification scheme has an outlay of ₹37,500 crore, will contribute to the 100 million tonne national target by 2030, gasify about 75 million tonnes and give financial incentive up to 20% of plant-machinery cost. Exam trick: the 37,500–75–20 trio."
+ },
+ "ca-ind-103": {
+  "expl": "On 3 June 2026 the ₹9,585 crore PARIVARTAN scheme was approved to replace about 2.07 lakh BS-IV or older trucks and buses with BS-VI/electric vehicles in Delhi and the NCR districts of Haryana, Rajasthan and Uttar Pradesh. It is neither limited to Delhi nor for the whole of Rajasthan."
+ },
+ "ca-ind-104": {
+  "expl": "On 3 June 2026 the Cabinet approved an interest-free advance of up to ₹10,000 crore for up to 36 months to oil marketing companies to keep ATF prices stable for scheduled Indian airlines; when prices fall, the difference will be recovered and returned to the Consolidated Fund of India. It is not a grant or permanent subsidy."
+ },
+ "ca-ind-105": {
+  "expl": "On 15 July 2026 the Cabinet approved the six-pillar Semicon 2.0 with an outlay of ₹1,27,500 crore. ₹62,500 crore is the outlay of the mobile phone manufacturing scheme of the same day. Exam trick: Semicon 2.0 = ₹1.275 lakh crore; mobile scheme = ₹62,500 crore."
+ },
+ "ca-ind-106": {
+  "expl": "In July 2026 the Cabinet approved five-year continuation of PM-KISAN from 2026-27 to 2030-31 with ₹3.15 lakh crore, continuing DBT income support to eligible farmer families. ₹60,000 crore is the 2026-27 budget allocation, not the five-year outlay."
+ },
+ "ca-ind-107": {
+  "expl": "On 6 August 2026 the ₹23,731 crore national circular bioenergy scheme GOBARdhan was approved for 2026-27 to 2035-36, to increase domestic compressed biogas (CBG) production about tenfold."
+ },
+ "ca-ind-108": {
+  "expl": "In MoSPI's August 2026 figures, real GDP growth in Q1 FY2026-27 was 7.8% and real GVA growth 8.2%. 10.3% and 11.5% are nominal GDP and nominal GVA growth respectively."
+ },
+ "ca-ind-109": {
+  "expl": "On 30 September 2026 CCEA raised rapeseed-mustard MSP from ₹6,200 to ₹6,613/quintal, an increase of ₹413, especially important for Rajasthan's mustard growers. The ₹675 increase and ₹7,215 MSP belong to safflower."
+ },
+ "ca-ind-110": {
+  "expl": "In September 2026 the ₹1,86,405 crore PM-DHARA/Green Energy Corridor Phase-III scheme was approved to strengthen intra-state, not inter-state, transmission for renewable evacuation up to 135 GW and 50 GWh battery storage (BESS)."
+ },
+ "ca-ind-111": {
+  "expl": "On 28 October 2026 the centrally sponsored PM-VGSY was approved for 2026-27 to 2030-31 with ₹7,395.55 crore for more than 2.55 lakh panchayats/traditional local bodies; the Centre's share is ₹4,869.48 crore and the states' share ₹2,526.07 crore."
+ },
+ "ca-ind-112": {
+  "expl": "CMPS, approved on 28 October 2026 till 2039-40, targets raising annual domestic container capacity about tenfold to 7.5 lakh TEU; total outlay is ₹10,000 crore, operating expenditure assistance ₹8,891 crore and interest assistance ₹859 crore."
+ },
+ "ca-ind-113": {
+  "expl": "In the October-end figures released in November 2026, the Centre's fiscal deficit for April–October 2026 was ₹9,54,370 crore, 56.3% of the full-year budget estimate of ₹16.96 lakh crore (4.3% of GDP). 4.3% is the full-year target, not the April–October ratio."
+ },
+ "ca-ind-114": {
+  "expl": "On 9 December 2026 the ten-year (2026-27 to 2035-36) Sagarmala 2.0 of ₹8,872.85 crore was approved, including 18 island projects of Andaman-Nicobar and Lakshadweep; financial assistance is generally up to 50% of project cost and up to 100% for island development."
+ },
+ "ca-ind-115": {
+  "expl": "The National Heritage PPP Policy approved on 9 December 2026 will increase private participation for visitor facilities at centrally protected monuments while conservation regulation stays with the government; the target is ticketed monuments from 144 to 500 and about ₹10,000 crore private investment in 3 years, with a 15-year concession period."
+ },
+ "ca-ind-116": {
+  "expl": "As per MoSPI figures of 14 December 2026 (base 2024=100), all-India CPI inflation in November 2026 was 6.17% (provisional), above October's 6.09%; food inflation (CFPI) was 9.04%. 6.09% and 8.94% are October 2026 figures; 5.46% is urban and 6.74% rural inflation."
+ },
+ "ca-ind-117": {
+  "expl": "Union Jal Shakti Minister C. R. Patil announced 69 winners of the 7th National Water Awards 2025 on 14 December 2026 in New Delhi; the President will present the awards on 28 December 2026 at Vigyan Bhawan. 46 were the winners of the sixth edition and 92 valid applications were received."
+ },
+ "ca-ind-118": {
+  "expl": "Vice Admiral C. R. Praveen Nair took charge as the 38th Commandant of the National Defence College (NDC), New Delhi on 14 December 2026, succeeding Air Marshal Manish Kumar Gupta."
+ },
+ "ca-ind-119": {
+  "expl": "The Indian Coast Guard inducted 'Samudra Prachet' (Yard 1268) at Goa Shipyard Limited on 17 December 2026 — the second indigenous pollution control vessel (PCV) of the 02 PCV project, with over 70% indigenous content, to be based at Chennai. The first PCV was 'Samudra Pratap'."
+ },
+ "ca-raj-025": {
+  "expl": "MLFF tolling began at Dayalpura on the Delhi–Jaipur corridor (June 2026), Rajasthan's first multi-lane free flow tolling on NH-48."
+ },
+ "ca-raj-026": {
+  "expl": "Jan Aadhaar was linked with DigiLocker, benefiting about 7.5 crore residents (June 2026)."
+ },
+ "ca-raj-027": {
+  "expl": "An advanced quantum lab and a separate AI lab were announced at MNIT Jaipur (June 2026) by Union Minister Ashwini Vaishnaw."
+ },
+ "ca-raj-028": {
+  "expl": "In GSI and AMD surveys, rare earth elements and niobium etc. were found in the Siwana Ring Complex of Balotra district (June 2026)."
+ },
+ "ca-raj-029": {
+  "expl": "Pune-based Nibe Limited's Vayu Astra-1, an indigenous loitering munition, was first technically tested at Pokhran Firing Range (June 2026)."
+ },
+ "ca-raj-030": {
+  "expl": "JLN Medical College, Ajmer started robotic surgery, inaugurated by Vasudev Devnani (June 2026) — the first robotic surgery programme in Rajasthan's government system."
+ },
+ "ca-raj-031": {
+  "expl": "The Sampark Portal disposed of about 1.6 crore complaints at a rate of about 98% (June 2026)."
+ },
+ "ca-raj-032": {
+  "expl": "The Supreme Court's five-member Aravalli definition committee is chaired by Kanchan Devi (ICFRE DG), with the report due by 3 August 2026."
+ },
+ "ca-raj-033": {
+  "expl": "In the Rajasthan advisory, victims of task scams and fake loan apps were asked to dial the cyber helpline 1930 (June 2026)."
+ },
+ "ca-raj-034": {
+  "expl": "Under Vibrant Villages Programme-II there are 184 strategic villages in five border districts — Sri Ganganagar 68, Bikaner 46, Barmer 36, Jaisalmer 30 and Phalodi 4 (June 2026)."
+ },
+ "ca-raj-035": {
+  "expl": "Under PM e-Bus Sewa, 675 e-buses were approved for 8 cities and with 475 more the total for Rajasthan will be 1,150 (June 2026)."
+ },
+ "ca-raj-036": {
+  "expl": "By June 2026, farmers in 26 districts of Rajasthan were getting daytime electricity for farming."
+ },
+ "ca-raj-037": {
+  "expl": "Adding the state share, annual Kisan Samman assistance in Rajasthan rose from ₹6,000 to a total of ₹9,000 (June 2026)."
+ },
+ "ca-raj-038": {
+  "expl": "In the Time Out 2026 art-culture best cities list of 25 June, Jaipur ranked 18th, the only Indian city in the top 20."
+ },
+ "ca-raj-039": {
+  "expl": "In 2026 Mount Abu was given back its old name, Abu Raj (June 2026)."
+ },
+ "ca-raj-040": {
+  "expl": "Creating more than 7.19 crore unique ABHA IDs, Rajasthan ranked second in the country (June 2026)."
+ },
+ "ca-raj-041": {
+  "expl": "The International Type-1 Diabetes Summit 2026 was held in Jodhpur from 30 July to 1 August 2026."
+ },
+ "ca-raj-042": {
+  "expl": "The Rajasthan refinery is at Pachpadra (Balotra), dedicated to the nation on 4 July 2026; the foundation stone of Jaipur Metro Phase-II was also laid."
+ },
+ "ca-raj-043": {
+  "expl": "Projects worth about ₹1.06 lakh crore were inaugurated and foundation stones laid at Balotra on 4 July 2026."
+ },
+ "ca-raj-044": {
+  "expl": "Jodhpuri Mojari received the GI tag with GI number 735 (July 2026)."
+ },
+ "ca-raj-045": {
+  "expl": "Jaipur ranked sixth in Time Out World's Happiest Cities 2026, the only Indian city in the top 10; Bath was first (July 2026)."
+ },
+ "ca-raj-046": {
+  "expl": "In July 2026 the cabinet approved 76 new municipalities and 684 new posts for them."
+ },
+ "ca-raj-047": {
+  "expl": "The Bhashini language-model hackathon began at the National Conference on e-Governance (NCeG) 2026 in Jaipur (July 2026)."
+ },
+ "ca-raj-048": {
+  "expl": "The NGT joint committee on mining near Sariska Tiger Reserve had to give its detailed report in 6 weeks (July 2026)."
+ },
+ "ca-raj-049": {
+  "expl": "The Alwar workshop on 18 years of tiger reintroduction in Sariska was organised by the Environment Ministry, NTCA and the Rajasthan government (July 2026)."
+ },
+ "ca-raj-050": {
+  "expl": "The Chief Minister took part in the state-level launch from Masuda (Beawar district) on 2 July 2026, with 125 days of guaranteed employment."
+ },
+ "ca-raj-051": {
+  "expl": "By the amendment the two-child condition was removed, recognised private schools were also included, and a total of ₹1.5 lakh is given in 7 instalments (July 2026)."
+ },
+ "ca-raj-052": {
+  "expl": "In the scheme issued on 28 July, the Ramjal Setu Link is for 17 districts (July 2026)."
+ },
+ "ca-raj-053": {
+  "expl": "Viksit UDAN will run for 10 years, 2026-27 to 2035-36, with ₹28,840 crore to revive about 100 airports and 200 helipads (July 2026)."
+ },
+ "ca-raj-054": {
+  "expl": "At the Jaipur conference on 1–2 July, 17 awards were given in seven categories: 10 gold, 6 silver and 1 jury award."
+ },
+ "ca-raj-055": {
+  "expl": "Khushishala was started for classes 1–5 in about 1,500 schools (July 2026)."
+ },
+ "ca-raj-056": {
+  "expl": "Space was made for 99 lakh eligible beneficiaries; 67 lakh left voluntarily and 27 lakh were removed for not doing e-KYC (July 2026)."
+ },
+ "ca-raj-057": {
+  "expl": "The Pankhudi Portal was started on 8 January 2026."
+ },
+ "ca-raj-058": {
+  "expl": "The Commonwealth conference was held in Jaipur (July 2026)."
+ },
+ "ca-raj-059": {
+  "expl": "'Suno Sutra' was displayed at the Jaipur conference (July 2026)."
+ },
+ "ca-raj-060": {
+  "expl": "Bhashini supports 36 written Indian languages, 23 spoken languages and 35 foreign languages (July 2026)."
+ },
+ "ca-raj-061": {
+  "expl": "At the Alwar Vijay Nagar ground programme, the foundation stone was laid in the Saras Dairy premises (August 2026)."
+ },
+ "ca-raj-062": {
+  "expl": "CRRI (Central Road Research Institute), New Delhi gave a live demonstration of MMSS+ (August 2026)."
+ },
+ "ca-raj-063": {
+  "expl": "At Shahjahanpur, non-stop tolling began with ANPR cameras and FASTag RFID (August 2026)."
+ },
+ "ca-raj-064": {
+  "expl": "At the Jaipur meeting the Jaipur Declaration 2026 was adopted, led by Gajendra Singh Shekhawat (August 2026)."
+ },
+ "ca-raj-065": {
+  "expl": "Mangarh Dham does not fulfil the conditions of the 1958 Act, the Centre told Parliament (August 2026)."
+ },
+ "ca-raj-066": {
+  "expl": "The bill protects 29 species including Khejri; cutting without permission carries a maximum of 1 year jail and ₹1 lakh fine (August 2026)."
+ },
+ "ca-raj-067": {
+  "expl": "The cabinet approved the draft of one law for marriage, divorce, succession, maintenance and live-in relationships; tribal customs are outside its scope (August 2026)."
+ },
+ "ca-raj-068": {
+  "expl": "The week-long exercise was held at Pokhran Field Firing Range, Jaisalmer (August 2026)."
+ },
+ "ca-raj-069": {
+  "expl": "Rajasthan is the first state; the 207.6 sq km area is in Pachpadra tehsil of Balotra and Shergarh tehsil of Jodhpur (August 2026)."
+ },
+ "ca-raj-070": {
+  "expl": "Commerce Minister Piyush Goyal presided (August 2026)."
+ },
+ "ca-raj-071": {
+  "expl": "More than ₹667 crore was given to about 67 lakh farmers (August 2026)."
+ },
+ "ca-raj-072": {
+  "expl": "Works worth ₹6,453 crore were done for 954 projects (August 2026)."
+ },
+ "ca-raj-073": {
+  "expl": "The Rajasthan High Court started the Nyayayan initiative — the digital path of justice (August 2026)."
+ },
+ "ca-raj-074": {
+  "expl": "Surrogate mothers were given 90 days of maternity leave (August 2026)."
+ }
+};
+  Object.keys(X).forEach(function (id) { E[id] = Object.assign({}, E[id] || {}, X[id]); });
+})();
+
+/* English explanation batch-2 2026-12-25 — Rajasthan CA 116 (ca-raj-075..190), Hindi vyakhya ka wafadar anuvaad, kul English vyakhya 823, Anudeshak 690/690 poora */
+(function () {
+  var E = window.QUESTIONS_EN = window.QUESTIONS_EN || {};
+  var X = {
+ "ca-raj-075": {
+  "expl": "Developed at RNT Medical College, Udaipur, with more than 3,510 cases in 15 districts; Rajasthan became the first state with SETU (August 2026)."
+ },
+ "ca-raj-076": {
+  "expl": "On 26 August, Kazia Liz Mejo of Kerala became the winner (August 2026)."
+ },
+ "ca-raj-077": {
+  "expl": "The report was submitted on 5 August by Chairman Madanlal Bhati; the recommendations were accepted on 7 August, 'One State-One Election' (August 2026)."
+ },
+ "ca-raj-078": {
+  "expl": "The policy has 60/50/40% subsidy, a maximum of ₹1.5 crore, and a Shri Anna Promotion Agency is proposed (August 2026)."
+ },
+ "ca-raj-079": {
+  "expl": "The Centre approved a six-month extension on the state's proposal (August 2026)."
+ },
+ "ca-raj-080": {
+  "expl": "RIICO received ₹569 crore from 12 plots of 391 acres; 68 bids were placed on Malan ki Tus (September 2026)."
+ },
+ "ca-raj-081": {
+  "expl": "On 12 September all three initiatives were launched: BRICS CONNECT, DPI Repository and the Jaipur consensus on MSME invoice discounting (September 2026)."
+ },
+ "ca-raj-082": {
+  "expl": "Sanjay Kumar Agarwal took oath as the 44th Chief Justice (September 2026)."
+ },
+ "ca-raj-083": {
+  "expl": "Smart classrooms and computer labs are to be built in six months; NSTFDC-HPCL, ₹16.01 crore, 29 schools in 11 districts (September 2026)."
+ },
+ "ca-raj-084": {
+  "expl": "The serial nomination was sent on 1 June 2026; 14 towns in Jhunjhunu, Churu and Sikar districts are included in the tentative list (September 2026)."
+ },
+ "ca-raj-085": {
+  "expl": "Spread over 10,000 hectares; Godawan and the Asian caracal live here and villagers protect it (September 2026)."
+ },
+ "ca-raj-086": {
+  "expl": "Jaisalmer camel-herder Sumer Singh Bhati was the winner (September 2026)."
+ },
+ "ca-raj-087": {
+  "expl": "The multinational air exercise began from Jodhpur; second edition, Jodhpur Air Base, 26 September-12 October, about 32 countries as observers (September 2026)."
+ },
+ "ca-raj-088": {
+  "expl": "Sunil Kothari defeated Sunita Mawar by 89-60; in Jodhpur Prasannchand Mehta and in Kota Anusuiya Goswami won (September 2026)."
+ },
+ "ca-raj-089": {
+  "expl": "On 14-16 September, more than 20 companies displayed UAS/CUAS systems at Pokhran Field Firing Range (September 2026)."
+ },
+ "ca-raj-090": {
+  "expl": "India flew Tejas, Su-30MKI and Rafale; Japan flew the F-2A (September 2026)."
+ },
+ "ca-raj-091": {
+  "expl": "All 1,040 police stations are connected to RajNet; service centres of 9,372 Gram Panchayats (September 2026)."
+ },
+ "ca-raj-092": {
+  "expl": "High fat, sugar and salt food is banned in school canteens and within 50 metres of school gates (September 2026)."
+ },
+ "ca-raj-093": {
+  "expl": "Made by Craft Dynamics and BEL; tested at Pokhran from a Su-30MKI, with a strike of 144-180 km from an altitude of 12 km (September 2026)."
+ },
+ "ca-raj-094": {
+  "expl": "There were 37 artefacts; the Ambabari elephant, Tejaji silver items and Pichwai-Phad paintings were included (September 2026)."
+ },
+ "ca-raj-095": {
+  "expl": "Jaipur's Naruka won two bronzes at Aichi-Nagoya, in the skeet men's team and mixed team (September 2026)."
+ },
+ "ca-raj-096": {
+  "expl": "The Rajasthan Godawan Conservation Project received the award on 29 September in New Delhi; the project was started in 2013 (September 2026)."
+ },
+ "ca-raj-097": {
+  "expl": "According to the September summary, Yashveer Singh's silver was in the javelin throw (September 2026)."
+ },
+ "ca-raj-098": {
+  "expl": "Major Navya Shekhawat of Sikar (Khandela) was appointed (September 2026)."
+ },
+ "ca-raj-099": {
+  "expl": "It was the 133rd edition; on 29 October, Bharat Milap and the Ram Rajyabhishek took place (October 2026)."
+ },
+ "ca-raj-100": {
+  "expl": "662 havelis are being conserved; a heritage tourism circuit is planned for Sikar, Jhunjhunu and Churu (October 2026)."
+ },
+ "ca-raj-101": {
+  "expl": "In the 20 October announcement, Jaipur was included among 25 places, India's only destination in the list (October 2026)."
+ },
+ "ca-raj-102": {
+  "expl": "The exercise concluded on 12 October in Jodhpur; seven foreign air forces took part and the US F-35 joined an IAF exercise for the first time (October 2026)."
+ },
+ "ca-raj-103": {
+  "expl": "On 10 October, the ACC appointed Prakash Rajpurohit of the 2010 batch (October 2026)."
+ },
+ "ca-raj-104": {
+  "expl": "Union Minister Bhupendra Yadav released two male Godawan in Sam; there are now 97 birds in the Sam-Ramdevra centres (October 2026)."
+ },
+ "ca-raj-105": {
+  "expl": "The state's longest high-level bridge, 3.34 km, ₹134.74 crore, 50 spans; it replaces the old rapata (causeway) (October 2026)."
+ },
+ "ca-raj-106": {
+  "expl": "The foundation stone was laid on 1 October at Hansiyawas (Sikar); an ₹800 crore reservoir and a scheme of more than ₹34,000 crore from Hathnikund for Shekhawati (October 2026)."
+ },
+ "ca-raj-107": {
+  "expl": "The Centre's target of 90.19 lakh farmer identity cards was completed; first in North India and the sixth state in the country (October 2026)."
+ },
+ "ca-raj-108": {
+  "expl": "Voting was held for Zila Parishad and Panchayat Samiti members in 22 districts and 124 Panchayat Samitis (October 2026)."
+ },
+ "ca-raj-109": {
+  "expl": "The 7-16 October campaign ran under Section 107(4) of the Municipal Act, with 50% discount on the principal amount and full waiver of penalty on lump-sum deposit (October 2026)."
+ },
+ "ca-raj-110": {
+  "expl": "Assistance of more than ₹3,500 crore is proposed: Sustainable Urban Transformation in Rajasthan Accelerated, with US$ 387.5 million proposed (October 2026)."
+ },
+ "ca-raj-111": {
+  "expl": "Second place with 113.66% achievement; the top district, Jodhpur, stood at 148.22% (October 2026)."
+ },
+ "ca-raj-112": {
+  "expl": "According to the Sujas bulletin the capacity is 39.36 GW; first in the country in solar and second in renewable energy (October 2026)."
+ },
+ "ca-raj-113": {
+  "expl": "About 3 km is underground and 0.80 km elevated; Badi Chaupar to Transport Nagar, 3.80 km, ₹1,511 crore (October 2026)."
+ },
+ "ca-raj-114": {
+  "expl": "More than 2.30 lakh artisans, fourth in the country, according to the October Sujas notes (October 2026)."
+ },
+ "ca-raj-115": {
+  "expl": "Rajasthan stood first in the country in this service, with more than 1.52 lakh people in 10 months (October 2026)."
+ },
+ "ca-raj-116": {
+  "expl": "On 16 October, 11 new chapters were announced; the total is 51 (India 25, abroad 26) (October 2026)."
+ },
+ "ca-raj-117": {
+  "expl": "Nai Kiran was started in support of the Nasha-Mukt Bharat target by 2029 (October 2026)."
+ },
+ "ca-raj-118": {
+  "expl": "According to the 1 October data, more than 18.5 lakh women had become Lakhpati Didi (October 2026)."
+ },
+ "ca-raj-119": {
+  "expl": "The 700 MWe indigenous PHWR RAPP-8 is the fourth in India's fleet (November 2026)."
+ },
+ "ca-raj-120": {
+  "expl": "On 6 November, the committee chaired by V. Srinivas gave the approval: 235 players, 73 para-players, and 9 will become DSP (November 2026)."
+ },
+ "ca-raj-121": {
+  "expl": "The minimum was Samdari (Balotra) at 64.81%; 27 districts, 82.32% voting, the highest Pallu (Hanumangarh) at 92.05% (November 2026)."
+ },
+ "ca-raj-122": {
+  "expl": "Piyush Goyal inaugurated it in Jaipur, the first state capital where the ministry offices are at one place (November 2026)."
+ },
+ "ca-raj-123": {
+  "expl": "SWAS, STAR and SAFAL; NEERI is located in Nagpur and was established in 1958 (November 2026)."
+ },
+ "ca-raj-124": {
+  "expl": "According to the 3 November report, the Classes 9-12 books are being rewritten, starting with more than 75 books of Classes 9 and 11 after about 10 years (November 2026)."
+ },
+ "ca-raj-125": {
+  "expl": "The Animal Husbandry Department gave this information: claim payments of more than ₹108 crore and 27.56 lakh animal policies (November 2026)."
+ },
+ "ca-raj-126": {
+  "expl": "At the 3 November Jaisalmer meeting, Rajnath Singh repeated the target: ₹3 lakh crore production and ₹50,000 crore exports (November 2026)."
+ },
+ "ca-raj-127": {
+  "expl": "NBCC will build the circuit for about ₹168.39 crore (November 2026)."
+ },
+ "ca-raj-128": {
+  "expl": "Khejri is the state tree and the Khejadli sacrifice took place in 1730; the NGT ordered a statewide tree census and geo-tagging (November 2026)."
+ },
+ "ca-raj-129": {
+  "expl": "The package was announced on 13 November: ₹9,321 crore for 87 tehsils of 15 districts (73 severe, 14 moderate) (November 2026)."
+ },
+ "ca-raj-130": {
+  "expl": "This was described as the new name of the Indira Gandhi Urban Employment Guarantee; 125 days, with registration for age 18-60 years (November 2026)."
+ },
+ "ca-raj-131": {
+  "expl": "In the Jaisalmer Zila Parishad, Congress won 20 of 21 wards; Santosh Kumari, about 21 years old, became the youngest district chief (November 2026)."
+ },
+ "ca-raj-132": {
+  "expl": "On 3 November, the Chief Secretary gave the information: 24,63,769 verified surveys, about 1.61 lakh digitisation and 19 centres (November 2026)."
+ },
+ "ca-raj-133": {
+  "expl": "Priya Gurjar and Sachin Chechi were both silver winners in the compound category (November 2026)."
+ },
+ "ca-raj-134": {
+  "expl": "Sanjit 'Bunker' Roy, age 81 years, died in Tilonia (November 2026)."
+ },
+ "ca-raj-135": {
+  "expl": "The platform is being built at IIT Jodhpur under the leadership of Dr Dinesh Mohan Joshi (November 2026)."
+ },
+ "ca-raj-136": {
+  "expl": "The Rajasthan Assembly passed the Uniform Civil Code Bill 2026, making Rajasthan the fifth state (December 2026)."
+ },
+ "ca-raj-137": {
+  "expl": "Investigative journalist Awadhesh Akodiya of Dainik Bhaskar was the winner (December 2026)."
+ },
+ "ca-raj-138": {
+  "expl": "The Rajasthan Innovation Portal and Startup Awards were announced at the Jaipur conference (December 2026)."
+ },
+ "ca-raj-139": {
+  "expl": "The second Pravasi Rajasthani Diwas was held in Jaipur with the theme 'Padharo Aapno Des' (December 2026)."
+ },
+ "ca-raj-140": {
+  "expl": "The scheme was started on 8 December 2026 at the Khetri Heritage Conclave with ₹200 crore (December 2026)."
+ },
+ "ca-raj-141": {
+  "expl": "The Central Government approved ₹20 crore for Swami Keshwanand Rajasthan Agricultural University, Bikaner (December 2026)."
+ },
+ "ca-raj-142": {
+  "expl": "On 4 December, PM Modi gave a virtual address; it was held at Jawahar Kala Kendra on the theme 'We the People of India' (December 2026)."
+ },
+ "ca-raj-143": {
+  "expl": "Ten extra minutes were given for the fifth option in the OMR; 607 posts (192 State + 415 Subordinate), 36 districts and more than 1,500 centres (December 2026)."
+ },
+ "ca-raj-144": {
+  "expl": "Investment agreements of ₹35 lakh crore in Rising Rajasthan were also mentioned; the country's 7th largest economy, with per capita income crossing ₹2 lakh (December 2026)."
+ },
+ "ca-raj-145": {
+  "expl": "The projects were inaugurated at the Jawahar Circle programme: Jaisinghpura Khor ₹203 crore and Agra Road ₹85 crore, along with 25 new sanitation vehicles (December 2026)."
+ },
+ "ca-raj-146": {
+  "expl": "Those who helped road accident victims received the award: 5 persons, each ₹25,000, total ₹1.25 lakh (December 2026)."
+ },
+ "ca-raj-147": {
+  "expl": "A cost of ₹10,015.30 lakh was approved; 361 buildings in 41 districts, with ₹100.15 crore from NABARD RIDF (December 2026)."
+ },
+ "ca-raj-148": {
+  "expl": "According to the 11 December report, 16 were recorded in the annual monitoring, more than double the 7 in 2022 (December 2026)."
+ },
+ "ca-raj-149": {
+  "expl": "After the two cubs, the total number was stated as 59 (December 2026)."
+ },
+ "ca-raj-150": {
+  "expl": "On 13 December, the Centre's scheme came out for Haryana, Punjab, Madhya Pradesh, Bihar and Uttar Pradesh (December 2026)."
+ },
+ "ca-raj-151": {
+  "expl": "On 31 May 2026 in Jaipur, the Chief Minister mentioned the provision of an interest-free loan of ₹50 lakh to ₹1 crore in the youth policy. Trick: youth policy = 50 to 100 (lakh)."
+ },
+ "ca-raj-152": {
+  "expl": "On 20 May 2026 at the Banswara Gram Vikas Chaupal, free sonography through the Maa Voucher Yojana was mentioned. Trick: Maa Voucher = sonography voucher."
+ },
+ "ca-raj-153": {
+  "expl": "On 16 May 2026, the Chief Minister said more than 1.25 lakh appointment letters had been distributed, recruitment was going on for 1.35 lakh posts and there was a calendar of 1.25 lakh additional posts. Trick: remember the 25-35-25 order."
+ },
+ "ca-raj-154": {
+  "expl": "On 16 May 2026, the Chief Minister announced temporarily postponing the proposed Global Rajasthan Agritech Meet (GRAM-2026). Trick: GRAM = agriculture meet, postponed in May."
+ },
+ "ca-raj-155": {
+  "expl": "By the agreement signed on 29 June 2026 in New Delhi, Sikar, Jhunjhunu and Churu will get Yamuna water. Trick: Shekhawati's three districts = Si-Jhu-Chu."
+ },
+ "ca-raj-156": {
+  "expl": "According to the 29 June 2026 agreement, 577 MCM of Yamuna water will come from the Hathnikund barrage to the Hansiyawas reservoir in Churu through a 295.5 km underground pipeline. Trick: 577 MCM — 295.5 km."
+ },
+ "ca-raj-157": {
+  "expl": "In June 2026, ₹243.77 crore was approved for Rajasthan for STARS (Strengthening Teaching-Learning and Results for States). Trick: STARS = 243.77."
+ },
+ "ca-raj-158": {
+  "expl": "On 19 June 2026, 30,000 youths received an incentive of ₹13.73 crore; more than ₹46 crore was given to private companies for employment generation. Trick: youth 30 thousand = ₹13.73 crore; company = ₹46 crore."
+ },
+ "ca-raj-159": {
+  "expl": "According to the six-state MoU of 16 June 2026, Rajasthan will get 201 MCM of additional water from Kishau and the Centre will bear 90% of the water-component expenditure. Trick: Kishau = 201 MCM, 90% Centre."
+ },
+ "ca-raj-160": {
+  "expl": "On 2 July 2026 at the state-level launch in Beawar, the provision of ₹12,636 crore was described as the highest ever for a rural employment programme. Trick: VB-G RAM G budget = 12,636."
+ },
+ "ca-raj-161": {
+  "expl": "On 29 July 2026 at Kherli Gujar in Bharatpur, ₹250 crore was transferred through DBT for uniforms. Trick: uniform DBT = ₹250 crore."
+ },
+ "ca-raj-162": {
+  "expl": "On 29 July 2026, the Mission Padho Rajasthan campaign was started and the Nipun calendar was issued. Trick: Padho Rajasthan = July campaign."
+ },
+ "ca-raj-163": {
+  "expl": "In the index issued in July 2026, Rajasthan stood 10th in the country and 8th among 17 large states; in regulatory simplification it was second among large states. Trick: country 10, large states 8."
+ },
+ "ca-raj-164": {
+  "expl": "On 4 July 2026, the Prime Minister virtually laid the foundation stone of Phase-2 worth more than ₹13,037 crore; the 41 km north-south corridor will have 36 stations. Trick: Phase-2 = 41 km, 36 stations."
+ },
+ "ca-raj-165": {
+  "expl": "On 17-18 August 2026 at the Baran programme, the approval of ₹3,473 crore for 2,89,355 houses was handed over. Trick: 2.89 lakh houses = ₹3,473 crore."
+ },
+ "ca-raj-166": {
+  "expl": "In the August 2026 announcement, the two-wheeler ban was removed, the women's income limit was made ₹15,000 and small farmers were included; small farmers with up to 5 acres unirrigated/2.5 acres irrigated land became eligible. Trick: two-wheeler removed, income ₹15 thousand, farmer 5/2.5 acres."
+ },
+ "ca-raj-167": {
+  "expl": "In August 2026, the Union Minister said 16 lakh women had become Lakhpati Didi and the target would be doubled to 32 lakh. Trick: double of 16 = 32."
+ },
+ "ca-raj-168": {
+  "expl": "On 19-20 August 2026, a package of up to ₹30 lakh was approved in RGHS for CAR-T therapy. Trick: CAR-T = ₹30 lakh."
+ },
+ "ca-raj-169": {
+  "expl": "On 23-24 August 2026, in the ₹12,500 crore three-year roadmap, 3,587 new buildings and 83,783 classrooms were proposed. Trick: ₹12,500 crore — 3,587 buildings."
+ },
+ "ca-raj-170": {
+  "expl": "In September 2026, the 5th National Steering Committee approved ₹735.70 crore for the three states; Rajasthan was the first state to sign a shareholder agreement for the Bhiwadi cluster. Trick: PM-SETU three states = 735.70."
+ },
+ "ca-raj-171": {
+  "expl": "In the September 2026 proposals, defence stood at ₹4,840 crore, tourism-hospitality ₹3,058 crore, solar equipment ₹1,000 crore and real estate ₹744 crore. Trick: defence furthest ahead = 4,840."
+ },
+ "ca-raj-172": {
+  "expl": "According to the September report issued in October 2026, 31,892 applications were approved in April-September, more than the whole previous year's 29,536; 60,229 applications had been received. Trick: approved 31,892 > previous year 29,536."
+ },
+ "ca-raj-173": {
+  "expl": "In the September 2026 details, ₹8,378 crore for 83,783 classrooms was the biggest component. Trick: classrooms = biggest expenditure 8,378."
+ },
+ "ca-raj-174": {
+  "expl": "On 30 October 2026, with a 3 percentage-point increase, DA/DR became 63%, effective from 1 July 2026. Trick: 60 + 3 = 63."
+ },
+ "ca-raj-175": {
+  "expl": "On 26-27 October 2026, the honorarium of ASHA Sahyoginis increased by ₹496 from ₹4,959 to ₹5,455, payable from 1 October 2026. Trick: ASHA honorarium = 5,455."
+ },
+ "ca-raj-176": {
+  "expl": "On 18 October 2026, 100 new Kalika Patrolling units were started from Constitution Club, Jaipur; the 65 Anti-Romeo squads are separate. Trick: Kalika 100, Anti-Romeo 65."
+ },
+ "ca-raj-177": {
+  "expl": "In the notifications of 24-25 October 2026, 80 tehsils of 14 districts were declared drought-affected — 69 severe and 11 moderate; the declaration is effective for six months. Trick: October 80/14, separate from the November package 87/15."
+ },
+ "ca-raj-178": {
+  "expl": "On 28 October 2026 at DUM-2026, an RFP was issued for the 250 kW/250 kWh sodium-ion BESS pilot at K.L. Saini Stadium, Mansarovar. Trick: sodium pilot = 250/250, Saini Stadium."
+ },
+ "ca-raj-179": {
+  "expl": "On 17 November 2026, the minister announced developing 457 gaushalas with ₹500 crore, including at least one in each Panchayat Samiti. Trick: 457 gaushalas = ₹500 crore."
+ },
+ "ca-raj-180": {
+  "expl": "By 18 November 2026, 453 tourism MoUs had grounded with ₹17,641 crore; 1,738 projects worth ₹29,927 crore were approved. Trick: grounded 453/17,641; approved 1,738/29,927."
+ },
+ "ca-raj-181": {
+  "expl": "According to PIB, Uttar Pradesh with 15.66% stood first and Rajasthan with a 14.82% share was the second milk-producing state. Trick: milk: UP first, Rajasthan second 14.82%."
+ },
+ "ca-raj-182": {
+  "expl": "On 4 November 2026, it was stated that ₹482 crore reached 66 lakh students through DBT; this included about ₹250 crore to 41.56 lakh students for uniforms. Trick: total 482/66 lakh, uniform part ₹250 crore."
+ },
+ "ca-raj-183": {
+  "expl": "On 11 December 2026, Rajasthan received ₹300 crore under SASCI, the highest among all states. Trick: SASCI dairy = ₹300 crore, highest."
+ },
+ "ca-raj-184": {
+  "expl": "On 9 December 2026, Rajasthan was proposed for second place in the SKOCH governance award, against seventh place the previous year; the honour was proposed for the 19 December conference. Trick: SKOCH: 7 to 2 (proposed)."
+ },
+ "ca-raj-185": {
+  "expl": "In the assessment of 13-14 December 2026, daily expenditure fell from about ₹60 lakh to ₹12-14 lakh and annual saving was estimated at ₹160-180 crore; ₹11.7 crore was the April-July reduction. Trick: daily 60 to 12-14 lakh, annual saving 160-180."
+ },
+ "ca-raj-186": {
+  "expl": "On 12 December 2026 at Constitution Club, Jaipur, in the Rajasthan Innovation Conclave, the Chief Minister launched these three services of SMART (Service Management with AI and Real Time System) Phase-2 — pension verification will happen automatically through e-PDS ration biometric, in Palanhar the identification of school-going children of widowed mothers will be done from government records, and the name will be added to the ration card from the digital data of the birth certificate. Other options: Jan Aadhaar/RGHS/domicile are first-phase services; loan waiver, scholarship and licence are not in this phase. Trick: SMART-2 = pension-Palanhar-ration, all three 'without application'."
+ },
+ "ca-raj-187": {
+  "expl": "The DISHA 2.0 regional workshop of the Department of Justice (Ministry of Law) was held on 17 December 2026 at National Law University (NLU), Jodhpur, where the SAMVAD initiative was launched — it is for strengthening public engagement and legal awareness in the access-to-justice framework; Tele-Law, Nyaya Bandhu and Nyaya Setu were also showcased. Other options: the vision of a CSC in every Gram Panchayat and the target of raising pro bono lawyers from 11,000 to 20,000 were separate announcements, not SAMVAD's purpose; the Nyaya Setu AI chatbot is an already showcased initiative. Trick: SAMVAD = dialogue, that is public engagement + legal awareness, place NLU Jodhpur."
+ },
+ "ca-raj-188": {
+  "expl": "At the national NAKSHA seminar of the Department of Land Resources (Ministry of Rural Development) (17-18 December 2026, New Delhi), Rajasthan received the Promising Performer Award; the state stood first in the country in plot verification and fourth in Record of Rights (RoR), with implementation in 10 selected urban local bodies. NAKSHA = National Geospatial Knowledge-based Land Survey of Urban Habitations, under DILRMP. Other options: the Excellence Award went to Maharashtra and the Achiever Award to Chandigarh/Nagaland/Uttarakhand/Kerala; urban local bodies are 10, not 25. Trick: NAKSHA Rajasthan = Promising, plot 1, RoR 4, bodies 10."
+ },
+ "ca-raj-189": {
+  "expl": "On the night of 17-18 December 2026, by an order of the Personnel Department, 32 IAS officers were transferred; Praveen Gupta (1995 batch) became Additional Chief Secretary (Home, Home Guards, Prisons, State Bureau of Investigation), also holding charge of Law and Disaster Management and of Youth Affairs and Sports. Other options: Bhaskar A. Sawant moved from Home to the Public Works Department (PWD); Shreya Guha got Tourism-Art-Culture and T. Ravikant got the Industries Department. Trick: Home = Gupta, PWD = Sawant — the two swapped with each other."
+ },
+ "ca-raj-190": {
+  "expl": "According to the 20 December 2026 release (WE-GYAN Drishti) of the Information and Public Relations Department, Rajasthan, in three years more than 1.93 lakh appointments were given to youth in the government sector and loans of ₹109.54 crore were distributed under the Mukhyamantri Yuva Swarozgar Yojana. Other options: 1.25 lakh and ₹500 crore are not figures of this account; 2.25 lakh was a future estimated total, not appointments given; ₹109.54 crore is a loan, not a grant, and ₹1,093 crore is a ten-times-inflated figure. Trick: appointments 1.93 lakh, self-employment loan about ₹110 crore."
+ }
+};
+  Object.keys(X).forEach(function (id) { E[id] = Object.assign({}, E[id] || {}, X[id]); });
+})();
