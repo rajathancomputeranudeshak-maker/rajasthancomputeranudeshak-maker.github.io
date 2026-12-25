@@ -1,6 +1,6 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v186';
+var CACHE = 'ssca-test-series-v187';
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
   'tests.html', 'test.html', 'pyq.html', 'analysis.html',
@@ -11,7 +11,7 @@ var PRECACHE = [
   'assets/js/figure.js?v=170', 'assets/js/gk-hub.js?v=170', 'assets/js/home.js?v=170', 'assets/js/notes8020.js?v=170', 'assets/js/book-bhugol.js?v=170',
   'assets/js/progress.js?v=170', 'assets/js/pyq.js?v=170', 'assets/js/syllabus.js?v=170', 'assets/js/tests.js?v=170',
   'assets/js/vacancy.js?v=170', 'assets/js/feature389.js?v=170', 'assets/js/guide8.js?v=170', 'data/bank-index.js?v=170', 'data/site-counts.js?v=170', 'data/gk-hub-data.js?v=170', 'data/tests-meta.js?v=170',
-  'data/pyq-links.js?v=170', 'data/vacancy.js?v=170',
+  'data/vacancy.js?v=170',
   'favicon.svg', 'assets/logo-mark.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg', 'manifest.webmanifest'
   /* Bhaari data precache nahi (2026-12-22 audit: precache 2.96MB tha):
      data/tests.js (942 KB; halka tests-meta.js precache me hai taaki

@@ -137,7 +137,7 @@
     '<a class="btn ghost" href="coach.html#notes">नोट्स (Coach)</a></div>' +
     '<section class="panel" style="margin-top:14px"><h3>⭐ महत्वपूर्ण विषय — PYQ + बाहर के विश्लेषण से तुलना</h3>' +
     '<p>' + window.esc(v.important) + '</p><p class="sub">Cross-check स्रोत: ' +
-    v.sources.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">' + window.esc(s[0]) + ' ↗</a>'; }).join(' • ') +
+    v.sources.map(function (s) { return window.esc(s[0]); }).join(' • ') +
     '</p></section>' +
     (window.F389 ? window.F389.syllabusHtml(exam, false) : '') +
     '<h2 class="sec" id="syllabus">सिलेबस — खंड-वार, विषय-वार</h2>' + sections + analysisHtml() +

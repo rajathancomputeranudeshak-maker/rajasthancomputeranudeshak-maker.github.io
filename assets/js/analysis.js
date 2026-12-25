@@ -215,7 +215,7 @@
       '<p class="sub">हर भर्ती के महत्वपूर्ण विषय बाहर के syllabus/YouTube-channel विश्लेषण से जाँचे गए हैं; अंतिम प्राथमिकता ऊपर की असली PYQ गिनती से है। जहाँ बाहर की जानकारी हमारे PYQ से अलग है, वहाँ PYQ ही माना गया है।</p>' +
       window.VACANCY_ORDER.map(function (e) { var v = window.VACANCIES[e];
         return '<section class="panel" style="margin-top:12px"><h3>' + window.esc(v.label) + '</h3><p>' + window.esc(v.important) + '</p>' +
-          '<p class="sub">स्रोत: ' + v.sources.map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener noreferrer">' + window.esc(x[0]) + ' ↗</a>'; }).join(' • ') +
+          '<p class="sub">स्रोत: ' + v.sources.map(function (x) { return window.esc(x[0]); }).join(' • ') +
           ' • <a href="vacancy.html?exam=' + e + '">भर्ती पेज →</a></p></section>'; }).join('');
   }
   function allExamsHtml() {

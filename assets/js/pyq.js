@@ -58,25 +58,4 @@
     });
     render();
   }
-  function card(p) {
-    return '<article class="tcard"><div class="tags"><span class="tag pyq">PYQ ' + window.esc(p.year) + '</span>' +
-      '<span class="tag">' + (window.EXAM_LABEL[p.exam] || p.exam || '') + '</span>' +
-      (p.paper ? '<span class="tag topic">' + window.esc(p.paper) + '</span>' : '') +
-      '<span class="tag topic">' + (p.official ? 'आधिकारिक स्रोत' : 'सत्यापित संग्रह पृष्ठ') + '</span></div>' +
-      '<h3>' + window.esc(p.title) + '</h3>' +
-      (p.note ? '<p style="margin:0;color:var(--muted);font-size:14.5px">' + window.esc(p.note) + '</p>' : '') +
-      '<div class="spacer"></div>' +
-      '<a class="btn" href="' + window.esc(p.url) + '" target="_blank" rel="noopener noreferrer">पेपर खोलें / डाउनलोड करें ↗</a></article>';
-  }
-  var links = window.PYQ_LINKS || [];
-  var sh = document.getElementById('pyq-suchna-h'), ah = document.getElementById('pyq-anudeshak-h');
-  if (sh) sh.textContent = 'सूचना सहायक — पिछले पेपर (आधिकारिक लिंक: ' +
-    links.filter(function (x) { return x.exam === 'suchna'; }).length + ')';
-  if (ah) ah.textContent = 'कंप्यूटर अनुदेशक — पिछले पेपर (आधिकारिक लिंक: ' +
-    links.filter(function (x) { return x.exam === 'anudeshak'; }).length + ')';
-  var sEl = document.getElementById('pyq-suchna'), aEl = document.getElementById('pyq-anudeshak');
-  if (sEl) sEl.innerHTML = links.filter(function (p) { return p.exam === 'suchna'; }).map(card).join('') ||
-    '<div class="empty">लिंक शीघ्र जोड़े जाएँगे।</div>';
-  if (aEl) aEl.innerHTML = links.filter(function (p) { return p.exam === 'anudeshak'; }).map(card).join('') ||
-    '<div class="empty">लिंक शीघ्र जोड़े जाएँगे।</div>';
 })();

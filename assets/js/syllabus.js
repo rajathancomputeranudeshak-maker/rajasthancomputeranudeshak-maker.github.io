@@ -146,7 +146,7 @@
           (subs ? '<p>' + subs + '</p>' : '');
       }).join('');
       var src = (v.sources || []).map(function (x) {
-        return '<a href="' + window.esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + window.esc(x[0]) + ' \u2197</a>';
+        return window.esc(x[0]);
       }).join(' \u2022 ');
       return '<section class="panel" id="' + k + '" style="margin-top:16px"><h3>' + window.esc(v.label) + '</h3>' +
         '<ul class="pattern"><li><span>परीक्षा पैटर्न</span><b>' + window.esc(v.pattern) + '</b></li>' +
