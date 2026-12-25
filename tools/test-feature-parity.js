@@ -1,4 +1,4 @@
-/* Feature parity jaanch (v182): High-Yield 23/23, Analysis data 23/23,
+/* Feature parity jaanch (v182+v183): High-Yield 23/23, Analysis data 23/23,
    6 bharti ke 7 mock sirf apne asal PYQ se, repeat max-2, kathinai note
    se mel, Master Pack har bharti me sirf apne PYQ aur khaali nahi.
    Chalao: node tools/test-feature-parity.js */
@@ -15,7 +15,8 @@ function load(rel) { vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8
  'data/questions-library-pyq-4b.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-5b.js',
  'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js',
  'data/questions-library-pyq-9.js', 'data/vacancy.js', 'data/tests.js',
- 'data/pyq-repeat.js', 'data/master-pack.js', 'data/bank-index.js', 'data/site-counts.js'].forEach(load);
+ 'data/pyq-repeat.js', 'data/master-pack.js', 'data/bank-index.js', 'data/site-counts.js',
+ 'assets/js/coach-core.js', 'assets/js/app-features.js'].forEach(load);
 const bank = [].concat(window.QUESTIONS_CURRENT||[], window.QUESTIONS_POLICE_PYQ||[],
   window.QUESTIONS_PATWAR_PYQ||[], window.QUESTIONS_VDO_PYQ||[],
   window.QUESTIONS_LIBRARY_PYQ||[], window.QUESTIONS_PYQ||[]);
@@ -105,6 +106,84 @@ check('Master set = scores, 50 se bade nahi', EXAMS.every(e => {
 const SC = window.SITE_COUNTS || {};
 check('Site counts mel', SC.total === bank.length && SC.testsTotal === tests.length + 18,
   'bank ' + SC.total + '/' + bank.length + ', tests ' + SC.testsTotal + ' (tests.js ' + tests.length + ' + GK Hub 18)');
+
+/* 8. v183 bharti-lock: Pattern/Trap Drill, Roz 20, Kamzor Upvishay Drill
+   sab 23 bharti (+both) par sirf apne asal PYQ, AI/CA 0, drill ke andar
+   repeat 0, pool chhota ho to imaandar chhoti drill (bahar se bharai nahi) */
+const Coach = window.Coach, AppF = window.AppF;
+check('v183 Coach/AppF load', !!(Coach && Coach.bhartiPool && Coach.roz20Questions && AppF && AppF.patternOf));
+const TRACKS = EXAMS.concat(['both']);
+const ownOf = e => e === 'both'
+  ? new Set([...ownIds.suchna, ...ownIds.anudeshak]) : ownIds[e];
+let poolDetail = [], rozOk = true, trapDetail = [], patOk = true, weakOk = true;
+TRACKS.forEach(e => {
+  const own = ownOf(e);
+  const pool = Coach.bhartiPool(bank, e);
+  const poolIds = pool.map(q => q.id);
+  if (!(pool.length > 0 && new Set(poolIds).size === pool.length &&
+        poolIds.every(id => own.has(id)) &&
+        pool.every(q => q.source !== 'practice' && String(q.id).indexOf('ca-') !== 0))) poolDetail.push(e);
+  const roz = Coach.roz20Questions(bank, e, '2026-12-25', 20);
+  const roz2 = Coach.roz20Questions(bank, e, '2026-12-25', 20);
+  if (!(roz.length === 20 && new Set(roz.map(q => q.id)).size === 20 &&
+        roz.every(q => own.has(q.id) && q.subject !== 'current') &&
+        roz.map(q => q.id).join() === roz2.map(q => q.id).join())) rozOk = false;
+  const trap = pool.filter(q => AppF.isTrap(q));
+  const trapQs = AppF.seededShuffle(trap, 'trap:' + e + ':2026-12-25').slice(0, 10);
+  if (!(trapQs.length === Math.min(10, trap.length) &&
+        new Set(trapQs.map(q => q.id)).size === trapQs.length &&
+        trapQs.every(q => own.has(q.id)))) trapDetail.push('FAIL-' + e);
+  trapDetail.push(e + ':' + trapQs.length + '/' + trap.length);
+  Object.keys(AppF.PATTERNS).forEach(p => {
+    const pp = pool.filter(q => AppF.patternOf(q) === p);
+    if (!pp.every(q => own.has(q.id))) patOk = false;
+  });
+  /* Kamzor: apni 3 galti + dusri bharti ki 3 galti — soochi/drill sirf apni */
+  const mine = pool.filter(q => q.subtopic).slice(0, 3);
+  const otherExam = EXAMS.find(x => x !== e && ownOf(e) && ![...own].some(id => ownIds[x].has(id) && false)) || 'police';
+  const alien = bank.filter(q => q.subtopic && !own.has(q.id) && ownIds[otherExam] && ownIds[otherExam].has(q.id)).slice(0, 3);
+  const wrong = mine.map(q => q.id).concat(alien.map(q => q.id));
+  const queue = {}; alien.forEach(q => { queue[q.id] = { stage: 0 }; });
+  const wrongBefore = wrong.join(), queueBefore = JSON.stringify(queue);
+  const weak = Coach.weakSubtopics(byId, wrong, [], queue, 8, Coach.ownQids(e));
+  const weakOwn = weak.every(w => mine.some(q => q.subject === w.subject && q.subtopic === w.subtopic));
+  let drillOk = true;
+  if (weak.length) {
+    const drill = Coach.subtopicDrillQuestions(bank, weak[0].subject, weak[0].subtopic, 20, {},
+      'test:' + e, Coach.ownQids(e));
+    drillOk = drill.length > 0 && drill.length <= 20 &&
+      new Set(drill.map(q => q.id)).size === drill.length &&
+      drill.every(q => own.has(q.id) && String(q.id).indexOf('ca-') !== 0 && q.source !== 'practice');
+  }
+  /* Purani pragati na mite: input wrong/queue bilkul waisa ka waisa */
+  if (!(weak.length && weakOwn && drillOk && wrong.join() === wrongBefore &&
+        JSON.stringify(queue) === queueBefore)) weakOk = false;
+});
+check('v183 bhartiPool 23+both sirf apne PYQ, AI/CA 0, repeat 0', poolDetail.length === 0,
+  poolDetail.join(',') || TRACKS.map(e => e + ':' + Coach.bhartiPool(bank, e).length).join(' '));
+check('v183 Roz 20 har bharti me 20, apne PYQ, current-vishay 0, seed pakka', rozOk);
+check('v183 Pattern pool har bharti me apne PYQ ke andar', patOk);
+check('v183 Trap drill aakaar pool ke hisaab se (chhota pool = chhoti drill)', !trapDetail.some(x => x.indexOf('FAIL-') === 0), trapDetail.join(' '));
+check('v183 Kamzor Upvishay sirf apni galti/drill, purani pragati surakshit', weakOk);
+/* Fail-closed: tests-meta (qids bina) par pool khaali, dusri bharti se bharai nahi */
+const savedTests = window.TESTS;
+window.TESTS = savedTests.map(t => ({ id: t.id, type: t.type, exam: t.exam }));
+check('v183 qids bina pool band (fail-closed)', Coach.bhartiPool(bank, 'police').length === 0 &&
+  Coach.roz20Questions(bank, 'police', '2026-12-25', 20).length === 0);
+window.TESTS = savedTests;
+/* Code guard: purana poora-bank pool kahin bacha to nahi */
+const appF = fs.readFileSync(path.join(root, 'assets/js/app-features.js'), 'utf8');
+const coachJs = fs.readFileSync(path.join(root, 'assets/js/coach.js'), 'utf8');
+const top10 = fs.readFileSync(path.join(root, 'assets/js/top10.js'), 'utf8');
+check('v183 code guard: pattern/trap/roz/kamzor lock bandha hai',
+  appF.includes('ownPool().filter(function (q) { return patternOf(q) === p; })') &&
+  appF.includes('ownPool().filter(isTrap)') &&
+  appF.includes('Coach.roz20Questions(window.BANK, track, today, 20)') &&
+  !appF.includes('window.BANK.filter(function (q) { return patternOf') &&
+  !appF.includes('window.BANK.filter(isTrap)') &&
+  coachJs.includes('Coach.weakSubtopics(window.BANK_BY_ID') && coachJs.includes(', ownSet)') &&
+  top10.includes('Coach.roz20Questions(window.BANK,exam,dayKey(),20)') &&
+  appF.includes("roz20: 'ssca_roz20_v1'") && appF.includes("master: 'ssca_master_v1'"));
 
 console.log(fail ? ('\n' + fail + ' FAIL') : '\nALL PASS');
 process.exit(fail ? 1 : 0);

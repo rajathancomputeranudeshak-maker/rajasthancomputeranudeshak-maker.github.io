@@ -105,14 +105,40 @@
     var tests = root.TESTS || [];
     var key = track + ':' + tests.length + ':' + (tests[0] && tests[0].qids ? 1 : 0);
     if (ownCache[key]) return ownCache[key];
+    /* 'both' = Suchna + Anudeshak dono ke asal paper (Master Pack jaisa) */
+    var tracks = track === 'both' ? ['suchna', 'anudeshak'] : [track];
     var set = {}, n = 0;
     tests.forEach(function (t) {
-      if (t.type === 'pyq' && t.exam === track && t.qids) {
+      if (t.type === 'pyq' && tracks.indexOf(t.exam) !== -1 && t.qids) {
         t.qids.forEach(function (id) { if (!set[id]) { set[id] = 1; n++; } });
       }
     });
     ownCache = {}; ownCache[key] = n ? set : null;
     return ownCache[key];
+  }
+  /* Bharti-lock pool (v183): sirf usi bharti ke asal PYQ paper ke prashn.
+     CA (ca-*) aur AI/practice kabhi nahi. Tests-meta (qids bina) load ho
+     to pool khaali — dusri bharti se bharne ke bajaye band (fail-closed);
+     bulane wala pehle loadTestsFull kare. Ek prashn ek hi baar. */
+  function bhartiPool(bank, track) {
+    var own = ownQids(track);
+    if (!own) return [];
+    var seen = {}, out = [];
+    (bank || []).forEach(function (q) {
+      if (!q || seen[q.id] || !own[q.id]) return;
+      if (q.source === 'practice' || String(q.id).indexOf('ca-') === 0) return;
+      seen[q.id] = 1; out.push(q);
+    });
+    return out;
+  }
+  /* Roz 20 Tathya bharti-lock (v183): usi bharti ke asal PYQ, sab vishay
+     (Suchna/Anudeshak ko computer tathya bhi, sirf GK nahi). Samay-baddh
+     current-vishay wale purane PYQ tathya ke roop me nahi. Seed me bharti
+     hai, isliye home aur coach par usi bharti ke wahi 20 aate hain. */
+  function roz20Questions(bank, track, today, n) {
+    n = n || 20; today = today || dateKey();
+    var pool = bhartiPool(bank, track).filter(function (q) { return q.subject !== 'current'; });
+    return shuffled(pool, 'roz20:' + track + ':' + today).slice(0, n);
   }
 
   /* PYQ weightage per subject for a track, computed from transcribed PYQ data.
@@ -903,11 +929,15 @@
   /* --- Kamzor upvishay (subtopic) drill: galti + E/queue + chhode prashnon se ---
      attempts me sirf subject data hai, isliye upvishay asal galtiyon se niklega:
      wrong notebook (wazan 3), revision queue/E (2), chhode hue (1). */
-  function weakSubtopics(bankById, wrongIds, skippedIds, queue, limit) {
+  function weakSubtopics(bankById, wrongIds, skippedIds, queue, limit, ownSet) {
     var groups = {};
     function add(id, w, kind) {
       var q = bankById && bankById[id];
       if (!q || !q.subtopic) return;
+      /* Bharti-lock (v183): is bharti ke asal PYQ se bani galti hi ginegi.
+         Purani/dusri bharti ki pragati mitegi nahi, sirf is soochi se bahar
+         rahegi. ownSet na diya ho to purana vyavhaar (jaanch ke liye). */
+      if (ownSet && !ownSet[id]) return;
       var key = q.subject + '|' + q.subtopic;
       var g = groups[key] || (groups[key] =
         { subject: q.subject, subtopic: q.subtopic, score: 0, wrong: 0, queued: 0, skipped: 0, ids: {} });
@@ -935,14 +965,22 @@
   }
   /* Upvishay drill: usi subtopic ke PYQ prashn, unseen pehle,
      difficulty formula (lagbhag 25/35/40), pool chhota ho to usi subject se bharo. */
-  function subtopicDrillQuestions(bank, subject, subtopic, n, seen, seedStr) {
+  function subtopicDrillQuestions(bank, subject, subtopic, n, seen, seedStr, ownSet) {
     n = n || 20;
+    /* Bharti-lock (v183): ownSet ho to sirf usi bharti ke asal PYQ;
+       upvishay pool chhota ho to bharai bhi usi bharti ke usi vishay se,
+       dusri bharti/CA/AI se kabhi nahi. Pool phir bhi chhota rahe to
+       drill imaandari se chhoti banti hai. */
+    function inLock(q) {
+      return usableQ(q) && q.source !== 'practice' &&
+        String(q.id).indexOf('ca-') !== 0 && (!ownSet || ownSet[q.id]);
+    }
     var pool = (bank || []).filter(function (q) {
-      return usableQ(q) && q.subject === subject && q.subtopic === subtopic;
+      return inLock(q) && q.subject === subject && q.subtopic === subtopic;
     });
     if (pool.length < n) {
       var extra = (bank || []).filter(function (q) {
-        return usableQ(q) && q.subject === subject && q.subtopic !== subtopic;
+        return inLock(q) && q.subject === subject && q.subtopic !== subtopic;
       });
       pool = pool.concat(extra);
     }
@@ -1410,6 +1448,7 @@
     dateKey: dateKey, addDays: addDays, daysBetween: daysBetween,
     subjectWeights: subjectWeights, subjectStats: subjectStats, priorityList: priorityList,
     trackSubjects: trackSubjects, isGenericTrack: isGenericTrack, poolFor: poolFor,
+    ownQids: ownQids, bhartiPool: bhartiPool, roz20Questions: roz20Questions,
     highYield: highYield,
     allocate: allocate, diagnosticQuestions: diagnosticQuestions,
     adaptiveQuestions: adaptiveQuestions, difficultyMix: difficultyMix, recentAccuracy: recentAccuracy,

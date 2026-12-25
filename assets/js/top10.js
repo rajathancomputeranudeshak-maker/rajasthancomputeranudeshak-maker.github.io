@@ -118,21 +118,19 @@ if(part1){
  if(hb)hb.onclick=function(){
   if(plan.step===0){
    hb.disabled=true;hb.textContent='तथ्य लोड हो रहे हैं…';
-   Promise.all([window.loadBank(),window.loadHindi?window.loadHindi().catch(function(){}):Promise.resolve()]).then(function(){
-    /* Coach roz20 wala hi pool + seed (v168 P1): home aur coach ke 20
-       tathya ek hi, dohraav nahi. Dikhaye gaye tathya ssca_roz20_v1 me
-       gin kar likhe jate hain — manual tick nahi. */
-    var gkSubs=['history','geography','culture','polity','economy','science','current','district'];
-    var pool=(window.BANK||[]).filter(function(q){return q.pyqPaper&&gkSubs.indexOf(q.subject)!==-1;});
-    function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-    var seedS=hash('roz20:'+dayKey())||1;
-    function rnd(){seedS^=seedS<<13;seedS^=seedS>>>17;seedS^=seedS<<5;return (seedS>>>0)/4294967296;}
-    var shuffledPool=pool.slice();
-    for(var i2=shuffledPool.length-1;i2>0;i2--){var j2=Math.floor(rnd()*(i2+1));var tmp=shuffledPool[i2];shuffledPool[i2]=shuffledPool[j2];shuffledPool[j2]=tmp;}
-    var facts=shuffledPool.slice(0,20);
+   Promise.all([window.loadBank(),window.loadTestsFull?window.loadTestsFull().catch(function(){}):Promise.resolve(),window.loadHindi?window.loadHindi().catch(function(){}):Promise.resolve()]).then(function(){
+    /* Bharti-lock Roz 20 (v183): sirf chuni bharti ke asal PYQ, coach wala
+       hi pool + seed — home aur coach ke 20 tathya ek hi. Bharti na chuni
+       ho to dusri bharti ke tathya nahi dikhenge, kadam pura nahi ginega.
+       Dikhaye gaye tathya ssca_roz20_v1 me gin kar likhe jate hain. */
+    var facts=(exam&&window.Coach&&window.Coach.roz20Questions)?window.Coach.roz20Questions(window.BANK,exam,dayKey(),20):[];
+    if(!facts.length){
+     document.getElementById('hour-area').innerHTML='<p>पहले अपनी भर्ती चुनो — रोज़ के 20 तथ्य सिर्फ़ <b>आपकी भर्ती के अपने असली PYQ</b> से आते हैं, दूसरी भर्ती के नहीं।</p><a class="btn small" href="#onboard">भर्ती चुनो →</a>';
+     hb.disabled=false;hb.textContent='▶ आज का 1 घंटा शुरू करो';return;
+    }
     var rozSeen=read('ssca_roz20_v1',{});facts.forEach(function(q){rozSeen[q.id]=dayKey();});write('ssca_roz20_v1',rozSeen);
     if(window.Coach&&window.Coach.mergeMissionStates)window.Coach.mergeMissionStates(dayKey());
-    document.getElementById('hour-area').innerHTML='<h4>आज के 20 तथ्य</h4><ol class="fact-list">'+
+    document.getElementById('hour-area').innerHTML='<h4>आज के '+facts.length+' तथ्य — '+esc(EXAMS[exam][0])+' के असली PYQ से</h4><ol class="fact-list">'+
      facts.map(function(q){return '<li><b>'+esc(window.displayQ?window.displayQ(q).q:q.q)+'</b><br>उत्तर: '+esc(window.displayQ?window.displayQ(q).options[q.answer]:q.options[q.answer])+'<br><span class="sub">'+esc(q.explanation)+' ('+esc(window.cleanSource ? window.cleanSource(q.source) : q.source)+')</span></li>';}).join('')+
      '</ol><button class="btn" type="button" id="hour-next">तथ्य पढ़ लिए — टॉपिक टेस्ट पर चलो →</button>';
     hb.style.display='none';
@@ -153,7 +151,7 @@ var part3=document.getElementById('part-revision');
 if(part3){
  part3.innerHTML='<h2 class="sec part-head">3️⃣ Revision</h2><div class="top10-grid">'+
   '<section class="panel"><h3>📕 गलती रजिस्टर</h3><p>'+wrong.length+' खुली गलती — कल, 3रे और 7वें दिन लौटती हैं।</p><a class="btn small" href="progress.html#notebook">खोलो →</a></section>'+
-  '<section class="panel"><h3>⚡ रोज़ 20 तथ्य</h3><p>सबसे ज़्यादा दोहराए जाने वाले 20 तथ्य, 5 मिनट।</p><a class="btn small" href="coach.html#roz20-btn">आज के 20 खोलो →</a></section>'+
+  '<section class="panel"><h3>⚡ रोज़ 20 तथ्य</h3><p>'+(exam?esc(EXAMS[exam][0])+' के अपने असली PYQ से 20 तथ्य, 5 मिनट।':'आपकी भर्ती के अपने असली PYQ से 20 तथ्य, 5 मिनट।')+'</p><a class="btn small" href="coach.html#roz20-btn">आज के 20 खोलो →</a></section>'+
   '<section class="panel"><h3>📄 1-Page Revision</h3><p>हर विषय का एक पेज — परीक्षा से पहले वाली रात के लिए।</p><a class="btn small" href="revision.html">1-Page खोलो →</a></section>'+
   '<section class="panel"><h3>📰 करेंट अफेयर्स</h3><p>महीना-दर-महीना, राजस्थान + भारत। World CA नहीं।</p><a class="btn small" href="current-affairs.html">CA पेज खोलो →</a></section></div>';
 }

@@ -290,14 +290,16 @@
       }).join('') : '<p>Master Pack data load नहीं हुआ।</p>') +
       '</div></div>';
 
-    html += '<h2 class="sec">10. Pattern Drill + Trap Drill</h2>' +
-      '<p class="sub">प्रश्न का <b>pattern</b> पहचानना आधी लड़ाई है। अपनी कमज़ोर pattern चुनकर 20 प्रश्न की drill करें। ' +
-      '<b>Trap Drill</b> रोज़ 10 hard जाल वाले प्रश्न — हल में "जाल कहाँ था" समझाया जाएगा।</p>' +
+    html += '<h2 class="sec">10. Pattern Drill + Trap Drill — ' + esc(ctx.trackLabel) + '</h2>' +
+      '<p class="sub">प्रश्न का <b>pattern</b> पहचानना आधी लड़ाई है। अपनी कमज़ोर pattern चुनकर drill करें। ' +
+      '<b>Trap Drill</b> रोज़ hard जाल वाले प्रश्न — हल में "जाल कहाँ था" समझाया जाएगा। ' +
+      'सिर्फ़ <b>' + esc(ctx.trackLabel) + ' के अपने असली PYQ</b> से — दूसरी भर्ती के प्रश्न नहीं मिलते; ' +
+      'किसी pattern का pool छोटा हो तो drill ईमानदारी से छोटी बनेगी, बाहर से नहीं भरी जाएगी।</p>' +
       '<div class="panel"><div class="drill-btns" id="pattern-btns">' +
       Object.keys(PATTERNS).map(function (p) {
         return '<button class="btn" type="button" data-pattern="' + p + '">' + PATTERNS[p] + '</button>';
       }).join('') +
-      '<button class="btn saffron" type="button" id="trap-btn">🪤 आज की Trap Drill (10 प्रश्न)</button>' +
+      '<button class="btn saffron" type="button" id="trap-btn">🪤 आज की Trap Drill</button>' +
       '</div><p class="sub" id="pattern-note" style="margin-top:10px"></p></div>';
 
     html += '<h2 class="sec">11. Score Blueprint — अंक का नक्शा (' + esc(ctx.trackLabel) + ', कुल ' + maxMarks + ' अंक)</h2>' +
@@ -320,8 +322,8 @@
 
     html += '<h2 class="sec">12. रोज़ 20 तथ्य + Flashcards</h2>' +
       '<div class="two-col">' +
-      '<div class="panel"><h3>📌 आज के 20 तथ्य (असली PYQ से)</h3>' +
-      '<p>रोज़ 20 असली PYQ तथ्य — पहले खुद सोचें, फिर एक tap पर उत्तर + व्याख्या देखें।</p>' +
+      '<div class="panel"><h3>📌 आज के 20 तथ्य — ' + esc(ctx.trackLabel) + ' के असली PYQ से</h3>' +
+      '<p>रोज़ 20 तथ्य सिर्फ़ <b>' + esc(ctx.trackLabel) + ' के अपने असली PYQ</b> से (सभी विषय, सिर्फ़ GK नहीं) — पहले खुद सोचें, फिर एक tap पर उत्तर + व्याख्या देखें।</p>' +
       '<button class="btn saffron" type="button" id="roz20-btn">आज के 20 तथ्य खोलें</button>' +
       '<div id="roz20-list" style="margin-top:12px"></div></div>' +
       '<div class="panel"><h3>🃏 Flashcards — याद है / भूल गया</h3>' +
@@ -368,34 +370,52 @@
     });
     function withBank(btn, fn) {
       var old = btn.textContent; btn.disabled = true; btn.textContent = 'प्रश्न लोड हो रहे हैं…';
-      window.loadBank().then(function () { btn.disabled = false; btn.textContent = old; fn(); })
+      /* Bharti-lock ke liye asal paper ke qids chahiye — tests-full bhi load karo */
+      var full = window.loadTestsFull ? window.loadTestsFull() : Promise.resolve();
+      Promise.all([window.loadBank(), full]).then(function () { btn.disabled = false; btn.textContent = old; fn(); })
         .catch(function () { btn.disabled = false; btn.textContent = old; });
+    }
+    function ownPool() {
+      return window.Coach && window.Coach.bhartiPool ? window.Coach.bhartiPool(window.BANK, track) : [];
     }
     Array.prototype.forEach.call(el.querySelectorAll('[data-pattern]'), function (b) {
       b.addEventListener('click', function () {
         var p = b.getAttribute('data-pattern');
         withBank(b, function () {
-          var pool = window.BANK.filter(function (q) { return patternOf(q) === p; });
+          var pool = ownPool().filter(function (q) { return patternOf(q) === p; });
           var note = document.getElementById('pattern-note');
-          if (note) note.textContent = PATTERNS[p] + ' pattern के कुल ' + pool.length + ' प्रश्न बैंक में हैं।';
+          if (!pool.length) {
+            if (note) note.textContent = ctx.trackLabel + ' के अपने असली PYQ में ' + PATTERNS[p] +
+              ' pattern का कोई प्रश्न नहीं है — दूसरी भर्ती से भरकर drill नहीं बनाई जाएगी। कोई दूसरा pattern चुनें।';
+            return;
+          }
+          if (note) note.textContent = PATTERNS[p] + ' pattern के कुल ' + pool.length + ' प्रश्न ' +
+            ctx.trackLabel + ' के अपने असली PYQ में हैं।';
           var mix = { easy: 4, medium: 8, hard: 8 }, out = [], used = {};
           ['easy', 'medium', 'hard'].forEach(function (d) {
-            seededShuffle(pool.filter(function (q) { return q.difficulty === d; }), 'pattern:' + p + ':' + d + ':' + today)
+            seededShuffle(pool.filter(function (q) { return q.difficulty === d; }), 'pattern:' + track + ':' + p + ':' + d + ':' + today)
               .slice(0, mix[d]).forEach(function (q) { out.push(q); used[q.id] = 1; });
           });
-          seededShuffle(pool, 'pattern:fill:' + p + ':' + today).forEach(function (q) {
+          seededShuffle(pool, 'pattern:fill:' + track + ':' + p + ':' + today).forEach(function (q) {
             if (out.length < 20 && !used[q.id]) { out.push(q); used[q.id] = 1; }
           });
-          ctx.launchDynamic('pattern-' + p, 'Pattern Drill — ' + PATTERNS[p], out.slice(0, 20), 20, ctx.negForTrack());
+          var qs = out.slice(0, 20);
+          ctx.launchDynamic('pattern-' + p, 'Pattern Drill — ' + PATTERNS[p] + ' (' + ctx.trackLabel + ', ' + qs.length + ' प्रश्न)', qs, qs.length, ctx.negForTrack());
         });
       });
     });
     var trapBtn = document.getElementById('trap-btn');
     if (trapBtn) trapBtn.addEventListener('click', function () {
       withBank(trapBtn, function () {
-        var pool = window.BANK.filter(isTrap);
-        var qs = seededShuffle(pool, 'trap:' + today).slice(0, 10);
-        ctx.launchDynamic('trap', 'Trap Drill — ' + today + ' (जाल वाले 10 प्रश्न)', qs, 10, ctx.negForTrack());
+        var pool = ownPool().filter(isTrap);
+        var note = document.getElementById('pattern-note');
+        if (!pool.length) {
+          if (note) note.textContent = ctx.trackLabel + ' के अपने असली PYQ में hard जाल (trap) वाला कोई प्रश्न नहीं है — ' +
+            'दूसरी भर्ती से भरकर Trap Drill नहीं बनाई जाएगी। Pattern Drill करें।';
+          return;
+        }
+        var qs = seededShuffle(pool, 'trap:' + track + ':' + today).slice(0, 10);
+        ctx.launchDynamic('trap', 'Trap Drill — ' + today + ' (' + ctx.trackLabel + ', जाल वाले ' + qs.length + ' प्रश्न)', qs, qs.length, ctx.negForTrack());
       });
     });
     var bpSel = document.getElementById('bp-target');
@@ -405,12 +425,16 @@
     var rozBtn = document.getElementById('roz20-btn');
     if (rozBtn) rozBtn.addEventListener('click', function () {
       withBank(rozBtn, function () {
-        var gk = ['history', 'geography', 'culture', 'polity', 'economy', 'science', 'current', 'district'];
-        var pool = window.BANK.filter(function (q) { return q.pyqPaper && gk.indexOf(q.subject) !== -1; });
-        var qs = seededShuffle(pool, 'roz20:' + today).slice(0, 20);
+        var qs = window.Coach && window.Coach.roz20Questions
+          ? window.Coach.roz20Questions(window.BANK, track, today, 20) : [];
+        if (!qs.length) {
+          document.getElementById('roz20-list').innerHTML =
+            '<p class="sub">' + esc(ctx.trackLabel) + ' के अपने असली PYQ अभी load नहीं हुए — फिर कोशिश करें। दूसरी भर्ती के तथ्य नहीं दिखाए जाएँगे।</p>';
+          return;
+        }
         var seen = read(KEYS.roz20, {});
         document.getElementById('roz20-list').innerHTML =
-          '<p class="sub">' + qs.filter(function (q) { return seen[q.id]; }).length + '/20 देखे जा चुके हैं</p>' +
+          '<p class="sub">' + qs.filter(function (q) { return seen[q.id]; }).length + '/' + qs.length + ' देखे जा चुके हैं</p>' +
           qs.map(function (q, i) {
             return '<div class="roz-card"><b>' + (i + 1) + '. ' + esc(window.subjectLabel(q.subject)) +
               (q.subtopic ? ' • ' + esc(q.subtopic) : '') + '</b>' + qChips(q) +
@@ -524,7 +548,7 @@
   window.AppF = {
     KEYS: KEYS, PATTERNS: PATTERNS, patternOf: patternOf, isTrap: isTrap,
     trapNote: trapNote, qChips: qChips, reportBtn: reportBtn, bindReports: bindReports,
-    recordFinish: recordFinish, printOMR: printOMR, renderCoach: renderCoach,
+    recordFinish: recordFinish, printOMR: printOMR, renderCoach: renderCoach, seededShuffle: seededShuffle,
     masterState: masterState, masterFor: masterFor, reports: reports
   };
 })();
