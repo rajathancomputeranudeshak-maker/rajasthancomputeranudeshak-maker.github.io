@@ -109,7 +109,7 @@
       '<p class="sub">कुल <b>' + grand + ' असली PYQ</b> (' + papers.length + ' पेपर) से गिना गया' +
       (papers.length < pyq.length ? ' — यह विश्लेषण उपलब्ध ' + pyq.length + ' पेपरों में से ' + papers.length + ' पर है, बाकी पेपर नीचे PYQ सूची में हैं' : '') +
       '। Trend = सबसे पुराने बनाम सबसे नए पेपर में विषय का हिस्सा।</p>' +
-      '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>विषय</th>' +
+      '<div class="vac-analysis-wrap"><table class="analysis vac-analysis"><thead><tr><th>विषय</th>' +
       papers.map(function (pp) { return '<th>' + pp.label + '<br>(' + pp.total + ')</th>'; }).join('') +
       '<th>कुल</th><th>भार</th><th>Trend</th><th>अभ्यास</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }

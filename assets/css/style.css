@@ -965,3 +965,45 @@ img.logo-mark{object-fit:contain;padding:2px;box-sizing:border-box}
 .bharti-chip{display:flex;align-items:center;justify-content:center;text-align:center;font-size:13.5px!important;line-height:1.3;padding:8px 10px;min-height:42px;border-radius:12px;text-decoration:none;overflow-wrap:anywhere}
 .filters{max-height:45vh;overflow-y:auto}
 @media(max-width:720px){.bharti-grid{grid-template-columns:1fr 1fr;gap:7px}.bharti-chip{font-size:12.5px!important;padding:7px 6px;min-height:40px}.bharti-picker summary b{font-size:14px}}
+
+/* ===== v179 vacancy mobile fix: vishay naam vertical (ek akshar/line) na tute =====
+   Jad: .syl-name par overflow-wrap:anywhere tha — isse naam ka min-content
+   1 akshar ban jata hai, aur saath wala lamba %/status text (grid ka auto
+   column, 481-720px par white-space:nowrap) poori chaudaai le leta tha,
+   naam wala minmax(0,1fr) column ~0 par crush ho jata tha.
+   Fix: naam break-word (shabd-poora wrap), % column ki chaudaai bandhi hui,
+   mobile par naam ko hamesha badi hissedari. */
+.syl-name{overflow-wrap:break-word;word-break:normal;line-height:1.45}
+.syl-name b,.syl-name small{overflow-wrap:break-word;word-break:normal}
+.syl-pct{white-space:normal;overflow-wrap:break-word;word-break:normal;min-width:0}
+.syl-row{grid-template-columns:minmax(150px,1.3fr) minmax(56px,1fr) minmax(0,240px)}
+/* Syllabus khand ki topic-row: naam ko pakki jagah, status/button sikude nahi;
+   jagah kam ho to button agli line me jaye, naam vertical na ho */
+.syl-topic>span:first-child{flex:1 1 180px;min-width:min(180px,100%);overflow-wrap:break-word;word-break:normal;line-height:1.45}
+.syl-topic>.sub{flex:none;white-space:nowrap}
+@media(max-width:720px){
+  .syl-panel{padding:16px 14px}
+  .syl-row{grid-template-columns:minmax(0,1fr) minmax(0,42%);gap:6px 10px;padding:12px 4px;align-items:start}
+  .syl-row .syl-bar{grid-column:1/-1;order:3}
+  .syl-pct{text-align:right}
+  .syl-topic{gap:8px}
+}
+@media(max-width:380px){
+  .syl-row{grid-template-columns:minmax(0,1fr) minmax(0,44%)}
+}
+/* PYQ vishleshan table (vacancy): table apni asal chaudaai le, wrapper
+   horizontal scroll kare — column sikud kar naam vertical nahi hoga.
+   Vishay column sticky hai: scroll par bhi naam hamesha dikhta hai. */
+.vac-analysis-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:var(--radius)}
+table.analysis.vac-analysis{display:table;width:max-content;min-width:100%;max-width:none}
+table.analysis.vac-analysis th,table.analysis.vac-analysis td{white-space:nowrap}
+table.analysis.vac-analysis th:first-child,table.analysis.vac-analysis td:first-child{
+  white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.45;
+  min-width:148px;max-width:190px;position:sticky;left:0;z-index:1;
+  background:var(--card);box-shadow:1px 0 0 var(--line)}
+table.analysis.vac-analysis thead th:first-child{z-index:2;background:#eef4fa}
+[data-theme="dark"] table.analysis.vac-analysis thead th:first-child{background:#1b2c47}
+@media(max-width:720px){
+  table.analysis.vac-analysis th,table.analysis.vac-analysis td{padding:9px 10px;font-size:calc(14px*var(--fs))}
+  table.analysis.vac-analysis th:first-child,table.analysis.vac-analysis td:first-child{min-width:132px;max-width:160px}
+}
