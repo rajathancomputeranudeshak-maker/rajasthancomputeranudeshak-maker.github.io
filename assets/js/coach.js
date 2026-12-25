@@ -192,13 +192,13 @@
           (stats[e.subject] && (stats[e.subject].attempted != null ? stats[e.subject].attempted : stats[e.subject].total) >= 5
             ? ', आपकी सटीकता ' + Math.round(stats[e.subject].scorePct * 100) + '%'
             : ', अभी शुरू नहीं हुआ') +
-          ' <a href="tests.html?subject=' + e.subject + '">टॉपिक टेस्ट</a>' +
+          ' <a href="tests.html?type=topic&subject=' + e.subject + '">टॉपिक टेस्ट</a>' +
           (pyqSet ? ' • <a href="test.html?id=' + encodeURIComponent(pyqSet.id) + '">PYQ सेट</a>' : '') + '</li>';
       }).join('') + '</ol>' +
       (hy.subtopics.length
         ? '<h3 style="margin-top:14px">बार-बार आने वाले उपविषय</h3><p>' +
           hy.subtopics.slice(0, 8).map(function (e) {
-            return '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="tests.html?subject=' + e.subject + '">' +
+            return '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="tests.html?type=topic&subject=' + e.subject + '">' +
               window.esc(e.subtopic) + ' (' + e.trackTotal + ' बार)</a>';
           }).join(' ') + '</p>'
         : '') +
@@ -227,7 +227,7 @@
       var d = stats[s];
       var pct = d && (d.attempted != null ? d.attempted : d.total) >= 5 ? Math.round(d.scorePct * 100) : null;
       var cls = pct === null ? 'heat-none' : pct < 40 ? 'heat-weak' : pct < 70 ? 'heat-mid' : 'heat-strong';
-      return '<a class="heat ' + cls + '" href="tests.html?subject=' + s + '"><b>' + window.esc(window.subjectLabel(s)) + '</b>' +
+      return '<a class="heat ' + cls + '" href="tests.html?type=topic&subject=' + s + '"><b>' + window.esc(window.subjectLabel(s)) + '</b>' +
         '<span>' + (s === 'panchayat' && track === 'vdo' ? 'भार ' + Math.round(weights[s] * 100) + '% (syllabus floor — PYQ में अर्थ/राजनीति में गिना जाता है)' : s === 'law' && track === 'police' ? 'भार ' + Math.round(weights[s] * 100) + '% (syllabus floor)' : 'PYQ भार ' + Math.round(weights[s] * 100) + '%') +
         (hyTop[s] ? ' • 🔥 High-Yield (' + hyTop[s] + ' PYQ)' : '') + '</span>' +
         '<span>' + (pct === null ? 'अभी शुरू नहीं' : 'सटीकता ' + pct + '% (' + d.total + ' प्रश्न)') + '</span></a>';
@@ -238,7 +238,7 @@
       return '<li><b>' + window.esc(window.subjectLabel(p.subject)) + '</b> — ' +
         (p.covered ? 'सटीकता ' + p.scorePct + '%' : 'अभी शुरू नहीं हुआ') +
         ', PYQ भार ' + Math.round(p.weight * 100) + '% ' +
-        '<a href="tests.html?subject=' + p.subject + '">टेस्ट दें</a>' +
+        '<a href="tests.html?type=topic&subject=' + p.subject + '">टेस्ट दें</a>' +
         (window.NOTES && window.NOTES[p.subject] ? ' • <a href="#notes" data-note="' + p.subject + '" class="note-jump">नोट्स पढ़ें</a>' : '') +
         '</li>';
     }).join('') + '</ol></div>';
@@ -345,12 +345,14 @@
     if (item.kind === 'study') {
       var note = window.NOTES && window.NOTES[item.subject];
       return (note ? '<a class="btn small ghost note-jump" href="#notes" data-note="' + item.subject + '">नोट्स</a> ' : '') +
-        '<a class="btn small" href="tests.html?subject=' + item.subject + '">टॉपिक टेस्ट</a>';
+        '<a class="btn small" href="tests.html?type=topic&subject=' + item.subject +
+        (track && track !== 'both' ? '&exam=' + track : '') + '">टॉपिक टेस्ट</a>';
     }
     if (item.kind === 'adaptive') return '<button class="btn small saffron" data-act="adaptive" data-n="' + item.n + '" type="button">शुरू करें</button>';
     if (item.kind === 'revision') return '<button class="btn small saffron" data-act="revision" type="button">शुरू करें</button>';
     if (item.kind === 'typing') return '<a class="btn small" href="#typing">टाइपिंग करें</a>';
-    if (item.kind === 'mock') return '<a class="btn small saffron" href="tests.html?type=mock">मॉक चुनें</a>';
+    if (item.kind === 'mock') return '<a class="btn small saffron" href="tests.html?type=mock' +
+      (track && track !== 'both' ? '&exam=' + track : '') + '">मॉक चुनें</a>';
     return '';
   }
   function renderMission() {
@@ -416,7 +418,7 @@
         return '<h4 class="note-h">' + window.esc(sec.h) + '</h4><ul class="note-points">' +
           sec.points.map(function (p) { return '<li>' + window.esc(p) + '</li>'; }).join('') + '</ul>';
       }).join('') +
-      '<div class="btn-row" style="margin-top:14px"><a class="btn" href="tests.html?subject=' + (currentNote === 'makkhan' ? 'geography' : currentNote) + '">' + (currentNote === 'makkhan' ? 'भूगोल टेस्ट से शुरुआत करें' : 'इस विषय के टेस्ट दें') + '</a>' +
+      '<div class="btn-row" style="margin-top:14px"><a class="btn" href="tests.html?type=topic&subject=' + (currentNote === 'makkhan' ? 'geography' : currentNote) + '">' + (currentNote === 'makkhan' ? 'भूगोल टेस्ट से शुरुआत करें' : 'इस विषय के टेस्ट दें') + '</a>' +
       (pyqSet ? '<a class="btn ghost" href="test.html?id=' + encodeURIComponent(pyqSet.id) + '">PYQ सेट दें</a>' : '') + '</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-note-chip]'), function (b) {
       b.addEventListener('click', function () { currentNote = b.getAttribute('data-note-chip'); renderNotes(); });
@@ -441,10 +443,19 @@
 
   /* ---------- Actions ---------- */
   function withBank(btn, fn) {
-    if (window.bankLoaded()) { fn(); return; }
     var old = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = 'प्रश्न लोड हो रहे हैं…'; }
-    window.loadBank().then(fn).catch(function () {
+    /* Generic bharti ka pool apne PYQ paper ke qids se banta hai (v168 P1):
+       tests-full aaye bina adaptive/diagnostic sirf CA par gir sakta tha,
+       isliye bank ke saath tests-full bhi pakka load karo. */
+    var prep = window.bankLoaded() ? Promise.resolve() : window.loadBank();
+    if (window.loadTestsFull && !window.TESTS_FULL) {
+      prep = prep.then(function () { return window.loadTestsFull().catch(function () {}); });
+    }
+    prep.then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = old; }
+      fn();
+    }).catch(function () {
       if (btn) { btn.disabled = false; btn.textContent = old; }
       alert('प्रश्न लोड नहीं हुए — इंटरनेट जाँचकर फिर कोशिश करें।');
     });
@@ -498,7 +509,7 @@
   document.getElementById('diag-btn').addEventListener('click', function () {
     var btn = this;
     withBank(btn, function () {
-      var qs = Coach.diagnosticQuestions(window.BANK, track, 50, 'diagnostic:' + today + ':' + attempts.length);
+      var qs = Coach.diagnosticQuestions(window.BANK, track, 50, 'diagnostic:' + today + ':' + attempts.length, Coach.seen());
       launchDynamic('diagnostic', 'डायग्नोस्टिक टेस्ट — आपका स्तर जानें', qs, 50, negForTrack());
     });
   });
@@ -508,7 +519,7 @@
   if (sprintBtn) sprintBtn.addEventListener('click', function () {
     var btn = this;
     withBank(btn, function () {
-      var qs = Coach.sprintQuestions(window.BANK, track, attempts, Coach.revisionQueue(), today, 20);
+      var qs = Coach.sprintQuestions(window.BANK, track, attempts, Coach.revisionQueue(), today, 20, Coach.seen());
       launchDynamic('sprint', 'Daily Rapid Revision Sprint — ' + today, qs, 15, negForTrack());
     });
   });

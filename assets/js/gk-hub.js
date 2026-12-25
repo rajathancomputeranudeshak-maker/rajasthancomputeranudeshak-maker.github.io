@@ -39,7 +39,7 @@
   var rajSubjectsEl = document.getElementById('raj-subjects');
   if (rajSubjectsEl) {
     rajSubjectsEl.innerHTML = RAJ_SUBJECTS.map(function (s) {
-      return '<a class="cat-card" href="tests.html?subject=' + s[0] + '"><h3>' + esc(s[1]) + '</h3>' +
+      return '<a class="cat-card" href="tests.html?type=topic&subject=' + s[0] + '"><h3>' + esc(s[1]) + '</h3>' +
         '<div class="en">टॉपिक टेस्ट देखें</div></a>';
     }).join('');
   }
@@ -63,7 +63,7 @@
       return '<a class="cat-card" href="#india-gk"><h3>' + esc(s[1]) + '</h3>' +
         '<div class="en">भारत GK mock में ' + (indBy[s[0]] || 0) + ' प्रश्न — mock देखें</div></a>';
     }).join('') +
-      '<a class="cat-card" href="tests.html?subject=india-gk"><h3>भारत GK टॉपिक टेस्ट</h3>' +
+      '<a class="cat-card" href="tests.html?type=topic&subject=india-gk"><h3>भारत GK टॉपिक टेस्ट</h3>' +
       '<div class="en">अलग PYQ टेस्ट देखें</div></a>';
   }
   cards('ind-mocks', indTests);

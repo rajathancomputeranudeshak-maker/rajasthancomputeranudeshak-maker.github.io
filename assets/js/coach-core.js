@@ -130,12 +130,25 @@
       (bank || []).forEach(function (q) {
         if (own && own[q.id] && raw[q.subject] != null) { raw[q.subject]++; ownTotal++; }
       });
+      if (!ownTotal && root.BANK_INDEX && root.BANK_INDEX.pyqByExamSubject &&
+          root.BANK_INDEX.pyqByExamSubject[track]) {
+        /* Bank/tests-full load na ho tab bhi PYQ-bhaar (v168 P1): bank-index
+           me har bharti ke asal PYQ paper se vishay-ginati pehle se hai,
+           isliye home aur coach ke study vishay ek jaise bante hain. */
+        var bySubj = root.BANK_INDEX.pyqByExamSubject[track];
+        Object.keys(bySubj).forEach(function (x) {
+          if (raw[x] != null) { raw[x] += bySubj[x]; ownTotal += bySubj[x]; }
+        });
+        if (ownTotal && raw.current != null) {
+          raw.current += Math.max(1, Math.round(ownTotal * 0.04));
+        }
+      }
       if (!ownTotal) {
         var secs = (root.VACANCIES[track].sections || []);
         secs.forEach(function (sec) {
           (sec.subjects || []).forEach(function (x) { if (raw[x] != null) raw[x] += 2; });
         });
-      } else if (raw.current != null) {
+      } else if (raw.current != null && own && ownTotal) {
         raw.current += Math.max(1, Math.round(ownTotal * 0.04));
       }
       var totG = 0;
@@ -365,7 +378,7 @@
   }
 
   /* Diagnostic: 50 PYQ questions sampled by PYQ weightage */
-  function diagnosticQuestions(bank, track, n, seedStr) {
+  function diagnosticQuestions(bank, track, n, seedStr, seen) {
     n = n || 50;
     var weights = subjectWeights(bank, track);
     var alloc = allocate(weights, n, 1);
@@ -391,8 +404,17 @@
     Object.keys(alloc).forEach(function (s) {
       if (!alloc[s]) return;
       var pool = poolFor(bank, track, s);
-      pickByDifficulty(pool, alloc[s], { easy: 0.4, medium: 0.45, hard: 0.15 }, seedStr + ':' + s)
-        .forEach(function (q) { if (!usedD[q.id]) { usedD[q.id] = 1; out.push(q); } });
+      /* Pehle na dekhe prashn pehle (v168): seen pool sirf kami par */
+      var fresh = seen ? pool.filter(function (q) { return !seen[q.id]; }) : pool;
+      var picked = pickByDifficulty(fresh, Math.min(alloc[s], fresh.length),
+        { easy: 0.4, medium: 0.45, hard: 0.15 }, seedStr + ':' + s);
+      if (picked.length < alloc[s]) {
+        pickByDifficulty(pool.filter(function (q) {
+          return picked.indexOf(q) === -1;
+        }), alloc[s] - picked.length, { easy: 0.4, medium: 0.45, hard: 0.15 }, seedStr + ':' + s + ':seen')
+          .forEach(function (q) { picked.push(q); });
+      }
+      picked.forEach(function (q) { if (!usedD[q.id]) { usedD[q.id] = 1; out.push(q); } });
     });
     if (out.length < n) { /* kisi vishay ka pool chhota ho to usi bharti ke baaki vishayo se bharo */
       var fillPool = [];
@@ -558,12 +580,18 @@
       }, 0) / list.length;
     }
     var testsById = {};
-    (root.TESTS || []).forEach(function (t) { testsById[t.id] = t; });
+    (root.TESTS || []).concat(root.GK_HUB_TESTS || []).forEach(function (t) { testsById[t.id] = t; });
+    /* GK mock attempt id se bhi pehchano jab GK data load na ho */
+    (attempts || []).forEach(function (a) {
+      if (a.testId && a.testId.indexOf('gk-') === 0 && !testsById[a.testId]) {
+        testsById[a.testId] = { id: a.testId, type: 'mock', exam: 'gk' };
+      }
+    });
     var realAttempts = (attempts || []).filter(function (a) { return !isBlankAttempt(a); });
     function ofType(type) {
       var all = realAttempts.filter(function (a) {
         var t = testsById[a.testId];
-        return t && t.type === type;
+        return t && t.type === type && !(type === 'mock' && t.subject === 'current');
       });
       var solid = all.filter(isMeaningfulAttempt);
       return { solid: solid, thin: all.length - solid.length };
@@ -702,8 +730,13 @@
     if (item.kind === 'adaptive') return attemptedToday(function (a) { return a.testId === 'coach-adaptive'; });
     if (item.kind === 'typing') return (ctx.typing || []).some(function (t) { return dateKey(t.at) === today; });
     if (item.kind === 'mock') return attemptedToday(function (a) {
-      var t = (ctx.tests || root.TESTS || []).filter(function (x) { return x.id === a.testId; })[0];
-      return t && t.type === 'mock';
+      /* GK Special mock bhi full mock hai (coach page par GK data load na
+         ho to id se pehchano); CA Mixed Mock full mock NAHI hai (v168 P1). */
+      if (a.testId && a.testId.indexOf('gk-') === 0) return true;
+      if (a.testId && a.testId.indexOf('ca-mixed-') === 0) return false;
+      var all = (ctx.tests || root.TESTS || []).concat(root.GK_HUB_TESTS || []);
+      var t = all.filter(function (x) { return x.id === a.testId; })[0];
+      return t && t.type === 'mock' && t.subject !== 'current';
     });
     if (item.kind === 'study') return attemptedToday(function (a) {
       return a.bySubject && a.bySubject[item.subject] && a.bySubject[item.subject].total >= 10;
@@ -754,11 +787,12 @@
     return { state: state, daily: daily, hour: hour };
   }
   function setMissionDone(id, checked, today) {
+    /* Manual tick band (v168 P1, automatic-management niyam): mission
+       sirf asal kaam (attempt/roz20 ginati/typing) se pura hoga. Ye
+       function purane caller ke liye hai — tick lagata nahi, sirf
+       asal sthiti merge karke lautata hai. Data delete nahi hota. */
     today = today || dateKey();
     var merged = mergeMissionStates(today), state = merged.state;
-    state.done[id] = !!checked;
-    if (id === 'roz20') state.core.roz20 = !!checked;
-    if (id === 'revision') state.core.notebook = !!checked;
     if (!checked && (id === 'adaptive' || id === 'weeklymock' || id === 'monthlymock')) {
       /* core.test aaj ke asal attempt se phir tick ho sakta hai — woh sach hai */
     }
@@ -946,7 +980,7 @@
   /* --- 15-min Daily Rapid Revision Sprint: 20 hard Qs, date-seeded (pure) ---
      Weak ranking uses attempts BEFORE today so the same day always gives the
      same sprint. Revision-due questions come first (max 8). */
-  function sprintQuestions(bank, track, attempts, queue, today, n) {
+  function sprintQuestions(bank, track, attempts, queue, today, n, seen) {
     n = n || 20; today = today || dateKey();
     var byId = {};
     (bank || []).forEach(function (q) { byId[q.id] = q; });
@@ -965,6 +999,9 @@
       for (var i = 0; i < subjects.length && out.length < n; i++) {
         var s = subjects[i];
         var pool = poolFor(bank || [], track || 'both', s).filter(function (q) {
+          return !used[q.id] && q.difficulty === 'hard' && !(seen && seen[q.id]);
+        });
+        if (!pool.length) pool = poolFor(bank || [], track || 'both', s).filter(function (q) {
           return !used[q.id] && q.difficulty === 'hard';
         });
         if (!pool.length) pool = poolFor(bank || [], track || 'both', s).filter(function (q) {

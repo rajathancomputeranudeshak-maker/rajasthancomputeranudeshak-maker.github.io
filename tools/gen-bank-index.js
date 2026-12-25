@@ -17,7 +17,15 @@ console.log('pyqTotal',pyqTotal,'old',old.pyqTotal,'match',pyqTotal===old.pyqTot
 console.log('bySubject match',eq(bySubject,old.bySubject),'pyqBySubject match',eq(pyqBySubject,old.pyqBySubject));
 console.log('papers',Object.keys(pyqByPaper).length);
 // preserve old field order/values, append pyqByPaper
-const idx={total:bank.length,pyqTotal,bySubject,pyqBySubject,pyqByPaper};
-const head='/* Lightweight bank index — counts only. v167: bank se dobara gina; kul ginati site-counts.js se jaancho.\n   FIX (P0 2026-12-25): pyqByPaper wapas joda — vacancy.js/analysis.js isi se PYQ\n   analysis banate hain; iske bina vacancy.html poora khaali pad jaata tha.\n   Bank badle to ye file pyqByPaper sahit dobara banao (scratch gen script). */\n';
+// v168: pyqByExamSubject — har bharti ke asal PYQ paper (tests.js) se
+// vishay-ginati; coach generic weights bank load bina bhi PYQ-bhaar se banein.
+vm.runInContext(fs.readFileSync(path.join(root,'data/tests.js'),'utf8'),ctx);
+const byId={}; bank.forEach(q=>byId[q.id]=q);
+const pyqByExamSubject={};
+(window.TESTS||[]).forEach(t=>{ if(t.type!=='pyq')return;
+  const m=pyqByExamSubject[t.exam]=pyqByExamSubject[t.exam]||{};
+  [...new Set(t.qids||[])].forEach(id=>{ const q=byId[id]; if(q)m[q.subject]=(m[q.subject]||0)+1; }); });
+const idx={total:bank.length,pyqTotal,bySubject,pyqBySubject,pyqByPaper,pyqByExamSubject};
+const head='/* Lightweight bank index — counts only. v168: bank se dobara gina; pyqByExamSubject sahit; kul ginati site-counts.js se jaancho.\n   FIX (P0 2026-12-25): pyqByPaper wapas joda — vacancy.js/analysis.js isi se PYQ\n   analysis banate hain; iske bina vacancy.html poora khaali pad jaata tha.\n   Bank badle to ye file pyqByPaper sahit dobara banao (scratch gen script). */\n';
 fs.writeFileSync(out, head+'window.BANK_INDEX = '+JSON.stringify(idx)+';\n');
 console.log('wrote',out,fs.statSync(out).size,'bytes');

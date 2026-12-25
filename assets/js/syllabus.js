@@ -20,7 +20,7 @@
       }, 0);
     } else pyq = 0;
     var bank = subject === 'current' ? (window.caCounts ? window.caCounts().total : pyq) : pyq;
-    var href = 'tests.html?' + (exam ? 'exam=' + exam + '&' : '') + 'subject=' + subject;
+    var href = 'tests.html?type=topic&' + (exam ? 'exam=' + exam + '&' : '') + 'subject=' + subject;
     return '<div class="syl-topic"><span><b>' + window.esc(window.subjectLabel(subject)) + '</b>' +
       (desc ? '<br><span style="color:var(--muted);font-size:14px">' + window.esc(desc) + '</span>' : '') +
       '<br><span style="color:var(--muted);font-size:13.5px">' + bank + ' प्रश्न इस भर्ती के लिए • ' + pyq + ' असली PYQ</span></span>' +
@@ -142,8 +142,15 @@
       var mocks = (window.TESTS || []).filter(function (t) { return t.type === 'mock' && t.exam === k; }).length;
       var secs = (v.sections || []).map(function (sec) {
         var subs = (sec.subjects || []).map(function (sub) {
-          return '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="tests.html?exam=' +
-            k + '&subject=' + sub + '">' + window.esc(window.subjectLabel(sub)) + '</a>';
+          var n = (window.TESTS || []).filter(function (t) {
+            return t.type === 'topic' && t.subject === sub && window.vacancyAllowsTest(k, t);
+          }).length;
+          if (!n) {
+            return '<span class="chip" style="display:inline-block;margin:2px;opacity:.65">' +
+              window.esc(window.subjectLabel(sub)) + ' (मॉक/PYQ में)</span>';
+          }
+          return '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="tests.html?type=topic&exam=' +
+            k + '&subject=' + sub + '">' + window.esc(window.subjectLabel(sub)) + ' (' + n + ')</a>';
         }).join('');
         return '<h4>' + window.esc(sec.title) + '</h4>' +
           (sec.topics && sec.topics.length
@@ -156,7 +163,8 @@
       return '<section class="panel" id="' + k + '" style="margin-top:16px"><h3>' + window.esc(v.label) + '</h3>' +
         '<ul class="pattern"><li><span>परीक्षा पैटर्न</span><b>' + window.esc(v.pattern) + '</b></li>' +
         '<li><span>यहाँ उपलब्ध</span><b>' + pyq.length + ' असली PYQ पेपर (' + pyqQ + ' प्रश्न)' +
-        (mocks ? ' \u2022 ' + mocks + ' फुल मॉक' : ' \u2022 फुल मॉक अभी नहीं (पेपर कम हैं)') + '</b></li></ul>' +
+        (mocks ? ' \u2022 अपने ' + mocks + ' फुल मॉक' : ' \u2022 अपना फुल मॉक अभी नहीं') +
+        ' \u2022 GK Special + CA Mixed Mock टेस्ट सूची में</b></li></ul>' +
         secs +
         (v.important ? '<p style="font-size:14px;color:var(--muted)">' + window.esc(v.important) + '</p>' : '') +
         '<div class="btn-row" style="margin-top:12px"><a class="btn" href="vacancy.html?exam=' + k + '">भर्ती पेज — सारे टेस्ट</a>' +

@@ -28,7 +28,7 @@ if(window.Coach&&window.Coach.subjectStats){
   if((d.attempted!=null?d.attempted:d.total)>=5&&(!weak||d.scorePct<weak.d.scorePct))weak={s:s,d:d};});
 }
 var weakHtml=weak
- ?'<h3>🎯 मेरी कमज़ोरी: '+esc(window.subjectLabel(weak.s))+'</h3><p>इस विषय में '+weak.d.correct+'/'+(weak.d.total-(weak.d.e||0))+' सही ('+Math.round(weak.d.scorePct*100)+'%, विकल्प E बाहर) — सबसे कम। आज का टेस्ट यही रखो।</p><a class="btn small" href="tests.html?subject='+weak.s+'">आज का कमज़ोरी टेस्ट →</a>'
+ ?'<h3>🎯 मेरी कमज़ोरी: '+esc(window.subjectLabel(weak.s))+'</h3><p>इस विषय में '+weak.d.correct+'/'+(weak.d.total-(weak.d.e||0))+' सही ('+Math.round(weak.d.scorePct*100)+'%, विकल्प E बाहर) — सबसे कम। आज का टेस्ट यही रखो।</p><a class="btn small" href="tests.html?type=topic&subject='+weak.s+'">आज का कमज़ोरी टेस्ट →</a>'
  :'<h3>🎯 मेरी कमज़ोरी</h3><p>अभी data नहीं है — एक-दो टेस्ट देते ही सबसे कमज़ोर विषय यहाँ अपने-आप दिखेगा।</p><a class="btn small" href="coach.html">स्तर जाँचो →</a>';
 
 /* Score ladder */
@@ -81,11 +81,13 @@ var galti='<h3>↩️ गलती वापसी</h3><p>'+(wrong.length||due
 
 /* Aaj ka 1 Ghanta flow */
 var plan=window.Coach&&window.Coach.mergeMissionStates?window.Coach.mergeMissionStates(dayKey()).hour:read('ssca_hour_plan_v1',{date:dayKey(),step:0});
-var hour='<h3>⏰ आज का 1 घंटा</h3><p>एक बटन — 20 तथ्य + 1 टॉपिक टेस्ट + गलती Revision। सोचना नहीं, बस शुरू करो।</p>'+
+var mtHour=window.Coach&&window.Coach.missionToday?window.Coach.missionToday({track:exam||undefined,attempts:attempts}):null;
+var hour='<h3>⏰ आज का 1 घंटा</h3><p>एक बटन — 20 तथ्य + 1 टॉपिक टेस्ट + गलती Revision। सोचना नहीं, बस शुरू करो।'+
+ (mtHour?' यह ऊपर वाले आज के मिशन ('+mtHour.done+'/'+mtHour.total+') का ही छोटा रास्ता है, अलग गिनती नहीं।':'')+'</p>'+
  '<ol class="hour-steps"><li class="'+(plan.step>0?'done':'')+'">20 तथ्य (5 मिनट)</li>'+
  '<li class="'+(plan.step>1?'done':'')+'">1 टॉपिक टेस्ट'+(weak?' ('+esc(window.subjectLabel(weak.s))+')':'')+'</li>'+
  '<li class="'+(plan.step>2?'done':'')+'">गलती Revision ('+wrong.length+' प्रश्न)</li></ol>'+
- (plan.step>=3?'<p><b>आज का 1 घंटा पूरा! 🎉</b></p>'
+ ((plan.step>=3||(plan.step===2&&!wrong.length&&!due))?'<p><b>आज का 1 घंटा पूरा! 🎉</b>'+(plan.step===2&&!wrong.length&&!due?' गलती/Revision कुछ बाकी नहीं है।':'')+'</p>'
  :'<button class="btn hero-primary" type="button" id="hour-btn">'+(plan.step===0?'▶ आज का 1 घंटा शुरू करो':plan.step===1?'अगला: टॉपिक टेस्ट →':'अगला: गलती Revision →')+'</button>')+
  '<div id="hour-area"></div>';
 
@@ -117,21 +119,31 @@ if(part1){
   if(plan.step===0){
    hb.disabled=true;hb.textContent='तथ्य लोड हो रहे हैं…';
    Promise.all([window.loadBank(),window.loadHindi?window.loadHindi().catch(function(){}):Promise.resolve()]).then(function(){
-    var pool=(window.BANK||[]).filter(function(q){return q.source&&q.source!=='practice'&&q.explanation;});
-    var seed=dayKey(),s=0;for(var i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;
-    var facts=[];for(var j=0;j<20&&pool.length;j++){s=(s*1103515245+12345)>>>0;facts.push(pool[s%pool.length]);}
+    /* Coach roz20 wala hi pool + seed (v168 P1): home aur coach ke 20
+       tathya ek hi, dohraav nahi. Dikhaye gaye tathya ssca_roz20_v1 me
+       gin kar likhe jate hain — manual tick nahi. */
+    var gkSubs=['history','geography','culture','polity','economy','science','current','district'];
+    var pool=(window.BANK||[]).filter(function(q){return q.pyqPaper&&gkSubs.indexOf(q.subject)!==-1;});
+    function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+    var seedS=hash('roz20:'+dayKey())||1;
+    function rnd(){seedS^=seedS<<13;seedS^=seedS>>>17;seedS^=seedS<<5;return (seedS>>>0)/4294967296;}
+    var shuffledPool=pool.slice();
+    for(var i2=shuffledPool.length-1;i2>0;i2--){var j2=Math.floor(rnd()*(i2+1));var tmp=shuffledPool[i2];shuffledPool[i2]=shuffledPool[j2];shuffledPool[j2]=tmp;}
+    var facts=shuffledPool.slice(0,20);
+    var rozSeen=read('ssca_roz20_v1',{});facts.forEach(function(q){rozSeen[q.id]=dayKey();});write('ssca_roz20_v1',rozSeen);
+    if(window.Coach&&window.Coach.mergeMissionStates)window.Coach.mergeMissionStates(dayKey());
     document.getElementById('hour-area').innerHTML='<h4>आज के 20 तथ्य</h4><ol class="fact-list">'+
      facts.map(function(q){return '<li><b>'+esc(window.displayQ?window.displayQ(q).q:q.q)+'</b><br>उत्तर: '+esc(window.displayQ?window.displayQ(q).options[q.answer]:q.options[q.answer])+'<br><span class="sub">'+esc(q.explanation)+' ('+esc(window.cleanSource ? window.cleanSource(q.source) : q.source)+')</span></li>';}).join('')+
      '</ol><button class="btn" type="button" id="hour-next">तथ्य पढ़ लिए — टॉपिक टेस्ट पर चलो →</button>';
     hb.style.display='none';
-    document.getElementById('hour-next').onclick=function(){if(window.Coach&&window.Coach.setMissionDone)window.Coach.setMissionDone('roz20',true,dayKey());else{plan.step=1;write('ssca_hour_plan_v1',plan);}location.reload();};
+    document.getElementById('hour-next').onclick=function(){location.reload();};
    }).catch(function(){hb.disabled=false;hb.textContent='फिर कोशिश करो';});
   }else if(plan.step===1){
    /* Test diye bina kadam pura nahi: wapas aane par aaj ke attempt se tick hoga */
-   location.href=weak?('tests.html?subject='+weak.s):(exam?('vacancy.html?exam='+exam):'tests.html?type=topic');
+   location.href=weak?('tests.html?type=topic&subject='+weak.s):(exam?('vacancy.html?exam='+exam):'tests.html?type=topic');
   }else{
    if(wrong.length)launchWrong();
-   else{if(window.Coach&&window.Coach.setMissionDone)window.Coach.setMissionDone('revision',true,dayKey());location.reload();}
+   else{location.href='coach.html';}
   }
  };
 }

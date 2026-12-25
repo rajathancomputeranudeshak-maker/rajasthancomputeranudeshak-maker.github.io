@@ -42,7 +42,7 @@
     var rows = sec.subjects.map(function (s) {
       var n = subjectTests(s).length;
       return '<div class="syl-topic"><span><b>' + window.esc(window.subjectLabel(s)) + '</b></span>' +
-        (n ? '<a class="btn ghost small" href="tests.html?exam=' + exam + '&subject=' + s + '">' + n + ' टेस्ट</a>' : '<span class="sub">मॉक/PYQ में</span>') + '</div>';
+        (n ? '<a class="btn ghost small" href="tests.html?type=topic&exam=' + exam + '&subject=' + s + '">' + n + ' टेस्ट</a>' : '<span class="sub">मॉक/PYQ में</span>') + '</div>';
     }).join('');
     return '<section class="panel" style="margin-top:14px"><h3>' + window.esc(sec.title) + '</h3>' +
       '<ul class="note-points">' + sec.topics.map(function (t) { return '<li>' + window.esc(t) + '</li>'; }).join('') + '</ul>' + rows + '</section>';
@@ -101,10 +101,14 @@
       return '<tr><td><b>' + window.esc(window.subjectLabel(s)) + '</b></td>' +
         papers.map(function (pp) { return '<td>' + (pp.c[s] || 0) + ' <small>(' + (Math.round(1000*(pp.c[s]||0)/Math.max(1,pp.total))/10) + '%)</small></td>'; }).join('') +
         '<td><b>' + agg[s] + '</b></td><td>' + (Math.round(1000*agg[s]/Math.max(1,grand))/10) + '%</td><td>' + trend + '</td>' +
-        '<td><a href="tests.html?exam=' + exam + '&subject=' + s + '">टॉपिक टेस्ट</a></td></tr>';
+        '<td>' + (subjectTests(s).length
+          ? '<a href="tests.html?type=topic&exam=' + exam + '&subject=' + s + '">टॉपिक टेस्ट (' + subjectTests(s).length + ')</a>'
+          : '<span class="sub">मॉक/PYQ में</span>') + '</td></tr>';
     }).join('');
     return '<h2 class="sec" id="analysis">' + window.esc(v.label) + ' — PYQ विश्लेषण (सिर्फ़ यही भर्ती)</h2>' +
-      '<p class="sub">कुल <b>' + grand + ' असली PYQ</b> (' + papers.length + ' पेपर) से गिना गया। Trend = सबसे पुराने बनाम सबसे नए पेपर में विषय का हिस्सा।</p>' +
+      '<p class="sub">कुल <b>' + grand + ' असली PYQ</b> (' + papers.length + ' पेपर) से गिना गया' +
+      (papers.length < pyq.length ? ' — यह विश्लेषण उपलब्ध ' + pyq.length + ' पेपरों में से ' + papers.length + ' पर है, बाकी पेपर नीचे PYQ सूची में हैं' : '') +
+      '। Trend = सबसे पुराने बनाम सबसे नए पेपर में विषय का हिस्सा।</p>' +
       '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>विषय</th>' +
       papers.map(function (pp) { return '<th>' + pp.label + '<br>(' + pp.total + ')</th>'; }).join('') +
       '<th>कुल</th><th>भार</th><th>Trend</th><th>अभ्यास</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
@@ -125,7 +129,12 @@
     '</p></section>' +
     (window.F389 ? window.F389.syllabusHtml(exam, false) : '') +
     '<h2 class="sec" id="syllabus">सिलेबस — खंड-वार, विषय-वार</h2>' + sections + analysisHtml() +
-    '<h2 class="sec">फुल मॉक (' + mock.length + ')</h2><div class="test-grid">' + mock.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
+    '<h2 class="sec">फुल मॉक (अपने ' + mock.length + ' + GK Special ' + (window.GK_HUB_TESTS || []).length + ')</h2>' +
+    (mock.length
+      ? '<div class="test-grid">' + mock.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>'
+      : '<p class="sub">इस भर्ती का अपना फुल मॉक अभी नहीं बना है (असली PYQ pool छोटा है) — नीचे GK Special मॉक से अभ्यास करो, झूठा मॉक नहीं बनाया गया है।</p>') +
+    '<p style="margin-top:12px"><a class="btn ghost" href="tests.html?type=mock&exam=' + exam + '&subject=rajasthan-gk">राजस्थान GK Special मॉक →</a> ' +
+    '<a class="btn ghost" href="tests.html?type=mock&exam=' + exam + '&subject=india-gk">भारत GK Special मॉक →</a></p>' +
     '<h2 class="sec">PYQ पेपर (' + pyq.length + ')</h2><div class="test-grid">' + pyq.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
     '<h2 class="sec">करेंट अफेयर्स — ' + (window.caCounts ? window.caCounts().caTests : (caMonth.length + caMixed.length)) + ' CA टेस्ट / ' + (window.caCounts ? window.caCounts().total : '') + ' प्रश्न (महीना-वार अलग)</h2>' +
     '<p class="sub">' + (window.caNote ? window.caNote() : '') + '। हर महीने का CA अलग टेस्ट में है, हर प्रश्न पर महीने का chip दिखेगा। राजस्थान + भारत, विश्व बिल्कुल नहीं, फ़ालतू कुछ नहीं।</p>' +

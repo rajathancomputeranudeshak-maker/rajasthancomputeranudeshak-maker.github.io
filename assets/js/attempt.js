@@ -69,10 +69,14 @@
   });
   var totalSec = test.minutes * 60, remain = totalSec, finished = false;
   var LETTERS = ['A', 'B', 'C', 'D'];
-  /* OMR Option-E: in bhartiyon me E rule raha hai, isliye default on; police me off.
-     'both' = Suchna + Anudeshak, isliye on. User intro par toggle kar sakta hai. */
+  /* OMR Option-E default sirf asal OMR bharti ke PYQ paper / full mock par
+     (v168 P1): topic practice, CA Mixed, GK Special, coach aur wrong-retry
+     par default OFF — practice me khaali chhodne ki katauti card par dikhe
+     bina score kam nahi karegi. User intro par toggle kar sakta hai. */
   function omrDefault() {
-    return ['anudeshak', 'suchna', 'patwar', 'vdo', 'both', 'gk',
+    if (test.type !== 'pyq' && test.type !== 'mock') return false;
+    if (test.subject === 'current') return false; /* CA Mixed Mock practice hai */
+    return ['anudeshak', 'suchna', 'patwar', 'vdo',
       'chaturth', 'cetgrad', 'cetsr', 'grade2', 'lab', 'jail', 'lecturer',
       'vanrakshak', 'vanpal', 'agri', 'mahila', 'jracct', 'reet', 'ras'].indexOf(test.exam) !== -1;
   }
@@ -403,7 +407,7 @@
           '<a class="btn ghost" href="tests.html">वापस टेस्ट सूची</a></div>') +
       (past.length ? '<h3 style="margin-top:24px">पिछले प्रयास</h3><table class="analysis"><tr><th>तारीख़</th><th>स्कोर</th><th>सटीकता</th></tr>' +
         past.slice().reverse().map(function (a) {
-          return '<tr><td>' + new Date(a.at).toLocaleString('hi-IN') + '</td><td>' + a.score + '/' + a.maxScore + '</td><td>' + a.accuracy + '%</td></tr>';
+          return '<tr><td>' + new Date(a.at).toLocaleString('hi-IN') + '</td><td>' + a.score + '/' + a.maxScore + '</td><td>' + ((a.correct || 0) + (a.wrong || 0) ? a.accuracy + '%' : '—') + '</td></tr>';
         }).join('') + '</table>' : '') +
       '</div>';
     var omrBox = document.getElementById('omr-toggle');
@@ -764,16 +768,16 @@
     var accuracy = attempted ? Math.round((correct / attempted) * 1000) / 10 : 0;
 
     var timeA = window.F389 ? window.F389.timeAnalysis(test, questions, answers, qTimes, timeTaken, totalSec) : null;
-    if (test.id !== 'wrong-retry') {
-      window.Store.addAttempt({
-        testId: test.id, title: test.title, at: Date.now(), score: score, maxScore: test.marks,
-        percent: percent, correct: correct, wrong: wrong, skipped: skipped,
-        eMarked: omrMode ? eCount : 0, blank: blank, omrPenalty: omrPenaltyTotal,
-        accuracy: accuracy, timeTaken: timeTaken, bySubject: bySubject, roundMode: roundMode,
-        timeBySubject: timeA ? timeA.subjects : null,
-        strictMode: strictMode, iaMode: isIA2023 ? iaMode : null
-      });
-    }
+    /* wrong-retry bhi asal kaam hai (v168 P1): attempt save hoga tabhi
+       mission ka revision kadam aur streak use gin payenge. */
+    window.Store.addAttempt({
+      testId: test.id, title: test.title, at: Date.now(), score: score, maxScore: test.marks,
+      percent: percent, correct: correct, wrong: wrong, skipped: skipped,
+      eMarked: omrMode ? eCount : 0, blank: blank, omrPenalty: omrPenaltyTotal,
+      accuracy: accuracy, timeTaken: timeTaken, bySubject: bySubject, roundMode: roundMode,
+      timeBySubject: timeA ? timeA.subjects : null,
+      strictMode: strictMode, iaMode: isIA2023 ? iaMode : null
+    });
     if (timeA && window.F389) { window.F389.saveTimeAnalysis(timeA); window.F389.markDone(questions, answers); }
     if (window.AppF) window.AppF.recordFinish(test, percent);
     if (window.Coach) {
@@ -798,7 +802,10 @@
         '<td><div class="bar"><i style="width:' + pct + '%"></i></div></td><td>' + pct + '%</td></tr>';
     }).join('');
 
+    var solFilter = 'all';
+    function solKind(i) { return answers[i] === -1 ? 'skip' : (answers[i] === questions[i].answer ? 'ok' : 'no'); }
     function solutionsHtml() { return questions.map(function (q, i) {
+      if (solFilter !== 'all' && solKind(i) !== solFilter) return '';
       var verdict = answers[i] === -1
         ? (eMarked[i] ? '<span class="verdict skip">E — प्रयास नहीं किया</span>'
            : '<span class="verdict skip">छोड़ा गया' + (omrMode ? ' (खाली: −' + r2(omrPenaltyPerQ) + ')' : '') + '</span>')
@@ -846,7 +853,7 @@
         ? 'इस टेस्ट में गलत उत्तर पर नेगेटिव मार्किंग नहीं है — इसलिए हर सवाल पर प्रयास ही सही रणनीति है: अंधा तुक्का भी औसत +' +
           r2(perQ / 4) + ' अंक देता है, E से 0 मिलता है' +
           (na.blank ? ' और बिल्कुल खाली छोड़ने पर −' + na.blankPenalty + ' अंक कटे (E भरते तो स्कोर ' + na.scoreIfE + ' होता)' : '') +
-          '। सटीकता ' + na.accuracy + '% है — सटीकता बढ़ाने से स्कोर और पक्का होगा।'
+          '। सटीकता ' + (na.attempted ? na.accuracy + '%' : '— (कोई प्रयास नहीं)') + ' है — सटीकता बढ़ाने से स्कोर और पक्का होगा।'
         : na.tukkaVerdict === 'clean'
           ? (na.blank ? 'एक भी गलत उत्तर नहीं — नेगेटिव से शून्य नुकसान, लेकिन ' + na.blank + ' बिल्कुल खाली प्रश्नों पर −' + na.blankPenalty + ' अंक कटे। E भरना याद रखें।' : 'एक भी गलत उत्तर नहीं — नेगेटिव मार्किंग से शून्य नुकसान। यही exam temperament चाहिए।')
           : na.tukkaVerdict === 'controlled'
@@ -862,7 +869,7 @@
         '<div class="stat"><b>' + na.scoreIfSkippedWrong + '</b><span>गलत की जगह E भरते तो स्कोर</span></div>' +
         (omrMode ? '<div class="stat"><b>' + na.scoreIfE + '</b><span>खाली की जगह E भरते तो स्कोर</span></div>' : '') +
         '<div class="stat"><b>' + na.wrong + ' गलत / ' + (omrMode ? na.eMarked + ' E / ' + na.blank + ' खाली' : na.skipped + ' छोड़े') + '</b><span>तुक्का बनाम संयम</span></div>' +
-        '<div class="stat"><b>' + na.accuracy + '%</b><span>प्रयास किए सवालों की सटीकता</span></div>' +
+        '<div class="stat"><b>' + (na.attempted ? na.accuracy + '%' : '—') + '</b><span>प्रयास किए सवालों की सटीकता</span></div>' +
         '</div><p>' + verdictText + '</p>' +
         (lossRows ? '<table class="analysis"><tr><th>विषय</th><th>गलत</th><th>कटे अंक</th></tr>' + lossRows + '</table>' : '') +
         '</div>';
@@ -871,7 +878,9 @@
     app.innerHTML =
       '<div class="score-hero"><div>' + (auto ? 'समय समाप्त — टेस्ट जमा हो गया' : 'टेस्ट पूर्ण') + '</div>' +
       '<div class="big">' + score + ' / ' + test.marks + '</div>' +
-      '<div>' + window.esc(test.title) + ' • ' + percent + '%</div></div>' +
+      '<div>' + window.esc(test.title) + ' • ' + percent + '%' +
+      (score < 0 ? ' — नेगेटिव मार्किंग के कारण स्कोर शून्य से नीचे है, घबराएँ नहीं: नीचे विश्लेषण में कटौती का पूरा हिसाब है' : '') +
+      '</div></div>' +
       '<div class="stat-grid">' +
       '<div class="stat"><b>' + correct + '</b><span>सही उत्तर</span></div>' +
       '<div class="stat"><b>' + wrong + '</b><span>गलत उत्तर</span></div>' +
@@ -880,7 +889,7 @@
         ? '<div class="stat"><b>' + eCount + '</b><span>E चिह्नित (कटौती नहीं)</span></div>' +
           '<div class="stat"><b>' + blank + '</b><span>बिल्कुल खाली (−' + omrPenaltyTotal + ' अंक)</span></div>'
         : '') +
-      '<div class="stat"><b>' + accuracy + '%</b><span>सटीकता (Accuracy)</span></div>' +
+      '<div class="stat"><b>' + (attempted ? accuracy + '%' : '—') + '</b><span>सटीकता (Accuracy)</span></div>' +
       '<div class="stat"><b>' + window.fmtTime(timeTaken) + '</b><span>लिया गया समय</span></div>' +
       '</div>' +
       '<div class="btn-row" style="margin-bottom:20px">' +
@@ -912,7 +921,13 @@
       negHtml +
       '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का टॉपिक टेस्ट दें।</p>' +
       '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>' +
-      '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div><div id="solutions-wrap">' + solutionsHtml() + '</div>';
+      '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() +
+      '<span id="sol-filter">' +
+      '<button type="button" class="chip on" data-sol="all">सभी (' + questions.length + ')</button> ' +
+      '<button type="button" class="chip" data-sol="no">गलत (' + wrong + ')</button> ' +
+      '<button type="button" class="chip" data-sol="skip">छोड़े (' + skipped + ')</button> ' +
+      '<button type="button" class="chip" data-sol="ok">सही (' + correct + ')</button></span></div>' +
+      '<div id="solutions-wrap">' + solutionsHtml() + '</div>';
     function bindBridge() {
       Array.prototype.forEach.call(app.querySelectorAll('[data-bridge]'), function (b) {
         b.addEventListener('click', function () {
@@ -928,6 +943,22 @@
         });
       });
     }
+    function renderSolutions() {
+      var wrap = document.getElementById('solutions-wrap');
+      if (!wrap) return;
+      wrap.innerHTML = solutionsHtml() || '<p class="sub">इस श्रेणी में कोई प्रश्न नहीं है।</p>';
+      bindBridge();
+      if (window.F389) window.F389.bindWhy(app);
+      if (window.Guide8) window.Guide8.bindGalti(app);
+      if (window.AppF) window.AppF.bindReports(app);
+    }
+    var solFilterEl = document.getElementById('sol-filter');
+    if (solFilterEl) solFilterEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sol]'); if (!b) return;
+      solFilter = b.getAttribute('data-sol');
+      Array.prototype.forEach.call(solFilterEl.children, function (c) { c.classList.toggle('on', c === b); });
+      renderSolutions();
+    });
     bindBridge();
     if (window.F389) window.F389.bindWhy(app);
     if (window.Guide8) window.Guide8.bindGalti(app);
@@ -935,22 +966,19 @@
        Load fail (offline, pehli baar) ho to solution waise hi rehta hai. */
     if (window.F389 && window.F389.loadWhy && !(window.OPTION_WHY && window.OPTION_WHY.__complete)) {
       window.F389.loadWhy().then(function () {
-        var wrap = document.getElementById('solutions-wrap');
-        if (!wrap) return;
-        wrap.innerHTML = solutionsHtml();
-        bindBridge();
-        window.F389.bindWhy(app);
-        if (window.Guide8) window.Guide8.bindGalti(app);
-        if (window.AppF) window.AppF.bindReports(app);
+        renderSolutions();
       }).catch(function () {});
     }
     if (window.AppF) window.AppF.bindReports(app);
     function solLangToggle() {
       var wrap = document.getElementById('solutions-wrap');
       var row = wrap ? wrap.previousElementSibling : null;
-      if (row) row.innerHTML = langBtnHtml();
-      if (wrap) wrap.innerHTML = solutionsHtml();
-      bindBridge();
+      if (row) {
+        var keep = document.getElementById('sol-filter');
+        row.innerHTML = langBtnHtml();
+        if (keep) row.appendChild(keep);
+      }
+      renderSolutions();
       if (window.F389) window.F389.bindWhy(app);
       if (window.Guide8) window.Guide8.bindGalti(app);
     if (window.Guide8) window.Guide8.bindGalti(app);

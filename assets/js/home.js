@@ -46,7 +46,7 @@
       var ts = topic.filter(function (t) { return t.subject === s; });
       var qs = window.subjectCount(s);
       if (!ts.length) return;
-      html += '<a class="cat-card" href="tests.html?subject=' + s + '"><h3>' + window.esc(window.SUBJECTS[s].label) + '</h3>' +
+      html += '<a class="cat-card" href="tests.html?type=topic&subject=' + s + '"><h3>' + window.esc(window.SUBJECTS[s].label) + '</h3>' +
         '<p>' + ts.length + ' टेस्ट • ' + qs + ' प्रश्न</p></a>';
     });
     document.getElementById(elId).innerHTML = html;
@@ -136,11 +136,15 @@
     '<button class="btn" id="home-sprint-btn" type="button">Sprint शुरू करें</button></div>';
   document.getElementById('home-sprint-btn').addEventListener('click', function () {
     var btn = this; btn.disabled = true; btn.textContent = 'प्रश्न लोड हो रहे हैं…';
-    window.loadBank().then(function () {
+    var prep = window.loadBank();
+    if (window.loadTestsFull && !window.TESTS_FULL) {
+      prep = prep.then(function () { return window.loadTestsFull().catch(function () {}); });
+    }
+    prep.then(function () {
       var prof = window.Coach.profile();
       var track = prof ? prof.track : 'both';
       var qs = window.Coach.sprintQuestions(window.BANK, track, window.Store.attempts(),
-        window.Coach.revisionQueue(), today, 20);
+        window.Coach.revisionQueue(), today, 20, window.Coach.seen());
       window.launchCoachTest('sprint', 'Daily Rapid Revision Sprint — ' + today, qs, 15,
         track === 'suchna' ? 0 : track === 'police' ? 0.25 : track === 'patwar' ? 0.6667 : track === 'vdo' ? 0.4167 : 0.3333,
         '20 hard सवाल, 15 मिनट। रिवीजन due + कमज़ोर विषय।');

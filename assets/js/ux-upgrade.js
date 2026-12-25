@@ -56,10 +56,12 @@ var missionItems=mt?mt.items:[];
 var doneCount=mt?mt.done:0, missionTotal=mt?mt.total:0;
 function missionLink(item){
  if(item.kind==='roz20')return 'coach.html#roz20-btn';
- if(item.kind==='study')return 'tests.html?subject='+item.subject;
- if(item.kind==='revision')return 'progress.html#notebook';
+ if(item.kind==='study')return 'tests.html?type=topic&subject='+item.subject+(myExam?'&exam='+myExam:'');
+ /* Revision kadam asal attempt se pura hota hai (v168): notebook sirf
+    dekhne se nahi — galti ho to wrong-retry, warna coach revision. */
+ if(item.kind==='revision')return galti.open>0?'test.html?id=wrong-retry':'coach.html';
  if(item.kind==='typing')return 'coach.html#typing';
- if(item.kind==='mock')return 'tests.html?type=mock';
+ if(item.kind==='mock')return 'tests.html?type=mock'+(myExam?'&exam='+myExam:'');
  return 'coach.html';
 }
 var tasks=missionItems.map(function(item){

@@ -343,7 +343,8 @@ window.VACANCY_ORDER = ['chaturth','cetgrad','cetsr','grade2','lab','jail','lect
 /* Test is vacancy me dikhega ya nahi — lock ka ekmatra niyam */
 window.vacancyAllowsTest = function (exam, t) {
   var v = window.VACANCIES[exam];
-  if (!v || !t) return true;
+  if (!t) return false;
+  if (!v) return false; /* ajnabi exam code par poori list nahi khulegi */
   if (t.exam === exam) return true;
   if (t.exam === 'gk') return true; /* GK Special hub tests har bharti ke liye */
   if (t.exam === 'both' && t.subject === 'current' && (t.type === 'topic' || t.type === 'mock')) return true; /* CA month + mixed mock har bharti ke liye common */

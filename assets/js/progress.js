@@ -198,7 +198,7 @@
     var pct = Math.round((agg[s].correct / agg[s].total) * 100);
     return '<tr><td>' + window.esc(window.subjectLabel(s)) + '</td><td>' + agg[s].correct + '/' + agg[s].total + '</td>' +
       '<td><div class="bar"><i style="width:' + pct + '%"></i></div></td><td>' + pct + '%</td>' +
-      '<td><a href="tests.html?subject=' + s + '">टेस्ट दें</a></td></tr>';
+      '<td><a href="tests.html?type=topic&subject=' + s + '">टेस्ट दें</a></td></tr>';
   }).join('');
 
   var history = attempts.slice().reverse().slice(0, 30).map(function (a) {

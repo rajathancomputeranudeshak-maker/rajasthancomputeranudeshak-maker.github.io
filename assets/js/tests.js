@@ -1,15 +1,21 @@
 (function () {
   'use strict';
   var params = new URLSearchParams(location.search);
+  var EXAM_KEYS = ['all', 'chaturth', 'cetgrad', 'cetsr', 'ldc', 'si', 'pashu', 'reet', 'ras', 'grade2', 'lab', 'jail', 'lecturer', 'vanrakshak', 'vanpal', 'agri', 'mahila', 'jracct', 'eoro', 'suchna', 'anudeshak', 'police', 'patwar', 'vdo', 'library'];
+  function pickParam(key, allowed, fallback) {
+    var v = params.get(key) || fallback;
+    return allowed.indexOf(v) !== -1 ? v : fallback;
+  }
   var state = {
-    exam: params.get('exam') || 'all',
-    type: params.get('type') || 'all',
+    exam: pickParam('exam', EXAM_KEYS, 'all'),
+    type: pickParam('type', ['all', 'topic', 'mock', 'pyq'], 'all'),
     subject: params.get('subject') || 'all',
-    status: params.get('status') || 'all',
-    sort: params.get('sort') || 'default',
+    status: pickParam('status', ['all', 'attempted', 'pending'], 'all'),
+    sort: pickParam('sort', ['default', 'pending-first', 'attempted-first', 'name', 'unseen-first'], 'default'),
     q: (params.get('q') || '').trim().toLowerCase(),
     page: 1
   };
+  if (state.subject !== 'all' && !(window.SUBJECTS && window.SUBJECTS[state.subject])) state.subject = 'all';
   function pageSize() { return window.innerWidth <= 720 ? 12 : 24; }
   var CA_NOTE = window.caNote ? window.caNote() : 'करेंट अफेयर्स — महीना-वार टेस्ट';
 
@@ -30,16 +36,34 @@
   chips('f-status', [['all', 'सभी'], ['attempted', 'दिए हुए'], ['pending', 'बाकी']], 'status');
 
   var sel = document.getElementById('f-subject');
+  /* Dead combination band (v168 P1): dropdown me sirf wahi vishay jinke
+     is bharti+type par asal test >0 hain — pehle 66 exam+subject jode
+     chunne par khaali list dete the. GK Special mock har bharti ke liye
+     hain, isliye rajasthan-gk/india-gk bhi ginati ke saath aate hain
+     (pehle woh subject filter se kabhi chune hi nahi ja sakte the). */
+  function subjectCounts() {
+    var counts = {};
+    (window.TESTS || []).concat(window.GK_HUB_TESTS || []).forEach(function (t) {
+      if (!t.subject) return;
+      if (state.type !== 'all' && t.type !== state.type) return;
+      if (state.exam === 'library') { if (t.exam !== 'library') return; }
+      else if (state.exam !== 'all' && window.vacancyAllowsTest && !window.vacancyAllowsTest(state.exam, t)) return;
+      counts[t.subject] = (counts[t.subject] || 0) + 1;
+    });
+    return counts;
+  }
   function rebuildSubjects() {
     var allowed = null;
-    if (state.exam !== 'all' && window.VACANCIES && window.VACANCIES[state.exam]) {
-      allowed = window.VACANCIES[state.exam].allowed;
-      if (allowed.indexOf(state.subject) === -1) state.subject = 'all';
+    if (state.exam !== 'all' && state.exam !== 'library' && window.VACANCIES && window.VACANCIES[state.exam]) {
+      allowed = window.VACANCIES[state.exam].allowed.concat(['rajasthan-gk', 'india-gk']);
     }
+    var counts = subjectCounts();
+    if (state.subject !== 'all' && !counts[state.subject]) state.subject = 'all';
     sel.innerHTML = '<option value="all">सभी विषय</option>' + Object.keys(window.SUBJECTS).filter(function (s) {
-      return !allowed || allowed.indexOf(s) !== -1;
+      return counts[s] > 0 && (!allowed || allowed.indexOf(s) !== -1);
     }).map(function (s) {
-      return '<option value="' + s + '"' + (state.subject === s ? ' selected' : '') + '>' + window.esc(window.SUBJECTS[s].label) + '</option>';
+      return '<option value="' + s + '"' + (state.subject === s ? ' selected' : '') + '>' +
+        window.esc(window.SUBJECTS[s].label) + ' (' + counts[s] + ')</option>';
     }).join('');
     sel.value = state.subject;
   }
@@ -114,8 +138,13 @@
       }).map(function (x) { return x.t; });
     }
     var total = (window.TESTS || []).length + (window.GK_HUB_TESTS || []).length;
+    var ownNote = '';
+    if (state.exam !== 'all' && state.exam !== 'library') {
+      var ownN = base.filter(function (t) { return t.exam === state.exam; }).length;
+      ownNote = ' • इनमें इस भर्ती के अपने ' + ownN + ' टेस्ट, बाकी साझा common विषय + GK/CA टेस्ट हैं';
+    }
     document.getElementById('count-line').textContent =
-      list.length + ' टेस्ट दिख रहे हैं (कुल ' + total + ') • दिए हुए ' + attemptedCount + ' • बाकी ' + pendingCount +
+      list.length + ' टेस्ट दिख रहे हैं (कुल ' + total + ') • दिए हुए ' + attemptedCount + ' • बाकी ' + pendingCount + ownNote +
       ' — हर टेस्ट में समय, नेगेटिव मार्किंग और अंत में पूरा विश्लेषण मिलेगा।';
     var caNote = document.getElementById('ca-note');
     if (caNote) {

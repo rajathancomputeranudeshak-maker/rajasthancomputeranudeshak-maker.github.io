@@ -25,7 +25,7 @@
        hai hi nahi — khaali list ka link dene ke bajaye saaf likho. */
     var list = (window.TESTS || []).filter(function (x) { return x.type === 'topic' && x.subject === subject; });
     if (!list.length) return '<span class="sub">टॉपिक टेस्ट नहीं — मॉक/PYQ पेपर में</span>';
-    var html = '<a href="tests.html?subject=' + subject + '">टॉपिक टेस्ट (' + list.length + ')</a>';
+    var html = '<a href="tests.html?type=topic&subject=' + subject + '">टॉपिक टेस्ट (' + list.length + ')</a>';
     html += ' • <a href="test.html?id=' + encodeURIComponent(list[0].id) + '">पहला PYQ सेट</a>';
     return html;
   }
