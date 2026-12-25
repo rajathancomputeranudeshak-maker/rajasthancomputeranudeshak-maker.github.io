@@ -35,8 +35,9 @@ function classify(q) {
   const s = String((q && (q.source || q.pyqPaper)) || '');
   if (/not (separately )?cross-?checked|milan (pending|baki|baaki)|key-list milan|pending/i.test(s)) return 'pending';
   if (/primary|provisional|model (answer )?key|preliminary|प्रारंभिक|मॉडल कुंजी/i.test(s)) return 'primary';
-  if (/final (answer )?key|अंतिम (उत्तर )?कुंजी/i.test(s)) return 'final';
-  if (/cross-?check|official[^.]*key|answer key|solved/i.test(s)) return 'cross';
+  if (/cross-?check|solved/i.test(s)) return 'cross';
+  if (/final (answer )?key|अंतिम (उत्तर )?कुंजी/i.test(s) && !/uplabdh nahi|not available|publish nahi/i.test(s)) return 'final';
+  if (/official[^.]*key|answer key/i.test(s) && !/uplabdh nahi|not available|publish nahi/i.test(s)) return 'cross';
   return 'pending';
 }
 const LABEL = { final:'अंतिम कुंजी से मिलान ✓', primary:'प्राथमिक/मॉडल कुंजी — अंतिम मिलान बाकी',
