@@ -8,7 +8,7 @@
       pyq.forEach(function (q) {
         if (q.pyqPaper === paper) { c[q.subject] = (c[q.subject] || 0) + 1; total++; }
       });
-    } else if (window.BANK_INDEX && window.BANK_INDEX.pyqByPaper[paper]) {
+    } else if (window.BANK_INDEX && window.BANK_INDEX.pyqByPaper && window.BANK_INDEX.pyqByPaper[paper]) {
       c = Object.assign({}, window.BANK_INDEX.pyqByPaper[paper]);
       Object.keys(c).forEach(function (s) { total += c[s]; });
     }
@@ -122,7 +122,7 @@
   /* ===== Sab 5 bharti: subject-wise PYQ weightage + paper-wise trend =====
      Counts computed from BANK_INDEX.pyqByPaper (transcribed real PYQ only). */
   function paperCounts(id, label) {
-    var c = (window.BANK_INDEX && window.BANK_INDEX.pyqByPaper[id]) || {};
+    var c = ((window.BANK_INDEX && window.BANK_INDEX.pyqByPaper) || {})[id] || {};
     var total = 0; Object.keys(c).forEach(function (s) { total += c[s]; });
     return { c: c, total: total, label: label };
   }

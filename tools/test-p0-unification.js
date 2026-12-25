@@ -210,7 +210,7 @@ ok('topic-pyq-current asal PYQ, repeat max-2', () => {
     global.QUESTIONS_PATWAR_PYQ || [], global.QUESTIONS_VDO_PYQ || [],
     global.QUESTIONS_LIBRARY_PYQ || [], global.QUESTIONS_PYQ || []);
   const byId = {}; bank.forEach((q) => { byId[q.id] = q; });
-  assert.strictEqual(bank.length, 18722); /* 25-12-2026 v166 F1: + Agri Supervisor 2023 fulfill 61 (Q60 duplicate skip) */
+  assert.strictEqual(bank.length, 18852); /* 25-12-2026 v167 F1: + Headmaster 2018 Paper-I fulfill 130 (Q76/Q77 duplicate skip) */
   const occ = {};
   global.TESTS.forEach((t) => t.qids.forEach((id) => { occ[id] = (occ[id] || 0) + 1; }));
   assert.strictEqual(Math.max.apply(null, Object.values(occ)), 2);

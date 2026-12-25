@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v166'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v167'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -866,7 +866,7 @@
       '<h3>📲 Rajasthan PYQ App — बिल्कुल Free</h3>' +
       '<p>Play Store की ज़रूरत नहीं है। यही website phone में app बनकर install हो जाएगी — icon home screen पर, बिना browser के खुलेगी, और एक बार खुले test offline भी चलेंगे।</p>' +
       '<ol>' + steps + '</ol>' +
-      '<p class="install-note">Login वैकल्पिक है, कोई payment नहीं, कोई extra जगह नहीं घेरता।</p></div>';
+      '<p class="install-note">Demo FREE है, पूरा content free login से, कोई payment नहीं, कोई extra जगह नहीं घेरता।</p></div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) { if (e.target === box || e.target.className === 'install-close') box.remove(); });
   }

@@ -85,7 +85,7 @@
   };
   function analysisHtml() {
     var papers = (PAPER_MAP[exam] || []).map(function (x) {
-      var c = (window.BANK_INDEX && window.BANK_INDEX.pyqByPaper[x[0]]) || {};
+      var c = ((window.BANK_INDEX && window.BANK_INDEX.pyqByPaper) || {})[x[0]] || {};
       var total = 0; Object.keys(c).forEach(function (s) { total += c[s]; });
       return { c: c, total: total, label: x[1] };
     }).filter(function (x) { return x.total > 0; });

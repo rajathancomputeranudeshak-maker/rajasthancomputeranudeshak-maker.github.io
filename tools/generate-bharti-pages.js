@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://rajasthanpyq.dpdns.org';
-const VER = 'v163';
+const VER = 'v167';
 
 global.window = {};
 require(path.join(ROOT, 'data/vacancy.js'));
@@ -63,7 +63,7 @@ function pageHtml(slug) {
     },
     {
       q: 'क्या यह तैयारी सच में मुफ़्त है?',
-      a: 'हाँ — टॉपिक टेस्ट, फुल मॉक, असली PYQ पेपर और नोट्स बिल्कुल FREE हैं। Login वैकल्पिक है, पेमेंट नहीं है।'
+      a: 'हाँ — टॉपिक टेस्ट, फुल मॉक, असली PYQ पेपर और नोट्स FREE हैं — demo बिना login, पूरा content free login से। पेमेंट नहीं है।'
     },
     {
       q: 'तैयारी कहाँ से शुरू करूँ?',
@@ -154,7 +154,7 @@ function pageHtml(slug) {
 'पूरी वेबसाइट पर <b><span data-count="testsTotal">' + fmt(COUNTS.testsTotal) + '</span> टेस्ट</b> और ' +
 '<b><span data-count="total">' + fmt(COUNTS.total) + '</span> प्रश्न</b> ' +
 '(<span data-count="pyqTotal">' + fmt(COUNTS.pyqTotal) + '</span> असली PYQ + ' +
-'<span data-count="caTotal">' + fmt(COUNTS.caTotal) + '</span> करेंट अफेयर्स) हैं। सब कुछ FREE, login वैकल्पिक।</p>\n' +
+'<span data-count="caTotal">' + fmt(COUNTS.caTotal) + '</span> करेंट अफेयर्स) हैं। Demo FREE, पूरा content free login से — पेमेंट नहीं।</p>\n' +
 '  <div class="btn-row" style="margin:16px 0">\n' +
 '    <a class="btn" href="../vacancy.html?exam=' + slug + '">▶ ' + esc(v.label) + ' की तैयारी शुरू करो</a>\n' +
 '    <a class="btn ghost" href="../tests.html?exam=' + slug + '">सभी टेस्ट</a>\n' +
