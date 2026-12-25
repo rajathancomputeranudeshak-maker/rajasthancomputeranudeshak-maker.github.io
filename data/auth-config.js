@@ -17,5 +17,17 @@ window.AUTH_CONFIG = {
      wo sirf Supabase dashboard (Bot and Abuse Protection) me jaati hai.
      Kram: pehle ye site key daalkar code live karo, phir dashboard me
      captcha ON karo — ulta kram = saara email login band. */
-  turnstileSiteKey: ''
+  turnstileSiteKey: '',
+  /* Email confirm: SIRF tab true karo jab dashboard me custom SMTP lag
+     jaye, test mail asal inbox me aa jaye aur Confirm email ON ho.
+     Tab tak false — warna student confirm link ke intezaar me atka rahega
+     (default mailer 2 email/hour). True karte hi bina confirm kiya
+     account login nahi hoga aur resend-confirm button kaam karega. */
+  emailConfirmRequired: false,
+  /* Ek account = ek device. Naye device par login hote hi purane device
+     ke session band (logout scope=others) + device registry jaanch.
+     Poori taakat ke liye tools/supabase-device-session.sql dashboard me
+     ek baar Run karna hai; bina uske bhi purane refresh-token band hote
+     hain, sirf turant-kick wali jaanch nahi chalti. */
+  singleDevice: true
 };

@@ -1,6 +1,7 @@
 /* Free real login (Supabase Auth, REST API — koi SDK/CDN bojh nahi)
    Niyam:
-   - Login OPTIONAL hai. Bina login padhai hamesha jaari (guest mode).
+   - Demo bina login, poora content free login se (guest demo gate).
+   - Ek account ek device; dusre device login par pehla logout.
    - Config (data/auth-config.js) khaali ho to login button hi nahi dikhta,
      koi nakli login nahi. Site bilkul nahi toot-ti.
    - Login par is device ki progress aur cloud progress MERGE hoti hai,
@@ -25,7 +26,9 @@
     var c = (typeof window !== 'undefined' && window.AUTH_CONFIG) || {};
     return { url: String(c.url || '').replace(/\/+$/, ''), anonKey: String(c.anonKey || ''),
       googleEnabled: c.googleEnabled === true,
-      turnstileSiteKey: String(c.turnstileSiteKey || '') };
+      turnstileSiteKey: String(c.turnstileSiteKey || ''),
+      emailConfirmRequired: c.emailConfirmRequired === true,
+      singleDevice: c.singleDevice !== false };
   }
   function configured() { var c = cfg(); return !!(c.url && c.anonKey); }
   /* Config-gated: dashboard setup na ho to ye dono false rahenge aur
@@ -38,6 +41,42 @@
   function withCaptcha(body, captchaToken) {
     if (captchaToken) body.gotrue_meta_security = { captcha_token: captchaToken };
     return body;
+  }
+
+  /* ---------- Email/password jaanch (Vishal aadesh 25 Dec) ----------
+     Sach: email ka malik hona sirf confirm-link/Google se sabit hota hai
+     (dashboard SMTP + Confirm email ON chahiye). Tab tak nakli/faltu
+     email aur kamzor password yahin rukenge. */
+  var DISPOSABLE = ['tempmail.com','temp-mail.org','10minutemail.com','guerrillamail.com',
+    'mailinator.com','yopmail.com','throwawaymail.com','fakeinbox.com','sharklasers.com',
+    'getnada.com','maildrop.cc','dispostable.com','trashmail.com','example.com','test.com'];
+  var COMMON_PW = ['password','password1','12345678','123456789','qwerty123','11111111',
+    '00000000','abcdefgh','rajasthan','student1','iloveyou','sunshine','football'];
+  function validateEmail(email) {
+    email = String(email || '').trim().toLowerCase();
+    if (!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(email)) {
+      return 'Email sahi nahi lag raha — apna asal email likho, jaise naam@gmail.com';
+    }
+    var domain = email.split('@')[1];
+    if (DISPOSABLE.indexOf(domain) !== -1) {
+      return 'Ye asthaayi (temporary) email nahi chalega — apna asal email likho, progress usi se surakshit rahegi.';
+    }
+    return '';
+  }
+  function validatePassword(password, email) {
+    password = String(password || '');
+    if (password.length < 8) return 'Password kam se kam 8 akshar ka rakho.';
+    if (!/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) {
+      return 'Password me akshar aur ank dono rakho — jaise padhai2027 jaisa kuch apna.';
+    }
+    if (COMMON_PW.indexOf(password.toLowerCase()) !== -1) {
+      return 'Ye password bahut aam hai, koi bhi andaza laga lega — apna alag password rakho.';
+    }
+    var local = String(email || '').split('@')[0].toLowerCase();
+    if (local && local.length >= 4 && password.toLowerCase().indexOf(local) !== -1) {
+      return 'Password me apna email/naam mat rakho — kuch alag rakho.';
+    }
+    return '';
   }
 
   /* ---------- Merge: kuch bhi delete nahi ---------- */
@@ -266,7 +305,7 @@
       access_token: s.access_token,
       refresh_token: s.refresh_token || '',
       expires_at: s.expires_at || (Math.floor(Date.now() / 1000) + (s.expires_in || 3600)),
-      user: s.user ? { id: s.user.id, email: s.user.email } : (session() || {}).user || null
+      user: s.user ? { id: s.user.id, email: s.user.email, email_confirmed_at: s.user.email_confirmed_at || null } : (session() || {}).user || null
     });
   }
   function clearSession() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
@@ -457,13 +496,68 @@
   /* Login ho gaya par sync atka to login FAIL mat dikhao — session surakshit
      hai, sync baad me khud hoga. Pehle yahi galti student ko "login nahi
      hua" dikhati thi jabki login ho chuka hota tha. */
+  /* ---------- Ek account = ek device (Vishal aadesh 25 Dec) ----------
+     Naye device par login = purane device ke refresh-token server se
+     band (logout scope=others) + device registry me is device ka naam.
+     Purana device agli jaanch (page khulna / 1 minute / tab par wapas
+     aana) par khud logout ho jayega. Registry table na bani ho to
+     chup-chaap aage badho — login kabhi na ruke, progress kabhi na mite.
+     SQL: tools/supabase-device-session.sql (dashboard me ek baar Run). */
+  function deviceId() {
+    try {
+      var d = localStorage.getItem('ssca_device_id_v1');
+      if (!d) {
+        d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+        localStorage.setItem('ssca_device_id_v1', d);
+      }
+      return d;
+    } catch (e) { return 'unknown'; }
+  }
+  function claimDevice() {
+    var s = session();
+    if (!cfg().singleDevice || !s || !s.user) return Promise.resolve();
+    return api('/rest/v1/device_sessions?on_conflict=user_id', {
+      method: 'POST',
+      headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+      body: { user_id: s.user.id, device_id: deviceId(), updated_at: new Date().toISOString() }
+    }).catch(function () { return null; })
+      .then(function () {
+        return api('/auth/v1/logout?scope=others', { method: 'POST' }).catch(function () { return null; });
+      });
+  }
+  var kicked = false;
+  function checkDevice() {
+    var s = session();
+    if (!cfg().singleDevice || !s || !s.user || kicked) return Promise.resolve(true);
+    return api('/rest/v1/device_sessions?select=device_id&user_id=eq.' + encodeURIComponent(s.user.id))
+      .then(function (rows) {
+        var row = rows && rows[0];
+        if (row && row.device_id && row.device_id !== deviceId()) {
+          kicked = true;
+          try { sessionStorage.setItem('ssca_kicked_v1', '1'); } catch (e) {}
+          clearSession(); setStatus('guest'); paintHeader();
+          if (location.pathname.indexOf('login.html') === -1) location.href = (window.SITE_ROOT || './') + 'login.html?kicked=1';
+          else location.reload();
+          return false;
+        }
+        return true;
+      }).catch(function () { return true; }); /* table/network na ho to padhai na ruke */
+  }
   function afterAuth(data) {
+    /* Email confirm zaroori ho (dashboard setup ke baad) aur email
+       confirm na hua ho to session mat banao. */
+    if (cfg().emailConfirmRequired && data && data.user && !data.user.email_confirmed_at) {
+      clearSession();
+      return Promise.resolve({ session: false, confirmEmail: true });
+    }
     saveSession(data);
-    return syncNow().then(
+    return claimDevice().then(function () { return syncNow(); }).then(
       function (r) { return { session: true, sync: r }; },
       function () { return { session: true, sync: null, syncError: true }; });
   }
   function signUp(email, password, captchaToken) {
+    var bad = validateEmail(email) || validatePassword(password, email);
+    if (bad) return Promise.reject(new Error(bad));
     return api('/auth/v1/signup', { method: 'POST', token: cfg().anonKey, body: withCaptcha({ email: email, password: password }, captchaToken) })
       .then(function (data) {
         if (data && data.access_token) return afterAuth(data);
@@ -475,9 +569,20 @@
       });
   }
   function signIn(email, password, captchaToken) {
+    var badE = validateEmail(email);
+    if (badE) return Promise.reject(new Error(badE));
+    if (!password) return Promise.reject(new Error('Password likho.'));
     return api('/auth/v1/token?grant_type=password', {
       method: 'POST', token: cfg().anonKey, body: withCaptcha({ email: email, password: password }, captchaToken)
     }).then(afterAuth);
+  }
+  function resendConfirmation(email, captchaToken) {
+    var badE = validateEmail(email);
+    if (badE) return Promise.reject(new Error(badE));
+    return api('/auth/v1/resend', {
+      method: 'POST', token: cfg().anonKey,
+      body: withCaptcha({ type: 'signup', email: email }, captchaToken)
+    });
   }
   function resetPassword(email, captchaToken) {
     var redirect = location.origin + location.pathname.replace(/[^/]*$/, '') + 'login.html';
@@ -514,14 +619,21 @@
     });
   }
   function updatePassword(newPassword, accessToken) {
-    return api('/auth/v1/user', { method: 'PUT', token: accessToken, body: { password: newPassword } });
+    var bad = validatePassword(newPassword, '');
+    if (bad) return Promise.reject(new Error(bad));
+    return api('/auth/v1/user', { method: 'PUT', token: accessToken, body: { password: newPassword } })
+      .then(function (r) {
+        /* Password badla = purane saare device band (chori wala session bhi) */
+        return api('/auth/v1/logout?scope=others', { method: 'POST', token: accessToken })
+          .catch(function () { return null; }).then(function () { return r; });
+      });
   }
   function signOut() {
     var done = function () { clearSession(); setStatus('guest'); paintHeader(); };
     if (!configured() || !session()) { done(); return Promise.resolve(); }
     /* Logout se pehle aakhri sync, phir session band. Local progress nahi mit-ti. */
     return syncNow().catch(function () {}).then(function () {
-      return api('/auth/v1/logout', { method: 'POST' }).catch(function () {});
+      return api('/auth/v1/logout?scope=global', { method: 'POST' }).catch(function () {});
     }).then(done);
   }
 
@@ -589,6 +701,9 @@
     googleEnabled: googleEnabled, turnstileSiteKey: turnstileSiteKey,
     signInWithGoogle: signInWithGoogle, handleOAuthReturn: handleOAuthReturn,
     resetPassword: resetPassword, updatePassword: updatePassword,
+    resendConfirmation: resendConfirmation,
+    validateEmail: validateEmail, validatePassword: validatePassword,
+    checkDevice: checkDevice,
     syncNow: syncNow, scheduleSync: scheduleSync, statusText: statusText,
     saveProfile: saveProfile, uploadPhoto: uploadPhoto, photoUrl: photoUrl
   };
@@ -620,6 +735,11 @@
     paintHeader();
     if (!configured()) { setStatus('guest'); return; }
     if (session()) {
+      checkDevice();
+      setInterval(function () { if (!document.hidden) checkDevice(); }, 60 * 1000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkDevice();
+      });
       /* Har page par poora data mat kheecho: badlaav ho, ya aakhri sync
          5 minute se purana ho (dusre phone ki progress laane ke liye),
          tabhi sync. Warna free seema + student data dono barbaad. */

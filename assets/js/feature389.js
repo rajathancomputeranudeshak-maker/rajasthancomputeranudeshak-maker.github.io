@@ -304,7 +304,7 @@
     if (my && order.indexOf(my) !== -1) {
       order = [my].concat(order.filter(function (e) { return e !== my; }));
     }
-    return '<h2 class="sec">सिलेबस कितना हुआ — मुख्य पाँच भर्तियाँ</h2>' +
+    return '<h2 class="sec">सिलेबस कितना हुआ — सभी 23 भर्तियाँ (आपकी भर्ती सबसे ऊपर)</h2>' +
       order.map(function (e) { return syllabusHtml(e, true); }).join('');
   }
 

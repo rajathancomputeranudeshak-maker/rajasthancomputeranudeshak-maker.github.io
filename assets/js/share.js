@@ -31,7 +31,7 @@
       return '📝 ये टेस्ट करके देखो — असली PYQ प्रश्न, टाइमर और पूरा विश्लेषण के साथ। Rajasthan PYQ पर बिल्कुल FREE:';
     if (page === 'omr-checker.html')
       return '🧮 CET OMR Marks Checker — 150 उत्तर भरो, संभावित अंक तुरंत जानो। बिल्कुल FREE, login नहीं:';
-    return '📚 राजस्थान की 23 भर्तियों की मुफ़्त टेस्ट सीरीज़ — असली PYQ पेपर, टॉपिक टेस्ट, फुल मॉक और नोट्स। बिल्कुल FREE:';
+    return '📚 राजस्थान की 23 भर्तियों की मुफ़्त टेस्ट सीरीज़ — असली PYQ पेपर, टॉपिक टेस्ट, फुल मॉक और नोट्स। बिल्कुल FREE (© Vishal Vaishnav • Telegram: t.me/rajasthanpyqv):';
   }
   window.shareResultText = function (score, total, testTitle) {
     /* Result share ke liye hook — sirf student ke dabane par, score usi ka bheja hua. */

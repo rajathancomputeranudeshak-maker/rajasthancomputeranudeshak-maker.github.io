@@ -78,7 +78,7 @@
     if (test.subject === 'current') return false; /* CA Mixed Mock practice hai */
     return ['anudeshak', 'suchna', 'patwar', 'vdo',
       'chaturth', 'cetgrad', 'cetsr', 'grade2', 'lab', 'jail', 'lecturer',
-      'vanrakshak', 'vanpal', 'agri', 'mahila', 'jracct', 'reet', 'ras'].indexOf(test.exam) !== -1;
+      'vanrakshak', 'vanpal', 'agri', 'mahila', 'jracct', 'reet', 'ras', 'ldc', 'pashu'].indexOf(test.exam) !== -1;
   }
   var omrMode = omrDefault(), introOmr = null;
   var roundMode = false, introRound = null, curRound = 1;

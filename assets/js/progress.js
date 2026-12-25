@@ -24,9 +24,10 @@
     }).join('');
     var html = '<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>गलती रजिस्टर</title>' +
       '<style>body{font-family:sans-serif;max-width:820px;margin:24px auto;padding:0 16px;line-height:1.55}section{border-bottom:1px solid #ccc;padding:14px 0}h3{margin:0 0 6px}</style></head><body>' +
+      '<p><b>© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</b> — बिना अनुमति copy/बेचना मना है।</p>' +
       '<h1>गलती रजिस्टर — ' + notebook.openCount + ' खुली गलती, ' + notebook.dueCount + ' आज due</h1>' +
       '<p>Galti loop: कल (48 घंटे के अंदर), फिर गलती के 3रे और 7वें दिन। Download: ' + new Date().toLocaleString('hi-IN') + '</p>' +
-      rows + '</body></html>';
+      rows + '<footer style="border-top:2px solid #333;margin-top:18px;padding-top:10px;font-weight:700">© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv — बिना अनुमति copy/बेचना मना है।</footer></body></html>';
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

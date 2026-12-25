@@ -5,19 +5,32 @@
    delete nahi hota, adhoora attempt hamesha poora karne dete hain. */
 (function () {
   'use strict';
+  /* Demo = har bharti ka APNA asal PYQ paper (pehle 14 bharti ka demo
+     ek hi Science topic test tha — parity audit 25 Dec). */
   var DEMO = {
-    chaturth: 'topic-pyq-science-1', cetgrad: 'topic-pyq-science-1',
-    cetsr: 'topic-pyq-science-1', grade2: 'topic-pyq-geography-1',
-    lab: 'topic-pyq-geography-1', jail: 'topic-pyq-science-1',
-    lecturer: 'topic-pyq-science-1', vanrakshak: 'topic-pyq-science-1',
-    vanpal: 'topic-pyq-science-1', agri: 'topic-pyq-geography-1',
-    mahila: 'topic-pyq-science-1', jracct: 'topic-pyq-geography-1',
-    eoro: 'topic-pyq-geography-1', ldc: 'topic-pyq-science-1',
-    si: 'topic-pyq-science-1', pashu: 'topic-pyq-science-1',
-    reet: 'topic-pyq-science-1', ras: 'topic-pyq-science-1',
-    suchna: 'topic-pyq-science-1', anudeshak: 'topic-pyq-pedagogy-1',
-    police: 'topic-pyq-law-1', patwar: 'topic-pyq-hindi-1',
-    vdo: 'topic-pyq-hindi-2'
+    chaturth: 'pyq-lib-fourth-ds22',
+    cetgrad: 'pyq-lib-cet-grad-2024',
+    cetsr: 'pyq-lib-cet-sr-2024',
+    grade2: 'pyq-lib-sr-teacher-2024-gk-group-a',
+    lab: 'pyq-lib-lab-assistant-2026-p1',
+    jail: 'pyq-lib-jail2025-s1',
+    lecturer: 'pyq-lib-school-lecturer-paper-i-ga-gs-group-a-2022-11-10-2022',
+    vanrakshak: 'pyq-lib-van-rakshak-130a',
+    vanpal: 'pyq-lib-vanpal-2026-g12p',
+    agri: 'pyq-lib-agri-supervisor-2026',
+    mahila: 'pyq-lib-supervisor-woman-2026-4hj3',
+    jracct: 'pyq-lib-junior-accountant-2023-paper-i',
+    eoro: 'pyq-lib-eo-ro-re-exam-2025',
+    ldc: 'pyq-lib-ldc2026-p1',
+    si: 'pyq-lib-si-2021-paper-ii-gk-gs-13-09-2021',
+    pashu: 'pyq-lib-animal-attendant-2024-a13',
+    reet: 'pyq-lib-reet-mains-2025-l2sm',
+    ras: 'pyq-lib-ras-pre-2023',
+    suchna: 'pyq-suchna2023',
+    anudeshak: 'pyq-anu2026p1',
+    police: 'pyq-police-2025-13s2',
+    patwar: 'pyq-patwar-2025s1',
+    vdo: 'pyq-vdo2025'
   };
   var DEMO_EXTRA = ['ca-2026-12'];
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }

@@ -272,13 +272,15 @@
   /* Typing (police track par hide — typing sirf Suchna qualifying hai) */
   var typingHist = Coach.typingHistory();
   var bestWpm = typingHist.reduce(function (a, t) { return Math.max(a, t.wpm || 0); }, 0);
-  if (showTyping) html += '<h2 class="sec" id="typing">8. टाइपिंग अभ्यास (सूचना सहायक qualifying)</h2>' +
-    '<p class="sub">लक्ष्य: हिंदी + English दोनों में <b>20 WPM</b>। हिंदी के दो mode हैं: <b>Unicode/Mangal</b> (InScript/मोबाइल हिंदी कीबोर्ड) और <b>Kruti Dev 010 (Remington)</b> — Kruti mode में English keyboard की keys असली Remington layout से हिंदी अक्षर बनाएँगी (d=क, k=ा, f=ि पहले, Z=रेफ़ बाद में)।' +
+  if (showTyping) html += '<h2 class="sec" id="typing">8. टाइपिंग अभ्यास (' + (track === 'ldc' ? 'LDC — गति + दक्षता' : 'सूचना सहायक qualifying') + ')</h2>' +
+    '<p class="sub">' + (track === 'ldc'
+      ? 'LDC में टाइपिंग के <b>25 अंक (10 मिनट)</b> हैं — गति के साथ शुद्धता (दक्षता) भी गिनी जाती है, इसलिए गलतियाँ कम रखो। नीचे 10 मिनट वाला विकल्प भी है।'
+      : 'लक्ष्य: हिंदी + English दोनों में <b>20 WPM</b> (15-15 मिनट)। नीचे 15 मिनट वाला विकल्प भी है।') + ' हिंदी के दो mode हैं: <b>Unicode/Mangal</b> (InScript/मोबाइल हिंदी कीबोर्ड) और <b>Kruti Dev 010 (Remington)</b> — Kruti mode में English keyboard की keys असली Remington layout से हिंदी अक्षर बनाएँगी (d=क, k=ा, f=ि पहले, Z=रेफ़ बाद में)।' +
     (bestWpm ? ' आपका सर्वश्रेष्ठ: <b>' + bestWpm + ' WPM</b>।' : '') + '</p>' +
     '<div class="panel">' +
     '<div class="coach-form">' +
     '<label>भाषा<select class="sel" id="ty-lang"><option value="en">English</option><option value="hi">हिंदी (Unicode/Mangal)</option><option value="kruti">हिंदी (Kruti Dev 010 Remington)</option></select></label>' +
-    '<label>समय<select class="sel" id="ty-min"><option value="1">1 मिनट</option><option value="2">2 मिनट</option><option value="5">5 मिनट</option></select></label>' +
+    '<label>समय<select class="sel" id="ty-min"><option value="1">1 मिनट</option><option value="2">2 मिनट</option><option value="5">5 मिनट</option><option value="10">10 मिनट (LDC असली)</option><option value="15">15 मिनट (सूचना सहायक असली)</option></select></label>' +
     '<label style="display:flex;gap:7px;align-items:center;font-weight:700;font-size:14px;color:var(--muted)"><input type="checkbox" id="ty-nobs" style="width:19px;height:19px;accent-color:var(--teal)"> Backspace-Off mode (असली परीक्षा जैसा)</label>' +
     '<button class="btn saffron" id="ty-start" type="button">टाइपिंग शुरू करें</button>' +
     '<span class="timer" id="ty-timer" hidden>--:--</span>' +

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Static bharti pages (SEO/share) — v163 launch batch.
+/* Static bharti pages (SEO/share) — v181 launch batch.
    WhatsApp/Google crawler JS nahi padhta, isliye har bharti ka apna static
    HTML page: title/meta/og/twitter/canonical/JSON-LD sab static.
    Data source: data/vacancy.js (label/pattern/sections/important) +
@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://rajasthanpyq.dpdns.org';
-const VER = 'v173';
+const VER = 'v181';
 
 global.window = {};
 require(path.join(ROOT, 'data/vacancy.js'));
@@ -182,7 +182,7 @@ faqHtml + '\n' +
 '<footer class="site"><div class="wrap">' +
 '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। ' +
 'परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें।</p>' +
-'<p>संपर्क: WhatsApp <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a> • ' +
+'<p><b>© Vishal Vaishnav • Rajasthan PYQ</b> • rajasthanpyq.dpdns.org • Telegram: <a href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer">t.me/rajasthanpyqv</a> — बिना अनुमति copy/बेचना मना है।</p><p>संपर्क: WhatsApp <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a> • ' +
 'Instagram <a href="https://www.instagram.com/vishalvaishnav7023" target="_blank" rel="noopener noreferrer">vishalvaishnav7023</a> • ' +
 'Telegram <a href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer">@rajasthanpyqv</a> • ' +
 '<a href="../privacy.html">Privacy</a> • <a href="../legal.html">नियम व Disclaimer</a></p>' +

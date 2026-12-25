@@ -423,8 +423,8 @@
       '.b{width:26px;height:26px;border:1.6px solid #333;border-radius:50%;display:inline-flex;' +
       'align-items:center;justify-content:center;font-size:12px}' +
       '@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}</style></head><body>' +
-      '<h2>OMR Sheet — ' + esc(title) + ' (' + n + ' prashn)</h2>' +
-      '<p>Naam: __________________ &nbsp; Tarikh: __________ &nbsp; Jo prashn na aaye us par E bharo, khaali mat chhodo.</p>' +
+      '<p style="font-size:12px;font-weight:700">© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</p><h2>OMR Sheet — ' + esc(title) + ' (' + n + ' prashn)</h2>' +
+      '<p><b>© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</b></p><p>Naam: __________________ &nbsp; Tarikh: __________ &nbsp; Jo prashn na aaye us par E bharo, khaali mat chhodo.</p>' +
       '<div class="grid">' + rows + '</div>' +
       '<script>window.onload=function(){window.print()}<\/script></body></html>');
     w.document.close();

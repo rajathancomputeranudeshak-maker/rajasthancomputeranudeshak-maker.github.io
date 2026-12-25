@@ -110,15 +110,22 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
           <p class="sub" id="pw-hint" hidden style="margin:6px 0 0">नया password कम से कम <b>8 अक्षर</b> का रखो — अक्षर + अंक मिलाकर मज़बूत बनेगा।</p>
           <button type="button" id="pw-toggle" aria-label="Password दिखाओ या छिपाओ">दिखाओ</button>
         </div>
+        <div id="confirm-row" hidden>
+          <label for="password2">Password दोबारा लिखो</label>
+          <input id="password2" type="password" autocomplete="new-password" placeholder="वही password फिर से">
+        </div>
         <div id="turnstile-box" hidden></div>
         <button class="main-btn" id="submit-btn" type="submit">लॉगिन करो</button>
       </form>
       <button class="link-btn" id="reset-btn" type="button">Password भूल गए?</button>
+      <button class="link-btn" id="resend-btn" type="button">Confirm email नहीं आया? दोबारा भेजो</button>
       <a class="guest" href="index.html">Demo पढ़ाई देखो →</a>
       <ul class="points">
         <li>कोई payment नहीं, कोई card नहीं — हमेशा free।</li>
         <li>इस फोन की पुरानी प्रगति लॉगिन पर जुड़ जाएगी, मिटेगी नहीं।</li>
         <li>Password हम नहीं देखते — सुरक्षित server पर रहता है।</li>
+        <li>एक account एक ही phone/device पर चलेगा — दूसरे device पर login करते ही पहला अपने आप logout हो जाएगा।</li>
+        <li>अपना असली email ही लिखो — progress और password-reset उसी से मिलेगा।</li>
       </ul>
     </div>
 
@@ -129,6 +136,8 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
       <form id="recovery-form">
         <label for="new-password">नया Password</label>
         <input id="new-password" type="password" autocomplete="new-password" required minlength="8" placeholder="कम से कम 8 अक्षर">
+        <label for="new-password2">नया Password दोबारा लिखो</label>
+        <input id="new-password2" type="password" autocomplete="new-password" required minlength="8" placeholder="वही password फिर से">
         <button class="main-btn" type="submit">Password बदल दो</button>
       </form>
     </div>
@@ -140,13 +149,14 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     <a href="legal.html#terms" style="color:var(--brand)">Terms</a> •
     <a href="legal.html#copyright" style="color:var(--brand)">Copyright</a>
     <p>यह स्वतंत्र अभ्यास वेबसाइट है — RSSB/RPSC/राजस्थान सरकार से संबंध नहीं। सब कुछ FREE — demo बिना login, पूरा content free login से।</p>
+    <p><b>© Vishal Vaishnav • Rajasthan PYQ</b> • rajasthanpyq.dpdns.org • Telegram: <a href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer" style="color:var(--brand)">t.me/rajasthanpyqv</a></p>
   </footer>
 </div>
 
-<script src="data/auth-config.js?v=179"></script>
-<script src="data/vacancy.js?v=179"></script>
-<script defer src="assets/js/views.js?v=179"></script>
-<script src="assets/js/auth.js?v=179"></script>
+<script src="data/auth-config.js?v=181"></script>
+<script src="data/vacancy.js?v=181"></script>
+<script defer src="assets/js/views.js?v=181"></script>
+<script src="assets/js/auth.js?v=181"></script>
 <script>
 (function () {
   'use strict';
@@ -201,9 +211,13 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
 
   if (!window.Auth || !window.Auth.configured()) { show('setup-box'); return; }
   if (recoveryToken) {
+    history.replaceState(null, '', location.pathname); /* token URL me na pada rahe */
     show('recovery-box');
     $('recovery-form').addEventListener('submit', function (e) {
       e.preventDefault();
+      if ($('new-password').value !== $('new-password2').value) {
+        msg('recovery-msg', 'दोनों password एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false); return;
+      }
       var rbtn = e.target.querySelector('button[type="submit"]');
       rbtn.disabled = true;
       window.Auth.updatePassword($('new-password').value, recoveryToken).then(function () {
@@ -291,6 +305,12 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   }
 
   show('auth-box');
+  try {
+    if (sessionStorage.getItem('ssca_kicked_v1') || new URLSearchParams(location.search).get('kicked')) {
+      sessionStorage.removeItem('ssca_kicked_v1');
+      msg('auth-msg', 'इस account से दूसरे device पर login हो गया है, इसलिए यहाँ logout हो गया। एक account एक ही device पर चलता है। आपकी प्रगति इस phone में सुरक्षित है — दोबारा login करने पर यही device चालू हो जाएगा और दूसरा बंद।', false);
+    }
+  } catch (e) {}
   if (window.Auth.googleEnabled && window.Auth.googleEnabled()) {
     $('google-box').hidden = false;
     $('google-btn').addEventListener('click', function () {
@@ -314,6 +334,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     if (m === 'signup') { $('password').setAttribute('minlength', '8'); $('password').placeholder = 'कम से कम 8 अक्षर'; }
     else { $('password').removeAttribute('minlength'); $('password').placeholder = 'अपना password'; }
     $('pw-hint').hidden = m !== 'signup';
+    $('confirm-row').hidden = m !== 'signup';
     $('reset-btn').hidden = m !== 'login';
   }
   $('tab-login').addEventListener('click', function () { setMode('login'); });
@@ -328,12 +349,30 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     e.preventDefault();
     var email = $('email').value.trim().toLowerCase();
     var password = $('password').value;
+    /* Galat koshishon par thodi der rok (is device par) — password
+       andaza lagane walo ke liye; asal seema server par bhi hai. */
+    var lock = 0, fails = 0;
+    try { lock = +localStorage.getItem('ssca_login_lock_v1') || 0; fails = +localStorage.getItem('ssca_login_fails_v1') || 0; } catch (e) {}
+    if (Date.now() < lock) {
+      msg('auth-msg', 'बहुत बार गलत कोशिश हो गई। ' + Math.ceil((lock - Date.now()) / 1000) + ' second रुककर दोबारा try करो — तब तक demo पढ़ाई चालू है।', false);
+      return;
+    }
+    if (window.Auth.validateEmail) {
+      var bad = window.Auth.validateEmail(email) ||
+        (mode === 'signup' && window.Auth.validatePassword ? window.Auth.validatePassword(password, email) : '');
+      if (bad) { msg('auth-msg', bad, false); return; }
+    }
+    if (mode === 'signup' && $('password2').value !== password) {
+      msg('auth-msg', 'दोनों password एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false);
+      $('password2').focus(); return;
+    }
     if (!captchaReady()) { msg('auth-msg', 'Pehle neeche wali suraksha jaanch (captcha) poori karo, phir dobara dabao.', false); return; }
     var btn = $('submit-btn'); btn.disabled = true;
     btn.textContent = 'रुको, हो रहा है…';
     var work = mode === 'login' ? window.Auth.signIn(email, password, captchaToken) : window.Auth.signUp(email, password, captchaToken);
     captchaReset(); /* token ek-baar ka — agli koshish ke liye naya */
     work.then(function (r) {
+      try { localStorage.removeItem('ssca_login_fails_v1'); localStorage.removeItem('ssca_login_lock_v1'); } catch (e) {}
       if (r && r.confirmEmail) {
         btn.disabled = false; setMode('login');
         msg('auth-msg', 'Account बन गया ✓ अपने email में आया confirm link दबाओ, फिर यहाँ लॉगिन करो। इस फोन की प्रगति लॉगिन पर जुड़ जाएगी।', true);
@@ -345,10 +384,29 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
       var nx=new URLSearchParams(location.search).get('next'); setTimeout(function () { location.href = (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//')===-1) ? nx : 'index.html'; }, 900);
     }).catch(function (err) {
       btn.disabled = false; setMode(mode);
+      try {
+        var f = (+localStorage.getItem('ssca_login_fails_v1') || 0) + 1;
+        localStorage.setItem('ssca_login_fails_v1', String(f));
+        if (f >= 5) {
+          localStorage.setItem('ssca_login_lock_v1', String(Date.now() + 60000));
+          localStorage.setItem('ssca_login_fails_v1', '0');
+        }
+      } catch (e) {}
       msg('auth-msg', err.message, false);
     });
   });
 
+  $('resend-btn').addEventListener('click', function () {
+    var email = $('email').value.trim().toLowerCase();
+    if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो, फिर confirm email दोबारा मँगाओ।', false); $('email').focus(); return; }
+    if (!captchaReady()) { msg('auth-msg', 'Pehle suraksha jaanch (captcha) poori karo.', false); return; }
+    var b = $('resend-btn'); b.disabled = true;
+    var w = window.Auth.resendConfirmation(email, captchaToken); captchaReset();
+    w.then(function () {
+      msg('auth-msg', 'Confirm email भेज दिया ✓ अपना email check करो (spam folder भी), link दबाकर फिर लॉगिन करो।', true);
+      setTimeout(function () { b.disabled = false; }, 60000);
+    }).catch(function (err) { b.disabled = false; msg('auth-msg', err.message, false); });
+  });
   $('reset-btn').addEventListener('click', function () {
     var email = $('email').value.trim().toLowerCase();
     if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो, फिर "Password भूल गए?" दबाओ।', false); $('email').focus(); return; }

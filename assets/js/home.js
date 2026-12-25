@@ -158,7 +158,7 @@
   var el = document.getElementById('drill-cta');
   if (!el || !window.Coach || !window.Coach.DRILLS) return;
   var prof0 = window.Coach.profile();
-  if (prof0 && (prof0.track === 'police' || prof0.track === 'patwar' || prof0.track === 'vdo')) { el.innerHTML = ''; return; }
+  if (!prof0 || prof0.track !== 'anudeshak') { el.innerHTML = ''; return; } /* Paper-II drill sirf Anudeshak ki hai — baaki 22 bharti ko mat dikhao */
   var today = window.Coach.dateKey();
   el.innerHTML = '<div class="sprint-banner drill-banner"><div style="flex:1;min-width:240px">' +
     '<h3>🔥 Hard-Mode Drills — Computer Anudeshak Paper II</h3>' +

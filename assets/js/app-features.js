@@ -176,9 +176,11 @@
       '.omr-n{width:30px;text-align:right;font-weight:700}.omr-b{display:inline-flex;align-items:center;gap:2px}' +
       '.omr-b i{display:inline-block;width:15px;height:15px;border:1.6px solid #111;border-radius:50%}' +
       '.note{font-size:12.5px;color:#333;margin-top:12px}@media print{button{display:none}}</style></head><body>' +
+      '<p style="font-size:12px;font-weight:700;margin:0 0 6px">© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</p>' +
       '<h2>OMR अभ्यास शीट — ' + esc(title) + ' (' + count + ' प्रश्न)</h2>' +
       '<div class="meta"><span>नाम:</span><span>रोल नं:</span><span>तारीख़:</span><span>समय शुरू:</span><span>समय समाप्त:</span></div>' +
       '<div class="omr-grid">' + rows + '</div>' +
+      '<p class="note"><b>© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</b> — बिना अनुमति copy/बेचना मना है।</p>' +
       '<p class="note">नियम: गोला पूरा भरें • जो प्रश्न न आए उस पर <b>E</b> भरें (कटौती नहीं) • बिल्कुल खाली छोड़ने पर कटौती लगती है, 10% से ज़्यादा खाली = जोखिम।</p>' +
       '<button onclick="window.print()">Print / PDF सेव करें</button>' +
       '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';

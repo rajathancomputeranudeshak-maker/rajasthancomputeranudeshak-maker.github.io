@@ -13,7 +13,7 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "background_color": "#F8FAFC",
+  "background_color": "#F7F3E8",
   "theme_color": "#0F172A",
   "categories": [
     "education"
@@ -25,6 +25,12 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [

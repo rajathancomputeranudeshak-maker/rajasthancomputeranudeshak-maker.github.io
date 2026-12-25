@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v179'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v181'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -809,6 +809,7 @@
       '<li><a href="login.html">लॉगिन / मेरा Account</a></li>' +
       '<li><a href="privacy.html">Privacy — गोपनीयता</a></li>' +
       '<li><a href="legal.html#disclaimer">Disclaimer</a> • <a href="legal.html#terms">Terms</a> • <a href="legal.html#copyright">Copyright / DMCA</a></li></ul></div></div>' +
+      '<p class="disclaimer"><b>© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</b> — व्याख्या, नोट्स, कुंजी-व्यवस्था और डिज़ाइन बिना अनुमति copy करके कहीं और लगाना/बेचना मना है।</p>' +
       '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (<span data-count="pyqTotal">—</span>) और करेंट अफेयर्स (<span data-count="caTotal">—</span>) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
       '</div>';
   }
