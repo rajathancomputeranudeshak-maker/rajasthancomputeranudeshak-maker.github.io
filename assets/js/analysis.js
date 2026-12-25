@@ -163,7 +163,7 @@
       { label: 'कंप्यूटर अनुदेशक', papers: ['anu2022p1', 'anu2022p2', 'anu2026p1', 'anu2026p2'] },
       { label: 'पुलिस कांस्टेबल (19 पेपर)', papers: ['police2018-14jul-s1','police2018-14jul-s2','police2018-15jul-s1','police2018-15jul-s2','pol2020s1','pol2020-6s2','pol2020-7s1','pol2020-7s2','pol2020-8s1','pol2020-8s2','pol2022s1','pol2022-13s2','pol2022-14s1','pol2022-15s1','pol2022-15s2','pol2022re','pol2025-13s2','pol2025-14s1','pol2025-14s2'] },
       { label: 'पटवार', papers: ['pat2021a', 'pat2025s1', 'pat2025s2'] },
-      { label: 'VDO', papers: ['vdop2021s1', 'vdop2021s3', 'vdom2021', 'vdo2025'] }
+      { label: 'VDO', papers: ['vdop2021s1', 'vdop2021s2', 'vdop2021s3', 'vdop2021s4', 'vdom2021', 'vdo2025'] }
     ].map(function (g) {
       var c = {}, total = 0;
       g.papers.forEach(function (id) {
@@ -226,8 +226,8 @@
       '3 असली पेपर (2021, 2025 की दो shift)। हटाए गए/figure प्रश्न छोड़े गए।',
       [paperCounts('pat2021a', '2021'), paperCounts('pat2025s1', '2025 Shift-1'), paperCounts('pat2025s2', '2025 Shift-2')], 'patwar') +
     examSection('VDO (ग्राम विकास अधिकारी) — विषय-वार PYQ विश्लेषण',
-      '4 असली पेपर: 2025 (159/160), Mains 2021 (146/160 सत्यापित), Pre 2021 की दो shift। नोट: 2021 में Pre+Mains थे, 2025 से CET के बाद एक पेपर है — Pre का पैटर्न अलग था, trend सावधानी से पढ़ें।',
-      [paperCounts('vdop2021s1', 'Pre 2021 S1'), paperCounts('vdop2021s3', 'Pre 2021 28Dec'), paperCounts('vdom2021', 'Mains 2021'), paperCounts('vdo2025', '2025')], 'vdo') +
+      '6 असली पेपर: 2025, Mains 2021, Pre 2021 की चार shift। नोट: 2021 में Pre+Mains थे, 2025 से CET के बाद एक पेपर है — Pre का पैटर्न अलग था, trend सावधानी से पढ़ें।',
+      [paperCounts('vdop2021s1', 'Pre 2021 S1'), paperCounts('vdop2021s2', 'Pre 2021 S2'), paperCounts('vdop2021s3', 'Pre 2021 28Dec'), paperCounts('vdop2021s4', 'Pre 2021 S4'), paperCounts('vdom2021', 'Mains 2021'), paperCounts('vdo2025', '2025')], 'vdo') +
     examSection('सूचना सहायक — विषय-वार PYQ विश्लेषण',
       'ईमानदार नोट: सिर्फ़ एक पेपर (2023, परीक्षा 21 Jan 2024) उपलब्ध है, इसलिए trend नहीं बन सकता — भार उसी एक पेपर का है।',
       [paperCounts('suchna2023', '2023')], 'suchna') +

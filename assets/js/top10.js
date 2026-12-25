@@ -65,7 +65,7 @@ var countdown='<h3>⏳ Exam Countdown</h3>'+
  (examDate&&daysLeft!=null&&daysLeft>=0
   ?'<p class="count-big">'+(exam?EXAMS[exam][0]:'परीक्षा')+' में <b>'+daysLeft+' दिन</b> बाकी</p>'
   :'<p>परीक्षा की तारीख़ भरो — countdown और रोज़ का प्लान अपने-आप बनेगा। तारीख़ हम अंदाज़ से नहीं लिखते।</p>')+
- '<label>परीक्षा तारीख़ <input type="date" class="sel" id="top10-exam-date" value="'+esc(examDate)+'"></label> '+
+ (exam?'<label>परीक्षा तारीख़ <input type="date" class="sel" id="top10-exam-date" min="'+dayKey()+'" value="'+esc(examDate)+'"></label> ':'<p class="sub">पहले नीचे अपनी भर्ती चुनो — फिर यहाँ परीक्षा तारीख़ भरने का खाना खुलेगा।</p>')+
  (examDate?'<button class="btn ghost small" type="button" id="top10-date-clear">हटाओ</button>':'')+
  (dailyQ?'<div class="selection-plan"><h4>🎯 Selection Tak प्लान</h4><ul>'+
    '<li>रोज़ का लक्ष्य: <b>'+dailyQ+' प्रश्न</b> ('+(exam?EXAMS[exam][0]:'')+' के '+examPyqQ+' PYQ प्रश्न '+daysLeft+' दिन में पूरे)</li>'+
@@ -101,7 +101,8 @@ if(part1){
   '<section class="panel mission-extra">'+ladder+'</section>'+
   '<section class="panel mission-extra">'+race+'</section></div>';
  var dc=document.getElementById('top10-exam-date');
- if(dc)dc.onchange=function(){if(!exam){alert('पहले नीचे अपनी भर्ती चुनो, फिर तारीख़ भरो।');return;}
+ if(dc)dc.onchange=function(){if(!exam)return;
+  if(dc.value&&dc.value<dayKey()){alert('बीती हुई तारीख़ नहीं चलेगी — आज या आगे की परीक्षा तारीख़ चुनो।');dc.value=examDate;return;}
   dates[exam]=dc.value;write('ssca_exam_date_v1',dates);location.reload();};
  var clr=document.getElementById('top10-date-clear');
  if(clr)clr.onclick=function(){delete dates[exam];write('ssca_exam_date_v1',dates);location.reload();};

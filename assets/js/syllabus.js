@@ -6,19 +6,7 @@
       if (exam && window.vacancyAllowsTest) return window.vacancyAllowsTest(exam, t);
       return exam ? t.exam === exam : (t.exam !== 'police' && t.exam !== 'patwar' && t.exam !== 'vdo');
     }).length;
-    var pyq;
-    if (exam === 'police' || exam === 'patwar' || exam === 'vdo') {
-      var pyqArr = exam === 'police' ? window.QUESTIONS_POLICE_PYQ : exam === 'vdo' ? window.QUESTIONS_VDO_PYQ : window.QUESTIONS_PATWAR_PYQ;
-      var pyqIdx = window.BANK_INDEX && (exam === 'police' ? window.BANK_INDEX.policePyqBySubject : exam === 'vdo' ? window.BANK_INDEX.vdoPyqBySubject : window.BANK_INDEX.patwarPyqBySubject);
-      pyq = pyqArr ? pyqArr.filter(function (q) { return q.subject === subject; }).length
-        : ((pyqIdx && pyqIdx[subject]) || 0);
-    } else if (window.QUESTIONS_PYQ) {
-      pyq = window.QUESTIONS_PYQ.filter(function (q) { return q.subject === subject; }).length;
-    } else if (window.BANK_INDEX && window.BANK_INDEX.pyqByPaper) {
-      pyq = ['anu2026p1', 'anu2026p2', 'anu2022p1', 'anu2022p2', 'suchna2023'].reduce(function (a, p) {
-        return a + ((window.BANK_INDEX.pyqByPaper[p] || {})[subject] || 0);
-      }, 0);
-    } else pyq = 0;
+    var pyq = (window.BANK_INDEX && window.BANK_INDEX.pyqByExamSubject && exam && window.BANK_INDEX.pyqByExamSubject[exam] ? window.BANK_INDEX.pyqByExamSubject[exam][subject] : 0) || 0;
     var bank = subject === 'current' ? (window.caCounts ? window.caCounts().total : pyq) : pyq;
     var href = 'tests.html?type=topic&' + (exam ? 'exam=' + exam + '&' : '') + 'subject=' + subject;
     return '<div class="syl-topic"><span><b>' + window.esc(window.subjectLabel(subject)) + '</b>' +

@@ -1156,11 +1156,25 @@
     var bySubject = {};
     entries.forEach(function (e) { bySubject[e.q.subject] = (bySubject[e.q.subject] || 0) + 1; });
     return { entries: entries, bySubject: bySubject, unified: uni,
-      openCount: uni.open,
+      openCount: entries.filter(function (e) { return e.kind !== 'skipped'; }).length,
       wrongCount: entries.filter(function (e) { return e.kind === 'wrong'; }).length,
       skippedCount: entries.filter(function (e) { return e.kind === 'skipped'; }).length,
       eCount: entries.filter(function (e) { return e.kind === 'e'; }).length,
       dueCount: entries.filter(function (e) { return e.dueToday; }).length };
+  }
+
+  /* Ek streak paribhasha har jagah: jis din kam se kam 1 prashn ka
+     jawab/E diya; aaj na hua ho to kal se ginna (din abhi baaki hai). */
+  function streak(attempts, today) {
+    var days = {};
+    (attempts || []).forEach(function (a) {
+      if (a && a.at && ((a.correct || 0) + (a.wrong || 0) + (a.e || 0)) > 0) days[dateKey(a.at)] = 1;
+    });
+    var dk = today || dateKey();
+    if (!days[dk]) dk = addDays(dk, -1);
+    var n = 0;
+    while (days[dk]) { n++; dk = addDays(dk, -1); }
+    return n;
   }
 
   /* --- Typing benchmark verdict (pure) --- */
@@ -1456,7 +1470,7 @@
     readiness: readiness, phaseForDay: phaseForDay, planDay: planDay, generateMission: generateMission,
     missionItemDone: missionItemDone, missionSummary: missionSummary,
     mergeMissionStates: mergeMissionStates, setMissionDone: setMissionDone, missionToday: missionToday,
-    unifiedGalti: unifiedGalti, galtiState: galtiState,
+    unifiedGalti: unifiedGalti, galtiState: galtiState, streak: streak,
     negativeAnalysis: negativeAnalysis, bridgeQuestions: bridgeQuestions,
     weakSubtopics: weakSubtopics, subtopicDrillQuestions: subtopicDrillQuestions, isBlankAttempt: isBlankAttempt,
     sprintQuestions: sprintQuestions, errorNotebook: errorNotebook, typingVerdict: typingVerdict,

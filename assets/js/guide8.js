@@ -573,6 +573,7 @@
       '<p><label>Prashn <select class="sel" id="g8-hard-count">' +
       [10, 25, 50].map(function (n) { return '<option value="' + n + '"' + (n === 25 ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
       '</select></label> <button type="button" class="btn saffron" id="g8-hard-go">🔥 Hard Challenge shuru karo</button></p>' +
+      '<p class="g8-note" id="g8-hard-info" role="status"></p>' +
       '<p class="g8-note" id="g8-hard-msg" role="status"></p></section>' +
 
       '<section class="panel g8-sec" id="g8-ravivaar"><h3>📅 Ravivaar asal paper + OMR</h3>' +
@@ -628,6 +629,27 @@
         go.disabled = false; msg.textContent = e.message;
       });
     });
+    var hardInfo = document.getElementById('g8-hard-info');
+    var hardCount = document.getElementById('g8-hard-count');
+    function updateHardInfo() {
+      if (!hardInfo || !hardCount) return;
+      var pool = (root.SITE_COUNTS && root.SITE_COUNTS.hardPoolByExam) ? root.SITE_COUNTS.hardPoolByExam[bharti] : null;
+      var want = +hardCount.value;
+      var n = pool == null ? want : Math.min(want, pool);
+      var p = mockPattern(bharti) || { perQ: 1, negative: 0.3333, minutes: n, q: n };
+      var minutes = Math.max(5, Math.round(n * (p.minutes / p.q)));
+      hardInfo.innerHTML = 'भर्ती: <b>' + esc(bhartiLabel(bharti)) + '</b>' +
+        (pool == null ? '' : ' • hard pool: <b>' + pool + ' असली PYQ</b>') +
+        ' • इस टेस्ट में: <b>' + n + ' प्रश्न</b>' +
+        (pool != null && pool < want ? ' (pool इतना ही है, आसान प्रश्न नहीं मिलाया जाएगा)' : '') +
+        ' • समय <b>' + minutes + ' मिनट</b> • कुल <b>' + (Math.round(n * p.perQ * 100) / 100) +
+        ' अंक</b> (सही +' + (Math.round(p.perQ * 100) / 100) +
+        (p.negative ? ', गलत −' + (Math.round(p.negative * 100) / 100) : ', गलत पर negative नहीं') + ')';
+      var goBtn = document.getElementById('g8-hard-go');
+      if (goBtn && pool != null && pool < 10) { goBtn.disabled = true; hardInfo.innerHTML += ' • pool 10 से कम है, इसलिए Hard Challenge अभी नहीं बनेगा।'; }
+    }
+    if (hardCount) hardCount.addEventListener('change', updateHardInfo);
+    updateHardInfo();
     var hardGo = document.getElementById('g8-hard-go');
     if (hardGo) hardGo.addEventListener('click', function () {
       var msg = document.getElementById('g8-hard-msg');
@@ -705,6 +727,11 @@
     main.appendChild(div);
   }
 
+  function scrollToHash() {
+    if (typeof document === 'undefined' || !root.location || !root.location.hash) return;
+    var el = document.getElementById(root.location.hash.slice(1));
+    if (el && el.scrollIntoView) setTimeout(function () { el.scrollIntoView(); }, 60);
+  }
   root.Guide8 = {
     recordResult: recordResult, classify: classify, galtiSummary: galtiSummary,
     galtiChipsHtml: galtiChipsHtml, bindGalti: bindGalti, basicHtml: basicHtml,
@@ -717,7 +744,7 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = root.Guide8;
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () { renderPage(); injectEntry(); });
-    } else { renderPage(); injectEntry(); }
+      document.addEventListener('DOMContentLoaded', function () { renderPage(); injectEntry(); scrollToHash(); });
+    } else { renderPage(); injectEntry(); scrollToHash(); }
   }
 })(typeof window !== 'undefined' ? window : globalThis);

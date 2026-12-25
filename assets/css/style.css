@@ -6,7 +6,7 @@
   --shadow:0 2px 10px rgba(11,79,138,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-padding-top:112px;scroll-behavior:smooth}
 body{margin:0;font-family:"Noto Sans Devanagari","Poppins",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -493,6 +493,7 @@ body.test-mode main{padding-top:8px}
 .mission-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px;font-size:16px}
 .score-graph{width:100%;max-width:420px;height:80px}
 .score-graph circle{fill:var(--blue)} .score-graph polyline{stroke:var(--teal);stroke-width:2.5}
+.score-graph .graph-neg{fill:#dc2626}.score-graph .graph-zero{stroke:#94a3b8;stroke-width:1}.score-graph .graph-label{font-size:8px;fill:var(--muted,#64748b)}
 @media(max-width:640px){
  .header-in{gap:8px;padding:10px 0 6px}.logo b{font-size:17px}.logo span span{display:none}
  .pref-bar{margin-left:auto}.pref-btn{padding:6px 8px;font-size:13px}
@@ -1028,3 +1029,7 @@ table.analysis.vac-analysis thead th:first-child{z-index:2;background:#eef4fa}
     color:rgba(11,79,138,.07);
   }
 }
+
+[id]{scroll-margin-top:112px}@media(max-width:720px){html{scroll-padding-top:104px}[id]{scroll-margin-top:104px}}
+
+.omr-warn,.note{font-size:calc(15.5px*var(--fs,1));line-height:1.65}

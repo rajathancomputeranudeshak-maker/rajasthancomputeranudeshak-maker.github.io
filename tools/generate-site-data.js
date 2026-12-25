@@ -21,7 +21,7 @@ const CHUNKS = ['data/questions-current.js', 'data/pyq.js', 'data/questions-poli
  'data/questions-library-pyq-4b.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-5b.js',
  'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js',
  'data/questions-library-pyq-9.js'];
-CHUNKS.forEach(load); load('data/tests.js'); load('data/gk-hub-data.js');
+CHUNKS.forEach(load); load('data/tests.js'); load('data/gk-hub-data.js'); load('data/vacancy.js');
 const bank = [].concat(window.QUESTIONS_CURRENT||[], window.QUESTIONS_POLICE_PYQ||[],
   window.QUESTIONS_PATWAR_PYQ||[], window.QUESTIONS_VDO_PYQ||[],
   window.QUESTIONS_LIBRARY_PYQ||[], window.QUESTIONS_PYQ||[]);
@@ -50,8 +50,21 @@ tests.filter(t => t.type === 'pyq').forEach(t => {
   keyStatus[t.id] = { status, label: LABEL[status], counts: c, total: t.qids.length };
   summary[status]++; summary.papers++;
 });
+/* Hard Challenge pool: guide8 poolFor(bharti, [], true) + difficulty hard
+   wala hi niyam — apne asal paper ke qids, allowed vishay, CA nahi. */
+const hardPoolByExam = {};
+Object.keys(window.VACANCIES || {}).forEach(exam => {
+  const allowed = (window.VACANCIES[exam] && window.VACANCIES[exam].allowed) || [];
+  const own = {};
+  tests.forEach(t => { if (t.type === 'pyq' && t.exam === exam && t.qids) t.qids.forEach(id => { own[id] = 1; }); });
+  const ownN = Object.keys(own).length;
+  hardPoolByExam[exam] = bank.filter(q =>
+    allowed.indexOf(q.subject) !== -1 && q.subject !== 'current' &&
+    q.difficulty === 'hard' &&
+    (ownN ? own[q.id] : (Array.isArray(q.exam) && q.exam.indexOf(exam) !== -1))).length;
+});
 const counts = { total: bank.length, pyqTotal: bank.length - ca, caTotal: ca,
-  testsTotal: tests.length, byType, pyqByExam, keySummary: summary,
+  testsTotal: tests.length, byType, pyqByExam, hardPoolByExam, keySummary: summary,
   generatedFrom: 'tools/generate-site-data.js' };
 const head = '/* AUTO-GENERATED — haath se mat badlo. node tools/generate-site-data.js chalao. */\n';
 fs.writeFileSync(path.join(root,'data/site-counts.js'), head + 'window.SITE_COUNTS = ' + JSON.stringify(counts) + ';\n');

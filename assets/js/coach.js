@@ -318,6 +318,7 @@
   /* ---------- Diagnostic level map ---------- */
   if (diag) {
     var dstats = Coach.subjectStats([{ bySubject: diag.bySubject }]);
+    var astats = Coach.subjectStats(window.Store ? window.Store.attempts() : []);
     var diagWeights = Coach.subjectWeights(window.BANK, diag.track || track);
     var diagSubjects = Object.keys(diagWeights);
     Object.keys(diag.bySubject || {}).forEach(function (s) { if (diagSubjects.indexOf(s) === -1) diagSubjects.push(s); });
@@ -330,8 +331,8 @@
         : '') +
       '<div class="heat-grid">' +
       diagSubjects.sort(function (a, b) { return (diagWeights[b] || 0) - (diagWeights[a] || 0); }).map(function (s) {
-        var d = dstats[s];
-        if (!d) return '<div class="heat heat-none"><b>' + window.esc(window.subjectLabel(s)) + '</b><span>अभी डेटा नहीं — डायग्नोस्टिक फिर दें</span></div>';
+        var d = dstats[s] || astats[s];
+        if (!d) return '<div class="heat heat-none"><b>' + window.esc(window.subjectLabel(s)) + '</b><span>अभी इस विषय में कोई उत्तर नहीं दिया</span></div>';
         var pct = Math.round(d.scorePct * 100);
         var cls = pct < 40 ? 'heat-weak' : pct < 70 ? 'heat-mid' : 'heat-strong';
         var lvl = pct < 40 ? 'कमज़ोर' : pct < 70 ? 'मध्यम' : 'मज़बूत';

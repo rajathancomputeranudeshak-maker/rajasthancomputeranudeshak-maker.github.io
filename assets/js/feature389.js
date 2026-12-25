@@ -204,13 +204,14 @@
         });
         var qset = {};
         tests.forEach(function (t) { (t.qids || []).forEach(function (id) { qset[id] = true; }); });
-        var totalQ = Object.keys(qset).length;
+        var poolQ = Object.keys(qset).length;
+        var totalQ = Math.min(poolQ, 200); /* lakshya-denominator: poora bank nahi, har vishay 200 prashn ka lakshya */
         var doneQ = Object.keys(qset).filter(function (id) { return done[id]; }).length;
         var doneTests = tests.filter(function (t) { return attemptedTests[t.id]; }).length;
         var next = tests.filter(function (t) { return !attemptedTests[t.id]; })[0] || tests[0] || null;
         topics.push({
           subject: s, section: sec.title, tests: tests.length, doneTests: doneTests,
-          totalQ: totalQ, doneQ: doneQ,
+          totalQ: totalQ, poolQ: poolQ, doneQ: Math.min(doneQ, totalQ),
           pct: totalQ ? Math.min(100, Math.round(doneQ / totalQ * 1000) / 10) : null,
           nextTestId: next ? next.id : null
         });
@@ -222,7 +223,7 @@
     var pct = withPractice.length
       ? Math.round(withPractice.reduce(function (a, t) {
           return a + (t.totalQ ? t.doneQ / t.totalQ * 100 : 0);
-        }, 0) / withPractice.length * 100) / 100
+        }, 0) / withPractice.length * 10) / 10
       : 0;
     return {
       exam: exam, label: v.label, topics: topics,
@@ -239,7 +240,7 @@
         right = '<span class="sub">टॉपिक टेस्ट अभी नहीं — यह विषय मॉक/PYQ में आता है</span>';
         bar = '<span class="bar syl-bar"><i style="width:0%"></i></span>';
       } else {
-        right = '<b>' + t.pct + '%</b> <span class="sub">(' + t.doneQ + '/' + t.totalQ +
+        right = '<b>' + (t.pct > 0 && t.pct < 0.1 ? '&lt;0.1' : t.pct) + '%</b> <span class="sub">(लक्ष्य ' + t.doneQ + '/' + t.totalQ +
           ' प्रश्नों के उत्तर दिए, ' + t.doneTests + '/' + t.tests + ' टेस्ट)</span>';
         bar = '<span class="bar syl-bar"><i style="width:' + t.pct + '%"></i></span>';
       }
@@ -251,10 +252,10 @@
         : '<div class="syl-row">' + inner + '</div>';
     }).join('');
     return '<section class="panel syl-panel"><h3>📚 सिलेबस कितना हुआ — ' + esc(d.label) + '</h3>' +
-      '<p class="syl-overall"><b>' + d.pct + '%</b> <span class="sub">सिलेबस के ' +
+      '<p class="syl-overall"><b>' + (d.pct > 0 && d.pct < 0.1 ? '&lt;0.1' : d.pct) + '%</b> <span class="sub">सिलेबस के ' +
       d.practiceTopics + ' विषयों का औसत (कुल ' + d.totalTopics + ' विषय; ' +
       d.coveredTopics + ' में उत्तर दिए, कुल ' + d.answeredTotal +
-      ' प्रश्नों के उत्तर) — हर विषय का बराबर भार है, बैंक के आकार से % नहीं बनता। ' +
+      ' प्रश्नों के उत्तर) — हर विषय का लक्ष्य ज़्यादा से ज़्यादा 200 प्रश्न है, पूरे बैंक के आकार से % नहीं बनता। ' +
       'सिर्फ़ उत्तर दिए प्रश्न गिने हैं: blank, E या सिर्फ़ देखा हुआ नहीं।</span></p>' +
       '<div class="bar syl-main-bar"><i style="width:' + d.pct + '%"></i></div>' +
       '<p class="sub">जिस विषय का % कम है, उस पर दबाओ — सीधे उसका टॉपिक टेस्ट खुलेगा।</p>' +

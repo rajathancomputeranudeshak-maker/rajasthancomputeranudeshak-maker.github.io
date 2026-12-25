@@ -20,9 +20,12 @@
   var TARGET = 25;
   /* Streak: aaj padhai hui to aaj se, warna kal se peeche ginna (aaj ka din
      abhi baaki hai, streak tooti nahi dikhayenge). */
-  var streak = 0, cursor = new Date();
-  if (!perDay[today]) cursor.setDate(cursor.getDate() - 1);
-  while (perDay[dayKey(cursor)] > 0) { streak++; cursor.setDate(cursor.getDate() - 1); }
+  var streak = (window.Coach && window.Coach.streak) ? window.Coach.streak(attempts, today) : 0;
+  if (!window.Coach || !window.Coach.streak) {
+    var cursor = new Date();
+    if (!perDay[today]) cursor.setDate(cursor.getDate() - 1);
+    while (perDay[dayKey(cursor)] > 0) { streak++; cursor.setDate(cursor.getDate() - 1); }
+  }
   var pct = Math.min(100, Math.round(todayQ / TARGET * 100));
   var R = 34, C = 2 * Math.PI * R;
   var quotes = [

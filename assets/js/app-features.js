@@ -244,10 +244,7 @@
     var tC = todayAtt.reduce(function (a, x) { return a + (x.correct || 0); }, 0);
     var tW = todayAtt.reduce(function (a, x) { return a + (x.wrong || 0); }, 0);
     var tTime = todayAtt.reduce(function (a, x) { return a + (x.timeTaken || 0); }, 0);
-    var days = {};
-    attempts.forEach(function (a) { days[window.Coach.dateKey(a.at)] = 1; });
-    var streak = 0, dk = today;
-    while (days[dk]) { streak++; dk = window.Coach.addDays(dk, -1); }
+    var streak = window.Coach.streak ? window.Coach.streak(attempts, today) : 0;
     /* Ek mission ginati: denominator aaj ke kul items, done-map ki lambai
        nahi (P0 bug: 2/5 ki jagah 0/5). Coach page wahi summary dikhata hai. */
     var missionDone = 0, missionTotal = 0;

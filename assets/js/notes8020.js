@@ -31,12 +31,14 @@ function searchNotes(q){
  });
  return{total:out.length,hits:out.slice(0,30)};
 }
+function partCount(n){return Math.max(1,Math.ceil(n/PER));}
 function gotoSection(sub,secIdx){
- cur=sub; var d=data(cur), PGS=pages(d), acc=0, target=0;
- for(var i=0;i<d.sections.length;i++){var n=Math.ceil(d.sections[i].points.length/PER);
+ cur=sub; var d=data(cur), acc=0, target=0;
+ for(var i=0;i<d.sections.length;i++){var n=partCount(d.sections[i].points.length);
   if(i===secIdx){target=acc;break;} acc+=n;}
  page=target; render(); window.scrollTo(0,0);
-} function pages(d){var out=[];d.sections.forEach(function(sec,si){var parts=Math.ceil(sec.points.length/PER);for(var i=0;i<sec.points.length;i+=PER)out.push({h:sec.h+(parts>1?' (भाग '+(i/PER+1)+'/'+parts+')':''),secH:sec.h,secIdx:si,points:sec.points.slice(i,i+PER)});});return out;}
+} function pages(d){var out=[];d.sections.forEach(function(sec,si){var n=sec.points.length,parts=partCount(n),base=Math.floor(n/parts),rem=n%parts,start=0;
+ for(var pi=0;pi<parts;pi++){var size=base+(pi<rem?1:0);out.push({h:sec.h+(parts>1?' (भाग '+(pi+1)+'/'+parts+')':''),secH:sec.h,secIdx:si,points:sec.points.slice(start,start+size)});start+=size;}});return out;}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function render(){
  var chips=ORDER.filter(function(o){return data(o[0]);}).map(function(o){

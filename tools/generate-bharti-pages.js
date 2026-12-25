@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://rajasthanpyq.dpdns.org';
-const VER = 'v183';
+const VER = 'v184';
 
 global.window = {};
 require(path.join(ROOT, 'data/vacancy.js'));

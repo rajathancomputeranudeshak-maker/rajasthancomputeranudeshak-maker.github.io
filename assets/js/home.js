@@ -46,8 +46,10 @@
       var ts = topic.filter(function (t) { return t.subject === s; });
       var qs = window.subjectCount(s);
       if (!ts.length) return;
+      var line = ts.length + ' टेस्ट • ' + qs + ' प्रश्न';
+      if (s === 'current' && window.caCounts) { var cc = window.caCounts(); line = cc.caTests + ' CA टेस्ट (' + cc.months + ' महीना + ' + cc.mixed + ' Mixed) • ' + cc.total + ' अलग प्रश्न + ' + cc.pyqTopic + ' PYQ टॉपिक टेस्ट (' + cc.pyqTopicQ + ' प्रश्न)'; }
       html += '<a class="cat-card" href="tests.html?type=topic&subject=' + s + '"><h3>' + window.esc(window.SUBJECTS[s].label) + '</h3>' +
-        '<p>' + ts.length + ' टेस्ट • ' + qs + ' प्रश्न</p></a>';
+        '<p>' + line + '</p></a>';
     });
     document.getElementById(elId).innerHTML = html;
   }

@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v183'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v184'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -687,6 +687,10 @@
       patwarPapers: c.pyqByExam.patwar, vdoPapers: c.pyqByExam.vdo };
     document.querySelectorAll('[data-count]').forEach(function (el) {
       var v = map[el.getAttribute('data-count')];
+      if (v != null) el.textContent = window.fmtNum(v);
+    });
+    document.querySelectorAll('[data-exam-pyq]').forEach(function (el) {
+      var v = c.pyqByExam && c.pyqByExam[el.getAttribute('data-exam-pyq')];
       if (v != null) el.textContent = window.fmtNum(v);
     });
   };

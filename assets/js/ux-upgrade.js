@@ -43,9 +43,7 @@ renderOnboard();
 
 var hub=document.getElementById('daily-hub'); if(!hub)return;
 var attempts=(window.Store?window.Store.attempts():[]);
-var days={}; attempts.forEach(function(a){if(a.at)days[dayKey(a.at)]=1;});
-var streak=0,d=new Date(); if(!days[dayKey()])d.setDate(d.getDate()-1);
-while(days[dayKey(d)]){streak++;d.setDate(d.getDate()-1);}
+var streak=(window.Coach&&window.Coach.streak)?window.Coach.streak(attempts,dayKey()):0;
 var today=dayKey(), doneToday=attempts.filter(function(a){return dayKey(a.at)===today;}).length;
 var galti=window.Coach&&window.Coach.galtiState?window.Coach.galtiState():{open:0,due:0};
 var wrong=galti.open;
@@ -71,8 +69,20 @@ var tasks=missionItems.map(function(item){
 });
 /* Score graph: last 10 attempts percent, inline SVG */
 var last=attempts.slice(-10);
-var graph=last.length?'<svg viewBox="0 0 300 80" class="score-graph" role="img" aria-label="स्कोर ग्राफ">'+last.map(function(a,i){var x=15+i*(270/Math.max(1,last.length-1||1)),y=70-(Math.max(0,Math.min(100,a.percent||0))/100)*60;return '<circle cx="'+x+'" cy="'+y+'" r="4"><title>'+(a.percent||0)+'%</title></circle>';}).join('')+'<polyline fill="none" points="'+last.map(function(a,i){var x=15+i*(270/Math.max(1,last.length-1||1)),y=70-(Math.max(0,Math.min(100,a.percent||0))/100)*60;return x+','+y;}).join(' ')+'"/></svg><p class="sub">आख़िरी '+last.length+' टेस्ट का स्कोर %</p>'
-:'<p class="sub">पहला टेस्ट देते ही यहाँ स्कोर ग्राफ बनेगा।</p>';
+var graph='';
+if(last.length){
+ var lo=Math.min(0,Math.min.apply(null,last.map(function(a){return a.percent||0;})));
+ lo=Math.max(-50,Math.floor(lo/10)*10);
+ var yOf=function(p){return 8+(100-Math.max(lo,Math.min(100,p)))/(100-lo)*58;};
+ var pts=last.map(function(a,i){var x=last.length===1?150:18+i*(264/(last.length-1));return {x:x,y:yOf(a.percent||0),p:a.percent||0};});
+ graph='<svg viewBox="0 0 300 84" class="score-graph" role="img" aria-label="स्कोर ग्राफ">'
+  +'<line x1="10" x2="290" y1="'+yOf(0)+'" y2="'+yOf(0)+'" stroke-dasharray="4 3" class="graph-zero"/>'
+  +'<text x="12" y="'+(yOf(0)-3)+'" class="graph-label">0%</text>'
+  +'<polyline fill="none" points="'+pts.map(function(q){return q.x+','+q.y;}).join(' ')+'"/>'
+  +pts.map(function(q){return '<circle cx="'+q.x+'" cy="'+q.y+'" r="4"'+(q.p<0?' class="graph-neg"':'')+'><title>'+q.p+'%</title></circle>'
+    +'<text x="'+q.x+'" y="'+(q.y+(q.p<0?13:-8))+'" text-anchor="middle" class="graph-label">'+Math.round(q.p)+'%</text>';}).join('')
+  +'</svg><p class="sub">आख़िरी '+last.length+' टेस्ट का स्कोर %। 0% से नीचे (लाल बिंदु) मतलब negative marking में अंक कटे — अगली बार अंदाज़ा लगाने की जगह विकल्प E / प्रश्न छोड़ना बेहतर रहेगा।</p>';
+}else graph='<p class="sub">पहला टेस्ट देते ही यहाँ स्कोर ग्राफ बनेगा।</p>';
 var encourage=attempts.length===0?'पहला कदम आज ही उठाओ — एक छोटा टेस्ट ही शुरुआत है।':streak>=3?'लगातार '+streak+' दिन! यही रफ़्तार Selection तक ले जाती है।':doneToday>0?'आज पढ़ाई हो चुकी है — मिशन पूरा करके दिन पक्का करो।':'कल की पढ़ाई को आज आगे बढ़ाओ, streak मत टूटने दो।';
 hub.innerHTML='<section class="panel daily-hub"><h2>🔥 '+streak+' दिन की streak • आज का मिशन '+doneCount+'/'+missionTotal+'</h2><p class="encourage">'+encourage+'</p>'
 +(doneCount<missionTotal?'<p class="sub">आज का मिशन बाकी है — कोच वाला ही मिशन, यहाँ भी वही गिनती।</p>':'<p class="sub">आज का मिशन पूरा! कल फिर मिलते हैं।</p>')
