@@ -938,3 +938,7 @@ header.site,.hero{background:linear-gradient(135deg,#0F172A,#1E3A5F 62%,#0F766E)
 .notes-tools input[type="search"]{flex:1;min-width:min(280px,100%);min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;background:var(--card);color:var(--ink)}
 .note-hit{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .note-hit small{color:var(--muted)}
+
+/* v171 logo */
+img.logo-mark{width:58px;height:39px;padding:0;object-fit:cover;border-radius:9px;background:#faf6eb}
+@media(max-width:560px){img.logo-mark{width:48px;height:32px}}

@@ -118,17 +118,17 @@ function pageHtml(slug) {
 '<meta property="og:type" content="website">\n' +
 '<meta property="og:title" content="' + esc(title) + '">\n' +
 '<meta property="og:description" content="' + esc(desc) + '">\n' +
-'<meta property="og:image" content="' + SITE + '/assets/og-image.png">\n' +
-'<meta property="og:image:type" content="image/png">\n' +
+'<meta property="og:image" content="' + SITE + '/assets/og-image.svg">\n' +
+'<meta property="og:image:type" content="image/svg+xml">\n' +
 '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n' +
 '<meta property="og:site_name" content="Rajasthan PYQ">\n' +
 '<meta property="og:locale" content="hi_IN">\n' +
 '<meta name="twitter:card" content="summary_large_image">\n' +
 '<meta name="twitter:title" content="' + esc(title) + '">\n' +
 '<meta name="twitter:description" content="' + esc(desc) + '">\n' +
-'<meta name="twitter:image" content="' + SITE + '/assets/og-image.png">\n' +
+'<meta name="twitter:image" content="' + SITE + '/assets/og-image.svg">\n' +
 '<meta name="theme-color" content="#0b4f8a">\n' +
-'<link rel="icon" href="../favicon.svg" type="image/svg+xml">\n' +
+'<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">\n' +
 '<link rel="manifest" href="../manifest.webmanifest">\n' +
 '<meta name="mobile-web-app-capable" content="yes">\n' +
 '<meta name="apple-mobile-web-app-capable" content="yes">\n' +
@@ -143,7 +143,7 @@ function pageHtml(slug) {
 '<script type="application/ld+json">' + JSON.stringify(jsonLd) + '</script>\n' +
 '</head>\n<body>\n' +
 '<header class="site"><div class="wrap"><div class="header-in">' +
-'<a class="logo" href="../"><span class="logo-mark">PYQ</span><span><b>Rajasthan PYQ</b><span>तेईस भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
+'<a class="logo" href="../"><img class="logo-mark" src="../assets/logo-mark.svg" alt="Rajasthan PYQ logo" width="58" height="39"><span><b>Rajasthan PYQ</b><span>तेईस भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
 '</div></div></header>\n' +
 '<main><div class="wrap">\n' +
 '  <p class="sub" style="margin-top:0"><a href="../">होम</a> › <a href="../vacancy.html">भर्ती-वार तैयारी</a> › ' + esc(v.label) + '</p>\n' +

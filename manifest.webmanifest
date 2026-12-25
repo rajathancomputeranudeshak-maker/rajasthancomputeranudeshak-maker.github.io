@@ -2,7 +2,7 @@
   "name": "Rajasthan PYQ — टेस्ट सीरीज़",
   "short_name": "Rajasthan PYQ",
   "id": "/",
-  "description": "राजस्थान की 23 भर्तियों के असली PYQ पेपर, टॉपिक टेस्ट, फुल मॉक, नोट्स और करेंट अफेयर्स। सब कुछ मुफ़्त, login वैकल्पिक।",
+  "description": "राजस्थान की 23 भर्तियों के असली PYQ पेपर, टॉपिक टेस्ट, फुल मॉक, नोट्स और करेंट अफेयर्स। सब कुछ मुफ़्त, Demo FREE, पूरा content free login से।",
   "lang": "hi",
   "dir": "ltr",
   "start_url": ".",
@@ -22,15 +22,9 @@
   "icons": [
     {
       "src": "assets/icons/icon.svg",
-      "sizes": "192x192 512x512",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
-    },
-    {
-      "src": "assets/icons/icon-maskable.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
     }
   ],
   "shortcuts": [

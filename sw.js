@@ -1,18 +1,18 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v170';
+var CACHE = 'ssca-test-series-v171';
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
   'tests.html', 'test.html', 'pyq.html', 'analysis.html',
   'syllabus.html', 'progress.html', 'gk-hub.html', 'notes.html',
-  '404.html','login.html','privacy.html','legal.html','assets/js/premium.js?v=170','assets/js/auth.js?v=170','assets/js/views.js?v=170','data/auth-config.js?v=170','current-affairs.html','revision.html','omr-checker.html','meri-padhai.html','assets/js/omr-checker.js?v=170','data/omr-keys.js?v=170','assets/js/top10.js?v=170','assets/js/ux-upgrade.js?v=170','assets/js/ca-page.js?v=170','assets/js/focus.js?v=170','assets/js/share.js?v=170','assets/js/revision.js?v=170', 'assets/css/style.css?v=170', 'assets/icons/icon-maskable.svg', 'assets/icons/icon.svg',
+  '404.html','login.html','privacy.html','legal.html','assets/js/premium.js?v=170','assets/js/auth.js?v=170','assets/js/views.js?v=170','data/auth-config.js?v=170','current-affairs.html','revision.html','omr-checker.html','meri-padhai.html','assets/js/omr-checker.js?v=170','data/omr-keys.js?v=170','assets/js/top10.js?v=170','assets/js/ux-upgrade.js?v=170','assets/js/ca-page.js?v=170','assets/js/focus.js?v=170','assets/js/share.js?v=170','assets/js/revision.js?v=170', 'assets/css/style.css?v=170',
   'assets/js/analysis.js?v=170', 'assets/js/app-features.js?v=170', 'assets/js/app-features2.js?v=170', 'assets/js/attempt.js?v=170',
   'assets/js/cards.js?v=170', 'assets/js/coach-core.js?v=170', 'assets/js/coach.js?v=170','assets/js/coach-collapse.js?v=170', 'assets/js/common.js?v=170',
   'assets/js/figure.js?v=170', 'assets/js/gk-hub.js?v=170', 'assets/js/home.js?v=170', 'assets/js/notes8020.js?v=170', 'assets/js/book-bhugol.js?v=170',
   'assets/js/progress.js?v=170', 'assets/js/pyq.js?v=170', 'assets/js/syllabus.js?v=170', 'assets/js/tests.js?v=170',
   'assets/js/vacancy.js?v=170', 'assets/js/feature389.js?v=170', 'assets/js/guide8.js?v=170', 'data/bank-index.js?v=170', 'data/site-counts.js?v=170', 'data/gk-hub-data.js?v=170', 'data/tests-meta.js?v=170',
   'data/pyq-links.js?v=170', 'data/vacancy.js?v=170',
-  'favicon.svg', 'manifest.webmanifest'
+  'favicon.svg', 'assets/logo-mark.svg', 'manifest.webmanifest'
   /* Bhaari data precache nahi (2026-12-22 audit: precache 2.96MB tha):
      data/tests.js (942 KB; halka tests-meta.js precache me hai taaki
      list page pehli baar se offline khulein), notes.js, notes-india.js, pyq-repeat.js,
