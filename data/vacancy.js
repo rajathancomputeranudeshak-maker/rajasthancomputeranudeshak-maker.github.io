@@ -313,7 +313,7 @@ window.VACANCIES = {
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   },
   jracct: {
-    label: 'कनिष्ठ लेखाकार (Junior Accountant) — Paper-I + Paper-II (आंशिक)', pattern: 'Paper-I: 150 प्रश्न • 450 अंक • 2.5 घंटे • हर प्रश्न 3 अंक, गलत पर −1 • विकल्प E = 0 | Paper-II लेखा-पेपर: 150 प्रश्न • 450 अंक • 2.5 घंटे • गलत पर −1 (यहाँ आंशिक 94/150 प्रश्न)',
+    label: 'कनिष्ठ लेखाकार (Junior Accountant) — Paper-I + Paper-II', pattern: 'Paper-I: 150 प्रश्न • 450 अंक • 2.5 घंटे • हर प्रश्न 3 अंक, गलत पर −1 • विकल्प E = 0 | Paper-II लेखा-पेपर: 150 प्रश्न • 450 अंक • 2.5 घंटे • गलत पर −1 (यहाँ 135/150 प्रश्न — हटाए गए 14 व एक संदिग्ध प्रश्न छोड़कर)',
     allowed: ['economy','science','hindi','english','numeracy','fundamentals','culture','geography','history','district','india-gk','current','web','networks','programming','security','os'],
     commonTopic: ['culture','geography','history','district','india-gk','current','science','numeracy'],
     sections: [
@@ -321,9 +321,9 @@ window.VACANCIES = {
       { title: 'Paper-I — राजस्थान GK (25 प्रश्न)', subjects: ['history','geography','culture','district','india-gk','current'], topics: ['राजस्थान इतिहास, भूगोल, कला-संस्कृति, जिला विशेष','करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं'] },
       { title: 'Paper-I — सामान्य विज्ञान व गणित (25+25 प्रश्न)', subjects: ['science','numeracy'], topics: ['रोज़मर्रा विज्ञान (वरिष्ठ माध्यमिक स्तर)','गणित (माध्यमिक स्तर): प्रतिशत, अनुपात, ब्याज, क्षेत्रफल'] },
       { title: 'Paper-I — कंप्यूटर मूलभूत (25 प्रश्न)', subjects: ['fundamentals','web','networks','programming','security','os'], topics: ['Computer परिचय, MS Office, Internet व सुरक्षा की मूल बातें'] },
-      { title: 'Paper-II — लेखा-पेपर (आंशिक 94/150)', subjects: ['economy'], topics: ['Paper-II में बही-खाता, लेखांकन, अंकेक्षण, भारतीय अर्थव्यवस्था व सेवा नियम आते हैं (150 प्रश्न / 450 अंक) — उसके असली पेपर के 94 प्रश्न (Q1–100 में से) यहाँ हैं, बाकी जल्द जुड़ेंगे — आंशिक सच साफ़ लिखा है।','हर पेपर में न्यूनतम 35% और कुल 40% ज़रूरी है'] }
+      { title: 'Paper-II — लेखा-पेपर (135/150 प्रश्न)', subjects: ['economy'], topics: ['Paper-II में बही-खाता, लेखांकन, अंकेक्षण, भारतीय अर्थव्यवस्था व सेवा नियम आते हैं (150 प्रश्न / 450 अंक) — उसके असली पेपर के 135 प्रश्न यहाँ हैं — बोर्ड द्वारा हटाए गए 14 प्रश्न और एक संदिग्ध प्रश्न छोड़ा गया है, सच साफ़ लिखा है।','हर पेपर में न्यूनतम 35% और कुल 40% ज़रूरी है'] }
     ],
-    important: 'असली PYQ 107 (सिर्फ़ 1 Paper-I पेपर, 2023 भर्ती): विज्ञान 19.6%, हिंदी 16.8%, English 14.0%, गणित 12.1%, कंप्यूटर 18.7% (सारे कंप्यूटर विषय मिलाकर)। एक ही पेपर है इसलिए मॉक नहीं बना — यही पेपर बार-बार अभ्यास करो।',
+    important: 'असली PYQ 242 (2 पेपर, 2023 भर्ती: Paper-I 107 प्रश्न + Paper-II लेखा-पेपर 135 प्रश्न)। दोनों असली पेपर ही अभ्यास का आधार हैं — Paper-II में लेखांकन, अंकेक्षण, भारतीय अर्थव्यवस्था व सेवा नियम सबसे ज़्यादा आते हैं।',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   },
   eoro: {

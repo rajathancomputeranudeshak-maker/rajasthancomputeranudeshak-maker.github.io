@@ -954,3 +954,14 @@ img.logo-mark{width:58px;height:39px;padding:0;object-fit:cover;border-radius:9p
 img.logo-mark{object-fit:contain;padding:2px;box-sizing:border-box}
 @media(max-width:720px){.header-in{gap:6px}.logo{gap:7px}img.logo-mark{width:44px;height:30px}.logo b{font-size:15.5px}.header-tg{padding:7px 9px}.header-search,.pref-menu>summary{padding:7px 9px;font-size:13px}}
 @media(max-width:380px){img.logo-mark{width:38px;height:26px}.logo b{font-size:14.5px}}
+
+/* v178 bharti picker: mobile par chips bheed/overlap nahi, content dikhe */
+.bharti-picker{position:static;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;box-shadow:var(--shadow);margin-bottom:14px}
+.bharti-picker summary{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px;list-style:none}
+.bharti-picker summary::-webkit-details-marker{display:none}
+.bharti-picker summary b{flex:1;min-width:0;font-size:15px;line-height:1.3}
+.bp-toggle{flex:none;background:#eaf3fb;color:var(--blue-dark);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.bharti-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+.bharti-chip{display:flex;align-items:center;justify-content:center;text-align:center;font-size:13.5px!important;line-height:1.3;padding:8px 10px;min-height:42px;border-radius:12px;text-decoration:none;overflow-wrap:anywhere}
+.filters{max-height:45vh;overflow-y:auto}
+@media(max-width:720px){.bharti-grid{grid-template-columns:1fr 1fr;gap:7px}.bharti-chip{font-size:12.5px!important;padding:7px 6px;min-height:40px}.bharti-picker summary b{font-size:14px}}

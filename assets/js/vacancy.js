@@ -34,7 +34,7 @@
     return topic.filter(function (t) { return t.subject === s; });
   }
   var nav = window.VACANCY_ORDER.map(function (e) {
-    return '<a class="chip' + (e === exam ? ' on' : '') + '" href="vacancy.html?exam=' + e + '">' +
+    return '<a class="chip bharti-chip' + (e === exam ? ' on' : '') + '" href="vacancy.html?exam=' + e + '">' +
       window.esc(window.VACANCIES[e].label) + '</a>';
   }).join(' ');
 
@@ -115,7 +115,7 @@
   }
 
   document.getElementById('vacancy-root').innerHTML =
-    '<div class="filters"><div class="filter-row"><span class="flabel">भर्ती चुनो</span><span>' + nav + '</span></div></div>' +
+    '<details class="bharti-picker"' + (window.innerWidth > 720 ? ' open' : '') + '><summary><span class="flabel">भर्ती चुनो</span><b>' + window.esc(v.label) + '</b><span class="bp-toggle">बदलो ▾</span></summary><div class="bharti-grid">' + nav + '</div></details>' +
     '<h2 class="sec">' + window.esc(v.label) + ' — एक ही जगह सब कुछ</h2>' +
     '<p class="sub"><b>' + window.esc(v.pattern) + '</b><br>यह भर्ती lock है: यहाँ सिर्फ़ इसी के सिलेबस के विषय दिखेंगे। ' +
     'Common विषय (जैसे राजस्थान GK) के टेस्ट साझा हैं, लेकिन जो विषय इस भर्ती में नहीं है, उसके प्रश्न यहाँ के टेस्ट/मॉक/Coach में नहीं आएँगे।</p>' +
