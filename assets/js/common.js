@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v165'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v166'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -117,7 +117,7 @@
     if (/^(animal2024x12|animal2024c09|cl2014gs|sl2025c|pti2022p1|fg2022-132a|si2025p2-0504|rpsc-hm2018p1|animal2024a13|supw2019|ras2012|ras2010|ras2008)-/.test(id) || (/^sl2024b-/.test(id) && +id.split('-q')[1] > 10) || (/^lsa2022-/.test(id) && +id.split('-q')[1] > 20) || (/^lab2022sci-p2-/.test(id) && +id.split('-q')[1] > 20)) return 'data/questions-library-pyq-7.js';
     if (/^(srt2018b|srt2022b|srt2022d|so2023|pti2011|sl2024b|steno2024p2|agrisup2018|ldc2024p2|vanrak2022s2|vanpal2020s1|vanpal2020s2|st24b|tax2018p1|tax2018p2|ldc2018p1|lsa2022|lab2022sci|lsa2025|rpsc-st22a-re|rpsc-sl22b|rpsc-sl18b|sl2018a|sl2018c)-/.test(id) || (/^ldc2024p1-/.test(id) && +id.split('-q')[1] > 50) || (/^supw2024b62-/.test(id) && +id.split('-q')[1] > 40)) return 'data/questions-library-pyq-6.js';
     if (/^(cho2024|steno2024s1|computor2024|tpa2015|ra2016|geo2015|agri2021|fourth56hh|fourtha23z|fourthdb29|fourthjk1|deputy-jailor-2024|asst-prof-2023-gs3|hostel-2016|ldc2024p1|supw2024b62|srt2022c|srt2018a)-/.test(id)) return 'data/questions-library-pyq-5.js';
-    if (/^(cet2022sr-134[ef]|reet2022-l2(urdu|punjabi|sindhi)|cet2024grad-b23|cet2024sr-(r15|t19|p12|v23)|sr-teacher-2024-gk[acd]|librarian-g3-2024-p1|protection-officer-2024-gs|computor2021-105|supervisor2026-4hj3|cond2025|agri2024)-/.test(id)) return 'data/questions-library-pyq-4.js';
+    if (/^(cet2022sr-134[ef]|reet2022-l2(urdu|punjabi|sindhi)|cet2024grad-b23|cet2024sr-(r15|t19|p12|v23)|sr-teacher-2024-gk[acd]|librarian-g3-2024-p1|protection-officer-2024-gs|computor2021-105|supervisor2026-4hj3|cond2025|agri2024|agri23-77)-/.test(id)) return 'data/questions-library-pyq-4.js';
     if (/^(cet2024|pyq-fourth|ldc2026|jail2025|ras2023|ras2024|si2021|si2016|schl2022|schl2024|schl2025|ras2021|ras2018|college-lecturer|acf-2018)-/.test(id)) return 'data/questions-library-pyq.js';
     if (/^(si2021b|si2021c|reet2025|agri2026|lab2026|fg2022|vanpal2026|cet2022)-/.test(id)) return 'data/questions-library-pyq-2.js';
     if (/^(jracc2023|eoro2025|ras2016|ras2015|cet2022sr|cet2024grad2|reet2022|ras2013o|ras2013d)-/.test(id)) return 'data/questions-library-pyq-3.js';
