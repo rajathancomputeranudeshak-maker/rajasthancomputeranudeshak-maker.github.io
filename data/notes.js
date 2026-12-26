@@ -2258,7 +2258,13 @@ Object.assign(window.NOTES, {
   add('os', 'Computer Organization', [
     'Kernel OS का मूल भाग है जो main memory में स्थायी रहता है; bootstrap loader ROM में रहता है ताकि चालू होते ही चल सके।',
     'Spooler job queue बनाकर प्रबंधन करता है; NTFS = New Technology File System (Microsoft); वर्तमान directory से पथ relative path name कहलाता है।',
-    'Indexed allocation में index block से direct access मिलता है और external fragmentation नहीं होता; differential backup में अंतिम full backup के बाद के बदलाव आते हैं।']);
+    'Indexed allocation में index block से direct access मिलता है और external fragmentation नहीं होता; differential backup में अंतिम full backup के बाद के बदलाव आते हैं।',
+        "Interrupt आने पर CPU वर्तमान निर्देश पूरा करके ISR (Interrupt Service Routine) पर जाता है; polling में CPU स्वयं बार-बार जाँचता है, इसलिए interrupt कुशल है।",
+        "DMA में डेटा डिवाइस और मेमोरी के बीच CPU को बीच में लाए बिना स्थानांतरित होता है; CPU केवल शुरुआत और समाप्ति संभालता है।",
+        "Cache में write-through नीति में मेमोरी भी साथ अद्यतन होती है, write-back में केवल cache बदलता है और बाद में मेमोरी लिखी जाती है।",
+        "Page replacement में FIFO सबसे पुराना page हटाता है, LRU सबसे लंबे समय से अप्रयुक्त; Belady anomaly केवल FIFO में होती है।",
+        "Real-time OS में समय-सीमा (deadline) का पालन मुख्य है; hard real-time में देरी अस्वीकार्य, soft में कुछ देरी चलती है।",
+        "File system में contiguous allocation में external fragmentation होता है, linked allocation में direct access धीमा होता है, indexed में दोनों समस्याएँ घटती हैं।"]);
   /* Networks — asal PYQ: Anudeshak 2022/2026, Suchna 2023, CET 2022 */
   add('networks', 'OSI और TCP/IP मॉडल', [
     'Network Layer logical addressing (IP) और networks के बीच routing करती है; Layer-2 switch MAC address table से frame सही port पर भेजता है।',
@@ -2737,7 +2743,13 @@ Object.assign(window.NOTES, {
     'Stack LIFO (अंतिम आया पहले गया), Queue FIFO (पहले आया पहले गया) — यही मूल अंतर हर बार पूछा जाता है।',
     'Binary search tree में बायाँ उपवृक्ष छोटा, दायाँ बड़ा होता है; inorder traversal क्रमबद्ध क्रम देता है।',
     'Sorting जटिलता: bubble/selection/insertion O(n²), merge/quick औसत O(n log n); binary search O(log n)।',
-    'Linked list में insertion/deletion सरल, पर पहुँच क्रम से होती है; array में पहुँच सीधी, आकार निश्चित।']);
+    'Linked list में insertion/deletion सरल, पर पहुँच क्रम से होती है; array में पहुँच सीधी, आकार निश्चित।',
+        "Deque में दोनों सिरों से insertion/deletion होता है; priority queue में सबसे अधिक प्राथमिकता वाला तत्व पहले निकलता है, heap से इसका कार्यान्वयन कुशल है।",
+        "Graph में n शीर्षों वाले tree में किनारे n−1 होते हैं; connected graph में चक्र हो तो किनारे कम-से-कम n होते हैं।",
+        "Hash table में load factor = तत्व/आकार; load factor बढ़ने पर collision बढ़ते हैं और rehashing से आकार बढ़ाया जाता है।",
+        "Dynamic programming में overlapping subproblem और optimal substructure दोनों होते हैं; greedy में हर चरण का स्थानीय सर्वोत्तम चुनाव लिया जाता है।",
+        "Queue से BFS और stack से DFS — यह जोड़ी हर परीक्षा में आती है; topological sort केवल DAG (चक्र-रहित निर्देशित graph) में संभव है।",
+        "Inorder traversal BST को sorted क्रम देता है, पर सामान्य binary tree में sorted क्रम की गारंटी नहीं होती।"]);
   add('security', 'परीक्षा ट्रिक — Network Security', [
     'Firewall अनधिकृत पहुँच रोकता है; antivirus दुर्भावनापूर्ण सॉफ़्टवेयर खोजता-हटाता है — कार्य उलटते हैं।',
     'Phishing धोखे से जानकारी लेना, spoofing पहचान का छद्म, DoS सेवा बाधित करना है।',
@@ -2768,7 +2780,13 @@ Object.assign(window.NOTES, {
     'NCF 2005 का मूल मंत्र: पाठ्यचर्या बोझ के बिना अधिगम, ज्ञान को विद्यालय के बाहर के जीवन से जोड़ना।',
     'RTE अधिनियम 2009: 6–14 वर्ष के बच्चों को निःशुल्क व अनिवार्य शिक्षा, अनुच्छेद 21A से जुड़ा है।',
     'समावेशी शिक्षा में विशेष आवश्यकता वाले बच्चे सामान्य कक्षा में सहायता सहित पढ़ते हैं — पृथक विद्यालय समावेशन नहीं है।',
-    'कक्षा प्रश्नों में बाल-केंद्रित विकल्प प्रायः सही होता है; दंड व रटने वाले विकल्प प्रायः गलत।']);
+    'कक्षा प्रश्नों में बाल-केंद्रित विकल्प प्रायः सही होता है; दंड व रटने वाले विकल्प प्रायः गलत।',
+        "मास्लो की आवश्यकता-पदानुक्रम: शारीरिक → सुरक्षा → प्रेम/संबद्धता → सम्मान → आत्म-सिद्धि; निचली आवश्यकता पूरी हुए बिना ऊपरी प्रेरणा कमज़ोर रहती है।",
+        "हरबर्ट के शिक्षण चरण: तैयारी → प्रस्तुतीकरण → तुलना → सामान्यीकरण → प्रयोग; पाठ-योजना के प्रश्नों में यह क्रम आता है।",
+        "मूल्यांकन में विश्वसनीयता (reliability) का अर्थ परिणामों की स्थिरता है, वैधता (validity) का अर्थ वही मापना जो मापना था — दोनों अलग हैं।",
+        "थॉर्नडाइक का प्रभाव नियम: संतोष देने वाली अनुक्रिया दोहराई जाती है; अभ्यास नियम से संबंध मज़बूत होता है।",
+        "वायगोत्स्की के अनुसार भाषा और सामाजिक अंतःक्रिया संज्ञानात्मक विकास का साधन हैं; निजी वाणी (private speech) आत्म-नियमन में बदलती है।",
+        "NEP 2020 में कक्षा 5 तक मातृभाषा/स्थानीय भाषा माध्यम पर ज़ोर है और आकलन रटने के बजाय समझ व अनुप्रयोग पर आधारित रखने की बात है।"]);
   add('law', 'हेल्पलाइन व संस्थान', [
     'साइबर अपराध की शिकायत राष्ट्रीय पोर्टल cybercrime.gov.in पर भी होती है; वित्तीय धोखाधड़ी में तुरंत 1930 पर कॉल करें।',
     'जिला विधिक सेवा प्राधिकरण (DLSA) निःशुल्क विधिक सहायता देता है; लोक अदालत में समझौते से निपटारा होता है।',
