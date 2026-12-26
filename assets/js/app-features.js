@@ -129,9 +129,9 @@
   }
   function reportBtn(qid) {
     var done = reports().some(function (r) { return r.qid === qid; });
-    return ' <button type="button" class="btn small ghost report-btn" data-report="' + esc(qid) + '"' +
-      ' title="report phone में सुरक्षित होगी और WhatsApp खुलेगा — भेजना आपके हाथ में है">' +
-      (done ? '✓ Report सेव है — फिर भेजें?' : ' गलत प्रश्न report करें') + '</button>';
+    return ' <a class="btn small ghost report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfm-MNonFCOEcWi-eQjthQLHrUyJzV_T69Adtcqwf0JX-Cw5Q/viewform" target="_blank" rel="noopener noreferrer"' +
+      ' title="Galti Report form खुलेगा — नाम या mobile देना ज़रूरी नहीं है">' +
+      (done ? '✓ Report सेव है — form से फिर भेजें?' : ' इस प्रश्न में गलती है? Report करें') + '</a>';
   }
   function bindReports(root) {
     Array.prototype.forEach.call((root || document).querySelectorAll('[data-report]'), function (b) {

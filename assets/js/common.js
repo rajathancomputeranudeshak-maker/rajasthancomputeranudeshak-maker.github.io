@@ -966,6 +966,7 @@
       '<li>टेलीग्राम: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a> — रोज़ की अपडेट यहीं मिलेगी</li>' +
       '<li><button type="button" class="foot-install" id="foot-install">App install करो — बिल्कुल FREE</button></li>' +
       '<li><a href="login.html">login / मेरा account</a></li>' +
+      '<li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfm-MNonFCOEcWi-eQjthQLHrUyJzV_T69Adtcqwf0JX-Cw5Q/viewform" target="_blank" rel="noopener noreferrer">Galti Report / Feedback</a></li>' +
       '<li><a href="privacy.html">गोपनीयता</a></li>' +
       '<li><a href="legal.html#disclaimer">अस्वीकरण</a> • <a href="legal.html#terms">शर्तें</a> • <a href="legal.html#copyright">कॉपीराइट / DMCA</a></li></ul></div></div>' +
       '<p class="disclaimer"><b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b> — व्याख्या, notes, answer key-व्यवस्था और डिज़ाइन बिना अनुमति नकल करके कहीं और लगाना या बेचना मना है।</p>' +
