@@ -22,7 +22,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=optional" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=optional" rel="stylesheet"></noscript>
 <script>try{var _p=JSON.parse(localStorage.getItem('ssca_prefs_v1')||'{}');document.documentElement.setAttribute('data-theme',_p.themeChosen&&(_p.theme==='dark'||_p.theme==='sepia')?_p.theme:'light');}catch(e){}</script>
 <style>/*v233 CLS reserve*/body{margin:0}header.site{min-height:142px;background:#073a66}footer.site{min-height:220px}@media(max-width:720px){header.site{min-height:89px}body{padding-bottom:64px}body.test-mode{padding-bottom:0}}#onboard:empty,#daily-hub:empty{min-height:180px}#morning-msg:empty,#today-path:empty,#personal-report:empty,#part-aaj:empty,#part-revision:empty{min-height:120px}#hero-stats{min-height:76px}</style>
-<link rel="stylesheet" href="assets/css/style.css?v=233">
+<link rel="stylesheet" href="assets/css/style.css?v=246">
 <meta property="og:image" content="https://pyqghar.com/assets/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -40,6 +40,36 @@
   <div class="wrap">
     <h1 class="sec" style="margin-top:0">PYQ Ghar Saathi</h1>
     <p class="sub">पढ़ाई सबके लिए FREE है। Saathi तुम्हारा अपना साथी है — जो तुम्हारी कमज़ोरी पकड़कर रोज़ का रास्ता बनाता है।</p>
+    <section class="panel" id="saathi-chat">
+      <h2 style="margin-top:0">मैं आपका Saathi हूँ — क्या करना है?</h2>
+      <p>नीचे button दबाओ, सीधे उसी काम पर पहुँचोगे। सब FREE है — आधे test बिना login, बाकी free login से।</p>
+      <div class="feature-grid" id="saathi-grid">
+        <a class="feature-box" href="index.html#aaj-kaam"><b>आज का Mission</b><span>रोज़ का काम</span></a>
+        <a class="feature-box" href="coach.html"><b>योजना बनाओ</b><span>180 दिन का plan</span></a>
+        <a class="feature-box" href="pyq.html"><b>PYQ पेपर</b><span>असली पिछले पेपर</span></a>
+        <a class="feature-box" href="tests.html?type=topic"><b>Topic test</b><span>विषय अभ्यास</span></a>
+        <a class="feature-box" href="tests.html?type=mock"><b>Full mock</b><span>समय के साथ पेपर</span></a>
+        <a class="feature-box" href="progress.html#notebook"><b>मेरी गलती</b><span>गलती दोहराव</span></a>
+        <a class="feature-box" href="notes.html"><b>80/20 notes</b><span>पढ़ाई की बात</span></a>
+        <a class="feature-box" href="current-affairs.html"><b>Current Affairs</b><span>महीना-दर-महीना</span></a>
+        <a class="feature-box" href="meri-padhai.html#g8-hard"><b>Hard Challenge</b><span>hard PYQ</span></a>
+        <a class="feature-box" href="gk-hub.html"><b>GK Special</b><span>GK केंद्र</span></a>
+        <a class="feature-box" href="omr-checker.html"><b>OMR जाँच</b><span>संभावित अंक</span></a>
+        <a class="feature-box" href="progress.html"><b>मेरी Report</b><span>score और प्रगति</span></a>
+        <a class="feature-box" href="index.html#calendar"><b>परीक्षा Calendar</b><span>तारीख़ और बचे दिन</span></a>
+        <a class="feature-box" href="index.html#strategy"><b>20 दिन रणनीति</b><span>क्या पढ़ें क्या छोड़ें</span></a>
+        <a class="feature-box" href="vacancy.html"><b>भर्ती चुनो</b><span>23 भर्तियाँ</span></a>
+        <a class="feature-box" href="login.html"><b>free login</b><span>Google से भी</span></a>
+      </div>
+      <form class="hero-search" action="tests.html" method="get" role="search" style="margin-top:14px">
+        <input name="q" type="search" id="saathi-search" placeholder="खोजो — mock, गलती, score, notes…" aria-label="feature या test खोजो">
+        <button class="btn ghost" type="submit">खोजो</button>
+      </form>
+      <div class="btn-row" style="margin-top:12px">
+        <a class="btn telegram" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">Telegram पर doubt पूछो</a>
+        <a class="btn ghost" href="http://t.me/RAJASTHANPYQREPORTBOT" target="_blank" rel="noopener noreferrer">Report bot से जुड़ो</a>
+      </div>
+    </section>
     <div data-saathi-card="full"><p class="loading-note">load हो रहा है…</p></div>
     <div data-saathi-hub></div>
 
@@ -52,7 +82,7 @@
         <li>हर प्रश्न की व्याख्या + हर विकल्प की वजह</li>
         <li>80/20 notes + Current Affairs की जानकारी</li>
         <li>गलती खाता, ग़लती वापसी, आज का mission, syllabus %</li>
-        <li>रोज़ की report, कमज़ोरी की जाँच, Hard Challenge, PDF pack</li>
+        <li>रोज़ की report, कमज़ोरी की जाँच, Hard Challenge, गलती register print</li>
         <li>Target Mock — तैयार होते ही यहीं FREE खुलेगा, पहले वही भर्ती जिसकी परीक्षा सबसे पास है</li>
       </ul>
       <p><b>ईमानदार बात:</b> Target Mock में वादा pattern, weightage और स्तर का है — "यही प्रश्न आएँगे" या चयन की गारंटी हम कभी नहीं देंगे। प्रश्न असली PYQ ही होंगे; Current Affairs ताज़ा आर्थिक समीक्षा/बजट के आँकड़ों से होगा।</p>
@@ -64,8 +94,8 @@
 </main>
 <footer class="site" id="site-footer"></footer>
 <script defer src="data/site-counts.js?v=242"></script>
-<script defer src="assets/js/common.js?v=243"></script>
-<script defer src="assets/js/saathi.js?v=220"></script>
+<script defer src="assets/js/common.js?v=246"></script>
+<script defer src="assets/js/saathi.js?v=246"></script>
 <script src="data/analytics-config.js" defer></script>
 <script src="assets/js/analytics.js" defer></script>
 </body>
