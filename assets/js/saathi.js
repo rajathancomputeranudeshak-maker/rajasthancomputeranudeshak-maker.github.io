@@ -94,7 +94,7 @@
       return '<p class="saathi-ok">✅ 7-din trial chalu hai — <b>' + s.daysLeft + ' din</b> baaki (' + fmtDate(s.until) + ' tak). ' +
         'Premium suvidha khuli hai, poora istemal karo.</p>' +
         (s.data.waitlistAt
-          ? '<p class="saathi-note">Payment shuru hote hi tumhe sabse pehle khabar milegi — waitlist me naam jud gaya hai ✓</p>'
+          ? '<p class="saathi-note">Payment khulte hi tumhe sabse pehle khabar milegi — waitlist me naam jud gaya hai ✓</p>'
           : '<div class="btn-row"><button type="button" class="btn saffron" data-saathi-waitlist>₹' + PRICE + ' me jaari rakho — pehle khabar pao</button></div>');
     }
     if (s.kind === 'expired') {
@@ -158,7 +158,28 @@
       b.addEventListener('click', joinWaitlist);
     });
   }
-  window.Saathi = { state: state, hasAccess: hasAccess, startTrial: startTrial, joinWaitlist: joinWaitlist, renderAll: renderAll };
+  /* Payment ke baad plan ki sthiti SERVER se taaza karo.
+     paid_until sirf server (payment jaanch/webhook) likhta hai;
+     phone yahan use sirf padhkar dikhata hai, khud kabhi nahi badhata. */
+  function refreshFromServer() {
+    var u = user(), c = window.AUTH_CONFIG || {};
+    if (!u || !c.url) return Promise.resolve(false);
+    var sess = read('ssca_auth_session_v1', null);
+    return fetch(String(c.url).replace(/\/$/, '') + '/rest/v1/saathi_subscriptions?select=paid_until,plan&limit=1', {
+      headers: { 'apikey': c.anonKey || '', 'Authorization': 'Bearer ' + ((sess && sess.access_token) || c.anonKey || '') }
+    }).then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        if (Array.isArray(rows) && rows[0] && rows[0].paid_until) {
+          var until = new Date(rows[0].paid_until).getTime();
+          var d = data();
+          if (until > (d.paidUntil || 0)) { d.paidUntil = until; d.updatedAt = Date.now(); write(KEY, d); }
+          renderAll();
+          return true;
+        }
+        return false;
+      }).catch(function () { return false; });
+  }
+  window.Saathi = { state: state, hasAccess: hasAccess, startTrial: startTrial, joinWaitlist: joinWaitlist, renderAll: renderAll, refreshFromServer: refreshFromServer };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderAll);
   else renderAll();
 })();

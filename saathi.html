@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
 <script>try{var _p=JSON.parse(localStorage.getItem('ssca_prefs_v1')||'{}');document.documentElement.setAttribute('data-theme',_p.themeChosen&&(_p.theme==='dark'||_p.theme==='light')?_p.theme:'sepia');}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=209">
+<link rel="stylesheet" href="assets/css/style.css?v=210">
 <meta property="og:image" content="https://pyqghar.com/assets/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:site_name" content="PYQ Ghar">
@@ -39,6 +39,7 @@
     <p class="sub">पढ़ाई सबके लिए मुफ़्त है। Saathi तुम्हारा personal saathi है — जो तुम्हारी कमज़ोरी पकड़कर रोज़ का रास्ता बनाता है।</p>
     <div data-saathi-card="full"><p class="loading-note">लोड हो रहा है…</p></div>
     <div data-saathi-hub></div>
+    <div data-payment-box></div>
 
     <section class="panel">
       <h2>मुफ़्त में क्या मिलेगा, Saathi में क्या?</h2>
@@ -82,10 +83,30 @@
       </ul>
     </section>
 
+    <section class="panel" id="payment-shartein">
+      <h2>Payment aur refund ki shartein — saaf shabdon me</h2>
+      <ul>
+        <li><b>Keemat:</b> Saathi ₹99 / 6 mahine, ek baar ka payment. <b>Auto-renew nahi hai</b> — 6 mahine baad paisa apne aap nahi katega, aage badhana hai to khud payment karna hoga.</li>
+        <li><b>₹1 test:</b> system check karne ke liye pehle ₹1 ka test payment khulega — us par 1 din Saathi milega, ek khate par ek hi baar. Uske baad asli plan ₹99 ka hoga.</li>
+        <li><b>Refund nahi (non-refundable):</b> plan chalu ho jaane aur premium suvidha istemal shuru ho jaane ke baad paisa wapas nahi milega. Isiliye pehle 7-din FREE trial diya hai — pehle dekho, phir paisa do.</li>
+        <li><b>Paisa atka ho to refund/plan pakka:</b> paisa kat gaya aur plan chalu nahi hua, ya ek hi plan ke do payment kat gaye — to Student ID + receipt number + screenshot helpline par bhejo. Jaanch ke baad ya to plan chalu hoga ya atka/extra paisa poora wapas milega. <b>₹1 bhi fasna nahi chahiye</b>, yahi hamara niyam hai.</li>
+        <li><b>Payment fail, paisa kata dikhe:</b> ye bank/Razorpay se apne aap wapas aata hai, aam taur par 5-7 working din me, usi UPI/card/account me jisse payment hua tha. Isme hum bank ki raftaar nahi badha sakte, par sthiti jaanch karke bata denge.</li>
+        <li><b>Refund ka rasta:</b> refund hamesha usi payment method me jayega jisse paisa aaya tha (UPI/card/bank), kisi dusre account me nahi. Refund chalu hone ke baad bank tak pahunchne me aam taur par 5-7 working din lagte hain.</li>
+        <li><b>Student ID:</b> har student ki ek pakki ID (PG-100001 jaisi) banti hai, kabhi badalti nahi. Har payment ka receipt number aur Payment ID profile me dikhta hai — dikkat ho to inhi numberon se track hoga.</li>
+        <li><b>Ek account, ek device:</b> plan share nahi hoga. Dusre phone par login karte hi pehla logout ho jayega.</li>
+        <li><b>Galat chargeback:</b> plan istemal karke bank se jhootha "paisa wapas" daava karne par plan band ho sakta hai. Asli dikkat ho to pehle helpline par batao, hal wahin milega.</li>
+        <li><b>PYQ padhai hamesha FREE:</b> payment fail ho, trial khatm ho ya plan khatm ho — PYQ test, notes aur tumhara data kabhi band nahi hoga.</li>
+      </ul>
+      <p><b>Helpline:</b> WhatsApp <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a> •
+      Email <a href="mailto:pyqghar@gmail.com">pyqghar@gmail.com</a> •
+      Telegram <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">t.me/Pyqghar</a><br>
+      <span class="saathi-note">Payment ki dikkat me Student ID + receipt number + screenshot bhejna, taaki jaanch turant ho sake. Card number, UPI PIN ya OTP kabhi kisi ko mat bhejna — hum kabhi nahi mangenge.</span></p>
+    </section>
+
     <section class="panel">
       <h2>सवाल-जवाब</h2>
       <p><b>Trial के बाद पैसा अपने आप कटेगा?</b><br>नहीं। Card ही नहीं मांगा जाता। Trial खत्म पर premium रुकेगा, आगे जारी रखना है तो तुम्हें खुद फैसला करना होगा।</p>
-      <p><b>Payment कब शुरू होगा?</b><br>Payment अभी शुरू नहीं हुआ है, इसलिए अभी पैसा नहीं मांगा जा रहा। ऊपर नाम लिखा दो — शुरू होते ही सबसे पहले खबर मिलेगी, और trial वालों की सुविधा रुकेगी नहीं।</p>
+      <p><b>Payment कैसे होगा?</b><br>UPI, card ya netbanking se, Razorpay ki surakshit screen par. Pehle ₹1 ka test payment khulega taaki poora system check ho jaye, phir ₹99 / 6 mahine wala plan. Upar payment wala hissa dekho — wahan tumhari Student ID aur har payment ki sthiti bhi dikhegi.</p>
       <p><b>Target Mock में यही प्रश्न आएंगे क्या?</b><br>ईमानदार जवाब: वादा pattern, weightage और स्तर का है — वही topic जो असली पेपरों में बार-बार आए हैं। "यही प्रश्न आएंगे" या selection की guarantee हम कभी नहीं देंगे। प्रश्न असली PYQ ही होंगे, AI प्रश्न नहीं; करेंट अफेयर्स ताज़ा Arthik Samiksha/Budget के आंकड़ों से होगा।</p>
       <p><b>मेरी भर्ती की series तैयार न हो तो?</b><br>पहले वही भर्ती आएगी जिसकी परीक्षा सबसे पास है। Series तैयार न हो तो झूठा वादा नहीं — waitlist दिखेगी, पैसा तभी जब series तैयार हो।</p>
       <p><b>एक account दो फोन पर चलेगा?</b><br>नहीं — एक account एक device। दूसरे फोन पर login करते ही पहला अपने आप logout हो जाएगा।</p>
@@ -93,8 +114,10 @@
   </div>
 </main>
 <footer class="site" id="site-footer"></footer>
-<script defer src="data/site-counts.js?v=209"></script>
-<script defer src="assets/js/common.js?v=209"></script>
-<script defer src="assets/js/saathi.js?v=209"></script>
+<script defer src="data/site-counts.js?v=210"></script>
+<script defer src="assets/js/common.js?v=210"></script>
+<script defer src="assets/js/saathi.js?v=210"></script>
+<script defer src="data/payment-config.js?v=210"></script>
+<script defer src="assets/js/payment.js?v=210"></script>
 </body>
 </html>
