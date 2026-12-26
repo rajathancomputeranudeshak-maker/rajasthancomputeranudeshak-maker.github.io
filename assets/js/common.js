@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v242';
+  window.SITE_VER = 'v244';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd241';
@@ -839,9 +839,9 @@
   function mainNavLinks(bottom) {
     var bhartiHref = myExamHref();
     function lbl(ico, txt) { return bottom ? ico + '<span>' + txt + '</span>' : ico + ' ' + txt; }
-    return navLink('index.html', lbl('', 'Home'), page === 'index.html' || page === '') +
+    return navLink('index.html', lbl('', 'आज'), page === 'index.html' || page === '') +
       navLink(bhartiHref, lbl('', 'भर्ती'), page === 'vacancy.html') +
-      navLink('pyq.html', lbl('', 'PYQ बैंक')) +
+      navLink('pyq.html', lbl('', 'PYQ पेपर')) +
       navLink('progress.html#notebook', lbl('', 'मेरी गलती')) +
       navLink('profile.html', lbl('', 'Profile'));
   }
@@ -864,17 +864,17 @@
       '<details class="pref-menu"><summary class="pref-btn" title="दिखावट की setting">' + window.t('menu') + '</summary>' +
       '<div class="pref-bar" role="group" aria-label="दिखावट की setting">' +
       '<nav class="menu-nav" aria-label="मुख्य नेविगेशन (मेनू)">' +
-      navLink('index.html', window.t('today')) +
+      '<span class="menu-group">पढ़ाई</span>' +
       navLink('tests.html', window.t('tests')) +
-      navLink('pyq.html', window.t('pyq')) +
+      navLink('pyq.html', 'PYQ पेपर') +
       navLink('notes.html', window.t('notes')) +
-      navLink('gk-hub.html', window.t('gkhub')) +
       navLink('current-affairs.html', window.t('ca')) +
-      navLink('omr-checker.html', window.t('omr')) +
-      navLink('coach.html', window.t('coach')) +
+      '<span class="menu-group">योजना और औज़ार</span>' +
+      navLink('coach.html', 'चयन कोच') +
       navLink('meri-padhai.html', window.t('mypadhai')) +
-      navLink('progress.html#notebook', 'मेरी गलती') +
-      navLink('profile.html', 'मेरी Profile') +
+      navLink('gk-hub.html', 'GK Special') +
+      navLink('omr-checker.html', window.t('omr')) +
+      navLink('profile.html', 'Profile') +
       '</nav>' +
       '<button type="button" class="pref-btn" id="pref-theme" title="थीम बदलो: हल्की, गहरी या पढ़ने वाली">' + (prefs.theme === 'dark' ? 'पढ़ने वाली थीम' : (prefs.theme === 'sepia' ? 'हल्की थीम' : 'गहरी थीम')) + '</button>' +
       '<button type="button" class="pref-btn" id="pref-font-down" title="अक्षर छोटे करो">A− अक्षर छोटे</button>' +

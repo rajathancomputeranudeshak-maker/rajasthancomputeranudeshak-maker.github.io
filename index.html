@@ -23,7 +23,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=optional" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=optional" rel="stylesheet"></noscript>
 <script>try{var _p=JSON.parse(localStorage.getItem('ssca_prefs_v1')||'{}');document.documentElement.setAttribute('data-theme',_p.themeChosen&&(_p.theme==='dark'||_p.theme==='sepia')?_p.theme:'light');document.documentElement.style.setProperty('--fs',[0.92,1,1.14].indexOf(_p.font)!==-1?_p.font:1);}catch(e){}</script>
 <style>/*v233 CLS reserve*/body{margin:0}header.site{min-height:142px;background:#073a66}footer.site{min-height:220px}@media(max-width:720px){header.site{min-height:89px}body{padding-bottom:64px}body.test-mode{padding-bottom:0}}#onboard:empty,#daily-hub:empty{min-height:180px}#morning-msg:empty,#today-path:empty,#personal-report:empty,#part-aaj:empty,#part-revision:empty{min-height:120px}#hero-stats{min-height:76px}</style>
-<link rel="stylesheet" href="assets/css/style.css?v=233">
+<link rel="stylesheet" href="assets/css/style.css?v=244">
 <meta property="og:image" content="https://pyqghar.com/assets/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -40,10 +40,11 @@
 <header class="site" id="site-header"></header>
 <main class="home-main">
   <div class="wrap">
+    <div id="aaj-kaam"></div>
     <h2 class="sec home-sec">मेरी भर्ती</h2>
     <div id="onboard"></div>
     <div id="resume-card"></div>
-    <h2 class="sec home-sec">आज का mission</h2>
+    <h2 class="sec home-sec">आज की पढ़ाई का ब्योरा</h2>
     <div id="morning-msg"></div>
     <div id="daily-hub"></div>
     <div id="part-aaj"></div>
@@ -78,6 +79,44 @@
 <main>
   <div class="wrap">
     <!-- v243 organise: "sirf 5 raste" panel hataya — bottom/top nav wahi 5 raste har page par deta hai. -->
+    <h2 class="sec">आप क्या करना चाहते हैं?</h2>
+    <div class="feature-grid">
+      <a class="feature-box" href="pyq.html"><b>PYQ पेपर</b><span>असली पिछले पेपर, व्याख्या सहित</span></a>
+      <a class="feature-box" href="tests.html?type=topic"><b>Topic test</b><span>विषय के हिसाब से अभ्यास</span></a>
+      <a class="feature-box" href="tests.html?type=mock"><b>Full mock</b><span>असली pattern, समय और विश्लेषण</span></a>
+      <a class="feature-box" href="progress.html#notebook"><b>मेरी गलती</b><span>गलती जमा, सही समय पर दोहराव</span></a>
+      <a class="feature-box" href="notes.html"><b>80/20 notes</b><span>कम समय में ज़्यादा काम की बात</span></a>
+      <a class="feature-box" href="current-affairs.html"><b>Current Affairs</b><span>राजस्थान + भारत, महीना-दर-महीना</span></a>
+    </div>
+    <section class="panel demo-panel" id="demo-pyq">
+      <p class="demo-tag">PYQ · 2nd Grade अध्यापक परीक्षा · 29.01.2023</p>
+      <h2 class="sec" style="margin-top:0">पहले एक असली सवाल — 1 minute</h2>
+      <p class="demo-q">1857 की क्रांति के समय उदयपुर (मेवाड़) का शासक कौन था?</p>
+      <div class="demo-opts">
+        <button type="button" class="demo-opt" data-right="1">A. महाराणा स्वरूप सिंह</button>
+        <button type="button" class="demo-opt" data-right="0">B. राणा हम्मीर सिंह</button>
+        <button type="button" class="demo-opt" data-right="0">C. राणा उदयसिंह</button>
+        <button type="button" class="demo-opt" data-right="0">D. राणा राजसिंह</button>
+      </div>
+      <div class="demo-vyakhya" hidden>
+        <p class="demo-head"></p>
+        <p><b>सही उत्तर: महाराणा स्वरूप सिंह (शासन 1842–1861)।</b> 1857 में मेवाड़ की गद्दी पर वही थे। नीमच छावनी से भागे अंग्रेज़ अफ़सरों और उनके परिवारों को उन्होंने पिछोला झील के जग मंदिर में शरण दी, इसलिए मेवाड़ बड़े विद्रोह से बचा रहा — हालाँकि सलूम्बर और कोठारिया के जागीरदारों ने बाद में तात्या टोपे का साथ दिया।</p>
+        <p><b>बाकी विकल्प क्यों गलत हैं:</b> हम्मीर सिंह 14वीं सदी में चित्तौड़ के शासक थे; उदयसिंह ने 16वीं सदी में उदयपुर बसाया था; राजसिंह 17वीं सदी में औरंगज़ेब के समकालीन थे। तीनों मेवाड़ के ही हैं, पर 1857 से सदियों पहले के।</p>
+        <p><b>याद रखने की बात:</b> 1857 = स्वरूप सिंह = जग मंदिर में शरण। यही ढंग हर प्रश्न की व्याख्या में मिलेगा।</p>
+        <div class="btn-row"><a class="btn" href="#bharti-chuno">अपनी भर्ती का test शुरू करो</a></div>
+      </div>
+    </section>
+    <section class="panel tulna-panel">
+      <h2 class="sec" style="margin-top:0">बिना plan vs PYQ Ghar के साथ</h2>
+      <div class="tulna-grid">
+        <div class="tulna-col tulna-bina"><h3>बिना plan</h3><ul>
+          <li>रोज़ सोचते रहो — आज क्या पढ़ूँ?</li><li>पढ़ा हुआ दोहराव न होने से भूल जाओ</li>
+          <li>वही गलती हर test में दोहराओ</li><li>पेपर का असली स्तर पता ही न चले</li></ul></div>
+        <div class="tulna-col tulna-saath"><h3>PYQ Ghar के साथ — FREE</h3><ul>
+          <li>आज का काम एक card में, रोज़ छोटा लक्ष्य</li><li>गलती अपने आप जमा, सही समय पर दोहराव</li>
+          <li>हर प्रश्न की व्याख्या — सही क्यों, गलत क्यों</li><li>असली PYQ पेपर से असली स्तर की पहचान</li></ul></div>
+      </div>
+    </section>
     <h2 class="sec exam-sec" id="bharti-chuno">अपनी भर्ती चुनो — syllabus, test, PYQ, notes सब एक जगह</h2>
     <div class="exam-grid">
       <article class="exam-card">
@@ -437,8 +476,17 @@
     </details>
     <div class="note">परीक्षा pattern पिछली भर्ती अधिसूचनाओं पर आधारित है। नई भर्ती में pattern/syllabus बदल सकता है — अंतिम जानकारी के लिए RSSB / राजस्थान पुलिस की आधिकारिक अधिसूचना अवश्य देखें।</div>
   </div>
-<section class="panel" style="margin-top:14px"><h2 class="sec" style="margin-top:0">PYQ Ghar — अक्सर पूछे सवाल</h2><details style="margin-top:10px"><summary><b>PYQ Ghar क्या है?</b></summary><p style="margin-top:8px">PYQ Ghar राजस्थान की 23 सरकारी भर्तियों की FREE test series website है। यहाँ असली पिछले पेपर (PYQ) व्याख्या सहित, topic test और full mock मिलते हैं — कुल 735 test और 20,296 प्रश्न, जिनमें 19,983 असली PYQ और 313 Current Affairs हैं।</p></details><details style="margin-top:10px"><summary><b>क्या PYQ Ghar सच में FREE है?</b></summary><p style="margin-top:8px">हाँ, सब कुछ FREE है — 371 test बिना login और बाकी 364 test free login से। कोई पैसा नहीं लिया जाता।</p></details><details style="margin-top:10px"><summary><b>Rajasthan PYQ free me kahan milega?</b></summary><p style="margin-top:8px">PYQ Ghar (pyqghar.com) par Rajasthan ki 23 bhartiyon ke asal pichhle paper (PYQ) vyakhya sahit FREE milte hain — aadhe test bina login, baaki free login se.</p></details><details style="margin-top:10px"><summary><b>PYQ Ghar किसने बनाया है?</b></summary><p style="margin-top:8px">PYQ Ghar को Vishal Vaishnav ने बनाया है। संपर्क: Telegram t.me/Pyqghar और email pyqghar@gmail.com।</p></details><details style="margin-top:10px"><summary><b>क्या PYQ Ghar सरकारी website है?</b></summary><p style="margin-top:8px">नहीं। PYQ Ghar एक स्वतंत्र अभ्यास website है, RSSB/RPSC या राजस्थान सरकार से जुड़ी नहीं है। परीक्षा की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें।</p></details></section>
+<section class="panel" style="margin-top:14px"><h2 class="sec" style="margin-top:0">PYQ Ghar — अक्सर पूछे सवाल</h2><details style="margin-top:10px"><summary><b>PYQ Ghar क्या है?</b></summary><p style="margin-top:8px">PYQ Ghar राजस्थान की 23 सरकारी भर्तियों की FREE test series website है। यहाँ असली पिछले पेपर (PYQ) व्याख्या सहित, topic test और full mock मिलते हैं — कुल 735 test और 20,296 प्रश्न, जिनमें 19,983 असली PYQ और 313 Current Affairs हैं।</p></details><details style="margin-top:10px"><summary><b>क्या PYQ Ghar सच में FREE है?</b></summary><p style="margin-top:8px">हाँ, सब कुछ FREE है — 371 test बिना login और बाकी 364 test free login से। कोई पैसा नहीं लिया जाता।</p></details><details style="margin-top:10px"><summary><b>Rajasthan PYQ free me kahan milega?</b></summary><p style="margin-top:8px">PYQ Ghar (pyqghar.com) par Rajasthan ki 23 bhartiyon ke asal pichhle paper (PYQ) vyakhya sahit FREE milte hain — aadhe test bina login, baaki free login se.</p></details><details style="margin-top:10px"><summary><b>PYQ Ghar किसने बनाया है?</b></summary><p style="margin-top:8px">PYQ Ghar को Vishal Vaishnav ने बनाया है। संपर्क: Telegram t.me/Pyqghar और email pyqghar@gmail.com।</p></details><details style="margin-top:10px"><summary><b><details style="margin-top:10px"><summary><b>coaching नहीं है, क्या सिर्फ़ इससे तैयारी होगी?</b></summary><p style="margin-top:8px">PYQ Ghar अभ्यास और दोहराव का साथी है — असली पेपर, व्याख्या, गलती सुधार और रोज़ का काम। किताब या coaching से पढ़ो तो भी अभ्यास यहीं से पक्का होगा; न हो तो notes और व्याख्या से शुरुआत हो सकती है।</p></details><details style="margin-top:10px"><summary><b>रोज़ time कम मिलता है, क्या यह काम आएगा?</b></summary><p style="margin-top:8px">हाँ। आज का काम छोटा रखा गया है — 15 minute का test और गलती दोहराव भी रोज़ हो तो तैयारी आगे बढ़ती है। बड़ा target नहीं, रोज़ का छोटा काम काम आता है।</p></details><details style="margin-top:10px"><summary><b>पहले पूरा syllabus पढ़ लूँ, फिर test दूँ?</b></summary><p style="margin-top:8px">नहीं, साथ-साथ चलो। test से पता चलता है कि पेपर में क्या आता है और कहाँ गलती होती है — वही पढ़ाई की दिशा तय करता है। syllabus का इंतज़ार करने से अभ्यास छूट जाता है।</p></details><details style="margin-top:10px"><summary><b>क्या PYQ Ghar सरकारी website है?</b></summary><p style="margin-top:8px">नहीं। PYQ Ghar एक स्वतंत्र अभ्यास website है, RSSB/RPSC या राजस्थान सरकार से जुड़ी नहीं है। परीक्षा की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें।</p></details></section>
 </main>
+<section class="panel madad-panel"><h2 class="sec" style="margin-top:0">मदद — तैयार रास्ते</h2>
+<div class="feature-grid">
+<a class="feature-box" href="pyq.html"><b>PYQ पेपर</b><span>असली पेपर खोजो</span></a>
+<a class="feature-box" href="tests.html?type=mock"><b>Full mock</b><span>परीक्षा जैसा test</span></a>
+<a class="feature-box" href="current-affairs.html"><b>Current Affairs</b><span>महीना-दर-महीना</span></a>
+<a class="feature-box" href="progress.html#notebook"><b>मेरी गलती</b><span>दोहराव का काम</span></a>
+<a class="feature-box" href="profile.html"><b>Profile</b><span>भर्ती, report, setting</span></a>
+<a class="feature-box" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer"><b>Telegram पर पूछो</b><span>रोज़ की अपडेट और doubt</span></a>
+</div></section>
 <footer class="site" id="site-footer"></footer>
 
 <script defer src="data/bank-index.js?v=185"></script>
@@ -446,13 +494,14 @@
 <script defer src="data/gk-hub-data.js?v=185"></script>
 <script defer src="data/site-counts.js?v=242"></script>
 <script defer src="data/vacancy.js?v=185"></script>
-<script defer src="assets/js/common.js?v=243"></script>
+<script defer src="assets/js/common.js?v=244"></script>
 <script defer src="assets/js/focus.js?v=243"></script>
 <script defer src="assets/js/cards.js?v=220"></script>
 <script defer src="assets/js/coach-core.js?v=220"></script>
 <script defer src="assets/js/home.js?v=220"></script><script defer src="assets/js/personal-report.js?v=220"></script><script defer src="assets/js/ux-upgrade.js?v=220"></script><script defer src="assets/js/top10.js?v=220"></script>
 <script defer src="assets/js/guide8.js?v=220"></script><script defer src="assets/js/premium.js?v=220"></script>
 <script defer src="assets/js/share.js?v=220"></script><script defer src="assets/js/saathi.js?v=220"></script>
+<script defer src="assets/js/organise.js?v=244"></script>
 <script src="data/analytics-config.js" defer></script>
 <script src="assets/js/analytics.js" defer></script>
 </body>
