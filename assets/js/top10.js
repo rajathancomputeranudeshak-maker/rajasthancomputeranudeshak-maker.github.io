@@ -132,7 +132,7 @@ if(part1){
     var rozSeen=read('ssca_roz20_v1',{});facts.forEach(function(q){rozSeen[q.id]=dayKey();});write('ssca_roz20_v1',rozSeen);
     if(window.Coach&&window.Coach.mergeMissionStates)window.Coach.mergeMissionStates(dayKey());
     document.getElementById('hour-area').innerHTML='<h4>आज के '+facts.length+' तथ्य — '+esc(EXAMS[exam][0])+' के असली PYQ से</h4><ol class="fact-list">'+
-     facts.map(function(q){return '<li><b>'+esc(window.displayQ?window.displayQ(q).q:q.q)+'</b><br>उत्तर: '+esc(window.displayQ?window.displayQ(q).options[q.answer]:q.options[q.answer])+'<br><span class="sub">'+esc(q.explanation)+' ('+esc(window.cleanSource ? window.cleanSource(q.source) : q.source)+')</span></li>';}).join('')+
+     facts.map(function(q){return '<li><b>'+esc(window.displayQ?window.displayQ(q).q:q.q)+'</b><br>उत्तर: '+esc(window.displayQ?window.displayQ(q).options[q.answer]:q.options[q.answer])+'<br><span class="sub">'+esc(window.cleanExplanation ? window.cleanExplanation(q.explanation) : q.explanation)+'</span></li>';}).join('')+
      '</ol><button class="btn" type="button" id="hour-next">तथ्य पढ़ लिए — टॉपिक टेस्ट पर चलो →</button>';
     hb.style.display='none';
     document.getElementById('hour-next').onclick=function(){location.reload();};

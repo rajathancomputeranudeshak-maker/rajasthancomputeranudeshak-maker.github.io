@@ -825,7 +825,7 @@
           : '') +
         '</div>' +
         (window.Guide8 ? window.Guide8.basicHtml(q, answers[i])
-          : '<div class="expl"><b>व्याख्या:</b> ' + richText(q.explanation) + '</div>') +
+          : '<div class="expl"><b>व्याख्या:</b> ' + richText(window.cleanExplanation ? window.cleanExplanation(q.explanation) : q.explanation) + '</div>') +
         (window.Guide8 && answers[i] !== q.answer ? window.Guide8.galtiChipsHtml(q) : '') +
         (window.F389 ? window.F389.whyHtml(q, optionPerms[i]) : '') +
         ((test.coachKind === 'trap' || (window.AppF && window.AppF.isTrap(q) && answers[i] !== -1 && answers[i] !== q.answer))

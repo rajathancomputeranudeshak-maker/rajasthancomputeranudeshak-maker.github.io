@@ -20,7 +20,7 @@
       return '<section><h3>' + (i + 1) + '. ' + window.esc(window.subjectLabel(q.subject)) + ' — ' + kind + ' • ' + status + '</h3>' +
         '<p>' + window.esc(dq.q) + '</p><ol type="A">' +
         dq.options.map(function (o, j) { return '<li' + (j === q.answer ? ' style="font-weight:700"' : '') + '>' + window.esc(o) + (j === q.answer ? ' ✓ सही उत्तर' : '') + '</li>'; }).join('') +
-        '</ol><p><b>व्याख्या:</b> ' + window.esc(q.explanation || '') + '</p></section>';
+        '</ol><p><b>व्याख्या:</b> ' + window.esc(window.cleanExplanation ? window.cleanExplanation(q.explanation) : (q.explanation || '')) + '</p></section>';
     }).join('');
     var html = '<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>गलती रजिस्टर</title>' +
       '<style>body{font-family:sans-serif;max-width:820px;margin:24px auto;padding:0 16px;line-height:1.55}section{border-bottom:1px solid #ccc;padding:14px 0}h3{margin:0 0 6px}</style></head><body>' +
@@ -78,7 +78,7 @@
       (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') + '</div>' +
        '<p class="qtext">' + window.esc(window.displayQ ? window.displayQ(q).q : q.q) + '</p>' + (window.renderFigure ? window.renderFigure(q) : '') +
       '<p><b>सही उत्तर: ' + LETTERS[q.answer] + '. ' + window.esc(window.displayQ ? window.displayQ(q).options[q.answer] : q.options[q.answer]) + '</b></p>' +
-      '<div class="expl"><b>व्याख्या:</b> ' + window.esc(q.explanation) + '</div></div>';
+      '<div class="expl"><b>व्याख्या:</b> ' + window.esc(window.cleanExplanation ? window.cleanExplanation(q.explanation) : q.explanation) + '</div></div>';
   }
   var nbHtml = '<h2 class="sec" id="notebook">गलती रजिस्टर (Auto Error Notebook)</h2>' +
     '<p class="sub">आपके हर गलत, E चिह्नित और छोड़े हुए सवाल का एक ही personal register — सही उत्तर, व्याख्या और Galti loop (कल यानी 48 घंटे के अंदर, फिर गलती के 3रे और 7वें दिन) की स्थिति के साथ। सही करते जाने पर सवाल रजिस्टर से हटते जाएँगे।</p>';

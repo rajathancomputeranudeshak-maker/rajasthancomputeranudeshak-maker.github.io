@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v193'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v196'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -44,9 +44,51 @@
     var end = s.length;
     cuts.forEach(function (re) { var m = s.search(re); if (m >= 0 && m < end) end = m; });
     s = s.slice(0, end).replace(/[\s•;—,-]+$/, '').trim();
+    /* Top-1 safai (26-12-2026): student ko sirf bharti/pariksha + saal/taarikh.
+       PYQ shabd, Q-number aur lambi paper-code safai tag me nahi. */
+    s = s.replace(/^PYQ\s*•\s*/i, '').replace(/\s*•\s*Q\.?\s*\d+.*$/i, '')
+      .replace(/\s*•\s*PYQ$/i, '').replace(/\s+/g, ' ').trim();
     if (s.length < 8) s = 'असली पेपर';
-    if (s.length > 110) s = s.slice(0, 107).trim() + '…';
+    if (s.length > 72) s = s.slice(0, 69).trim() + '…';
     return s;
+  };
+
+  /* Vyakhya me kunji-milan wali safai-line student ko nahi dikhegi.
+     Asal jawab-srot record data bank me waise hi rehta hai (quality jaanch
+     ke liye); ye sirf dikhane ke liye safai wala hissa hatata hai.
+     Tathya wala hissa kabhi nahi kata jata — sirf kunji/key/cross-check
+     wale vaakya, koshthak aur Note: official... wali linein. */
+  window.cleanExplanation = function (txt) {
+    var s = String(txt == null ? '' : txt);
+    if (!s) return s;
+    var SAF = /(कुंजी|final key|answer key|official (provisional|final|model)|provisional key|model key|primary key|cross[- ]?check|solved (paper|text)|मिलान हो गया|milan ho gaya|प्रोविजनल की|बोर्ड की अंतिम)/i;
+    /* Note:/नोट: ... kunji ... vaakya ke ant tak */
+    s = s.replace(/\s*(Note|नोट):\s*[^।.]*?(कुंजी|key)[^।.]*[।.]?/gi, '');
+    /* Koshthak me safai ho to poora koshthak hatao */
+    s = s.replace(/\s*\(([^()]*)\)/g, function (m, inner) { return SAF.test(inner) ? '' : m; });
+    /* Vaakya-dar-vaakya: safai wala vaakya hatao, tathya wala rakho.
+       "आधिकारिक कुंजी अनुसार X" jaisi shuruaat me sirf upasarg hatao. */
+    var parts = s.split(/(?<=[।.])\s+/);
+    var kept = [];
+    parts.forEach(function (p) {
+      var t = p.trim();
+      if (!t) return;
+      t = t.replace(/(स्रोत|आधिकारिक|अंतिम|प्रारंभिक|मॉडल)?\s*(उत्तर\s+)?कुंजी\s*(\([^)]*\)\s*)?(के\s+)?(अनुसार|अनुरूप)\s*/gi, '')
+           .replace(/^(Trick:\s*)?(आधिकारिक\s+)?(अंतिम\s+|प्रारंभिक\s+|मॉडल\s+)?कुंजी\s*(\([^)]*\)\s*)?(के\s+)?(अनुसार|अनुरूप)\s*/i, '$1')
+           .replace(/^अंतिम कुंजी में\s*/i, '')
+           .replace(/^अंतिम कुंजी (का|की)\s*/i, 'सही $1 ')
+           .replace(/^(official\s+)?(final|provisional|model|primary)\s+(answer\s+)?key\s+(ke\s+anusaar|according to)\s*/i, '');
+      if (SAF.test(t)) {
+        /* Vaakya me tathya bhi ho to kunji wala khand kaat kar rakho */
+        var cut = t.search(/\s*[;—-]\s*[^;—-]*(कुंजी|final key|answer key|cross[- ]?check)/i);
+        if (cut > 12) { kept.push(t.slice(0, cut).trim().replace(/[,;—-]+$/, '') + '।'); return; }
+        if (t.length > 90 && !/^(आधिकारिक|official|note)/i.test(t)) { kept.push(t); return; }
+        return;
+      }
+      kept.push(t);
+    });
+    s = kept.join(' ').replace(/\s+/g, ' ').replace(/\s+([।.,;])/g, '$1').trim();
+    return s || String(txt);
   };
 
   window.SUBJECTS = {
@@ -111,7 +153,7 @@
     'data/questions-library-pyq.js', 'data/questions-library-pyq-b.js', 'data/questions-library-pyq-2.js', 'data/questions-library-pyq-2b.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js', 'data/questions-library-pyq-4b.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-5b.js', 'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js', 'data/questions-library-pyq-9.js'
   ];
   function chunkForQid(id) {
-    if (/^(reet2017l1|sci2022p1|sci2022p2|sci2026p1|sci2026p2|ras2026|sl2025b|sl2025d|st2025a|st2025b|st2025c|st2025d|si2021re-h|jamadar2025|si2025h0604|si2025p2-0604|reet2024l1|reet2024l2s2)-/.test(id)) return 'data/questions-library-pyq-9.js';
+    if (/^(reet2017l2|reet2017l1|sci2022p1|sci2022p2|sci2026p1|sci2026p2|ras2026|sl2025b|sl2025d|st2025a|st2025b|st2025c|st2025d|si2021re-h|jamadar2025|si2025h0604|si2025p2-0604|reet2024l1|reet2024l2s2)-/.test(id)) return 'data/questions-library-pyq-9.js';
     if (!id) return null;
     if (/^si2025p2-0504-q(004|018|024|028)$/.test(id) || /^(animal2024y11|animal2024b14|animal2024z10|ldc2018p2|supw2024x31|lab2022geo|lab2026geo|pti2022p2|pyq-lib-si-2025-p1-hindi)-/.test(id) || (/^computor2024-/.test(id) && +id.split('-q')[1] > 20) || /^lab2026-p2-/.test(id) || (/^lab2022sci-p2-/.test(id) && +id.split('-q')[1] > 40) || (/^(tax2018p1|tax2018p2|ldc2018p1)-/.test(id) && +id.split('-q')[1] > 20)) return 'data/questions-library-pyq-8.js';
     if (/^(animal2024x12|animal2024c09|cl2014gs|sl2025c|pti2022p1|fg2022-132a|si2025p2-0504|rpsc-hm2018p1|animal2024a13|supw2019|ras2012|ras2010|ras2008)-/.test(id) || (/^sl2024b-/.test(id) && +id.split('-q')[1] > 10) || (/^lsa2022-/.test(id) && +id.split('-q')[1] > 20) || (/^lab2022sci-p2-/.test(id) && +id.split('-q')[1] > 20)) return 'data/questions-library-pyq-7.js';

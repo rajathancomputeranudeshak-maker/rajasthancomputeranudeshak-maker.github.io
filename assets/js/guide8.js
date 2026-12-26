@@ -171,7 +171,7 @@
        ka expl, Hindi vyakhya ka anuvaad); warna Hindi vyakhya hi dikhegi,
        jhootha English daava nahi. */
     var enExpl = (root.Prefs && root.Prefs.get().qlang === 'en' && root.QUESTIONS_EN && root.QUESTIONS_EN[q.id] && root.QUESTIONS_EN[q.id].expl) || '';
-    var inner = '<div class="expl"><b>' + (enExpl ? 'Explanation:' : 'व्याख्या:') + '</b> ' + esc(enExpl || q.explanation || '') + '</div>' +
+    var inner = '<div class="expl"><b>' + (enExpl ? 'Explanation:' : 'व्याख्या:') + '</b> ' + esc(enExpl || (window.cleanExplanation ? window.cleanExplanation(q.explanation) : q.explanation) || '') + '</div>' +
       '<p class="g8-basic-meta"><b>Vishay:</b> ' + esc(subjectLabel(q.subject)) +
       (q.subtopic ? ' • <b>Upvishay:</b> ' + esc(q.subtopic) : '') + '</p>' +
       (pts.length ? '<ul class="g8-points">' + pts.map(function (x) {
@@ -705,7 +705,7 @@
             return '<div class="g8-hit"><div><b>' + esc(subjectLabel(q.subject)) + '</b>' +
               (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + esc(root.cleanSource ? root.cleanSource(q.source) : q.source) + '</span>' : '') +
               '</div><p>' + esc(v.q) + '</p><p><b>Sahi jawab: ' + 'ABCD'[q.answer] + '. ' +
-              esc(v.options[q.answer]) + '</b></p><div class="expl">' + esc(q.explanation || '') + '</div></div>';
+              esc(v.options[q.answer]) + '</b></p><div class="expl">' + esc(window.cleanExplanation ? window.cleanExplanation(q.explanation) : (q.explanation || '')) + '</div></div>';
           }).join('') : '<p class="g8-note">Koi milta prashn nahi mila — shabd badal kar dekho.</p>';
         }).catch(function () { body.innerHTML = '<p class="g8-note">Load nahi hua.</p>'; });
       }, 350);
