@@ -163,7 +163,7 @@
   if (!prof0 || prof0.track !== 'anudeshak') { el.innerHTML = ''; return; } /* Paper-II drill sirf Anudeshak ki hai — baaki 22 bharti ko mat dikhao */
   var today = window.Coach.dateKey();
   el.innerHTML = '<div class="sprint-banner drill-banner"><div style="flex:1;min-width:240px">' +
-    '<h3>🔥 Hard-Mode Drills — Computer Anudeshak Paper II</h3>' +
+    '<h3>🔥 कठिन अभ्यास — कंप्यूटर अनुदेशक पेपर II</h3>' +
     '<p>20 hard सवाल, 15 मिनट, −1/3 नेगेटिव। Code-output, SQL, OS scheduling, subnetting, DSA — रोज़ नया सेट।</p></div>' +
     '<div class="drill-btns">' + Object.keys(window.Coach.DRILLS).map(function (k) {
       return '<button class="btn small" type="button" data-drill="' + k + '">' + window.Coach.DRILLS[k].label + '</button>';

@@ -307,7 +307,7 @@
     /* 15. Roz mock calendar */
     var cal = mockCalendar(ctx, 14);
     var DAY_HI = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
-    html += '<h2 class="sec" id="mock-calendar">15. रोज़ का मॉक टेस्ट — 14 दिन का Calendar</h2>' +
+    html += '<h2 class="sec" id="mock-calendar">15. रोज़ का मॉक टेस्ट — 14 दिन का कैलेंडर</h2>' +
       '<p class="sub">रोज़ एक मॉक (' + esc(ctx.trackLabel) + '), <b>रविवार को असली PYQ paper</b>। ' +
       'मॉक असली PYQ से भर्ती-पैटर्न पर बने हैं (कठिनाई असली पेपर जैसी है, हर मॉक में formula exact नहीं बैठता), calendar में दोहराए नहीं जाते, और <b>जिस मॉक में सबसे ज़्यादा नए (न देखे) प्रश्न हैं वह पहले</b> आता है।</p>' +
       '<div class="panel"><table class="analysis"><tr><th>तारीख़</th><th>दिन</th><th>आज का टेस्ट</th><th>स्थिति</th></tr>' +
@@ -328,8 +328,7 @@
     var expired = taaza.length - live.length;
     html += '<h2 class="sec" id="taaza">16. ताज़ा आँकड़े — तारीख़ के साथ, पुराने अपने आप बाहर</h2>' +
       '<p class="sub">Verified CA bank से लिए गए ताज़ा तथ्य (Rajasthan + India, World बिल्कुल नहीं)। हर तथ्य पर महीना और ' +
-      'मान्यता (valid till) लिखी है — 8 महीने से पुराना तथ्य अपने आप हट जाता है। अंतिम update: <b>' +
-      esc(window.TAAZA_UPDATED || '—') + '</b> • अभी <b>' + live.length + ' तथ्य</b> live' +
+      'मान्यता लिखी है — 8 महीने से पुराना तथ्य अपने आप हट जाता है। अभी <b>' + live.length + ' तथ्य</b> उपलब्ध हैं' +
       (expired ? ' • ' + expired + ' पुराने हटाए गए' : '') + '। हर महीने नए तथ्य जुड़ते हैं, पुराने निकलते हैं।</p>' +
       '<div class="panel"><div class="coach-form">' +
       '<label>क्षेत्र<select class="sel" id="taaza-region"><option value="">सभी</option>' +
@@ -341,15 +340,15 @@
       '<div id="taaza-list" style="margin-top:12px"></div></div>';
 
     /* 17. CA Hub */
-    html += '<h2 class="sec" id="ca-hub">17. CA Hub — Current Affairs विषय-वार</h2>' +
+    html += '<h2 class="sec" id="ca-hub">17. करंट अफेयर्स केंद्र — विषय-वार</h2>' +
       '<p class="sub">' + (window.caNote ? window.caNote() : 'करेंट अफेयर्स') + ' (राजस्थान + भारत, World 0) — विषय के हिसाब से बँटे हुए: ' +
       'योजना, पुरस्कार, सम्मेलन, खेल, बजट। जिस विषय में कमज़ोरी हो, उसी की 20 प्रश्न drill दें (difficulty formula के साथ)।</p>' +
-      '<div class="panel"><button class="btn saffron" type="button" id="ca-load">CA Hub खोलें</button>' +
+      '<div class="panel"><button class="btn saffron" type="button" id="ca-load">करंट अफेयर्स खोलें</button>' +
       '<div id="ca-hub-area" style="margin-top:12px"></div></div>';
 
     /* 19. Offline pack */
     var packs = read(KEYS.offline, {});
-    html += '<h2 class="sec" id="offline-pack">18. Offline Pack — बिना Net के टेस्ट</h2>' +
+    html += '<h2 class="sec" id="offline-pack">18. ऑफ़लाइन पैक — बिना इंटरनेट के टेस्ट</h2>' +
       '<p class="sub">अपनी भर्ती का pack एक बार download करें — उसके सारे टेस्ट, PYQ और नोट्स browser cache में सेव हो जाएँगे। ' +
       'गाँव/धीमे net में भी टेस्ट खुलेंगे। Pack सिर्फ़ आपके phone/computer में रहता है।</p>' +
       '<div class="panel"><div class="btn-row" id="offline-btns">' +
@@ -502,7 +501,7 @@
         return monthLabel(m) + ' ' + byMonth[m];
       }).join(' • ') + '<br>क्षेत्र: राजस्थान ' + (byRegion.rajasthan || 0) + ' • भारत ' +
       (byRegion.india || 0) + ' • World 0</p>' +
-      '<table class="analysis"><tr><th>विषय</th><th>प्रश्न</th><th>राजस्थान / भारत</th><th>Drill</th></tr>' +
+      '<table class="analysis"><tr><th>विषय</th><th>प्रश्न</th><th>राजस्थान / भारत</th><th>अभ्यास</th></tr>' +
       Object.keys(CA_CATS).filter(function (c) { return byCat[c] && byCat[c].length; })
         .sort(function (a, b) { return byCat[b].length - byCat[a].length; })
         .map(function (c) {
@@ -527,7 +526,7 @@
         seededShuffle(pool, 'ca:fill:' + c + ':' + today).forEach(function (q) {
           if (out.length < 20 && !used[q.id]) { out.push(q); used[q.id] = 1; }
         });
-        ctx.launchDynamic('ca-' + c, 'CA Hub Drill — ' + CA_CATS[c], out.slice(0, 20), 20, ctx.negForTrack());
+        ctx.launchDynamic('ca-' + c, 'करंट अफेयर्स अभ्यास — ' + CA_CATS[c], out.slice(0, 20), 20, ctx.negForTrack());
       });
     });
   }

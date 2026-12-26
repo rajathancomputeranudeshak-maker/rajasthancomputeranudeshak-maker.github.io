@@ -32,7 +32,7 @@ nav.main a.active{background:#fff;color:var(--blue-dark)}
 .hstat b{font-size:24px;display:block;line-height:1.15}
 .hstat span{font-size:13px;opacity:.92}
 main{padding:26px 0 44px}
-h2.sec{font-size:22px;margin:28px 0 6px}
+h1.sec,h2.sec{font-size:22px;margin:28px 0 6px}
 p.sub{color:var(--muted);margin:0 0 16px}
 /* Exam cards */
 .exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:-8px}

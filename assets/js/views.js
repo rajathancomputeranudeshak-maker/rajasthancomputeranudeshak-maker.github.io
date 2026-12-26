@@ -1,8 +1,8 @@
-/* Views counter (Supabase Free) — sirf din + page + kul ginati.
-   Koi IP/personal data/tracking nahi. Ek browser session me ek page
-   ek hi baar gina jaata hai, refresh se ginati nahi phoolti.
-   Fail ho to chup-chaap ruk jaata hai, site kabhi nahi toot-ti,
-   page slow nahi hota (idle samay me halki si request). */
+/* Views counter + takneeki truti ginati (Supabase Free).
+   Views: sirf din + page + kul ginati. Ek session me ek page ek baar.
+   Truti: sirf page ka naam + chhota saaf vivaran (naam/email/mobile/
+   password/uttar kabhi nahi), ek session me zyada se zyada 3, dohraav nahi.
+   Dono fail ho to chup-chaap ruk jaate hain, site kabhi nahi toot-ti. */
 (function () {
   'use strict';
   try {
@@ -13,14 +13,10 @@
     var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     if (!page) page = 'index.html';
     if (!/^[a-z0-9-]+\.html$/.test(page)) return;
-    var seenKey = 'ssca_viewed_' + page;
-    try {
-      if (sessionStorage.getItem(seenKey)) return;
-      sessionStorage.setItem(seenKey, '1');
-    } catch (e) { /* storage band ho to bhi ek baar bhej do */ }
-    function send() {
+
+    function post(fn, body) {
       try {
-        fetch(url + '/rest/v1/rpc/increment_page_view', {
+        fetch(url + '/rest/v1/rpc/' + fn, {
           method: 'POST',
           keepalive: true,
           headers: {
@@ -28,10 +24,45 @@
             'Authorization': 'Bearer ' + key,
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify({ p_page: page })
+          body: JSON.stringify(body)
         }).catch(function () {});
       } catch (e) {}
     }
+
+    /* Takneeki truti: student ke phone par page toote to hamein pata chale.
+       Vivaran saaf karke bheja jaata hai — email, lambe ank aur pata hata kar. */
+    var sentErrors = {};
+    var errorCount = 0;
+    function reportError(raw) {
+      try {
+        if (errorCount >= 3) return;
+        var msg = String(raw || 'unknown')
+          .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]')
+          .replace(/\d{6,}/g, '[ank]')
+          .replace(/https?:\/\/\S+/g, '[link]')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 140);
+        if (!msg || sentErrors[msg]) return;
+        sentErrors[msg] = 1;
+        errorCount += 1;
+        post('log_client_error', { p_page: page, p_error: msg });
+      } catch (e) {}
+    }
+    window.addEventListener('error', function (ev) {
+      if (ev && ev.message) reportError(ev.message);
+    });
+    window.addEventListener('unhandledrejection', function (ev) {
+      var r = ev && ev.reason;
+      reportError(r && r.message ? r.message : r);
+    });
+
+    var seenKey = 'ssca_viewed_' + page;
+    try {
+      if (sessionStorage.getItem(seenKey)) return;
+      sessionStorage.setItem(seenKey, '1');
+    } catch (e) { /* storage band ho to bhi ek baar bhej do */ }
+    function send() { post('increment_page_view', { p_page: page }); }
     if ('requestIdleCallback' in window) requestIdleCallback(send, { timeout: 4000 });
     else setTimeout(send, 1500);
   } catch (e) {}

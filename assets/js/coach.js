@@ -91,7 +91,7 @@
   var day = profile ? Coach.planDay(profile, today) : 0;
   document.getElementById('coach-hero-stats').innerHTML =
     '<div class="hero-stats">' +
-    '<div class="hstat"><b>' + ready.total + '/100</b><span>Readiness Score</span></div>' +
+    '<div class="hstat"><b>' + ready.total + '/100</b><span>तैयारी का अंक</span></div>' +
     '<div class="hstat"><b>' + ready.level + '</b><span>वर्तमान स्तर</span></div>' +
     (profile ? '<div class="hstat"><b>दिन ' + day + '/180</b><span>' + Coach.phaseForDay(day).name + '</span></div>' : '') +
     '<div class="hstat"><b>' + due + '</b><span>रिवीजन due प्रश्न</span></div>' +
@@ -126,7 +126,7 @@
 
   /* Readiness */
   var ringPct = ready.total;
-  html += '<h2 class="sec">2. Exam Readiness Score</h2>' +
+  html += '<h2 class="sec">2. परीक्षा तैयारी का अंक</h2>' +
     '<p class="sub">यह स्कोर सिर्फ़ आपके असली डेटा से बनता है — कोई फेक रैंक या percentile नहीं। सूत्र नीचे खुला दिया है।</p>' +
     '<div class="panel coach-ready">' +
     '<div class="ring" style="--p:' + ringPct + '"><div class="ring-in"><b>' + ready.total + '</b><span>/ 100</span><small>' + ready.level + '</small></div></div>' +
@@ -212,7 +212,7 @@
   html += '<div id="hy-slot">' + hySectionHtml() + '</div>';
 
   /* Hard-mode Paper II drills (Anudeshak only; police track par hide) */
-  if (showDrills) html += '<h2 class="sec">4.5 Hard-Mode Drills — Paper II Special</h2>' +
+  if (showDrills) html += '<h2 class="sec">4.5 कठिन अभ्यास — पेपर II विशेष</h2>' +
     '<p class="sub">20 hard सवाल, 15 मिनट, −1/3 नेगेटिव। रोज़ नया सेट (date-seeded)।</p>' +
     '<div class="panel"><div class="drill-btns">' +
     Object.keys(Coach.DRILLS).map(function (k) {
@@ -555,11 +555,11 @@
           'दूसरी भर्ती की पुरानी प्रगति मिटी नहीं है, वह यहाँ नहीं गिनी जाती। कोई अंदाज़ा नहीं लगाया जाता।</p>';
         return;
       }
-      area.innerHTML = '<table class="analysis"><tr><th>कमज़ोर उपविषय</th><th>विषय</th><th>गलत / कतार / छोड़े</th><th>Drill</th></tr>' +
+      area.innerHTML = '<table class="analysis"><tr><th>कमज़ोर उपविषय</th><th>विषय</th><th>गलत / कतार / छोड़े</th><th>अभ्यास</th></tr>' +
         weak.map(function (w, i) {
           return '<tr><td><b>' + window.esc(w.subtopic) + '</b></td><td>' + window.esc(window.subjectLabel(w.subject)) +
             '</td><td>' + w.wrong + ' / ' + w.queued + ' / ' + w.skipped + '</td>' +
-            '<td><button class="btn small saffron" type="button" data-weak-drill="' + i + '">Drill शुरू करें</button></td></tr>';
+            '<td><button class="btn small saffron" type="button" data-weak-drill="' + i + '">अभ्यास शुरू करें</button></td></tr>';
         }).join('') + '</table>' +
         '<p class="sub" style="margin-top:8px">क्रम: गलत प्रश्न का वज़न सबसे ज़्यादा, फिर रिवीजन कतार/E, फिर छोड़े हुए। ' +
         'Drill सिर्फ़ ' + window.esc(TRACK_LABEL[track] || track) + ' के अपने असली PYQ से बनेगी — उसी उपविषय के नए प्रश्न पहले, ' +

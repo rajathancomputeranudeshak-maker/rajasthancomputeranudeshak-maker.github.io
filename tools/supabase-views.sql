@@ -35,7 +35,8 @@ begin
   if p_page not in (
     'index.html','vacancy.html','coach.html','tests.html','test.html',
     'pyq.html','analysis.html','syllabus.html','progress.html','gk-hub.html',
-    'notes.html','login.html','current-affairs.html','revision.html',
+    'notes.html','login.html','profile.html','privacy.html','legal.html',
+    'current-affairs.html','revision.html',
     'omr-checker.html','meri-padhai.html','404.html'
   ) then
     return;
