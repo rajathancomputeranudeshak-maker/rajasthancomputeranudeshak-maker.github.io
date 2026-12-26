@@ -210,7 +210,7 @@
       '.omr-row{display:flex;align-items:center;gap:7px;padding:3.2px 0;break-inside:avoid;font-size:12px}' +
       '.omr-n{width:30px;text-align:right;font-weight:700}.omr-b{display:inline-flex;align-items:center;gap:2px}' +
       '.omr-b i{display:inline-block;width:15px;height:15px;border:1.6px solid #111;border-radius:50%}' +
-      '.note{font-size:12.5px;color:#333;margin-top:12px}@media print{button{display:none}}</style></head><body>' +
+      '.note{font-size:12.5px;color:#333;margin-top:12px}@media print{button{display:none}}</style></head><body><img src="https://pyqghar.com/assets/logo-mark.svg" alt="" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);width:72%;opacity:.09;pointer-events:none;z-index:0;-webkit-print-color-adjust:exact;print-color-adjust:exact">' +
       '<p style="font-size:12px;font-weight:700;margin:0 0 6px">© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</p>' +
       '<h2>OMR अभ्यास शीट — ' + esc(title) + ' (' + count + ' प्रश्न)</h2>' +
       '<div class="meta"><span>नाम:</span><span>रोल नं:</span><span>तारीख़:</span><span>समय शुरू:</span><span>समय समाप्त:</span></div>' +

@@ -23,7 +23,7 @@
         '</ol><p><b>व्याख्या:</b> ' + window.esc(window.cleanExplanation ? window.cleanExplanation(q.explanation) : (q.explanation || '')) + '</p></section>';
     }).join('');
     var html = '<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>गलती रजिस्टर</title>' +
-      '<style>body{font-family:sans-serif;max-width:820px;margin:24px auto;padding:0 16px;line-height:1.55}section{border-bottom:1px solid #ccc;padding:14px 0}h3{margin:0 0 6px}</style></head><body>' +
+      '<style>body{font-family:sans-serif;max-width:820px;margin:24px auto;padding:0 16px;line-height:1.55}section{border-bottom:1px solid #ccc;padding:14px 0}h3{margin:0 0 6px}</style></head><body><img src="https://pyqghar.com/assets/logo-mark.svg" alt="" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);width:72%;opacity:.09;pointer-events:none;z-index:0;-webkit-print-color-adjust:exact;print-color-adjust:exact">' +
       '<p><b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b> — बिना अनुमति copy/बेचना मना है।</p>' +
       '<h1>गलती रजिस्टर — ' + notebook.openCount + ' खुली गलती, ' + notebook.dueCount + ' आज due</h1>' +
       '<p>Galti loop: कल (48 घंटे के अंदर), फिर गलती के 3रे और 7वें दिन। Download: ' + new Date().toLocaleString('hi-IN') + '</p>' +
