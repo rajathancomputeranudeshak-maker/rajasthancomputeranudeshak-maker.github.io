@@ -19,7 +19,7 @@
     'ssca_attempt_inprogress_v1', 'ssca_exam_date_v1', 'ssca_offline_packs_v1', 'ssca_typing_last_passage_v1',
     'ssca_done_qids_v1', 'ssca_answered_qids_v1', 'ssca_last_time_analysis_v1', 'ssca_my_exam_v1',
     'ssca_daily_mission_v1', 'ssca_hour_plan_v1', 'ssca_install_dismissed_v1', 'ssca_galti_v1',
-    'ssca_profile_v1', 'ssca_notes_bookmarks_v1', 'ssca_omr_answers_v1'];
+    'ssca_profile_v1', 'ssca_notes_bookmarks_v1', 'ssca_omr_answers_v1', 'ssca_saathi_v1'];
   var SESSION_KEY = 'ssca_auth_session_v1';
 
   function cfg() {
@@ -365,6 +365,18 @@
         return mergeValue(a, b);
       case 'ssca_my_exam_v1':
         return a || b;
+      case 'ssca_saathi_v1': {
+        /* Trial ek baar hi: sabse pehla trialStart jeete taaki dusre
+           device se dobara 7 din na milein. paidUntil sabse baad wala. */
+        if (!isPlainObject(a) || !isPlainObject(b)) return a;
+        var ts = [a.trialStart, b.trialStart].filter(Boolean);
+        var pu = [a.paidUntil, b.paidUntil].filter(Boolean);
+        var wl = [a.waitlistAt, b.waitlistAt].filter(Boolean);
+        return { trialStart: ts.length ? Math.min.apply(null, ts) : undefined,
+          paidUntil: pu.length ? Math.max.apply(null, pu) : undefined,
+          waitlistAt: wl.length ? Math.min.apply(null, wl) : undefined,
+          updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0) };
+      }
       default:
         if (Array.isArray(a) && Array.isArray(b)) return unionBy(a, b, stable);
         if (isPlainObject(a) && isPlainObject(b)) return mergeValue(a, b);

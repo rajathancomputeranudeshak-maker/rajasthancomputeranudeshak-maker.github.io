@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v208';
+  window.SITE_VER = 'v209';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -872,7 +872,7 @@
     footer.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
       '<div><h4>राजस्थान की 23 भर्तियों की टेस्ट सीरीज़</h4>' +
-      '<p>सिलेबस-आधारित टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर — हर भर्ती अलग, level mix नहीं। सब कुछ FREE — demo बिना login, पूरा content free login से।</p>' +
+      '<p>सिलेबस-आधारित टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर — हर भर्ती अलग, level mix नहीं। PYQ पढ़ाई FREE — demo बिना login, पूरा PYQ content free login से। Premium Saathi ₹99/6 महीने, 7-दिन FREE trial।</p>' +
       '<p><a href="syllabus.html">सभी 23 भर्तियों का सिलेबस →</a></p></div>' +
       '<div><h4>भर्तियाँ (23)</h4>' + bhartiHtml + '</div>' +
       '<div><h4>पढ़ाई</h4><ul>' +
@@ -887,7 +887,8 @@
       '<li><a href="meri-padhai.html#g8-hard">🔥 Hard Challenge</a></li>' +
       '<li><a href="analysis.html">PYQ Analysis</a></li>' +
       '<li><a href="progress.html">मेरी प्रगति</a></li>' +
-      '<li><a href="profile.html">मेरी प्रोफ़ाइल</a></li></ul></div>' +
+      '<li><a href="profile.html">मेरी प्रोफ़ाइल</a></li>' +
+      '<li><a href="saathi.html">⭐ Saathi Premium — ₹99/6 महीने</a></li></ul></div>' +
       '<div><h4>संपर्क व नियम</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
@@ -954,7 +955,7 @@
       '<h3>📲 PYQ Ghar App — बिल्कुल Free</h3>' +
       '<p>Play Store की ज़रूरत नहीं है। यही website phone में app बनकर install हो जाएगी — icon home screen पर, बिना browser के खुलेगी, और एक बार खुले test offline भी चलेंगे।</p>' +
       '<ol>' + steps + '</ol>' +
-      '<p class="install-note">Demo FREE है, पूरा content free login से, कोई payment नहीं, कोई extra जगह नहीं घेरता।</p></div>';
+      '<p class="install-note">Demo FREE है, PYQ पढ़ाई free login से, कोई extra जगह नहीं घेरता।</p></div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) { if (e.target === box || e.target.className === 'install-close') box.remove(); });
   }
