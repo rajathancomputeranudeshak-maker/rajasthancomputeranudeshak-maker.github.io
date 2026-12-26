@@ -27,7 +27,7 @@
     var d = read(KEY, {});
     return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
   }
-  /* sthiti: guest | trial-ready | trial | expired | paid */
+  /* sthiti: guest | trial-ready | trial | expired | paid | refunded */
   function state(now) {
     now = now || Date.now();
     var d = data();
@@ -36,8 +36,10 @@
     if (d.trialStart) {
       var end = d.trialStart + TRIAL_MS;
       if (now < end) return { kind: 'trial', until: end, daysLeft: Math.ceil((end - now) / 86400000), data: d };
+      if (d.refundedAt) return { kind: 'refunded', data: d };
       return { kind: 'expired', until: end, data: d };
     }
+    if (d.refundedAt) return { kind: 'refunded', data: d };
     return { kind: 'trial-ready', data: d };
   }
   function hasAccess(now) {
@@ -67,84 +69,89 @@
   }
 
   var FEATURES = [
-    ['🎯', 'Target Mock Series', 'Apni bharti ke asal pattern, weightage aur syllabus par 10 mock — topic-wise mock ke saath. Aane wala paper kaisa aayega, pehle se pata.'],
-    ['✈️', 'Telegram par roz personal report', 'Subah 10 baje mission, raat 11 baje poora hisaab — tumhare apne data se, automatic.'],
-    ['🔁', 'Galti Wapsi auto-ilaaj', 'Galat prashn 1-3-7 din ke schedule par khud saamne aayenge, jab tak pakke na ho jayein.'],
-    ['🩻', 'Kamzori X-Ray + Time Chor', 'Kaun sa topic ank kha raha hai, samay kahan ja raha hai — poori report.'],
-    ['🔥', 'Hard Challenge bina seema', 'Sirf hard asal PYQ, Pattern/Trap drill aur kamzor-topic drill roz bina seema.'],
-    ['📄', 'PDF print pack', 'Paper + kunji + galti register ek saath, halke logo watermark ke saath. Offline pack bhi.'],
-    ['🧭', 'Score Blueprint + 180-din plan', 'Kitne ank kahan se aayenge aur roz kya karna hai — tumhari bharti ke hisaab se.'],
-    ['💬', 'Priority doubt', 'Mahine me 10 sawal, jawab sabse pehle.']
+    ['Target Mock Series', 'अपनी भर्ती के असली पैटर्न, वेटेज और सिलेबस पर 10 मॉक — टॉपिक-वार मॉक के साथ। आने वाला पेपर कैसा होगा, पहले से पता रहेगा।'],
+    ['Telegram पर रोज़ की रिपोर्ट', 'सुबह 10 बजे मिशन, रात 11 बजे पूरा हिसाब — तुम्हारे अपने आँकड़ों से, अपने आप।'],
+    ['ग़लती वापसी', 'गलत हुए प्रश्न 1-3-7 दिन के क्रम से खुद सामने आएँगे, जब तक पक्के न हो जाएँ।'],
+    ['कमज़ोरी की जाँच', 'कौन-सा टॉपिक अंक खा रहा है और समय कहाँ जा रहा है — पूरी रिपोर्ट।'],
+    ['कठिन चुनौती, बिना सीमा', 'सिर्फ़ कठिन असली PYQ, पैटर्न/जाल का अभ्यास और कमज़ोर टॉपिक का अभ्यास रोज़, बिना सीमा।'],
+    ['PDF पैक', 'पेपर, कुंजी और गलती रजिस्टर एक साथ, हल्के लोगो वॉटरमार्क के साथ। ऑफ़लाइन पैक भी।'],
+    ['अंक-योजना और 180-दिन का प्लान', 'कितने अंक कहाँ से आएँगे और रोज़ क्या करना है — तुम्हारी भर्ती के हिसाब से।'],
+    ['प्राथमिकता से संदेह-समाधान', 'महीने में 10 सवाल, जवाब सबसे पहले।']
   ];
 
   function featureList() {
     return '<ul class="saathi-feats">' + FEATURES.map(function (f) {
-      return '<li><span class="saathi-ico" aria-hidden="true">' + f[0] + '</span><span><b>' + f[1] + '</b> — ' + f[2] + '</span></li>';
+      return '<li><span><b>' + f[0] + '</b> — ' + f[1] + '</span></li>';
     }).join('') + '</ul>';
   }
   function priceLine() {
-    return '<p class="saathi-price"><b>₹' + PRICE + ' / ' + MONTHS + ' mahine</b> ' +
-      '<span>= sirf ₹16.5/mahina — ek chai se bhi kam. Ek baar ka payment, auto-renew nahi, chhupa kharcha nahi.</span></p>';
+    return '<p class="saathi-price"><b>₹' + PRICE + ' / ' + MONTHS + ' महीने</b> ' +
+      '<span>= सिर्फ़ ₹16.5 महीना — एक चाय से भी कम। एक बार का भुगतान, अपने आप दोबारा नहीं कटेगा, छिपा खर्च नहीं।</span></p>';
   }
   function ctaHtml(s) {
     if (s.kind === 'paid') {
-      return '<p class="saathi-ok">✅ Saathi chalu hai — ' + fmtDate(s.until) + ' tak. Dhanyavaad!</p>';
+      return '<p class="saathi-ok">Saathi चालू है — ' + fmtDate(s.until) + ' तक। धन्यवाद!</p>';
+    }
+    if (s.kind === 'refunded') {
+      return '<p class="saathi-lock">धनवापसी हो गई है — Saathi योजना बंद है। ' +
+        '<b>PYQ पढ़ाई हमेशा मुफ़्त चलेगी, आपका डेटा सुरक्षित है।</b></p>' + priceLine() +
+        '<div class="btn-row"><button type="button" class="btn saffron" data-saathi-waitlist>₹' + PRICE + ' / ' + MONTHS + ' महीने — फिर से शुरू करो</button></div>';
     }
     if (s.kind === 'trial') {
-      return '<p class="saathi-ok">✅ 7-din trial chalu hai — <b>' + s.daysLeft + ' din</b> baaki (' + fmtDate(s.until) + ' tak). ' +
-        'Premium suvidha khuli hai, poora istemal karo.</p>' +
+      return '<p class="saathi-ok">7-दिन का मुफ़्त ट्रायल चालू है — <b>' + s.daysLeft + ' दिन</b> बाकी (' + fmtDate(s.until) + ' तक)। ' +
+        'प्रीमियम सुविधाएँ खुली हैं, पूरा उपयोग करो।</p>' +
         (s.data.waitlistAt
-          ? '<p class="saathi-note">Payment khulte hi tumhe sabse pehle khabar milegi — waitlist me naam jud gaya hai ✓</p>'
-          : '<div class="btn-row"><button type="button" class="btn saffron" data-saathi-waitlist>₹' + PRICE + ' me jaari rakho — pehle khabar pao</button></div>');
+          ? '<p class="saathi-note">भुगतान खुलते ही तुम्हें सबसे पहले ख़बर मिलेगी — प्रतीक्षा-सूची में नाम जुड़ गया है।</p>'
+          : '<div class="btn-row"><button type="button" class="btn saffron" data-saathi-waitlist>₹' + PRICE + ' में जारी रखो — पहले ख़बर पाओ</button></div>');
     }
     if (s.kind === 'expired') {
-      return '<p class="saathi-lock">🔒 Trial khatm ho gaya. Premium suvidha ruk gayi hai — ' +
-        '<b>PYQ padhai aur tumhara data bilkul free chalta rahega, kuch mitega nahi.</b></p>' +
+      return '<p class="saathi-lock">ट्रायल ख़त्म हो गया है। प्रीमियम सुविधाएँ रुक गई हैं — ' +
+        '<b>PYQ पढ़ाई और तुम्हारा डेटा बिल्कुल मुफ़्त चलता रहेगा, कुछ मिटेगा नहीं।</b></p>' +
         priceLine() +
         (s.data.waitlistAt
-          ? '<p class="saathi-ok">✓ Waitlist me naam hai — payment shuru hote hi sabse pehle khabar milegi.</p>'
-          : '<div class="btn-row"><button type="button" class="btn saffron" data-saathi-waitlist>₹' + PRICE + ' / ' + MONTHS + ' mahine — pehle khabar pao</button></div>' +
-            '<p class="saathi-note">Payment abhi shuru nahi hua hai, isliye abhi paisa nahi manga ja raha. Naam likha do, shuru hote hi khabar milegi.</p>');
+          ? '<p class="saathi-ok">प्रतीक्षा-सूची में नाम है — भुगतान शुरू होते ही सबसे पहले ख़बर मिलेगी।</p>'
+          : '<div class="btn-row"><button type="button" class="btn saffron" data-saathi-waitlist>₹' + PRICE + ' / ' + MONTHS + ' महीने — पहले ख़बर पाओ</button></div>' +
+            '<p class="saathi-note">भुगतान अभी शुरू नहीं हुआ है, इसलिए अभी पैसा नहीं माँगा जा रहा। नाम लिख दो, शुरू होते ही ख़बर मिलेगी।</p>');
     }
     if (s.kind === 'trial-ready') {
       return priceLine() +
-        '<div class="btn-row"><button type="button" class="btn saffron" data-saathi-trial>▶ 7 din FREE trial shuru karo</button></div>' +
-        '<p class="saathi-note">Card nahi manga jayega. Trial khatm par paisa apne aap nahi katega — ' +
-        'aage jaari rakhna hai ya nahi, faisla tumhara.</p>';
+        '<div class="btn-row"><button type="button" class="btn saffron" data-saathi-trial>7 दिन का मुफ़्त ट्रायल शुरू करो</button></div>' +
+        '<p class="saathi-note">कार्ड नहीं माँगा जाएगा। ट्रायल ख़त्म होने पर पैसा अपने आप नहीं कटेगा — ' +
+        'आगे जारी रखना है या नहीं, फ़ैसला तुम्हारा।</p>';
     }
     return priceLine() +
-      '<div class="btn-row"><a class="btn saffron" href="login.html?next=saathi.html">Free login karke 7-din trial shuru karo</a></div>' +
-      '<p class="saathi-note">Trial ke liye free login chahiye taaki tumhari report aur galti-ilaaj tumhare khate se juda rahe. Card nahi manga jayega.</p>';
+      '<div class="btn-row"><a class="btn saffron" href="login.html?next=saathi.html">मुफ़्त लॉगिन करके 7-दिन का ट्रायल शुरू करो</a></div>' +
+      '<p class="saathi-note">ट्रायल के लिए मुफ़्त लॉगिन चाहिए, ताकि तुम्हारी रिपोर्ट और ग़लती वापसी तुम्हारे खाते से जुड़ी रहे। कार्ड नहीं माँगा जाएगा।</p>';
   }
   function cardHtml(full) {
     var s = state();
-    var head = '<div class="saathi-head"><h2>⭐ PYQ Ghar Saathi <span class="saathi-badge">Premium</span></h2>' +
-      '<p><b>PYQ test sabke liye hamesha FREE hai.</b> Saathi me wo hai jo banane me sabse zyada mehnat lagti hai — ' +
-      'aane wale exam ke pattern wala Target Mock, roz ki personal report aur tumhari galtiyon ka auto-ilaaj.</p></div>';
-    var body = full ? featureList() : '<p class="saathi-note">🎯 Target Mock Series • ✈️ Telegram roz report • 🔁 Galti Wapsi • 🩻 Kamzori X-Ray • 📄 PDF pack</p>';
-    var more = full ? '' : '<p class="saathi-note"><a href="saathi.html"><b>Saathi me kya-kya milega, poora dekho →</b></a></p>';
+    var head = '<div class="saathi-head"><h2>PYQ Ghar Saathi <span class="saathi-badge">प्रीमियम</span></h2>' +
+      '<p><b>PYQ टेस्ट सबके लिए हमेशा मुफ़्त है।</b> Saathi में वह है जिसे बनाने में सबसे ज़्यादा मेहनत लगती है — ' +
+      'आने वाली परीक्षा के पैटर्न वाला Target Mock, रोज़ की रिपोर्ट और तुम्हारी ग़लतियों की वापसी।</p></div>';
+    var body = full ? featureList() : '<p class="saathi-note">Target Mock Series • Telegram पर रोज़ की रिपोर्ट • ग़लती वापसी • कमज़ोरी की जाँच • PDF पैक</p>';
+    var more = full ? '' : '<p class="saathi-note"><a href="saathi.html"><b>Saathi में क्या-क्या मिलेगा, पूरा देखो →</b></a></p>';
     return '<section class="panel saathi-card">' + head + body + ctaHtml(s) + more + '</section>';
   }
   /* Premium hub: trial/paid par khula, warna band sandesh — padhai kabhi band nahi */
   function hubHtml() {
     var s = state();
     if (!hasAccess()) {
-      return '<section class="panel saathi-card"><h2>🔒 Premium suvidha</h2>' +
+      return '<section class="panel saathi-card"><h2>प्रीमियम सुविधाएँ</h2>' +
         '<p>' + (s.kind === 'expired'
-          ? 'Trial khatm hai, isliye premium suvidha band hai. ₹' + PRICE + ' / ' + MONTHS + ' mahine me jaari rahegi — payment shuru hote hi khabar milegi.'
-          : 'Ye suvidha Saathi premium me hai. 7 din bilkul FREE trial karke dekho, phir faisla karo.') + '</p>' +
-        '<p class="saathi-note">Tab tak saare PYQ test, topic test, mock aur notes free chalte rahenge.</p></section>';
+          ? 'ट्रायल ख़त्म है, इसलिए प्रीमियम सुविधाएँ बंद हैं। ₹' + PRICE + ' / ' + MONTHS + ' महीने में जारी रहेंगी — भुगतान शुरू होते ही ख़बर मिलेगी।'
+          : 'ये सुविधाएँ Saathi प्रीमियम में हैं। 7 दिन बिल्कुल मुफ़्त ट्रायल करके देखो, फिर फ़ैसला करो।') + '</p>' +
+        '<p class="saathi-note">तब तक सारे PYQ टेस्ट, टॉपिक टेस्ट, मॉक और नोट्स मुफ़्त चलते रहेंगे।</p></section>';
     }
-    return '<section class="panel saathi-card"><h2>⭐ Tumhari premium suvidha ' +
-      (s.kind === 'trial' ? '<span class="saathi-badge">Trial — ' + s.daysLeft + ' din baaki</span>' : '<span class="saathi-badge">Saathi</span>') + '</h2>' +
+    return '<section class="panel saathi-card"><h2>तुम्हारी प्रीमियम सुविधाएँ ' +
+      (s.kind === 'trial' ? '<span class="saathi-badge">ट्रायल — ' + s.daysLeft + ' दिन बाकी</span>' : '<span class="saathi-badge">Saathi</span>') + '</h2>' +
       '<div class="btn-row">' +
-      '<a class="btn" href="index.html#personal-report">✈️ Roz ki personal report</a>' +
-      '<a class="btn ghost" href="revision.html">🔁 Galti Wapsi</a>' +
-      '<a class="btn ghost" href="meri-padhai.html#g8-hard">🔥 Hard Challenge</a>' +
-      '<a class="btn ghost" href="analysis.html">🩻 Kamzori X-Ray</a>' +
-      '<a class="btn ghost" href="progress.html">🧭 Score Blueprint</a>' +
-      '</div><p class="saathi-note">🎯 Target Mock Series taiyaari me hai — pehle wahi bharti aayegi jiski pariksha sabse paas hai. ' +
-      'Series taiyaar hote hi yahin khulegi; jhootha vaada nahi.</p></section>';
+      '<a class="btn" href="index.html#personal-report">रोज़ की रिपोर्ट</a>' +
+      '<a class="btn ghost" href="revision.html">ग़लती वापसी</a>' +
+      '<a class="btn ghost" href="meri-padhai.html#g8-hard">कठिन चुनौती</a>' +
+      '<a class="btn ghost" href="analysis.html">कमज़ोरी की जाँच</a>' +
+      '<a class="btn ghost" href="progress.html">अंक-योजना</a>' +
+      '</div><p class="saathi-note">Target Mock Series तैयार हो रही है — पहले वही भर्ती आएगी जिसकी परीक्षा सबसे पास है। ' +
+      'तैयार होते ही यहीं खुलेगी; झूठा वादा नहीं।</p></section>';
   }
   function renderAll() {
     document.querySelectorAll('[data-saathi-card]').forEach(function (el) {
@@ -165,21 +172,34 @@
     var u = user(), c = window.AUTH_CONFIG || {};
     if (!u || !c.url) return Promise.resolve(false);
     var sess = read('ssca_auth_session_v1', null);
-    return fetch(String(c.url).replace(/\/$/, '') + '/rest/v1/saathi_subscriptions?select=paid_until,plan&limit=1', {
-      headers: { 'apikey': c.anonKey || '', 'Authorization': 'Bearer ' + ((sess && sess.access_token) || c.anonKey || '') }
-    }).then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (rows) {
-        if (Array.isArray(rows) && rows[0] && rows[0].paid_until) {
-          var until = new Date(rows[0].paid_until).getTime();
-          var d = data();
-          if (until > (d.paidUntil || 0)) { d.paidUntil = until; d.updatedAt = Date.now(); write(KEY, d); }
-          renderAll();
-          return true;
-        }
-        return false;
-      }).catch(function () { return false; });
+    var base = String(c.url).replace(/\/$/, '') + '/rest/v1/';
+    var hdrs = { 'apikey': c.anonKey || '', 'Authorization': 'Bearer ' + ((sess && sess.access_token) || c.anonKey || '') };
+    var subQ = fetch(base + 'saathi_subscriptions?select=paid_until,plan&user_id=eq.' + encodeURIComponent(u.id) + '&limit=1', { headers: hdrs })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    var ordQ = fetch(base + 'payment_orders?select=status,refunded_at&user_id=eq.' + encodeURIComponent(u.id) + '&order=created_at.desc&limit=1', { headers: hdrs })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return Promise.all([subQ, ordQ]).then(function (res) {
+      var rows = res[0], orders = res[1];
+      if (!Array.isArray(rows)) return false; /* server jawab nahi — purani sthiti chhedo mat */
+      var d = data(), now = Date.now();
+      /* Server hi sach hai: paid_until ghata ho (refund) to wahi likho,
+         row na ho to purani tareekh hatao. Sirf badhana purani galti thi. */
+      if (rows[0] && rows[0].paid_until) d.paidUntil = new Date(rows[0].paid_until).getTime();
+      else delete d.paidUntil;
+      var last = Array.isArray(orders) ? orders[0] : null;
+      if (last && last.status === 'refunded' && !(d.paidUntil > now)) {
+        d.refundedAt = last.refunded_at ? new Date(last.refunded_at).getTime() : now;
+      } else if (d.paidUntil > now) {
+        delete d.refundedAt;
+      }
+      d.updatedAt = now;
+      write(KEY, d);
+      renderAll();
+      return true;
+    }).catch(function () { return false; });
   }
   window.Saathi = { state: state, hasAccess: hasAccess, startTrial: startTrial, joinWaitlist: joinWaitlist, renderAll: renderAll, refreshFromServer: refreshFromServer };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderAll);
-  else renderAll();
+  function boot() { renderAll(); refreshFromServer(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

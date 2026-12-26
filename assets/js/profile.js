@@ -35,7 +35,7 @@
     return '<option value="' + esc(k) + '"' + (k === myExam ? ' selected' : '') + '>' + esc(vac[k].label || k) + '</option>';
   }).join('');
   function row(href, icon, label, note) {
-    return '<a class="prof-row" href="' + href + '"><span>' + icon + ' ' + label +
+    return '<a class="prof-row" href="' + href + '"><span>' + (icon ? icon + ' ' : '') + label +
       (note ? ' <small>' + note + '</small>' : '') + '</span><span aria-hidden="true">›</span></a>';
   }
   app.innerHTML =
@@ -46,20 +46,20 @@
       '<p class="sub" style="margin:2px 0" id="prof-login-state">डेमो मुफ़्त • पूरा अध्ययन मुफ़्त लॉगिन से</p></div>' +
     '</section>' +
 
-    '<section class="panel"><h2 class="sec" style="margin-top:0">📊 मेरी प्रगति</h2>' +
+    '<section class="panel"><h2 class="sec" style="margin-top:0">मेरी प्रगति</h2>' +
       '<div class="prof-stats">' +
         '<div class="stat"><b>' + attempts.length + '</b><span>कुल प्रयास</span></div>' +
         '<div class="stat"><b>' + (attempts.length ? avg + '%' : '—') + '</b><span>औसत स्कोर</span></div>' +
         '<div class="stat"><b>' + (attempts.length ? best + '%' : '—') + '</b><span>सबसे अच्छा</span></div>' +
-        '<div class="stat"><b>' + streak + ' दिन</b><span>लगातार दिन 🔥</span></div>' +
+        '<div class="stat"><b>' + streak + ' दिन</b><span>लगातार दिन</span></div>' +
       '</div>' +
-      row('progress.html', '📈', 'पूरी प्रगति', 'सिलेबस %, कमज़ोर विषय') +
-      row('progress.html#notebook', '❌', 'मेरी गलती', wrongCount + ' प्रश्न खाते में') +
-      row('revision.html', '🔁', 'दोहराव', 'एक पृष्ठ + आज के प्रश्न') +
-      row('notes.html', '🔖', 'सहेजे नोट्स', bmCount + ' सहेजे हुए') +
+      row('progress.html', '', 'पूरी प्रगति', 'सिलेबस %, कमज़ोर विषय') +
+      row('progress.html#notebook', '', 'मेरी गलती', wrongCount + ' प्रश्न खाते में') +
+      row('revision.html', '', 'दोहराव', 'एक पृष्ठ + आज के प्रश्न') +
+      row('notes.html', '', 'सहेजे नोट्स', bmCount + ' सहेजे हुए') +
     '</section>' +
 
-    '<section class="panel"><h2 class="sec" style="margin-top:0">🎯 मेरा बायोडाटा</h2>' +
+    '<section class="panel"><h2 class="sec" style="margin-top:0">मेरा बायोडाटा</h2>' +
       '<p class="sub" id="prof-biodata-state"></p>' +
       '<label for="prof-name">आपका नाम</label>' +
       '<input id="prof-name" type="text" autocomplete="name" maxlength="60" value="' + esc(name) + '" placeholder="जैसे: राहुल शर्मा" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' +
@@ -79,27 +79,27 @@
       '<input id="prof-birthyear" type="number" inputmode="numeric" value="' + esc(prof.birthYear || '') + '" placeholder="जैसे: 2005" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' +
       '<p class="sub">बायोडाटा आपके लॉगिन खाते से जुड़ा है। आधार नंबर हम कभी नहीं माँगेंगे।</p>' +
       '<button class="btn" id="prof-save" type="button">बायोडाटा सहेजो</button> <span id="prof-saved" class="sub"></span>' +
-      row('vacancy.html' + (myExam ? '?exam=' + encodeURIComponent(myExam) : ''), '📝', 'मेरी भर्ती का पेज', 'सिलेबस • टेस्ट • PYQ') +
-      row('syllabus.html', '📋', 'सभी 23 भर्तियों का सिलेबस', '') +
+      row('vacancy.html' + (myExam ? '?exam=' + encodeURIComponent(myExam) : ''), '', 'मेरी भर्ती का पेज', 'सिलेबस • टेस्ट • PYQ') +
+      row('syllabus.html', '', 'सभी 23 भर्तियों का सिलेबस', '') +
     '</section>' +
 
-    '<section class="panel"><h2 class="sec" style="margin-top:0">🧪 टेस्ट इतिहास</h2>' +
+    '<section class="panel"><h2 class="sec" style="margin-top:0">टेस्ट इतिहास</h2>' +
       (history ? '<ul class="prof-history">' + history + '</ul>' : '<p class="sub">अभी कोई टेस्ट नहीं दिया। पहला टेस्ट दो — इतिहास यहीं दिखेगा।</p>') +
-      row('tests.html', '📝', 'सभी टेस्ट', '') +
-      row('pyq.html', '📚', 'PYQ बैंक', 'असली पेपर') +
-      row('coach.html', '🧭', 'चयन कोच', 'रोज़ का मिशन') +
-      row('meri-padhai.html', '🎒', 'मेरी पढ़ाई', 'कठिन चुनौती समेत') +
-      row('analysis.html', '🔍', 'PYQ विश्लेषण', 'कौन-सा विषय बार-बार') +
+      row('tests.html', '', 'सभी टेस्ट', '') +
+      row('pyq.html', '', 'PYQ बैंक', 'असली पेपर') +
+      row('coach.html', '', 'चयन कोच', 'रोज़ का मिशन') +
+      row('meri-padhai.html', '', 'मेरी पढ़ाई', 'कठिन चुनौती समेत') +
+      row('analysis.html', '', 'PYQ विश्लेषण', 'कौन-सा विषय बार-बार') +
     '</section>' +
 
-    '<section class="panel"><h2 class="sec" style="margin-top:0">✈️ रोज़ की रिपोर्ट</h2>' +
+    '<section class="panel"><h2 class="sec" style="margin-top:0">रोज़ की रिपोर्ट</h2>' +
       '<p class="sub">सुबह 10 बजे मिशन, रात 11 बजे पूरा हिसाब — Telegram पर, बिल्कुल मुफ़्त। STOP लिखते ही बंद।</p>' +
-      '<p><a class="btn telegram" href="https://t.me/RAJASTHANPYQREPORTBOT" target="_blank" rel="noopener noreferrer">Telegram पर रोज़ रिपोर्ट पाओ</a></p>' +
-      row('index.html#personal-report', '🏠', 'वेबसाइट पर आज की रिपोर्ट', '') +
-      row('https://t.me/Pyqghar', '📢', 'Telegram चैनल से जुड़ो', 'रोज़ की जानकारी') +
+      '<p><a class="btn telegram" href="https://t.me/RAJASTHANPYQREPORTBOT" target="_blank" rel="noopener noreferrer">Telegram पर रोज़ की रिपोर्ट पाओ</a></p>' +
+      row('index.html#personal-report', '', 'वेबसाइट पर आज की रिपोर्ट', '') +
+      row('https://t.me/Pyqghar', '', 'Telegram चैनल से जुड़ो', 'रोज़ की जानकारी') +
     '</section>' +
 
-    '<section class="panel"><h2 class="sec" style="margin-top:0">⚙️ सेटिंग</h2>' +
+    '<section class="panel"><h2 class="sec" style="margin-top:0">सेटिंग</h2>' +
       '<p class="sub">जो चुना है वह नीला दिखेगा। बदलाव इसी फ़ोन में सहेजा जाता है।</p>' +
       '<div class="prof-settings">' +
         '<div class="set-row"><span class="set-label">अक्षर का आकार</span>' +
@@ -110,9 +110,9 @@
           '</span></div>' +
         '<div class="set-row"><span class="set-label">थीम</span>' +
           '<span class="set-ctrl" role="group" aria-label="थीम चुनो">' +
-            '<button type="button" class="set-btn" data-prof-theme="light">☀ हल्की</button>' +
-            '<button type="button" class="set-btn" data-prof-theme="dark">🌙 गहरी</button>' +
-            '<button type="button" class="set-btn" data-prof-theme="sepia">📖 पढ़ने वाली</button>' +
+            '<button type="button" class="set-btn" data-prof-theme="light">हल्की</button>' +
+            '<button type="button" class="set-btn" data-prof-theme="dark">गहरी</button>' +
+            '<button type="button" class="set-btn" data-prof-theme="sepia">पढ़ने वाली</button>' +
           '</span></div>' +
         '<div class="set-row"><span class="set-label">स्क्रीन की भाषा</span>' +
           '<span class="set-ctrl" role="group" aria-label="स्क्रीन की भाषा चुनो">' +
@@ -127,11 +127,11 @@
       '</div>' +
     '</section>' +
 
-    '<section class="panel"><h2 class="sec" style="margin-top:0">🆘 मदद व नियम</h2>' +
-      row('login.html', '🔐', 'लॉगिन / मेरा खाता', 'पासवर्ड, सुरक्षा') +
-      row('privacy.html', '🔒', 'गोपनीयता', '') +
-      row('legal.html#disclaimer', '📄', 'अस्वीकरण', '') +
-      row('legal.html#terms', '📄', 'शर्तें', '') +
+    '<section class="panel"><h2 class="sec" style="margin-top:0">मदद व नियम</h2>' +
+      row('login.html', '', 'लॉगिन / मेरा खाता', 'पासवर्ड, सुरक्षा') +
+      row('privacy.html', '', 'गोपनीयता', '') +
+      row('legal.html#disclaimer', '', 'अस्वीकरण', '') +
+      row('legal.html#terms', '', 'शर्तें', '') +
       row('legal.html#copyright', '©', 'कॉपीराइट', '') +
       '<p style="margin-top:14px"><button type="button" class="btn ghost" id="prof-logout">लॉगआउट करो</button></p>' +
       '<p class="sub">लॉगआउट से आपकी प्रगति नहीं मिटेगी — वह इस फ़ोन में सुरक्षित रहती है।</p>' +

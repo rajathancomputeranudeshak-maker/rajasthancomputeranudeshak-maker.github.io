@@ -130,11 +130,11 @@
 
   function statusHindi(st) {
     return {
-      created: '⏳ भुगतान शुरू हुआ, पूरा नहीं हुआ',
-      paid: '✅ भुगतान सफल — योजना चालू है',
-      failed: '❌ भुगतान असफल (पैसा कटा हो तो बैंक से अपने आप वापस आता है)',
-      refunded: '↩️ पैसा वापस (refund) हो गया है',
-      partially_refunded: '↩️ आधा पैसा वापस (refund) हो गया है'
+      created: 'भुगतान शुरू हुआ, पूरा नहीं हुआ',
+      paid: 'भुगतान सफल — योजना चालू है',
+      failed: 'भुगतान असफल (पैसा कटा हो तो बैंक से अपने आप वापस आता है)',
+      refunded: 'पैसा वापस हो गया है',
+      partially_refunded: 'आधा पैसा वापस हो गया है'
     }[st] || esc(st);
   }
 
@@ -144,11 +144,11 @@
       '\n(स्क्रीनशॉट साथ में भेज रहा/रही हूँ)';
     return '<div class="btn-row">' +
       '<a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + esc(c.helplineWhatsApp || '') +
-        '?text=' + encodeURIComponent(msg) + '">💬 WhatsApp सहायता</a>' +
+        '?text=' + encodeURIComponent(msg) + '">WhatsApp सहायता</a>' +
       '<a class="btn ghost" href="mailto:' + esc(c.helplineEmail || '') +
         '?subject=' + encodeURIComponent('PYQ Ghar भुगतान दिक्कत') +
-        '&body=' + encodeURIComponent(msg) + '">✉️ ' + esc(c.helplineEmail || '') + '</a>' +
-      '<a class="btn ghost" target="_blank" rel="noopener noreferrer" href="' + esc(c.telegram || 'https://t.me/Pyqghar') + '">✈️ Telegram</a></div>';
+        '&body=' + encodeURIComponent(msg) + '">' + esc(c.helplineEmail || '') + '</a>' +
+      '<a class="btn ghost" target="_blank" rel="noopener noreferrer" href="' + esc(c.telegram || 'https://t.me/Pyqghar') + '">Telegram</a></div>';
   }
 
   function historyHtml(mine) {
@@ -159,7 +159,7 @@
         '<br><span class="saathi-note">' + fmtDate(o.paid_at || o.created_at) +
         (o.razorpay_payment_id ? ' • Payment ID: ' + esc(o.razorpay_payment_id) : '') + '</span></li>';
     }).join('');
-    return '<p>🪪 तुम्हारी पक्की <b>Student ID: ' + esc(mine.code) + '</b> ' +
+    return '<p>तुम्हारी पक्की <b>Student ID: ' + esc(mine.code) + '</b> ' +
       '<span class="saathi-note">(यह कभी नहीं बदलेगी — भुगतान की हर दिक्कत में यही नंबर बताना)</span></p>' +
       (rows ? '<h3>मेरे भुगतान</h3><ul class="pay-history">' + rows + '</ul>'
             : '<p class="saathi-note">अभी कोई भुगतान नहीं हुआ है।</p>');
@@ -302,8 +302,8 @@
   function paySectionHtml() {
     var c = cfg();
     if (!c.enabled || !c.razorpayKeyId) {
-      return '<p class="saathi-note">💳 भुगतान अभी चालू नहीं हुआ है, इसलिए अभी पैसा नहीं माँगा जा रहा है। ' +
-        '7-दिन का मुफ़्त परीक्षण (FREE trial) और प्रतीक्षा-सूची (waitlist) चल रही है — भुगतान खुलते ही सबसे पहले ख़बर मिलेगी।</p>';
+      return '<p class="saathi-note">भुगतान अभी चालू नहीं हुआ है, इसलिए अभी पैसा नहीं माँगा जा रहा है। ' +
+        '7-दिन का मुफ़्त ट्रायल और प्रतीक्षा-सूची चल रही है — भुगतान खुलते ही सबसे पहले ख़बर मिलेगी।</p>';
     }
     var plan = (c.plans || {})[c.mode] || {};
     if (!user()) {
@@ -313,10 +313,10 @@
     /* Sthiti-sandesh button ke UPAR, bada, role=alert — tap karte hi
        dikhe, neeche chhota text bankar gum na ho. */
     return '<label class="pay-terms" data-pay-terms-wrap><input type="checkbox" data-pay-terms> मैंने नीचे दी गई ' +
-      '<b>भुगतान और पैसा-वापसी (refund) की शर्तें</b> पढ़ ली हैं और मुझे मंज़ूर हैं।</label>' +
+      '<b>भुगतान और पैसा-वापसी की शर्तें</b> पढ़ ली हैं और मुझे मंज़ूर हैं।</label>' +
       '<p data-pay-status role="alert" aria-live="assertive" hidden></p>' +
       '<div class="btn-row"><button type="button" class="btn saffron" data-pay-now>' +
-      '💳 ' + esc(plan.label || 'भुगतान करो') + '</button></div>' +
+      '' + esc(plan.label || 'भुगतान करो') + '</button></div>' +
       '<p class="saathi-note">UPI / card / netbanking — भुगतान Razorpay की सुरक्षित स्क्रीन पर होगा, ' +
       'card की जानकारी इस वेबसाइट पर कभी नहीं आती। अपने आप दोबारा पैसा नहीं कटेगा (auto-renew नहीं है)।</p>';
   }
@@ -383,11 +383,11 @@
     var boxes = document.querySelectorAll('[data-payment-box]');
     if (!boxes.length) return;
     boxes.forEach(function (el) {
-      el.innerHTML = '<section class="panel saathi-card"><h2>💳 भुगतान और मेरी Student ID</h2>' +
+      el.innerHTML = '<section class="panel saathi-card"><h2>भुगतान और मेरी Student ID</h2>' +
         '<div data-pay-history><p class="loading-note">लोड हो रहा है…</p></div>' + paySectionHtml() +
         '<h3>भुगतान में दिक्कत हो तो?</h3>' +
         '<p>पैसा कट गया और योजना चालू नहीं हुई? घबराओ मत — <b>₹1 भी फँसना नहीं चाहिए</b>, यही नियम है। ' +
-        'Student ID + रसीद (receipt) नंबर + स्क्रीनशॉट भेज दो, जाँच करके योजना चालू होगी या पैसा वापस मिलेगा।</p>' +
+        'Student ID, रसीद नंबर और स्क्रीनशॉट भेज दो, जाँच करके योजना चालू होगी या पैसा वापस मिलेगा।</p>' +
         helpLinks('') + '</section>';
       /* Dobara bane box me bhi purana sandesh wapas lagao */
       paintStatus(el, false);
@@ -448,24 +448,24 @@
     var paidMaybe = (stage === 'checkout' || stage === 'verify');
     if (err && (err.status === 401 || err.status === 403)) {
       if (paidMaybe) {
-        return { msg: '⚠️ लॉगिन की अवधि समाप्त हो गई है। यदि पैसा कट गया है तो घबराओ मत — ' +
+        return { msg: 'लॉगिन की अवधि समाप्त हो गई है। यदि पैसा कट गया है तो घबराओ मत — ' +
           'सर्वर पर जाँच चल रही है और योजना अपने आप चालू हो जाएगी। थोड़ी देर में पेज दोबारा खोलकर देखो; ' +
-          'फिर भी चालू न हो तो Student ID + स्क्रीनशॉट सहायता (helpline) पर भेजो, पैसा वापस या योजना — एक ज़रूर मिलेगा।' };
+          'फिर भी चालू न हो तो Student ID + स्क्रीनशॉट सहायता पर भेजो, पैसा वापस या योजना — एक ज़रूर मिलेगा।' };
       }
       return {
-        msg: '⚠️ लॉगिन की अवधि समाप्त हो गई है, इसलिए भुगतान शुरू नहीं हुआ। पैसा नहीं कटा है। दोबारा लॉगिन करके फिर कोशिश करो।',
-        html: '⚠️ लॉगिन की अवधि समाप्त हो गई है, इसलिए भुगतान शुरू नहीं हुआ। पैसा नहीं कटा है।' + LOGIN_LINK
+        msg: 'लॉगिन की अवधि समाप्त हो गई है, इसलिए भुगतान शुरू नहीं हुआ। पैसा नहीं कटा है। दोबारा लॉगिन करके फिर कोशिश करो।',
+        html: 'लॉगिन की अवधि समाप्त हो गई है, इसलिए भुगतान शुरू नहीं हुआ। पैसा नहीं कटा है।' + LOGIN_LINK
       };
     }
     /* Server ka apna Devanagari sandesh ho to wahi dikhao;
        kaccha angrezi server sandesh student ko kabhi nahi. */
     var m = err && err.message ? String(err.message) : '';
-    if (m && /[\u0900-\u097F]/.test(m)) return { msg: '⚠️ ' + m };
+    if (m && /[\u0900-\u097F]/.test(m)) return { msg: '' + m };
     if (paidMaybe) {
-      return { msg: '⚠️ भुगतान पूरा नहीं हो पाया। यदि पैसा कट गया है तो बैंक/Razorpay से अपने आप वापस आता है, ' +
-        'या सर्वर-जाँच से योजना चालू हो जाएगी। Student ID + स्क्रीनशॉट सहायता (helpline) पर भेज दो, हम जाँच करके बता देंगे।' };
+      return { msg: 'भुगतान पूरा नहीं हो पाया। यदि पैसा कट गया है तो बैंक/Razorpay से अपने आप वापस आता है, ' +
+        'या सर्वर-जाँच से योजना चालू हो जाएगी। Student ID + स्क्रीनशॉट सहायता पर भेज दो, हम जाँच करके बता देंगे।' };
     }
-    return { msg: '⚠️ भुगतान शुरू नहीं हो पाया — सर्वर से जवाब नहीं मिला। इंटरनेट जाँचकर दोबारा कोशिश करो। पैसा नहीं कटा है।' };
+    return { msg: 'भुगतान शुरू नहीं हो पाया — सर्वर से जवाब नहीं मिला। इंटरनेट जाँचकर दोबारा कोशिश करो। पैसा नहीं कटा है।' };
   }
 
   function startPayment(el) {
@@ -475,22 +475,22 @@
     var terms = el.querySelector('[data-pay-terms]');
 
     if (!c.enabled || !c.razorpayKeyId) {
-      setStatus(el, '⚠️ भुगतान अभी चालू नहीं हुआ है, इसलिए अभी पैसा नहीं माँगा जा रहा है। पैसा नहीं कटा है।', 'error');
+      setStatus(el, 'भुगतान अभी चालू नहीं हुआ है, इसलिए अभी पैसा नहीं माँगा जा रहा है। पैसा नहीं कटा है।', 'error');
       return;
     }
     var s = session();
     var expired = !!(s && s.expires_at && (Number(s.expires_at) * 1000) < Date.now());
     if (!user() || !s || !s.access_token || expired) {
       setStatus(el,
-        '⚠️ भुगतान के लिए लॉगिन ज़रूरी है' + (expired ? ' — तुम्हारे लॉगिन की अवधि समाप्त हो गई है' : '') +
+        'भुगतान के लिए लॉगिन ज़रूरी है' + (expired ? ' — तुम्हारे लॉगिन की अवधि समाप्त हो गई है' : '') +
         '। पैसा नहीं कटा है। दोबारा लॉगिन करके फिर कोशिश करो।', 'error',
-        '⚠️ भुगतान के लिए लॉगिन ज़रूरी है' + (expired ? ' — तुम्हारे लॉगिन की अवधि समाप्त हो गई है' : '') +
+        'भुगतान के लिए लॉगिन ज़रूरी है' + (expired ? ' — तुम्हारे लॉगिन की अवधि समाप्त हो गई है' : '') +
         '। पैसा नहीं कटा है।' + LOGIN_LINK);
       return;
     }
     if (terms && !terms.checked) {
       highlightTerms(el, true);
-      setStatus(el, '⚠️ पहले नीचे दी गई भुगतान और पैसा-वापसी (refund) की शर्तें पढ़कर ऊपर लाल घेरे वाले खाने में टिक (✓) करो, उसके बाद ही भुगतान होगा। पैसा नहीं कटा है।', 'error');
+      setStatus(el, 'पहले नीचे दी गई भुगतान और पैसा-वापसी की शर्तें पढ़कर ऊपर लाल घेरे वाले खाने में टिक (✓) करो, उसके बाद ही भुगतान होगा। पैसा नहीं कटा है।', 'error');
       if (terms.scrollIntoView) { try { terms.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
       if (terms.focus) { try { terms.focus(); } catch (e) {} }
       return;
@@ -498,7 +498,7 @@
     highlightTerms(el, false);
     var plan = (c.plans || {})[c.mode] || {};
     if (!plan.id) {
-      setStatus(el, '⚠️ भुगतान योजना अभी तैयार नहीं है। थोड़ी देर बाद दोबारा कोशिश करो। पैसा नहीं कटा है।', 'error');
+      setStatus(el, 'भुगतान योजना अभी तैयार नहीं है। थोड़ी देर बाद दोबारा कोशिश करो। पैसा नहीं कटा है।', 'error');
       return;
     }
 
@@ -507,7 +507,7 @@
     if (btn) {
       btn.disabled = true;
       btn.setAttribute('aria-disabled', 'true');
-      btn.textContent = '⏳ जाँच हो रही है…';
+      btn.textContent = 'जाँच हो रही है…';
     }
     function finishBusy() {
       busy = false;
@@ -519,7 +519,7 @@
     }
 
     var stage = 'taiyaari';
-    setStatus(el, '⏳ भुगतान तैयार हो रहा है… कृपया इंतज़ार करो, पेज बंद मत करो।', 'info');
+    setStatus(el, 'भुगतान तैयार हो रहा है… कृपया इंतज़ार करो, पेज बंद मत करो।', 'info');
     ensureAuthConfig()
       .then(function () {
         stage = 'order';
@@ -530,7 +530,7 @@
       })
       .then(function (order) {
         stage = 'checkout';
-        setStatus(el, '⏳ भुगतान वाली स्क्रीन खुल रही है…', 'info');
+        setStatus(el, 'भुगतान वाली स्क्रीन खुल रही है…', 'info');
         return new Promise(function (resolve, reject) {
           var u = user() || {};
           var rzp = new window.Razorpay({
@@ -546,7 +546,7 @@
             handler: function (resp) { resolve({ order: order, resp: resp }); },
             modal: {
               ondismiss: function () {
-                reject(new Error('भुगतान वाली स्क्रीन बंद हो गई। पैसा कटा हो और योजना चालू न हो तो Student ID + स्क्रीनशॉट सहायता (helpline) पर भेजो — जाँच करके योजना या पैसा वापस मिलेगा।'));
+                reject(new Error('भुगतान वाली स्क्रीन बंद हो गई। पैसा कटा हो और योजना चालू न हो तो Student ID + स्क्रीनशॉट सहायता पर भेजो — जाँच करके योजना या पैसा वापस मिलेगा।'));
               }
             }
           });
@@ -558,7 +558,7 @@
       })
       .then(function (r) {
         stage = 'verify';
-        setStatus(el, '⏳ भुगतान मिल गया है, सर्वर पर जाँच हो रही है… पेज बंद मत करो।', 'info');
+        setStatus(el, 'भुगतान मिल गया है, सर्वर पर जाँच हो रही है… पेज बंद मत करो।', 'info');
         return postJson(fnUrl('verify-payment'), {
           razorpay_order_id: r.resp.razorpay_order_id,
           razorpay_payment_id: r.resp.razorpay_payment_id,
@@ -573,7 +573,7 @@
       })
       .then(function (r) {
         finishBusy();
-        setStatus(el, '✅ भुगतान सफल! रसीद (receipt): ' + (r.order.receipt || '') +
+        setStatus(el, 'भुगतान सफल! रसीद नंबर: ' + (r.order.receipt || '') +
           ' • Student ID: ' + (r.order.studentCode || '') +
           (r.verify && r.verify.paidUntil ? ' • Saathi चालू: ' + fmtDate(r.verify.paidUntil) + ' तक' : ''), 'success');
         refreshHistory(); /* sirf history — sandesh nahi mitega */

@@ -32,7 +32,7 @@
     });
     if (!best) return;
     var answered = best.sv.answers.filter(function (a) { return a >= 0; }).length;
-    el.innerHTML = '<section class="panel resume-card"><h2>▶ अधूरा टेस्ट जारी रखो</h2>' +
+    el.innerHTML = '<section class="panel resume-card"><h2>अधूरा टेस्ट जारी रखो</h2>' +
       '<p><b>' + window.esc(best.t.title) + '</b> — ' + answered + '/' + best.sv.qids.length +
       ' उत्तर दिए हैं। वहीं से आगे बढ़ो जहाँ छोड़ा था।</p>' +
       '<a class="btn hero-primary resume-btn" href="test.html?id=' + encodeURIComponent(best.t.id) +
@@ -47,7 +47,7 @@
       var qs = window.subjectCount(s);
       if (!ts.length) return;
       var line = ts.length + ' टेस्ट • ' + qs + ' प्रश्न';
-      if (s === 'current' && window.caCounts) { var cc = window.caCounts(); line = cc.caTests + ' CA टेस्ट (' + cc.months + ' महीना + ' + cc.mixed + ' Mixed) • ' + cc.total + ' अलग प्रश्न + ' + cc.pyqTopic + ' PYQ टॉपिक टेस्ट (' + cc.pyqTopicQ + ' प्रश्न)'; }
+      if (s === 'current' && window.caCounts) { var cc = window.caCounts(); line = cc.caTests + ' CA टेस्ट (' + cc.months + ' महीना + ' + cc.mixed + ' मिक्स्ड) • ' + cc.total + ' अलग प्रश्न + ' + cc.pyqTopic + ' PYQ टॉपिक टेस्ट (' + cc.pyqTopicQ + ' प्रश्न)'; }
       html += '<a class="cat-card" href="tests.html?type=topic&subject=' + s + '"><h3>' + window.esc(window.SUBJECTS[s].label) + '</h3>' +
         '<p>' + line + '</p></a>';
     });
@@ -84,12 +84,12 @@
         '<div class="ring-in"><b>' + ready.total + '</b><span>/100</span></div></div>' +
         '<div class="coach-banner-txt"><h3>चयन कोच — ' + ready.level + '</h3>' +
         '<p>180 दिन प्लान का दिन ' + day + ' • आज का मिशन तैयार है' +
-        (due ? ' • <b>' + due + ' प्रश्न रिवीजन बाकी</b>' : ' • रिवीजन बाकी नहीं') + '</p></div>' +
+        (due ? ' • <b>' + due + ' प्रश्न दोहराव बाकी</b>' : ' • दोहराव बाकी नहीं') + '</p></div>' +
         '<a class="btn saffron" href="coach.html">आज का मिशन देखें</a></div>';
     } else {
       banner.innerHTML = '<div class="coach-banner"><div class="coach-banner-txt">' +
-        '<h3>चयन कोच — Zero से Selection तक का निजी कोच</h3>' +
-        '<p>50 प्रश्न का डायग्नोस्टिक टेस्ट दें, कोच आपके कमज़ोर विषय पहचानकर रोज़ का मिशन, Adaptive टेस्ट और 180 दिन का प्लान बनाएगा।</p></div>' +
+        '<h3>चयन कोच — शून्य से चयन तक का निजी कोच</h3>' +
+        '<p>50 प्रश्न का डायग्नोस्टिक टेस्ट दें, कोच आपके कमज़ोर विषय पहचानकर रोज़ का मिशन, आपके स्तर के हिसाब से टेस्ट और 180 दिन का प्लान बनाएगा।</p></div>' +
         '<a class="btn saffron" href="coach.html">चयन कोच शुरू करें</a></div>';
     }
   }
@@ -109,7 +109,7 @@
       ];
     } else {
       steps = [
-        ['1', due ? ('रिवीजन बाकी: ' + due + ' प्रश्न') : 'आज का मिशन', due ? 'पहले बाकी रिवीजन, फिर नया' : 'कोच का आज का मिशन पूरा करो', 'coach.html', 'कोच खोलो'],
+        ['1', due ? ('दोहराव बाकी: ' + due + ' प्रश्न') : 'आज का मिशन', due ? 'पहले बाकी दोहराव, फिर नया' : 'कोच का आज का मिशन पूरा करो', 'coach.html', 'कोच खोलो'],
         ['2', wrong ? ('गलती रजिस्टर: ' + wrong + ' प्रश्न') : '80/20 नोट्स', wrong ? 'गलत हुए प्रश्न दोबारा सही करो' : 'कमज़ोर विषय के नोट्स पढ़ो', wrong ? 'progress.html' : 'notes.html', wrong ? 'गलतियाँ देखो' : 'नोट्स खोलो'],
         ['3', 'एक असली पेपर दो', 'PYQ पेपर असली समय-सीमा में दो', 'pyq.html', 'PYQ पेपर चुनो']
       ];
@@ -132,10 +132,10 @@
     return a.testId === 'coach-sprint' && window.Coach.dateKey(a.at) === today;
   });
   el.innerHTML = '<div class="sprint-banner"><div style="flex:1;min-width:240px">' +
-    '<h3>⚡ आज का 15-Minute Rapid Revision Sprint</h3>' +
-    '<p>20 hard सवाल — रिवीजन due + आपके कमज़ोर विषय।' +
-    (done ? ' आज का sprint पूरा हो चुका है।' : ' रोज़ का सबसे तेज़ अभ्यास।') + '</p></div>' +
-    '<button class="btn" id="home-sprint-btn" type="button">Sprint शुरू करें</button></div>';
+    '<h3>आज का 15-मिनट का तेज़ दोहराव</h3>' +
+    '<p>20 कठिन सवाल — बाकी दोहराव और आपके कमज़ोर विषय।' +
+    (done ? ' आज का अभ्यास पूरा हो चुका है।' : ' रोज़ का सबसे तेज़ अभ्यास।') + '</p></div>' +
+    '<button class="btn" id="home-sprint-btn" type="button">अभ्यास शुरू करें</button></div>';
   document.getElementById('home-sprint-btn').addEventListener('click', function () {
     var btn = this; btn.disabled = true; btn.textContent = 'प्रश्न लोड हो रहे हैं…';
     var prep = window.loadBank();
@@ -147,9 +147,9 @@
       var track = prof ? prof.track : 'both';
       var qs = window.Coach.sprintQuestions(window.BANK, track, window.Store.attempts(),
         window.Coach.revisionQueue(), today, 20, window.Coach.seen());
-      window.launchCoachTest('sprint', 'Daily Rapid Revision Sprint — ' + today, qs, 15,
+      window.launchCoachTest('sprint', 'रोज़ का तेज़ दोहराव — ' + today, qs, 15,
         track === 'suchna' ? 0 : track === 'police' ? 0.25 : track === 'patwar' ? 0.6667 : track === 'vdo' ? 0.4167 : 0.3333,
-        '20 hard सवाल, 15 मिनट। रिवीजन due + कमज़ोर विषय।');
+        '20 कठिन सवाल, 15 मिनट। बाकी दोहराव और कमज़ोर विषय।');
     });
   });
 })();
@@ -163,8 +163,8 @@
   if (!prof0 || prof0.track !== 'anudeshak') { el.innerHTML = ''; return; } /* Paper-II drill sirf Anudeshak ki hai — baaki 22 bharti ko mat dikhao */
   var today = window.Coach.dateKey();
   el.innerHTML = '<div class="sprint-banner drill-banner"><div style="flex:1;min-width:240px">' +
-    '<h3>🔥 कठिन अभ्यास — कंप्यूटर अनुदेशक पेपर II</h3>' +
-    '<p>20 hard सवाल, 15 मिनट, −1/3 नेगेटिव। Code-output, SQL, OS scheduling, subnetting, DSA — रोज़ नया सेट।</p></div>' +
+    '<h3>कठिन अभ्यास — कंप्यूटर अनुदेशक पेपर II</h3>' +
+    '<p>20 कठिन सवाल, 15 मिनट, −1/3 नेगेटिव। कोड-आउटपुट, SQL, OS शेड्यूलिंग, सबनेटिंग, DSA — रोज़ नया सेट।</p></div>' +
     '<div class="drill-btns">' + Object.keys(window.Coach.DRILLS).map(function (k) {
       return '<button class="btn small" type="button" data-drill="' + k + '">' + window.Coach.DRILLS[k].label + '</button>';
     }).join('') + '</div></div>';
@@ -175,7 +175,7 @@
       window.loadBank().then(function () {
         var qs = window.Coach.drillQuestions(window.BANK, type, 20, 'drill:' + type + ':' + today);
         window.launchCoachTest('drill-' + type, window.Coach.DRILLS[type].label + ' — ' + today, qs, 15, 0.3333,
-          'Hard-mode drill: 20 hard सवाल, 15 मिनट, नेगेटिव मार्किंग −1/3।');
+          'कठिन अभ्यास: 20 कठिन सवाल, 15 मिनट, नेगेटिव मार्किंग −1/3।');
       });
     });
   });
@@ -187,9 +187,9 @@
   var el = document.getElementById('master-cta');
   if (!el) return;
   el.innerHTML = '<div class="sprint-banner"><div style="flex:1;min-width:240px">' +
-    '<h3>⭐ 80/20 Master Pack — हर भर्ती का अपना, उसी के सबसे ज़्यादा दोहराए जाने वाले प्रश्न</h3>' +
-    '<p>सभी 23 भर्तियों का अलग Master Pack — सिर्फ़ उसी भर्ती के असली PYQ से, 50-50 के सेट, हर सेट 3 round। Pattern/Trap Drill, Score Blueprint, रोज़ 20 तथ्य और Flashcards भी चयन कोच में हैं।</p></div>' +
-    '<a class="btn saffron" href="coach.html#master-pack">Master Pack खोलें</a></div>';
+    '<h3>80/20 मास्टर पैक — हर भर्ती का अपना, उसी के सबसे ज़्यादा दोहराए जाने वाले प्रश्न</h3>' +
+    '<p>सभी 23 भर्तियों का अलग मास्टर पैक — सिर्फ़ उसी भर्ती के असली PYQ से, 50-50 के सेट, हर सेट 3 चक्र। पैटर्न/जाल का अभ्यास, अंक-योजना, रोज़ 20 तथ्य और फ़्लैशकार्ड भी चयन कोच में हैं।</p></div>' +
+    '<a class="btn saffron" href="coach.html#master-pack">मास्टर पैक खोलें</a></div>';
 })();
 
 /* v212 suvyavasthit kram: pariksha countdown sirf asal pakki taarikh par.
@@ -209,10 +209,10 @@
   var examDay = new Date(2027, 0, 16); /* 16 Jan 2027, pehla din */
   var days = Math.round((examDay - today) / 86400000);
   if (days < 0) { el.innerHTML = ''; return; }
-  el.innerHTML = '<section class="panel countdown-card"><h3>⏳ CET स्नातक परीक्षा — 16–18 जनवरी 2027</h3>' +
+  el.innerHTML = '<section class="panel countdown-card"><h3>CET स्नातक परीक्षा — 16–18 जनवरी 2027</h3>' +
     '<p class="count-big">' + (days === 0 ? 'परीक्षा <b>आज</b> से शुरू है' :
       'परीक्षा में <b>' + days + ' दिन</b> बाकी') + '</p>' +
-    '<p>रोज़ का मिशन और गलती वापसी ही इन दिनों का सबसे अच्छा उपयोग है। ' +
+    '<p>रोज़ का मिशन और ग़लती वापसी ही इन दिनों का सबसे अच्छा उपयोग है। ' +
     'परीक्षा के बाद उत्तर मिलान के लिए <a href="omr-checker.html">OMR जाँच</a> यहीं मिलेगा।</p></section>';
 })();
 
@@ -228,8 +228,8 @@
       aaj.textContent = 'आज का 1 घंटा और मेरी प्रगति';
     }
     var rev = document.querySelector('#part-revision .part-head');
-    if (rev && rev.textContent.indexOf('गलती वापसी') === -1) {
-      rev.textContent = 'गलती वापसी के रास्ते';
+    if (rev && rev.textContent.indexOf('ग़लती वापसी') === -1) {
+      rev.textContent = 'ग़लती वापसी के रास्ते';
     }
     var panels = document.querySelectorAll('#part-revision .panel');
     Array.prototype.forEach.call(panels, function (pn) {

@@ -157,14 +157,14 @@
      login par 6-ankon ka code banta hai, code bot ko bhejne se report
      student ke apne data se banti hai. Token yahan kabhi nahi aata. */
   function telegramHtml(r) {
-    var sub = '<br><small>🌅 सुबह 10 बजे मिशन • 🌙 रात 11 बजे हिसाब • बंद करने के लिए बॉट में STOP लिखो।</small>';
+    var sub = '<br><small>सुबह 10 बजे मिशन • रात 11 बजे हिसाब • बंद करने के लिए बॉट में STOP लिखो।</small>';
     if (!r.loggedIn) {
       return '<p style="margin:10px 0 0"><a class="btn" href="' + BOT_URL +
-        '" target="_blank" rel="noopener">✈️ Telegram पर रोज़ रिपोर्ट पाओ</a>' + sub +
+        '" target="_blank" rel="noopener">Telegram पर रोज़ की रिपोर्ट पाओ</a>' + sub +
         '<br><small>बिना लॉगिन आम मिशन मिलेंगे — मुफ़्त लॉगिन करके कोड जोड़ोगे तो रिपोर्ट आपके अपने आँकड़ों से बनेगी।</small></p>';
     }
     return '<p style="margin:10px 0 0"><button type="button" class="btn" id="pr-telegram">' +
-      '✈️ Telegram पर रोज़ रिपोर्ट पाओ</button> <span id="pr-telegram-code"></span>' + sub + '</p>';
+      'Telegram पर रोज़ की रिपोर्ट पाओ</button> <span id="pr-telegram-code"></span>' + sub + '</p>';
   }
   function authConfig(cb) {
     if (window.AUTH_CONFIG && window.AUTH_CONFIG.url && window.AUTH_CONFIG.anonKey) {
@@ -245,7 +245,7 @@
     var pref = read(PREF_KEY, {});
     if (pref && pref.off) {
       host.innerHTML = '<div class="panel" style="margin-bottom:14px">' +
-        '<b>मेरी रोज़ रिपोर्ट</b> — बंद है (STOP). ' +
+        '<b>मेरी रोज़ की रिपोर्ट</b> — बंद है (STOP)। ' +
         '<button type="button" class="btn ghost" id="pr-start">START — फिर चालू करो</button></div>';
       var b = document.getElementById('pr-start');
       if (b) b.onclick = function () {
@@ -257,7 +257,7 @@
     var r = collect();
     var head, lines = [];
     if (r.mode === 'morning') {
-      head = '🌅 सुबह की रिपोर्ट — आज के 3 मिशन' + (r.name ? ', ' + esc(r.name) : '');
+      head = 'सुबह की रिपोर्ट — आज के 3 मिशन' + (r.name ? ', ' + esc(r.name) : '');
       missions(r, 'today').forEach(function (x, i) { lines.push((i + 1) + '. ' + esc(x)); });
       lines.push('खुली बची गलती: <b>' + r.backlog + '</b> • रोज़ 20 आज: <b>' +
         Math.min(r.rozToday, 20) + '/20</b>');
@@ -265,7 +265,7 @@
         (r.examLabel ? ' भर्ती: ' + esc(r.examLabel) + '।' : ' पहले अपनी भर्ती चुनो।'));
       else if (r.prevTests === 0) lines.push('सच: कल कोई टेस्ट नहीं हुआ — आज मॉक वाला मिशन छूटना नहीं चाहिए।');
     } else {
-      head = '🌙 रात का हिसाब — ' + esc(r.date) + (r.name ? ', ' + esc(r.name) : '');
+      head = 'रात का हिसाब — ' + esc(r.date) + (r.name ? ', ' + esc(r.name) : '');
       if (!r.sum.tests) {
         lines.push('आज टेस्ट के <b>आँकड़े नहीं हैं</b> — कोई प्रयास दर्ज नहीं। झूठी तसल्ली नहीं: कल का पहला मिशन रोज़ 20 + 1 मॉक है।');
       } else {
@@ -279,7 +279,7 @@
                         : 'कमज़ोर विषय: आँकड़े नहीं हैं (कम से कम 5 प्रश्न के विषय-आँकड़े चाहिए)।');
       lines.push('<b>कल के 3 मिशन:</b>');
       missions(r, 'tomorrow').forEach(function (x, i) { lines.push((i + 1) + '. ' + esc(x)); });
-      lines.push('💡 आज का सुझाव: ' + esc(idea(r)));
+      lines.push('आज का सुझाव: ' + esc(idea(r)));
     }
     if (!r.loggedIn) {
       lines.push('<small>बिना लॉगिन रिपोर्ट सिर्फ़ इसी फ़ोन के आँकड़ों से है — मुफ़्त लॉगिन से प्रगति खाते में सुरक्षित होगी। डेमो मुफ़्त, पूरा अध्ययन मुफ़्त लॉगिन से।</small>');

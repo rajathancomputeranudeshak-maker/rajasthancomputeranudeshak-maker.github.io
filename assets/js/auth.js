@@ -367,13 +367,16 @@
         return a || b;
       case 'ssca_saathi_v1': {
         /* Trial ek baar hi: sabse pehla trialStart jeete taaki dusre
-           device se dobara 7 din na milein. paidUntil sabse baad wala. */
+           device se dobara 7 din na milein. paidUntil/refundedAt ka sach
+           server hai — sabse taaza (updatedAt) wali sthiti jeete, warna
+           refund ke baad purani tareekh wapas kheench aayegi. */
         if (!isPlainObject(a) || !isPlainObject(b)) return a;
         var ts = [a.trialStart, b.trialStart].filter(Boolean);
-        var pu = [a.paidUntil, b.paidUntil].filter(Boolean);
         var wl = [a.waitlistAt, b.waitlistAt].filter(Boolean);
+        var newer = (a.updatedAt || 0) >= (b.updatedAt || 0) ? a : b;
         return { trialStart: ts.length ? Math.min.apply(null, ts) : undefined,
-          paidUntil: pu.length ? Math.max.apply(null, pu) : undefined,
+          paidUntil: newer.paidUntil || undefined,
+          refundedAt: newer.refundedAt || undefined,
           waitlistAt: wl.length ? Math.min.apply(null, wl) : undefined,
           updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0) };
       }
@@ -837,7 +840,7 @@
     /* Header me sirf pehla naam: poora naam mobile par lipat kar bada
        gola ban jata tha aur menu screen se bahar kat jata tha. */
     var firstName = String((prof && prof.name) || String(u && u.email || 'Account').split('@')[0]).trim().split(/\s+/)[0];
-    a.textContent = u ? ('👤 ' + firstName) : '👤 लॉगिन';
+    a.textContent = u ? firstName : 'लॉगिन';
     a.title = u ? 'मेरा खाता और प्रगति' : 'लॉगिन करो — प्रगति हर फ़ोन में सुरक्षित';
     var search = bar.querySelector('.header-search');
     if (search) bar.insertBefore(a, search); else bar.appendChild(a);

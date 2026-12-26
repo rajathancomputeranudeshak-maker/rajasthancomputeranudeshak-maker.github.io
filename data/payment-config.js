@@ -18,8 +18,8 @@ window.PAYMENT_CONFIG = {
   mode: 'test1', /* 'test1' = ₹1 test | 'live' = ₹99 / 6 mahine */
   razorpayKeyId: 'rzp_live_UGhAT4MecCk8dl',
   plans: {
-    test1: { id: 'saathi_test_1', amountPaise: 100, label: '₹1 Payment Test — 1 din Saathi' },
-    live: { id: 'saathi_99_6m', amountPaise: 9900, label: 'PYQ Ghar Saathi — ₹99 / 6 mahine' }
+    test1: { id: 'saathi_test_1', amountPaise: 100, label: '₹1 भुगतान परीक्षण — 1 दिन Saathi' },
+    live: { id: 'saathi_99_6m', amountPaise: 9900, label: 'PYQ Ghar Saathi — ₹99 / 6 महीने' }
   },
   helplineWhatsApp: '916367180391',
   helplineEmail: 'pyqghar@gmail.com',

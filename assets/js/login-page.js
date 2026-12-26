@@ -239,7 +239,7 @@
     mode = m;
     $('tab-login').setAttribute('aria-selected', m === 'login' ? 'true' : 'false');
     $('tab-signup').setAttribute('aria-selected', m === 'signup' ? 'true' : 'false');
-    $('auth-title').textContent = m === 'login' ? 'वापस स्वागत है 👋' : 'मुफ़्त खाता बनाओ 🎯';
+    $('auth-title').textContent = m === 'login' ? 'वापस स्वागत है' : 'मुफ़्त खाता बनाओ';
     $('submit-btn').textContent = m === 'login' ? 'लॉगिन करो' : 'खाता बनाओ — मुफ़्त';
     $('password').setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
     if (m === 'signup') { $('password').setAttribute('minlength', '8'); $('password').placeholder = 'कम से कम 8 अक्षर'; }
