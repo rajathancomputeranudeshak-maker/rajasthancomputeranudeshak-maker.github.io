@@ -38,7 +38,7 @@
       <ul>
         <li><b>बिना login:</b> आपकी प्रगति (test के उत्तर, गलती खाता, mission) सिर्फ़ आपके अपने फोन/ब्राउज़र में रहती है।</li>
         <li><b>login करने पर:</b> आपका email और आपकी प्रगति सुरक्षित सर्वर (Supabase) पर रखी जाती है, ताकि दूसरे फोन में भी प्रगति मिले। हर छात्र सिर्फ़ अपनी प्रगति देख सकता है।</li>
-        <li><b>page गिनती:</b> सिर्फ़ दिन + page का नाम + कुल गिनती रखी जाती है। कोई IP, नाम या पहचान नहीं रखी जाती।</li>
+        <li><b>पढ़ाई की गिनती:</b> हमारी अपनी गिनती में सिर्फ़ दिन, page का नाम और कुल संख्या रखी जाती है। इसके अलावा, आपकी अनुमति मिलने पर Google Analytics से यह गिना जाता है कि कौन-सा page और test ज़्यादा काम आता है और छात्र कहाँ से आते हैं। नाम, email, मोबाइल, password या आपके उत्तर Google Analytics को नहीं भेजे जाते। अनुमति न दें तो Google Analytics नहीं चलता और पढ़ाई बिना रुके चलती है।</li>
         <li><b>तकनीकी त्रुटि:</b> page टूटे तो सिर्फ़ page का नाम और त्रुटि का छोटा विवरण भेजा जा सकता है, ताकि गड़बड़ ठीक हो सके। नाम, email, मोबाइल, password या उत्तर इसमें नहीं भेजे जाते।</li>
       </ul>
       <h2>क्या नहीं होता</h2>
@@ -62,5 +62,7 @@
 <script src="assets/js/common.js?v=226"></script>
 <script defer src="assets/js/focus.js?v=220"></script>
 <script defer src="assets/js/share.js?v=220"></script>
+<script src="data/analytics-config.js" defer></script>
+<script src="assets/js/analytics.js" defer></script>
 </body>
 </html>
