@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v212';
+  window.SITE_VER = 'v213';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -765,11 +765,11 @@
   function mainNavLinks(bottom) {
     var bhartiHref = myExamHref();
     function lbl(ico, txt) { return bottom ? ico + '<span>' + txt + '</span>' : ico + ' ' + txt; }
-    return navLink('index.html', lbl('🏠', 'होम'), page === 'index.html' || page === '') +
-      navLink(bhartiHref, lbl('📝', 'भर्ती'), page === 'vacancy.html') +
-      navLink('pyq.html', lbl('📚', 'PYQ बैंक')) +
-      navLink('progress.html#notebook', lbl('❌', 'मेरी गलती')) +
-      navLink('profile.html', lbl('👤', 'प्रोफ़ाइल'));
+    return navLink('index.html', lbl('', 'होम'), page === 'index.html' || page === '') +
+      navLink(bhartiHref, lbl('', 'भर्ती'), page === 'vacancy.html') +
+      navLink('pyq.html', lbl('', 'PYQ बैंक')) +
+      navLink('progress.html#notebook', lbl('', 'मेरी गलती')) +
+      navLink('profile.html', lbl('', 'प्रोफ़ाइल'));
   }
   function fixRootLinks(el) {
     if (!el) return;
@@ -895,7 +895,7 @@
       '<li><a href="current-affairs.html">करेंट अफेयर्स</a></li>' +
       '<li><a href="revision.html">1-Page Revision</a></li>' +
       '<li><a href="omr-checker.html">CET OMR Checker</a></li>' +
-      '<li><a href="meri-padhai.html#g8-hard">🔥 Hard Challenge</a></li>' +
+      '<li><a href="meri-padhai.html#g8-hard">कठिन चुनौती</a></li>' +
       '<li><a href="analysis.html">PYQ Analysis</a></li>' +
       '<li><a href="progress.html">मेरी प्रगति</a></li>' +
       '<li><a href="profile.html">मेरी प्रोफ़ाइल</a></li>' +

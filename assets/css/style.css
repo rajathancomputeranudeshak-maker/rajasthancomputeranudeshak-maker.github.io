@@ -1186,3 +1186,12 @@ img.logo-mark{width:168px;height:auto;object-fit:contain;padding:4px 8px;box-siz
   .brand-tagline{font-size:13.5px;padding-bottom:6px}
   .home-sec{font-size:20px;margin-top:22px}
 }
+
+/* v213 saada design — AI-chamak nahi, engineer jaisi saaf kataar */
+header.site,.hero,.score-hero,.coach-banner,.sprint-banner{background:var(--blue-dark);box-shadow:none}
+[data-theme="sepia"] header.site,[data-theme="sepia"] .hero{background:#5b3a1a}
+[data-theme="dark"] header.site,[data-theme="dark"] .hero{background:#0f172a}
+.btn.telegram,.header-tg{background:#1b7fb8;box-shadow:none}
+.panel,.exam-card,.rasta-card,.coach-banner,.today-path,.saathi-card{border-radius:8px;box-shadow:none}
+.btn{border-radius:8px;box-shadow:none}
+.free-badge{border-radius:4px}
