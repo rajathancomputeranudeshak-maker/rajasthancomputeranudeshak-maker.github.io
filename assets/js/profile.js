@@ -100,11 +100,30 @@
     '</section>' +
 
     '<section class="panel"><h2 class="sec" style="margin-top:0">⚙️ सेटिंग</h2>' +
+      '<p class="sub">जो चुना है वह नीला दिखेगा। बदलाव इसी फ़ोन में सहेजा जाता है।</p>' +
       '<div class="prof-settings">' +
-        '<button type="button" class="pref-btn" id="prof-font-down">A− अक्षर छोटे</button>' +
-        '<button type="button" class="pref-btn" id="prof-font-up">A+ अक्षर बड़े</button>' +
-        '<button type="button" class="pref-btn" id="prof-theme">🌙 / ☀ थीम बदलो</button>' +
-        '<button type="button" class="pref-btn" id="prof-lang">हिंदी / English UI</button>' +
+        '<div class="set-row"><span class="set-label">अक्षर का आकार</span>' +
+          '<span class="set-ctrl">' +
+            '<button type="button" class="set-btn" id="prof-font-down" aria-label="अक्षर छोटे करो">A−</button>' +
+            '<b class="set-value" id="prof-font-value">100%</b>' +
+            '<button type="button" class="set-btn" id="prof-font-up" aria-label="अक्षर बड़े करो">A+</button>' +
+          '</span></div>' +
+        '<div class="set-row"><span class="set-label">थीम</span>' +
+          '<span class="set-ctrl" role="group" aria-label="थीम चुनो">' +
+            '<button type="button" class="set-btn" data-prof-theme="light">☀ हल्की</button>' +
+            '<button type="button" class="set-btn" data-prof-theme="dark">🌙 गहरी</button>' +
+            '<button type="button" class="set-btn" data-prof-theme="sepia">📖 पढ़ने वाली</button>' +
+          '</span></div>' +
+        '<div class="set-row"><span class="set-label">स्क्रीन की भाषा</span>' +
+          '<span class="set-ctrl" role="group" aria-label="स्क्रीन की भाषा चुनो">' +
+            '<button type="button" class="set-btn" data-prof-lang="hi">हिंदी</button>' +
+            '<button type="button" class="set-btn" data-prof-lang="en">English</button>' +
+          '</span></div>' +
+        '<div class="set-row"><span class="set-label">सरल मोड <small>कम भीड़, सिर्फ़ ज़रूरी चीज़ें</small></span>' +
+          '<span class="set-ctrl" role="group" aria-label="सरल मोड">' +
+            '<button type="button" class="set-btn" data-prof-simple="off">बंद</button>' +
+            '<button type="button" class="set-btn" data-prof-simple="on">चालू</button>' +
+          '</span></div>' +
       '</div>' +
     '</section>' +
 
@@ -148,22 +167,54 @@
     setTimeout(function () { location.reload(); }, 600);
   });
   function prefs() { return (window.Prefs && window.Prefs.get()) || {}; }
+  /* Settings: chuni hui sthiti neeli + aria-pressed; font % turant badalta hai */
+  function paintSettings() {
+    var p = prefs();
+    var fv = document.getElementById('prof-font-value');
+    if (fv) fv.textContent = Math.round((p.font || 1) * 100) + '%';
+    function mark(attr, value) {
+      var btns = app.querySelectorAll('[' + attr + ']');
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute(attr) === value;
+        btns[i].classList.toggle('on', on);
+        btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    mark('data-prof-theme', p.theme || 'light');
+    mark('data-prof-lang', p.lang === 'en' ? 'en' : 'hi');
+    mark('data-prof-simple', p.simple ? 'on' : 'off');
+  }
+  paintSettings();
   document.getElementById('prof-font-up').addEventListener('click', function () {
     var f = prefs().font || 1;
     if (window.Prefs) window.Prefs.set({ font: f < 0.92 ? 0.92 : (f < 1 ? 1 : (f < 1.14 ? 1.14 : 1.28)) });
+    paintSettings();
   });
   document.getElementById('prof-font-down').addEventListener('click', function () {
     var f = prefs().font || 1;
     if (window.Prefs) window.Prefs.set({ font: f > 1.14 ? 1.14 : (f > 1 ? 1 : (f > 0.92 ? 0.92 : 0.85)) });
+    paintSettings();
   });
-  document.getElementById('prof-theme').addEventListener('click', function () {
-    var t = prefs().theme || 'light';
-    if (window.Prefs) window.Prefs.set({ theme: t === 'light' ? 'dark' : (t === 'dark' ? 'sepia' : 'light') });
-    location.reload();
+  app.querySelectorAll('[data-prof-theme]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (window.Prefs) window.Prefs.set({ theme: btn.getAttribute('data-prof-theme') });
+      paintSettings();
+    });
   });
-  document.getElementById('prof-lang').addEventListener('click', function () {
-    if (window.Prefs) window.Prefs.set({ lang: prefs().lang === 'en' ? 'hi' : 'en' });
-    location.reload();
+  app.querySelectorAll('[data-prof-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (prefs().lang === btn.getAttribute('data-prof-lang')) return;
+      if (window.Prefs) window.Prefs.set({ lang: btn.getAttribute('data-prof-lang') });
+      location.reload();
+    });
+  });
+  app.querySelectorAll('[data-prof-simple]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('data-prof-simple') === 'on';
+      if (!!prefs().simple === on) return;
+      if (window.Prefs) window.Prefs.set({ simple: on });
+      location.reload();
+    });
   });
   document.getElementById('prof-logout').addEventListener('click', function () {
     if (window.Auth && window.Auth.user && window.Auth.user() && window.Auth.signOut) {

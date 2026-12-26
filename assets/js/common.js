@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v201'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v202'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -784,11 +784,11 @@
       navLink('progress.html#notebook', 'मेरी गलती') +
       navLink('profile.html', 'मेरी प्रोफ़ाइल') +
       '</nav>' +
-      '<button type="button" class="pref-btn" id="pref-theme" title="हल्का / गहरा / पढ़ने का मोड">' + (prefs.theme === 'dark' ? '📖 Reading' : (prefs.theme === 'sepia' ? '☀ Light' : '🌙 Dark')) + '</button>' +
-      '<button type="button" class="pref-btn" id="pref-font-down" title="अक्षर छोटे करो">A−</button>' +
-      '<button type="button" class="pref-btn" id="pref-font-up" title="अक्षर बड़े करो">A+</button>' +
-      '<button type="button" class="pref-btn" id="pref-lang" title="स्क्रीन की भाषा (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी' : 'English UI') + '</button>' +
-      '<button type="button" class="pref-btn" id="pref-simple" title="सरल मोड: कम भीड़, सिर्फ़ ज़रूरी चीज़ें">' + (prefs.simple ? 'सभी फीचर' : 'सरल मोड') + '</button>' +
+      '<button type="button" class="pref-btn" id="pref-theme" title="थीम बदलो: हल्की, गहरी या पढ़ने वाली">' + (prefs.theme === 'dark' ? '📖 पढ़ने वाली थीम' : (prefs.theme === 'sepia' ? '☀ हल्की थीम' : '🌙 गहरी थीम')) + '</button>' +
+      '<button type="button" class="pref-btn" id="pref-font-down" title="अक्षर छोटे करो">A− अक्षर छोटे</button>' +
+      '<button type="button" class="pref-btn" id="pref-font-up" title="अक्षर बड़े करो">A+ अक्षर बड़े</button>' +
+      '<button type="button" class="pref-btn" id="pref-lang" title="स्क्रीन की भाषा (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी भाषा' : 'English भाषा') + '</button>' +
+      '<button type="button" class="pref-btn" id="pref-simple" title="सरल मोड: कम भीड़, सिर्फ़ ज़रूरी चीज़ें">' + (prefs.simple ? 'सरल मोड बंद करो' : 'सरल मोड चालू करो') + '</button>' +
       '</div></details></div><nav class="main" aria-label="मुख्य नेविगेशन">' +
       navLink('index.html', '🏠 होम') +
       navLink(myExamHref(), '📝 भर्ती') +

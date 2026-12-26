@@ -1097,3 +1097,26 @@ table.analysis.vac-analysis thead th:first-child{z-index:2;background:#eef4fa}
   img.logo-mark{width:32px;height:24px}
   .header-login{max-width:62px}
 }
+
+/* v202 Settings theek (2026-12-26): profile settings saaf kataar me —
+   label + chuna hua vikalp neela. Rang var(--card)/var(--ink) se hai,
+   isliye light/dark/sepia teeno me text dikhta hai (safed-par-safed nahi). */
+.prof-settings{display:grid;gap:0}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:0;padding-bottom:2px}
+.set-label{font-weight:700;color:var(--ink)}
+.set-label small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.set-ctrl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.set-btn{background:var(--card);color:var(--ink);border:1.5px solid var(--line);
+  border-radius:999px;padding:9px 15px;font:inherit;font-size:14.5px;font-weight:700;
+  cursor:pointer;min-height:48px}
+.set-btn:hover{border-color:var(--blue)}
+.set-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+[data-theme="dark"] .set-btn.on{color:#0d1622} /* dark me blue halka hai, safed text kamzor padta */
+.set-value{min-width:52px;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:560px){
+  .set-row{flex-direction:column;align-items:stretch;gap:8px}
+  .set-ctrl{display:flex}
+  .set-btn{flex:1;padding:9px 8px}
+  .set-value{flex:none;align-self:center}
+}
