@@ -282,7 +282,7 @@
       lines.push('आज का सुझाव: ' + esc(idea(r)));
     }
     if (!r.loggedIn) {
-      lines.push('<small>बिना login report सिर्फ़ इसी phone के आँकड़ों से है — free login से प्रगति account में सुरक्षित होगी। Demo FREE, पूरी पढ़ाई free login से।</small>');
+      lines.push('<small>बिना login report सिर्फ़ इसी phone के आँकड़ों से है — free login से प्रगति account में सुरक्षित होगी। सब FREE — आधे test बिना login, बाकी free login से।</small>');
     }
     host.innerHTML = '<div class="panel" style="margin-bottom:14px">' +
       '<h3 style="margin-bottom:8px">' + head + '</h3>' +

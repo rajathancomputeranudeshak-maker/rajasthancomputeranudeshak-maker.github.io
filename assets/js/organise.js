@@ -72,4 +72,10 @@
     });
   }
 
+  /* Calendar: CET 16 Jan 2027 tak bache din (asal taarikh, andaaz nahi) */
+  var cal = document.getElementById('cal-days');
+  if (cal) {
+    var din = Math.ceil((new Date(2027, 0, 16) - new Date()) / 86400000);
+    cal.textContent = din > 0 ? ('परीक्षा में ' + din + ' दिन बचे हैं।') : 'परीक्षा का समय आ गया है।';
+  }
 })();

@@ -24,7 +24,7 @@
     ['ग़लती वापसी', 'गलत हुए प्रश्न 1-3-7 दिन के क्रम से खुद सामने आएँगे, जब तक पक्के न हो जाएँ।'],
     ['कमज़ोरी की जाँच', 'कौन-सा topic अंक खा रहा है और समय कहाँ जा रहा है — पूरी report।'],
     ['Hard Challenge', 'सिर्फ़ hard असली PYQ, pattern का अभ्यास और कमज़ोर topic का अभ्यास रोज़।'],
-    ['PDF pack', 'पेपर, answer key और गलती register एक साथ, हल्के logo watermark के साथ।'],
+    ['गलती register print', 'गलती खाता print करके दोहराव करो, हल्के logo watermark के साथ।'],
     ['Score Blueprint और 180-दिन का plan', 'कितने अंक कहाँ से आएँगे और रोज़ क्या करना है — तुम्हारी भर्ती के हिसाब से।']
   ];
   function featureList() {
@@ -41,7 +41,7 @@
       '<p>Saathi तुम्हारा अपना साथी है — आने वाली परीक्षा के pattern वाला Target Mock, ' +
       'रोज़ की report और तुम्हारी ग़लतियों की वापसी, सब FREE।</p></div>';
     var body = full ? featureList()
-      : '<p class="saathi-note">Target Mock Series • Telegram पर रोज़ की report • ग़लती वापसी • कमज़ोरी की जाँच • PDF pack</p>';
+      : '<p class="saathi-note">Target Mock Series • Telegram पर रोज़ की report • ग़लती वापसी • कमज़ोरी की जाँच • गलती print</p>';
     var cta = user()
       ? '<div class="btn-row"><a class="btn saffron" href="tests.html">test शुरू करो</a></div>'
       : '<div class="btn-row"><a class="btn saffron" href="tests.html">बिना login test शुरू करो</a>' +
@@ -69,7 +69,17 @@
   }
   window.Saathi = { state: state, hasAccess: hasAccess, startTrial: startTrial,
     joinWaitlist: joinWaitlist, renderAll: renderAll, refreshFromServer: refreshFromServer };
-  function boot() { renderAll(); }
+  function boot() {
+    renderAll();
+    var inp = document.getElementById('saathi-search');
+    var grid = document.getElementById('saathi-grid');
+    if (inp && grid) inp.addEventListener('input', function () {
+      var q = inp.value.trim().toLowerCase();
+      grid.querySelectorAll('.feature-box').forEach(function (a) {
+        a.style.display = (!q || a.textContent.toLowerCase().indexOf(q) >= 0) ? '' : 'none';
+      });
+    });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

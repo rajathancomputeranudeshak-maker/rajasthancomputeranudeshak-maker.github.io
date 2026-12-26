@@ -17,9 +17,16 @@
       '<p class="sub">जिस भर्ती की तैयारी कर रहे हो, वही चुनो — syllabus, test, mock, असली PYQ पेपर और विश्लेषण सिर्फ़ उसी भर्ती के मिलेंगे, स्तर नहीं मिलेगा।</p>' +
       '<nav class="bharti-grid" aria-label="23 भर्ती चुनो">' +
       window.VACANCY_ORDER.map(function (e) {
-        return '<a class="chip bharti-chip" href="vacancy.html?exam=' + e + '">' +
+        return '<a class="chip bharti-chip" data-set-exam="' + e + '" href="vacancy.html?exam=' + e + '">' +
           window.esc(window.VACANCIES[e].label) + '</a>';
       }).join('') + '</nav>';
+    /* v246: chip dabana = meri bharti pakki (pehle sirf page khulta tha,
+       bharti lock nahi hoti thi — Yojana/Padhai galat bharti par chalte) */
+    document.querySelectorAll('[data-set-exam]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { localStorage.setItem('ssca_my_exam_v1', JSON.stringify(a.getAttribute('data-set-exam'))); } catch (e) {}
+      });
+    });
     return;
   }
   var v = window.VACANCIES[exam];

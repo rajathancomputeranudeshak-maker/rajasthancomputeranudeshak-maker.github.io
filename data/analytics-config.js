@@ -4,5 +4,5 @@
 window.ANALYTICS_CONFIG = {
   measurementId: 'G-BW6BJ4SL30',
   /* Login page par GA nahi chalega — wahan email/password hota hai. */
-  excludedPages: ['login.html']
+  excludedPages: ['login.html', 'test.html']
 };

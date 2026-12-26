@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v245';
+  window.SITE_VER = 'v246';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd245';
@@ -22,33 +22,25 @@
      in par banner nahi, sirf note. Banner sirf apni file ki asal
      galti par, jahan page sach me atka ho. */
   (function () {
-    var shown = false;
-    function note(kind, msg, show) {
+    /* v246 P0 (Vishal FINAL prompt): laal error bar HAR page se band.
+       Page sahi chalte hue bhi bar dikhna student ko darata hai aur
+       bharosa todta hai. Galti sirf isi phone me note hoti hai
+       (ssca_err_log_v1, koi server/tracking nahi) taaki asal wajah
+       baad me mil sake. Student ko koi bar/banner nahi dikhega. */
+    function note(kind, msg) {
       try {
         var k = 'ssca_err_log_v1', a = JSON.parse(localStorage.getItem(k) || '[]');
         a.push({ t: Date.now(), page: location.pathname, kind: kind, msg: String(msg || '').slice(0, 200) });
         localStorage.setItem(k, JSON.stringify(a.slice(-10)));
       } catch (e) {}
-      if (!show || shown || !document.body) return; shown = true;
-      var d = document.createElement('div'); d.className = 'err-toast'; d.setAttribute('role', 'alert');
-      d.innerHTML = '<span>कुछ गड़बड़ हुई, पर आपकी प्रगति सुरक्षित है। page फिर से खोलो।</span><button type="button">फिर खोलो</button>';
-      d.querySelector('button').addEventListener('click', function () { location.reload(); });
-      document.body.appendChild(d);
-      setTimeout(function () { if (d.parentNode) d.remove(); shown = false; }, 12000);
     }
     window.addEventListener('error', function (e) {
       var msg = String((e && e.message) || '');
       var file = String((e && e.filename) || '');
-      /* Bahari script ki galti: browser sirf "Script error." deta hai,
-         ya file dusri website ki hoti hai — page isse nahi rukta. */
-      var bahari = !msg || msg === 'Script error.' ||
-        (file && file.indexOf(location.origin) !== 0);
-      note('error', msg + (file ? ' @ ' + file.split('/').pop() + ':' + (e.lineno || '') : ''), !bahari);
+      note('error', msg + (file ? ' @ ' + file.split('/').pop() + ':' + (e.lineno || '') : ''));
     });
     window.addEventListener('unhandledrejection', function (e) {
-      /* Network/sync ki galti par padhai chalti rehti hai, pragati phone
-         me surakshit hai — banner se student bekaar darta hai. Sirf note. */
-      note('promise', e.reason && e.reason.message, false);
+      note('promise', e.reason && e.reason.message);
     });
   })();
 
@@ -837,13 +829,20 @@
      Bharti link: chuni bharti ho to usi ka hub, na ho to vacancy.html
      par 23 bharti chunav suchi (v243) — active sirf vacancy page par. */
   function mainNavLinks(bottom) {
-    var bhartiHref = myExamHref();
-    function lbl(ico, txt) { return bottom ? ico + '<span>' + txt + '</span>' : ico + ' ' + txt; }
-    return navLink('index.html', lbl('', 'आज'), page === 'index.html' || page === '') +
-      navLink(bhartiHref, lbl('', 'भर्ती'), page === 'vacancy.html') +
-      navLink('pyq.html', lbl('', 'PYQ पेपर')) +
-      navLink('progress.html#notebook', lbl('', 'मेरी गलती')) +
-      navLink('profile.html', lbl('', 'Profile'));
+    /* v246 app jaisa tab bar (Vishal FINAL): Ghar | Yojana | Padhai |
+       Abhyaas | Test | Galti | Mock | Meri Report — har tab asal page
+       par, koi demo nahi. Bharti chunav Ghar ke card grid + menu me hai. */
+    function lbl(txt) { return bottom ? '<span>' + txt + '</span>' : txt; }
+    var q = '';
+    try { q = new URLSearchParams(location.search).get('type') || ''; } catch (e) {}
+    return navLink('index.html', lbl('घर'), page === 'index.html' || page === '') +
+      navLink('coach.html', lbl('योजना'), page === 'coach.html' || page === 'meri-padhai.html') +
+      navLink('notes.html', lbl('पढ़ाई'), page === 'notes.html' || page === 'gk-hub.html' || page === 'current-affairs.html' || page === 'syllabus.html') +
+      navLink('tests.html?type=topic', lbl('अभ्यास'), page === 'tests.html' && q === 'topic') +
+      navLink('pyq.html', lbl('Test'), page === 'pyq.html' || (page === 'tests.html' && q !== 'topic' && q !== 'mock')) +
+      navLink('progress.html#notebook', lbl('गलती'), false) +
+      navLink('tests.html?type=mock', lbl('Mock'), page === 'tests.html' && q === 'mock') +
+      navLink('progress.html', lbl('मेरी Report'), page === 'progress.html' || page === 'profile.html');
   }
   function fixRootLinks(el) {
     if (!el) return;
@@ -1064,7 +1063,9 @@
   });
   var footInstall = document.getElementById('foot-install');
   if (footInstall) footInstall.addEventListener('click', startInstall);
-  if (document.body && page !== 'test.html' && !isStandaloneApp() && !installDismissed() &&
+  var consentDecided = false;
+  try { consentDecided = !!localStorage.getItem('ssca_analytics_consent_v1'); } catch (e) {}
+  if (document.body && page !== 'test.html' && !isStandaloneApp() && !installDismissed() && consentDecided &&
       (page === 'index.html' || page === '')) {
     var bar = document.createElement('div');
     bar.id = 'install-bar'; bar.className = 'install-bar';
