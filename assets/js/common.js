@@ -5,7 +5,10 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v203'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v206';
+  window.SITE_NAME = 'PYQ Ghar';
+  window.SITE_URL = 'https://pyqghar.com';
+  window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -660,7 +663,7 @@
   /* --- Preferences: theme, font size, UI language (persisted) --- */
   var PKEY = 'ssca_prefs_v1';
   var prefs = read(PKEY, {}) || {};
-  prefs.theme = (prefs.theme === 'dark' || prefs.theme === 'sepia') ? prefs.theme : 'light';
+  prefs.theme = (prefs.themeChosen && (prefs.theme === 'dark' || prefs.theme === 'light')) ? prefs.theme : 'sepia'; /* padhne wali theme default; student khud badle tabhi dusri */
   prefs.font = [0.85, 0.92, 1, 1.14, 1.28].indexOf(prefs.font) !== -1 ? prefs.font : 1;
   prefs.lang = prefs.lang === 'en' ? 'en' : 'hi';
   prefs.qlang = prefs.qlang === 'en' ? 'en' : 'hi';
@@ -669,6 +672,7 @@
     get: function () { return prefs; },
     set: function (patch) {
       Object.keys(patch).forEach(function (k) { prefs[k] = patch[k]; });
+      if (Object.prototype.hasOwnProperty.call(patch, 'theme')) prefs.themeChosen = true;
       write(PKEY, prefs); applyPrefs();
     }
   };
@@ -765,8 +769,8 @@
   if (header) {
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
-      '<a class="logo" href="./"><img class="logo-mark" src="' + ROOT + 'assets/logo-mark.svg" alt="Rajasthan PYQ logo" width="58" height="39"><span><b>Rajasthan PYQ</b><span>तेईस भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
-      '<a class="header-tg" href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer" title="Telegram Channel Join करो" aria-label="Telegram Channel Join करो"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg><span class="tg-txt">Telegram Join</span></a>' +
+      '<a class="logo" href="./"><img class="logo-mark" src="' + ROOT + 'assets/logo-mark.svg" alt="PYQ Ghar — तेईस भर्तियाँ, असली पेपर, रोज़ की पढ़ाई" width="174" height="60"></a>' +
+      '<a class="header-tg" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer" title="Telegram Channel Join करो" aria-label="Telegram Channel Join करो"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg><span class="tg-txt">Telegram Join</span></a>' +
       '<span class="font-pair" role="group" aria-label="अक्षर का आकार"><button type="button" class="pref-btn font-btn" id="hdr-font-down" title="अक्षर छोटे करो" aria-label="अक्षर छोटे करो">A−</button><button type="button" class="pref-btn font-btn" id="hdr-font-up" title="अक्षर बड़े करो" aria-label="अक्षर बड़े करो">A+</button></span>' +
       '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">' + window.t('search') + '</a>' +
       '<details class="pref-menu"><summary class="pref-btn" title="दिखावट की सेटिंग">' + window.t('menu') + '</summary>' +
@@ -827,6 +831,20 @@
         });
       }
     } catch (e) {}
+    /* PYQ Ghar shift: purane pate par aaye student ko data-suraksha suchna.
+       Login wala data server se naye pate par aa jayega; guest ko login/backup
+       ka raasta yahin dikhe, taaki phone-local progress peeche na chhoote. */
+    try {
+      if (location.hostname === 'rajasthanpyq.dpdns.org') {
+        var shift = document.createElement('div');
+        shift.className = 'desktop-notice';
+        shift.setAttribute('role', 'note');
+        shift.innerHTML = '<span>🏠 <b>हम PYQ Ghar हो गए हैं</b> — नया पता <b>pyqghar.com</b> है। ' +
+          'अपनी प्रगति सुरक्षित रखने के लिए <a href="login.html"><b>मुफ़्त लॉगिन</b></a> कर लो, ' +
+          'फिर नए पते पर वही खाता खोलो — डेटा साथ आएगा।</span>';
+        header.insertAdjacentElement('afterend', shift);
+      }
+    } catch (e) {}
     document.getElementById('pref-lang').addEventListener('click', function () {
       window.Prefs.set({ lang: prefs.lang === 'en' ? 'hi' : 'en' }); location.reload();
     });
@@ -873,14 +891,14 @@
       '<div><h4>संपर्क व नियम</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
-      '<li>Instagram: <a href="https://www.instagram.com/vishalvaishnav7023" target="_blank" rel="noopener noreferrer">vishalvaishnav7023</a></li>' +
-      '<li style="margin-top:10px"><a class="btn telegram" href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Telegram Channel Join करो</a></li>' +
-      '<li>Telegram: <a href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer">@rajasthanpyqv</a> — रोज़ की अपडेट यहीं मिलेगी</li>' +
+      '<li>Instagram: <a href="https://www.instagram.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
+      '<li style="margin-top:10px"><a class="btn telegram" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Telegram Channel Join करो</a></li>' +
+      '<li>Telegram: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a> — रोज़ की अपडेट यहीं मिलेगी</li>' +
       '<li><button type="button" class="foot-install" id="foot-install">📲 App Install करो — बिल्कुल Free</button></li>' +
       '<li><a href="login.html">लॉगिन / मेरा Account</a></li>' +
       '<li><a href="privacy.html">Privacy — गोपनीयता</a></li>' +
       '<li><a href="legal.html#disclaimer">Disclaimer</a> • <a href="legal.html#terms">Terms</a> • <a href="legal.html#copyright">Copyright / DMCA</a></li></ul></div></div>' +
-      '<p class="disclaimer"><b>© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</b> — व्याख्या, नोट्स, कुंजी-व्यवस्था और डिज़ाइन बिना अनुमति copy करके कहीं और लगाना/बेचना मना है।</p>' +
+      '<p class="disclaimer"><b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b> — व्याख्या, नोट्स, कुंजी-व्यवस्था और डिज़ाइन बिना अनुमति copy करके कहीं और लगाना/बेचना मना है।</p>' +
       '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (<span data-count="pyqTotal">—</span>) और करेंट अफेयर्स (<span data-count="caTotal">—</span>) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
       '</div>';
   }
@@ -927,13 +945,13 @@
     } else if (/android/i.test(ua)) {
       steps = '<li>Chrome के ऊपर-दाएँ <b>⋮ menu</b> दबाओ</li><li><b>“Install app”</b> या <b>“Add to Home screen”</b> चुनो</li><li><b>Install</b> दबाओ — app home screen पर आ जाएगा</li>';
     } else {
-      steps = '<li>Browser के address bar में <b>Install (⬇️/🖥️) icon</b> दबाओ</li><li>या menu (⋮) में <b>“Install Rajasthan PYQ”</b> चुनो</li><li><b>Install</b> दबाओ — app अलग window में खुलेगा</li>';
+      steps = '<li>Browser के address bar में <b>Install (⬇️/🖥️) icon</b> दबाओ</li><li>या menu (⋮) में <b>“Install PYQ Ghar”</b> चुनो</li><li><b>Install</b> दबाओ — app अलग window में खुलेगा</li>';
     }
     var box = document.createElement('div');
     box.id = 'install-help'; box.className = 'install-help'; box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'App install करने का तरीका');
     box.innerHTML = '<div class="install-help-card"><button type="button" class="install-close" aria-label="बंद करो">✕</button>' +
-      '<h3>📲 Rajasthan PYQ App — बिल्कुल Free</h3>' +
+      '<h3>📲 PYQ Ghar App — बिल्कुल Free</h3>' +
       '<p>Play Store की ज़रूरत नहीं है। यही website phone में app बनकर install हो जाएगी — icon home screen पर, बिना browser के खुलेगी, और एक बार खुले test offline भी चलेंगे।</p>' +
       '<ol>' + steps + '</ol>' +
       '<p class="install-note">Demo FREE है, पूरा content free login से, कोई payment नहीं, कोई extra जगह नहीं घेरता।</p></div>';

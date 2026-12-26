@@ -6,9 +6,9 @@
   var v = window.VACANCIES[exam];
   (function () {
     var label = v.label;
-    var t = label + ' — टेस्ट सीरीज़, सिलेबस, PYQ पेपर | Rajasthan PYQ';
+    var t = label + ' — टेस्ट सीरीज़, सिलेबस, PYQ पेपर | PYQ Ghar';
     var d = label + ' की मुफ़्त तैयारी: सिलेबस-आधारित टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर — सिर्फ़ इसी भर्ती के level पर, mix नहीं।';
-    var url = 'https://rajasthanpyq.dpdns.org/vacancy.html?exam=' + exam;
+    var url = 'https://pyqghar.com/vacancy.html?exam=' + exam;
     document.title = t;
     function setMeta(sel, attr, val) {
       var el = document.querySelector(sel);

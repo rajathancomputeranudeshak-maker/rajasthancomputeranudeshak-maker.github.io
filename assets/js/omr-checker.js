@@ -285,7 +285,7 @@
     var today = new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
     var head = '<div class="omr-card-head"><div><h2>राजस्थान CET (स्नातक स्तर) — संभावित परिणाम पत्र</h2>' +
-      '<p>Rajasthan PYQ • OMR Marks Checker • ' + esc(today) + '</p></div>' +
+      '<p>PYQ Ghar • OMR Marks Checker • ' + esc(today) + '</p></div>' +
       '<div class="omr-free">100% FREE</div></div>' +
       '<table class="omr-meta"><tbody>' +
       '<tr><th>नाम</th><td>' + esc(m.name || '—') + '</td><th>रोल नंबर</th><td>' + esc(m.roll || '—') + '</td></tr>' +
@@ -355,7 +355,7 @@
       '</tr></thead><tbody>' + rows + '</tbody></table></div>';
 
     var foot = '<p class="omr-foot">यह संभावित (estimated) परिणाम है, आधिकारिक परिणाम नहीं है। ' +
-      'अंतिम अंक RSSB की आधिकारिक key और परिणाम से ही तय होंगे। • <b>© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</b> • ' +
+      'अंतिम अंक RSSB की आधिकारिक key और परिणाम से ही तय होंगे। • <b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b> • ' +
       'सब कुछ मुफ़्त, कोई login नहीं; उत्तर सिर्फ़ इसी device के browser में save हैं, server पर कुछ नहीं गया।</p>';
 
     var rep = $('omr-report');

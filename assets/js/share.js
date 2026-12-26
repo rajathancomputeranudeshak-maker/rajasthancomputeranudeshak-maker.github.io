@@ -26,16 +26,16 @@
     var exam = new URLSearchParams(location.search).get('exam');
     var label = (exam && window.VACANCIES && window.VACANCIES[exam]) ? window.VACANCIES[exam].label : null;
     if (page === 'vacancy.html' && label)
-      return '📚 ' + label + ' की मुफ़्त तैयारी — सिलेबस, टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर एक ही जगह। Rajasthan PYQ पर बिल्कुल FREE:';
+      return '📚 ' + label + ' की मुफ़्त तैयारी — सिलेबस, टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर एक ही जगह। PYQ Ghar पर बिल्कुल FREE:';
     if (page === 'test.html')
-      return '📝 ये टेस्ट करके देखो — असली PYQ प्रश्न, टाइमर और पूरा विश्लेषण के साथ। Rajasthan PYQ पर बिल्कुल FREE:';
+      return '📝 ये टेस्ट करके देखो — असली PYQ प्रश्न, टाइमर और पूरा विश्लेषण के साथ। PYQ Ghar पर बिल्कुल FREE:';
     if (page === 'omr-checker.html')
       return '🧮 CET OMR Marks Checker — 150 उत्तर भरो, key आते ही संभावित अंक यहीं जानो। बिल्कुल FREE, login नहीं:';
-    return '📚 राजस्थान की 23 भर्तियों की मुफ़्त टेस्ट सीरीज़ — असली PYQ पेपर, टॉपिक टेस्ट, फुल मॉक और नोट्स। बिल्कुल FREE (© Vishal Vaishnav • Telegram: t.me/rajasthanpyqv):';
+    return '📚 राजस्थान की 23 भर्तियों की मुफ़्त टेस्ट सीरीज़ — असली PYQ पेपर, टॉपिक टेस्ट, फुल मॉक और नोट्स। बिल्कुल FREE (© Vishal Vaishnav • Telegram: t.me/Pyqghar):';
   }
   window.shareResultText = function (score, total, testTitle) {
     /* Result share ke liye hook — sirf student ke dabane par, score usi ka bheja hua. */
-    return '🏆 मैंने "' + testTitle + '" में ' + score + '/' + total + ' अंक बनाए! तुम भी करके देखो — Rajasthan PYQ पर बिल्कुल FREE:';
+    return '🏆 मैंने "' + testTitle + '" में ' + score + '/' + total + ' अंक बनाए! तुम भी करके देखो — PYQ Ghar पर बिल्कुल FREE:';
   };
   function build() {
     if (document.getElementById('share-bar')) return;
@@ -46,7 +46,7 @@
     bar.id = 'share-bar'; bar.className = 'wrap'; bar.setAttribute('aria-label', 'दोस्तों को भेजो');
     bar.innerHTML =
       '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:14px 0">' +
-      '<a class="btn small telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/rajasthanpyqv"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Channel Join करो</a>' +
+      '<a class="btn small telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/Pyqghar"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Channel Join करो</a>' +
       '<span style="font-weight:700">📤 दोस्तों को भेजो — मुफ़्त है:</span>' +
       '<a class="btn small" style="background:#25d366;color:#fff" target="_blank" rel="noopener noreferrer" href="' + wa + '">WhatsApp</a>' +
       '<a class="btn small" style="background:#229ed9;color:#fff" target="_blank" rel="noopener noreferrer" href="' + tg + '">Telegram पर भेजो</a>' +

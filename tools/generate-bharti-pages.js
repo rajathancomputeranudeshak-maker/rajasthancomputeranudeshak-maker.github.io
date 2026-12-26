@@ -12,8 +12,8 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const SITE = 'https://rajasthanpyq.dpdns.org';
-const VER = 'v196';
+const SITE = 'https://pyqghar.com';
+const VER = 'v206';
 
 global.window = {};
 require(path.join(ROOT, 'data/vacancy.js'));
@@ -56,7 +56,7 @@ function pageHtml(slug) {
   const title = seo[0] + ' PYQ — ' + seo[1] + ' टेस्ट';
   const desc = seo[1] + ' की मुफ़्त तैयारी — सिलेबस, टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर। Demo FREE, पूरा content free login से।';
   const pyqPapers = (COUNTS.pyqByExam && COUNTS.pyqByExam[slug]) || 0;
-  const shareText = '📚 ' + v.label + ' की मुफ़्त तैयारी — सिलेबस, टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर एक ही जगह। Rajasthan PYQ पर बिल्कुल FREE:';
+  const shareText = '📚 ' + v.label + ' की मुफ़्त तैयारी — सिलेबस, टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर एक ही जगह। PYQ Ghar पर बिल्कुल FREE:';
   const waShare = 'https://wa.me/?text=' + encodeURIComponent(shareText + '\n' + url);
   const tgShare = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(shareText);
 
@@ -101,7 +101,7 @@ function pageHtml(slug) {
         name: title,
         description: desc,
         inLanguage: 'hi',
-        isPartOf: { '@type': 'WebSite', name: 'Rajasthan PYQ', url: SITE + '/' },
+        isPartOf: { '@type': 'WebSite', name: 'PYQ Ghar', url: SITE + '/' },
         about: { '@type': 'Thing', name: v.label }
       },
       {
@@ -137,7 +137,7 @@ function pageHtml(slug) {
 '<meta property="og:image" content="' + SITE + '/assets/og-image.png">\n' +
 '<meta property="og:image:type" content="image/png">\n' +
 '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n' +
-'<meta property="og:site_name" content="Rajasthan PYQ">\n' +
+'<meta property="og:site_name" content="PYQ Ghar">\n' +
 '<meta property="og:locale" content="hi_IN">\n' +
 '<meta name="twitter:card" content="summary_large_image">\n' +
 '<meta name="twitter:title" content="' + esc(title) + '">\n' +
@@ -149,17 +149,17 @@ function pageHtml(slug) {
 '<meta name="mobile-web-app-capable" content="yes">\n' +
 '<meta name="apple-mobile-web-app-capable" content="yes">\n' +
 '<meta name="apple-mobile-web-app-status-bar-style" content="default">\n' +
-'<meta name="apple-mobile-web-app-title" content="Rajasthan PYQ">\n' +
+'<meta name="apple-mobile-web-app-title" content="PYQ Ghar">\n' +
 '<link rel="apple-touch-icon" href="../assets/icons/icon.svg">\n' +
 '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
 '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
 '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">\n' +
-'<script>try{var _p=JSON.parse(localStorage.getItem(\'ssca_prefs_v1\')||\'{}\');document.documentElement.setAttribute(\'data-theme\',_p.theme===\'dark\'?\'dark\':(_p.theme===\'sepia\'?\'sepia\':\'light\'));document.documentElement.style.setProperty(\'--fs\',[0.92,1,1.14,1.28].indexOf(_p.font)!==-1?_p.font:1);}catch(e){}</script>\n' +
+'<script>try{var _p=JSON.parse(localStorage.getItem(\'ssca_prefs_v1\')||\'{}\');document.documentElement.setAttribute(\'data-theme\',_p.themeChosen&&(_p.theme===\'dark\'||_p.theme===\'light\')?_p.theme:\'sepia\');document.documentElement.style.setProperty(\'--fs\',[0.92,1,1.14,1.28].indexOf(_p.font)!==-1?_p.font:1);}catch(e){}</script>\n' +
 '<link rel="stylesheet" href="../assets/css/style.css?' + VER + '">\n' +
 '<script type="application/ld+json">' + JSON.stringify(jsonLd) + '</script>\n' +
 '</head>\n<body>\n' +
 '<header class="site"><div class="wrap"><div class="header-in">' +
-'<a class="logo" href="../"><img class="logo-mark" src="../assets/logo-mark.svg" alt="Rajasthan PYQ logo" width="58" height="39"><span><b>Rajasthan PYQ</b><span>तेईस भर्तियाँ • असली पेपर • रोज़ की पढ़ाई</span></span></a>' +
+'<a class="logo" href="../"><img class="logo-mark" src="../assets/logo-mark.svg" alt="PYQ Ghar — तेईस भर्तियाँ, असली पेपर, रोज़ की पढ़ाई" width="174" height="60"></a>' +
 '</div></div></header>\n' +
 '<main><div class="wrap">\n' +
 '  <p class="sub" style="margin-top:0"><a href="../">होम</a> › <a href="../vacancy.html">भर्ती-वार तैयारी</a> › ' + esc(v.label) + '</p>\n' +
@@ -177,7 +177,7 @@ function pageHtml(slug) {
 '    <a class="btn ghost" href="../pyq.html">PYQ पेपर</a>\n' +
 '    <a class="btn ghost" href="../syllabus.html">सिलेबस</a>\n' +
 '    <a class="btn ghost" href="../coach.html">चयन कोच</a>\n' +
-'    <a class="btn telegram" href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Telegram Channel Join करो</a>\n' +
+'    <a class="btn telegram" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Telegram Channel Join करो</a>\n' +
 '  </div>\n' +
 (v.important
   ? '  <section class="panel"><h3>PYQ पेपर से सीख — कहाँ सबसे ज़्यादा अंक हैं</h3><p>' + esc(v.important) + '</p></section>\n'
@@ -187,7 +187,7 @@ sectionsHtml + '\n' +
 '  <h2 class="sec">आम सवाल</h2>\n' +
 faqHtml + '\n' +
 '  <section class="wrap" aria-label="दोस्तों को भेजो"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:14px 0">' +
-'<a class="btn small telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/rajasthanpyqv"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Channel Join करो</a>' +
+'<a class="btn small telegram" target="_blank" rel="noopener noreferrer" href="https://t.me/Pyqghar"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> Channel Join करो</a>' +
 '<span style="font-weight:700">📤 दोस्तों को भेजो — मुफ़्त है:</span>' +
 '<a class="btn small" style="background:#25d366;color:#fff" target="_blank" rel="noopener noreferrer" href="' + esc(waShare) + '">WhatsApp</a>' +
 '<a class="btn small" style="background:#229ed9;color:#fff" target="_blank" rel="noopener noreferrer" href="' + esc(tgShare) + '">Telegram पर भेजो</a>' +
@@ -198,9 +198,9 @@ faqHtml + '\n' +
 '<footer class="site"><div class="wrap">' +
 '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। ' +
 'परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें।</p>' +
-'<p><b>© Vishal Vaishnav • Rajasthan PYQ</b> • rajasthanpyq.dpdns.org • Telegram: <a href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer">t.me/rajasthanpyqv</a> — बिना अनुमति copy/बेचना मना है।</p><p>संपर्क: WhatsApp <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a> • ' +
-'Instagram <a href="https://www.instagram.com/vishalvaishnav7023" target="_blank" rel="noopener noreferrer">vishalvaishnav7023</a> • ' +
-'Telegram <a href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer">@rajasthanpyqv</a> • ' +
+'<p><b>© Vishal Vaishnav • PYQ Ghar</b> • pyqghar.com • Telegram: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">t.me/Pyqghar</a> — बिना अनुमति copy/बेचना मना है।</p><p>संपर्क: WhatsApp <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a> • ' +
+'Instagram <a href="https://www.instagram.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a> • ' +
+'Telegram <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a> • ' +
 '<a href="../privacy.html">Privacy</a> • <a href="../legal.html">नियम व Disclaimer</a></p>' +
 '</div></footer>\n' +
 '<script defer src="../data/site-counts.js?' + VER + '"></script>\n' +

@@ -423,8 +423,8 @@
       '.b{width:26px;height:26px;border:1.6px solid #333;border-radius:50%;display:inline-flex;' +
       'align-items:center;justify-content:center;font-size:12px}' +
       '@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}</style></head><body>' +
-      '<p style="font-size:12px;font-weight:700">© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</p><h2>OMR शीट — ' + esc(title) + ' (' + n + ' प्रश्न)</h2>' +
-      '<p><b>© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</b></p><p>नाम: __________________ &nbsp; तारीख़: __________ &nbsp; जो प्रश्न न आए उस पर E भरो, खाली मत छोड़ो।</p>' +
+      '<p style="font-size:12px;font-weight:700">© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</p><h2>OMR शीट — ' + esc(title) + ' (' + n + ' प्रश्न)</h2>' +
+      '<p><b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b></p><p>नाम: __________________ &nbsp; तारीख़: __________ &nbsp; जो प्रश्न न आए उस पर E भरो, खाली मत छोड़ो।</p>' +
       '<div class="grid">' + rows + '</div>' +
       '<script>window.onload=function(){window.print()}<\/script></body></html>');
     w.document.close();

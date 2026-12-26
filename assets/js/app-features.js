@@ -149,7 +149,7 @@
           source: q ? q.source : '', subject: q ? q.subject : '' });
         write(KEYS.reports, all);
         var src = q && q.source ? (window.cleanSource ? window.cleanSource(q.source) : q.source) : '';
-        var lines = ['⚑ गलत प्रश्न report — Rajasthan PYQ',
+        var lines = ['⚑ गलत प्रश्न report — PYQ Ghar',
           'प्रश्न ID: ' + qid,
           'प्रश्न: ' + (q ? String(q.q).slice(0, 200) : qid)];
         if (src) lines.push('स्रोत: ' + src);
@@ -211,11 +211,11 @@
       '.omr-n{width:30px;text-align:right;font-weight:700}.omr-b{display:inline-flex;align-items:center;gap:2px}' +
       '.omr-b i{display:inline-block;width:15px;height:15px;border:1.6px solid #111;border-radius:50%}' +
       '.note{font-size:12.5px;color:#333;margin-top:12px}@media print{button{display:none}}</style></head><body>' +
-      '<p style="font-size:12px;font-weight:700;margin:0 0 6px">© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</p>' +
+      '<p style="font-size:12px;font-weight:700;margin:0 0 6px">© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</p>' +
       '<h2>OMR अभ्यास शीट — ' + esc(title) + ' (' + count + ' प्रश्न)</h2>' +
       '<div class="meta"><span>नाम:</span><span>रोल नं:</span><span>तारीख़:</span><span>समय शुरू:</span><span>समय समाप्त:</span></div>' +
       '<div class="omr-grid">' + rows + '</div>' +
-      '<p class="note"><b>© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</b> — बिना अनुमति copy/बेचना मना है।</p>' +
+      '<p class="note"><b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b> — बिना अनुमति copy/बेचना मना है।</p>' +
       '<p class="note">नियम: गोला पूरा भरें • जो प्रश्न न आए उस पर <b>E</b> भरें (कटौती नहीं) • बिल्कुल खाली छोड़ने पर कटौती लगती है, 10% से ज़्यादा खाली = जोखिम।</p>' +
       '<button onclick="window.print()">Print / PDF सेव करें</button>' +
       '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
@@ -470,7 +470,7 @@
     });
     var waBtn = document.getElementById('report-wa');
     if (waBtn) waBtn.addEventListener('click', function () {
-      var lines = ['⚑ गलत प्रश्न report — Rajasthan PYQ (' + reports().length + ' प्रश्न)'];
+      var lines = ['⚑ गलत प्रश्न report — PYQ Ghar (' + reports().length + ' प्रश्न)'];
       reports().forEach(function (r, i) {
         lines.push((i + 1) + '. ID: ' + r.qid + ' — ग़लती: ' + String(r.reason || 'बिना कारण').slice(0, 120));
       });

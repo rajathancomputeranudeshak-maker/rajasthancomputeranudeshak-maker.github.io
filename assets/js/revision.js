@@ -15,7 +15,7 @@ function render(){
   html+='<h3>'+window.esc(sec.h)+'</h3><ul>'+pts.map(function(p){
    return '<li>'+window.esc(p)+'</li>';}).join('')+'</ul>';
  });
- html+='<p class="sub">कुल '+total+' मुख्य बिंदु, '+n.sections.length+' खंड — पूरा विवरण 80/20 नोट्स में। • <b>© Vishal Vaishnav • Rajasthan PYQ • rajasthanpyq.dpdns.org • Telegram: t.me/rajasthanpyqv</b> • सब कुछ FREE</p></article>';
+ html+='<p class="sub">कुल '+total+' मुख्य बिंदु, '+n.sections.length+' खंड — पूरा विवरण 80/20 नोट्स में। • <b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b> • सब कुछ FREE</p></article>';
  page.innerHTML=html;
 }
 sel.onchange=render; render();

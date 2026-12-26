@@ -96,7 +96,7 @@
       '<p class="sub">सुबह 10 बजे मिशन, रात 11 बजे पूरा हिसाब — Telegram पर, बिल्कुल मुफ़्त। STOP लिखते ही बंद।</p>' +
       '<p><a class="btn telegram" href="https://t.me/RAJASTHANPYQREPORTBOT" target="_blank" rel="noopener noreferrer">Telegram पर रोज़ रिपोर्ट पाओ</a></p>' +
       row('index.html#personal-report', '🏠', 'वेबसाइट पर आज की रिपोर्ट', '') +
-      row('https://t.me/rajasthanpyqv', '📢', 'Telegram चैनल से जुड़ो', 'रोज़ की जानकारी') +
+      row('https://t.me/Pyqghar', '📢', 'Telegram चैनल से जुड़ो', 'रोज़ की जानकारी') +
     '</section>' +
 
     '<section class="panel"><h2 class="sec" style="margin-top:0">⚙️ सेटिंग</h2>' +
@@ -180,7 +180,7 @@
         btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
       }
     }
-    mark('data-prof-theme', p.theme || 'light');
+    mark('data-prof-theme', p.theme || 'sepia');
     mark('data-prof-lang', p.lang === 'en' ? 'en' : 'hi');
     mark('data-prof-simple', p.simple ? 'on' : 'off');
   }
