@@ -959,6 +959,9 @@
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
       '<li>Instagram: <a href="https://www.instagram.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
+      '<li>YouTube: <a href="https://youtube.com/@pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
+      '<li>Facebook: <a href="https://facebook.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
+      '<li>X: <a href="https://x.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
       '<li style="margin-top:10px"><a class="btn telegram" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> टेलीग्राम चैनल से जुड़ो</a></li>' +
       '<li>टेलीग्राम: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a> — रोज़ की अपडेट यहीं मिलेगी</li>' +
       '<li><button type="button" class="foot-install" id="foot-install">App install करो — बिल्कुल FREE</button></li>' +
