@@ -70,9 +70,9 @@ let card = w.testCard(mock);
 assert.ok(card.includes('<b>150</b> प्रश्न') && card.includes('Unique प्रश्न <b>150</b>') &&
   card.includes('नए <b>150</b>'), 'meta card ginati');
 const ca = w.caCounts();
-assert.strictEqual(ca.total, 309, 'caCounts total meta par');
+assert.strictEqual(ca.total, 313, 'caCounts total meta par');
 assert.strictEqual(ca.caTests, 13, 'caCounts tests meta par');
-assert.ok(ca.pyqTopicQ > 0 && ca.latestQ === 40, 'caCounts qcount fallback: ' + JSON.stringify(ca));
+assert.ok(ca.pyqTopicQ > 0 && ca.latestQ === 44, 'caCounts qcount fallback: ' + JSON.stringify(ca));
 console.log('meta card + caCounts OK:', JSON.stringify(ca));
 
 /* seen bhara ho to unseen andaz nahi — null */
