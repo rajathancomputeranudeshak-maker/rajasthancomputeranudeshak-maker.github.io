@@ -138,7 +138,7 @@
           var b = document.createElement('div');
           b.id = 'focus-banner'; b.className = 'note';
           b.innerHTML = ' आपकी भर्ती: <b>' + label + '</b> — नीचे सिर्फ़ इसी भर्ती का content है। ' +
-            '<a href="login.html#profile">Profile से भर्ती बदलो</a>';
+            '<a href="profile.html">Profile से भर्ती बदलो</a>';
           hero.insertBefore(b, hero.firstChild);
         }
       } else if (!loggedIn()) {

@@ -1,8 +1,27 @@
 (function () {
   'use strict';
   var params = new URLSearchParams(location.search);
-  var exam = params.get('exam') || 'police';
-  if (!window.VACANCIES[exam]) exam = 'police';
+  var exam = params.get('exam');
+  /* v243 organise: exam na ho/galat ho to default Police nahi.
+     Chuni bharti (ssca_my_exam_v1) ho to wahi khule, warna 23 bharti
+     chunav suchi. Purane vacancy.html?exam= link barkarar. */
+  if (!exam || !window.VACANCIES[exam]) {
+    var chosen = null;
+    try { chosen = JSON.parse(localStorage.getItem('ssca_my_exam_v1')); } catch (e) {}
+    exam = (chosen && window.VACANCIES[chosen]) ? chosen : null;
+  }
+  if (!exam) {
+    document.title = 'अपनी भर्ती चुनो — 23 भर्तियाँ | PYQ Ghar';
+    document.getElementById('vacancy-root').innerHTML =
+      '<h2 class="sec">अपनी भर्ती चुनो — 23 भर्तियाँ</h2>' +
+      '<p class="sub">जिस भर्ती की तैयारी कर रहे हो, वही चुनो — syllabus, test, mock, असली PYQ पेपर और विश्लेषण सिर्फ़ उसी भर्ती के मिलेंगे, स्तर नहीं मिलेगा।</p>' +
+      '<nav class="bharti-grid" aria-label="23 भर्ती चुनो">' +
+      window.VACANCY_ORDER.map(function (e) {
+        return '<a class="chip bharti-chip" href="vacancy.html?exam=' + e + '">' +
+          window.esc(window.VACANCIES[e].label) + '</a>';
+      }).join('') + '</nav>';
+    return;
+  }
   var v = window.VACANCIES[exam];
   (function () {
     var label = v.label;

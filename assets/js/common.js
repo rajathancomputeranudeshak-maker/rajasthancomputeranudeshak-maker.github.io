@@ -834,8 +834,8 @@
       (active ? ' class="active" aria-current="page"' : '') + '>' + label + '</a>';
   }
   /* 5 mukhya raste: har page par ek jaise; active sirf asal page par.
-     Bharti link bina chunav ke index par jaata hai, isliye use index par
-     active nahi dikhana — active sirf vacancy page par. */
+     Bharti link: chuni bharti ho to usi ka hub, na ho to vacancy.html
+     par 23 bharti chunav suchi (v243) — active sirf vacancy page par. */
   function mainNavLinks(bottom) {
     var bhartiHref = myExamHref();
     function lbl(ico, txt) { return bottom ? ico + '<span>' + txt + '</span>' : ico + ' ' + txt; }
@@ -897,24 +897,8 @@
     document.getElementById('pref-font-down').addEventListener('click', fontDown);
     document.getElementById('hdr-font-up').addEventListener('click', fontUp);
     document.getElementById('hdr-font-down').addEventListener('click', fontDown);
-    /* Mobile suchna patti: desktop/laptop salah + A-/A+ jaankari.
-       Sirf mobile, test page par nahi, band karne par 7 din chup. */
-    try {
-      var noticeKey = 'ssca_desktop_notice_until';
-      var noticeUntil = Number(localStorage.getItem(noticeKey) || 0);
-      if (window.innerWidth <= 820 && page !== 'test.html' && Date.now() > noticeUntil) {
-        var notice = document.createElement('div');
-        notice.className = 'desktop-notice';
-        notice.setAttribute('role', 'note');
-        notice.innerHTML = '<span><b>बेहतर अनुभव के लिए</b> इस website को <b>डेस्कटॉप साइट / लैपटॉप</b> में खोलो — मोबाइल पर सुधार चल रहा है। अक्षर छोटे-बड़े करने के लिए ऊपर <b>A− / A+</b> दबाओ।</span>' +
-          '<button type="button" class="desktop-notice-x" aria-label="सूचना बंद करो">✕</button>';
-        header.insertAdjacentElement('afterend', notice);
-        notice.querySelector('.desktop-notice-x').addEventListener('click', function () {
-          try { localStorage.setItem(noticeKey, String(Date.now() + 7 * 24 * 60 * 60 * 1000)); } catch (e) {}
-          notice.remove();
-        });
-      }
-    } catch (e) {}
+    /* Mobile desktop/laptop notice hataya (v243 organise): mobile-first
+       student ko pehle hi kamzor anubhav ka sanket nahi dena hai. */
     /* PYQ Ghar shift: purane pate par aaye student ko data-suraksha suchna.
        Login wala data server se naye pate par aa jayega; guest ko login/backup
        ka raasta yahin dikhe, taaki phone-local progress peeche na chhoote. */
@@ -997,7 +981,7 @@
   window.fillCounts();
   function myExamHref(){try{var e=JSON.parse(localStorage.getItem('ssca_my_exam_v1'));
     if(window.VACANCIES && window.VACANCIES[e])return 'vacancy.html?exam='+e;}catch(x){}
-    return 'index.html';}
+    return 'vacancy.html';}
   /* Mobile bottom nav — wahi 5 mukhya raste, angutha-pahunch me */
   if (page === 'test.html' && document.body) document.body.classList.add('test-mode');
   if (document.body && page !== 'test.html') {
