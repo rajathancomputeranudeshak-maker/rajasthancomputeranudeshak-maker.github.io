@@ -53,8 +53,8 @@ function pageHtml(slug) {
   const v = VACANCIES[slug];
   const url = SITE + '/bharti/' + slug + '.html';
   const seo = SEO[slug] || [v.label, v.label];
-  const title = seo[0] + ' PYQ — ' + seo[1] + ' टेस्ट';
-  const desc = seo[1] + ' की मुफ़्त तैयारी — सिलेबस, टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर। Demo FREE, पूरा content free login से।';
+  const title = seo[0] + ' PYQ Mock Test — ' + seo[1] + ' FREE test series | PYQ Ghar';
+  const desc = seo[1] + ' FREE test series — purane paper jawab sahit, topic test aur full mock. Aadhe test bina login, baaki free login se, paisa kahin nahi.';
   const pyqPapers = (COUNTS.pyqByExam && COUNTS.pyqByExam[slug]) || 0;
   const shareText = '📚 ' + v.label + ' की मुफ़्त तैयारी — सिलेबस, टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर एक ही जगह। PYQ Ghar पर बिल्कुल FREE:';
   const waShare = 'https://wa.me/?text=' + encodeURIComponent(shareText + '\n' + url);
