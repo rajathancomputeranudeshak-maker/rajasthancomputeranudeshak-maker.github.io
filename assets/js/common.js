@@ -5,10 +5,10 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v244';
+  window.SITE_VER = 'v245';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
-  window.DATA_VER = 'd241';
+  window.DATA_VER = 'd245';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -922,8 +922,10 @@
   }
   var footer = document.getElementById('site-footer');
   if (footer) {
-    /* 23 bharti saaf samuh me (details me band, footer lamba nahi);
-       padhai ke mukhya link hamesha dikhte hain. */
+    /* v245 footer sametna: dikhne me saaf, link ek bhi kam nahi.
+       23 bharti ek band khand ke andar 5 samuh me, padhai ke 4 mukhya
+       link khule + baaki band samuh me, sampark ek jagah band samuh me.
+       SEO ke saare link page par rahte hain, bas bheed nahi dikhti. */
     var FOOT_BHARTI = [
       ['CET व सामान्य', [['chaturth','चतुर्थ श्रेणी'],['cetgrad','CET स्नातक'],['cetsr','CET 12वीं'],['ldc','LDC / कनिष्ठ सहायक'],['jracct','कनिष्ठ लेखाकार'],['eoro','EO / RO']]],
       ['पुलिस व वर्दी', [['police','पुलिस कांस्टेबल'],['si','पुलिस SI'],['jail','जेल प्रहरी'],['vanrakshak','वन रक्षक'],['vanpal','वनपाल']]],
@@ -941,39 +943,42 @@
       '<div class="wrap"><div class="foot-grid">' +
       '<div><h4>राजस्थान की 23 भर्तियों की test series</h4>' +
       '<p class="foot-tagline">जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।</p>' +
-      '<p>syllabus-आधारित topic test, full mock और असली PYQ पेपर — हर भर्ती अलग, स्तर नहीं मिलाया जाता। सब कुछ FREE है — आधे test बिना login, बाकी free login से।</p>' +
+      '<p>असली PYQ पेपर, topic test और full mock — हर भर्ती अलग, स्तर नहीं मिलाया जाता। सब कुछ FREE है: आधे test बिना login, बाकी free login से।</p>' +
       '<p><a href="syllabus.html">सभी 23 भर्तियों का syllabus →</a></p></div>' +
-      '<div><h4>भर्तियाँ (23)</h4>' + bhartiHtml + '</div>' +
+      '<div><h4>भर्तियाँ (23)</h4>' +
+      '<details class="foot-group"><summary>सभी 23 भर्तियाँ खोलो</summary>' + bhartiHtml + '</details></div>' +
       '<div><h4>पढ़ाई</h4><ul>' +
       '<li><a href="tests.html?type=mock">full mock test</a></li>' +
       '<li><a href="pyq.html">PYQ पेपर</a></li>' +
-      '<li><a href="coach.html">चयन कोच</a></li>' +
       '<li><a href="notes.html">80/20 notes</a></li>' +
+      '<li><a href="current-affairs.html">Current Affairs</a></li></ul>' +
+      '<details class="foot-group"><summary>और पढ़ाई के साधन (9)</summary><ul>' +
+      '<li><a href="coach.html">चयन कोच</a></li>' +
       '<li><a href="gk-hub.html">GK विशेष केंद्र</a></li>' +
-      '<li><a href="current-affairs.html">Current Affairs</a></li>' +
       '<li><a href="revision.html">एक-पृष्ठ दोहराव</a></li>' +
       '<li><a href="omr-checker.html">CET OMR जाँच</a></li>' +
       '<li><a href="meri-padhai.html#g8-hard">Hard Challenge</a></li>' +
       '<li><a href="analysis.html">PYQ विश्लेषण</a></li>' +
       '<li><a href="progress.html">मेरी प्रगति</a></li>' +
       '<li><a href="profile.html">मेरी Profile</a></li>' +
-      '<li><a href="saathi.html">Saathi features — सब FREE</a></li></ul></div>' +
+      '<li><a href="saathi.html">Saathi features — सब FREE</a></li></ul></details></div>' +
       '<div><h4>संपर्क व नियम</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
+      '<li><a class="btn telegram" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> टेलीग्राम चैनल से जुड़ो</a></li>' +
+      '<li><button type="button" class="foot-install" id="foot-install">App install करो — बिल्कुल FREE</button></li>' +
+      '<li><a href="login.html">login / मेरा account</a></li></ul>' +
+      '<details class="foot-group"><summary>संपर्क के बाकी रास्ते</summary><ul>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
       '<li>Instagram: <a href="https://www.instagram.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
       '<li>YouTube: <a href="https://youtube.com/@pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
       '<li>Facebook: <a href="https://facebook.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
       '<li>X: <a href="https://x.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
-      '<li style="margin-top:10px"><a class="btn telegram" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> टेलीग्राम चैनल से जुड़ो</a></li>' +
       '<li>टेलीग्राम: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a> — रोज़ की अपडेट यहीं मिलेगी</li>' +
-      '<li><button type="button" class="foot-install" id="foot-install">App install करो — बिल्कुल FREE</button></li>' +
-      '<li><a href="login.html">login / मेरा account</a></li>' +
-      '<li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfm-MNonFCOEcWi-eQjthQLHrUyJzV_T69Adtcqwf0JX-Cw5Q/viewform" target="_blank" rel="noopener noreferrer">Galti Report / Feedback</a></li>' +
-      '<li><a href="privacy.html">गोपनीयता</a></li>' +
-      '<li><a href="legal.html#disclaimer">अस्वीकरण</a> • <a href="legal.html#terms">शर्तें</a> • <a href="legal.html#copyright">कॉपीराइट / DMCA</a></li></ul></div></div>' +
+      '<li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfm-MNonFCOEcWi-eQjthQLHrUyJzV_T69Adtcqwf0JX-Cw5Q/viewform" target="_blank" rel="noopener noreferrer">Galti Report / Feedback</a></li></ul></details>' +
+      '<ul><li><a href="privacy.html">गोपनीयता</a> • <a href="legal.html#disclaimer">अस्वीकरण</a> • <a href="legal.html#terms">शर्तें</a> • <a href="legal.html#copyright">कॉपीराइट / DMCA</a></li></ul></div></div>' +
       '<p class="disclaimer"><b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b> — व्याख्या, notes, answer key-व्यवस्था और डिज़ाइन बिना अनुमति नकल करके कहीं और लगाना या बेचना मना है।</p>' +
-      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास website है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा pattern, syllabus और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (<span data-count="pyqTotal">—</span>) और Current Affairs (<span data-count="caTotal">—</span>) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
+      '<details class="foot-group"><summary>ज़रूरी जानकारी</summary>' +
+      '<p>यह एक स्वतंत्र अभ्यास website है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा pattern, syllabus और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (<span data-count="pyqTotal">—</span>) और Current Affairs (<span data-count="caTotal">—</span>) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p></details>' +
       '</div>';
   }
   fixRootLinks(header);
