@@ -1219,3 +1219,22 @@ header.site,.hero,.score-hero,.coach-banner,.sprint-banner{background:var(--blue
 .order-meta dt{color:var(--muted);flex:none}
 .order-meta dd{margin:0;font-weight:700;text-align:right;word-break:break-all}
 @media(max-width:520px){.order-meta div{flex-direction:column;gap:2px}.order-meta dd{text-align:left}}
+
+/* v233 PageSpeed CLS sudhar (27 Dec 2026): JS se bharne wale hisso ki
+   jagah pehle se rakhi, taaki load par page hile nahi. Design wahi. */
+header.site{min-height:142px}
+footer.site{min-height:220px}
+#onboard:empty,#daily-hub:empty{min-height:180px}
+#morning-msg:empty,#today-path:empty,#personal-report:empty,
+#part-aaj:empty,#part-revision:empty{min-height:120px}
+#hero-stats{min-height:76px}
+img.logo-mark{aspect-ratio:58/39}
+@media(max-width:720px){
+  header.site{min-height:89px}
+  body{padding-bottom:64px}
+  body.test-mode{padding-bottom:0}
+  /* Mobile suchna patti ab neeche tairti hai, page ko dhakelti nahi */
+  .desktop-notice{position:fixed;left:12px;right:12px;bottom:72px;z-index:61;
+    border:1px solid #f0d48a;border-radius:12px;
+    box-shadow:0 8px 24px rgba(15,23,42,.18)}
+}
