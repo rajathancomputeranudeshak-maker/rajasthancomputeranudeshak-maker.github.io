@@ -1,6 +1,6 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v224';
+var CACHE = 'ssca-test-series-v225';
 var DATA_CACHE = 'pyqghar-data-v1'; /* data chunk cache update par nahi mit-ta */
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
