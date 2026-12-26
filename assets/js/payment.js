@@ -110,7 +110,7 @@
     return ensureAuthConfig().then(function () {
       return postJson(restUrl('rpc/get_my_student_code'), {})
         .then(function (code) {
-          return fetch(restUrl('payment_orders?select=receipt,plan,amount_paise,status,razorpay_payment_id,created_at,paid_at,refunded_at&order=created_at.desc&limit=20'),
+          return fetch(restUrl('payment_orders?select=receipt,student_code,plan,amount_paise,status,razorpay_order_id,razorpay_payment_id,refund_amount_paise,created_at,paid_at,refunded_at&user_id=eq.' + encodeURIComponent(user().id) + '&order=created_at.desc&limit=50'),
             { headers: headers(false) })
             .then(function (r) { return r.ok ? r.json() : []; })
             .then(function (orders) { return { code: code, orders: Array.isArray(orders) ? orders : [] }; });
@@ -124,6 +124,7 @@
     return loadMine().then(function (mine) {
       if (!mine) return;
       document.querySelectorAll('[data-pay-history]').forEach(function (el) { el.innerHTML = historyHtml(mine); });
+      document.querySelectorAll('[data-order-list]').forEach(function (el) { el.innerHTML = ordersHtml(mine); bindOrderButtons(el); });
     });
   }
 
@@ -162,6 +163,140 @@
       '<span class="saathi-note">(यह कभी नहीं बदलेगी — भुगतान की हर दिक्कत में यही नंबर बताना)</span></p>' +
       (rows ? '<h3>मेरे भुगतान</h3><ul class="pay-history">' + rows + '</ul>'
             : '<p class="saathi-note">अभी कोई भुगतान नहीं हुआ है।</p>');
+  }
+
+
+  /* ---- ऑर्डर / लेन-देन tab (Vishal aadesh 26 Dec 20:02 IST) ----
+     Sirf apna data: RLS ke saath-saath query me user_id filter bhi hai.
+     Khaali ho to imaandar sandesh, jhootha order kabhi nahi. */
+  function planLabel(plan) {
+    return {
+      saathi_test_1: '₹1 भुगतान परीक्षण — 1 दिन Saathi',
+      saathi_99_6m: 'PYQ Ghar Saathi — ₹99 / 6 महीने'
+    }[plan] || esc(plan || 'योजना');
+  }
+  function orderStatusHindi(st) {
+    return {
+      created: 'अधूरा — भुगतान पूरा नहीं हुआ',
+      paid: 'भुगतान सफल',
+      failed: 'असफल',
+      refunded: 'धनवापसी हो गई',
+      partially_refunded: 'आंशिक धनवापसी हो गई'
+    }[st] || esc(st || '');
+  }
+  function fmtDateTime(t) {
+    if (!t) return '';
+    try {
+      return new Date(t).toLocaleString('hi-IN', {
+        day: 'numeric', month: 'long', year: 'numeric',
+        hour: 'numeric', minute: '2-digit'
+      });
+    } catch (e) { return ''; }
+  }
+  function orderHtml(o, code) {
+    var when = fmtDateTime(o.paid_at || o.created_at);
+    var helpExtra = 'Student ID: ' + (o.student_code || code || '') +
+      '\nरसीद नंबर: ' + (o.receipt || '') +
+      (o.razorpay_payment_id ? '\nPayment ID: ' + o.razorpay_payment_id : '') +
+      '\nरकम: ' + rupees(o.amount_paise) + '\nस्थिति: ' + orderStatusHindi(o.status);
+    return '<li class="order-item">' +
+      '<div class="order-head"><b>' + planLabel(o.plan) + '</b>' +
+      '<span class="order-amount">' + rupees(o.amount_paise) + '</span></div>' +
+      '<p class="order-status order-status-' + esc(o.status || '') + '">' + orderStatusHindi(o.status) + '</p>' +
+      '<dl class="order-meta">' +
+      (when ? '<div><dt>तारीख़ और समय</dt><dd>' + esc(when) + '</dd></div>' : '') +
+      '<div><dt>रसीद नंबर</dt><dd>' + esc(o.receipt || '—') + '</dd></div>' +
+      '<div><dt>Student ID</dt><dd>' + esc(o.student_code || code || '—') + '</dd></div>' +
+      (o.razorpay_payment_id ? '<div><dt>Payment ID</dt><dd>' + esc(o.razorpay_payment_id) + '</dd></div>' : '') +
+      (o.refunded_at ? '<div><dt>धनवापसी तारीख़</dt><dd>' + esc(fmtDateTime(o.refunded_at)) +
+        (o.refund_amount_paise ? ' • ' + rupees(o.refund_amount_paise) : '') + '</dd></div>' : '') +
+      '</dl>' +
+      '<div class="btn-row">' +
+      '<button type="button" class="btn ghost" data-copy-receipt="' + esc(o.receipt || '') + '">रसीद नंबर कॉपी करो</button>' +
+      '</div><p class="saathi-note" data-copy-note aria-live="polite"></p>' +
+      '<p class="saathi-note">पैसा अटका हो तो रसीद नंबर और स्क्रीनशॉट के साथ सहायता लो:</p>' +
+      helpLinks(helpExtra) + '</li>';
+  }
+  function ordersHtml(mine) {
+    if (!user()) {
+      return '<p>अपने ऑर्डर देखने के लिए पहले मुफ़्त लॉगिन करो।</p>' +
+        '<div class="btn-row"><a class="btn saffron" href="login.html?next=profile.html">मुफ़्त लॉगिन करो</a></div>';
+    }
+    if (!mine) {
+      return '<p>ऑर्डर सर्वर से नहीं आ पाए — इंटरनेट जाँचकर दोबारा कोशिश करो। पढ़ाई पर कोई असर नहीं है।</p>' +
+        '<div class="btn-row"><button type="button" class="btn ghost" data-order-retry>दोबारा कोशिश करो</button></div>';
+    }
+    var head = '<p>तुम्हारी पक्की <b>Student ID: ' + esc(mine.code || '—') + '</b> ' +
+      '<span class="saathi-note">(यह कभी नहीं बदलेगी)</span></p>';
+    if (!mine.orders.length) {
+      return head + '<p><b>अभी कोई ऑर्डर नहीं है।</b></p>' +
+        '<p class="saathi-note">जब कोई भुगतान होगा, उसका ऑर्डर, रसीद नंबर और स्थिति यहीं दिखेगी। ' +
+        'PYQ पढ़ाई हमेशा मुफ़्त है।</p>' +
+        '<div class="btn-row"><a class="btn ghost" href="saathi.html">Saathi योजना देखो</a></div>';
+    }
+    return head + '<ul class="order-list">' +
+      mine.orders.map(function (o) { return orderHtml(o, mine.code); }).join('') + '</ul>';
+  }
+  function bindOrderButtons(scope) {
+    if (!scope || !scope.querySelectorAll) return;
+    scope.querySelectorAll('[data-copy-receipt]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy-receipt') || '';
+        var item = btn.closest ? btn.closest('.order-item') : null;
+        var note = item ? item.querySelector('[data-copy-note]') : null;
+        function done(ok) {
+          if (note) note.textContent = ok
+            ? 'रसीद नंबर कॉपी हो गया: ' + text
+            : 'कॉपी नहीं हो पाया — रसीद नंबर ऊपर लिखा है: ' + text;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        } else {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta); done(!!ok);
+          } catch (e) { done(false); }
+        }
+      });
+    });
+    scope.querySelectorAll('[data-order-retry]').forEach(function (btn) {
+      btn.addEventListener('click', function () { renderOrders(); });
+    });
+  }
+  function renderOrders() {
+    var boxes = document.querySelectorAll('[data-order-list]');
+    if (!boxes.length) return;
+    boxes.forEach(function (el) { el.innerHTML = '<p class="loading-note">लोड हो रहा है…</p>'; });
+    if (!user()) {
+      boxes.forEach(function (el) { el.innerHTML = ordersHtml(null); });
+      return;
+    }
+    loadMine().then(function (mine) {
+      boxes.forEach(function (el) { el.innerHTML = ordersHtml(mine); bindOrderButtons(el); });
+    });
+  }
+  /* Profile ke andar tab: प्रोफ़ाइल | ऑर्डर / लेन-देन.
+     Neeche wale 5 tab barkarar, nav me bheed nahi. */
+  function bindProfileTabs() {
+    var tabs = document.querySelectorAll('[data-profile-tab]');
+    if (!tabs.length) return;
+    function show(name) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-profile-tab') === name;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-profile-pane]').forEach(function (pane) {
+        pane.hidden = pane.getAttribute('data-profile-pane') !== name;
+      });
+      if (name === 'orders') renderOrders();
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-profile-tab')); });
+    });
+    if (window.location && window.location.hash === '#orders') show('orders');
   }
 
   function paySectionHtml() {
@@ -267,6 +402,7 @@
     });
     loadMine().then(function (mine) {
       document.querySelectorAll('[data-pay-history]').forEach(function (el) { el.innerHTML = historyHtml(mine); });
+      document.querySelectorAll('[data-order-list]').forEach(function (el) { el.innerHTML = ordersHtml(mine); bindOrderButtons(el); });
     });
   }
 
@@ -450,7 +586,9 @@
       });
   }
 
-  window.PyqPayment = { renderAll: renderAll, loadMine: loadMine };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderAll);
-  else renderAll();
+  window.PyqPayment = { renderAll: renderAll, loadMine: loadMine, renderOrders: renderOrders,
+    _test: { planLabel: planLabel, orderStatusHindi: orderStatusHindi, orderHtml: orderHtml, ordersHtml: ordersHtml } };
+  function init() { renderAll(); bindProfileTabs(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
 <script>try{var _p=JSON.parse(localStorage.getItem('ssca_prefs_v1')||'{}');document.documentElement.setAttribute('data-theme',_p.themeChosen&&(_p.theme==='dark'||_p.theme==='light')?_p.theme:'sepia');}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=213">
+<link rel="stylesheet" href="assets/css/style.css?v=214">
 </head>
 <body>
 <header class="site" id="site-header"></header>
@@ -26,19 +26,30 @@
   <div class="wrap">
     <h1 class="sec" style="margin-top:0">👤 मेरी प्रोफ़ाइल</h1>
     <p class="sub">आपकी भर्ती, प्रगति और सेटिंग — सब एक जगह। कुछ खोजना नहीं पड़ेगा।</p>
-    <div data-saathi-card></div>
-    <div data-payment-box></div>
-    <div id="profile-app"><p class="loading-note">लोड हो रहा है…</p></div>
+    <nav class="profile-tabs" role="tablist" aria-label="प्रोफ़ाइल भाग">
+      <button type="button" role="tab" aria-selected="true" class="profile-tab active" data-profile-tab="profile">मेरी प्रोफ़ाइल</button>
+      <button type="button" role="tab" aria-selected="false" class="profile-tab" data-profile-tab="orders">ऑर्डर / लेन-देन</button>
+    </nav>
+    <div data-profile-pane="profile">
+      <div data-saathi-card></div>
+      <div data-payment-box></div>
+      <div id="profile-app"><p class="loading-note">लोड हो रहा है…</p></div>
+    </div>
+    <section class="panel" data-profile-pane="orders" hidden>
+      <h2>ऑर्डर / लेन-देन</h2>
+      <p class="sub">तुम्हारे सारे ऑर्डर एक जगह — रसीद नंबर, रकम और स्थिति के साथ। सिर्फ़ तुम्हारा अपना हिसाब दिखता है।</p>
+      <div data-order-list><p class="loading-note">लोड हो रहा है…</p></div>
+    </section>
   </div>
 </main>
 <footer class="site" id="site-footer"></footer>
 <script defer src="data/site-counts.js?v=202"></script>
 <script defer src="data/vacancy.js?v=202"></script>
-<script defer src="assets/js/common.js?v=213"></script>
+<script defer src="assets/js/common.js?v=214"></script>
 <script defer src="assets/js/coach-core.js?v=202"></script>
 <script defer src="assets/js/profile.js?v=202"></script>
 <script defer src="assets/js/saathi.js?v=210"></script>
 <script defer src="data/payment-config.js?v=210"></script>
-<script defer src="assets/js/payment.js?v=213"></script>
+<script defer src="assets/js/payment.js?v=214"></script>
 </body>
 </html>

@@ -1195,3 +1195,22 @@ header.site,.hero,.score-hero,.coach-banner,.sprint-banner{background:var(--blue
 .panel,.exam-card,.rasta-card,.coach-banner,.today-path,.saathi-card{border-radius:8px;box-shadow:none}
 .btn{border-radius:8px;box-shadow:none}
 .free-badge{border-radius:4px}
+
+/* v214 ऑर्डर / लेन-देन tab — saada, theme var se, chamak nahi */
+.profile-tabs{display:flex;gap:8px;margin:14px 0}
+.profile-tab{flex:1;min-height:48px;padding:10px 8px;font:inherit;font-size:16px;font-weight:700;
+  color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.profile-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.order-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:12px}
+.order-item{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--card)}
+.order-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:16.5px}
+.order-amount{font-weight:800;white-space:nowrap}
+.order-status{font-weight:800;margin:8px 0}
+.order-status-paid{color:var(--green)}
+.order-status-failed{color:#b3261e}
+.order-status-created{color:var(--amber)}
+.order-meta{display:grid;gap:6px;margin:10px 0}
+.order-meta div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:6px}
+.order-meta dt{color:var(--muted);flex:none}
+.order-meta dd{margin:0;font-weight:700;text-align:right;word-break:break-all}
+@media(max-width:520px){.order-meta div{flex-direction:column;gap:2px}.order-meta dd{text-align:left}}
