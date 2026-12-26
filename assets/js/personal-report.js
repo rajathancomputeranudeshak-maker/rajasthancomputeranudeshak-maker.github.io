@@ -194,6 +194,26 @@
           if (out) out.textContent = 'Code नहीं बन पाया — internet check करके दोबारा try करो। पढ़ाई पर कोई असर नहीं।';
           return;
         }
+        /* Purana access_token (1 ghante me expire) error deta tha —
+           pehle refresh karo, phir code banao. */
+        var fresh = Promise.resolve(session);
+        if (session.refresh_token && session.expires_at &&
+            session.expires_at - Math.floor(Date.now() / 1000) < 300) {
+          fresh = fetch(String(cfg.url).replace(/\/+$/, '') + '/auth/v1/token?grant_type=refresh_token', {
+            method: 'POST',
+            headers: { apikey: cfg.anonKey, 'content-type': 'application/json' },
+            body: JSON.stringify({ refresh_token: session.refresh_token })
+          }).then(function (r) { return r.ok ? r.json() : session; })
+            .then(function (d) {
+              if (d && d.access_token) {
+                d.expires_at = d.expires_at || (Math.floor(Date.now() / 1000) + (d.expires_in || 3600));
+                try { localStorage.setItem('ssca_auth_session_v1', JSON.stringify(d)); } catch (e) {}
+                return d;
+              }
+              return session;
+            }).catch(function () { return session; });
+        }
+        fresh.then(function (s2) { session = s2;
         fetch(String(cfg.url).replace(/\/+$/, '') + '/rest/v1/rpc/create_telegram_link_code', {
           method: 'POST',
           headers: {
@@ -213,6 +233,7 @@
         }).catch(function () {
           b.disabled = false;
           if (out) out.textContent = 'Code नहीं बन पाया — login/internet check करके दोबारा try करो। पढ़ाई पर कोई असर नहीं।';
+        });
         });
       });
     };
