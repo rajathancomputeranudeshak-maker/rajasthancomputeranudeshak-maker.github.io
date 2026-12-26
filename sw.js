@@ -1,13 +1,13 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v218';
+var CACHE = 'ssca-test-series-v219';
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
   'tests.html', 'test.html', 'pyq.html', 'analysis.html',
   'syllabus.html', 'progress.html', 'gk-hub.html', 'notes.html',
-  '404.html','login.html','profile.html','saathi.html','assets/js/saathi.js?v=210','assets/js/payment.js?v=210','data/payment-config.js?v=210','assets/js/login-theme.js?v=201','assets/js/login-page.js?v=201','privacy.html','legal.html','assets/js/profile.js?v=201','assets/js/premium.js?v=170','assets/js/auth.js?v=201','assets/js/views.js?v=170','data/auth-config.js?v=170','current-affairs.html','revision.html','omr-checker.html','meri-padhai.html','assets/js/omr-checker.js?v=170','data/omr-keys.js?v=170','assets/js/top10.js?v=170','assets/js/ux-upgrade.js?v=170','assets/js/ca-page.js?v=170','assets/js/focus.js?v=170','assets/js/share.js?v=170','assets/js/revision.js?v=170', 'assets/css/style.css?v=201',
+  '404.html','login.html','profile.html','saathi.html','assets/js/saathi.js?v=210','assets/js/payment.js?v=210','data/payment-config.js?v=210','assets/js/login-theme.js?v=201','assets/js/login-page.js?v=201','privacy.html','legal.html','assets/js/profile.js?v=201','assets/js/premium.js?v=170','assets/js/auth.js?v=201','assets/js/views.js?v=170','data/auth-config.js?v=170','current-affairs.html','revision.html','omr-checker.html','meri-padhai.html','assets/js/omr-checker.js?v=170','data/omr-keys.js?v=170','assets/js/top10.js?v=170','assets/js/ux-upgrade.js?v=170','assets/js/ca-page.js?v=170','assets/js/focus.js?v=170','assets/js/share.js?v=170','assets/js/revision.js?v=170', 'assets/css/style.css?v=218',
   'assets/js/analysis.js?v=170', 'assets/js/app-features.js?v=170', 'assets/js/app-features2.js?v=170', 'assets/js/attempt.js?v=170',
-  'assets/js/cards.js?v=170', 'assets/js/coach-core.js?v=170', 'assets/js/coach.js?v=170','assets/js/coach-collapse.js?v=170', 'assets/js/common.js?v=170',
+  'assets/js/cards.js?v=170', 'assets/js/coach-core.js?v=170', 'assets/js/coach.js?v=170','assets/js/coach-collapse.js?v=170', 'assets/js/common.js?v=218',
   'assets/js/figure.js?v=170', 'assets/js/gk-hub.js?v=170', 'assets/js/home.js?v=170', 'assets/js/personal-report.js?v=170', 'assets/js/notes8020.js?v=170',
   'assets/js/progress.js?v=170', 'assets/js/pyq.js?v=170', 'assets/js/syllabus.js?v=170', 'assets/js/tests.js?v=170',
   'assets/js/vacancy.js?v=170', 'assets/js/feature389.js?v=170', 'assets/js/guide8.js?v=170', 'data/bank-index.js?v=170', 'data/site-counts.js?v=170', 'data/gk-hub-data.js?v=170', 'data/tests-meta.js?v=170',

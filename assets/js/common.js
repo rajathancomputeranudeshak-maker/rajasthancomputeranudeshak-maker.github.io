@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v217';
+  window.SITE_VER = 'v218';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -948,32 +948,42 @@
     var ua = navigator.userAgent || '';
     var steps;
     if (/iphone|ipad|ipod/i.test(ua)) {
-      steps = '<li>नीचे <b>Share</b> बटन दबाओ</li><li><b>“Add to Home Screen”</b> चुनो</li><li><b>Add</b> दबाओ — ऐप Home स्क्रीन पर आ जाएगा</li>';
+      steps = '<li>नीचे <b>Share</b> button दबाओ</li><li><b>“Add to Home Screen”</b> चुनो</li><li><b>Add</b> दबाओ — app Home screen पर आ जाएगा</li>';
     } else if (/android/i.test(ua)) {
-      steps = '<li>Chrome के ऊपर-दाएँ <b>⋮ मेनू</b> दबाओ</li><li><b>“Install app”</b> या <b>“Add to Home screen”</b> चुनो</li><li><b>Install</b> दबाओ — ऐप Home स्क्रीन पर आ जाएगा</li>';
+      steps = '<li>Chrome के ऊपर-दाएँ <b>⋮ menu</b> दबाओ</li><li><b>“Install app”</b> या <b>“Add to Home screen”</b> चुनो</li><li>नाम <b>PYQ Ghar</b> और पता <b>pyqghar.com</b> देखकर <b>Install</b> दबाओ</li>';
     } else {
-      steps = '<li>ब्राउज़र के पता-पट्टी में <b>Install</b> वाला चिह्न दबाओ</li><li>या मेनू (⋮) में <b>“Install PYQ Ghar”</b> चुनो</li><li><b>Install</b> दबाओ — ऐप अलग विंडो में खुलेगा</li>';
+      steps = '<li>Browser के address bar में <b>Install</b> वाला निशान दबाओ</li><li>या menu (⋮) में <b>“Install PYQ Ghar”</b> चुनो</li><li>नाम <b>PYQ Ghar</b> और पता <b>pyqghar.com</b> देखकर <b>Install</b> दबाओ</li>';
     }
     var box = document.createElement('div');
     box.id = 'install-help'; box.className = 'install-help'; box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'App install करने का तरीका');
     box.innerHTML = '<div class="install-help-card"><button type="button" class="install-close" aria-label="बंद करो">✕</button>' +
-      '<h3>PYQ Ghar ऐप — बिल्कुल FREE</h3>' +
-      '<p>Play Store की ज़रूरत नहीं है। यही website phone में ऐप बनकर इंस्टॉल हो जाएगी — चिह्न Home स्क्रीन पर रहेगा, बिना ब्राउज़र के खुलेगी, और एक बार खुले test offline भी चलेंगे।</p>' +
-      '<ol>' + steps + '</ol>' +
-      '<p class="install-note">Demo FREE है, PYQ पढ़ाई free login से, कोई अतिरिक्त जगह नहीं घेरता।</p></div>';
+      '<h3>PYQ Ghar app — install बिल्कुल FREE</h3>' +
+      '<p>यह Play Store का app नहीं है और कोई सरकारी app भी नहीं है। यही website <b>pyqghar.com</b> phone में shortcut app बनकर install होती है, ताकि पढ़ाई एक tap में खुले।</p>' +
+      '<ul class="install-trust">' +
+      '<li><b>Install करने पर कोई पैसा नहीं कटेगा।</b> Bank, card, UPI PIN या OTP install के समय कभी नहीं मांगा जाएगा।</li>' +
+      '<li>Payment सिर्फ तब होता है जब तुम खुद Saathi premium लो — वह भी Razorpay की सुरक्षित screen पर, तुम्हारी मर्ज़ी से। PYQ पढ़ाई FREE है।</li>' +
+      '<li>कुछ phone Play Store के बाहर वाले app पर warning दिखाते हैं। आगे तभी बढ़ो जब नाम <b>PYQ Ghar</b>, logo और पता <b>pyqghar.com</b> सही दिखे। नाम या पता अलग हो तो install मत करो।</li>' +
+      '<li>बनाया है: <b>Vishal Vaishnav</b> • Telegram: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">t.me/Pyqghar</a> • Helpline WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
+      '</ul>' +
+      (deferredInstall ? '<button type="button" class="install-go" id="install-go">समझ गया — अब install करो</button>' : '<ol>' + steps + '</ol>') +
+      '<p class="install-note">Demo FREE है, PYQ पढ़ाई free login से। <a href="privacy.html">Privacy</a> • <a href="legal.html#terms">Terms</a> • <a href="legal.html#payment">Payment और Refund</a></p></div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) { if (e.target === box || e.target.className === 'install-close') box.remove(); });
-  }
-  function startInstall() {
-    if (isStandaloneApp()) { showInstallHelp(); return; }
-    if (deferredInstall) {
-      var promptEvent = deferredInstall; deferredInstall = null;
+    var go = document.getElementById('install-go');
+    if (go) go.addEventListener('click', function () {
+      var promptEvent = deferredInstall; deferredInstall = null; box.remove();
+      if (!promptEvent) { showInstallHelp(); return; }
       promptEvent.prompt();
       if (promptEvent.userChoice) promptEvent.userChoice.then(function (choice) {
         if (choice && choice.outcome !== 'accepted') showInstallHelp();
       }).catch(function () { showInstallHelp(); });
-    } else { showInstallHelp(); }
+    });
+  }
+  function startInstall() {
+    /* Pehle trust sandesh, phir asal install — bina samjhaye seedha
+       browser dialog nahi, taaki warning dekh kar shak na ho. */
+    showInstallHelp();
   }
   window.startAppInstall = startInstall;
   window.addEventListener('beforeinstallprompt', function (e) {
