@@ -17,7 +17,7 @@
   };
   if (state.subject !== 'all' && !(window.SUBJECTS && window.SUBJECTS[state.subject])) state.subject = 'all';
   function pageSize() { return window.innerWidth <= 720 ? 12 : 24; }
-  var CA_NOTE = window.caNote ? window.caNote() : 'करेंट अफेयर्स — महीना-वार टेस्ट';
+  var CA_NOTE = window.caNote ? window.caNote() : 'Current Affairs — महीना-वार test';
 
   function chips(elId, options, key) {
     var el = document.getElementById(elId);
@@ -32,7 +32,7 @@
     });
   }
   chips('f-exam', [['all', 'सभी'], ['chaturth', 'चतुर्थ श्रेणी'], ['cetgrad', 'CET स्नातक'], ['cetsr', 'CET 12वीं'], ['ldc', 'LDC'], ['si', 'पुलिस SI'], ['pashu', 'पशु परिचर'], ['reet', 'REET अध्यापक'], ['ras', 'RAS प्रारम्भिक'], ['grade2', '2nd Grade अध्यापक'], ['lab', 'प्रयोगशाला सहायक'], ['jail', 'जेल प्रहरी'], ['lecturer', 'स्कूल व्याख्याता'], ['vanrakshak', 'वन रक्षक'], ['vanpal', 'वनपाल'], ['agri', 'कृषि पर्यवेक्षक'], ['mahila', 'महिला पर्यवेक्षक'], ['jracct', 'कनिष्ठ लेखाकार'], ['eoro', 'EO/RO'], ['suchna', 'सूचना सहायक'], ['anudeshak', 'कंप्यूटर अनुदेशक'], ['police', 'पुलिस कांस्टेबल'], ['patwar', 'पटवार'], ['vdo', 'VDO'], ['library', 'PYQ Library']], 'exam');
-  chips('f-type', [['all', 'सभी'], ['topic', 'टॉपिक टेस्ट'], ['mock', 'फुल मॉक'], ['pyq', 'PYQ टेस्ट']], 'type');
+  chips('f-type', [['all', 'सभी'], ['topic', 'topic test'], ['mock', 'full mock'], ['pyq', 'PYQ test']], 'type');
   chips('f-status', [['all', 'सभी'], ['attempted', 'दिए हुए'], ['pending', 'बाकी']], 'status');
 
   var sel = document.getElementById('f-subject');
@@ -80,7 +80,7 @@
   function ensureUnseenData() {
     if (state.sort !== 'unseen-first' || window.TESTS_FULL || !window.loadTestsFull) return;
     var line = document.getElementById('count-line');
-    if (line) line.textContent = 'नए प्रश्नों का हिसाब लोड हो रहा है…';
+    if (line) line.textContent = 'नए प्रश्नों का हिसाब load हो रहा है…';
     window.loadTestsFull().then(function () { if (state.sort === 'unseen-first') render(); })
       .catch(function () {
         if (line) line.textContent = 'नए प्रश्नों का हिसाब लोड नहीं हुआ — internet check करके sort दोबारा चुनो।';
@@ -141,11 +141,11 @@
     var ownNote = '';
     if (state.exam !== 'all' && state.exam !== 'library') {
       var ownN = base.filter(function (t) { return t.exam === state.exam; }).length;
-      ownNote = ' • इनमें इस भर्ती के अपने ' + ownN + ' टेस्ट, बाकी साझा common विषय + GK/CA टेस्ट हैं';
+      ownNote = ' • इनमें इस भर्ती के अपने ' + ownN + ' test, बाकी साझा common विषय + GK/CA test हैं';
     }
     document.getElementById('count-line').textContent =
-      list.length + ' टेस्ट दिख रहे हैं (कुल ' + total + ') • दिए हुए ' + attemptedCount + ' • बाकी ' + pendingCount + ownNote +
-      ' — हर टेस्ट में समय, नेगेटिव मार्किंग और अंत में पूरा विश्लेषण मिलेगा।';
+      list.length + ' test दिख रहे हैं (कुल ' + total + ') • दिए हुए ' + attemptedCount + ' • बाकी ' + pendingCount + ownNote +
+      ' — हर test में समय, नेगेटिव मार्किंग और अंत में पूरा विश्लेषण मिलेगा।';
     var caNote = document.getElementById('ca-note');
     if (caNote) {
       var showCa = state.subject === 'current' || state.q === 'ca' ||
@@ -168,7 +168,7 @@
         var from = (state.page - 1) * size + 1, to = Math.min(list.length, state.page * size);
         pager.innerHTML =
           '<button type="button" class="btn ghost small" data-page="prev"' + (state.page <= 1 ? ' disabled' : '') + '>← पिछला</button>' +
-          '<span class="pager-info">पेज ' + state.page + ' / ' + pages + ' • ' + from + '–' + to + ' / ' + list.length + ' टेस्ट</span>' +
+          '<span class="pager-info">page ' + state.page + ' / ' + pages + ' • ' + from + '–' + to + ' / ' + list.length + ' test</span>' +
           '<button type="button" class="btn ghost small" data-page="next"' + (state.page >= pages ? ' disabled' : '') + '>अगला →</button>';
         Array.prototype.forEach.call(pager.querySelectorAll('[data-page]'), function (b) {
           b.addEventListener('click', function () {

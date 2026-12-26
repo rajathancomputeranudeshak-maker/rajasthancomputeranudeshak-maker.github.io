@@ -61,14 +61,14 @@
       var timer = setTimeout(function () {
         if (done) return; done = true; authConfigPromise = null;
         if (authReady()) resolve(authCfg());
-        else reject(new Error('Payment की तैयारी पूरी नहीं हो पाई। इंटरनेट जाँचकर पेज दोबारा खोलो और फिर कोशिश करो। पैसा नहीं कटा है।'));
+        else reject(new Error('Payment की तैयारी पूरी नहीं हो पाई। इंटरनेट जाँचकर page दोबारा खोलो और फिर कोशिश करो। पैसा नहीं कटा है।'));
       }, 10000);
       function finish(ok) {
         if (done) return; done = true; clearTimeout(timer);
         if (ok && authReady()) resolve(authCfg());
         else {
           authConfigPromise = null;
-          reject(new Error('Payment की तैयारी पूरी नहीं हो पाई। इंटरनेट जाँचकर पेज दोबारा खोलो और फिर कोशिश करो। पैसा नहीं कटा है।'));
+          reject(new Error('Payment की तैयारी पूरी नहीं हो पाई। इंटरनेट जाँचकर page दोबारा खोलो और फिर कोशिश करो। पैसा नहीं कटा है।'));
         }
       }
       try {
@@ -153,7 +153,7 @@
 
   function historyHtml(mine) {
     if (!user()) return '';
-    if (!mine) return '<p class="saathi-note">Student ID सर्वर से नहीं आ पाई — इंटरनेट जाँचकर पेज दोबारा खोलो। पढ़ाई पर कोई असर नहीं है।</p>';
+    if (!mine) return '<p class="saathi-note">Student ID सर्वर से नहीं आ पाई — इंटरनेट जाँचकर page दोबारा खोलो। पढ़ाई पर कोई असर नहीं है।</p>';
     var rows = mine.orders.map(function (o) {
       return '<li><b>' + esc(o.receipt) + '</b> • ' + rupees(o.amount_paise) + ' • ' + statusHindi(o.status) +
         '<br><span class="saathi-note">' + fmtDate(o.paid_at || o.created_at) +
@@ -318,7 +318,7 @@
       '<div class="btn-row"><button type="button" class="btn saffron" data-pay-now>' +
       '' + esc(plan.label || 'Payment करो') + '</button></div>' +
       '<p class="saathi-note">UPI / card / netbanking — Payment Razorpay की सुरक्षित स्क्रीन पर होगा, ' +
-      'card की जानकारी इस वेबसाइट पर कभी नहीं आती। अपने आप दोबारा पैसा नहीं कटेगा (auto-renew नहीं है)।</p>';
+      'card की जानकारी इस website पर कभी नहीं आती। अपने आप दोबारा पैसा नहीं कटेगा (auto-renew नहीं है)।</p>';
   }
 
   var STATUS_STYLE = {
@@ -449,7 +449,7 @@
     if (err && (err.status === 401 || err.status === 403)) {
       if (paidMaybe) {
         return { msg: 'login expire हो गया है। यदि पैसा कट गया है तो घबराओ मत — ' +
-          'सर्वर पर जाँच चल रही है और plan अपने आप चालू हो जाएगी। थोड़ी देर में पेज दोबारा खोलकर देखो; ' +
+          'सर्वर पर जाँच चल रही है और plan अपने आप चालू हो जाएगी। थोड़ी देर में page दोबारा खोलकर देखो; ' +
           'फिर भी चालू न हो तो Student ID + screenshot helpline पर भेजो, पैसा वापस या plan — एक ज़रूर मिलेगा।' };
       }
       return {
@@ -519,7 +519,7 @@
     }
 
     var stage = 'taiyaari';
-    setStatus(el, 'Payment तैयार हो रहा है… थोड़ा wait करो, पेज बंद मत करो।', 'info');
+    setStatus(el, 'Payment तैयार हो रहा है… थोड़ा wait करो, page बंद मत करो।', 'info');
     ensureAuthConfig()
       .then(function () {
         stage = 'order';
@@ -558,7 +558,7 @@
       })
       .then(function (r) {
         stage = 'verify';
-        setStatus(el, 'Payment मिल गया है, सर्वर पर जाँच हो रही है… पेज बंद मत करो।', 'info');
+        setStatus(el, 'Payment मिल गया है, सर्वर पर जाँच हो रही है… page बंद मत करो।', 'info');
         return postJson(fnUrl('verify-payment'), {
           razorpay_order_id: r.resp.razorpay_order_id,
           razorpay_payment_id: r.resp.razorpay_payment_id,

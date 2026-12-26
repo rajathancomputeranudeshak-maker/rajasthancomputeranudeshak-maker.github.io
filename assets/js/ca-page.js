@@ -5,9 +5,9 @@ var months=tests.filter(function(t){return /^ca-\d{4}-\d\d$/.test(t.id);})
  .sort(function(a,b){return b.id.localeCompare(a.id);});
 var mixed=tests.filter(function(t){return /^ca-mixed-\d$/.test(t.id);});
 var hn=document.getElementById('ca-hero-note');
-if(hn)hn.textContent=(window.caNote?window.caNote():'करेंट अफेयर्स')+' • राजस्थान + भारत, World करेंट अफेयर्स नहीं।';
+if(hn)hn.textContent=(window.caNote?window.caNote():'Current Affairs')+' • राजस्थान + भारत, World Current Affairs नहीं।';
 var m=document.getElementById('ca-months');
-if(m)m.innerHTML=months.length?months.map(window.testCard).join(''):'<div class="empty">अभी कोई महीना टेस्ट नहीं है।</div>';
+if(m)m.innerHTML=months.length?months.map(window.testCard).join(''):'<div class="empty">अभी कोई महीना test नहीं है।</div>';
 var x=document.getElementById('ca-mixed');
 if(x)x.innerHTML=mixed.length?mixed.map(window.testCard).join(''):'<div class="empty">Mixed Mock जल्द आएँगे।</div>';
 
@@ -17,8 +17,8 @@ var exam=null; try{exam=JSON.parse(localStorage.getItem('ssca_my_exam_v1'));}cat
 var bh=document.getElementById('ca-bharti');
 if(bh){
   var label=(window.VACANCIES&&window.VACANCIES[exam])?window.VACANCIES[exam].label:null;
-  bh.innerHTML=label?('🎯 <b>'+label+'</b> में करेंट अफेयर्स: <b>'+(W[exam]||'सामान्य ज्ञान खंड के अंदर आता है — pakki sankhya syllabus me alag se nahi hai')+'</b>। नीचे Rajasthan + India theory महीना-दर-महीना है, भर्ती बदलनी हो तो <a href="login.html#profile">Profile</a> से बदलो।')
-    :'अपनी भर्ती <a href="login.html#profile">Profile</a> में चुनो — यहाँ दिखेगा कि उसमें करेंट अफेयर्स कितना आता है। नीचे Rajasthan + India theory महीना-दर-महीना है।';
+  bh.innerHTML=label?(' <b>'+label+'</b> में Current Affairs: <b>'+(W[exam]||'सामान्य ज्ञान खंड के अंदर आता है — pakki sankhya syllabus me alag se nahi hai')+'</b>। नीचे Rajasthan + India theory महीना-दर-महीना है, भर्ती बदलनी हो तो <a href="login.html#profile">Profile</a> से बदलो।')
+    :'अपनी भर्ती <a href="login.html#profile">Profile</a> में चुनो — यहाँ दिखेगा कि उसमें Current Affairs कितना आता है। नीचे Rajasthan + India theory महीना-दर-महीना है।';
 }
 /* Theory accordion: har point prashn ki verified vyakhya se */
 var th=document.getElementById('ca-theory'), pts=window.CA_THEORY||[];
@@ -34,7 +34,7 @@ if(th&&pts.length){
         return '<h3>'+window.esc(c)+' ('+cats[c].length+')</h3><ul>'+
           cats[c].map(function(p){return '<li>'+window.esc(p.t)+' <span class="sub">['+(p.r==='rajasthan'?'राजस्थान':'भारत')+']</span></li>';}).join('')+'</ul>';
       }).join('')+
-      '<p><a class="btn" href="test.html?id=ca-'+m+'">इस महीने का टेस्ट दो →</a></p></details>';
+      '<p><a class="btn" href="test.html?id=ca-'+m+'">इस महीने का test दो →</a></p></details>';
   }).join('');
 }
 })();

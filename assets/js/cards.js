@@ -1,8 +1,8 @@
 /* Test card renderer shared by home/tests/progress */
 (function () {
   'use strict';
-  var EXAM_LABEL = { chaturth: 'चतुर्थ श्रेणी कर्मचारी', cetgrad: 'CET स्नातक स्तर', cetsr: 'CET वरिष्ठ माध्यमिक (12वीं)', ldc: 'LDC / कनिष्ठ सहायक', si: 'पुलिस SI', pashu: 'पशु परिचर', reet: 'REET / तृतीय श्रेणी अध्यापक', ras: 'RAS प्रारम्भिक', grade2: 'वरिष्ठ अध्यापक / 2nd Grade', lab: 'प्रयोगशाला सहायक', jail: 'जेल प्रहरी', lecturer: 'स्कूल व्याख्याता / 1st Grade', vanrakshak: 'वन रक्षक', vanpal: 'वनपाल', agri: 'कृषि पर्यवेक्षक', mahila: 'महिला पर्यवेक्षक', jracct: 'कनिष्ठ लेखाकार', eoro: 'EO / RO (नगर निकाय)', suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक', gk: 'GK Special (सभी भर्तियाँ)', supplementary: 'पूरक — सिलेबस से बाहर', library: 'PYQ Library (RSSB + RPSC)' };
-  var TYPE_LABEL = { topic: 'टॉपिक टेस्ट', mock: 'फुल मॉक', pyq: 'PYQ टेस्ट', coach: 'चयन कोच' };
+  var EXAM_LABEL = { chaturth: 'चतुर्थ श्रेणी कर्मचारी', cetgrad: 'CET स्नातक स्तर', cetsr: 'CET वरिष्ठ माध्यमिक (12वीं)', ldc: 'LDC / कनिष्ठ सहायक', si: 'पुलिस SI', pashu: 'पशु परिचर', reet: 'REET / तृतीय श्रेणी अध्यापक', ras: 'RAS प्रारम्भिक', grade2: 'वरिष्ठ अध्यापक / 2nd Grade', lab: 'प्रयोगशाला सहायक', jail: 'जेल प्रहरी', lecturer: 'स्कूल व्याख्याता / 1st Grade', vanrakshak: 'वन रक्षक', vanpal: 'वनपाल', agri: 'कृषि पर्यवेक्षक', mahila: 'महिला पर्यवेक्षक', jracct: 'कनिष्ठ लेखाकार', eoro: 'EO / RO (नगर निकाय)', suchna: 'सूचना सहायक', anudeshak: 'कंप्यूटर अनुदेशक', police: 'पुलिस कांस्टेबल', patwar: 'पटवार', vdo: 'VDO (ग्राम विकास अधिकारी)', both: 'सूचना सहायक + अनुदेशक', gk: 'GK Special (सभी भर्तियाँ)', supplementary: 'पूरक — syllabus से बाहर', library: 'PYQ Library (RSSB + RPSC)' };
+  var TYPE_LABEL = { topic: 'topic test', mock: 'full mock', pyq: 'PYQ test', coach: 'चयन कोच' };
 
   window.testCard = function (t, examCtx) {
     var best = window.Store.bestFor(t.id);
@@ -32,7 +32,7 @@
     var poolTotal = t.poolTotal;
     if (t.type === 'topic' && qn < 10 && poolTotal && qn < poolTotal) {
       poolHtml = '<div class="meta"><span>छोटा पूल: इस विषय के कुल <b>' + poolTotal +
-        '</b> असली प्रश्नों में से टॉपिक टेस्ट में <b>' + qn + '</b> — बाकी PYQ पेपर/मॉक में हैं (दोहराव अधिकतम 2 बार का नियम)</span></div>';
+        '</b> असली प्रश्नों में से topic test में <b>' + qn + '</b> — बाकी PYQ पेपर/mock में हैं (दोहराव अधिकतम 2 बार का नियम)</span></div>';
     }
     return '<article class="tcard">' +
       '<div class="tags"><span class="tag ' + t.type + '">' + (TYPE_LABEL[t.type] || t.type || '') + '</span>' +
@@ -46,9 +46,9 @@
       (best ? '<div class="best">सर्वश्रेष्ठ स्कोर: ' + best.score + '/' + best.maxScore + ' (' + best.percent + '%) • ' + attempts + ' प्रयास</div>' : '') +
       '<div class="spacer"></div>' +
       (window.Focus && !window.Focus.canStart(t.id)
-        ? '<a class="btn" href="' + window.Focus.loginUrl('test.html?id=' + t.id) + '">🔒 Free login से खोलो</a>'
+        ? '<a class="btn" href="' + window.Focus.loginUrl('test.html?id=' + t.id) + '"> Free login से खोलो</a>'
         : '<a class="btn" href="test.html?id=' + encodeURIComponent(t.id) + '">' +
-          (attempts ? 'फिर से टेस्ट दें' : (window.Focus && !window.Focus.loggedIn() ? 'Demo टेस्ट शुरू करें' : 'टेस्ट शुरू करें')) + '</a>') + '</article>';
+          (attempts ? 'फिर से test दें' : (window.Focus && !window.Focus.loggedIn() ? 'Demo test शुरू करें' : 'test शुरू करें')) + '</a>') + '</article>';
   };
   window.EXAM_LABEL = EXAM_LABEL;
   window.TYPE_LABEL = TYPE_LABEL;

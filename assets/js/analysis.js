@@ -24,8 +24,8 @@
        kabhi match nahi hota tha). DSA/SAD/IT jaise vishay ka topic test
        hai hi nahi — khaali list ka link dene ke bajaye saaf likho. */
     var list = (window.TESTS || []).filter(function (x) { return x.type === 'topic' && x.subject === subject; });
-    if (!list.length) return '<span class="sub">टॉपिक टेस्ट नहीं — मॉक/PYQ पेपर में</span>';
-    var html = '<a href="tests.html?type=topic&subject=' + subject + '">टॉपिक टेस्ट (' + list.length + ')</a>';
+    if (!list.length) return '<span class="sub">topic test नहीं — mock/PYQ पेपर में</span>';
+    var html = '<a href="tests.html?type=topic&subject=' + subject + '">topic test (' + list.length + ')</a>';
     html += ' • <a href="test.html?id=' + encodeURIComponent(list[0].id) + '">पहला PYQ सेट</a>';
     return html;
   }
@@ -212,11 +212,11 @@
   function crossCheckHtml() {
     if (!window.VACANCIES) return '';
     return '<h2 class="sec">बाहर के विश्लेषण से तुलना (YouTube/web) बनाम हमारे PYQ</h2>' +
-      '<p class="sub">हर भर्ती के महत्वपूर्ण विषय बाहर के syllabus/YouTube-channel विश्लेषण से जाँचे गए हैं; अंतिम प्राथमिकता ऊपर की असली PYQ गिनती से है। जहाँ बाहर की जानकारी हमारे PYQ से अलग है, वहाँ PYQ ही माना गया है।</p>' +
+      '<p class="sub">हर भर्ती के महत्वपूर्ण विषय बाहर के syllabus/YouTube-channel विश्लेषण से जाँचे गए हैं; अंतिम priority ऊपर की असली PYQ गिनती से है। जहाँ बाहर की जानकारी हमारे PYQ से अलग है, वहाँ PYQ ही माना गया है।</p>' +
       window.VACANCY_ORDER.map(function (e) { var v = window.VACANCIES[e];
         return '<section class="panel" style="margin-top:12px"><h3>' + window.esc(v.label) + '</h3><p>' + window.esc(v.important) + '</p>' +
           '<p class="sub">स्रोत: ' + v.sources.map(function (x) { return window.esc(x[0]); }).join(' • ') +
-          ' • <a href="vacancy.html?exam=' + e + '">भर्ती पेज →</a></p></section>'; }).join('');
+          ' • <a href="vacancy.html?exam=' + e + '">भर्ती page →</a></p></section>'; }).join('');
   }
   function allExamsHtml() {
     return crossCheckHtml() + examSection('पुलिस कांस्टेबल — विषय-वार PYQ विश्लेषण',
@@ -226,7 +226,7 @@
       '3 असली पेपर (2021, 2025 की दो shift)। हटाए गए/figure प्रश्न छोड़े गए।',
       [paperCounts('pat2021a', '2021'), paperCounts('pat2025s1', '2025 Shift-1'), paperCounts('pat2025s2', '2025 Shift-2')], 'patwar') +
     examSection('VDO (ग्राम विकास अधिकारी) — विषय-वार PYQ विश्लेषण',
-      '6 असली पेपर: 2025, Mains 2021, Pre 2021 की चार shift। नोट: 2021 में Pre+Mains थे, 2025 से CET के बाद एक पेपर है — Pre का पैटर्न अलग था, trend सावधानी से पढ़ें।',
+      '6 असली पेपर: 2025, Mains 2021, Pre 2021 की चार shift। नोट: 2021 में Pre+Mains थे, 2025 से CET के बाद एक पेपर है — Pre का pattern अलग था, trend सावधानी से पढ़ें।',
       [paperCounts('vdop2021s1', 'Pre 2021 S1'), paperCounts('vdop2021s2', 'Pre 2021 S2'), paperCounts('vdop2021s3', 'Pre 2021 28Dec'), paperCounts('vdop2021s4', 'Pre 2021 S4'), paperCounts('vdom2021', 'Mains 2021'), paperCounts('vdo2025', '2025')], 'vdo') +
     examSection('सूचना सहायक — विषय-वार PYQ विश्लेषण',
       'ईमानदार नोट: सिर्फ़ एक पेपर (2023, परीक्षा 21 Jan 2024) उपलब्ध है, इसलिए trend नहीं बन सकता — भार उसी एक पेपर का है।',
@@ -274,7 +274,7 @@
     return '<h2 class="sec">बार-बार आने वाले विषय (सबसे अधिक लाभ)</h2>' +
       '<p class="sub">सभी 23 भर्तियों के कुल <b>' + R.generatedFrom + ' असली PYQ</b> गिनकर बनाया गया — practice/AI प्रश्न शामिल नहीं, PYQ Library के 28 पेपर भी नहीं (वे किसी एक भर्ती के नहीं हैं)। ' +
       'पुलिस के PYQ सबसे ज़्यादा हैं, इसलिए पुलिस-भारी उपविषय ऊपर दिखेंगे; अपनी भर्ती का कॉलम देखें, और Coach में यही High-Yield सिर्फ़ आपकी भर्ती के PYQ से बनता है। ' +
-      'उपविषय का नाम डेटा में जैसा दर्ज है वैसा ही गिना गया है — हिंदी/English नाम वाला एक ही उपविषय अलग-अलग गिना जा सकता है।</p>' +
+      'उपविषय का नाम data में जैसा दर्ज है वैसा ही गिना गया है — हिंदी/English नाम वाला एक ही उपविषय अलग-अलग गिना जा सकता है।</p>' +
       '<h3>Top 30 उपविषय — सबसे ज़्यादा बार आए</h3>' +
       '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>#</th><th>उपविषय</th><th>कुल बार</th>' +
       '<th>किस भर्ती में कितने</th><th>फैलाव</th><th>अभ्यास</th></tr></thead><tbody>' + subRows + '</tbody></table></div>' +
@@ -317,7 +317,7 @@
     }).join('');
     return '<h2 class="sec" id="bharti-' + exam + '">' + window.esc(v.label) + ' — PYQ विश्लेषण</h2>' +
       '<p class="sub">कुल <b>' + grand + ' असली PYQ</b> (' + papers.length + ' पेपर) से गिना गया — सिर्फ़ इसी भर्ती के पेपर, दूसरी भर्ती का level mix नहीं। ' +
-      '<a href="vacancy.html?exam=' + exam + '">भर्ती पेज (सिलेबस/मॉक/PYQ) →</a></p>' +
+      '<a href="vacancy.html?exam=' + exam + '">भर्ती page (syllabus/mock/PYQ) →</a></p>' +
       '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>विषय</th><th>कुल PYQ</th><th>भार</th><th>अभ्यास</th></tr></thead>' +
       '<tbody>' + subjRows + '</tbody></table></div>' +
       '<h3 style="margin-top:14px">पेपर-वार</h3>' +
@@ -343,7 +343,7 @@
     compareTable('कंप्यूटर अनुदेशक Paper II — 2022 vs 2026',
       'दोनों पेपर लगभग पूरे हैं: 2022 के ' + p2a.total + ' प्रश्न (4 हटाए गए/bonus छोड़े गए) और 2026 के पूरे ' + p2b.total + ' प्रश्न। मानसिक योग्यता के प्रश्न शिक्षाशास्त्र में गिने गए हैं।',
       p2a, p2b, compSubjects) +
-    '<h2 class="sec">अगली भर्ती की प्राथमिकता (डेटा-आधारित)</h2>' +
+    '<h2 class="sec">अगली भर्ती की priority (data-आधारित)</h2>' +
     '<p class="sub">2022 + 2026 दोनों पेपरों में मिलाकर जिस विषय से सबसे ज़्यादा प्रश्न आए, वही सबसे ऊपर। पहले इन विषयों को पक्का करें।</p>' +
     '<div style="overflow-x:auto"><table class="analysis"><thead><tr><th>#</th><th>विषय</th><th>कुल PYQ</th><th>भार (कुल ' + grandT + ' PYQ में हिस्सा)</th><th>अभ्यास</th></tr></thead><tbody>' +
     priority + '</tbody></table></div>' +

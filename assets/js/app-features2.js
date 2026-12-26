@@ -67,9 +67,9 @@
   /* ---------- 14. 28+3 Sprint: exam se peeche gin kar plan ---------- */
   function sprintPhase(daysLeft) {
     if (daysLeft > 31) return { name: 'नींव (Sprint से पहले)', target: 65, note: 'अभी 28+3 Sprint शुरू नहीं हुआ — कमज़ोर विषय और Master Pack पर ध्यान दें। Sprint exam से 31 दिन पहले अपने आप शुरू होगा।' };
-    if (daysLeft > 14) return { name: 'Secure चरण', target: 65, note: 'पहले सुरक्षित अंक पक्के करें — भारी विषय, रोज़ एक फुल मॉक, गलती का पहला repeat 48 घंटे के अंदर (फिर 3रे और 7वें दिन)।' };
-    if (daysLeft > 3) return { name: 'Push चरण', target: 80, note: 'अब अंक बढ़ाने का समय — Trap Drill, High-Yield revision, मॉक में गति + सटीकता दोनों।' };
-    if (daysLeft >= 0) return { name: 'आख़िरी 3 दिन', target: 80, note: 'नया कुछ नहीं — सिर्फ़ revision, PYQ paper, Taaza Aankade और नींद। हल्का मॉक ही दें।' };
+    if (daysLeft > 14) return { name: 'Secure चरण', target: 65, note: 'पहले सुरक्षित अंक पक्के करें — भारी विषय, रोज़ एक full mock, गलती का पहला repeat 48 घंटे के अंदर (फिर 3रे और 7वें दिन)।' };
+    if (daysLeft > 3) return { name: 'Push चरण', target: 80, note: 'अब अंक बढ़ाने का समय — Trap Drill, High-Yield revision, mock में गति + सटीकता दोनों।' };
+    if (daysLeft >= 0) return { name: 'आख़िरी 3 दिन', target: 80, note: 'नया कुछ नहीं — सिर्फ़ revision, PYQ paper, Taaza Aankade और नींद। हल्का mock ही दें।' };
     return { name: 'Exam हो चुका', target: 0, note: 'ये तारीख़ बीत चुकी है — नई exam तारीख़ डालें।' };
   }
   function sprintPlan(ctx, examDate) {
@@ -85,11 +85,11 @@
       var dow = new Date(date + 'T00:00:00').getDay();
       var subj = prioSubjects.length ? prioSubjects[(31 - d) % prioSubjects.length] : null;
       var task;
-      if (d === 0) task = '🎯 EXAM DAY — शांत रहें, 3-Round Mode: pakke → 50-50 → बचे पर E';
+      if (d === 0) task = ' EXAM DAY — शांत रहें, 3-Round Mode: pakke → 50-50 → बचे पर E';
       else if (d <= 3) task = 'सिर्फ़ revision + Taaza Aankade + एक हल्का PYQ paper';
       else if (dow === 0) task = 'रविवार: असली PYQ paper (समय लगाकर) + उसकी गलतियाँ नोट करें';
-      else if (d % 7 === 0) task = 'फुल मॉक + Negative Coach हिसाब + गलती backlog साफ़';
-      else task = 'फुल मॉक + ' + (subj ? window.subjectLabel(subj) : 'कमज़ोर विषय') + ' टॉपिक टेस्ट + Trap Drill';
+      else if (d % 7 === 0) task = 'full mock + Negative Coach हिसाब + गलती backlog साफ़';
+      else task = 'full mock + ' + (subj ? window.subjectLabel(subj) : 'कमज़ोर विषय') + ' topic test + Trap Drill';
       rows.push({ daysLeft: d, date: date, task: task, isToday: date === today,
         phase: d > 14 ? 'Secure ' + Math.round(maxMarks * 0.65) : d > 3 ? 'Push ' + Math.round(maxMarks * 0.8) : 'Final' });
     }
@@ -155,8 +155,8 @@
     if (!neg) {
       /* Negative nahi = har prayas ka ausat fayda; E bharna bhi ghata hai,
          bilkul khaali to katauti ke saath sabse bada ghata. */
-      return '<div class="panel neg-panel" style="margin-bottom:20px"><h3>🎯 Negative Marking Coach — नेगेटिव नहीं, तो हर सवाल लगाएँ</h3>' +
-        '<p>इस टेस्ट में गलत उत्तर पर नेगेटिव मार्किंग <b>नहीं</b> है — इसलिए <b>हर सवाल पर प्रयास करें</b>: ' +
+      return '<div class="panel neg-panel" style="margin-bottom:20px"><h3> Negative Marking Coach — नेगेटिव नहीं, तो हर सवाल लगाएँ</h3>' +
+        '<p>इस test में गलत उत्तर पर नेगेटिव मार्किंग <b>नहीं</b> है — इसलिए <b>हर सवाल पर प्रयास करें</b>: ' +
         '50-50 तो क्या, अंधा तुक्का भी औसत +' + r2(perQ / 4) + ' अंक देता है, जबकि E भरने से 0 मिलता है। ' +
         'E सिर्फ़ तब भरें जब समय बिल्कुल न बचे; बिल्कुल खाली छोड़ना सबसे महंगा है' +
         (blank ? ' — आपके <b>' + blank + ' खाली प्रश्नों पर −' + r2(blankPenalty) + ' अंक</b> कटे, ' +
@@ -171,7 +171,7 @@
     var verdict = ev5350 > 0
       ? '50-50 पर भी प्रयास फ़ायदेमंद है (औसत +' + ev5350 + ' अंक/सवाल) — दो विकल्प कट जाएँ तो ज़रूर लगाएँ।'
       : '50-50 पर प्रयास घाटे का है — जब तक ' + breakeven + '% से ज़्यादा पक्का न हो, E भरकर छोड़ें।';
-    return '<div class="panel neg-panel" style="margin-bottom:20px"><h3>🎯 Negative Marking Coach — 50-50 का शुद्ध हिसाब</h3>' +
+    return '<div class="panel neg-panel" style="margin-bottom:20px"><h3> Negative Marking Coach — 50-50 का शुद्ध हिसाब</h3>' +
       '<div class="neg-grid">' +
       '<div class="stat"><b>' + (ev5350 > 0 ? '+' : '') + ev5350 + ' अंक</b><span>50-50 तुक्के का औसत (प्रति सवाल)</span></div>' +
       '<div class="stat"><b>' + breakeven + '%</b><span>कम से कम इतना पक्का हो तभी लगाएँ</span></div>' +
@@ -218,7 +218,7 @@
   function downloadPack(exam, btn, statusEl) {
     /* Chunk ginati asal qids se hai — meta page se aaye to pehle full. */
     if (!window.TESTS_FULL && window.loadTestsFull) {
-      if (statusEl) statusEl.textContent = 'टेस्ट के आँकड़े आ रहे हैं…';
+      if (statusEl) statusEl.textContent = 'test के आँकड़े आ रहे हैं…';
       window.loadTestsFull().then(function () { downloadPack(exam, btn, statusEl); })
         .catch(function () { if (statusEl) statusEl.textContent = 'आँकड़े नहीं आए — इंटरनेट जाँचकर दोबारा कोशिश करो।'; });
       return;
@@ -275,10 +275,10 @@
       packs[exam] = { at: Date.now(), files: urls.length - failed, mb: Math.round(bytes / 104857.6) / 10, ver: CACHE_VER };
       write(KEYS.offline, packs);
       statusEl.innerHTML = failed
-        ? '⚠️ <b>Offline pack अधूरा है</b> — ' + (urls.length - failed) + '/' + urls.length +
+        ? ' <b>Offline pack अधूरा है</b> — ' + (urls.length - failed) + '/' + urls.length +
           ' files आईं, ' + failed + ' नहीं आईं। Net ठीक होने पर फिर download करें; अधूरे pack पर भरोसा न करें।'
-        : '✅ <b>' + esc(EXAM_LABEL[exam]) + ' offline pack तैयार</b> — ' + urls.length +
-          ' files, ' + packs[exam].mb + ' MB। अब बिना net के भी इस भर्ती के ' + info.tests + ' टेस्ट खुलेंगे।';
+        : ' <b>' + esc(EXAM_LABEL[exam]) + ' offline pack तैयार</b> — ' + urls.length +
+          ' files, ' + packs[exam].mb + ' MB। अब बिना net के भी इस भर्ती के ' + info.tests + ' test खुलेंगे।';
     }).catch(function () {
       btn.disabled = false;
       statusEl.textContent = 'Download बीच में रुक गया — net जाँचकर फिर कोशिश करें। आधा pack भी काम करेगा, बची files पहली बार खुलने पर cache हो जाएँगी।';
@@ -307,14 +307,14 @@
     /* 15. Roz mock calendar */
     var cal = mockCalendar(ctx, 14);
     var DAY_HI = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
-    html += '<h2 class="sec" id="mock-calendar">15. रोज़ का मॉक टेस्ट — 14 दिन का कैलेंडर</h2>' +
-      '<p class="sub">रोज़ एक मॉक (' + esc(ctx.trackLabel) + '), <b>रविवार को असली PYQ paper</b>। ' +
-      'मॉक असली PYQ से भर्ती-पैटर्न पर बने हैं (कठिनाई असली पेपर जैसी है, हर मॉक में formula exact नहीं बैठता), calendar में दोहराए नहीं जाते, और <b>जिस मॉक में सबसे ज़्यादा नए (न देखे) प्रश्न हैं वह पहले</b> आता है।</p>' +
-      '<div class="panel"><table class="analysis"><tr><th>तारीख़</th><th>दिन</th><th>आज का टेस्ट</th><th>स्थिति</th></tr>' +
+    html += '<h2 class="sec" id="mock-calendar">15. रोज़ का mock test — 14 दिन का कैलेंडर</h2>' +
+      '<p class="sub">रोज़ एक mock (' + esc(ctx.trackLabel) + '), <b>रविवार को असली PYQ paper</b>। ' +
+      'mock असली PYQ से भर्ती-pattern पर बने हैं (कठिनाई असली पेपर जैसी है, हर mock में formula exact नहीं बैठता), calendar में दोहराए नहीं जाते, और <b>जिस mock में सबसे ज़्यादा नए (न देखे) प्रश्न हैं वह पहले</b> आता है।</p>' +
+      '<div class="panel"><table class="analysis"><tr><th>तारीख़</th><th>दिन</th><th>आज का test</th><th>status</th></tr>' +
       cal.map(function (r) {
         return '<tr' + (r.isToday ? ' style="background:rgba(255,153,51,.14);font-weight:700"' : '') + '><td>' +
           dateLabel(r.date) + (r.isToday ? ' (आज)' : '') + '</td><td>' + DAY_HI[r.dow] +
-          (r.isSunday ? ' 📜 PYQ' : '') + '</td><td>' +
+          (r.isSunday ? '  PYQ' : '') + '</td><td>' +
           (r.test ? '<a href="test.html?id=' + encodeURIComponent(r.test.id) + '">' + esc(r.test.title) + '</a>' +
             (r.test.type === 'mock' && window.testUniqueUnseen
               ? ' <small>(' + window.testUniqueUnseen(r.test).unseen + '/' + (window.testQCount ? window.testQCount(r.test) : (r.test.qids || []).length) + ' नए प्रश्न)</small>' : '') : '—') +
@@ -341,22 +341,22 @@
 
     /* 17. CA Hub */
     html += '<h2 class="sec" id="ca-hub">17. करंट अफेयर्स केंद्र — विषय-वार</h2>' +
-      '<p class="sub">' + (window.caNote ? window.caNote() : 'करेंट अफेयर्स') + ' (राजस्थान + भारत, World 0) — विषय के हिसाब से बँटे हुए: ' +
+      '<p class="sub">' + (window.caNote ? window.caNote() : 'Current Affairs') + ' (राजस्थान + भारत, World 0) — विषय के हिसाब से बँटे हुए: ' +
       'योजना, पुरस्कार, सम्मेलन, खेल, बजट। जिस विषय में कमज़ोरी हो, उसी की 20 प्रश्न drill दें (difficulty formula के साथ)।</p>' +
       '<div class="panel"><button class="btn saffron" type="button" id="ca-load">करंट अफेयर्स खोलें</button>' +
       '<div id="ca-hub-area" style="margin-top:12px"></div></div>';
 
     /* 19. Offline pack */
     var packs = read(KEYS.offline, {});
-    html += '<h2 class="sec" id="offline-pack">18. ऑफ़लाइन पैक — बिना इंटरनेट के टेस्ट</h2>' +
-      '<p class="sub">अपनी भर्ती का pack एक बार download करें — उसके सारे टेस्ट, PYQ और नोट्स browser cache में सेव हो जाएँगे। ' +
-      'गाँव/धीमे net में भी टेस्ट खुलेंगे। Pack सिर्फ़ आपके phone/computer में रहता है।</p>' +
+    html += '<h2 class="sec" id="offline-pack">18. offline pack — बिना इंटरनेट के test</h2>' +
+      '<p class="sub">अपनी भर्ती का pack एक बार download करें — उसके सारे test, PYQ और notes browser cache में सेव हो जाएँगे। ' +
+      'गाँव/धीमे net में भी test खुलेंगे। Pack सिर्फ़ आपके phone/computer में रहता है।</p>' +
       '<div class="panel"><div class="btn-row" id="offline-btns">' +
       (window.VACANCY_ORDER || ['suchna', 'anudeshak', 'police', 'patwar', 'vdo']).map(function (e) {
         var info = examChunks(e);
         var p = packs[e];
         return '<button class="btn" type="button" data-pack="' + e + '">⬇ ' + EXAM_LABEL[e] +
-          ' (' + info.tests + ' टेस्ट)' + (p ? ' ✓' : '') + '</button>';
+          ' (' + info.tests + ' test)' + (p ? ' ✓' : '') + '</button>';
       }).join('') + '</div>' +
       '<p class="sub" id="offline-status" style="margin-top:10px">' +
       (Object.keys(packs).length

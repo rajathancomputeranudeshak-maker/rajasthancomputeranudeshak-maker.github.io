@@ -6,8 +6,8 @@
   var v = window.VACANCIES[exam];
   (function () {
     var label = v.label;
-    var t = label + ' — टेस्ट सीरीज़, सिलेबस, PYQ पेपर | PYQ Ghar';
-    var d = label + ' की मुफ़्त तैयारी: सिलेबस-आधारित टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर — सिर्फ़ इसी भर्ती के level पर, mix नहीं।';
+    var t = label + ' — test series, syllabus, PYQ पेपर | PYQ Ghar';
+    var d = label + ' की FREE तैयारी: syllabus-आधारित topic test, full mock और असली PYQ पेपर — सिर्फ़ इसी भर्ती के level पर, mix नहीं।';
     var url = 'https://pyqghar.com/vacancy.html?exam=' + exam;
     document.title = t;
     function setMeta(sel, attr, val) {
@@ -42,7 +42,7 @@
     var rows = sec.subjects.map(function (s) {
       var n = subjectTests(s).length;
       return '<div class="syl-topic"><span><b>' + window.esc(window.subjectLabel(s)) + '</b></span>' +
-        (n ? '<a class="btn ghost small" href="tests.html?type=topic&exam=' + exam + '&subject=' + s + '">' + n + ' टेस्ट</a>' : '<span class="sub">मॉक/PYQ में</span>') + '</div>';
+        (n ? '<a class="btn ghost small" href="tests.html?type=topic&exam=' + exam + '&subject=' + s + '">' + n + ' test</a>' : '<span class="sub">mock/PYQ में</span>') + '</div>';
     }).join('');
     return '<section class="panel" style="margin-top:14px"><h3>' + window.esc(sec.title) + '</h3>' +
       '<ul class="note-points">' + sec.topics.map(function (t) { return '<li>' + window.esc(t) + '</li>'; }).join('') + '</ul>' + rows + '</section>';
@@ -51,8 +51,8 @@
   var supplementary = '';
   if (exam === 'patwar') {
     var rev = (window.TESTS || []).filter(function (t) { return t.exam === 'supplementary' && t.subject === 'revenue'; });
-    supplementary = '<section class="panel" style="margin-top:14px"><h3>पूरक अभ्यास — सिलेबस से बाहर, अलग रखा है</h3>' +
-      '<p class="sub">भूमि अभिलेख/राजस्व पटवार का कार्य-ज्ञान है, आधिकारिक खंड नहीं। इसलिए यह मॉक, Coach और diagnostic में <b>नहीं</b> आता — सिर्फ़ चाहो तो अलग से करो।</p>' +
+    supplementary = '<section class="panel" style="margin-top:14px"><h3>पूरक अभ्यास — syllabus से बाहर, अलग रखा है</h3>' +
+      '<p class="sub">भूमि अभिलेख/राजस्व पटवार का कार्य-ज्ञान है, आधिकारिक खंड नहीं। इसलिए यह mock, Coach और diagnostic में <b>नहीं</b> आता — सिर्फ़ चाहो तो अलग से करो।</p>' +
       '<div class="test-grid">' + rev.map(function (t) { return window.testCard(t, exam); }).join('') + '</div></section>';
   }
 
@@ -114,8 +114,8 @@
         papers.map(function (pp) { return '<td>' + (pp.c[s] || 0) + ' <small>(' + (Math.round(1000*(pp.c[s]||0)/Math.max(1,pp.total))/10) + '%)</small></td>'; }).join('') +
         '<td><b>' + agg[s] + '</b></td><td>' + (Math.round(1000*agg[s]/Math.max(1,grand))/10) + '%</td><td>' + trend + '</td>' +
         '<td>' + (subjectTests(s).length
-          ? '<a href="tests.html?type=topic&exam=' + exam + '&subject=' + s + '">टॉपिक टेस्ट (' + subjectTests(s).length + ')</a>'
-          : '<span class="sub">मॉक/PYQ में</span>') + '</td></tr>';
+          ? '<a href="tests.html?type=topic&exam=' + exam + '&subject=' + s + '">topic test (' + subjectTests(s).length + ')</a>'
+          : '<span class="sub">mock/PYQ में</span>') + '</td></tr>';
     }).join('');
     return '<h2 class="sec" id="analysis">' + window.esc(v.label) + ' — PYQ विश्लेषण (सिर्फ़ यही भर्ती)</h2>' +
       '<p class="sub">कुल <b>' + grand + ' असली PYQ</b> (' + papers.length + ' पेपर) से गिना गया' +
@@ -129,27 +129,27 @@
   document.getElementById('vacancy-root').innerHTML =
     '<details class="bharti-picker"' + (window.innerWidth > 720 ? ' open' : '') + '><summary><span class="flabel">भर्ती चुनो</span><b>' + window.esc(v.label) + '</b><span class="bp-toggle">बदलो ▾</span></summary><div class="bharti-grid">' + nav + '</div></details>' +
     '<h2 class="sec">' + window.esc(v.label) + ' — एक ही जगह सब कुछ</h2>' +
-    '<p class="sub"><b>' + window.esc(v.pattern) + '</b><br>यह भर्ती lock है: यहाँ सिर्फ़ इसी के सिलेबस के विषय दिखेंगे। ' +
-    'Common विषय (जैसे राजस्थान GK) के टेस्ट साझा हैं, लेकिन जो विषय इस भर्ती में नहीं है, उसके प्रश्न यहाँ के टेस्ट/मॉक/Coach में नहीं आएँगे।</p>' +
-    '<div class="btn-row"><a class="btn" href="tests.html?exam=' + exam + '">सभी टेस्ट (' + (tests.length + (window.GK_HUB_TESTS || []).length) + ', CA ' + (caMonth.length + caMixed.length) + ' + GK Special ' + (window.GK_HUB_TESTS || []).length + ' सहित)</a>' +
+    '<p class="sub"><b>' + window.esc(v.pattern) + '</b><br>यह भर्ती lock है: यहाँ सिर्फ़ इसी के syllabus के विषय दिखेंगे। ' +
+    'Common विषय (जैसे राजस्थान GK) के test साझा हैं, लेकिन जो विषय इस भर्ती में नहीं है, उसके प्रश्न यहाँ के test/mock/Coach में नहीं आएँगे।</p>' +
+    '<div class="btn-row"><a class="btn" href="tests.html?exam=' + exam + '">सभी test (' + (tests.length + (window.GK_HUB_TESTS || []).length) + ', CA ' + (caMonth.length + caMixed.length) + ' + GK Special ' + (window.GK_HUB_TESTS || []).length + ' सहित)</a>' +
     '<a class="btn ghost" href="#analysis">PYQ विश्लेषण</a>' +
-    '<a class="btn ghost" href="syllabus.html#' + exam + '">सिलेबस</a>' +
-    '<a class="btn ghost" href="coach.html#notes">नोट्स (Coach)</a></div>' +
+    '<a class="btn ghost" href="syllabus.html#' + exam + '">syllabus</a>' +
+    '<a class="btn ghost" href="coach.html#notes">notes (Coach)</a></div>' +
     '<section class="panel" style="margin-top:14px"><h3>⭐ महत्वपूर्ण विषय — PYQ + बाहर के विश्लेषण से तुलना</h3>' +
     '<p>' + window.esc(v.important) + '</p><p class="sub">Cross-check स्रोत: ' +
     v.sources.map(function (s) { return window.esc(s[0]); }).join(' • ') +
     '</p></section>' +
     (window.F389 ? window.F389.syllabusHtml(exam, false) : '') +
-    '<h2 class="sec" id="syllabus">सिलेबस — खंड-वार, विषय-वार</h2>' + sections + analysisHtml() +
-    '<h2 class="sec">मॉक टेस्ट (अपने ' + mock.length + ' + GK Special ' + (window.GK_HUB_TESTS || []).length + ')</h2>' +
+    '<h2 class="sec" id="syllabus">syllabus — खंड-वार, विषय-वार</h2>' + sections + analysisHtml() +
+    '<h2 class="sec">mock test (अपने ' + mock.length + ' + GK Special ' + (window.GK_HUB_TESTS || []).length + ')</h2>' +
     (mock.length
       ? '<div class="test-grid">' + mock.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>'
-      : '<p class="sub">इस भर्ती का अपना मॉक अभी नहीं बना है (असली PYQ pool छोटा है) — नीचे GK Special मॉक से अभ्यास करो, झूठा मॉक नहीं बनाया गया है।</p>') +
-    '<p style="margin-top:12px"><a class="btn ghost" href="tests.html?type=mock&exam=' + exam + '&subject=rajasthan-gk">राजस्थान GK Special मॉक →</a> ' +
-    '<a class="btn ghost" href="tests.html?type=mock&exam=' + exam + '&subject=india-gk">भारत GK Special मॉक →</a></p>' +
+      : '<p class="sub">इस भर्ती का अपना mock अभी नहीं बना है (असली PYQ pool छोटा है) — नीचे GK Special mock से अभ्यास करो, झूठा mock नहीं बनाया गया है।</p>') +
+    '<p style="margin-top:12px"><a class="btn ghost" href="tests.html?type=mock&exam=' + exam + '&subject=rajasthan-gk">राजस्थान GK Special mock →</a> ' +
+    '<a class="btn ghost" href="tests.html?type=mock&exam=' + exam + '&subject=india-gk">भारत GK Special mock →</a></p>' +
     '<h2 class="sec">PYQ पेपर (' + pyq.length + ')</h2><div class="test-grid">' + pyq.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
-    '<h2 class="sec">करेंट अफेयर्स — ' + (window.caCounts ? window.caCounts().caTests : (caMonth.length + caMixed.length)) + ' CA टेस्ट / ' + (window.caCounts ? window.caCounts().total : '') + ' प्रश्न (महीना-वार अलग)</h2>' +
-    '<p class="sub">' + (window.caNote ? window.caNote() : '') + '। हर महीने का CA अलग टेस्ट में है, हर प्रश्न पर महीने का chip दिखेगा। राजस्थान + भारत, विश्व बिल्कुल नहीं, फ़ालतू कुछ नहीं।</p>' +
+    '<h2 class="sec">Current Affairs — ' + (window.caCounts ? window.caCounts().caTests : (caMonth.length + caMixed.length)) + ' CA test / ' + (window.caCounts ? window.caCounts().total : '') + ' प्रश्न (महीना-वार अलग)</h2>' +
+    '<p class="sub">' + (window.caNote ? window.caNote() : '') + '। हर महीने का CA अलग test में है, हर प्रश्न पर महीने का chip दिखेगा। राजस्थान + भारत, विश्व बिल्कुल नहीं, फ़ालतू कुछ नहीं।</p>' +
     '<div class="test-grid">' + caMonth.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' +
     '<h2 class="sec">CA Mixed Mock — सब महीनों के महत्वपूर्ण (' + caMixed.length + ')</h2>' +
     '<div class="test-grid">' + caMixed.map(function (t) { return window.testCard(t, exam); }).join('') + '</div>' + supplementary;

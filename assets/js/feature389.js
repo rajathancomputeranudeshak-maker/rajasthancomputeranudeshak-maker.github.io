@@ -119,7 +119,7 @@
       } else if (top.length && top[0].sec >= Math.max(120, avg * 3)) {
         advice = 'प्रश्न ' + top[0].n + ' पर ' + fmtDur(top[0].sec) + ' अटके रहे — एक प्रश्न पर ज़्यादा देर रुको तो उसे चिह्नित करके आगे बढ़ो।';
       } else if (topAvg > avg * 1.8 && topSub.total >= 3) {
-        advice = window.subjectLabel(topSub.subject) + ' के प्रश्नों में औसत से ज़्यादा समय लग रहा है — इस विषय का टॉपिक टेस्ट अलग से अभ्यास करो।';
+        advice = window.subjectLabel(topSub.subject) + ' के प्रश्नों में औसत से ज़्यादा समय लग रहा है — इस विषय का topic test अलग से अभ्यास करो।';
       }
     }
     return {
@@ -161,7 +161,7 @@
       ' बिना strict वाला Pause timer रोक देता है, इसलिए वह इस हिसाब में नहीं है।</p>' +
       (subRows ? '<h4>विषय-वार समय — सबसे ज़्यादा समय कहाँ गया (कुल समय का %)</h4>' + subRows : '') +
       (topRows ? '<h4>समय चोर — सबसे ज़्यादा समय वाले प्रश्न</h4><ol class="time-top">' + topRows + '</ol>' : '') +
-      '<p class="time-advice">💡 ' + esc(a.advice) + '</p></div>';
+      '<p class="time-advice"> ' + esc(a.advice) + '</p></div>';
   }
   function saveTimeAnalysis(a) { write('ssca_last_time_analysis_v1', a); }
   function lastTimeAnalysis() { return read('ssca_last_time_analysis_v1', null); }
@@ -237,11 +237,11 @@
     var rows = d.topics.map(function (t) {
       var right, bar;
       if (!t.tests || !t.totalQ) {
-        right = '<span class="sub">टॉपिक टेस्ट अभी नहीं — यह विषय मॉक/PYQ में आता है</span>';
+        right = '<span class="sub">topic test अभी नहीं — यह विषय mock/PYQ में आता है</span>';
         bar = '<span class="bar syl-bar"><i style="width:0%"></i></span>';
       } else {
         right = '<b>' + (t.pct > 0 && t.pct < 0.1 ? '&lt;0.1' : t.pct) + '%</b> <span class="sub">(लक्ष्य ' + t.doneQ + '/' + t.totalQ +
-          ' प्रश्नों के उत्तर दिए, ' + t.doneTests + '/' + t.tests + ' टेस्ट)</span>';
+          ' प्रश्नों के उत्तर दिए, ' + t.doneTests + '/' + t.tests + ' test)</span>';
         bar = '<span class="bar syl-bar"><i style="width:' + t.pct + '%"></i></span>';
       }
       var inner = '<span class="syl-name"><b>' + esc(window.subjectLabel(t.subject)) + '</b>' +
@@ -251,20 +251,20 @@
         ? '<a class="syl-row" href="test.html?id=' + encodeURIComponent(t.nextTestId) + '">' + inner + '</a>'
         : '<div class="syl-row">' + inner + '</div>';
     }).join('');
-    return '<section class="panel syl-panel"><h3>📚 सिलेबस कितना हुआ — ' + esc(d.label) + '</h3>' +
-      '<p class="syl-overall"><b>' + (d.pct > 0 && d.pct < 0.1 ? '&lt;0.1' : d.pct) + '%</b> <span class="sub">सिलेबस के ' +
+    return '<section class="panel syl-panel"><h3> syllabus कितना हुआ — ' + esc(d.label) + '</h3>' +
+      '<p class="syl-overall"><b>' + (d.pct > 0 && d.pct < 0.1 ? '&lt;0.1' : d.pct) + '%</b> <span class="sub">syllabus के ' +
       d.practiceTopics + ' विषयों का औसत (कुल ' + d.totalTopics + ' विषय; ' +
       d.coveredTopics + ' में उत्तर दिए, कुल ' + d.answeredTotal +
       ' प्रश्नों के उत्तर) — हर विषय का लक्ष्य ज़्यादा से ज़्यादा 200 प्रश्न है, पूरे बैंक के आकार से % नहीं बनता। ' +
       'सिर्फ़ उत्तर दिए प्रश्न गिने हैं: blank, E या सिर्फ़ देखा हुआ नहीं।</span></p>' +
       '<div class="bar syl-main-bar"><i style="width:' + d.pct + '%"></i></div>' +
-      '<p class="sub">जिस विषय का % कम है, उस पर दबाओ — सीधे उसका टॉपिक टेस्ट खुलेगा।</p>' +
+      '<p class="sub">जिस विषय का % कम है, उस पर दबाओ — सीधे उसका topic test खुलेगा।</p>' +
       '<div class="syl-list">' + rows + '</div></section>';
   }
   /* Syllabus % asal topic-qids se banta hai. Meta page (vacancy/progress)
      par poora tests.js pehle se load nahi hota: panel screen ke paas aaye
      tabhi loadTestsFull() chalega, phir asal % bharega. Galat 0% kabhi
-     nahi dikhega — tab tak saaf "लोड हो रहा है" placeholder rahega. */
+     nahi dikhega — tab tak saaf "load हो रहा है" placeholder rahega. */
   function bindSyllabusLazy() {
     var els = document.querySelectorAll('[data-f389-lazy]:not([data-f389-bound])');
     Array.prototype.forEach.call(els, function (el) {
@@ -278,7 +278,7 @@
           if (el.parentNode) el.outerHTML = syllabusHtmlFull(exam, compact);
         }).catch(function () {
           started = false;
-          el.innerHTML = '<p class="sub">सिलेबस % लोड नहीं हुआ — internet check करके ' +
+          el.innerHTML = '<p class="sub">syllabus % लोड नहीं हुआ — internet check करके ' +
             '<button type="button" class="btn ghost small" data-f389-retry>दोबारा कोशिश करो</button></p>';
           var b = el.querySelector('[data-f389-retry]');
           if (b) b.addEventListener('click', fill);
@@ -296,7 +296,7 @@
     if (window.TESTS_FULL || !window.loadTestsFull) return syllabusHtmlFull(exam, compact);
     setTimeout(bindSyllabusLazy, 0);
     return '<section class="panel syl-panel" data-f389-lazy="' + exam + '|' + (compact ? '1' : '0') + '">' +
-      '<h3>📚 सिलेबस कितना हुआ</h3><p class="sub">लोड हो रहा है…</p></section>';
+      '<h3> syllabus कितना हुआ</h3><p class="sub">load हो रहा है…</p></section>';
   }
   /* Vishal aadesh 2026-12-26: jo bharti chuni hai sirf usi ka syllabus %.
      Baaki bharti band option ke andar — mood ke hisab se select karke
@@ -314,8 +314,8 @@
       return '<option value="' + esc(e) + '">' + esc(v ? v.label : e) + '</option>';
     }).join('');
     setTimeout(bindSyllabusPicker, 0);
-    return '<details class="panel syl-other"><summary>🔀 मूड के हिसाब से दूसरी भर्ती का सिलेबस देखो</summary>' +
-      '<p class="sub">एक भर्ती चुनो — सिर्फ़ उसी का सिलेबस % खुलेगा, बाकी बंद रहेंगे।</p>' +
+    return '<details class="panel syl-other"><summary> मूड के हिसाब से दूसरी भर्ती का syllabus देखो</summary>' +
+      '<p class="sub">एक भर्ती चुनो — सिर्फ़ उसी का syllabus % खुलेगा, बाकी बंद रहेंगे।</p>' +
       '<select class="syl-pick" data-syl-pick aria-label="दूसरी भर्ती चुनो">' +
       '<option value="">— भर्ती चुनो —</option>' + opts + '</select>' +
       '<div data-syl-pick-box></div></details>';
@@ -335,13 +335,13 @@
   function allSyllabusHtml() {
     var my = myExamKey();
     if (!my) {
-      return '<h2 class="sec">सिलेबस कितना हुआ</h2>' +
-        '<section class="panel syl-panel"><p>पहले अपनी भर्ती चुनो — फिर यहाँ सिर्फ़ उसी भर्ती का सिलेबस % दिखेगा। ' +
+      return '<h2 class="sec">syllabus कितना हुआ</h2>' +
+        '<section class="panel syl-panel"><p>पहले अपनी भर्ती चुनो — फिर यहाँ सिर्फ़ उसी भर्ती का syllabus % दिखेगा। ' +
         'अभी किसी एक भर्ती का देखना हो तो नीचे से चुन लो।</p></section>' +
         otherBhartiHtml(null);
     }
     var v = window.VACANCIES && window.VACANCIES[my];
-    return '<h2 class="sec">सिलेबस कितना हुआ — आपकी भर्ती' +
+    return '<h2 class="sec">syllabus कितना हुआ — आपकी भर्ती' +
       (v ? ' (' + esc(v.label) + ')' : '') + '</h2>' +
       syllabusHtml(my, true) +
       otherBhartiHtml(my);

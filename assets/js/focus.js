@@ -85,7 +85,7 @@
           var label = (window.VACANCIES[e] && window.VACANCIES[e].label) || e;
           var b = document.createElement('div');
           b.id = 'focus-banner'; b.className = 'note';
-          b.innerHTML = '🎯 आपकी भर्ती: <b>' + label + '</b> — नीचे सिर्फ़ इसी भर्ती का content है। ' +
+          b.innerHTML = ' आपकी भर्ती: <b>' + label + '</b> — नीचे सिर्फ़ इसी भर्ती का content है। ' +
             '<a href="login.html#profile">Profile से भर्ती बदलो</a>';
           hero.insertBefore(b, hero.firstChild);
         }
@@ -94,7 +94,7 @@
         if (main && !document.getElementById('demo-banner')) {
           var d = document.createElement('div');
           d.id = 'demo-banner'; d.className = 'note';
-          d.innerHTML = '👋 <b>Demo free है</b> — हर भर्ती का 1 demo test बिना login दो। ' +
+          d.innerHTML = ' <b>Demo free है</b> — हर भर्ती का 1 demo test बिना login दो। ' +
             'पूरा content (सारे test, mock, PYQ) <b>free login</b> से खुलेगा। ' +
             '<a href="login.html">Free login करो →</a>';
           main.insertBefore(d, main.firstChild);

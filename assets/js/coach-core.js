@@ -627,7 +627,7 @@
       return { solid: solid, thin: all.length - solid.length };
     }
     var mockInfo = ofType('mock'), mocks = mockInfo.solid;
-    var mockScore = 0, mockNote = 'अभी कोई फुल मॉक नहीं दिया — यह हिस्सा 0 है';
+    var mockScore = 0, mockNote = 'अभी कोई full mock नहीं दिया — यह हिस्सा 0 है';
     if (mocks.length) {
       var last3 = mocks.slice(-3);
       mockScore = avgPercent(last3);
@@ -638,10 +638,10 @@
         mockScore += trend;
       }
       mockScore = Math.max(0, Math.min(100, Math.round(mockScore * 10) / 10));
-      mockNote = 'पिछले ' + Math.min(3, mocks.length) + ' मॉक के % का औसत' +
+      mockNote = 'पिछले ' + Math.min(3, mocks.length) + ' mock के % का औसत' +
         (mocks.length >= 4 ? ' + trend (' + (trend >= 0 ? '+' : '') + (Math.round(trend * 10) / 10) + ', अधिकतम ±5)' : '');
     }
-    if (mockInfo.thin) mockNote += '। ' + mockInfo.thin + ' मॉक में 20% से कम जवाब थे — वे नहीं गिने गए';
+    if (mockInfo.thin) mockNote += '। ' + mockInfo.thin + ' mock में 20% से कम जवाब थे — वे नहीं गिने गए';
     var pyqInfo = ofType('pyq'), pyqs = pyqInfo.solid;
     var pyqScore = pyqs.length ? Math.max(0, Math.min(100, Math.round(avgPercent(pyqs) * 10) / 10)) : 0;
     var pyqNote = pyqs.length ? pyqs.length + ' PYQ पेपर के % का औसत' : 'अभी कोई PYQ पेपर नहीं दिया — यह हिस्सा 0 है';
@@ -664,14 +664,14 @@
     }
 
     var parts = [
-      { key: 'coverage', label: 'सिलेबस कवरेज', weight: 25, score: coverage,
+      { key: 'coverage', label: 'syllabus कवरेज', weight: 25, score: coverage,
         note: 'शुरू विषयों का PYQ भार ' + Math.round(attemptedW * 100) + '% × 70 + पक्के विषयों का भार ' +
           Math.round(masteredW * 100) + '% × 30 (' + startedCount + '/' + subjectCount +
           ' विषय शुरू; शुरू = कम-से-कम 5 जवाब, पक्का = 10+ जवाब और हाल की सटीकता 70%+)' },
       { key: 'accuracy', label: 'विषय सटीकता (PYQ भार सहित)', weight: 35, score: weightedAcc,
         note: 'हर विषय की हाल की सटीकता × उसका PYQ भार, सब जोड़कर। बिना शुरू विषय 0 गिना है। ' +
           'विकल्प E सटीकता से बाहर है (सज़ा नहीं), खाली अंदर है। 60 दिन पुराना data आधा गिना जाता है' },
-      { key: 'mock', label: 'फुल मॉक प्रदर्शन', weight: 20, score: mockScore, note: mockNote },
+      { key: 'mock', label: 'full mock प्रदर्शन', weight: 20, score: mockScore, note: mockNote },
       { key: 'pyq', label: 'PYQ पेपर स्कोर', weight: 10, score: pyqScore, note: pyqNote },
       { key: 'revision', label: 'रिवीजन पूर्णता', weight: 10, score: revisionScore, note: revisionNote }
     ];
@@ -680,16 +680,16 @@
     var level = total < 25 ? 'शुरुआत' : total < 50 ? 'तैयारी' : total < 75 ? 'मज़बूत' : 'Selection Zone';
     return { total: total, level: level, parts: parts,
       attemptedShare: Math.round(attemptedW * 100), masteredShare: Math.round(masteredW * 100),
-      formula: 'कुल = कवरेज×25% + सटीकता×35% + मॉक×20% + PYQ×10% + रिवीजन×10% — ' +
+      formula: 'कुल = कवरेज×25% + सटीकता×35% + mock×20% + PYQ×10% + रिवीजन×10% — ' +
         'हर हिस्से के अंक (points) जोड़कर ही कुल बना है, कोई छिपा factor नहीं।' };
   }
 
   /* --- 180-day plan --- */
   var PHASES = [
-    { from: 1, to: 45, name: 'Foundation (नींव)', goal: 'सभी भारी विषयों के नोट्स + टॉपिक टेस्ट, रोज़ Adaptive टेस्ट' },
-    { from: 46, to: 105, name: 'Coverage (पूरा सिलेबस)', goal: 'बचे हुए विषय पूरे, कमज़ोर विषयों पर दोहरा काम, साप्ताहिक मॉक' },
-    { from: 106, to: 150, name: 'PYQ + Mock (पेपर अभ्यास)', goal: 'सारे PYQ पेपर समय के साथ, हफ़्ते में 2 फुल मॉक, गलती विश्लेषण' },
-    { from: 151, to: 180, name: 'Final Revision (अंतिम दोहराव)', goal: 'सिर्फ़ रिवीजन, one-liner, मॉक और टाइपिंग — नया कुछ नहीं' }
+    { from: 1, to: 45, name: 'Foundation (नींव)', goal: 'सभी भारी विषयों के notes + topic test, रोज़ Adaptive test' },
+    { from: 46, to: 105, name: 'Coverage (पूरा syllabus)', goal: 'बचे हुए विषय पूरे, कमज़ोर विषयों पर दोहरा काम, साप्ताहिक mock' },
+    { from: 106, to: 150, name: 'PYQ + Mock (पेपर अभ्यास)', goal: 'सारे PYQ पेपर समय के साथ, हफ़्ते में 2 full mock, गलती विश्लेषण' },
+    { from: 151, to: 180, name: 'Final Revision (अंतिम दोहराव)', goal: 'सिर्फ़ रिवीजन, one-liner, mock और टाइपिंग — नया कुछ नहीं' }
   ];
   function phaseForDay(day) {
     for (var i = 0; i < PHASES.length; i++) if (day <= PHASES[i].to) return PHASES[i];
@@ -718,7 +718,7 @@
       { id: 'roz20', kind: 'roz20', title: 'रोज़ 20 तथ्य', detail: '5 मिनट', reason: 'रोज़ के तथ्य ही गलती वापसी की नींव हैं' },
       { id: 'study1', kind: 'study', subject: s1.subject, title: 'पढ़ाई ब्लॉक 1', detail: s1.subject, reason: reasonFor(s1) },
       { id: 'study2', kind: 'study', subject: s2.subject, title: 'पढ़ाई ब्लॉक 2', detail: s2.subject, reason: reasonFor(s2) },
-      { id: 'adaptive', kind: 'adaptive', title: 'Personal Adaptive टेस्ट', detail: adaptiveN + ' प्रश्न', n: adaptiveN, reason: 'आपके कमज़ोर + भारी विषयों से बना टेस्ट' }
+      { id: 'adaptive', kind: 'adaptive', title: 'Personal Adaptive test', detail: adaptiveN + ' प्रश्न', n: adaptiveN, reason: 'आपके कमज़ोर + भारी विषयों से बना test' }
     ];
     if (opts.dueCount > 0) {
       items.push({ id: 'revision', kind: 'revision', title: 'रिवीजन सेट', detail: Math.min(opts.dueCount, 50) + ' प्रश्न due हैं', reason: 'गलत हुए प्रश्न सही समय पर दोहराने से याद पक्की होती है' });
@@ -726,8 +726,8 @@
     if (profile.track === 'suchna' || profile.track === 'both' || profile.track === 'ldc') {
       items.push({ id: 'typing', kind: 'typing', title: 'टाइपिंग अभ्यास', detail: 'हिंदी + English, लक्ष्य 20 WPM', reason: 'सूचना सहायक में टाइपिंग qualifying है — रोज़ अभ्यास ज़रूरी' });
     }
-    if (day % 30 === 0) items.push({ id: 'monthlymock', kind: 'mock', title: 'मासिक फुल मॉक', detail: 'पूरा पेपर, असली समय में', reason: 'हर 30 दिन में असली परीक्षा जैसा मॉक' });
-    else if (day % 7 === 0) items.push({ id: 'weeklymock', kind: 'mock', title: 'साप्ताहिक मॉक', detail: 'एक फुल मॉक टेस्ट', reason: 'हफ़्ते की तैयारी की जाँच' });
+    if (day % 30 === 0) items.push({ id: 'monthlymock', kind: 'mock', title: 'मासिक full mock', detail: 'पूरा पेपर, असली समय में', reason: 'हर 30 दिन में असली परीक्षा जैसा mock' });
+    else if (day % 7 === 0) items.push({ id: 'weeklymock', kind: 'mock', title: 'साप्ताहिक mock', detail: 'एक full mock test', reason: 'हफ़्ते की तैयारी की जाँच' });
     return { date: opts.today, day: day, phase: phase, items: items, focus: prio.slice(0, 7) };
   }
   function reasonFor(p) {

@@ -70,10 +70,10 @@
     if (!q || !q.pyqPaper) return '';
     var t = q.q || '';
     if (q.subject === 'current' || /वर्तमान|current|हाल ही|recently/i.test(t)) {
-      return ' <span class="tag stale" title="समय-बद्ध तथ्य">⚠️ ये तथ्य उस समय का है — अब बदल चुका हो सकता है</span>';
+      return ' <span class="tag stale" title="समय-बद्ध तथ्य"> ये तथ्य उस समय का है — अब बदल चुका हो सकता है</span>';
     }
     if (q.subject === 'district') {
-      return ' <span class="tag stale" title="जिला पुनर्गठन">⚠️ जिला पुनर्गठन के बाद तथ्य बदल सकता है</span>';
+      return ' <span class="tag stale" title="जिला पुनर्गठन"> जिला पुनर्गठन के बाद तथ्य बदल सकता है</span>';
     }
     return '';
   }
@@ -130,8 +130,8 @@
   function reportBtn(qid) {
     var done = reports().some(function (r) { return r.qid === qid; });
     return ' <button type="button" class="btn small ghost report-btn" data-report="' + esc(qid) + '"' +
-      ' title="रिपोर्ट फ़ोन में सुरक्षित होगी और WhatsApp खुलेगा — भेजना आपके हाथ में है">' +
-      (done ? '✓ Report सेव है — फिर भेजें?' : '⚑ गलत प्रश्न report करें') + '</button>';
+      ' title="report phone में सुरक्षित होगी और WhatsApp खुलेगा — भेजना आपके हाथ में है">' +
+      (done ? '✓ Report सेव है — फिर भेजें?' : ' गलत प्रश्न report करें') + '</button>';
   }
   function bindReports(root) {
     Array.prototype.forEach.call((root || document).querySelectorAll('[data-report]'), function (b) {
@@ -149,7 +149,7 @@
           source: q ? q.source : '', subject: q ? q.subject : '' });
         write(KEYS.reports, all);
         var src = q && q.source ? (window.cleanSource ? window.cleanSource(q.source) : q.source) : '';
-        var lines = ['⚑ गलत प्रश्न report — PYQ Ghar',
+        var lines = [' गलत प्रश्न report — PYQ Ghar',
           'प्रश्न ID: ' + qid,
           'प्रश्न: ' + (q ? String(q.q).slice(0, 200) : qid)];
         if (src) lines.push('स्रोत: ' + src);
@@ -296,19 +296,19 @@
       Object.keys(PATTERNS).map(function (p) {
         return '<button class="btn" type="button" data-pattern="' + p + '">' + PATTERNS[p] + '</button>';
       }).join('') +
-      '<button class="btn saffron" type="button" id="trap-btn">🪤 आज की Trap Drill</button>' +
+      '<button class="btn saffron" type="button" id="trap-btn"> आज की Trap Drill</button>' +
       '</div><p class="sub" id="pattern-note" style="margin-top:10px"></p></div>';
 
     html += '<h2 class="sec">11. Score Blueprint — अंक का नक्शा (' + esc(ctx.trackLabel) + ', कुल ' + maxMarks + ' अंक)</h2>' +
       '<p class="sub">विषय का PYQ भार × आपकी सटीकता = अनुमानित अंक। लक्ष्य चुनें, फिर सबसे बड़ा gap वाला विषय पहले सुधारें। ' +
-      'यह अनुमान आपके असली टेस्ट डेटा से है, कोई गारंटी नहीं।</p>' +
+      'यह अनुमान आपके असली test data से है, कोई गारंटी नहीं।</p>' +
       '<div class="panel"><div class="coach-form"><label>लक्ष्य स्कोर<select class="sel" id="bp-target">' +
       [50, 60, 70, 80].map(function (p) {
         return '<option value="' + p + '"' + (targetPct === p ? ' selected' : '') + '>' + p + '% (' +
           Math.round(maxMarks * p / 100) + ' अंक)</option>';
       }).join('') + '</select></label>' +
       '<p style="margin:0"><b>वर्तमान अनुमान: ' + Math.round(projNow) + '/' + maxMarks + ' अंक</b>' +
-      (negLeak ? ' • पिछले मॉक्स में नेगेटिव से लगभग <b style="color:#c0392b">−' + negLeak + ' अंक</b> रिसे' : '') + '</p></div>' +
+      (negLeak ? ' • पिछले mock्स में नेगेटिव से लगभग <b style="color:#c0392b">−' + negLeak + ' अंक</b> रिसे' : '') + '</p></div>' +
       '<table class="analysis"><tr><th>विषय</th><th>भार</th><th>आपकी सटीकता</th><th>अभी के अंक</th><th>लक्ष्य अंक</th><th>Gap</th></tr>' +
       bpRows.map(function (r) {
         return '<tr><td>' + esc(window.subjectLabel(r.s)) + '</td><td>' + Math.round(r.w * 100) + '%</td><td>' +
@@ -319,37 +319,37 @@
 
     html += '<h2 class="sec">12. रोज़ 20 तथ्य + Flashcards</h2>' +
       '<div class="two-col">' +
-      '<div class="panel"><h3>📌 आज के 20 तथ्य — ' + esc(ctx.trackLabel) + ' के असली PYQ से</h3>' +
+      '<div class="panel"><h3> आज के 20 तथ्य — ' + esc(ctx.trackLabel) + ' के असली PYQ से</h3>' +
       '<p>रोज़ 20 तथ्य सिर्फ़ <b>' + esc(ctx.trackLabel) + ' के अपने असली PYQ</b> से (सभी विषय, सिर्फ़ GK नहीं) — पहले खुद सोचें, फिर एक tap पर उत्तर + व्याख्या देखें।</p>' +
       '<button class="btn saffron" type="button" id="roz20-btn">आज के 20 तथ्य खोलें</button>' +
       '<div id="roz20-list" style="margin-top:12px"></div></div>' +
-      '<div class="panel"><h3>🃏 Flashcards — याद है / भूल गया</h3>' +
+      '<div class="panel"><h3> Flashcards — याद है / भूल गया</h3>' +
       '<p>गलत + revision-due + Master Pack प्रश्नों के cards। "भूल गया" वाला प्रश्न revision कतार में जाएगा — कल (48 घंटे के अंदर), फिर गलती के 3रे और 7वें दिन फिर आएगा।</p>' +
       '<button class="btn saffron" type="button" id="flash-btn">Flashcards शुरू करें (20 cards)</button>' +
       '<div id="flash-area" style="margin-top:12px"></div></div></div>';
 
     html += '<h2 class="sec" id="omr-print">13. Printable OMR + दिन का सारांश</h2>' +
       '<div class="two-col">' +
-      '<div class="panel"><h3>🖨️ OMR अभ्यास शीट (Print/PDF)</h3>' +
-      '<p>असली काग़ज़ पर गोला भरने की गति ही असली परीक्षा में काम आती है। शीट print करके मॉक के साथ भरें।</p>' +
+      '<div class="panel"><h3> OMR अभ्यास शीट (Print/PDF)</h3>' +
+      '<p>असली काग़ज़ पर गोला भरने की गति ही असली परीक्षा में काम आती है। शीट print करके mock के साथ भरें।</p>' +
       '<div class="btn-row">' +
       [100, 150, 160, 200].map(function (n) {
         return '<button class="btn" type="button" data-omr="' + n + '">' + n + ' प्रश्न OMR</button>';
       }).join('') + '</div></div>' +
-      '<div class="panel"><h3>🌙 आज का सारांश + कल का plan</h3>' +
-      '<p>आज: <b>' + todayAtt.length + ' टेस्ट, ' + tQ + ' प्रश्न</b> (' + tC + ' सही, ' + tW + ' गलत' +
+      '<div class="panel"><h3> आज का सारांश + कल का plan</h3>' +
+      '<p>आज: <b>' + todayAtt.length + ' test, ' + tQ + ' प्रश्न</b> (' + tC + ' सही, ' + tW + ' गलत' +
       (tC + tW ? ', सटीकता ' + Math.round(tC / (tC + tW) * 100) + '%' : '') + '), समय ' +
       window.fmtTime(tTime) + '। Streak: <b>' + streak + ' दिन</b>।' +
-      (missionTotal ? ' मिशन: ' + missionDone + '/' + missionTotal + ' पूरे।' : '') + '</p>' +
+      (missionTotal ? ' mission: ' + missionDone + '/' + missionTotal + ' पूरे।' : '') + '</p>' +
       '<p><b>कल का plan:</b> ' +
       (due ? due + ' revision प्रश्न (गलती loop: कल, फिर 3रे और 7वें दिन) पहले, फिर ' : '') +
       prio.slice(0, 2).map(function (p) { return esc(window.subjectLabel(p.subject)); }).join(' + ') +
-      ' का टॉपिक टेस्ट, Master Pack का अगला सेट, Trap Drill।</p>' +
+      ' का topic test, Master Pack का अगला सेट, Trap Drill।</p>' +
       '<p class="sub">गलत प्रश्न report: <b>' + reps.length + '</b> आपके phone में सेव हैं। ' +
       'सेव होना भेजा जाना नहीं है — report हम तक तभी पहुँचेगी जब WhatsApp में “भेजें” दबाएँगे। ' +
       (reps.length ? '<button class="btn small" type="button" id="report-wa">सभी report WhatsApp से भेजो</button> ' +
         '<button class="btn small ghost" type="button" id="report-export">Report file download करें</button> ' +
-        '<button class="btn small ghost" type="button" id="report-clear">साफ़ करें</button>' : 'किसी प्रश्न में ग़लती दिखे तो हल के नीचे ⚑ बटन से report करें — WhatsApp खुलेगा, भेजना आपके हाथ में है।') +
+        '<button class="btn small ghost" type="button" id="report-clear">साफ़ करें</button>' : 'किसी प्रश्न में ग़लती दिखे तो हल के नीचे  बटन से report करें — WhatsApp खुलेगा, भेजना आपके हाथ में है।') +
       '</p></div></div>';
 
     el.innerHTML = html;
@@ -470,7 +470,7 @@
     });
     var waBtn = document.getElementById('report-wa');
     if (waBtn) waBtn.addEventListener('click', function () {
-      var lines = ['⚑ गलत प्रश्न report — PYQ Ghar (' + reports().length + ' प्रश्न)'];
+      var lines = [' गलत प्रश्न report — PYQ Ghar (' + reports().length + ' प्रश्न)'];
       reports().forEach(function (r, i) {
         lines.push((i + 1) + '. ID: ' + r.qid + ' — ग़लती: ' + String(r.reason || 'बिना कारण').slice(0, 120));
       });
@@ -494,7 +494,7 @@
       if (poolIds.length < 40 && !seenId[id]) { seenId[id] = 1; poolIds.push(id); }
     });
     var deck = poolIds.map(function (id) { return window.BANK_BY_ID[id]; }).filter(Boolean).slice(0, 20);
-    if (!deck.length) { area.innerHTML = '<p>अभी कोई card नहीं है — पहले एक टेस्ट दें।</p>'; return; }
+    if (!deck.length) { area.innerHTML = '<p>अभी कोई card नहीं है — पहले एक test दें।</p>'; return; }
     var idx = 0, known = 0, forgot = 0;
     function show() {
       if (idx >= deck.length) {

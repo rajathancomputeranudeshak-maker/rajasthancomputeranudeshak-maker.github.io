@@ -4,14 +4,14 @@
 var ORDER=[
  ['india_polity','भारत राजव्यवस्था','★★★'],['india_history','भारत इतिहास','★★★'],['india_geography','भारत भूगोल','★★★'],['india_science','भारत विज्ञान','★★★'],['science','सामान्य विज्ञान (मक्खन)','★★★'],['india_economy','भारत अर्थव्यवस्था','★★'],
  ['geography','राजस्थान भूगोल','★★★'],['culture','राजस्थान कला-संस्कृति','★★★'],['history','राजस्थान इतिहास','★★★'],['polity','राजव्यवस्था','★★★'],['district','जिला विशेष','★★'],
- ['reasoning','तर्कशक्ति','★★★'],['numeracy','गणित (चुनिंदा)','★★'],['hindi','हिंदी','★★★'],['english','English','★★'],['fundamentals','कंप्यूटर मूलभूत','★★★'],['office','MS Office','★★★'],['programming','Programming','★★★'],['dbms','DBMS','★★★'],['networks','Networks','★★'],['os','OS','★★'],['dsa','DSA','★★'],['security','Network Security','★★'],['sad','System Analysis & Design','★'],['web','Internet/Web/IoT','★★'],['pedagogy','शिक्षाशास्त्र','★★'],['itdev','IT Developments','★'],['economy','राजस्थान अर्थव्यवस्था/योजना','★★'],['current','करेंट अफेयर्स','★★'],['panchayat','पंचायती राज','★★'],['law','कानून (पुलिस)','★★'],['revenue','भूमि अभिलेख/राजस्व','★'],['makkhan','मास्टर चेकलिस्ट','★★']];
+ ['reasoning','तर्कशक्ति','★★★'],['numeracy','गणित (चुनिंदा)','★★'],['hindi','हिंदी','★★★'],['english','English','★★'],['fundamentals','कंप्यूटर मूलभूत','★★★'],['office','MS Office','★★★'],['programming','Programming','★★★'],['dbms','DBMS','★★★'],['networks','Networks','★★'],['os','OS','★★'],['dsa','DSA','★★'],['security','Network Security','★★'],['sad','System Analysis & Design','★'],['web','Internet/Web/IoT','★★'],['pedagogy','शिक्षाशास्त्र','★★'],['itdev','IT Developments','★'],['economy','राजस्थान अर्थव्यवस्था/योजना','★★'],['current','Current Affairs','★★'],['panchayat','पंचायती राज','★★'],['law','कानून (पुलिस)','★★'],['revenue','भूमि अभिलेख/राजस्व','★'],['makkhan','मास्टर चेकलिस्ट','★★']];
 function data(k){return (window.NOTES_INDIA&&window.NOTES_INDIA[k])||(window.NOTES&&window.NOTES[k]);}
 var app=document.getElementById('notes-app'); if(!app)return;
 var heroStats=document.getElementById('notes-hero-stats');
 if(heroStats){
  var avail=ORDER.filter(function(o){return data(o[0]);});
  var secs=0,pts=0;avail.forEach(function(o){var d=data(o[0]);secs+=d.sections.length;d.sections.forEach(function(s){pts+=s.points.length;});});
- heroStats.innerHTML='<div class="hero-stats"><div class="hstat"><b>'+avail.length+'</b><span>विषय</span></div><div class="hstat"><b>'+secs+'</b><span>पेज (टॉपिक)</span></div><div class="hstat"><b>'+pts+'</b><span>शॉर्ट नोट पॉइंट</span></div></div>';
+ heroStats.innerHTML='<div class="hero-stats"><div class="hstat"><b>'+avail.length+'</b><span>विषय</span></div><div class="hstat"><b>'+secs+'</b><span>page (topic)</span></div><div class="hstat"><b>'+pts+'</b><span>शॉर्ट नोट पॉइंट</span></div></div>';
 }
 var cur=ORDER[0][0], page=0, PER=12, lastQuery='';
 var hashSub=(location.hash||'').replace('#',''); if(hashSub&&data(hashSub))cur=hashSub;
@@ -47,21 +47,21 @@ function render(){
  var s=PGS[page];
  var topics=PGS.map(function(x,i){return '<button class="chip'+(i===page?' active':'')+'" data-page="'+i+'" style="margin:2px;font-size:.85em">'+(i+1)+'. '+esc(x.h)+'</button>';}).join('');
  var bm=bookmarks();
- var bmHtml=bm.length?'<div class="panel"><h2>🔖 मेरे Bookmark ('+bm.length+')</h2>'+bm.map(function(b,i){
+ var bmHtml=bm.length?'<div class="panel"><h2> मेरे Bookmark ('+bm.length+')</h2>'+bm.map(function(b,i){
    return '<button class="note-hit" data-bm="'+i+'"><b>'+esc(b.label)+'</b> — '+esc(b.h)+'<br><small>'+esc(b.point||'')+'</small></button>';
  }).join('')+'</div>':'';
- app.innerHTML='<div class="panel"><h2>🔎 नोट्स में खोजो</h2><div class="notes-tools">'+
-  '<input type="search" id="n-search" value="'+esc(lastQuery)+'" placeholder="शब्द लिखो — जैसे: अनुच्छेद 370, झील, संधि" aria-label="नोट्स खोजो">'+
+ app.innerHTML='<div class="panel"><h2> notes में खोजो</h2><div class="notes-tools">'+
+  '<input type="search" id="n-search" value="'+esc(lastQuery)+'" placeholder="शब्द लिखो — जैसे: अनुच्छेद 370, झील, संधि" aria-label="notes खोजो">'+
   '<span class="sub" id="n-search-count"></span></div><div id="n-results"></div></div>'+bmHtml+
   '<div class="panel"><h2>विषय चुनें (80/20 क्रम — भारत GK पहले)</h2><label>विषय: <select id="n-subsel" class="sel">'+ORDER.filter(function(o){return data(o[0]);}).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[2]+' '+o[1]+'</option>';}).join('')+'</select></label><details><summary>सभी विषय बटन से चुनो</summary><div>'+chips+'</div></details></div>'
  +'<div class="panel"><h2>'+esc(d.title)+'</h2><div>'+topics+'</div>'
- +'<h3 style="margin-top:14px">पेज '+(page+1)+' / '+total+' — '+esc(s.h)+'</h3>'+
- '<p><button class="btn ghost small" id="n-bookmark" type="button">🔖 इस पेज को Bookmark करो</button></p><ul>'
+ +'<h3 style="margin-top:14px">page '+(page+1)+' / '+total+' — '+esc(s.h)+'</h3>'+
+ '<p><button class="btn ghost small" id="n-bookmark" type="button"> इस page को Bookmark करो</button></p><ul>'
  +s.points.map(function(p){return '<li style="margin:8px 0;line-height:1.7">'+esc(p)+'</li>';}).join('')+'</ul>'
  +'<div style="display:flex;justify-content:space-between;margin-top:16px">'
- +'<button class="btn" id="n-prev" '+(page===0?'disabled':'')+'>← पिछला पेज</button>'
- +'<span>पेज '+(page+1)+' / '+total+'</span>'
- +'<button class="btn" id="n-next" '+(page>=total-1?'disabled':'')+'>अगला पेज →</button></div></div>';
+ +'<button class="btn" id="n-prev" '+(page===0?'disabled':'')+'>← पिछला page</button>'
+ +'<span>page '+(page+1)+' / '+total+'</span>'
+ +'<button class="btn" id="n-next" '+(page>=total-1?'disabled':'')+'>अगला page →</button></div></div>';
  var searchEl=document.getElementById('n-search');
  if(searchEl){var runSearch=function(){
   lastQuery=searchEl.value;

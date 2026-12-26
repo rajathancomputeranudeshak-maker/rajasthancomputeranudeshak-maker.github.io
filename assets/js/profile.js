@@ -79,7 +79,7 @@
       '<input id="prof-birthyear" type="number" inputmode="numeric" value="' + esc(prof.birthYear || '') + '" placeholder="जैसे: 2005" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' +
       '<p class="sub">बायोडाटा आपके login account से जुड़ा है। आधार नंबर हम कभी नहीं माँगेंगे।</p>' +
       '<button class="btn" id="prof-save" type="button">बायोडाटा सहेजो</button> <span id="prof-saved" class="sub"></span>' +
-      row('vacancy.html' + (myExam ? '?exam=' + encodeURIComponent(myExam) : ''), '', 'मेरी भर्ती का पेज', 'syllabus • test • PYQ') +
+      row('vacancy.html' + (myExam ? '?exam=' + encodeURIComponent(myExam) : ''), '', 'मेरी भर्ती का page', 'syllabus • test • PYQ') +
       row('syllabus.html', '', 'सभी 23 भर्तियों का syllabus', '') +
     '</section>' +
 
@@ -95,7 +95,7 @@
     '<section class="panel"><h2 class="sec" style="margin-top:0">रोज़ की report</h2>' +
       '<p class="sub">सुबह 10 बजे mission, रात 11 बजे पूरा हिसाब — Telegram पर, बिल्कुल FREE। STOP लिखते ही बंद।</p>' +
       '<p><a class="btn telegram" href="https://t.me/RAJASTHANPYQREPORTBOT" target="_blank" rel="noopener noreferrer">Telegram पर रोज़ की report पाओ</a></p>' +
-      row('index.html#personal-report', '', 'वेबसाइट पर आज की report', '') +
+      row('index.html#personal-report', '', 'website पर आज की report', '') +
       row('https://t.me/Pyqghar', '', 'Telegram चैनल से जुड़ो', 'रोज़ की जानकारी') +
     '</section>' +
 

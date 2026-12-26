@@ -2,7 +2,7 @@
    नियम: 150 प्रश्न, 300 अंक, सही +2, गलत −2/3, खाली −2/3,
    विकल्प E = 0, 15 से ज़्यादा खाली = "OMR check नहीं होगा" चेतावनी।
    कटौती ठीक 2/3 है (0.67 नहीं — 150 खाली = ठीक −100, −100.5 नहीं);
-   दिखाते समय 2 दशमलव तक round होता है।
+   दिaccount समय 2 दशमलव तक round होता है।
    हटाया गया प्रश्न अंक और कुल अंक (denominator) दोनों से बाहर —
    जैसे 2 हटे तो कुल 296, qualifying सीमा भी उसी का 40%/35%।
    कोई login नहीं, mobile नहीं; भरे उत्तर सिर्फ़ इसी device के browser
@@ -66,7 +66,7 @@
     return;
   }
 
-  /* ---- पेज ---- */
+  /* ---- page ---- */
   var DATA = window.OMR_KEYS || { keys: {}, examDates: [] };
   var answers = new Array(TOTAL).fill('');
   function $(id) { return document.getElementById(id); }
@@ -87,10 +87,10 @@
     var rBtn = $('omr-result-btn');
     if (rBtn) { rBtn.disabled = true; rBtn.textContent = 'Answer key आने पर परिणाम मिलेगा'; rBtn.title = 'आधिकारिक key आने से पहले अंक नहीं गिने जाते'; }
     var pBtn = $('omr-pdf-btn');
-    if (pBtn) pBtn.textContent = '📄 अपने उत्तर PDF में रखो';
+    if (pBtn) pBtn.textContent = ' अपने उत्तर PDF में रखो';
   }
   if (!keyIds.length) {
-    banner.innerHTML = '<b>🕊️ Answer key जल्द आएगी — परीक्षा के बाद यहीं check करो।</b>' +
+    banner.innerHTML = '<b> Answer key जल्द आएगी — परीक्षा के बाद यहीं check करो।</b>' +
       '<p>अभी RSSB की आधिकारिक key नहीं आई है, इसलिए अंक अभी नहीं गिने जा सकते — ' +
       'और हम अंदाज़ वाली key लगाकर आपको गलत अंक बिल्कुल नहीं दिखाएँगे। ' +
       'तब तक आप अपने भरे हुए उत्तर नीचे भर दो — वे <b>इसी phone/browser में अपने-आप save</b> ' +
@@ -98,7 +98,7 @@
       'key आते ही यहीं अपने-आप अंक मिल जाएँगे। घबराने की कोई बात नहीं — ' +
       'परीक्षा दे दी, यही सबसे बड़ी बात है।</p>';
   } else {
-    banner.innerHTML = '<b>✅ Answer key आ गई है</b> (' + keyIds.length + ' shift/symbol की key उपलब्ध' +
+    banner.innerHTML = '<b> Answer key आ गई है</b> (' + keyIds.length + ' shift/symbol की key उपलब्ध' +
       (DATA.updated ? ', आख़िरी update: ' + esc(DATA.updated) : '') + ')। ' +
       'अपनी तिथि, shift, पेपर कोड और symbol चुनो — key उसी से मिलेगी।';
   }
@@ -264,13 +264,13 @@
 
   function encouragement(r, st) {
     if (st.state === 'qualified')
-      return '🎉 बधाई हो! संभावित अंक qualifying सीमा से ऊपर हैं। अब आराम करो — ' +
+      return ' बधाई हो! संभावित अंक qualifying सीमा से ऊपर हैं। अब आराम करो — ' +
         'आधिकारिक key और परिणाम का इंतज़ार शांति से करो, आपने अपना काम कर दिया।';
     if (st.state === 'close')
-      return '🌤️ आप सीमा के बहुत करीब हैं — सिर्फ़ ' + fmt(st.need - r.score) + ' अंक का अंतर है। ' +
+      return ' आप सीमा के बहुत करीब हैं — सिर्फ़ ' + fmt(st.need - r.score) + ' अंक का अंतर है। ' +
         'आधिकारिक key में 1–2 प्रश्न इधर-उधर हुए तो परिणाम बदल सकता है। उम्मीद बिल्कुल बाकी है, ' +
         'अभी से मन छोटा मत करो।';
-    return '🌱 इस बार संभावित अंक सीमा से नीचे हैं, पर यह सिर्फ़ एक परीक्षा है — आपकी कीमत नहीं। ' +
+    return ' इस बार संभावित अंक सीमा से नीचे हैं, पर यह सिर्फ़ एक परीक्षा है — आपकी कीमत नहीं। ' +
       'जो ' + r.correct + ' प्रश्न सही हुए, वह आपकी मेहनत का सबूत है। ' +
       'गलतियों की सूची नीचे है; अगली भर्ती में यही सूची आपकी सबसे बड़ी ताक़त बनेगी। हम साथ हैं।';
   }
@@ -302,26 +302,26 @@
 
     var body;
     if (!key) {
-      body = '<div class="omr-nokey"><h3>🕊️ Answer key अभी नहीं आई है</h3>' +
+      body = '<div class="omr-nokey"><h3> Answer key अभी नहीं आई है</h3>' +
         '<p>' + (keyIds.length
-          ? 'आपकी तिथि/shift/पेपर कोड/symbol की key अभी उपलब्ध नहीं है। पेपर कोड और symbol प्रश्न-पुस्तिका के पहले पेज से मिलाकर फिर देखो — क्रम symbol के हिसाब से बदलता है, इसलिए ग़लत symbol की key से अंक नहीं गिनेंगे।'
+          ? 'आपकी तिथि/shift/पेपर कोड/symbol की key अभी उपलब्ध नहीं है। पेपर कोड और symbol प्रश्न-पुस्तिका के पहले page से मिलाकर फिर देखो — क्रम symbol के हिसाब से बदलता है, इसलिए ग़लत symbol की key से अंक नहीं गिनेंगे।'
           : 'RSSB की आधिकारिक answer key आते ही यहीं आपके अंक गिन जाएँगे। तब तक यह आपकी भरी हुई OMR का सार है — इसे PDF में सुरक्षित रख लो।') +
         '</p></div>' +
         '<div class="omr-stats">' +
         stat(c.att, 'उत्तर भरे (A–D)') + stat(c.e, 'विकल्प E') + stat(c.blank, 'खाली छूटे') +
         stat(c.att + c.e + ' / 150', 'कुल भरे') + '</div>' +
-        (r.blankWarning ? '<p class="omr-warn">⚠️ 15 से ज़्यादा प्रश्न खाली हैं — नियम के अनुसार <b>OMR check नहीं होगा</b>। आधिकारिक सूचना ही अंतिम है; घबराएँ नहीं।</p>' : '') +
+        (r.blankWarning ? '<p class="omr-warn"> 15 से ज़्यादा प्रश्न खाली हैं — नियम के अनुसार <b>OMR check नहीं होगा</b>। आधिकारिक सूचना ही अंतिम है; घबराएँ नहीं।</p>' : '') +
         '<p class="omr-note">अंक तभी गिनेंगे जब आपकी shift और symbol की आधिकारिक key आ जाएगी। ' +
         'अंदाज़ वाली key से गलत अंक दिखाना आपके साथ धोखा होगा — वह हम नहीं करेंगे।</p>';
     } else {
       body = '<div class="omr-score"><div class="omr-score-num">' + fmt(r.score) + ' <span>/ ' + r.maxScore + '</span></div>' +
         '<div class="omr-score-pct">संभावित अंक • ' + r.percent + '%</div>' +
         '<div class="omr-status ' + st.state + '">' +
-        (st.state === 'qualified' ? '✅ संभावित स्थिति: Qualified (सीमा ' + st.need + ' से ऊपर)'
-          : st.state === 'close' ? '🌤️ संभावित स्थिति: सीमा के बहुत करीब (' + st.need + ' चाहिए)'
-          : '🌱 संभावित स्थिति: इस बार सीमा (' + st.need + ') से नीचे') + '</div></div>' +
+        (st.state === 'qualified' ? ' संभावित status: Qualified (सीमा ' + st.need + ' से ऊपर)'
+          : st.state === 'close' ? ' संभावित status: सीमा के बहुत करीब (' + st.need + ' चाहिए)'
+          : ' संभावित status: इस बार सीमा (' + st.need + ') से नीचे') + '</div></div>' +
         '<p class="omr-encourage">' + encouragement(r, st) + '</p>' +
-        '<h3>पहले आपकी अच्छाई 🌟</h3><div class="omr-stats">' +
+        '<h3>पहले आपकी अच्छाई </h3><div class="omr-stats">' +
         stat(r.correct, 'सही उत्तर (+' + fmt(r.plus) + ' अंक)') +
         stat(r.attempted, 'प्रयास किए प्रश्न') +
         stat(r.optE, 'विकल्प E (0 अंक, नुकसान नहीं)') +
@@ -331,7 +331,7 @@
         stat('−' + fmt(r.minus), 'नेगेटिव में गए अंक') +
         stat(r.deleted || 0, 'हटाए गए प्रश्न') +
         stat(fmt(r.score), 'कुल संभावित अंक') + '</div>' +
-        (r.blankWarning ? '<p class="omr-warn">⚠️ 15 से ज़्यादा प्रश्न खाली हैं — नियम के अनुसार <b>OMR check नहीं होगा</b>। ऊपर का अनुमान सिर्फ़ जानकारी के लिए है; आधिकारिक सूचना ही अंतिम है।</p>' : '') +
+        (r.blankWarning ? '<p class="omr-warn"> 15 से ज़्यादा प्रश्न खाली हैं — नियम के अनुसार <b>OMR check नहीं होगा</b>। ऊपर का अनुमान सिर्फ़ जानकारी के लिए है; आधिकारिक सूचना ही अंतिम है।</p>' : '') +
         '<p class="omr-note">गणना: सही × 2 − (गलत + खाली) × 2/3 (ठीक, 0.67 का round नहीं), विकल्प E = 0। ' +
         'Key स्रोत: ' + esc(key.source || 'RSSB आधिकारिक key') +
         (key.updated ? ' • Key update: ' + esc(key.updated) : '') +
@@ -351,12 +351,12 @@
         return '<button type="button" class="chip' + (p[0] === 'all' ? ' on' : '') + '" data-filter="' + p[0] + '">' + p[1] + '</button>';
       }).join('') + '</div>' +
       '<div class="omr-table-wrap"><table class="omr-review"><thead><tr>' +
-      '<th>प्रश्न</th><th>आपका उत्तर</th><th>सही उत्तर (key)</th><th>स्थिति</th><th>अंक</th>' +
+      '<th>प्रश्न</th><th>आपका उत्तर</th><th>सही उत्तर (key)</th><th>status</th><th>अंक</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>';
 
     var foot = '<p class="omr-foot">यह संभावित (estimated) परिणाम है, आधिकारिक परिणाम नहीं है। ' +
       'अंतिम अंक RSSB की आधिकारिक key और परिणाम से ही तय होंगे। • <b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b> • ' +
-      'सब कुछ मुफ़्त, कोई login नहीं; उत्तर सिर्फ़ इसी device के browser में save हैं, server पर कुछ नहीं गया।</p>';
+      'सब कुछ FREE, कोई login नहीं; उत्तर सिर्फ़ इसी device के browser में save हैं, server पर कुछ नहीं गया।</p>';
 
     var rep = $('omr-report');
     rep.innerHTML = head + calm + body + review + foot;

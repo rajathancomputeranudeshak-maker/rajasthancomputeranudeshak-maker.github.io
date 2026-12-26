@@ -33,7 +33,7 @@
     'गलती शर्म नहीं, अगली बार का सही उत्तर है।',
     'असली पेपर से अभ्यास, असली परीक्षा में आत्मविश्वास।',
     'आज के 25 सवाल, कल की मेरिट से एक कदम पास।',
-    'धीरे चलो, पर रुको मत — सिलेबस रोज़ छोटा होता है।',
+    'धीरे चलो, पर रुको मत — syllabus रोज़ छोटा होता है।',
     'कमज़ोर विषय ही सबसे ज़्यादा अंक देता है, उसे पहले पकड़ो।',
     'Revision बिना पढ़ाई अधूरी है — गलती वापसी रोज़ करो।'
   ];
@@ -44,12 +44,12 @@
     '<text x="42" y="40" class="prem-ring-num">' + todayQ + '/' + TARGET + '</text>' +
     '<text x="42" y="56" class="prem-ring-lbl">आज के सवाल</text></svg>';
   var head = todayQ >= TARGET
-    ? '🎉 आज का लक्ष्य पूरा! अब गलती वापसी या एक मॉक और।'
+    ? ' आज का लक्ष्य पूरा! अब गलती वापसी या एक mock और।'
     : (todayQ > 0 ? 'बढ़िया जा रहे हो — बस ' + (TARGET - todayQ) + ' सवाल और।'
       : 'आज का पहला कदम: सिर्फ़ 25 सवाल। सोचना नहीं, शुरू करो।');
   el.innerHTML = '<section class="panel premium-card">' + ring +
-    '<div class="prem-body"><h2>🎯 आज का Target: ' + TARGET + ' सवाल</h2>' +
-    '<p class="prem-streak">' + (streak > 0 ? '🔥 <b>' + streak + ' दिन</b> की streak — टूटने मत दो।' : '🔥 आज से streak शुरू करो — पहला दिन आज है।') + '</p>' +
+    '<div class="prem-body"><h2> आज का Target: ' + TARGET + ' सवाल</h2>' +
+    '<p class="prem-streak">' + (streak > 0 ? ' <b>' + streak + ' दिन</b> की streak — टूटने मत दो।' : ' आज से streak शुरू करो — पहला दिन आज है।') + '</p>' +
     '<p>' + head + '</p>' +
     '<p class="prem-quote">“' + quote + '”</p>' +
     '<div class="btn-row"><a class="btn" href="#part-aaj">▶ आज की पढ़ाई शुरू करो</a>' +

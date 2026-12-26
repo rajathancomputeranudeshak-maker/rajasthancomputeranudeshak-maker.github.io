@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v216';
+  window.SITE_VER = 'v217';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -21,7 +21,7 @@
       } catch (e) {}
       if (shown || !document.body) return; shown = true;
       var d = document.createElement('div'); d.className = 'err-toast'; d.setAttribute('role', 'alert');
-      d.innerHTML = '<span>कुछ गड़बड़ हुई, पर आपकी प्रगति सुरक्षित है। पेज फिर से खोलो।</span><button type="button">फिर खोलो</button>';
+      d.innerHTML = '<span>कुछ गड़बड़ हुई, पर आपकी प्रगति सुरक्षित है। page फिर से खोलो।</span><button type="button">फिर खोलो</button>';
       d.querySelector('button').addEventListener('click', function () { location.reload(); });
       document.body.appendChild(d);
       setTimeout(function () { if (d.parentNode) d.remove(); shown = false; }, 12000);
@@ -123,7 +123,7 @@
     web:        { label: 'Internet, Web & IoT', group: 'computer' },
     itdev:      { label: 'IT Developments & Mental Ability', group: 'computer' },
     pedagogy:   { label: 'शिक्षाशास्त्र (Pedagogy)', group: 'pedagogy' },
-    current:    { label: 'करेंट अफेयर्स (ताज़ा महीने)', group: 'gk' },
+    current:    { label: 'Current Affairs (ताज़ा महीने)', group: 'gk' },
     'rajasthan-gk': { label: 'राजस्थान GK (Rajasthan GK)', group: 'gk' },
     'india-gk': { label: 'भारत GK (India GK)', group: 'gk' }
   };
@@ -345,7 +345,7 @@
   };
   window.caNote = function () {
     var c = window.caCounts();
-    return 'करेंट अफेयर्स: कुल ' + c.total + ' अलग प्रश्न — ' + c.months +
+    return 'Current Affairs: कुल ' + c.total + ' अलग प्रश्न — ' + c.months +
       ' महीना-वार test और ' + c.mixed + ' मिक्स्ड mock में (मिक्स्ड mock में ' +
       'उन्हीं प्रश्नों का दोहराव है, नए प्रश्न नहीं जुड़ते)। इससे अलग ' +
       c.pyqTopic + ' PYQ करेंट-अफेयर्स topic test (' + c.pyqTopicQ +
@@ -547,7 +547,7 @@
     importData: function (obj) {
       if (!obj || typeof obj !== 'object') throw new Error('फ़ाइल में सही आँकड़े नहीं मिले — यह सुरक्षा-प्रति वाली फ़ाइल नहीं लगती।');
       if (obj.app !== 'suchna-sahayak-anudeshak-test-series') {
-        throw new Error('यह इस वेबसाइट की सुरक्षा-प्रति वाली फ़ाइल नहीं है।');
+        throw new Error('यह इस website की सुरक्षा-प्रति वाली फ़ाइल नहीं है।');
       }
       if (!obj.data || typeof obj.data !== 'object') throw new Error('सुरक्षा-प्रति वाली फ़ाइल खाली है — उसमें प्रगति के आँकड़े नहीं हैं।');
       var ARRAY_KEYS = { ssca_attempts_v1: 1, ssca_wrong_v1: 1, ssca_skipped_v1: 1, ssca_reports_v1: 1 };
@@ -687,7 +687,7 @@
 
   /* UI labels only — questions/notes stay Hindi (technical terms already English) */
   var I18N = {
-    home: ['होम', 'Home'], coach: ['चयन कोच', 'Selection Coach'],
+    home: ['Home', 'Home'], coach: ['चयन कोच', 'Selection Coach'],
     tests: ['test series', 'Test Series'], pyq: ['PYQ (पिछले पेपर)', 'PYQ Papers'],
     analysis: ['PYQ विश्लेषण', 'PYQ Analysis'],
     syllabus: ['syllabus', 'Syllabus'], progress: ['मेरी प्रगति', 'My Progress'],
@@ -696,8 +696,8 @@
     loading: ['load हो रहा है…', 'Loading…'],
     today: ['आज की पढ़ाई', 'Today'], revision: ['दोहराव', 'Revision'],
     notes: ['80/20 notes', '80/20 Notes'], gkhub: ['GK केंद्र', 'GK Hub'],
-    ca: ['करेंट अफेयर्स', 'Current Affairs'], omr: ['OMR जाँच', 'OMR Checker'],
-    mypadhai: ['मेरी पढ़ाई', 'My Study'], search: ['खोजो', '🔍 Search'],
+    ca: ['Current Affairs', 'Current Affairs'], omr: ['OMR जाँच', 'OMR Checker'],
+    mypadhai: ['मेरी पढ़ाई', 'My Study'], search: ['खोजो', ' Search'],
     menu: ['☰ मेनू', '☰ Menu'], myexam: ['मेरी भर्ती', 'My Exam'], todayShort: ['आज', 'Today']
   };
   window.t = function (key) {
@@ -765,7 +765,7 @@
   function mainNavLinks(bottom) {
     var bhartiHref = myExamHref();
     function lbl(ico, txt) { return bottom ? ico + '<span>' + txt + '</span>' : ico + ' ' + txt; }
-    return navLink('index.html', lbl('', 'होम'), page === 'index.html' || page === '') +
+    return navLink('index.html', lbl('', 'Home'), page === 'index.html' || page === '') +
       navLink(bhartiHref, lbl('', 'भर्ती'), page === 'vacancy.html') +
       navLink('pyq.html', lbl('', 'PYQ बैंक')) +
       navLink('progress.html#notebook', lbl('', 'मेरी गलती')) +
@@ -832,7 +832,7 @@
         var notice = document.createElement('div');
         notice.className = 'desktop-notice';
         notice.setAttribute('role', 'note');
-        notice.innerHTML = '<span><b>बेहतर अनुभव के लिए</b> इस वेबसाइट को <b>डेस्कटॉप साइट / लैपटॉप</b> में खोलो — मोबाइल पर सुधार चल रहा है। अक्षर छोटे-बड़े करने के लिए ऊपर <b>A− / A+</b> दबाओ।</span>' +
+        notice.innerHTML = '<span><b>बेहतर अनुभव के लिए</b> इस website को <b>डेस्कटॉप साइट / लैपटॉप</b> में खोलो — मोबाइल पर सुधार चल रहा है। अक्षर छोटे-बड़े करने के लिए ऊपर <b>A− / A+</b> दबाओ।</span>' +
           '<button type="button" class="desktop-notice-x" aria-label="सूचना बंद करो">✕</button>';
         header.insertAdjacentElement('afterend', notice);
         notice.querySelector('.desktop-notice-x').addEventListener('click', function () {
@@ -883,16 +883,16 @@
       '<div class="wrap"><div class="foot-grid">' +
       '<div><h4>राजस्थान की 23 भर्तियों की test series</h4>' +
       '<p class="foot-tagline">जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।</p>' +
-      '<p>syllabus-आधारित topic test, फुल mock और असली PYQ पेपर — हर भर्ती अलग, स्तर नहीं मिलाया जाता। PYQ पढ़ाई FREE — डेमो बिना login, पूरी PYQ content free login से। Saathi premium ₹99/6 महीने, 7-दिन का free trial।</p>' +
+      '<p>syllabus-आधारित topic test, full mock और असली PYQ पेपर — हर भर्ती अलग, स्तर नहीं मिलाया जाता। PYQ पढ़ाई FREE — Demo बिना login, पूरी PYQ content free login से। Saathi premium ₹99/6 महीने, 7-दिन का free trial।</p>' +
       '<p><a href="syllabus.html">सभी 23 भर्तियों का syllabus →</a></p></div>' +
       '<div><h4>भर्तियाँ (23)</h4>' + bhartiHtml + '</div>' +
       '<div><h4>पढ़ाई</h4><ul>' +
-      '<li><a href="tests.html?type=mock">फुल mock test</a></li>' +
+      '<li><a href="tests.html?type=mock">full mock test</a></li>' +
       '<li><a href="pyq.html">PYQ पेपर</a></li>' +
       '<li><a href="coach.html">चयन कोच</a></li>' +
       '<li><a href="notes.html">80/20 notes</a></li>' +
       '<li><a href="gk-hub.html">GK विशेष केंद्र</a></li>' +
-      '<li><a href="current-affairs.html">करेंट अफेयर्स</a></li>' +
+      '<li><a href="current-affairs.html">Current Affairs</a></li>' +
       '<li><a href="revision.html">एक-पृष्ठ दोहराव</a></li>' +
       '<li><a href="omr-checker.html">CET OMR जाँच</a></li>' +
       '<li><a href="meri-padhai.html#g8-hard">Hard Challenge</a></li>' +
@@ -911,7 +911,7 @@
       '<li><a href="privacy.html">गोपनीयता</a></li>' +
       '<li><a href="legal.html#disclaimer">अस्वीकरण</a> • <a href="legal.html#terms">शर्तें</a> • <a href="legal.html#copyright">कॉपीराइट / DMCA</a></li></ul></div></div>' +
       '<p class="disclaimer"><b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b> — व्याख्या, notes, answer key-व्यवस्था और डिज़ाइन बिना अनुमति नकल करके कहीं और लगाना या बेचना मना है।</p>' +
-      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा pattern, syllabus और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (<span data-count="pyqTotal">—</span>) और करेंट अफेयर्स (<span data-count="caTotal">—</span>) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
+      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास website है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा pattern, syllabus और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (<span data-count="pyqTotal">—</span>) और Current Affairs (<span data-count="caTotal">—</span>) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
       '</div>';
   }
   fixRootLinks(header);
@@ -948,9 +948,9 @@
     var ua = navigator.userAgent || '';
     var steps;
     if (/iphone|ipad|ipod/i.test(ua)) {
-      steps = '<li>नीचे <b>Share</b> बटन दबाओ</li><li><b>“Add to Home Screen”</b> चुनो</li><li><b>Add</b> दबाओ — ऐप होम स्क्रीन पर आ जाएगा</li>';
+      steps = '<li>नीचे <b>Share</b> बटन दबाओ</li><li><b>“Add to Home Screen”</b> चुनो</li><li><b>Add</b> दबाओ — ऐप Home स्क्रीन पर आ जाएगा</li>';
     } else if (/android/i.test(ua)) {
-      steps = '<li>Chrome के ऊपर-दाएँ <b>⋮ मेनू</b> दबाओ</li><li><b>“Install app”</b> या <b>“Add to Home screen”</b> चुनो</li><li><b>Install</b> दबाओ — ऐप होम स्क्रीन पर आ जाएगा</li>';
+      steps = '<li>Chrome के ऊपर-दाएँ <b>⋮ मेनू</b> दबाओ</li><li><b>“Install app”</b> या <b>“Add to Home screen”</b> चुनो</li><li><b>Install</b> दबाओ — ऐप Home स्क्रीन पर आ जाएगा</li>';
     } else {
       steps = '<li>ब्राउज़र के पता-पट्टी में <b>Install</b> वाला चिह्न दबाओ</li><li>या मेनू (⋮) में <b>“Install PYQ Ghar”</b> चुनो</li><li><b>Install</b> दबाओ — ऐप अलग विंडो में खुलेगा</li>';
     }
@@ -959,7 +959,7 @@
     box.setAttribute('aria-label', 'App install करने का तरीका');
     box.innerHTML = '<div class="install-help-card"><button type="button" class="install-close" aria-label="बंद करो">✕</button>' +
       '<h3>PYQ Ghar ऐप — बिल्कुल FREE</h3>' +
-      '<p>Play Store की ज़रूरत नहीं है। यही वेबसाइट phone में ऐप बनकर इंस्टॉल हो जाएगी — चिह्न होम स्क्रीन पर रहेगा, बिना ब्राउज़र के खुलेगी, और एक बार खुले test offline भी चलेंगे।</p>' +
+      '<p>Play Store की ज़रूरत नहीं है। यही website phone में ऐप बनकर इंस्टॉल हो जाएगी — चिह्न Home स्क्रीन पर रहेगा, बिना ब्राउज़र के खुलेगी, और एक बार खुले test offline भी चलेंगे।</p>' +
       '<ol>' + steps + '</ol>' +
       '<p class="install-note">Demo FREE है, PYQ पढ़ाई free login से, कोई अतिरिक्त जगह नहीं घेरता।</p></div>';
     document.body.appendChild(box);

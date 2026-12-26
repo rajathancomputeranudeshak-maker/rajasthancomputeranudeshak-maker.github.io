@@ -20,13 +20,13 @@
   }
 
   if (!test) {
-    app.innerHTML = '<div class="empty"><h2>टेस्ट नहीं मिला</h2><p>यह टेस्ट उपलब्ध नहीं है या गलत प्रश्नों की सूची खाली है।</p>' +
-      '<p><a class="btn" href="tests.html">टेस्ट सीरीज़ देखें</a></p></div>';
+    app.innerHTML = '<div class="empty"><h2>test नहीं मिला</h2><p>यह test उपलब्ध नहीं है या गलत प्रश्नों की सूची खाली है।</p>' +
+      '<p><a class="btn" href="tests.html">test series देखें</a></p></div>';
     return;
   }
 
   if (window.Focus && !window.Focus.canStart(id)) {
-    app.innerHTML = '<div class="empty"><h2>🔒 यह टेस्ट free login से खुलेगा</h2>' +
+    app.innerHTML = '<div class="empty"><h2> यह test free login से खुलेगा</h2>' +
       '<p>Demo में हर भर्ती का 1 test बिना login मिलता है। पूरा content — सारे test, mock और PYQ — बिल्कुल <b>free login</b> से खुलेगा। आपकी प्रगति सुरक्षित रहेगी।</p>' +
       '<p><a class="btn" href="' + window.Focus.loginUrl('test.html?id=' + id) + '">Free login करो →</a> ' +
       '<a class="btn ghost" href="index.html">Demo test देखो</a></p></div>';
@@ -327,10 +327,10 @@
     if (!notes || test.type !== 'topic') return '';
     var pts = [];
     notes.sections.forEach(function (sec) { sec.points.forEach(function (pt) { pts.push(pt); }); });
-    return '<details class="micro-sheet"><summary>📄 पहले ये पढ़ो — Concept Micro-Sheet (' +
+    return '<details class="micro-sheet"><summary> पहले ये पढ़ो — Concept Micro-Sheet (' +
       window.esc(window.subjectLabel(test.subject)) + ')</summary><ul class="note-points">' +
       pts.slice(0, 10).map(function (pt) { return '<li>' + window.esc(pt) + '</li>'; }).join('') +
-      '</ul><p class="sub">पूरे नोट्स <a href="coach.html#notes">चयन कोच</a> में हैं।</p></details>';
+      '</ul><p class="sub">पूरे notes <a href="coach.html#notes">चयन कोच</a> में हैं।</p></details>';
   }
   function showIntro() {
     var best = window.Store.bestFor(test.id);
@@ -360,7 +360,7 @@
       '<li><span>प्रश्न</span><b>' + questions.length + ' (unique ' + uu.unique + ')</b></li>' +
       '<li><span>नए / पहले देखे</span><b>' + uu.unseen + ' नए • ' + uu.seen + ' पहले देखे</b></li>' +
       (test.exam === 'police' && test.type === 'mock'
-        ? '<li><span>आधिकारिक पैटर्न</span><b>Part A 60 (Reasoning+Maths+Computer) • Part B 45 (GK/Science/CA/महिला-बाल) • Part C 45 (राजस्थान GK)</b></li>'
+        ? '<li><span>आधिकारिक pattern</span><b>Part A 60 (Reasoning+Maths+Computer) • Part B 45 (GK/Science/CA/महिला-बाल) • Part C 45 (राजस्थान GK)</b></li>'
         : '') +
       '<li><span>कुल अंक</span><b>' + test.marks + '</b></li>' +
       '<li><span>समय</span><b>' + test.minutes + ' मिनट</b></li>' +
@@ -371,7 +371,7 @@
         ? '<b>PYQ असली पेपर के क्रम में है</b> — प्रश्न और विकल्प का क्रम नहीं बदलेगा।'
         : '<b>हर प्रयास में प्रश्न और विकल्प shuffle होंगे</b> — रटकर नहीं, समझकर हल करें। सही उत्तर A–D चारों में संतुलित variety से बँटे रहेंगे' +
           (test.exam === 'police' && test.type === 'mock' ? ' (Part A/B/C का क्रम बना रहेगा, shuffle part के अंदर होगा)' : '') + '।') + '</p>' +
-      '<p>निर्देश: हर प्रश्न के 4 विकल्प हैं। प्रश्न पैलेट से किसी भी प्रश्न पर जा सकते हैं, संदेह वाले प्रश्न को “Review के लिए चिह्नित” कर सकते हैं। समय समाप्त होते ही टेस्ट अपने आप जमा हो जाएगा। अंत में हर प्रश्न का सही उत्तर और हिंदी व्याख्या मिलेगी। आपका attempt अपने आप save होता रहेगा — पेज बंद हो जाए तो यहीं से Resume कर सकते हैं।</p>' +
+      '<p>निर्देश: हर प्रश्न के 4 विकल्प हैं। प्रश्न पैलेट से किसी भी प्रश्न पर जा सकते हैं, doubt वाले प्रश्न को “Review के लिए चिह्नित” कर सकते हैं। समय समाप्त होते ही test अपने आप जमा हो जाएगा। अंत में हर प्रश्न का सही उत्तर और हिंदी व्याख्या मिलेगी। आपका attempt अपने आप save होता रहेगा — page बंद हो जाए तो यहीं से Resume कर सकते हैं।</p>' +
       '<div id="micro-sheet-slot">' + microSheetHtml() + '</div>' +
       (questions.length >= 50
         ? '<label class="omr-toggle"><input type="checkbox" id="round-toggle"' + (introRound ? ' checked' : '') + '>' +
@@ -402,9 +402,9 @@
           '<div class="btn-row intro-start-bar"><button class="btn saffron" id="resume-btn" type="button">Resume करें (' +
           savedDone + ' उत्तर दिए, ' + window.fmtTime(savedRemain) + ' समय बचा)</button>' +
           '<button class="btn ghost" id="fresh-btn" type="button">नया शुरू करें</button>' +
-          '<a class="btn ghost" href="tests.html">वापस टेस्ट सूची</a></div>'
-        : '<div class="btn-row intro-start-bar"><button class="btn saffron" id="start-btn" type="button">टेस्ट शुरू करें</button>' +
-          '<a class="btn ghost" href="tests.html">वापस टेस्ट सूची</a></div>') +
+          '<a class="btn ghost" href="tests.html">वापस test सूची</a></div>'
+        : '<div class="btn-row intro-start-bar"><button class="btn saffron" id="start-btn" type="button">test शुरू करें</button>' +
+          '<a class="btn ghost" href="tests.html">वापस test सूची</a></div>') +
       (past.length ? '<h3 style="margin-top:24px">पिछले प्रयास</h3><table class="analysis"><tr><th>तारीख़</th><th>स्कोर</th><th>सटीकता</th></tr>' +
         past.slice().reverse().map(function (a) {
           return '<tr><td>' + new Date(a.at).toLocaleString('hi-IN') + '</td><td>' + a.score + '/' + a.maxScore + '</td><td>' + ((a.correct || 0) + (a.wrong || 0) ? a.accuracy + '%' : '—') + '</td></tr>';
@@ -529,7 +529,7 @@
     document.body.classList.toggle('strict-paused', !!(strictMode && paused && attemptLive && !finished));
     var title = document.getElementById('pause-title');
     var text = document.getElementById('pause-text');
-    if (title) title.textContent = strictMode ? 'Strict Mock — Break (प्रश्न छिपे हैं)' : 'टेस्ट Pause है';
+    if (title) title.textContent = strictMode ? 'Strict Mock — Break (प्रश्न छिपे हैं)' : 'test Pause है';
     if (text) text.textContent = strictMode
       ? 'प्रश्न छिपा दिए गए हैं, लेकिन timer चल रहा है — असली परीक्षा में break का समय भी गिना जाता है। तैयार हों तो Resume करें।'
       : 'Timer रुका हुआ है और आपका attempt save हो गया है। तैयार हों तो Resume करें — समय वहीं से आगे बढ़ेगा जहाँ रुका था।';
@@ -829,7 +829,7 @@
         (window.Guide8 && answers[i] !== q.answer ? window.Guide8.galtiChipsHtml(q) : '') +
         (window.F389 ? window.F389.whyHtml(q, optionPerms[i]) : '') +
         ((test.coachKind === 'trap' || (window.AppF && window.AppF.isTrap(q) && answers[i] !== -1 && answers[i] !== q.answer))
-          ? '<div class="trap-note">🪤 <b>जाल कहाँ था:</b> ' + window.esc(window.AppF.trapNote(q, answers[i])) + '</div>' : '') +
+          ? '<div class="trap-note"> <b>जाल कहाँ था:</b> ' + window.esc(window.AppF.trapNote(q, answers[i])) + '</div>' : '') +
         (window.AppF ? window.AppF.reportBtn(q.id) : '') +
         (q.source && q.source !== 'practice'
           ? '<button type="button" class="btn small bridge-btn" data-bridge="' + window.esc(q.id) + '">इसी concept पर 5 और असली PYQ हल करो →</button>'
@@ -850,14 +850,14 @@
         }).join('');
       var examLabel = (window.EXAM_LABEL && window.EXAM_LABEL[test.exam]) || test.exam || 'इस भर्ती';
       var verdictText = na.tukkaVerdict === 'no-negative'
-        ? 'इस टेस्ट में गलत उत्तर पर नेगेटिव मार्किंग नहीं है — इसलिए हर सवाल पर प्रयास ही सही रणनीति है: अंधा तुक्का भी औसत +' +
+        ? 'इस test में गलत उत्तर पर नेगेटिव मार्किंग नहीं है — इसलिए हर सवाल पर प्रयास ही सही रणनीति है: अंधा तुक्का भी औसत +' +
           r2(perQ / 4) + ' अंक देता है, E से 0 मिलता है' +
           (na.blank ? ' और बिल्कुल खाली छोड़ने पर −' + na.blankPenalty + ' अंक कटे (E भरते तो स्कोर ' + na.scoreIfE + ' होता)' : '') +
           '। सटीकता ' + (na.attempted ? na.accuracy + '%' : '— (कोई प्रयास नहीं)') + ' है — सटीकता बढ़ाने से स्कोर और पक्का होगा।'
         : na.tukkaVerdict === 'clean'
           ? (na.blank ? 'एक भी गलत उत्तर नहीं — नेगेटिव से शून्य नुकसान, लेकिन ' + na.blank + ' बिल्कुल खाली प्रश्नों पर −' + na.blankPenalty + ' अंक कटे। E भरना याद रखें।' : 'एक भी गलत उत्तर नहीं — नेगेटिव मार्किंग से शून्य नुकसान। यही exam temperament चाहिए।')
           : na.tukkaVerdict === 'controlled'
-            ? 'तुक्के काबू में हैं, लेकिन ' + na.wrong + ' गलत सवालों ने ' + na.marksLost + ' अंक खाए। संदेह वाले सवाल छोड़ना सीखें तो स्कोर और बढ़ेगा।'
+            ? 'तुक्के काबू में हैं, लेकिन ' + na.wrong + ' गलत सवालों ने ' + na.marksLost + ' अंक खाए। doubt वाले सवाल छोड़ना सीखें तो स्कोर और बढ़ेगा।'
             : 'तुक्के महंगे पड़े: प्रयास किए सवालों में ' + na.wrongShareOfAttempted + '% गलत हुए। अगर ये ' + na.wrong + ' सवाल E भरकर छोड़ देते, तो स्कोर ' + na.scoreIfSkippedWrong + ' होता — यानी ' + na.gainIfSkipped + ' अंक ज़्यादा। सही नियम: जब सही होने की संभावना ' + na.breakevenPct + '% से कम हो तभी ' + examLabel + ' में E भरें; 50-50 पर प्रयास औसतन फ़ायदेमंद है।';
       if (omrMode && na.blank) verdictText += ' खाली छोड़े ' + na.blank + ' प्रश्नों की जगह E भरते तो −' + na.blankPenalty + ' अंक बचते और स्कोर ' + na.scoreIfE + ' होता।';
       else if (omrMode) verdictText += ' ध्यान दें: गलत उत्तर की जगह E भरने पर नेगेटिव भी बचता है और खाली छोड़ने की कटौती भी नहीं लगती।';
@@ -876,7 +876,7 @@
     }
 
     app.innerHTML =
-      '<div class="score-hero"><div>' + (auto ? 'समय समाप्त — टेस्ट जमा हो गया' : 'टेस्ट पूर्ण') + '</div>' +
+      '<div class="score-hero"><div>' + (auto ? 'समय समाप्त — test जमा हो गया' : 'test पूर्ण') + '</div>' +
       '<div class="big">' + score + ' / ' + test.marks + '</div>' +
       '<div>' + window.esc(test.title) + ' • ' + percent + '%' +
       (score < 0 ? ' — नेगेटिव मार्किंग के कारण स्कोर शून्य से नीचे है, घबराएँ नहीं: नीचे विश्लेषण में कटौती का पूरा हिसाब है' : '') +
@@ -894,16 +894,16 @@
       '</div>' +
       '<div class="btn-row" style="margin-bottom:20px">' +
       (wrongIds.length ? '<a class="btn" href="test.html?id=wrong-retry">गलत प्रश्न फिर से अभ्यास करें (' + wrongIds.length + ')</a>' : '') +
-      '<a class="btn" href="test.html?id=' + encodeURIComponent(test.id) + '">यह टेस्ट फिर दें</a>' +
-      '<a class="btn ghost" href="tests.html">और टेस्ट देखें</a>' +
+      '<a class="btn" href="test.html?id=' + encodeURIComponent(test.id) + '">यह test फिर दें</a>' +
+      '<a class="btn ghost" href="tests.html">और test देखें</a>' +
       '<a class="btn ghost" href="progress.html">मेरी प्रगति</a>' +
       '<a class="btn ghost" href="coach.html">चयन कोच</a>' +
-      '<a class="btn ghost" href="progress.html#notebook">गलती रजिस्टर</a></div>' +
+      '<a class="btn ghost" href="progress.html#notebook">गलती register</a></div>' +
       (omrMode
         ? '<div class="note"><b>OMR Option-E हिसाब:</b> E चिह्नित ' + eCount + ' प्रश्नों पर कोई कटौती नहीं। ' +
           'बिल्कुल खाली ' + blank + ' प्रश्न × −' + r2(omrPenaltyPerQ) + ' = −' + omrPenaltyTotal + ' अंक कटे।' +
           (blank > questions.length * 0.1
-            ? '<br><b>⚠️ चेतावनी:</b> ' + blank + '/' + questions.length + ' (' +
+            ? '<br><b> चेतावनी:</b> ' + blank + '/' + questions.length + ' (' +
               Math.round((blank / questions.length) * 1000) / 10 +
               '%) प्रश्न बिल्कुल खाली रहे — 10% से ज़्यादा खाली छोड़ने पर असली OMR नियम में अयोग्यता/कटौती हो सकती है। जो प्रश्न न आए, उस पर E ज़रूर भरें।'
             : '') + '</div>'
@@ -919,7 +919,7 @@
       (timeA && window.F389 ? window.F389.timeCardHtml(timeA) : '') +
       '<p><a class="btn" href="#solutions-wrap">▼ सभी हल (व्याख्या सहित) देखो</a></p>' +
       negHtml +
-      '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का टॉपिक टेस्ट दें।</p>' +
+      '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का topic test दें।</p>' +
       '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>' +
       '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() +
       '<span id="sol-filter">' +
@@ -933,7 +933,7 @@
         b.addEventListener('click', function () {
           var pyq = window.BANK_BY_ID[b.getAttribute('data-bridge')];
           if (!pyq || !window.Coach) return;
-          b.disabled = true; b.textContent = 'लोड हो रहा है…';
+          b.disabled = true; b.textContent = 'load हो रहा है…';
           window.loadBank().then(function () {
             var qs = window.Coach.bridgeQuestions(window.BANK, pyq, 5);
             if (!qs.length) { b.disabled = false; return; }
@@ -1018,7 +1018,7 @@
   var qids = neededQids();
   var missing = qids && qids.some(function (qid) { return !window.BANK_BY_ID[qid]; });
   if (qids && ((missing && window.loadForQids) || window.loadHindi)) {
-    app.innerHTML = '<div class="empty"><h2>प्रश्न लोड हो रहे हैं…</h2><p>बस कुछ सेकंड लगेंगे। पहली बार के बाद टेस्ट offline भी चलेगा।</p></div>';
+    app.innerHTML = '<div class="empty"><h2>प्रश्न लोड हो रहे हैं…</h2><p>बस कुछ सेकंड लगेंगे। पहली बार के बाद test offline भी चलेगा।</p></div>';
     var boot = function () { init(); };
     var prep = (missing && window.loadForQids) ? window.loadForQids(qids) : Promise.resolve();
     /* Hindi anuvaad pehle se load — Hindi mode me English prashn flash na ho */
@@ -1031,7 +1031,7 @@
         '<p>कोई बात नहीं — ऐसा कभी-कभी हो जाता है। आपका पिछला progress और अधूरा attempt सुरक्षित है। ' +
         'एक बार फिर कोशिश करके देखें।</p>' +
         '<p><button class="btn saffron" id="load-retry" type="button">फिर कोशिश करें (Retry)</button> ' +
-        '<a class="btn ghost" href="tests.html">टेस्ट सूची पर जाएँ</a></p></div>';
+        '<a class="btn ghost" href="tests.html">test सूची पर जाएँ</a></p></div>';
       var retryBtn = document.getElementById('load-retry');
       if (retryBtn) retryBtn.addEventListener('click', function () { location.reload(); });
     });

@@ -12,7 +12,7 @@
     return '<div class="syl-topic"><span><b>' + window.esc(window.subjectLabel(subject)) + '</b>' +
       (desc ? '<br><span style="color:var(--muted);font-size:14px">' + window.esc(desc) + '</span>' : '') +
       '<br><span style="color:var(--muted);font-size:13.5px">' + bank + ' प्रश्न इस भर्ती के लिए • ' + pyq + ' असली PYQ</span></span>' +
-      (n ? '<a class="btn ghost small" href="' + href + '">' + n + ' टेस्ट</a>' : '<span class="sub">मॉक/PYQ में</span>') + '</div>';
+      (n ? '<a class="btn ghost small" href="' + href + '">' + n + ' test</a>' : '<span class="sub">mock/PYQ में</span>') + '</div>';
   }
   document.getElementById('syl-suchna').innerHTML = [
     row('reasoning', 'Data Interpretation, Mental Ability, Analytical/Logical Reasoning, Data Sufficiency', 'suchna'),
@@ -33,7 +33,7 @@
     row('web', 'Web Publishing, HTML, E-Commerce', 'suchna'),
     row('security', 'Viruses, Firewalls, Backup, Computer Security', 'suchna'),
     row('itdev', 'IT Developments, Current Affairs (स्थायी अवधारणाएँ)', 'suchna'),
-    row('current', (window.caNote ? window.caNote() : 'करेंट अफेयर्स') + ' • पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं)', 'suchna')
+    row('current', (window.caNote ? window.caNote() : 'Current Affairs') + ' • पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं)', 'suchna')
   ].join('');
 
   document.getElementById('syl-anu-1').innerHTML = [
@@ -42,7 +42,7 @@
     row('geography', 'राजस्थान भूगोल', 'anudeshak'),
     row('science', 'सामान्य विज्ञान', 'anudeshak'),
     row('economy', 'राजस्थान समसामयिकी से जुड़े स्थायी विषय', 'anudeshak'),
-    row('current', (window.caNote ? window.caNote() : 'करेंट अफेयर्स') + ' • पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं)', 'anudeshak'),
+    row('current', (window.caNote ? window.caNote() : 'Current Affairs') + ' • पिछले 6–8 माह (राजस्थान सबसे ज़्यादा, फिर भारत, विश्व बिल्कुल नहीं)', 'anudeshak'),
     row('polity', 'राजस्थान प्रशासन', 'anudeshak'),
     row('district', 'जिला विशेष — राजस्थान के जिलों का सामान्य ज्ञान', 'anudeshak'),
     row('reasoning', 'Logical Reasoning, Analytical Ability, Decision Making, Mental Ability', 'anudeshak'),
@@ -69,7 +69,7 @@
     row('numeracy', 'Part A — गणित', 'police'),
     row('fundamentals', 'Part A — कंप्यूटर (मूलभूत)', 'police'),
     row('science', 'Part B — सामान्य विज्ञान', 'police'),
-    row('current', 'Part B — ' + (window.caNote ? window.caNote() : 'करेंट अफेयर्स'), 'police'),
+    row('current', 'Part B — ' + (window.caNote ? window.caNote() : 'Current Affairs'), 'police'),
     row('law', 'Part B — महिला/बाल अधिकार, कानून व योजनाएँ', 'police'),
     row('history', 'Part C — राजस्थान इतिहास', 'police'),
     row('geography', 'Part C — राजस्थान भूगोल', 'police'),
@@ -86,21 +86,21 @@
     row('polity', 'खंड 1+2 — भारत व राजस्थान राजनीति/प्रशासन', 'patwar'),
     row('culture', 'खंड 2 (30 प्रश्न) — राजस्थान कला-संस्कृति', 'patwar'),
     row('economy', 'खंड 1+2 — अर्थव्यवस्था व योजनाएँ', 'patwar'),
-    row('current', 'खंड 1 — ' + (window.caNote ? window.caNote() : 'करेंट अफेयर्स') + ' (राजस्थान + भारत, विश्व बिल्कुल नहीं)', 'patwar'),
+    row('current', 'खंड 1 — ' + (window.caNote ? window.caNote() : 'Current Affairs') + ' (राजस्थान + भारत, विश्व बिल्कुल नहीं)', 'patwar'),
     row('district', 'खंड 2 — जिला विशेष', 'patwar'),
     row('hindi', 'खंड 3 (22 प्रश्न) — सामान्य हिंदी', 'patwar'),
     row('english', 'खंड 3 — General English', 'patwar'),
     row('reasoning', 'खंड 4 (45 प्रश्न) — मानसिक योग्यता व तर्कशक्ति', 'patwar'),
     row('numeracy', 'खंड 4 — मूल संख्यात्मक दक्षता (गणित)', 'patwar'),
     row('fundamentals', 'खंड 5 (15 प्रश्न) — बेसिक कंप्यूटर', 'patwar'),
-    row('office', 'खंड 5 — MS Office / डेटा प्रोसेसिंग', 'patwar')
+    row('office', 'खंड 5 — MS Office / data प्रोसेसिंग', 'patwar')
   ].join('');
   var vdoEl = document.getElementById('syl-vdo');
   if (vdoEl) vdoEl.innerHTML = [
     row('hindi', 'सामान्य हिंदी (30 अंक / 24 प्रश्न)', 'vdo'),
     row('english', 'General English (20 अंक / 16 प्रश्न)', 'vdo'),
     row('numeracy', 'गणित (30 अंक / 24 प्रश्न)', 'vdo'),
-    row('current', 'सामान्य ज्ञान — ' + (window.caNote ? window.caNote() : 'करेंट अफेयर्स') + ' (GK 20 अंक का भाग)', 'vdo'),
+    row('current', 'सामान्य ज्ञान — ' + (window.caNote ? window.caNote() : 'Current Affairs') + ' (GK 20 अंक का भाग)', 'vdo'),
     row('science', 'सामान्य ज्ञान — सामान्य विज्ञान (GK 20 अंक का भाग)', 'vdo'),
     row('geography', 'भूगोल एवं प्राकृतिक संसाधन (30 अंक / 24 प्रश्न)', 'vdo'),
     row('economy', 'राजस्थान कृषि एवं आर्थिक संसाधन (30 अंक / 24 प्रश्न)', 'vdo'),
@@ -135,7 +135,7 @@
           }).length;
           if (!n) {
             return '<span class="chip" style="display:inline-block;margin:2px;opacity:.65">' +
-              window.esc(window.subjectLabel(sub)) + ' (मॉक/PYQ में)</span>';
+              window.esc(window.subjectLabel(sub)) + ' (mock/PYQ में)</span>';
           }
           return '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="tests.html?type=topic&exam=' +
             k + '&subject=' + sub + '">' + window.esc(window.subjectLabel(sub)) + ' (' + n + ')</a>';
@@ -149,14 +149,14 @@
         return window.esc(x[0]);
       }).join(' \u2022 ');
       return '<section class="panel" id="' + k + '" style="margin-top:16px"><h3>' + window.esc(v.label) + '</h3>' +
-        '<ul class="pattern"><li><span>परीक्षा पैटर्न</span><b>' + window.esc(v.pattern) + '</b></li>' +
+        '<ul class="pattern"><li><span>परीक्षा pattern</span><b>' + window.esc(v.pattern) + '</b></li>' +
         '<li><span>यहाँ उपलब्ध</span><b>' + pyq.length + ' असली PYQ पेपर (' + pyqQ + ' प्रश्न)' +
-        (mocks ? ' \u2022 अपने ' + mocks + ' फुल मॉक' : ' \u2022 अपना फुल मॉक अभी नहीं') +
-        ' \u2022 GK Special + CA Mixed Mock टेस्ट सूची में</b></li></ul>' +
+        (mocks ? ' \u2022 अपने ' + mocks + ' full mock' : ' \u2022 अपना full mock अभी नहीं') +
+        ' \u2022 GK Special + CA Mixed Mock test सूची में</b></li></ul>' +
         secs +
         (v.important ? '<p style="font-size:14px;color:var(--muted)">' + window.esc(v.important) + '</p>' : '') +
-        '<div class="btn-row" style="margin-top:12px"><a class="btn" href="vacancy.html?exam=' + k + '">भर्ती पेज — सारे टेस्ट</a>' +
-        '<a class="btn ghost" href="tests.html?exam=' + k + '">टेस्ट सूची</a>' +
+        '<div class="btn-row" style="margin-top:12px"><a class="btn" href="vacancy.html?exam=' + k + '">भर्ती page — सारे test</a>' +
+        '<a class="btn ghost" href="tests.html?exam=' + k + '">test सूची</a>' +
         '<a class="btn ghost" href="coach.html">चयन कोच</a></div>' +
         (src ? '<p style="font-size:14px;color:var(--muted)">स्रोत: ' + src + '</p>' : '') +
         '</section>';

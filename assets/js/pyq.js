@@ -41,7 +41,7 @@
       if (pageNo > pages) pageNo = pages;
       var slice = list.slice((pageNo - 1) * PER, pageNo * PER);
       document.getElementById('pyq-count').textContent =
-        list.length + ' पेपर मिले • पेज ' + pageNo + '/' + pages;
+        list.length + ' पेपर मिले • page ' + pageNo + '/' + pages;
       document.getElementById('pyq-grid').innerHTML = slice.length
         ? slice.map(window.testCard).join('')
         : '<div class="empty">कोई पेपर नहीं मिला — खोज बदलकर देखो।</div>';

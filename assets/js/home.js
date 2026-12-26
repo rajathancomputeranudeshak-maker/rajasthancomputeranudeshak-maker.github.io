@@ -14,7 +14,7 @@
     '<div class="hstat"><b>' + fmt(SC.total) + '</b><span>प्रश्न (' + fmt(SC.pyqTotal) + ' असली PYQ + ' + fmt(SC.caTotal) + ' CA)</span></div>' +
     '<div class="hstat"><b>' + (window.VACANCY_ORDER ? window.VACANCY_ORDER.length : 23) + '</b><span>भर्तियाँ</span></div>' +
     '<div class="hstat"><b>0</b><span>AI-प्रश्न</span></div>' +
-    '<p class="hero-break">' + fmt(SC.byType.topic) + ' topic test • ' + fmt(SC.byType.mock) + ' फुल mock • ' + fmt(SC.byType.pyq) + ' PYQ पेपर</p>';
+    '<p class="hero-break">' + fmt(SC.byType.topic) + ' topic test • ' + fmt(SC.byType.mock) + ' full mock • ' + fmt(SC.byType.pyq) + ' PYQ पेपर</p>';
   /* Resume card: adhoora attempt sabse upar (mission se bhi pehle).
      Sirf asal test-list wala attempt; student data kabhi delete nahi. */
   (function () {
@@ -60,7 +60,7 @@
      homepage mock list me sirf bharti mocks dikhao, GK hub mocks hub page par hain. */
   document.getElementById('mock-list').innerHTML =
     mocks.filter(function (t) { return t.exam !== 'gk'; }).slice(0, 6).map(window.testCard).join('') +
-    '<p style="margin-top:14px"><a class="btn ghost" href="tests.html?type=mock">सभी फुल mock देखें →</a></p>';
+    '<p style="margin-top:14px"><a class="btn ghost" href="tests.html?type=mock">सभी full mock देखें →</a></p>';
 
   var pyqHtml = '';
   if (pyqTests.length) {
@@ -104,7 +104,7 @@
     if (!attempts.length) {
       steps = [
         ['1', 'पहले स्तर जाँचो', '50 प्रश्न का डायग्नोस्टिक — कमज़ोर विषय साफ़ होंगे', 'coach.html', 'डायग्नोस्टिक शुरू करो'],
-        ['2', '80/20 notes पढ़ो', 'सबसे ज़्यादा पूछे जाने वाले topic, पेज-दर-पेज', 'notes.html', 'notes खोलो'],
+        ['2', '80/20 notes पढ़ो', 'सबसे ज़्यादा पूछे जाने वाले topic, page-दर-page', 'notes.html', 'notes खोलो'],
         ['3', 'एक topic test दो', 'असली PYQ से बना test, व्याख्या सहित', 'tests.html?type=topic', 'topic test चुनो']
       ];
     } else {

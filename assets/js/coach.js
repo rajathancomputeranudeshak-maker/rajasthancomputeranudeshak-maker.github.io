@@ -68,7 +68,7 @@
           ? 'Trap Drill: आपकी भर्ती के अपने असली PYQ से hard जाल वाले प्रश्न (pool छोटा हो तो drill छोटी)। हल में "जाल कहाँ था" ज़रूर पढ़ें।'
           : kind === 'revision'
           ? 'आपके गलत हुए प्रश्न, स्पेस्ड रिवीजन के नियम से। सही करने पर अंतराल बढ़ेगा।'
-          : 'आपके कमज़ोर और भारी विषयों से बना व्यक्तिगत टेस्ट।'
+          : 'आपके कमज़ोर और भारी विषयों से बना व्यक्तिगत test।'
     };
     try { sessionStorage.setItem('ssca_dynamic_test', JSON.stringify(test)); } catch (e) {}
     location.href = 'test.html?id=coach-' + kind;
@@ -101,7 +101,7 @@
   var html = '';
 
   /* Setup + Diagnostic */
-  html += '<h2 class="sec">1. आपकी तैयारी की सेटिंग</h2>' +
+  html += '<h2 class="sec">1. आपकी तैयारी की setting</h2>' +
     '<div class="panel"><div class="coach-form">' +
     '<label>लक्ष्य भर्ती<select class="sel" id="cf-track">' +
     EXAM5.concat(['both']).map(function (t) {
@@ -111,23 +111,23 @@
     [2, 4, 6].map(function (h) {
       return '<option value="' + h + '"' + (profile && profile.hours === h ? ' selected' : '') + '>' + h + ' घंटे</option>';
     }).join('') + '</select></label>' +
-    '<label>180 दिन प्लान की शुरुआत<input type="date" class="sel" id="cf-start" value="' +
+    '<label>180 दिन plan की शुरुआत<input type="date" class="sel" id="cf-start" value="' +
     (profile ? profile.startDate : today) + '"></label>' +
-    '<button class="btn" id="cf-save" type="button">सेटिंग सेव करें</button>' +
+    '<button class="btn" id="cf-save" type="button">setting सेव करें</button>' +
     '</div>' +
     '<hr class="coach-hr">' +
     (diag
-      ? '<p><b>डायग्नोस्टिक टेस्ट</b> दिया जा चुका है (' + new Date(diag.at).toLocaleDateString('hi-IN') + ')। स्तर फिर जाँचना हो तो दोबारा दें।</p>'
-      : '<p><b>पहला कदम — डायग्नोस्टिक टेस्ट (50 प्रश्न):</b> PYQ भार के हिसाब से सभी विषयों से प्रश्न आएँगे। इससे पता चलेगा कौन-सा विषय कमज़ोर, मध्यम या मज़बूत है, और कोच उसी हिसाब से रोज़ का मिशन बनाएगा।</p>') +
+      ? '<p><b>डायग्नोस्टिक test</b> दिया जा चुका है (' + new Date(diag.at).toLocaleDateString('hi-IN') + ')। स्तर फिर जाँचना हो तो दोबारा दें।</p>'
+      : '<p><b>पहला कदम — डायग्नोस्टिक test (50 प्रश्न):</b> PYQ भार के हिसाब से सभी विषयों से प्रश्न आएँगे। इससे पता चलेगा कौन-सा विषय कमज़ोर, मध्यम या मज़बूत है, और कोच उसी हिसाब से रोज़ का mission बनाएगा।</p>') +
     '<div class="btn-row"><button class="btn saffron" id="diag-btn" type="button">' +
-    (diag ? 'डायग्नोस्टिक फिर दें' : 'डायग्नोस्टिक टेस्ट शुरू करें (50 प्रश्न)') + '</button></div>' +
+    (diag ? 'डायग्नोस्टिक फिर दें' : 'डायग्नोस्टिक test शुरू करें (50 प्रश्न)') + '</button></div>' +
     (diag ? '<div id="diag-map" style="margin-top:16px"></div>' : '') +
     '</div>';
 
   /* Readiness */
   var ringPct = ready.total;
   html += '<h2 class="sec">2. परीक्षा तैयारी का अंक</h2>' +
-    '<p class="sub">यह स्कोर सिर्फ़ आपके असली डेटा से बनता है — कोई फेक रैंक या percentile नहीं। सूत्र नीचे खुला दिया है।</p>' +
+    '<p class="sub">यह स्कोर सिर्फ़ आपके असली data से बनता है — कोई फेक रैंक या percentile नहीं। सूत्र नीचे खुला दिया है।</p>' +
     '<div class="panel coach-ready">' +
     '<div class="ring" style="--p:' + ringPct + '"><div class="ring-in"><b>' + ready.total + '</b><span>/ 100</span><small>' + ready.level + '</small></div></div>' +
     '<div class="ready-parts">' +
@@ -139,24 +139,24 @@
     }).join('') +
     '<p class="sub" style="margin-top:10px"><b>सूत्र:</b> ' + window.esc(ready.formula || '') +
     ' पाँचों हिस्सों के अंक जोड़ो — वही ऊपर का कुल ' + ready.total + ' है (round करके)।</p>' +
-    '<p class="sub" style="margin-top:10px">स्तर: 0–24 शुरुआत • 25–49 तैयारी • 50–74 मज़बूत • 75–100 Selection Zone। सिलेबस का ' +
+    '<p class="sub" style="margin-top:10px">स्तर: 0–24 शुरुआत • 25–49 तैयारी • 50–74 मज़बूत • 75–100 Selection Zone। syllabus का ' +
     ready.attemptedShare + '% हिस्सा शुरू, ' + ready.masteredShare + '% पक्का (70%+ सटीकता)।</p>' +
     '</div></div>';
 
   /* Mission */
   var missionToday = Coach.missionToday({ profile: profile || { track: track, hours: 4, startDate: today }, weights: weights, stats: stats, attempts: attempts, dueCount: due, today: today });
   var mission = missionToday.mission;
-  html += '<h2 class="sec">3. आज का मिशन — दिन ' + mission.day + ' (' + mission.phase.name + ')</h2>' +
-    '<p class="sub">' + phaseGoal(mission.phase) + '। मिशन आपके कमज़ोर + भारी विषयों और due रिवीजन से बना है।</p>' +
+  html += '<h2 class="sec">3. आज का mission — दिन ' + mission.day + ' (' + mission.phase.name + ')</h2>' +
+    '<p class="sub">' + phaseGoal(mission.phase) + '। mission आपके कमज़ोर + भारी विषयों और due रिवीजन से बना है।</p>' +
     '<div class="panel"><div id="mission-list"></div></div>';
 
   /* Adaptive + Revision */
-  html += '<h2 class="sec">4. Personal Adaptive टेस्ट और रिवीजन</h2>' +
+  html += '<h2 class="sec">4. Personal Adaptive test और रिवीजन</h2>' +
     '<div class="two-col">' +
-    '<div class="panel"><h3>Personal Adaptive टेस्ट</h3>' +
-    '<p>हर बार नया टेस्ट — आपके कमज़ोर और PYQ-भारी विषयों से ज़्यादा प्रश्न, हाल की सटीकता के हिसाब से कठिनाई, और हाल में देखे प्रश्न दोहराए नहीं जाते।</p>' +
-    '<div class="btn-row"><button class="btn saffron" id="adapt-25" type="button">25 प्रश्न का टेस्ट</button>' +
-    '<button class="btn" id="adapt-50" type="button">50 प्रश्न का टेस्ट</button></div></div>' +
+    '<div class="panel"><h3>Personal Adaptive test</h3>' +
+    '<p>हर बार नया test — आपके कमज़ोर और PYQ-भारी विषयों से ज़्यादा प्रश्न, हाल की सटीकता के हिसाब से कठिनाई, और हाल में देखे प्रश्न दोहराए नहीं जाते।</p>' +
+    '<div class="btn-row"><button class="btn saffron" id="adapt-25" type="button">25 प्रश्न का test</button>' +
+    '<button class="btn" id="adapt-50" type="button">50 प्रश्न का test</button></div></div>' +
     '<div class="panel"><h3>स्पेस्ड रिवीजन (गलती नोटबुक 2.0)</h3>' +
     '<p>Galti loop नियम: हर गलती <b>कल (48 घंटे के अंदर)</b> दोहराएँ, फिर गलती के <b>3रे और 7वें दिन</b>। 7वें दिन वाला repeat सही = प्रश्न पक्का (graduate)। बीच में गलत = loop फिर से शुरू।</p>' +
     '<p><b>' + due + ' प्रश्न</b> आज due हैं • कुल कतार में ' + Object.keys(Coach.revisionQueue()).length +
@@ -170,7 +170,7 @@
     return a.testId === 'coach-sprint' && Coach.dateKey(a.at) === today;
   });
   html += '<div class="sprint-banner" id="sprint"><div style="flex:1;min-width:240px">' +
-    '<h3>⚡ 15-Minute Daily Rapid Revision Sprint</h3>' +
+    '<h3> 15-Minute Daily Rapid Revision Sprint</h3>' +
     '<p>आज के 20 hard सवाल — रिवीजन due + आपके कमज़ोर विषयों से। हर दिन नया sprint, पूरे दिन वही सवाल।' +
     (sprintDone ? ' <b>आज का sprint पूरा हो चुका है — फिर से देकर स्कोर सुधारें।</b>' : '') + '</p></div>' +
     '<button class="btn" id="sprint-btn" type="button">आज का Sprint शुरू करें (20 प्रश्न • 15 मिनट)</button></div>';
@@ -192,7 +192,7 @@
           (stats[e.subject] && (stats[e.subject].attempted != null ? stats[e.subject].attempted : stats[e.subject].total) >= 5
             ? ', आपकी सटीकता ' + Math.round(stats[e.subject].scorePct * 100) + '%'
             : ', अभी शुरू नहीं हुआ') +
-          ' <a href="tests.html?type=topic&subject=' + e.subject + '">टॉपिक टेस्ट</a>' +
+          ' <a href="tests.html?type=topic&subject=' + e.subject + '">topic test</a>' +
           (pyqSet ? ' • <a href="test.html?id=' + encodeURIComponent(pyqSet.id) + '">PYQ सेट</a>' : '') + '</li>';
       }).join('') + '</ol>' +
       (hy.subtopics.length
@@ -206,7 +206,7 @@
       (due
         ? due + ' प्रश्न आज due हैं — High-Yield विषयों से पहले इन्हें निपटाएँ। ' +
           '<button class="btn small saffron" id="hy-rev-btn" type="button">रिवीजन सेट शुरू करें (' + Math.min(due, 50) + ' प्रश्न)</button>'
-        : 'आज कोई प्रश्न due नहीं है — ऊपर के High-Yield विषयों का टॉपिक टेस्ट दें।') +
+        : 'आज कोई प्रश्न due नहीं है — ऊपर के High-Yield विषयों का topic test दें।') +
       '</p></div>';
   }
   html += '<div id="hy-slot">' + hySectionHtml() + '</div>';
@@ -221,7 +221,7 @@
 
   /* Heatmap + 7 day focus */
   html += '<h2 class="sec">5. विषय हीटमैप और अगले 7 दिन का फोकस</h2>' +
-    '<p class="sub">रंग = आपकी सटीकता (लाल कमज़ोर, हरा मज़बूत), क्रम = PYQ भार। किसी विषय पर क्लिक करके उसके टेस्ट दें।</p>' +
+    '<p class="sub">रंग = आपकी सटीकता (लाल कमज़ोर, हरा मज़बूत), क्रम = PYQ भार। किसी विषय पर क्लिक करके उसके test दें।</p>' +
     '<div class="heat-grid">' +
     Object.keys(weights).sort(function (a, b) { return weights[b] - weights[a]; }).map(function (s) {
       var d = stats[s];
@@ -229,7 +229,7 @@
       var cls = pct === null ? 'heat-none' : pct < 40 ? 'heat-weak' : pct < 70 ? 'heat-mid' : 'heat-strong';
       return '<a class="heat ' + cls + '" href="tests.html?type=topic&subject=' + s + '"><b>' + window.esc(window.subjectLabel(s)) + '</b>' +
         '<span>' + (s === 'panchayat' && track === 'vdo' ? 'भार ' + Math.round(weights[s] * 100) + '% (syllabus floor — PYQ में अर्थ/राजनीति में गिना जाता है)' : s === 'law' && track === 'police' ? 'भार ' + Math.round(weights[s] * 100) + '% (syllabus floor)' : 'PYQ भार ' + Math.round(weights[s] * 100) + '%') +
-        (hyTop[s] ? ' • 🔥 High-Yield (' + hyTop[s] + ' PYQ)' : '') + '</span>' +
+        (hyTop[s] ? ' •  High-Yield (' + hyTop[s] + ' PYQ)' : '') + '</span>' +
         '<span>' + (pct === null ? 'अभी शुरू नहीं' : 'सटीकता ' + pct + '% (' + d.total + ' प्रश्न)') + '</span></a>';
     }).join('') + '</div>' +
     '<div class="panel" style="margin-top:14px"><h3>अगले 7 दिन इन विषयों पर सबसे ज़्यादा ध्यान दें</h3>' +
@@ -238,8 +238,8 @@
       return '<li><b>' + window.esc(window.subjectLabel(p.subject)) + '</b> — ' +
         (p.covered ? 'सटीकता ' + p.scorePct + '%' : 'अभी शुरू नहीं हुआ') +
         ', PYQ भार ' + Math.round(p.weight * 100) + '% ' +
-        '<a href="tests.html?type=topic&subject=' + p.subject + '">टेस्ट दें</a>' +
-        (window.NOTES && window.NOTES[p.subject] ? ' • <a href="#notes" data-note="' + p.subject + '" class="note-jump">नोट्स पढ़ें</a>' : '') +
+        '<a href="tests.html?type=topic&subject=' + p.subject + '">test दें</a>' +
+        (window.NOTES && window.NOTES[p.subject] ? ' • <a href="#notes" data-note="' + p.subject + '" class="note-jump">notes पढ़ें</a>' : '') +
         '</li>';
     }).join('') + '</ol></div>';
 
@@ -252,7 +252,7 @@
     '<div id="weak-sub-area" style="margin-top:12px"></div></div>';
 
   /* 180 day plan */
-  html += '<h2 class="sec">6. 180 दिन का प्लान</h2>' +
+  html += '<h2 class="sec">6. 180 दिन का plan</h2>' +
     '<div class="plan-bar"><i style="width:' + Math.round(100 * (profile ? day : 0) / 180) + '%"></i></div>' +
     '<div class="phase-grid">' +
     Coach.PHASES.map(function (ph) {
@@ -262,11 +262,11 @@
         (active ? '<span class="tag pyq">आप यहाँ हैं — दिन ' + day + '</span>' : '') + '</div>';
     }).join('') + '</div>' +
     '<div class="panel" style="margin-top:14px"><h3>आने वाले 7 दिन</h3><div id="next7"></div>' +
-    '<p class="sub">हर 7वें दिन साप्ताहिक मॉक, हर 30वें दिन मासिक फुल मॉक मिशन में अपने आप जुड़ता है।</p></div>';
+    '<p class="sub">हर 7वें दिन साप्ताहिक mock, हर 30वें दिन मासिक full mock mission में अपने आप जुड़ता है।</p></div>';
 
   /* Notes */
-  html += '<h2 class="sec" id="notes">7. टॉपिक नोट्स (भारी विषय पहले)</h2>' +
-    '<p class="sub">छोटे, परीक्षा-बिंदु नोट्स — पहले पढ़ें, फिर उसी विषय का टेस्ट दें।</p>' +
+  html += '<h2 class="sec" id="notes">7. topic notes (भारी विषय पहले)</h2>' +
+    '<p class="sub">छोटे, परीक्षा-बिंदु notes — पहले पढ़ें, फिर उसी विषय का test दें।</p>' +
     '<div class="filters"><div class="filter-row" id="note-chips"></div></div>' +
     '<div class="panel" id="note-view"></div>';
 
@@ -348,15 +348,15 @@
     if (item.kind === 'roz20') return '<a class="btn small ghost" href="#roz20-btn">20 तथ्य खोलो</a>';
     if (item.kind === 'study') {
       var note = window.NOTES && window.NOTES[item.subject];
-      return (note ? '<a class="btn small ghost note-jump" href="#notes" data-note="' + item.subject + '">नोट्स</a> ' : '') +
+      return (note ? '<a class="btn small ghost note-jump" href="#notes" data-note="' + item.subject + '">notes</a> ' : '') +
         '<a class="btn small" href="tests.html?type=topic&subject=' + item.subject +
-        (track && track !== 'both' ? '&exam=' + track : '') + '">टॉपिक टेस्ट</a>';
+        (track && track !== 'both' ? '&exam=' + track : '') + '">topic test</a>';
     }
     if (item.kind === 'adaptive') return '<button class="btn small saffron" data-act="adaptive" data-n="' + item.n + '" type="button">शुरू करें</button>';
     if (item.kind === 'revision') return '<button class="btn small saffron" data-act="revision" type="button">शुरू करें</button>';
     if (item.kind === 'typing') return '<a class="btn small" href="#typing">टाइपिंग करें</a>';
     if (item.kind === 'mock') return '<a class="btn small saffron" href="tests.html?type=mock' +
-      (track && track !== 'both' ? '&exam=' + track : '') + '">मॉक चुनें</a>';
+      (track && track !== 'both' ? '&exam=' + track : '') + '">mock चुनें</a>';
     return '';
   }
   function renderMission() {
@@ -368,13 +368,13 @@
         ? item.title + ': ' + window.subjectLabel(item.subject)
         : item.title;
       return '<div class="mission-item' + (done ? ' done' : '') + '">' +
-        '<span class="mission-check"><span class="mission-status" aria-label="' + (done ? 'पूरा' : 'बाकी') + '">' + (done ? '✅' : '○') + '</span>' +
+        '<span class="mission-check"><span class="mission-status" aria-label="' + (done ? 'पूरा' : 'बाकी') + '">' + (done ? '' : '○') + '</span>' +
         '<span><b>' + window.esc(title) + '</b><br><small>' + window.esc(item.detail) + ' • ' + window.esc(item.reason) + '</small></span></span>' +
         '<span class="mission-act">' + missionAction(item) + '</span></div>';
     }).join('');
     document.getElementById('mission-list').innerHTML =
-      '<p><b>आज का मिशन: ' + cur.done + '/' + cur.total + ' पूर्ण</b></p>' + rows +
-      '<p class="sub" style="margin-top:10px">टिक भरना नहीं है — टेस्ट, टाइपिंग और रिवीजन पूरे होते ही मिशन अपने आप पूरा दिखेगा। पढ़ाई ब्लॉक उस विषय के 10+ प्रश्नों के टेस्ट से पूरा होगा।</p>';
+      '<p><b>आज का mission: ' + cur.done + '/' + cur.total + ' पूर्ण</b></p>' + rows +
+      '<p class="sub" style="margin-top:10px">टिक भरना नहीं है — test, टाइपिंग और रिवीजन पूरे होते ही mission अपने आप पूरा दिखेगा। पढ़ाई ब्लॉक उस विषय के 10+ प्रश्नों के test से पूरा होगा।</p>';
     bindActions();
   }
 
@@ -387,7 +387,7 @@
       var m = Coach.generateMission({ profile: prof, weights: weights, stats: stats, dueCount: i === 0 ? due : 0, today: dKey });
       var studies = m.items.filter(function (x) { return x.kind === 'study'; })
         .map(function (x) { return window.subjectLabel(x.subject); }).join(' + ');
-      var extra = m.items.filter(function (x) { return x.kind === 'mock'; }).length ? ' • <b>मॉक टेस्ट</b>' : '';
+      var extra = m.items.filter(function (x) { return x.kind === 'mock'; }).length ? ' • <b>mock test</b>' : '';
       rows += '<tr><td>' + (i === 0 ? 'आज' : dKey) + '<br><small>दिन ' + m.day + '</small></td><td>' +
         window.esc(studies) + extra + '</td><td>' + m.phase.name + '</td></tr>';
     }
@@ -422,7 +422,7 @@
         return '<h4 class="note-h">' + window.esc(sec.h) + '</h4><ul class="note-points">' +
           sec.points.map(function (p) { return '<li>' + window.esc(p) + '</li>'; }).join('') + '</ul>';
       }).join('') +
-      '<div class="btn-row" style="margin-top:14px"><a class="btn" href="tests.html?type=topic&subject=' + (currentNote === 'makkhan' ? 'geography' : currentNote) + '">' + (currentNote === 'makkhan' ? 'भूगोल टेस्ट से शुरुआत करें' : 'इस विषय के टेस्ट दें') + '</a>' +
+      '<div class="btn-row" style="margin-top:14px"><a class="btn" href="tests.html?type=topic&subject=' + (currentNote === 'makkhan' ? 'geography' : currentNote) + '">' + (currentNote === 'makkhan' ? 'भूगोल test से शुरुआत करें' : 'इस विषय के test दें') + '</a>' +
       (pyqSet ? '<a class="btn ghost" href="test.html?id=' + encodeURIComponent(pyqSet.id) + '">PYQ सेट दें</a>' : '') + '</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-note-chip]'), function (b) {
       b.addEventListener('click', function () { currentNote = b.getAttribute('data-note-chip'); renderNotes(); });
@@ -433,7 +433,7 @@
   if (window.NOTES) { initNotes(); }
   else if (window.loadDataLazy) {
     var nv = document.getElementById('note-view');
-    if (nv) nv.innerHTML = '<p>नोट्स लोड हो रहे हैं…</p>';
+    if (nv) nv.innerHTML = '<p>notes लोड हो रहे हैं…</p>';
     window.loadDataLazy('data/notes.js').then(function () { initNotes(); bindNoteJumps(); });
   }
   function bindNoteJumps() {
@@ -468,7 +468,7 @@
     withBank(btn, function () {
       var qs = Coach.adaptiveQuestions(window.BANK, track, attempts, Coach.seen(), n,
         'adaptive:' + today + ':' + attempts.length, Date.now());
-      launchDynamic('adaptive', 'Personal Adaptive टेस्ट (' + n + ' प्रश्न)', qs, n, negForTrack());
+      launchDynamic('adaptive', 'Personal Adaptive test (' + n + ' प्रश्न)', qs, n, negForTrack());
     });
   }
   function startRevision(btn) {
@@ -514,7 +514,7 @@
     var btn = this;
     withBank(btn, function () {
       var qs = Coach.diagnosticQuestions(window.BANK, track, 50, 'diagnostic:' + today + ':' + attempts.length, Coach.seen());
-      launchDynamic('diagnostic', 'डायग्नोस्टिक टेस्ट — आपका स्तर जानें', qs, 50, negForTrack());
+      launchDynamic('diagnostic', 'डायग्नोस्टिक test — आपका स्तर जानें', qs, 50, negForTrack());
     });
   });
   document.getElementById('adapt-25').addEventListener('click', function () { startAdaptive(25, this); });
@@ -551,7 +551,7 @@
         window.Store.skippedIds ? window.Store.skippedIds() : [], Coach.revisionQueue(), 8, ownSet);
       if (!weak.length) {
         area.innerHTML = '<p>' + window.esc(TRACK_LABEL[track] || track) + ' के अपने असली PYQ में अभी कोई गलती/E प्रश्न दर्ज नहीं है — ' +
-          'पहले इस भर्ती का एक-दो टेस्ट ईमानदारी से दें, फिर यहाँ आपके कमज़ोर उपविषय अपने आप दिखेंगे। ' +
+          'पहले इस भर्ती का एक-दो test ईमानदारी से दें, फिर यहाँ आपके कमज़ोर उपविषय अपने आप दिखेंगे। ' +
           'दूसरी भर्ती की पुरानी प्रगति मिटी नहीं है, वह यहाँ नहीं गिनी जाती। कोई अंदाज़ा नहीं लगाया जाता।</p>';
         return;
       }
@@ -611,14 +611,14 @@
       'Libraries and reading rooms play an important role in the life of a student. A quiet place, a fixed timetable and the company of serious friends create an environment where even difficult subjects become easy to understand step by step.'
     ],
     hi: [
-      'राजस्थान लोक सेवा आयोग राज्य सरकार के विभिन्न पदों के लिए परीक्षाएँ आयोजित करता है। अभ्यर्थियों को व्यवस्थित तैयारी करनी चाहिए, नियमित दोहराव करना चाहिए और पिछले वर्षों के प्रश्नों का अभ्यास करके परीक्षा का पैटर्न समझना चाहिए।',
-      'कंप्यूटर एक इलेक्ट्रॉनिक उपकरण है जो डेटा स्वीकार करता है, निर्देशों के अनुसार उसका प्रसंस्करण करता है और उपयोगी सूचना देता है। कंप्यूटर अनुदेशक और सूचना सहायक परीक्षा के हर अभ्यर्थी के लिए मूलभूत जानकारी आवश्यक है।',
-      'टाइपिंग परीक्षा में सफलता की कुंजी नियमित अभ्यास है। आँखें पैसेज पर रखें, सही मुद्रा बनाएँ और पहले सटीकता पर ध्यान दें। हिंदी और अंग्रेज़ी टाइपिंग के रोज़ के अभ्यास से गति धीरे-धीरे बढ़ती जाएगी।',
+      'राजस्थान लोक सेवा आयोग राज्य सरकार के विभिन्न पदों के लिए परीक्षाएँ आयोजित करता है। अभ्यर्थियों को व्यवस्थित तैयारी करनी चाहिए, नियमित दोहराव करना चाहिए और पिछले वर्षों के प्रश्नों का अभ्यास करके परीक्षा का pattern समझना चाहिए।',
+      'कंप्यूटर एक इलेक्ट्रॉनिक उपकरण है जो data स्वीकार करता है, निर्देशों के अनुसार उसका प्रसंस्करण करता है और उपयोगी सूचना देता है। कंप्यूटर अनुदेशक और सूचना सहायक परीक्षा के हर अभ्यर्थी के लिए मूलभूत जानकारी आवश्यक है।',
+      'टाइपिंग परीक्षा में सफलता की answer key नियमित अभ्यास है। आँखें पैसेज पर रखें, सही मुद्रा बनाएँ और पहले सटीकता पर ध्यान दें। हिंदी और अंग्रेज़ी टाइपिंग के रोज़ के अभ्यास से गति धीरे-धीरे बढ़ती जाएगी।',
       'राजस्थान क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य है और अपने किलों, महलों तथा रंगीन संस्कृति के लिए प्रसिद्ध है। जयपुर इसकी राजधानी है, जबकि जोधपुर, उदयपुर, बीकानेर और जैसलमेर हर साल देश-विदेश के पर्यटकों को आकर्षित करते हैं।',
-      'इंटरनेट ने पढ़ने, काम करने और बातचीत करने का तरीका बदल दिया है। ऑनलाइन कक्षाएँ, डिजिटल भुगतान और मोबाइल पर सरकारी सेवाएँ जीवन को आसान बनाती हैं, लेकिन पासवर्ड, ठगी वाली कॉल और नकली संदेशों से सावधान रहना भी ज़रूरी है।',
-      'अच्छा स्वास्थ्य रोज़ की सरल आदतों पर निर्भर करता है। संतुलित भोजन, नियमित व्यायाम, पर्याप्त नींद और साफ़ पानी शरीर को सक्रिय और मन को ताज़ा रखते हैं। निश्चित दिनचर्या अपनाने वाले विद्यार्थी पाठ लंबे समय तक याद रखते हैं।',
-      'हर प्रतियोगी परीक्षा धैर्य और ईमानदार आत्म-विश्लेषण का फल देती है। हर मॉक टेस्ट के बाद उन विषयों को नोट करें जिनमें अंक कटे, उसी दिन उनका दोहराव करें और एक सप्ताह बाद वैसा ही सेट फिर देकर असली सुधार जाँचें।',
-      'पुस्तकालय और वाचनालय विद्यार्थी के जीवन में महत्वपूर्ण भूमिका निभाते हैं। शांत स्थान, निश्चित समय-सारणी और गंभीर मित्रों का साथ ऐसा माहौल बनाता है जहाँ कठिन विषय भी कदम-दर-कदम आसानी से समझ आने लगते हैं।'
+      'इंटरनेट ने पढ़ने, काम करने और बातचीत करने का तरीका बदल दिया है। ऑनलाइन कक्षाएँ, डिजिटल Payment और मोबाइल पर सरकारी सेवाएँ जीवन को आसान बनाती हैं, लेकिन password, ठगी वाली कॉल और नकली संदेशों से सावधान रहना भी ज़रूरी है।',
+      'अच्छा स्वास्थ्य रोज़ की सरल आदतों पर निर्भर करता है। संतुलित भोजन, नियमित व्यायाम, पर्याप्त नींद और साफ़ पानी शरीर को सक्रिय और मन को ताज़ा रखते हैं। निश्चित दिनचर्या अपनाने वाले student पाठ लंबे समय तक याद रखते हैं।',
+      'हर प्रतियोगी परीक्षा धैर्य और ईमानदार आत्म-विश्लेषण का फल देती है। हर mock test के बाद उन विषयों को नोट करें जिनमें अंक कटे, उसी दिन उनका दोहराव करें और एक सप्ताह बाद वैसा ही सेट फिर देकर असली सुधार जाँचें।',
+      'पुस्तकालय और वाचनालय student के जीवन में महत्वपूर्ण भूमिका निभाते हैं। शांत स्थान, निश्चित समय-सारणी और गंभीर मित्रों का साथ ऐसा माहौल बनाता है जहाँ कठिन विषय भी कदम-दर-कदम आसानी से समझ आने लगते हैं।'
     ]
   };
   /* Repeat-avoid: pichhla passage index yaad rakho, agla start usi se na ho;
@@ -751,7 +751,7 @@
     document.getElementById('ty-result').innerHTML =
       '<div class="note"><b>परिणाम: Net ' + s.wpm + ' WPM • Gross ' + s.grossWpm + ' WPM • सटीकता ' + s.acc + '%</b>' +
       (rec.noBackspace ? ' (Backspace-Off mode)' : '') +
-      '<br>20 WPM qualifying benchmark: ' + (verdict.pass ? '✅ पास स्तर' : '❌ अभी ' + verdict.gap + ' WPM पीछे') +
+      '<br>20 WPM qualifying benchmark: ' + (verdict.pass ? ' पास स्तर' : ' अभी ' + verdict.gap + ' WPM पीछे') +
       ' — ' + verdict.note + '</div>';
     ty = null;
     renderMission();

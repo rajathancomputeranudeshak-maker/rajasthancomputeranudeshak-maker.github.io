@@ -10,7 +10,7 @@
     if (!el) return;
     el.innerHTML = list.length
       ? list.map(function (t) { return window.testCard(t, null); }).join('')
-      : '<div class="empty">इस सेक्शन में अभी टेस्ट नहीं है।</div>';
+      : '<div class="empty">इस सेक्शन में अभी test नहीं है।</div>';
   }
   var rajTests = TESTS.filter(function (t) { return t.hub === 'rajasthan'; });
   var indTests = TESTS.filter(function (t) { return t.hub === 'india'; });
@@ -30,7 +30,7 @@
       '<div class="hstat"><b>' + indTests.length + '</b><span>भारत GK Mock</span></div>';
   }
   var rajSub = document.getElementById('raj-sub');
-  if (rajSub) rajSub.textContent = 'विषय-वार प्रश्न एक जगह — कार्ड पर क्लिक करके उस विषय के सभी टॉपिक टेस्ट देखें। कुल ' + rajTests.length + ' hub mock।';
+  if (rajSub) rajSub.textContent = 'विषय-वार प्रश्न एक जगह — card पर क्लिक करके उस विषय के सभी topic test देखें। कुल ' + rajTests.length + ' hub mock।';
   var RAJ_SUBJECTS = [
     ['history', 'राजस्थान इतिहास'], ['culture', 'कला एवं संस्कृति'], ['geography', 'राजस्थान भूगोल'],
     ['polity', 'राजनीति एवं प्रशासन'], ['economy', 'अर्थव्यवस्था एवं योजनाएँ'], ['district', 'जिला विशेष'],
@@ -40,7 +40,7 @@
   if (rajSubjectsEl) {
     rajSubjectsEl.innerHTML = RAJ_SUBJECTS.map(function (s) {
       return '<a class="cat-card" href="tests.html?type=topic&subject=' + s[0] + '"><h3>' + esc(s[1]) + '</h3>' +
-        '<div class="en">टॉपिक टेस्ट देखें</div></a>';
+        '<div class="en">topic test देखें</div></a>';
     }).join('');
   }
   cards('raj-mocks', rajTests);
@@ -63,8 +63,8 @@
       return '<a class="cat-card" href="#india-gk"><h3>' + esc(s[1]) + '</h3>' +
         '<div class="en">भारत GK mock में ' + (indBy[s[0]] || 0) + ' प्रश्न — mock देखें</div></a>';
     }).join('') +
-      '<a class="cat-card" href="tests.html?type=topic&subject=india-gk"><h3>भारत GK टॉपिक टेस्ट</h3>' +
-      '<div class="en">अलग PYQ टेस्ट देखें</div></a>';
+      '<a class="cat-card" href="tests.html?type=topic&subject=india-gk"><h3>भारत GK topic test</h3>' +
+      '<div class="en">अलग PYQ test देखें</div></a>';
   }
   cards('ind-mocks', indTests);
 })();

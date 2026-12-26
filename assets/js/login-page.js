@@ -106,7 +106,7 @@
     }
     biodataState(prof);
     if (new URLSearchParams(location.search).get('setup')) {
-      msg('account-msg', 'स्वागत है ✓ अब अपनी भर्ती चुनकर बायोडाटा सहेजो — उसके बाद होम पर सिर्फ़ आपकी भर्ती का mission, test, असली पेपर और report तैयार मिलेगा।', true);
+      msg('account-msg', 'स्वागत है ✓ अब अपनी भर्ती चुनकर बायोडाटा सहेजो — उसके बाद Home पर सिर्फ़ आपकी भर्ती का mission, test, असली पेपर और report तैयार मिलेगा।', true);
     }
     var examSel = $('profile-exam');
     examSel.innerHTML = '<option value="">— भर्ती चुनो —</option>' + (window.VACANCY_ORDER || []).map(function (k) {
@@ -207,7 +207,7 @@
     var secs = (v.sections || []).map(function (x) { return '<li>' + x.title + '</li>'; }).join('');
     box.innerHTML = '<b>आपका पढ़ाई तैयार ✓</b><br>' + v.label + '<br>' + (v.pattern || '') +
       (secs ? '<ul>' + secs + '</ul>' : '') +
-      '<p style="margin:8px 0 0">account बनते ही होम पर सिर्फ़ इसी भर्ती का रोज़ का mission, test, असली पेपर, notes और report मिलेगा — दूसरी भर्ती का फ़ालतू सामान नहीं। भर्ती बाद में Profile से बदल सकते हो।</p>';
+      '<p style="margin:8px 0 0">account बनते ही Home पर सिर्फ़ इसी भर्ती का रोज़ का mission, test, असली पेपर, notes और report मिलेगा — दूसरी भर्ती का फ़ालतू सामान नहीं। भर्ती बाद में Profile से बदल सकते हो।</p>';
     box.hidden = false;
   }
   signupExam.addEventListener('change', bhartiReady);
@@ -267,7 +267,7 @@
     var lock = 0, fails = 0;
     try { lock = +localStorage.getItem('ssca_login_lock_v1') || 0; fails = +localStorage.getItem('ssca_login_fails_v1') || 0; } catch (e) {}
     if (Date.now() < lock) {
-      msg('auth-msg', 'बहुत बार गलत कोशिश हो गई। ' + Math.ceil((lock - Date.now()) / 1000) + ' सेकंड रुककर दोबारा कोशिश करो — तब तक डेमो पढ़ाई चालू है।', false);
+      msg('auth-msg', 'बहुत बार गलत कोशिश हो गई। ' + Math.ceil((lock - Date.now()) / 1000) + ' सेकंड रुककर दोबारा कोशिश करो — तब तक Demo पढ़ाई चालू है।', false);
       return;
     }
     if (window.Auth.validateEmail) {

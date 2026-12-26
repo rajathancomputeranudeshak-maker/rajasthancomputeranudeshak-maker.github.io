@@ -18,7 +18,7 @@ var tests=window.TESTS||[]; var testById={}; tests.forEach(function(t){testById[
 var h=new Date().getHours();
 var greet=(h>=5&&h<12)?'सुप्रभात':(h>=12&&h<17)?'नमस्ते':(h>=17&&h<22)?'शुभ संध्या':'शुभ रात्रि';
 var el=document.getElementById('morning-msg');
-if(el)el.innerHTML='<section class="panel morning"><h2>'+greet+'! आज का मिशन तैयार है।</h2><p>'+(attempts.length?'कल की पढ़ाई को आज आगे बढ़ाओ — पहले गलती वापसी, फिर नया टेस्ट।':'पहला कदम: अपनी भर्ती चुनो, फिर "आज का 1 घंटा" दबाओ — सोचना नहीं पड़ेगा।')+'</p></section>';
+if(el)el.innerHTML='<section class="panel morning"><h2>'+greet+'! आज का mission तैयार है।</h2><p>'+(attempts.length?'कल की पढ़ाई को आज आगे बढ़ाओ — पहले गलती वापसी, फिर नया test।':'पहला कदम: अपनी भर्ती चुनो, फिर "आज का 1 घंटा" दबाओ — सोचना नहीं पड़ेगा।')+'</p></section>';
 
 /* Weakness */
 var weak=null;
@@ -28,8 +28,8 @@ if(window.Coach&&window.Coach.subjectStats){
   if((d.attempted!=null?d.attempted:d.total)>=5&&(!weak||d.scorePct<weak.d.scorePct))weak={s:s,d:d};});
 }
 var weakHtml=weak
- ?'<h3>🎯 मेरी कमज़ोरी: '+esc(window.subjectLabel(weak.s))+'</h3><p>इस विषय में '+weak.d.correct+'/'+(weak.d.total-(weak.d.e||0))+' सही ('+Math.round(weak.d.scorePct*100)+'%, विकल्प E बाहर) — सबसे कम। आज का टेस्ट यही रखो।</p><a class="btn small" href="tests.html?type=topic&subject='+weak.s+'">आज का कमज़ोरी टेस्ट →</a>'
- :'<h3>🎯 मेरी कमज़ोरी</h3><p>अभी data नहीं है — एक-दो टेस्ट देते ही सबसे कमज़ोर विषय यहाँ अपने-आप दिखेगा।</p><a class="btn small" href="coach.html">स्तर जाँचो →</a>';
+ ?'<h3> मेरी कमज़ोरी: '+esc(window.subjectLabel(weak.s))+'</h3><p>इस विषय में '+weak.d.correct+'/'+(weak.d.total-(weak.d.e||0))+' सही ('+Math.round(weak.d.scorePct*100)+'%, विकल्प E बाहर) — सबसे कम। आज का test यही रखो।</p><a class="btn small" href="tests.html?type=topic&subject='+weak.s+'">आज का कमज़ोरी test →</a>'
+ :'<h3> मेरी कमज़ोरी</h3><p>अभी data नहीं है — एक-दो test देते ही सबसे कमज़ोर विषय यहाँ अपने-आप दिखेगा।</p><a class="btn small" href="coach.html">स्तर जाँचो →</a>';
 
 /* Score ladder */
 var maxMarks=exam?EXAMS[exam][1]:200;
@@ -39,8 +39,8 @@ attempts.forEach(function(a){var t=testById[a.testId];
  if(a.percent!=null&&(bestPct==null||a.percent>bestPct))bestPct=a.percent;});
 var curMarks=bestPct==null?null:Math.round(bestPct/100*maxMarks);
 var steps=[0.4,0.55,0.7,0.85].map(function(f){return Math.round(f*maxMarks);});
-var ladder='<h3>🪜 Score Ladder'+(exam?' — '+EXAMS[exam][0]+' ('+maxMarks+' अंक)':'')+'</h3>'+
- (curMarks==null?'<p>पहला मॉक/पेपर देते ही तुम्हारी सीढ़ी यहाँ दिखेगी।</p>'
+var ladder='<h3> Score Ladder'+(exam?' — '+EXAMS[exam][0]+' ('+maxMarks+' अंक)':'')+'</h3>'+
+ (curMarks==null?'<p>पहला mock/पेपर देते ही तुम्हारी सीढ़ी यहाँ दिखेगी।</p>'
  :'<p>तुम्हारा सबसे अच्छा स्कोर: <b>'+curMarks+'/'+maxMarks+'</b> ('+bestPct+'%)</p>')+
  '<div class="ladder">'+steps.map(function(s){var done=curMarks!=null&&curMarks>=s;
   return '<span class="rung'+(done?' done':'')+'">'+(done?'✓ ':'')+s+'</span>';}).join('<span class="rung-arrow">→</span>')+'</div>'+
@@ -51,7 +51,7 @@ function qCount(from,to){var n=0;attempts.forEach(function(a){var d=dayKey(a.at)
  if(d>=from&&d<=to)n+=(a.correct||0)+(a.wrong||0);});return n;}
 var today=new Date();function dk(off){var d=new Date(today);d.setDate(d.getDate()+off);return dayKey(d);}
 var thisW=qCount(dk(-6),dk(0)), lastW=qCount(dk(-13),dk(-7));
-var race='<h3>🏃 Self-Race — खुद से दौड़</h3><p>पिछले 7 दिन: <b>'+thisW+' प्रश्न</b> • उससे पहले 7 दिन: <b>'+lastW+' प्रश्न</b></p>'+
+var race='<h3> Self-Race — खुद से दौड़</h3><p>पिछले 7 दिन: <b>'+thisW+' प्रश्न</b> • उससे पहले 7 दिन: <b>'+lastW+' प्रश्न</b></p>'+
  '<p class="sub">'+(thisW>lastW?'पिछले हफ़्ते से आगे हो — यही रफ़्तार रखो!':thisW===lastW?'बराबरी पर हो — आज का 1 घंटा तुम्हें आगे करेगा।':'पिछले हफ़्ते से पीछे हो — आज का 1 घंटा शुरू करो, दौड़ फिर पकड़ोगे।')+' कोई झूठी rank नहीं, दौड़ सिर्फ़ खुद से है।</p>';
 
 /* Countdown + Selection Tak plan (exam date student khud bharta hai) */
@@ -64,36 +64,36 @@ var dailyQ=daysLeft&&daysLeft>0?Math.max(20,Math.min(150,Math.ceil(examPyqQ/days
 var countdown='<h3>⏳ Exam Countdown</h3>'+
  (examDate&&daysLeft!=null&&daysLeft>=0
   ?'<p class="count-big">'+(exam?EXAMS[exam][0]:'परीक्षा')+' में <b>'+daysLeft+' दिन</b> बाकी</p>'
-  :'<p>परीक्षा की तारीख़ भरो — countdown और रोज़ का प्लान अपने-आप बनेगा। तारीख़ हम अंदाज़ से नहीं लिखते।</p>')+
+  :'<p>परीक्षा की तारीख़ भरो — countdown और रोज़ का plan अपने-आप बनेगा। तारीख़ हम अंदाज़ से नहीं लिखते।</p>')+
  (exam?'<label>परीक्षा तारीख़ <input type="date" class="sel" id="top10-exam-date" min="'+dayKey()+'" value="'+esc(examDate)+'"></label> ':'<p class="sub">पहले नीचे अपनी भर्ती चुनो — फिर यहाँ परीक्षा तारीख़ भरने का खाना खुलेगा।</p>')+
  (examDate?'<button class="btn ghost small" type="button" id="top10-date-clear">हटाओ</button>':'')+
- (dailyQ?'<div class="selection-plan"><h4>🎯 Selection Tak प्लान</h4><ul>'+
+ (dailyQ?'<div class="selection-plan"><h4> Selection Tak plan</h4><ul>'+
    '<li>रोज़ का लक्ष्य: <b>'+dailyQ+' प्रश्न</b> ('+(exam?EXAMS[exam][0]:'')+' के '+examPyqQ+' PYQ प्रश्न '+daysLeft+' दिन में पूरे)</li>'+
-   '<li>रोज़: आज का 1 घंटा (20 तथ्य + 1 टेस्ट + गलती वापसी)</li>'+
-   '<li>'+(daysLeft>60?'पहले सिलेबस + टॉपिक टेस्ट, आख़िरी 30 दिन सिर्फ़ मॉक + Revision।':daysLeft>30?'टॉपिक टेस्ट के साथ हफ़्ते में 2 फुल मॉक शुरू करो।':'अब सिर्फ़ मॉक, गलती रजिस्टर और 1-Page Revision — नया विषय नहीं।')+'</li></ul></div>':'');
+   '<li>रोज़: आज का 1 घंटा (20 तथ्य + 1 test + गलती वापसी)</li>'+
+   '<li>'+(daysLeft>60?'पहले syllabus + topic test, आख़िरी 30 दिन सिर्फ़ mock + Revision।':daysLeft>30?'topic test के साथ हफ़्ते में 2 full mock शुरू करो।':'अब सिर्फ़ mock, गलती register और 1-Page Revision — नया विषय नहीं।')+'</li></ul></div>':'');
 
 /* Galti Wapsi */
-var galti='<h3>↩️ गलती वापसी</h3><p>'+(wrong.length||due
- ?'गलती रजिस्टर में <b>'+wrong.length+' प्रश्न</b>'+(due?', आज <b>'+due+' Revision due</b>':'')+' — कल की गलतियाँ आज सबसे पहले।'
- :'अभी कोई गलती दर्ज नहीं — टेस्ट देते ही गलत/E प्रश्न यहाँ अपने-आप आएँगे और कल, 3रे व 7वें दिन लौटेंगे।')+'</p>'+
+var galti='<h3>↩ गलती वापसी</h3><p>'+(wrong.length||due
+ ?'गलती register में <b>'+wrong.length+' प्रश्न</b>'+(due?', आज <b>'+due+' Revision due</b>':'')+' — कल की गलतियाँ आज सबसे पहले।'
+ :'अभी कोई गलती दर्ज नहीं — test देते ही गलत/E प्रश्न यहाँ अपने-आप आएँगे और कल, 3रे व 7वें दिन लौटेंगे।')+'</p>'+
  (wrong.length?'<button class="btn small" type="button" id="galti-btn">गलतियाँ हल करो →</button> ':'')+
- '<a class="btn ghost small" href="progress.html#notebook">गलती रजिस्टर खोलो</a>';
+ '<a class="btn ghost small" href="progress.html#notebook">गलती register खोलो</a>';
 
 /* Aaj ka 1 Ghanta flow */
 var plan=window.Coach&&window.Coach.mergeMissionStates?window.Coach.mergeMissionStates(dayKey()).hour:read('ssca_hour_plan_v1',{date:dayKey(),step:0});
 var mtHour=window.Coach&&window.Coach.missionToday?window.Coach.missionToday({track:exam||undefined,attempts:attempts}):null;
-var hour='<h3>⏰ आज का 1 घंटा</h3><p>एक बटन — 20 तथ्य + 1 टॉपिक टेस्ट + गलती Revision। सोचना नहीं, बस शुरू करो।'+
- (mtHour?' यह ऊपर वाले आज के मिशन ('+mtHour.done+'/'+mtHour.total+') का ही छोटा रास्ता है, अलग गिनती नहीं।':'')+'</p>'+
+var hour='<h3>⏰ आज का 1 घंटा</h3><p>एक बटन — 20 तथ्य + 1 topic test + गलती Revision। सोचना नहीं, बस शुरू करो।'+
+ (mtHour?' यह ऊपर वाले आज के mission ('+mtHour.done+'/'+mtHour.total+') का ही छोटा रास्ता है, अलग गिनती नहीं।':'')+'</p>'+
  '<ol class="hour-steps"><li class="'+(plan.step>0?'done':'')+'">20 तथ्य (5 मिनट)</li>'+
- '<li class="'+(plan.step>1?'done':'')+'">1 टॉपिक टेस्ट'+(weak?' ('+esc(window.subjectLabel(weak.s))+')':'')+'</li>'+
+ '<li class="'+(plan.step>1?'done':'')+'">1 topic test'+(weak?' ('+esc(window.subjectLabel(weak.s))+')':'')+'</li>'+
  '<li class="'+(plan.step>2?'done':'')+'">गलती Revision ('+wrong.length+' प्रश्न)</li></ol>'+
- ((plan.step>=3||(plan.step===2&&!wrong.length&&!due))?'<p><b>आज का 1 घंटा पूरा! 🎉</b>'+(plan.step===2&&!wrong.length&&!due?' गलती/Revision कुछ बाकी नहीं है।':'')+'</p>'
- :'<button class="btn hero-primary" type="button" id="hour-btn">'+(plan.step===0?'▶ आज का 1 घंटा शुरू करो':plan.step===1?'अगला: टॉपिक टेस्ट →':'अगला: गलती Revision →')+'</button>')+
+ ((plan.step>=3||(plan.step===2&&!wrong.length&&!due))?'<p><b>आज का 1 घंटा पूरा! </b>'+(plan.step===2&&!wrong.length&&!due?' गलती/Revision कुछ बाकी नहीं है।':'')+'</p>'
+ :'<button class="btn hero-primary" type="button" id="hour-btn">'+(plan.step===0?'▶ आज का 1 घंटा शुरू करो':plan.step===1?'अगला: topic test →':'अगला: गलती Revision →')+'</button>')+
  '<div id="hour-area"></div>';
 
 var part1=document.getElementById('part-aaj');
 if(part1){
- part1.innerHTML='<h2 class="sec part-head">1️⃣ आज की पढ़ाई</h2><div class="top10-grid">'+
+ part1.innerHTML='<h2 class="sec part-head">1⃣ आज की पढ़ाई</h2><div class="top10-grid">'+
   '<section class="panel mission-main">'+hour+'</section>'+
   '<section class="panel mission-extra">'+countdown+'</section>'+
   '<section class="panel mission-extra">'+weakHtml+'</section>'+
@@ -107,7 +107,7 @@ if(part1){
  var clr=document.getElementById('top10-date-clear');
  if(clr)clr.onclick=function(){delete dates[exam];write('ssca_exam_date_v1',dates);location.reload();};
  function launchWrong(){
-  var btn=document.getElementById('galti-btn'); if(btn){btn.disabled=true;btn.textContent='लोड हो रहा है…';}
+  var btn=document.getElementById('galti-btn'); if(btn){btn.disabled=true;btn.textContent='load हो रहा है…';}
   window.loadBank().then(function(){
    var qs=wrong.map(function(id){return window.BANK_BY_ID[id];}).filter(Boolean).slice(0,30);
    if(!qs.length){location.href='progress.html#notebook';return;}
@@ -133,7 +133,7 @@ if(part1){
     if(window.Coach&&window.Coach.mergeMissionStates)window.Coach.mergeMissionStates(dayKey());
     document.getElementById('hour-area').innerHTML='<h4>आज के '+facts.length+' तथ्य — '+esc(EXAMS[exam][0])+' के असली PYQ से</h4><ol class="fact-list">'+
      facts.map(function(q){return '<li><b>'+esc(window.displayQ?window.displayQ(q).q:q.q)+'</b><br>उत्तर: '+esc(window.displayQ?window.displayQ(q).options[q.answer]:q.options[q.answer])+'<br><span class="sub">'+esc(window.cleanExplanation ? window.cleanExplanation(q.explanation) : q.explanation)+'</span></li>';}).join('')+
-     '</ol><button class="btn" type="button" id="hour-next">तथ्य पढ़ लिए — टॉपिक टेस्ट पर चलो →</button>';
+     '</ol><button class="btn" type="button" id="hour-next">तथ्य पढ़ लिए — topic test पर चलो →</button>';
     hb.style.display='none';
     document.getElementById('hour-next').onclick=function(){location.reload();};
    }).catch(function(){hb.disabled=false;hb.textContent='फिर कोशिश करो';});
@@ -150,10 +150,10 @@ if(part1){
 /* Part 3: Revision */
 var part3=document.getElementById('part-revision');
 if(part3){
- part3.innerHTML='<h2 class="sec part-head">3️⃣ Revision</h2><div class="top10-grid">'+
-  '<section class="panel"><h3>📕 गलती रजिस्टर</h3><p>'+wrong.length+' खुली गलती — कल, 3रे और 7वें दिन लौटती हैं।</p><a class="btn small" href="progress.html#notebook">खोलो →</a></section>'+
-  '<section class="panel"><h3>⚡ रोज़ 20 तथ्य</h3><p>'+(exam?esc(EXAMS[exam][0])+' के अपने असली PYQ से 20 तथ्य, 5 मिनट।':'आपकी भर्ती के अपने असली PYQ से 20 तथ्य, 5 मिनट।')+'</p><a class="btn small" href="coach.html#roz20-btn">आज के 20 खोलो →</a></section>'+
-  '<section class="panel"><h3>📄 1-Page Revision</h3><p>हर विषय का एक पेज — परीक्षा से पहले वाली रात के लिए।</p><a class="btn small" href="revision.html">1-Page खोलो →</a></section>'+
-  '<section class="panel"><h3>📰 करेंट अफेयर्स</h3><p>महीना-दर-महीना, राजस्थान + भारत। World CA नहीं।</p><a class="btn small" href="current-affairs.html">CA पेज खोलो →</a></section></div>';
+ part3.innerHTML='<h2 class="sec part-head">3⃣ Revision</h2><div class="top10-grid">'+
+  '<section class="panel"><h3> गलती register</h3><p>'+wrong.length+' खुली गलती — कल, 3रे और 7वें दिन लौटती हैं।</p><a class="btn small" href="progress.html#notebook">खोलो →</a></section>'+
+  '<section class="panel"><h3> रोज़ 20 तथ्य</h3><p>'+(exam?esc(EXAMS[exam][0])+' के अपने असली PYQ से 20 तथ्य, 5 मिनट।':'आपकी भर्ती के अपने असली PYQ से 20 तथ्य, 5 मिनट।')+'</p><a class="btn small" href="coach.html#roz20-btn">आज के 20 खोलो →</a></section>'+
+  '<section class="panel"><h3> 1-Page Revision</h3><p>हर विषय का एक page — परीक्षा से पहले वाली रात के लिए।</p><a class="btn small" href="revision.html">1-Page खोलो →</a></section>'+
+  '<section class="panel"><h3> Current Affairs</h3><p>महीना-दर-महीना, राजस्थान + भारत। World CA नहीं।</p><a class="btn small" href="current-affairs.html">CA page खोलो →</a></section></div>';
 }
 })();
