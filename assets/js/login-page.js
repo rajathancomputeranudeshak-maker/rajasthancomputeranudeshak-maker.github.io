@@ -79,8 +79,27 @@
     show('auth-box');
     msg('auth-msg', 'Google login हो रहा है, रुको…', true);
     window.Auth.handleOAuthReturn().then(function () {
+      /* Google wala naam profile me pehle se bhar do — guest ki purani
+         profile/progress kuch nahi mit-ti, sirf khaali naam bharta hai.
+         Bharti na chuni ho to biodata setup par le jao (email signup
+         jaisa hi flow), warna seedha padhai/next page par. */
+      try {
+        var gu = window.Auth.user();
+        var gname = gu && gu.user_metadata && (gu.user_metadata.full_name || gu.user_metadata.name);
+        if (gname) {
+          var gp = {};
+          try { gp = JSON.parse(localStorage.getItem('ssca_profile_v1') || '{}') || {}; } catch (e) {}
+          if (!gp.name) {
+            gp.name = String(gname).slice(0, 60); gp.updatedAt = Date.now();
+            localStorage.setItem('ssca_profile_v1', JSON.stringify(gp));
+            if (window.Auth.saveProfile) window.Auth.saveProfile(gp);
+          }
+        }
+      } catch (e) {}
       var nx = new URLSearchParams(location.search).get('next');
-      location.href = (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//') === -1) ? nx : 'login.html';
+      var dest = (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//') === -1) ? nx
+        : (knownExam() ? 'index.html' : 'login.html?setup=1');
+      location.href = dest;
     }).catch(function () {
       msg('auth-msg', 'Google login पूरा नहीं हो पाया। दोबारा कोशिश करो, या email से login करो — बिना login पढ़ाई जारी है।', false);
     });
@@ -184,7 +203,7 @@
   initCaptcha();
   if (hashError) {
     history.replaceState(null, '', location.pathname);
-    msg('auth-msg', 'email वाला लिंक पुराना हो गया है या पहले इस्तेमाल हो चुका है। नीचे email लिखकर "password भूल गए?" से नया लिंक मँगाओ।', false);
+    msg('auth-msg', 'login पूरा नहीं हो पाया — लिंक पुराना हो गया है या Google login बीच में रुक गया। दोबारा कोशिश करो, या email से login करो। बिना login पढ़ाई जारी है, प्रगति सुरक्षित है।', false);
   }
   /* Naya khata: naam + bharti pehle. Bharti chunte hi uska pattern aur
      syllabus dikhta hai, khata bante hi profile + bharti-focus save —

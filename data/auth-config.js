@@ -7,11 +7,11 @@
 window.AUTH_CONFIG = {
   url: 'https://yenqyilddlxlohgyqqky.supabase.co',
   anonKey: 'sb_publishable_DZJVv78VFPIxOvpDTfKsqw_InSIDggJ',
-  /* Google login: SIRF tab true karo jab Google Cloud + Supabase dashboard
-     me Google provider ON ho jaye. False = button dikhega hi nahi, site
-     bilkul nahi tootegi. Google Client Secret yahan KABHI nahi — wo sirf
-     Supabase dashboard me jaata hai. */
-  googleEnabled: false,
+  /* Google login CHALU (27 Dec 2026): Supabase Google provider ENABLED,
+     Site URL https://pyqghar.com, redirect https://pyqghar.com/**.
+     Google Client Secret yahan KABHI nahi — wo sirf Supabase dashboard
+     me jaata hai. */
+  googleEnabled: true,
   /* Turnstile SITE key (public hai, yahan dikhna normal hai).
      Khaali = captcha widget nahi dikhega. SECRET key yahan KABHI nahi —
      wo sirf Supabase dashboard (Bot and Abuse Protection) me jaati hai.
