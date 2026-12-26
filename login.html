@@ -34,6 +34,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
 .main-btn{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:14px;background:var(--brand2);color:#fff;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer}
 .main-btn:disabled{opacity:.55;cursor:wait}
 .google-btn{width:100%;min-height:54px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:inherit;font-size:1.02rem;font-weight:800;cursor:pointer}
+.trust-note{color:var(--muted);font-size:.85rem;line-height:1.5;margin:8px 2px 0}
 .or-row{display:flex;align-items:center;gap:12px;color:var(--muted);margin:16px 0 2px;font-size:.9rem}
 .or-row:before,.or-row:after{content:"";flex:1;border-top:1px solid var(--line)}
 #turnstile-box{margin:16px 0 0;display:flex;justify-content:center}
@@ -126,6 +127,7 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
       <p class="sub">login बिल्कुल <b>FREE</b> है। login से आपकी प्रगति — test, गलती खाता, mission — हर phone में सुरक्षित रहेगी। सब कुछ FREE है — आधे test बिना login, बाकी free login से।</p>
       <div id="google-box" hidden>
         <button class="google-btn" id="google-btn" type="button">Google से login करो</button>
+        <p class="trust-note">कुछ phone पर security warning आए तो घबराओ मत — ऊपर पता <b>accounts.google.com</b> match करके Continue दबाओ। password Google को ही जाता है, PYQ Ghar को नहीं।</p>
         <div class="or-row">या email से</div>
       </div>
       <div class="tabs" role="tablist" aria-label="login या नया account">
