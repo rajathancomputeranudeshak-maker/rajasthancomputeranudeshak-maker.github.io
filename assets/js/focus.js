@@ -1,8 +1,8 @@
-/* Launch focus mode + guest demo gate (1 Jan 2027).
-   Login + chuni bharti = sirf usi bharti ka content aage.
-   Guest = har bharti ka 1 demo test + CA demo + syllabus khula;
-   baaki test ke liye free login. Gate sirf start par hai, data kabhi
-   delete nahi hota, adhoora attempt hamesha poora karne dete hain. */
+/* Sab kuch FREE (Vishal aadesh 26 Dec 2026 raat): koi premium, koi trial
+   nahi. Aadhe test bina login khule, baaki aadhe free login se.
+   Baantwara: har bharti + type (topic me subject bhi) ke andar test
+   ek-ek karke FREE / free-login. Demo paper hamesha FREE. Gate sirf
+   start par hai, data kabhi delete nahi, adhoora attempt kabhi band nahi. */
 (function () {
   'use strict';
   /* Demo = har bharti ka APNA asal PYQ paper (pehle 14 bharti ka demo
@@ -50,9 +50,61 @@
     for (var k in DEMO) if (DEMO[k] === id) return true;
     return false;
   }
+  /* Aadha-aadha baantwara data se banta hai, haath ki list nahi.
+     Group = bharti + type (topic test me subject bhi, taaki har
+     subject me aadhe khulein). Group ke andar id kram se ek FREE,
+     ek free-login; shuruaat group-naam ke hash se, taaki chhote
+     group milakar kul ginati bhi aadhi-aadhi rahe. */
+  var freeSetCache = null, freeSetSize = -1;
+  function groupKey(t) {
+    return t.exam + '|' + t.type + '|' + (t.type === 'topic' ? (t.subject || '') : '');
+  }
+  function hashStr(s) {
+    var h = 0;
+    for (var i = 0; i < s.length; i++) h = ((h * 31) + s.charCodeAt(i)) >>> 0;
+    return h;
+  }
+  function freeSet() {
+    var all = (window.TESTS || []).concat(window.GK_HUB_TESTS || []);
+    if (freeSetCache && freeSetSize === all.length) return freeSetCache;
+    var groups = {};
+    all.forEach(function (t) {
+      if (!t || !t.id) return;
+      var k = groupKey(t);
+      (groups[k] = groups[k] || []).push(t.id);
+    });
+    var set = {};
+    Object.keys(groups).forEach(function (k) {
+      var ids = groups[k].slice().sort();
+      var off = hashStr(k) % 2;
+      ids.forEach(function (id, i) { if ((i + off) % 2 === 0) set[id] = 1; });
+    });
+    /* Demo paper hamesha FREE; ginati na bigde isliye usi group ke
+       ek FREE test se jagah badal do. */
+    var demoIds = DEMO_EXTRA.slice();
+    for (var dk in DEMO) demoIds.push(DEMO[dk]);
+    demoIds.forEach(function (id) {
+      if (set[id]) return;
+      var t = all.filter(function (x) { return x.id === id; })[0];
+      if (t) {
+        var swap = (groups[groupKey(t)] || []).filter(function (x) {
+          return set[x] && demoIds.indexOf(x) === -1;
+        })[0];
+        if (swap) delete set[swap];
+      }
+      set[id] = 1;
+    });
+    freeSetCache = set; freeSetSize = all.length;
+    return set;
+  }
+  function isFree(id) {
+    if (isDemo(id)) return true;
+    if (id === 'wrong-retry' || String(id).indexOf('coach-') === 0) return true;
+    return !!freeSet()[id];
+  }
   function canStart(id) {
     if (loggedIn()) return true;
-    if (isDemo(id)) return true;
+    if (isFree(id)) return true;
     var ip = read('ssca_attempt_inprogress_v1', null);
     if (ip && ip.id === id) return true; /* adhoora attempt kabhi mat roko */
     return false;
@@ -62,7 +114,7 @@
   }
   window.Focus = {
     DEMO: DEMO, loggedIn: loggedIn, exam: exam, isDemo: isDemo,
-    canStart: canStart, loginUrl: loginUrl,
+    canStart: canStart, isFree: isFree, loginUrl: loginUrl,
     state: function () { return { loggedIn: loggedIn(), exam: exam() }; }
   };
 
@@ -94,8 +146,8 @@
         if (main && !document.getElementById('demo-banner')) {
           var d = document.createElement('div');
           d.id = 'demo-banner'; d.className = 'note';
-          d.innerHTML = ' <b>Demo free है</b> — हर भर्ती का 1 demo test बिना login दो। ' +
-            'पूरा content (सारे test, mock, PYQ) <b>free login</b> से खुलेगा। ' +
+          d.innerHTML = ' <b>सब कुछ FREE है</b> — आधे test बिना login, बाकी <b>free login</b> से। ' +
+            '' +
             '<a href="login.html">Free login करो →</a>';
           main.insertBefore(d, main.firstChild);
         }

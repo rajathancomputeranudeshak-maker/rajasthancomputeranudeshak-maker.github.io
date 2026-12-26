@@ -230,7 +230,7 @@
       '<span class="saathi-note">(यह कभी नहीं बदलेगी)</span></p>';
     if (!mine.orders.length) {
       return head + '<p><b>अभी कोई Order नहीं है।</b></p>' +
-        '<p class="saathi-note">जब कोई Payment होगा, उसका Order, Receipt number और status यहीं दिखेगी। ' +
+        '<p class="saathi-note">सब कुछ FREE है, नया Order बनेगा ही नहीं। पुराना कोई Order हो तो उसका Receipt number और status यहीं दिखेगा। ' +
         'PYQ पढ़ाई हमेशा FREE है।</p>' +
         '<div class="btn-row"><a class="btn ghost" href="saathi.html">Saathi plan देखो</a></div>';
     }
@@ -302,8 +302,8 @@
   function paySectionHtml() {
     var c = cfg();
     if (!c.enabled || !c.razorpayKeyId) {
-      return '<p class="saathi-note">Payment अभी चालू नहीं हुआ है, इसलिए अभी पैसा नहीं माँगा जा रहा है। ' +
-        '7-दिन का free trial और waitlist चल रही है — Payment खुलते ही सबसे पहले update मिलेगा।</p>';
+      return '<p class="saathi-ok"><b>सब कुछ FREE है — कोई payment नहीं लिया जाता।</b> ' +
+        'आधे test बिना login, बाकी free login से। नीचे सिर्फ़ पुराना Order record और Student ID है।</p>';
     }
     var plan = (c.plans || {})[c.mode] || {};
     if (!user()) {
@@ -383,11 +383,11 @@
     var boxes = document.querySelectorAll('[data-payment-box]');
     if (!boxes.length) return;
     boxes.forEach(function (el) {
-      el.innerHTML = '<section class="panel saathi-card"><h2>Payment और मेरी Student ID</h2>' +
+      el.innerHTML = '<section class="panel saathi-card"><h2>मेरी Student ID और पुराना Order record</h2>' +
         '<div data-pay-history><p class="loading-note">load हो रहा है…</p></div>' + paySectionHtml() +
-        '<h3>Payment में दिक्कत हो तो?</h3>' +
-        '<p>पैसा कट गया और plan चालू नहीं हुई? घबराओ मत — <b>₹1 भी फँसना नहीं चाहिए</b>, यही नियम है। ' +
-        'Student ID, Receipt number और screenshot भेज दो, जाँच करके plan चालू होगा या पैसा वापस मिलेगा।</p>' +
+        '<h3>पुराने payment में दिक्कत हो तो?</h3>' +
+        '<p>अब कोई payment नहीं लिया जाता। पुराना पैसा कहीं अटका हो तो Student ID, ' +
+        'Receipt number और screenshot भेज दो, जाँच करके बता देंगे।</p>' +
         helpLinks('') + '</section>';
       /* Dobara bane box me bhi purana sandesh wapas lagao */
       paintStatus(el, false);

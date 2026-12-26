@@ -14,12 +14,12 @@
    enabled false = payment button band, sirf waitlist/trial chalega.
    Jhootha "kharido" button kabhi nahi dikhana. */
 window.PAYMENT_CONFIG = {
-  enabled: true,
+  enabled: false, /* Sab kuch FREE (26 Dec raat): naya payment band */
   mode: 'test1', /* 'test1' = ₹1 test | 'live' = ₹99 / 6 mahine */
   razorpayKeyId: 'rzp_live_UGhAT4MecCk8dl',
   plans: {
-    test1: { id: 'saathi_test_1', amountPaise: 100, label: '₹1 भुगतान परीक्षण — 1 दिन Saathi' },
-    live: { id: 'saathi_99_6m', amountPaise: 9900, label: 'PYQ Ghar Saathi — ₹99 / 6 महीने' }
+    test1: { id: 'saathi_test_1', amountPaise: 100, label: 'पुराना test record' },
+    live: { id: 'saathi_99_6m', amountPaise: 9900, label: 'पुराना plan record' }
   },
   helplineWhatsApp: '916367180391',
   helplineEmail: 'pyqghar@gmail.com',

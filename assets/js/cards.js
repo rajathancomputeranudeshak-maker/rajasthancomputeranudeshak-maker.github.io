@@ -36,6 +36,7 @@
     }
     return '<article class="tcard">' +
       '<div class="tags"><span class="tag ' + t.type + '">' + (TYPE_LABEL[t.type] || t.type || '') + '</span>' +
+      '<span class="tag plain">' + (window.Focus && window.Focus.isFree(t.id) ? 'FREE — बिना login' : 'FREE — free login से') + '</span>' +
       '<span class="tag plain">' + ((t.subject === 'current' && examCtx && EXAM_LABEL[examCtx]) ? EXAM_LABEL[examCtx] : (t.subject === 'current' ? 'सभी भर्तियाँ' : (EXAM_LABEL[t.exam] || t.exam || ''))) + (t.subject ? ' • ' + window.esc(window.subjectLabel(t.subject)) : '') + '</span>' +
       '</div>' +
       '<h3>' + window.esc(t.title) + '</h3>' +
@@ -48,7 +49,7 @@
       (window.Focus && !window.Focus.canStart(t.id)
         ? '<a class="btn" href="' + window.Focus.loginUrl('test.html?id=' + t.id) + '"> Free login से खोलो</a>'
         : '<a class="btn" href="test.html?id=' + encodeURIComponent(t.id) + '">' +
-          (attempts ? 'फिर से test दें' : (window.Focus && !window.Focus.loggedIn() ? 'Demo test शुरू करें' : 'test शुरू करें')) + '</a>') + '</article>';
+          (attempts ? 'फिर से test दें' : 'test शुरू करें') + '</a>') + '</article>';
   };
   window.EXAM_LABEL = EXAM_LABEL;
   window.TYPE_LABEL = TYPE_LABEL;

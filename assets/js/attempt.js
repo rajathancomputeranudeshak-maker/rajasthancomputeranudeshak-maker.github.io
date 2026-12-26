@@ -26,10 +26,10 @@
   }
 
   if (window.Focus && !window.Focus.canStart(id)) {
-    app.innerHTML = '<div class="empty"><h2> यह test free login से खुलेगा</h2>' +
-      '<p>Demo में हर भर्ती का 1 test बिना login मिलता है। पूरा content — सारे test, mock और PYQ — बिल्कुल <b>free login</b> से खुलेगा। आपकी प्रगति सुरक्षित रहेगी।</p>' +
+    app.innerHTML = '<div class="empty"><h2>यह test free login से खुलेगा</h2>' +
+      '<p>सब कुछ FREE है — आधे test बिना login, बाकी <b>free login</b> से। आपकी प्रगति सुरक्षित रहेगी।</p>' +
       '<p><a class="btn" href="' + window.Focus.loginUrl('test.html?id=' + id) + '">Free login करो →</a> ' +
-      '<a class="btn ghost" href="index.html">Demo test देखो</a></p></div>';
+      '<a class="btn ghost" href="tests.html">बिना login वाले test देखो</a></p></div>';
     return;
   }
   var questions = test.qids.map(function (qid) { return window.BANK_BY_ID[qid]; }).filter(Boolean);

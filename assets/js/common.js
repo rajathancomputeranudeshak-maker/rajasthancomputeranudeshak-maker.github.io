@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v218';
+  window.SITE_VER = 'v219';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -883,7 +883,7 @@
       '<div class="wrap"><div class="foot-grid">' +
       '<div><h4>राजस्थान की 23 भर्तियों की test series</h4>' +
       '<p class="foot-tagline">जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।</p>' +
-      '<p>syllabus-आधारित topic test, full mock और असली PYQ पेपर — हर भर्ती अलग, स्तर नहीं मिलाया जाता। PYQ पढ़ाई FREE — Demo बिना login, पूरी PYQ content free login से। Saathi premium ₹99/6 महीने, 7-दिन का free trial।</p>' +
+      '<p>syllabus-आधारित topic test, full mock और असली PYQ पेपर — हर भर्ती अलग, स्तर नहीं मिलाया जाता। सब कुछ FREE है — आधे test बिना login, बाकी free login से।</p>' +
       '<p><a href="syllabus.html">सभी 23 भर्तियों का syllabus →</a></p></div>' +
       '<div><h4>भर्तियाँ (23)</h4>' + bhartiHtml + '</div>' +
       '<div><h4>पढ़ाई</h4><ul>' +
@@ -899,7 +899,7 @@
       '<li><a href="analysis.html">PYQ विश्लेषण</a></li>' +
       '<li><a href="progress.html">मेरी प्रगति</a></li>' +
       '<li><a href="profile.html">मेरी Profile</a></li>' +
-      '<li><a href="saathi.html">Saathi premium — ₹99/6 महीने</a></li></ul></div>' +
+      '<li><a href="saathi.html">Saathi features — सब FREE</a></li></ul></div>' +
       '<div><h4>संपर्क व नियम</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
@@ -962,12 +962,12 @@
       '<p>यह Play Store का app नहीं है और कोई सरकारी app भी नहीं है। यही website <b>pyqghar.com</b> phone में shortcut app बनकर install होती है, ताकि पढ़ाई एक tap में खुले।</p>' +
       '<ul class="install-trust">' +
       '<li><b>Install करने पर कोई पैसा नहीं कटेगा।</b> Bank, card, UPI PIN या OTP install के समय कभी नहीं मांगा जाएगा।</li>' +
-      '<li>Payment सिर्फ तब होता है जब तुम खुद Saathi premium लो — वह भी Razorpay की सुरक्षित screen पर, तुम्हारी मर्ज़ी से। PYQ पढ़ाई FREE है।</li>' +
+      '<li>कोई पैसा नहीं लिया जाता — सब कुछ FREE है, आधे test बिना login और बाकी free login से।</li>' +
       '<li>कुछ phone Play Store के बाहर वाले app पर warning दिखाते हैं। आगे तभी बढ़ो जब नाम <b>PYQ Ghar</b>, logo और पता <b>pyqghar.com</b> सही दिखे। नाम या पता अलग हो तो install मत करो।</li>' +
       '<li>बनाया है: <b>Vishal Vaishnav</b> • Telegram: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">t.me/Pyqghar</a> • Helpline WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
       '</ul>' +
       (deferredInstall ? '<button type="button" class="install-go" id="install-go">समझ गया — अब install करो</button>' : '<ol>' + steps + '</ol>') +
-      '<p class="install-note">Demo FREE है, PYQ पढ़ाई free login से। <a href="privacy.html">Privacy</a> • <a href="legal.html#terms">Terms</a> • <a href="legal.html#payment">Payment और Refund</a></p></div>';
+      '<p class="install-note">सब कुछ FREE है — आधे test बिना login, बाकी free login से। <a href="privacy.html">Privacy</a> • <a href="legal.html#terms">Terms</a> • <a href="legal.html#free">सब कुछ FREE</a></p></div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) { if (e.target === box || e.target.className === 'install-close') box.remove(); });
     var go = document.getElementById('install-go');
