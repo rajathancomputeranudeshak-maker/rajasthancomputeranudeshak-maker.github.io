@@ -171,6 +171,13 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
         </div>
         <div id="turnstile-box" hidden></div>
         <button class="main-btn" id="submit-btn" type="submit">login करो</button>
+        <div id="otp-box" hidden>
+          <label for="otp-code">email में आया 6 अंकों का OTP code</label>
+          <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="जैसे: 123456">
+          <button class="main-btn" id="otp-verify-btn" type="button">code जाँचकर login करो</button>
+          <button class="link-btn" id="otp-resend-btn" type="button">नया code भेजो</button>
+          <p class="trust-note">code सिर्फ़ आपके email में आता है — PYQ Ghar का कोई आदमी code कभी नहीं माँगेगा। किसी को code मत बताओ।</p>
+        </div>
       </form>
       <button class="link-btn" id="reset-btn" type="button">password भूल गए?</button>
       <button class="link-btn" id="resend-btn" type="button">पुष्टि वाला email नहीं आया? दोबारा भेजो</button>
@@ -208,10 +215,10 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
   </footer>
 </div>
 
-<script src="data/auth-config.js?v=229"></script>
+<script src="data/auth-config.js?v=248"></script>
 <script src="data/vacancy.js?v=202"></script>
 <script defer src="assets/js/views.js?v=220"></script>
-<script src="assets/js/auth.js?v=220"></script>
-<script src="assets/js/login-page.js?v=229"></script>
+<script src="assets/js/auth.js?v=248"></script>
+<script src="assets/js/login-page.js?v=248"></script>
 </body>
 </html>

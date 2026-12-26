@@ -5,6 +5,11 @@
 (function () {
   'use strict';
   var mode = 'login';
+  /* Email OTP chalu ho (config flag) to email raasta password ki jagah
+     code wala: pehle OTP bhejo, phir 6 ank jaancho. Flag band ho to
+     purana password flow jaisa tha waisa hi — kuch nahi toot-ta. */
+  var otpMode = !!(window.Auth && window.Auth.emailOtpEnabled && window.Auth.emailOtpEnabled());
+  var otpEmail = '', otpCooldownUntil = 0;
   function $(id) { return document.getElementById(id); }
   function show(id) {
     ['setup-box', 'account-box', 'auth-box', 'recovery-box'].forEach(function (x) {
@@ -268,6 +273,16 @@
     $('signup-fields').hidden = m !== 'signup';
     if (m === 'signup') bhartiReady();
     $('reset-btn').hidden = m !== 'login';
+    if (otpMode) {
+      var pwLabel = document.querySelector('label[for="password"]');
+      if (pwLabel) pwLabel.hidden = true;
+      $('password').closest('.pw-row').hidden = true;
+      $('password').required = false;
+      $('confirm-row').hidden = true;
+      $('reset-btn').hidden = true;
+      $('resend-btn').hidden = true;
+      $('submit-btn').textContent = 'email पर OTP code भेजो';
+    }
   }
   $('tab-login').addEventListener('click', function () { setMode('login'); });
   $('tab-signup').addEventListener('click', function () { setMode('signup'); });
@@ -291,7 +306,7 @@
     }
     if (window.Auth.validateEmail) {
       var bad = window.Auth.validateEmail(email, mode === 'signup') ||
-        (mode === 'signup' && window.Auth.validatePassword ? window.Auth.validatePassword(password, email) : '');
+        (!otpMode && mode === 'signup' && window.Auth.validatePassword ? window.Auth.validatePassword(password, email) : '');
       if (bad) { msg('auth-msg', bad, false); return; }
     }
     if (mode === 'signup') {
@@ -304,11 +319,12 @@
         signupExam.focus(); return;
       }
     }
-    if (mode === 'signup' && $('password2').value !== password) {
+    if (!otpMode && mode === 'signup' && $('password2').value !== password) {
       msg('auth-msg', 'दोनों password एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false);
       $('password2').focus(); return;
     }
     if (!captchaReady()) { msg('auth-msg', 'पहले नीचे वाली सुरक्षा जाँच पूरी करो, फिर दोबारा दबाओ।', false); return; }
+    if (otpMode) { sendOtp(email); return; }
     var btn = $('submit-btn'); btn.disabled = true;
     btn.textContent = 'रुको, हो रहा है…';
     var work = mode === 'login' ? window.Auth.signIn(email, password, captchaToken) : window.Auth.signUp(email, password, captchaToken);
@@ -330,6 +346,68 @@
       setTimeout(function () { location.href = dest; }, 900);
     }).catch(function (err) {
       btn.disabled = false; setMode(mode);
+      try {
+        var f = (+localStorage.getItem('ssca_login_fails_v1') || 0) + 1;
+        localStorage.setItem('ssca_login_fails_v1', String(f));
+        if (f >= 5) {
+          localStorage.setItem('ssca_login_lock_v1', String(Date.now() + 60000));
+          localStorage.setItem('ssca_login_fails_v1', '0');
+        }
+      } catch (e) {}
+      msg('auth-msg', err.message, false);
+    });
+  });
+
+  function otpDest() {
+    var nx = new URLSearchParams(location.search).get('next');
+    return (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//') === -1) ? nx
+      : (knownExam() ? 'index.html' : 'login.html?setup=1');
+  }
+  function sendOtp(email) {
+    if (Date.now() < otpCooldownUntil) {
+      msg('auth-msg', 'code भेजा जा चुका है — ' + Math.ceil((otpCooldownUntil - Date.now()) / 1000) + ' सेकंड बाद नया code माँग सकते हो। email देखो, स्पैम वाला खाना भी।', false);
+      return;
+    }
+    var btn = $('submit-btn'); btn.disabled = true; btn.textContent = 'code भेजा जा रहा है…';
+    var w = window.Auth.sendEmailOtp(email, captchaToken); captchaReset();
+    w.then(function () {
+      otpEmail = email;
+      otpCooldownUntil = Date.now() + 60000;
+      btn.disabled = false; setMode(mode);
+      $('otp-box').hidden = false;
+      $('otp-code').value = ''; $('otp-code').focus();
+      msg('auth-msg', 'OTP code आपके email पर भेज दिया ✓ email खोलकर 6 अंकों का code नीचे लिखो। code किसी को मत बताओ।', true);
+    }).catch(function (err) {
+      btn.disabled = false; setMode(mode);
+      msg('auth-msg', err.message, false);
+    });
+  }
+  $('otp-resend-btn').addEventListener('click', function () {
+    var email = $('email').value.trim().toLowerCase() || otpEmail;
+    if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो।', false); return; }
+    if (!captchaReady()) { msg('auth-msg', 'पहले सुरक्षा जाँच पूरी करो, फिर नया code मँगाओ।', false); return; }
+    sendOtp(email);
+  });
+  $('otp-verify-btn').addEventListener('click', function () {
+    var email = otpEmail || $('email').value.trim().toLowerCase();
+    var code = $('otp-code').value.replace(/\D/g, '');
+    if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो और OTP code मँगाओ।', false); return; }
+    var lock = 0;
+    try { lock = +localStorage.getItem('ssca_login_lock_v1') || 0; } catch (e) {}
+    if (Date.now() < lock) {
+      msg('auth-msg', 'बहुत बार गलत कोशिश हो गई। ' + Math.ceil((lock - Date.now()) / 1000) + ' सेकंड रुककर दोबारा कोशिश करो — तब तक बिना login पढ़ाई जारी है।', false);
+      return;
+    }
+    var btn = $('otp-verify-btn'); btn.disabled = true; btn.textContent = 'code जाँचा जा रहा है…';
+    window.Auth.verifyEmailOtp(email, code).then(function (r) {
+      try { localStorage.removeItem('ssca_login_fails_v1'); localStorage.removeItem('ssca_login_lock_v1'); } catch (e) {}
+      if (mode === 'signup') saveSignupProfile();
+      msg('auth-msg', r && r.syncError
+        ? 'login हो गया ✓ प्रगति अभी सर्वर पर नहीं गई — वह इस phone में सुरक्षित है, बाद में अपने आप जाएगी। पढ़ाई पर ले जा रहे हैं…'
+        : 'हो गया ✓ email की पुष्टि हो गई, प्रगति सुरक्षित है, कुछ भी मिटा नहीं। पढ़ाई पर ले जा रहे हैं…', true);
+      setTimeout(function () { location.href = otpDest(); }, 900);
+    }).catch(function (err) {
+      btn.disabled = false; btn.textContent = 'code जाँचकर login करो';
       try {
         var f = (+localStorage.getItem('ssca_login_fails_v1') || 0) + 1;
         localStorage.setItem('ssca_login_fails_v1', String(f));

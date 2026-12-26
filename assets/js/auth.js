@@ -28,6 +28,7 @@
       googleEnabled: c.googleEnabled === true,
       turnstileSiteKey: String(c.turnstileSiteKey || ''),
       emailConfirmRequired: c.emailConfirmRequired === true,
+      emailOtpEnabled: c.emailOtpEnabled === true,
       singleDevice: c.singleDevice !== false };
   }
   function configured() { var c = cfg(); return !!(c.url && c.anonKey); }
@@ -35,6 +36,7 @@
      login page par Google button / captcha dikhega hi nahi. */
   function googleEnabled() { return configured() && cfg().googleEnabled; }
   function turnstileSiteKey() { return configured() ? cfg().turnstileSiteKey : ''; }
+  function emailOtpEnabled() { return configured() && cfg().emailOtpEnabled; }
   /* Captcha token Supabase REST body me is naam se jaata hai.
      Token ek-baar ka hota hai (300 second seema) — har koshish ke baad
      widget reset karke naya token lena padta hai (login.html karta hai). */
@@ -463,6 +465,7 @@
   }
   function hindiError(msg, status) {
     var m = String(msg || '').toLowerCase();
+    if (m.indexOf('otp') !== -1 && (m.indexOf('invalid') !== -1 || m.indexOf('expired') !== -1)) return 'OTP code गलत है या पुराना हो गया है। email में आया सबसे नया 6 अंकों का code लिखो, या नया code मँगाओ।';
     if (m.indexOf('invalid login credentials') !== -1) return 'email या password गलत है। दोबारा जाँचो, या "password भूल गए?" से नया बना लो।';
     if (m.indexOf('already registered') !== -1 || m.indexOf('already exists') !== -1) return 'इस email से account पहले से है — एक email से एक ही account। login करो, या password नया बनाओ।';
     if (m.indexOf('email not confirmed') !== -1) return 'email की पुष्टि नहीं हुई है। अपने email में आया पुष्टि वाला लिंक दबाओ, फिर login करो।';
@@ -472,7 +475,7 @@
     if (m.indexOf('signup') !== -1 && m.indexOf('disabled') !== -1) return 'नया account अभी बंद है। बिना login पढ़ाई जारी है।';
     if (m.indexOf('captcha') !== -1) return 'सुरक्षा जाँच पूरी नहीं हुई। नीचे वाला खाना पूरा करके दोबारा कोशिश करो — बिना login पढ़ाई जारी है।';
     if (m.indexOf('rate limit') !== -1 || m.indexOf('too many') !== -1 || status === 429) return 'बहुत ज़्यादा कोशिश हो गई, या email भेजने की सीमा पूरी हो गई। एक घंटे बाद दोबारा कोशिश करो — तब तक बिना login पढ़ाई जारी है।';
-    if (m.indexOf('token') !== -1 && (m.indexOf('expired') !== -1 || m.indexOf('invalid') !== -1 || m.indexOf('not found') !== -1)) return 'यह लिंक पुराना हो गया है या पहले इस्तेमाल हो चुका है। "password भूल गए?" से नया लिंक मँगाओ।';
+    if (m.indexOf('token') !== -1 && (m.indexOf('expired') !== -1 || m.indexOf('invalid') !== -1 || m.indexOf('not found') !== -1)) return 'यह code/link पुराना हो गया है या पहले इस्तेमाल हो चुका है। नया code मँगाकर फिर कोशिश करो।';
     if (m.indexOf('same password') !== -1 || m.indexOf('different from the old') !== -1) return 'नया password पुराने से अलग रखो।';
     if (m.indexOf('session') !== -1 && m.indexOf('not found') !== -1) return 'login का समय खत्म हो गया। दोबारा login करो — प्रगति इसी phone में सुरक्षित है।';
     if (status === 503 || status === 502 || status === 504) return 'login सर्वर अभी उपलब्ध नहीं है। पढ़ाई बिना login जारी रखो, प्रगति इसी phone में सुरक्षित है।';
@@ -700,6 +703,32 @@
       method: 'POST', token: cfg().anonKey, body: withCaptcha({ email: email, password: password }, captchaToken)
     }).then(afterAuth);
   }
+  /* Email OTP: code bhejo (Supabase /auth/v1/otp). Template me
+     {{ .Token }} hoga tabhi 6 ank ka code aayega, warna magic link.
+     create_user true: naya student OTP se hi khata bana lega, par
+     khata tabhi khulega jab email kholkar code likhega — farzi band.
+     Captcha token yahi lagta hai (ek-baar ka). */
+  function sendEmailOtp(email, captchaToken) {
+    email = normalizeEmail(email);
+    var badE = validateEmail(email, true);
+    if (badE) return Promise.reject(new Error(badE));
+    return api('/auth/v1/otp', {
+      method: 'POST', token: cfg().anonKey,
+      body: withCaptcha({ email: email, create_user: true }, captchaToken)
+    }).then(function () { return { sent: true }; });
+  }
+  /* Code jaancho (Supabase /auth/v1/verify, type=email). Sahi code par
+     session + email confirmed dono milte hain, phir wahi afterAuth:
+     ek-device, progress merge, kuch nahi mit-ta. */
+  function verifyEmailOtp(email, code) {
+    email = normalizeEmail(email);
+    code = String(code || '').replace(/\D/g, '');
+    if (!/^\d{6}$/.test(code)) return Promise.reject(new Error('email में आया 6 अंकों का OTP code लिखो।'));
+    return api('/auth/v1/verify', {
+      method: 'POST', token: cfg().anonKey,
+      body: { type: 'email', email: email, token: code }
+    }).then(afterAuth);
+  }
   function resendConfirmation(email, captchaToken) {
     email = normalizeEmail(email);
     var badE = validateEmail(email);
@@ -811,6 +840,7 @@
     user: function () { var s = session(); return (s && s.user) || null; },
     signUp: signUp, signIn: signIn, signOut: signOut,
     googleEnabled: googleEnabled, turnstileSiteKey: turnstileSiteKey,
+    emailOtpEnabled: emailOtpEnabled, sendEmailOtp: sendEmailOtp, verifyEmailOtp: verifyEmailOtp,
     signInWithGoogle: signInWithGoogle, handleOAuthReturn: handleOAuthReturn,
     resetPassword: resetPassword, updatePassword: updatePassword,
     resendConfirmation: resendConfirmation,

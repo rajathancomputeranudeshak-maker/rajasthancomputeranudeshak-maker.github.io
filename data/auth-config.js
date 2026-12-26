@@ -24,6 +24,15 @@ window.AUTH_CONFIG = {
      (default mailer 2 email/hour). True karte hi bina confirm kiya
      account login nahi hoga aur resend-confirm button kaam karega. */
   emailConfirmRequired: false,
+  /* Email OTP (Vishal faisla 27 Dec 2026: Google + email OTP dono).
+     SIRF tab true karo jab ye kram poora ho: Brevo custom SMTP live +
+     test mail asal inbox me aaya + Magic Link template me {{ .Token }}
+     (6 ank ka code, ConfirmationURL nahi) + Turnstile site key upar
+     bhari aur dashboard me captcha ON + Confirm email ON.
+     True karte hi email raasta password ki jagah OTP code wala ho
+     jayega — bina email khole login nahi, farzi khata band. Purane
+     account bhi wahi email OTP se khulenge, data nahi mitega. */
+  emailOtpEnabled: false,
   /* Ek account = ek device. Naye device par login hote hi purane device
      ke session band (logout scope=others) + device registry jaanch.
      Poori taakat ke liye tools/supabase-device-session.sql dashboard me
