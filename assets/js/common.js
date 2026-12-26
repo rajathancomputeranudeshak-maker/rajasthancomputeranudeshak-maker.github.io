@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v196'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v197'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -781,6 +781,8 @@
       navLink('omr-checker.html', window.t('omr')) +
       navLink('coach.html', window.t('coach')) +
       navLink('meri-padhai.html', window.t('mypadhai')) +
+      navLink('progress.html#notebook', 'मेरी गलती') +
+      navLink('profile.html', 'मेरी प्रोफ़ाइल') +
       '</nav>' +
       '<button type="button" class="pref-btn" id="pref-theme" title="हल्का / गहरा / पढ़ने का मोड">' + (prefs.theme === 'dark' ? '📖 Reading' : (prefs.theme === 'sepia' ? '☀ Light' : '🌙 Dark')) + '</button>' +
       '<button type="button" class="pref-btn" id="pref-font-down" title="अक्षर छोटे करो">A−</button>' +
@@ -788,12 +790,11 @@
       '<button type="button" class="pref-btn" id="pref-lang" title="स्क्रीन की भाषा (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी' : 'English UI') + '</button>' +
       '<button type="button" class="pref-btn" id="pref-simple" title="सरल मोड: कम भीड़, सिर्फ़ ज़रूरी चीज़ें">' + (prefs.simple ? 'सभी फीचर' : 'सरल मोड') + '</button>' +
       '</div></details></div><nav class="main" aria-label="मुख्य नेविगेशन">' +
-      navLink('index.html', window.t('today')) +
-      navLink('tests.html', window.t('tests')) +
-      navLink('pyq.html', window.t('pyq')) +
-      navLink('notes.html', window.t('notes')) +
-      navLink('coach.html', window.t('coach')) +
-      navLink('meri-padhai.html', window.t('mypadhai')) +
+      navLink('index.html', '🏠 होम') +
+      navLink(myExamHref(), '📝 भर्ती') +
+      navLink('pyq.html', '📚 PYQ Bank') +
+      navLink('progress.html#notebook', '❌ मेरी गलती') +
+      navLink('profile.html', '👤 प्रोफ़ाइल') +
       '</nav></div>';
     document.getElementById('pref-theme').addEventListener('click', function () {
       window.Prefs.set({ theme: prefs.theme === 'light' ? 'dark' : (prefs.theme === 'dark' ? 'sepia' : 'light') }); location.reload();
@@ -867,7 +868,8 @@
       '<li><a href="omr-checker.html">CET OMR Checker</a></li>' +
       '<li><a href="meri-padhai.html#g8-hard">🔥 Hard Challenge</a></li>' +
       '<li><a href="analysis.html">PYQ Analysis</a></li>' +
-      '<li><a href="progress.html">मेरी प्रगति</a></li></ul></div>' +
+      '<li><a href="progress.html">मेरी प्रगति</a></li>' +
+      '<li><a href="profile.html">मेरी प्रोफ़ाइल</a></li></ul></div>' +
       '<div><h4>संपर्क व नियम</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
@@ -898,7 +900,7 @@
       navLink(myExamHref(), '📝<span>भर्ती</span>') +
       navLink('pyq.html', '📚<span>PYQ Bank</span>') +
       navLink('progress.html#notebook', '❌<span>मेरी गलती</span>') +
-      navLink('progress.html', '👤<span>प्रगति</span>');
+      navLink('profile.html', '👤<span>प्रोफ़ाइल</span>');
     document.body.appendChild(bn);
     document.body.classList.add('has-bottom-nav');
   }
