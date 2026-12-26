@@ -60,14 +60,14 @@
     $('recovery-form').addEventListener('submit', function (e) {
       e.preventDefault();
       if ($('new-password').value !== $('new-password2').value) {
-        msg('recovery-msg', 'दोनों पासवर्ड एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false); return;
+        msg('recovery-msg', 'दोनों password एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false); return;
       }
       var rbtn = e.target.querySelector('button[type="submit"]');
       rbtn.disabled = true;
       window.Auth.updatePassword($('new-password').value, recoveryToken).then(function () {
         history.replaceState(null, '', location.pathname);
         show('auth-box');
-        msg('auth-msg', 'पासवर्ड बदल गया ✓ अब नए पासवर्ड से लॉगिन करो। बाकी फ़ोन बंद कर दिए गए हैं।', true);
+        msg('auth-msg', 'password बदल गया ✓ अब नए password से login करो। बाकी phone बंद कर दिए गए हैं।', true);
       }).catch(function (err) { rbtn.disabled = false; msg('recovery-msg', err.message, false); });
     });
     return;
@@ -77,12 +77,12 @@
      phir page reload hokar account box dikhata hai (next surakshit). */
   if (window.Auth.handleOAuthReturn && hash.get('access_token') && !recoveryToken) {
     show('auth-box');
-    msg('auth-msg', 'Google लॉगिन हो रहा है, रुको…', true);
+    msg('auth-msg', 'Google login हो रहा है, रुको…', true);
     window.Auth.handleOAuthReturn().then(function () {
       var nx = new URLSearchParams(location.search).get('next');
       location.href = (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//') === -1) ? nx : 'login.html';
     }).catch(function () {
-      msg('auth-msg', 'Google लॉगिन पूरा नहीं हो पाया। दोबारा कोशिश करो, या ईमेल से लॉगिन करो — बिना लॉगिन पढ़ाई जारी है।', false);
+      msg('auth-msg', 'Google login पूरा नहीं हो पाया। दोबारा कोशिश करो, या email से login करो — बिना login पढ़ाई जारी है।', false);
     });
     return;
   }
@@ -102,11 +102,11 @@
       var fields = [p.name, p.exam, p.district, p.education, p.mobile, p.birthYear];
       var done = fields.filter(function (x) { return !!x; }).length;
       $('biodata-state').textContent = 'बायोडाटा ' + done + '/6 पूरा है' +
-        (done < 6 ? ' — बाकी जानकारी भरने से रिपोर्ट और मार्गदर्शन आपके हिसाब से बनेगा।' : ' ✓ पूरा है।');
+        (done < 6 ? ' — बाकी जानकारी भरने से report और मार्गदर्शन आपके हिसाब से बनेगा।' : ' ✓ पूरा है।');
     }
     biodataState(prof);
     if (new URLSearchParams(location.search).get('setup')) {
-      msg('account-msg', 'स्वागत है ✓ अब अपनी भर्ती चुनकर बायोडाटा सहेजो — उसके बाद होम पर सिर्फ़ आपकी भर्ती का मिशन, टेस्ट, असली पेपर और रिपोर्ट तैयार मिलेगा।', true);
+      msg('account-msg', 'स्वागत है ✓ अब अपनी भर्ती चुनकर बायोडाटा सहेजो — उसके बाद होम पर सिर्फ़ आपकी भर्ती का mission, test, असली पेपर और report तैयार मिलेगा।', true);
     }
     var examSel = $('profile-exam');
     examSel.innerHTML = '<option value="">— भर्ती चुनो —</option>' + (window.VACANCY_ORDER || []).map(function (k) {
@@ -128,7 +128,7 @@
         if (exam) localStorage.setItem('ssca_my_exam_v1', JSON.stringify(exam));
         else localStorage.removeItem('ssca_my_exam_v1');
       } catch (e) {}
-      msg('account-msg', 'सहेजा गया ✓ बायोडाटा आपके खाते से जुड़ गया है। कुछ भी मिटा नहीं।', true);
+      msg('account-msg', 'सहेजा गया ✓ बायोडाटा आपके account से जुड़ गया है। कुछ भी मिटा नहीं।', true);
       if (window.Auth.scheduleSync) window.Auth.scheduleSync();
     });
     document.querySelector('[data-auth-status]').textContent = window.Auth.statusText();
@@ -145,19 +145,19 @@
       window.Auth.syncNow().then(function (r) {
         btn.disabled = false;
         msg('account-msg', 'हो गया ✓ कुल ' + (r ? r.mergedKeys : 0) + ' प्रगति हिस्से सुरक्षित हैं, ' +
-          (r ? r.attempts : 0) + ' टेस्ट प्रयास समेत। कुछ भी मिटा नहीं।', true);
+          (r ? r.attempts : 0) + ' test प्रयास समेत। कुछ भी मिटा नहीं।', true);
       }).catch(function (err) { btn.disabled = false; msg('account-msg', err.message, false); });
     });
     $('change-password-btn').addEventListener('click', function () {
       var np = $('change-password').value;
       if (np !== $('change-password2').value) {
-        msg('account-msg', 'दोनों पासवर्ड एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false); return;
+        msg('account-msg', 'दोनों password एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false); return;
       }
       var cbtn = $('change-password-btn'); cbtn.disabled = true;
       window.Auth.changePassword(np).then(function () {
         cbtn.disabled = false;
         $('change-password').value = ''; $('change-password2').value = '';
-        msg('account-msg', 'पासवर्ड बदल गया ✓ बाकी सभी फ़ोन बंद कर दिए गए हैं।', true);
+        msg('account-msg', 'password बदल गया ✓ बाकी सभी phone बंद कर दिए गए हैं।', true);
       }).catch(function (err) { cbtn.disabled = false; msg('account-msg', err.message, false); });
     });
     $('logout-btn').addEventListener('click', function () {
@@ -170,7 +170,7 @@
   try {
     if (sessionStorage.getItem('ssca_kicked_v1') || new URLSearchParams(location.search).get('kicked')) {
       sessionStorage.removeItem('ssca_kicked_v1');
-      msg('auth-msg', 'इस खाते से दूसरे फ़ोन पर लॉगिन हो गया है, इसलिए यहाँ बंद हो गया। एक खाता एक ही फ़ोन पर चलता है। आपकी प्रगति इस फ़ोन में सुरक्षित है — दोबारा लॉगिन करने पर यही फ़ोन चालू हो जाएगा और दूसरा बंद।', false);
+      msg('auth-msg', 'इस account से दूसरे phone पर login हो गया है, इसलिए यहाँ बंद हो गया। एक account एक ही phone पर चलता है। आपकी प्रगति इस phone में सुरक्षित है — दोबारा login करने पर यही phone चालू हो जाएगा और दूसरा बंद।', false);
     }
   } catch (e) {}
   if (window.Auth.googleEnabled && window.Auth.googleEnabled()) {
@@ -184,7 +184,7 @@
   initCaptcha();
   if (hashError) {
     history.replaceState(null, '', location.pathname);
-    msg('auth-msg', 'ईमेल वाला लिंक पुराना हो गया है या पहले इस्तेमाल हो चुका है। नीचे ईमेल लिखकर "पासवर्ड भूल गए?" से नया लिंक मँगाओ।', false);
+    msg('auth-msg', 'email वाला लिंक पुराना हो गया है या पहले इस्तेमाल हो चुका है। नीचे email लिखकर "password भूल गए?" से नया लिंक मँगाओ।', false);
   }
   /* Naya khata: naam + bharti pehle. Bharti chunte hi uska pattern aur
      syllabus dikhta hai, khata bante hi profile + bharti-focus save —
@@ -205,9 +205,9 @@
     var box = $('bharti-ready'), v = window.VACANCIES && window.VACANCIES[signupExam.value];
     if (!v) { box.hidden = true; box.innerHTML = ''; return; }
     var secs = (v.sections || []).map(function (x) { return '<li>' + x.title + '</li>'; }).join('');
-    box.innerHTML = '<b>आपका अध्ययन तैयार ✓</b><br>' + v.label + '<br>' + (v.pattern || '') +
+    box.innerHTML = '<b>आपका पढ़ाई तैयार ✓</b><br>' + v.label + '<br>' + (v.pattern || '') +
       (secs ? '<ul>' + secs + '</ul>' : '') +
-      '<p style="margin:8px 0 0">खाता बनते ही होम पर सिर्फ़ इसी भर्ती का रोज़ का मिशन, टेस्ट, असली पेपर, नोट्स और रिपोर्ट मिलेगा — दूसरी भर्ती का फ़ालतू सामान नहीं। भर्ती बाद में प्रोफ़ाइल से बदल सकते हो।</p>';
+      '<p style="margin:8px 0 0">account बनते ही होम पर सिर्फ़ इसी भर्ती का रोज़ का mission, test, असली पेपर, notes और report मिलेगा — दूसरी भर्ती का फ़ालतू सामान नहीं। भर्ती बाद में Profile से बदल सकते हो।</p>';
     box.hidden = false;
   }
   signupExam.addEventListener('change', bhartiReady);
@@ -239,11 +239,11 @@
     mode = m;
     $('tab-login').setAttribute('aria-selected', m === 'login' ? 'true' : 'false');
     $('tab-signup').setAttribute('aria-selected', m === 'signup' ? 'true' : 'false');
-    $('auth-title').textContent = m === 'login' ? 'वापस स्वागत है' : 'मुफ़्त खाता बनाओ';
-    $('submit-btn').textContent = m === 'login' ? 'लॉगिन करो' : 'खाता बनाओ — मुफ़्त';
+    $('auth-title').textContent = m === 'login' ? 'Welcome back' : 'free account बनाओ';
+    $('submit-btn').textContent = m === 'login' ? 'login करो' : 'account बनाओ — FREE';
     $('password').setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
     if (m === 'signup') { $('password').setAttribute('minlength', '8'); $('password').placeholder = 'कम से कम 8 अक्षर'; }
-    else { $('password').removeAttribute('minlength'); $('password').placeholder = 'अपना पासवर्ड'; }
+    else { $('password').removeAttribute('minlength'); $('password').placeholder = 'अपना password'; }
     $('pw-hint').hidden = m !== 'signup';
     $('confirm-row').hidden = m !== 'signup';
     $('signup-fields').hidden = m !== 'signup';
@@ -277,16 +277,16 @@
     }
     if (mode === 'signup') {
       if ($('signup-name').value.trim().length < 2) {
-        msg('auth-msg', 'पहले अपना पूरा नाम लिखो — रिपोर्ट और प्रोफ़ाइल उसी नाम से बनेगी।', false);
+        msg('auth-msg', 'पहले अपना पूरा नाम लिखो — report और Profile उसी नाम से बनेगी।', false);
         $('signup-name').focus(); return;
       }
       if (!signupExam.value) {
-        msg('auth-msg', 'पहले अपनी भर्ती चुनो — उसी के हिसाब से आपका पूरा अध्ययन तैयार होगा।', false);
+        msg('auth-msg', 'पहले अपनी भर्ती चुनो — उसी के हिसाब से आपका पूरी पढ़ाई तैयार होगा।', false);
         signupExam.focus(); return;
       }
     }
     if (mode === 'signup' && $('password2').value !== password) {
-      msg('auth-msg', 'दोनों पासवर्ड एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false);
+      msg('auth-msg', 'दोनों password एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false);
       $('password2').focus(); return;
     }
     if (!captchaReady()) { msg('auth-msg', 'पहले नीचे वाली सुरक्षा जाँच पूरी करो, फिर दोबारा दबाओ।', false); return; }
@@ -299,11 +299,11 @@
       if (mode === 'signup') saveSignupProfile();
       if (r && r.confirmEmail) {
         btn.disabled = false; setMode('login');
-        msg('auth-msg', 'खाता बन गया ✓ अपने ईमेल में आया पुष्टि वाला लिंक दबाओ, फिर यहाँ लॉगिन करो। आपकी भर्ती और नाम इस फ़ोन में सहेज लिए हैं — लॉगिन होते ही अध्ययन तैयार मिलेगा।', true);
+        msg('auth-msg', 'account बन गया ✓ अपने email में आया पुष्टि वाला लिंक दबाओ, फिर यहाँ login करो। आपकी भर्ती और नाम इस phone में सहेज लिए हैं — login होते ही पढ़ाई तैयार मिलेगा।', true);
         return;
       }
       msg('auth-msg', r && r.syncError
-        ? 'लॉगिन हो गया ✓ प्रगति अभी सर्वर पर नहीं गई — वह इस फ़ोन में सुरक्षित है, बाद में अपने आप जाएगी। पढ़ाई पर ले जा रहे हैं…'
+        ? 'login हो गया ✓ प्रगति अभी सर्वर पर नहीं गई — वह इस phone में सुरक्षित है, बाद में अपने आप जाएगी। पढ़ाई पर ले जा रहे हैं…'
         : 'हो गया ✓ प्रगति सुरक्षित हो गई, कुछ भी मिटा नहीं। पढ़ाई पर ले जा रहे हैं…', true);
       var nx=new URLSearchParams(location.search).get('next');
       var dest = (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//')===-1) ? nx
@@ -325,26 +325,26 @@
 
   $('resend-btn').addEventListener('click', function () {
     var email = $('email').value.trim().toLowerCase();
-    if (!email) { msg('auth-msg', 'पहले ऊपर अपना ईमेल लिखो, फिर पुष्टि वाला ईमेल दोबारा मँगाओ।', false); $('email').focus(); return; }
+    if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो, फिर पुष्टि वाला email दोबारा मँगाओ।', false); $('email').focus(); return; }
     if (!captchaReady()) { msg('auth-msg', 'पहले सुरक्षा जाँच पूरी करो।', false); return; }
     var b = $('resend-btn'); b.disabled = true;
     var w = window.Auth.resendConfirmation(email, captchaToken); captchaReset();
     w.then(function () {
-      msg('auth-msg', 'पुष्टि वाला ईमेल भेज दिया ✓ अपना ईमेल देखो (स्पैम वाला खाना भी), लिंक दबाकर फिर लॉगिन करो।', true);
+      msg('auth-msg', 'पुष्टि वाला email भेज दिया ✓ अपना email देखो (स्पैम वाला खाना भी), लिंक दबाकर फिर login करो।', true);
       setTimeout(function () { b.disabled = false; }, 60000);
     }).catch(function (err) { b.disabled = false; msg('auth-msg', err.message, false); });
   });
   $('reset-btn').addEventListener('click', function () {
     var email = $('email').value.trim().toLowerCase();
-    if (!email) { msg('auth-msg', 'पहले ऊपर अपना ईमेल लिखो, फिर "पासवर्ड भूल गए?" दबाओ।', false); $('email').focus(); return; }
-    if (!captchaReady()) { msg('auth-msg', 'पहले नीचे वाली सुरक्षा जाँच पूरी करो, फिर "पासवर्ड भूल गए?" दबाओ।', false); return; }
+    if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो, फिर "password भूल गए?" दबाओ।', false); $('email').focus(); return; }
+    if (!captchaReady()) { msg('auth-msg', 'पहले नीचे वाली सुरक्षा जाँच पूरी करो, फिर "password भूल गए?" दबाओ।', false); return; }
     var rbtn = $('reset-btn');
     rbtn.disabled = true; rbtn.textContent = 'लिंक भेजा जा रहा है…';
     var resetWork = window.Auth.resetPassword(email, captchaToken); captchaReset(); resetWork.then(function () {
-      msg('auth-msg', 'अगर इस ईमेल से खाता है तो पासवर्ड बदलने का लिंक भेज दिया ✓ ईमेल देखो (स्पैम वाला खाना भी)। लिंक न आए तो एक घंटे बाद दोबारा कोशिश करो — ईमेल भेजने की सीमा होती है, बार-बार दबाने से लिंक और देर से आएगा।', true);
-      setTimeout(function () { rbtn.disabled = false; rbtn.textContent = 'पासवर्ड भूल गए?'; }, 60000);
+      msg('auth-msg', 'अगर इस email से account है तो password बदलने का लिंक भेज दिया ✓ email देखो (स्पैम वाला खाना भी)। लिंक न आए तो एक घंटे बाद दोबारा कोशिश करो — email भेजने की सीमा होती है, बार-बार दबाने से लिंक और देर से आएगा।', true);
+      setTimeout(function () { rbtn.disabled = false; rbtn.textContent = 'password भूल गए?'; }, 60000);
     }).catch(function (err) {
-      rbtn.disabled = false; rbtn.textContent = 'पासवर्ड भूल गए?';
+      rbtn.disabled = false; rbtn.textContent = 'password भूल गए?';
       msg('auth-msg', err.message, false);
     });
   });

@@ -28,7 +28,7 @@
   var history = attempts.slice().reverse().slice(0, 10).map(function (a) {
     var d = a.at || a.date || a.ts || '';
     var ds = d ? new Date(d).toLocaleDateString('hi-IN', { day: 'numeric', month: 'short' }) : '';
-    return '<li><span>' + esc(a.title || a.testId || 'टेस्ट') + (ds ? ' <small>' + esc(ds) + '</small>' : '') +
+    return '<li><span>' + esc(a.title || a.testId || 'test') + (ds ? ' <small>' + esc(ds) + '</small>' : '') +
       '</span><b>' + (a.percent != null ? Math.round(a.percent) + '%' : '') + '</b></li>';
   }).join('');
   var examOptions = '<option value="">— भर्ती चुनो —</option>' + Object.keys(vac).map(function (k) {
@@ -41,9 +41,9 @@
   app.innerHTML =
     '<section class="panel prof-head">' +
       '<div class="prof-initial" aria-hidden="true">' + esc(initial) + '</div>' +
-      '<div><h2 style="margin:0">' + esc(name || 'विद्यार्थी') + '</h2>' +
+      '<div><h2 style="margin:0">' + esc(name || 'student') + '</h2>' +
       '<p class="sub" style="margin:2px 0">' + esc(examLabel) + (prof.district ? ' • ' + esc(prof.district) : '') + '</p>' +
-      '<p class="sub" style="margin:2px 0" id="prof-login-state">डेमो मुफ़्त • पूरा अध्ययन मुफ़्त लॉगिन से</p></div>' +
+      '<p class="sub" style="margin:2px 0" id="prof-login-state">Demo FREE • पूरी पढ़ाई free login से</p></div>' +
     '</section>' +
 
     '<section class="panel"><h2 class="sec" style="margin-top:0">मेरी प्रगति</h2>' +
@@ -53,17 +53,17 @@
         '<div class="stat"><b>' + (attempts.length ? best + '%' : '—') + '</b><span>सबसे अच्छा</span></div>' +
         '<div class="stat"><b>' + streak + ' दिन</b><span>लगातार दिन</span></div>' +
       '</div>' +
-      row('progress.html', '', 'पूरी प्रगति', 'सिलेबस %, कमज़ोर विषय') +
+      row('progress.html', '', 'पूरी प्रगति', 'syllabus %, कमज़ोर विषय') +
       row('progress.html#notebook', '', 'मेरी गलती', wrongCount + ' प्रश्न खाते में') +
       row('revision.html', '', 'दोहराव', 'एक पृष्ठ + आज के प्रश्न') +
-      row('notes.html', '', 'सहेजे नोट्स', bmCount + ' सहेजे हुए') +
+      row('notes.html', '', 'सहेजे notes', bmCount + ' सहेजे हुए') +
     '</section>' +
 
     '<section class="panel"><h2 class="sec" style="margin-top:0">मेरा बायोडाटा</h2>' +
       '<p class="sub" id="prof-biodata-state"></p>' +
       '<label for="prof-name">आपका नाम</label>' +
       '<input id="prof-name" type="text" autocomplete="name" maxlength="60" value="' + esc(name) + '" placeholder="जैसे: राहुल शर्मा" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' +
-      '<label for="prof-exam">मेरी भर्ती (बदलने पर पूरा अध्ययन उसी भर्ती का होगा)</label>' +
+      '<label for="prof-exam">मेरी भर्ती (बदलने पर पूरी पढ़ाई उसी भर्ती का होगा)</label>' +
       '<select id="prof-exam" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' + examOptions + '</select>' +
       '<label for="prof-district">जिला</label>' +
       '<input id="prof-district" type="text" maxlength="60" value="' + esc(prof.district || '') + '" placeholder="जैसे: जयपुर" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' +
@@ -77,30 +77,30 @@
       '<input id="prof-mobile" type="tel" inputmode="numeric" maxlength="10" value="' + esc(prof.mobile || '') + '" placeholder="10 अंकों का अपना नंबर" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' +
       '<label for="prof-birthyear">जन्म वर्ष (वैकल्पिक)</label>' +
       '<input id="prof-birthyear" type="number" inputmode="numeric" value="' + esc(prof.birthYear || '') + '" placeholder="जैसे: 2005" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' +
-      '<p class="sub">बायोडाटा आपके लॉगिन खाते से जुड़ा है। आधार नंबर हम कभी नहीं माँगेंगे।</p>' +
+      '<p class="sub">बायोडाटा आपके login account से जुड़ा है। आधार नंबर हम कभी नहीं माँगेंगे।</p>' +
       '<button class="btn" id="prof-save" type="button">बायोडाटा सहेजो</button> <span id="prof-saved" class="sub"></span>' +
-      row('vacancy.html' + (myExam ? '?exam=' + encodeURIComponent(myExam) : ''), '', 'मेरी भर्ती का पेज', 'सिलेबस • टेस्ट • PYQ') +
-      row('syllabus.html', '', 'सभी 23 भर्तियों का सिलेबस', '') +
+      row('vacancy.html' + (myExam ? '?exam=' + encodeURIComponent(myExam) : ''), '', 'मेरी भर्ती का पेज', 'syllabus • test • PYQ') +
+      row('syllabus.html', '', 'सभी 23 भर्तियों का syllabus', '') +
     '</section>' +
 
-    '<section class="panel"><h2 class="sec" style="margin-top:0">टेस्ट इतिहास</h2>' +
-      (history ? '<ul class="prof-history">' + history + '</ul>' : '<p class="sub">अभी कोई टेस्ट नहीं दिया। पहला टेस्ट दो — इतिहास यहीं दिखेगा।</p>') +
-      row('tests.html', '', 'सभी टेस्ट', '') +
+    '<section class="panel"><h2 class="sec" style="margin-top:0">test इतिहास</h2>' +
+      (history ? '<ul class="prof-history">' + history + '</ul>' : '<p class="sub">अभी कोई test नहीं दिया। पहला test दो — इतिहास यहीं दिखेगा।</p>') +
+      row('tests.html', '', 'सभी test', '') +
       row('pyq.html', '', 'PYQ बैंक', 'असली पेपर') +
-      row('coach.html', '', 'चयन कोच', 'रोज़ का मिशन') +
-      row('meri-padhai.html', '', 'मेरी पढ़ाई', 'कठिन चुनौती समेत') +
+      row('coach.html', '', 'चयन कोच', 'रोज़ का mission') +
+      row('meri-padhai.html', '', 'मेरी पढ़ाई', 'Hard Challenge समेत') +
       row('analysis.html', '', 'PYQ विश्लेषण', 'कौन-सा विषय बार-बार') +
     '</section>' +
 
-    '<section class="panel"><h2 class="sec" style="margin-top:0">रोज़ की रिपोर्ट</h2>' +
-      '<p class="sub">सुबह 10 बजे मिशन, रात 11 बजे पूरा हिसाब — Telegram पर, बिल्कुल मुफ़्त। STOP लिखते ही बंद।</p>' +
-      '<p><a class="btn telegram" href="https://t.me/RAJASTHANPYQREPORTBOT" target="_blank" rel="noopener noreferrer">Telegram पर रोज़ की रिपोर्ट पाओ</a></p>' +
-      row('index.html#personal-report', '', 'वेबसाइट पर आज की रिपोर्ट', '') +
+    '<section class="panel"><h2 class="sec" style="margin-top:0">रोज़ की report</h2>' +
+      '<p class="sub">सुबह 10 बजे mission, रात 11 बजे पूरा हिसाब — Telegram पर, बिल्कुल FREE। STOP लिखते ही बंद।</p>' +
+      '<p><a class="btn telegram" href="https://t.me/RAJASTHANPYQREPORTBOT" target="_blank" rel="noopener noreferrer">Telegram पर रोज़ की report पाओ</a></p>' +
+      row('index.html#personal-report', '', 'वेबसाइट पर आज की report', '') +
       row('https://t.me/Pyqghar', '', 'Telegram चैनल से जुड़ो', 'रोज़ की जानकारी') +
     '</section>' +
 
-    '<section class="panel"><h2 class="sec" style="margin-top:0">सेटिंग</h2>' +
-      '<p class="sub">जो चुना है वह नीला दिखेगा। बदलाव इसी फ़ोन में सहेजा जाता है।</p>' +
+    '<section class="panel"><h2 class="sec" style="margin-top:0">setting</h2>' +
+      '<p class="sub">जो चुना है वह नीला दिखेगा। बदलाव इसी phone में सहेजा जाता है।</p>' +
       '<div class="prof-settings">' +
         '<div class="set-row"><span class="set-label">अक्षर का आकार</span>' +
           '<span class="set-ctrl">' +
@@ -128,13 +128,13 @@
     '</section>' +
 
     '<section class="panel"><h2 class="sec" style="margin-top:0">मदद व नियम</h2>' +
-      row('login.html', '', 'लॉगिन / मेरा खाता', 'पासवर्ड, सुरक्षा') +
+      row('login.html', '', 'login / मेरा account', 'password, सुरक्षा') +
       row('privacy.html', '', 'गोपनीयता', '') +
       row('legal.html#disclaimer', '', 'अस्वीकरण', '') +
       row('legal.html#terms', '', 'शर्तें', '') +
       row('legal.html#copyright', '©', 'कॉपीराइट', '') +
       '<p style="margin-top:14px"><button type="button" class="btn ghost" id="prof-logout">लॉगआउट करो</button></p>' +
-      '<p class="sub">लॉगआउट से आपकी प्रगति नहीं मिटेगी — वह इस फ़ोन में सुरक्षित रहती है।</p>' +
+      '<p class="sub">लॉगआउट से आपकी प्रगति नहीं मिटेगी — वह इस phone में सुरक्षित रहती है।</p>' +
     '</section>';
 
   (function biodataState() {
@@ -229,7 +229,7 @@
     if (window.Auth && window.Auth.user) {
       var u = window.Auth.user();
       var el = document.getElementById('prof-login-state');
-      if (el && u && u.email) el.textContent = 'लॉगिन: ' + u.email;
+      if (el && u && u.email) el.textContent = 'login: ' + u.email;
       return;
     }
     if (++tries < 20) setTimeout(waitAuth, 300);

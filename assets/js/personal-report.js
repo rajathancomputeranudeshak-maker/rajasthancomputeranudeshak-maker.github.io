@@ -135,8 +135,8 @@
       ? 'बची गलती: ' + r.backlog + ' खुली गलती — पहले इनका दोहराव'
       : 'बची गलती: खुली गलती 0 — गलती खाता साफ़ है');
     m.push(when === 'today' && r.sum.mocks > 0
-      ? 'मॉक: आज का मॉक हो गया (' + r.sum.mocks + ') — परिणाम की गलतियाँ देखो'
-      : 'मॉक: ' + (when === 'today' ? 'आज' : 'कल') + ' 1 पूरा मॉक' +
+      ? 'mock: आज का mock हो गया (' + r.sum.mocks + ') — परिणाम की गलतियाँ देखो'
+      : 'mock: ' + (when === 'today' ? 'आज' : 'कल') + ' 1 पूरा mock' +
         (r.examLabel ? ' (' + r.examLabel + ')' : '') + ', समय पर');
     m.push(r.weak
       ? 'कमज़ोर विषय: ' + weakLabel(r.weak) + ' — रोज़ 20 इसी से शुरू करो'
@@ -146,25 +146,25 @@
 
   function idea(r) {
     var s = r.sum;
-    if (!s.tests) return 'आज टेस्ट के आँकड़े नहीं हैं — कल पहला कदम: रोज़ 20 से शुरुआत, फिर 1 मॉक।';
+    if (!s.tests) return 'आज test के आँकड़े नहीं हैं — कल पहला कदम: रोज़ 20 से शुरुआत, फिर 1 mock।';
     if (s.e > s.correct && s.e >= 5) return 'E (छोड़ा) ज़्यादा है (' + s.e + ') — पहले आसान प्रश्न पक्के करो, E सिर्फ़ सच में न आने पर।';
     if (s.wrong > s.correct) return 'गलत (' + s.wrong + ') सही (' + s.correct + ') से ज़्यादा — गति से पहले सही करना, तुक्का कम करो।';
     if (r.weak) return 'सबसे ज़्यादा अंक ' + weakLabel(r.weak) + ' सुधारने से बढ़ेंगे — कल का पहला घंटा इसी को दो।';
-    return 'आज का काम दर्ज है — कल वही समय, वही क्रम: बची गलती, मॉक, रोज़ 20।';
+    return 'आज का काम दर्ज है — कल वही समय, वही क्रम: बची गलती, mock, रोज़ 20।';
   }
 
   /* Telegram report (Phase-2): bina login seedha bot (aam mission);
      login par 6-ankon ka code banta hai, code bot ko bhejne se report
      student ke apne data se banti hai. Token yahan kabhi nahi aata. */
   function telegramHtml(r) {
-    var sub = '<br><small>सुबह 10 बजे मिशन • रात 11 बजे हिसाब • बंद करने के लिए बॉट में STOP लिखो।</small>';
+    var sub = '<br><small>सुबह 10 बजे mission • रात 11 बजे हिसाब • बंद करने के लिए बॉट में STOP लिखो।</small>';
     if (!r.loggedIn) {
       return '<p style="margin:10px 0 0"><a class="btn" href="' + BOT_URL +
-        '" target="_blank" rel="noopener">Telegram पर रोज़ की रिपोर्ट पाओ</a>' + sub +
-        '<br><small>बिना लॉगिन आम मिशन मिलेंगे — मुफ़्त लॉगिन करके कोड जोड़ोगे तो रिपोर्ट आपके अपने आँकड़ों से बनेगी।</small></p>';
+        '" target="_blank" rel="noopener">Telegram पर रोज़ की report पाओ</a>' + sub +
+        '<br><small>बिना login आम mission मिलेंगे — free login करके कोड जोड़ोगे तो report आपके अपने आँकड़ों से बनेगी।</small></p>';
     }
     return '<p style="margin:10px 0 0"><button type="button" class="btn" id="pr-telegram">' +
-      'Telegram पर रोज़ की रिपोर्ट पाओ</button> <span id="pr-telegram-code"></span>' + sub + '</p>';
+      'Telegram पर रोज़ की report पाओ</button> <span id="pr-telegram-code"></span>' + sub + '</p>';
   }
   function authConfig(cb) {
     if (window.AUTH_CONFIG && window.AUTH_CONFIG.url && window.AUTH_CONFIG.anonKey) {
@@ -183,7 +183,7 @@
       var out = document.getElementById('pr-telegram-code');
       var session = read('ssca_auth_session_v1', null);
       if (!session || !session.access_token) {
-        if (out) out.textContent = 'पहले मुफ़्त लॉगिन करो, फिर कोड बनेगा।';
+        if (out) out.textContent = 'पहले free login करो, फिर कोड बनेगा।';
         return;
       }
       b.disabled = true;
@@ -232,7 +232,7 @@
             '<a href="' + BOT_URL + '" target="_blank" rel="noopener">बॉट खोलो</a> और यह कोड भेज दो।';
         }).catch(function () {
           b.disabled = false;
-          if (out) out.textContent = 'कोड नहीं बन पाया — लॉगिन/इंटरनेट जाँचकर दोबारा कोशिश करो। पढ़ाई पर कोई असर नहीं।';
+          if (out) out.textContent = 'कोड नहीं बन पाया — login/इंटरनेट जाँचकर दोबारा कोशिश करो। पढ़ाई पर कोई असर नहीं।';
         });
         });
       });
@@ -245,7 +245,7 @@
     var pref = read(PREF_KEY, {});
     if (pref && pref.off) {
       host.innerHTML = '<div class="panel" style="margin-bottom:14px">' +
-        '<b>मेरी रोज़ की रिपोर्ट</b> — बंद है (STOP)। ' +
+        '<b>मेरी रोज़ की report</b> — बंद है (STOP)। ' +
         '<button type="button" class="btn ghost" id="pr-start">START — फिर चालू करो</button></div>';
       var b = document.getElementById('pr-start');
       if (b) b.onclick = function () {
@@ -257,19 +257,19 @@
     var r = collect();
     var head, lines = [];
     if (r.mode === 'morning') {
-      head = 'सुबह की रिपोर्ट — आज के 3 मिशन' + (r.name ? ', ' + esc(r.name) : '');
+      head = 'सुबह की report — आज के 3 mission' + (r.name ? ', ' + esc(r.name) : '');
       missions(r, 'today').forEach(function (x, i) { lines.push((i + 1) + '. ' + esc(x)); });
       lines.push('खुली बची गलती: <b>' + r.backlog + '</b> • रोज़ 20 आज: <b>' +
         Math.min(r.rozToday, 20) + '/20</b>');
-      if (!r.hasData) lines.push('आपके पढ़ाई के आँकड़े अभी नहीं हैं — पहला टेस्ट देते ही रिपोर्ट आपकी अपनी बन जाएगी।' +
+      if (!r.hasData) lines.push('आपके पढ़ाई के आँकड़े अभी नहीं हैं — पहला test देते ही report आपकी अपनी बन जाएगी।' +
         (r.examLabel ? ' भर्ती: ' + esc(r.examLabel) + '।' : ' पहले अपनी भर्ती चुनो।'));
-      else if (r.prevTests === 0) lines.push('सच: कल कोई टेस्ट नहीं हुआ — आज मॉक वाला मिशन छूटना नहीं चाहिए।');
+      else if (r.prevTests === 0) lines.push('सच: कल कोई test नहीं हुआ — आज mock वाला mission छूटना नहीं चाहिए।');
     } else {
       head = 'रात का हिसाब — ' + esc(r.date) + (r.name ? ', ' + esc(r.name) : '');
       if (!r.sum.tests) {
-        lines.push('आज टेस्ट के <b>आँकड़े नहीं हैं</b> — कोई प्रयास दर्ज नहीं। झूठी तसल्ली नहीं: कल का पहला मिशन रोज़ 20 + 1 मॉक है।');
+        lines.push('आज test के <b>आँकड़े नहीं हैं</b> — कोई प्रयास दर्ज नहीं। झूठी तसल्ली नहीं: कल का पहला mission रोज़ 20 + 1 mock है।');
       } else {
-        lines.push('टेस्ट: <b>' + r.sum.tests + '</b> (मॉक ' + r.sum.mocks + ') • सही <b>' + r.sum.correct +
+        lines.push('test: <b>' + r.sum.tests + '</b> (mock ' + r.sum.mocks + ') • सही <b>' + r.sum.correct +
           '</b> • गलत <b>' + r.sum.wrong + '</b> • छोड़े <b>' + r.sum.skipped + '</b> (E ' + r.sum.e + ')');
         lines.push('अंक: <b>' + r.sum.score + '/' + r.sum.maxScore + '</b>');
       }
@@ -277,18 +277,18 @@
         Math.min(r.rozToday, 20) + '/20</b>');
       lines.push(r.weak ? 'कमज़ोर विषय: <b>' + esc(weakLabel(r.weak)) + '</b>'
                         : 'कमज़ोर विषय: आँकड़े नहीं हैं (कम से कम 5 प्रश्न के विषय-आँकड़े चाहिए)।');
-      lines.push('<b>कल के 3 मिशन:</b>');
+      lines.push('<b>कल के 3 mission:</b>');
       missions(r, 'tomorrow').forEach(function (x, i) { lines.push((i + 1) + '. ' + esc(x)); });
       lines.push('आज का सुझाव: ' + esc(idea(r)));
     }
     if (!r.loggedIn) {
-      lines.push('<small>बिना लॉगिन रिपोर्ट सिर्फ़ इसी फ़ोन के आँकड़ों से है — मुफ़्त लॉगिन से प्रगति खाते में सुरक्षित होगी। डेमो मुफ़्त, पूरा अध्ययन मुफ़्त लॉगिन से।</small>');
+      lines.push('<small>बिना login report सिर्फ़ इसी phone के आँकड़ों से है — free login से प्रगति account में सुरक्षित होगी। Demo FREE, पूरी पढ़ाई free login से।</small>');
     }
     host.innerHTML = '<div class="panel" style="margin-bottom:14px">' +
       '<h3 style="margin-bottom:8px">' + head + '</h3>' +
       lines.map(function (l) { return '<p style="margin:4px 0">' + l + '</p>'; }).join('') +
       telegramHtml(r) +
-      '<p style="margin:8px 0 0"><button type="button" class="btn ghost" id="pr-stop">STOP — रिपोर्ट बंद करो</button></p></div>';
+      '<p style="margin:8px 0 0"><button type="button" class="btn ghost" id="pr-stop">STOP — report बंद करो</button></p></div>';
     bindTelegram();
     var s = document.getElementById('pr-stop');
     if (s) s.onclick = function () {

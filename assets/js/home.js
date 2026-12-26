@@ -10,11 +10,11 @@
     byType: { topic: topic.length, mock: mocks.length, pyq: pyqTests.length } };
   var fmt = window.fmtNum || function (n) { return n; };
   document.getElementById('hero-stats').innerHTML =
-    '<div class="hstat"><b>' + fmt(SC.testsTotal) + '</b><span>कुल टेस्ट</span></div>' +
+    '<div class="hstat"><b>' + fmt(SC.testsTotal) + '</b><span>कुल test</span></div>' +
     '<div class="hstat"><b>' + fmt(SC.total) + '</b><span>प्रश्न (' + fmt(SC.pyqTotal) + ' असली PYQ + ' + fmt(SC.caTotal) + ' CA)</span></div>' +
     '<div class="hstat"><b>' + (window.VACANCY_ORDER ? window.VACANCY_ORDER.length : 23) + '</b><span>भर्तियाँ</span></div>' +
     '<div class="hstat"><b>0</b><span>AI-प्रश्न</span></div>' +
-    '<p class="hero-break">' + fmt(SC.byType.topic) + ' टॉपिक टेस्ट • ' + fmt(SC.byType.mock) + ' फुल मॉक • ' + fmt(SC.byType.pyq) + ' PYQ पेपर</p>';
+    '<p class="hero-break">' + fmt(SC.byType.topic) + ' topic test • ' + fmt(SC.byType.mock) + ' फुल mock • ' + fmt(SC.byType.pyq) + ' PYQ पेपर</p>';
   /* Resume card: adhoora attempt sabse upar (mission se bhi pehle).
      Sirf asal test-list wala attempt; student data kabhi delete nahi. */
   (function () {
@@ -32,7 +32,7 @@
     });
     if (!best) return;
     var answered = best.sv.answers.filter(function (a) { return a >= 0; }).length;
-    el.innerHTML = '<section class="panel resume-card"><h2>अधूरा टेस्ट जारी रखो</h2>' +
+    el.innerHTML = '<section class="panel resume-card"><h2>अधूरा test जारी रखो</h2>' +
       '<p><b>' + window.esc(best.t.title) + '</b> — ' + answered + '/' + best.sv.qids.length +
       ' उत्तर दिए हैं। वहीं से आगे बढ़ो जहाँ छोड़ा था।</p>' +
       '<a class="btn hero-primary resume-btn" href="test.html?id=' + encodeURIComponent(best.t.id) +
@@ -46,8 +46,8 @@
       var ts = topic.filter(function (t) { return t.subject === s; });
       var qs = window.subjectCount(s);
       if (!ts.length) return;
-      var line = ts.length + ' टेस्ट • ' + qs + ' प्रश्न';
-      if (s === 'current' && window.caCounts) { var cc = window.caCounts(); line = cc.caTests + ' CA टेस्ट (' + cc.months + ' महीना + ' + cc.mixed + ' मिक्स्ड) • ' + cc.total + ' अलग प्रश्न + ' + cc.pyqTopic + ' PYQ टॉपिक टेस्ट (' + cc.pyqTopicQ + ' प्रश्न)'; }
+      var line = ts.length + ' test • ' + qs + ' प्रश्न';
+      if (s === 'current' && window.caCounts) { var cc = window.caCounts(); line = cc.caTests + ' CA test (' + cc.months + ' महीना + ' + cc.mixed + ' मिक्स्ड) • ' + cc.total + ' अलग प्रश्न + ' + cc.pyqTopic + ' PYQ topic test (' + cc.pyqTopicQ + ' प्रश्न)'; }
       html += '<a class="cat-card" href="tests.html?type=topic&subject=' + s + '"><h3>' + window.esc(window.SUBJECTS[s].label) + '</h3>' +
         '<p>' + line + '</p></a>';
     });
@@ -60,7 +60,7 @@
      homepage mock list me sirf bharti mocks dikhao, GK hub mocks hub page par hain. */
   document.getElementById('mock-list').innerHTML =
     mocks.filter(function (t) { return t.exam !== 'gk'; }).slice(0, 6).map(window.testCard).join('') +
-    '<p style="margin-top:14px"><a class="btn ghost" href="tests.html?type=mock">सभी फुल मॉक देखें →</a></p>';
+    '<p style="margin-top:14px"><a class="btn ghost" href="tests.html?type=mock">सभी फुल mock देखें →</a></p>';
 
   var pyqHtml = '';
   if (pyqTests.length) {
@@ -83,13 +83,13 @@
       banner.innerHTML = '<div class="coach-banner"><div class="ring small" style="--p:' + ready.total + '">' +
         '<div class="ring-in"><b>' + ready.total + '</b><span>/100</span></div></div>' +
         '<div class="coach-banner-txt"><h3>चयन कोच — ' + ready.level + '</h3>' +
-        '<p>180 दिन प्लान का दिन ' + day + ' • आज का मिशन तैयार है' +
+        '<p>180 दिन plan का दिन ' + day + ' • आज का mission तैयार है' +
         (due ? ' • <b>' + due + ' प्रश्न दोहराव बाकी</b>' : ' • दोहराव बाकी नहीं') + '</p></div>' +
-        '<a class="btn saffron" href="coach.html">आज का मिशन देखें</a></div>';
+        '<a class="btn saffron" href="coach.html">आज का mission देखें</a></div>';
     } else {
       banner.innerHTML = '<div class="coach-banner"><div class="coach-banner-txt">' +
         '<h3>चयन कोच — शून्य से चयन तक का निजी कोच</h3>' +
-        '<p>50 प्रश्न का डायग्नोस्टिक टेस्ट दें, कोच आपके कमज़ोर विषय पहचानकर रोज़ का मिशन, आपके स्तर के हिसाब से टेस्ट और 180 दिन का प्लान बनाएगा।</p></div>' +
+        '<p>50 प्रश्न का डायग्नोस्टिक test दें, कोच आपके कमज़ोर विषय पहचानकर रोज़ का mission, आपके स्तर के हिसाब से test और 180 दिन का plan बनाएगा।</p></div>' +
         '<a class="btn saffron" href="coach.html">चयन कोच शुरू करें</a></div>';
     }
   }
@@ -104,13 +104,13 @@
     if (!attempts.length) {
       steps = [
         ['1', 'पहले स्तर जाँचो', '50 प्रश्न का डायग्नोस्टिक — कमज़ोर विषय साफ़ होंगे', 'coach.html', 'डायग्नोस्टिक शुरू करो'],
-        ['2', '80/20 नोट्स पढ़ो', 'सबसे ज़्यादा पूछे जाने वाले टॉपिक, पेज-दर-पेज', 'notes.html', 'नोट्स खोलो'],
-        ['3', 'एक टॉपिक टेस्ट दो', 'असली PYQ से बना टेस्ट, व्याख्या सहित', 'tests.html?type=topic', 'टॉपिक टेस्ट चुनो']
+        ['2', '80/20 notes पढ़ो', 'सबसे ज़्यादा पूछे जाने वाले topic, पेज-दर-पेज', 'notes.html', 'notes खोलो'],
+        ['3', 'एक topic test दो', 'असली PYQ से बना test, व्याख्या सहित', 'tests.html?type=topic', 'topic test चुनो']
       ];
     } else {
       steps = [
-        ['1', due ? ('दोहराव बाकी: ' + due + ' प्रश्न') : 'आज का मिशन', due ? 'पहले बाकी दोहराव, फिर नया' : 'कोच का आज का मिशन पूरा करो', 'coach.html', 'कोच खोलो'],
-        ['2', wrong ? ('गलती रजिस्टर: ' + wrong + ' प्रश्न') : '80/20 नोट्स', wrong ? 'गलत हुए प्रश्न दोबारा सही करो' : 'कमज़ोर विषय के नोट्स पढ़ो', wrong ? 'progress.html' : 'notes.html', wrong ? 'गलतियाँ देखो' : 'नोट्स खोलो'],
+        ['1', due ? ('दोहराव बाकी: ' + due + ' प्रश्न') : 'आज का mission', due ? 'पहले बाकी दोहराव, फिर नया' : 'कोच का आज का mission पूरा करो', 'coach.html', 'कोच खोलो'],
+        ['2', wrong ? ('गलती register: ' + wrong + ' प्रश्न') : '80/20 notes', wrong ? 'गलत हुए प्रश्न दोबारा सही करो' : 'कमज़ोर विषय के notes पढ़ो', wrong ? 'progress.html' : 'notes.html', wrong ? 'गलतियाँ देखो' : 'notes खोलो'],
         ['3', 'एक असली पेपर दो', 'PYQ पेपर असली समय-सीमा में दो', 'pyq.html', 'PYQ पेपर चुनो']
       ];
     }
@@ -171,7 +171,7 @@
   Array.prototype.forEach.call(el.querySelectorAll('[data-drill]'), function (b) {
     b.addEventListener('click', function () {
       var type = b.getAttribute('data-drill');
-      b.disabled = true; b.textContent = 'लोड हो रहा है…';
+      b.disabled = true; b.textContent = 'load हो रहा है…';
       window.loadBank().then(function () {
         var qs = window.Coach.drillQuestions(window.BANK, type, 20, 'drill:' + type + ':' + today);
         window.launchCoachTest('drill-' + type, window.Coach.DRILLS[type].label + ' — ' + today, qs, 15, 0.3333,
@@ -187,9 +187,9 @@
   var el = document.getElementById('master-cta');
   if (!el) return;
   el.innerHTML = '<div class="sprint-banner"><div style="flex:1;min-width:240px">' +
-    '<h3>80/20 मास्टर पैक — हर भर्ती का अपना, उसी के सबसे ज़्यादा दोहराए जाने वाले प्रश्न</h3>' +
-    '<p>सभी 23 भर्तियों का अलग मास्टर पैक — सिर्फ़ उसी भर्ती के असली PYQ से, 50-50 के सेट, हर सेट 3 चक्र। पैटर्न/जाल का अभ्यास, अंक-योजना, रोज़ 20 तथ्य और फ़्लैशकार्ड भी चयन कोच में हैं।</p></div>' +
-    '<a class="btn saffron" href="coach.html#master-pack">मास्टर पैक खोलें</a></div>';
+    '<h3>80/20 Master Pack — हर भर्ती का अपना, उसी के सबसे ज़्यादा दोहराए जाने वाले प्रश्न</h3>' +
+    '<p>सभी 23 भर्तियों का अलग Master Pack — सिर्फ़ उसी भर्ती के असली PYQ से, 50-50 के सेट, हर सेट 3 चक्र। pattern/जाल का अभ्यास, Score Blueprint, रोज़ 20 तथ्य और फ़्लैशcard भी चयन कोच में हैं।</p></div>' +
+    '<a class="btn saffron" href="coach.html#master-pack">Master Pack खोलें</a></div>';
 })();
 
 /* v212 suvyavasthit kram: pariksha countdown sirf asal pakki taarikh par.
@@ -212,7 +212,7 @@
   el.innerHTML = '<section class="panel countdown-card"><h3>CET स्नातक परीक्षा — 16–18 जनवरी 2027</h3>' +
     '<p class="count-big">' + (days === 0 ? 'परीक्षा <b>आज</b> से शुरू है' :
       'परीक्षा में <b>' + days + ' दिन</b> बाकी') + '</p>' +
-    '<p>रोज़ का मिशन और ग़लती वापसी ही इन दिनों का सबसे अच्छा उपयोग है। ' +
+    '<p>रोज़ का mission और ग़लती वापसी ही इन दिनों का सबसे अच्छा उपयोग है। ' +
     'परीक्षा के बाद उत्तर मिलान के लिए <a href="omr-checker.html">OMR जाँच</a> यहीं मिलेगा।</p></section>';
 })();
 

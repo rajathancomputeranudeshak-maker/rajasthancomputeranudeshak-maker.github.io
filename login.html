@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>लॉगिन — PYQ Ghar — 23 भर्तियाँ</title>
-<meta name="description" content="PYQ Ghar टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फ़ोन में सुरक्षित। डेमो मुफ़्त है, पूरा अध्ययन मुफ़्त लॉगिन से खुलेगा।">
+<title>login — PYQ Ghar — 23 भर्तियाँ</title>
+<meta name="description" content="PYQ Ghar test series में free login — आपकी प्रगति हर phone में सुरक्षित। Demo FREE है, पूरी पढ़ाई free login से खुलेगा।">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://yenqyilddlxlohgyqqky.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'self'">
 <meta name="theme-color" content="#0b4f8a">
@@ -54,16 +54,16 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
 [hidden]{display:none!important}
 </style>
 <meta name="robots" content="noindex, follow">
-<meta property="og:title" content="लॉगिन — PYQ Ghar — 23 भर्तियाँ">
-<meta property="og:description" content="PYQ Ghar टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। डेमो मुफ़्त है, पूरा अध्ययन मुफ़्त लॉगिन से खुलेगा।">
+<meta property="og:title" content="login — PYQ Ghar — 23 भर्तियाँ">
+<meta property="og:description" content="PYQ Ghar test series में free login — आपकी प्रगति हर फोन में सुरक्षित। Demo FREE है, पूरी पढ़ाई free login से खुलेगा।">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://pyqghar.com/assets/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:site_name" content="PYQ Ghar">
 <meta property="og:locale" content="hi_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="लॉगिन — PYQ Ghar — 23 भर्तियाँ">
-<meta name="twitter:description" content="PYQ Ghar टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। डेमो मुफ़्त है, पूरा अध्ययन मुफ़्त लॉगिन से खुलेगा।">
+<meta name="twitter:title" content="login — PYQ Ghar — 23 भर्तियाँ">
+<meta name="twitter:description" content="PYQ Ghar test series में free login — आपकी प्रगति हर फोन में सुरक्षित। Demo FREE है, पूरी पढ़ाई free login से खुलेगा।">
 <meta name="twitter:image" content="https://pyqghar.com/assets/og-image.png">
 </head>
 <body>
@@ -72,13 +72,13 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
 
   <main class="card">
     <div id="setup-box" hidden>
-      <h1>लॉगिन जल्द आ रहा है</h1>
-      <p class="sub">लॉगिन की व्यवस्था अभी बाकी है, इसलिए यहाँ कोई नकली लॉगिन नहीं दिखाया जा रहा। आपकी पढ़ाई और प्रगति इस फ़ोन में सुरक्षित है।</p>
+      <h1>login जल्द आ रहा है</h1>
+      <p class="sub">login की व्यवस्था अभी बाकी है, इसलिए यहाँ कोई नकली login नहीं दिखाया जा रहा। आपकी पढ़ाई और प्रगति इस phone में सुरक्षित है।</p>
       <a class="guest" href="index.html">डेमो पढ़ाई देखो →</a>
     </div>
 
     <div id="account-box" hidden>
-      <h1>मेरा खाता</h1>
+      <h1>मेरा account</h1>
       <p class="sub" id="account-email"></p>
       <p class="status" data-auth-status></p>
       <div class="msg" id="account-msg" role="status"></div>
@@ -104,38 +104,38 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
       <input id="profile-mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10 अंकों का अपना नंबर">
       <label for="profile-birthyear">जन्म वर्ष (वैकल्पिक)</label>
       <input id="profile-birthyear" type="number" inputmode="numeric" min="1950" max="2021" placeholder="जैसे: 2005">
-      <p class="sub">बायोडाटा आपके लॉगिन खाते से जुड़ा है। आधार नंबर हम कभी नहीं माँगेंगे — वह किसी को मत दो।</p>
+      <p class="sub">बायोडाटा आपके login account से जुड़ा है। आधार नंबर हम कभी नहीं माँगेंगे — वह किसी को मत दो।</p>
       <button class="main-btn" id="profile-save" type="button">बायोडाटा सहेजो</button>
 
       <h2 class="sec-h">२. सुरक्षा</h2>
-      <p class="sub">एक खाता एक ही फ़ोन पर चलेगा — दूसरे फ़ोन पर लॉगिन करते ही पहला अपने आप बंद हो जाएगा। पासवर्ड बदलते ही बाकी सभी फ़ोन बंद हो जाएँगे।</p>
-      <label for="change-password">नया पासवर्ड</label>
+      <p class="sub">एक account एक ही phone पर चलेगा — दूसरे phone पर login करते ही पहला अपने आप बंद हो जाएगा। password बदलते ही बाकी सभी phone बंद हो जाएँगे।</p>
+      <label for="change-password">नया password</label>
       <input id="change-password" type="password" autocomplete="new-password" placeholder="कम से कम 8 अक्षर, अक्षर + अंक">
-      <label for="change-password2">नया पासवर्ड दोबारा लिखो</label>
-      <input id="change-password2" type="password" autocomplete="new-password" placeholder="वही पासवर्ड फिर से">
-      <button class="main-btn" id="change-password-btn" type="button">पासवर्ड बदलो</button>
+      <label for="change-password2">नया password दोबारा लिखो</label>
+      <input id="change-password2" type="password" autocomplete="new-password" placeholder="वही password फिर से">
+      <button class="main-btn" id="change-password-btn" type="button">password बदलो</button>
 
       <h2 class="sec-h">३. प्रगति</h2>
       <button class="main-btn" id="sync-btn" type="button">अभी प्रगति सुरक्षित करो</button>
       <a class="guest" href="index.html">पढ़ाई पर वापस जाओ →</a>
-      <button class="link-btn" id="logout-btn" type="button">लॉगआउट करो (प्रगति इस फ़ोन में रहेगी)</button>
+      <button class="link-btn" id="logout-btn" type="button">लॉगआउट करो (प्रगति इस phone में रहेगी)</button>
     </div>
 
     <div id="auth-box" hidden>
-      <h1 id="auth-title">वापस स्वागत है</h1>
-      <p class="sub">लॉगिन बिल्कुल <b>मुफ़्त</b> है। लॉगिन से आपकी प्रगति — टेस्ट, गलती खाता, मिशन — हर फ़ोन में सुरक्षित रहेगी। डेमो मुफ़्त है, पूरा अध्ययन मुफ़्त लॉगिन से खुलेगा।</p>
+      <h1 id="auth-title">Welcome back</h1>
+      <p class="sub">login बिल्कुल <b>FREE</b> है। login से आपकी प्रगति — test, गलती खाता, mission — हर phone में सुरक्षित रहेगी। Demo FREE है, पूरी पढ़ाई free login से खुलेगा।</p>
       <div id="google-box" hidden>
-        <button class="google-btn" id="google-btn" type="button">Google से लॉगिन करो</button>
-        <div class="or-row">या ईमेल से</div>
+        <button class="google-btn" id="google-btn" type="button">Google से login करो</button>
+        <div class="or-row">या email से</div>
       </div>
-      <div class="tabs" role="tablist" aria-label="लॉगिन या नया खाता">
-        <button type="button" id="tab-login" aria-selected="true">लॉगिन</button>
-        <button type="button" id="tab-signup" aria-selected="false">नया खाता</button>
+      <div class="tabs" role="tablist" aria-label="login या नया account">
+        <button type="button" id="tab-login" aria-selected="true">login</button>
+        <button type="button" id="tab-signup" aria-selected="false">नया account</button>
       </div>
       <div class="msg" id="auth-msg" role="alert"></div>
       <form id="auth-form">
         <div id="signup-fields" hidden>
-          <p class="sub" style="margin:0">पहले अपना परिचय दो — खाता बनते ही आपकी भर्ती का पूरा अध्ययन तैयार मिलेगा।</p>
+          <p class="sub" style="margin:0">पहले अपना परिचय दो — account बनते ही आपकी भर्ती का पूरी पढ़ाई तैयार मिलेगा।</p>
           <label for="signup-name">पूरा नाम</label>
           <input id="signup-name" type="text" autocomplete="name" maxlength="60" placeholder="जैसे: राहुल शर्मा">
           <label for="signup-exam">मेरी भर्ती चुनो</label>
@@ -153,43 +153,43 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
             <option value="anya">अन्य</option>
           </select>
         </div>
-        <label for="email">ईमेल</label>
+        <label for="email">email</label>
         <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="aapka@email.com">
-        <label for="password">पासवर्ड</label>
+        <label for="password">password</label>
         <div class="pw-row">
-          <input id="password" type="password" autocomplete="current-password" required placeholder="अपना पासवर्ड">
-          <p class="sub" id="pw-hint" hidden style="margin:6px 0 0">नया पासवर्ड कम से कम <b>8 अक्षर</b> का रखो — अक्षर + अंक मिलाकर मज़बूत बनेगा।</p>
-          <button type="button" id="pw-toggle" aria-label="पासवर्ड दिखाओ या छिपाओ">दिखाओ</button>
+          <input id="password" type="password" autocomplete="current-password" required placeholder="अपना password">
+          <p class="sub" id="pw-hint" hidden style="margin:6px 0 0">नया password कम से कम <b>8 अक्षर</b> का रखो — अक्षर + अंक मिलाकर मज़बूत बनेगा।</p>
+          <button type="button" id="pw-toggle" aria-label="password दिखाओ या छिपाओ">दिखाओ</button>
         </div>
         <div id="confirm-row" hidden>
-          <label for="password2">पासवर्ड दोबारा लिखो</label>
-          <input id="password2" type="password" autocomplete="new-password" placeholder="वही पासवर्ड फिर से">
+          <label for="password2">password दोबारा लिखो</label>
+          <input id="password2" type="password" autocomplete="new-password" placeholder="वही password फिर से">
         </div>
         <div id="turnstile-box" hidden></div>
-        <button class="main-btn" id="submit-btn" type="submit">लॉगिन करो</button>
+        <button class="main-btn" id="submit-btn" type="submit">login करो</button>
       </form>
-      <button class="link-btn" id="reset-btn" type="button">पासवर्ड भूल गए?</button>
-      <button class="link-btn" id="resend-btn" type="button">पुष्टि वाला ईमेल नहीं आया? दोबारा भेजो</button>
+      <button class="link-btn" id="reset-btn" type="button">password भूल गए?</button>
+      <button class="link-btn" id="resend-btn" type="button">पुष्टि वाला email नहीं आया? दोबारा भेजो</button>
       <a class="guest" href="index.html">डेमो पढ़ाई देखो →</a>
       <ul class="points">
-        <li>PYQ पढ़ाई हमेशा मुफ़्त। Saathi प्रीमियम अलग है — 7-दिन का मुफ़्त ट्रायल, कार्ड नहीं माँगा जाता।</li>
-        <li>इस फ़ोन की पुरानी प्रगति लॉगिन पर जुड़ जाएगी, मिटेगी नहीं।</li>
-        <li>पासवर्ड हम नहीं देखते — सुरक्षित सर्वर पर रहता है।</li>
-        <li>एक खाता एक ही फ़ोन पर चलेगा — दूसरे फ़ोन पर लॉगिन करते ही पहला अपने आप बंद हो जाएगा।</li>
-        <li>एक ईमेल से एक ही खाता बनेगा — बिंदु (.) या + लगाकर दूसरा खाता नहीं बनेगा। अपना असली ईमेल ही लिखो।</li>
+        <li>PYQ पढ़ाई हमेशा FREE। Saathi premium अलग है — 7-दिन का free trial, card नहीं माँगा जाता।</li>
+        <li>इस phone की पुरानी प्रगति login पर जुड़ जाएगी, मिटेगी नहीं।</li>
+        <li>password हम नहीं देखते — सुरक्षित सर्वर पर रहता है।</li>
+        <li>एक account एक ही phone पर चलेगा — दूसरे phone पर login करते ही पहला अपने आप बंद हो जाएगा।</li>
+        <li>एक email से एक ही account बनेगा — बिंदु (.) या + लगाकर दूसरा account नहीं बनेगा। अपना असली email ही लिखो।</li>
       </ul>
     </div>
 
     <div id="recovery-box" hidden>
-      <h1>नया पासवर्ड बनाओ</h1>
-      <p class="sub">ईमेल वाले लिंक से आप यहाँ आए हैं। नया पासवर्ड लिखो, फिर लॉगिन करो।</p>
+      <h1>नया password बनाओ</h1>
+      <p class="sub">email वाले लिंक से आप यहाँ आए हैं। नया password लिखो, फिर login करो।</p>
       <div class="msg" id="recovery-msg" role="alert"></div>
       <form id="recovery-form">
-        <label for="new-password">नया पासवर्ड</label>
+        <label for="new-password">नया password</label>
         <input id="new-password" type="password" autocomplete="new-password" required minlength="8" placeholder="कम से कम 8 अक्षर">
-        <label for="new-password2">नया पासवर्ड दोबारा लिखो</label>
-        <input id="new-password2" type="password" autocomplete="new-password" required minlength="8" placeholder="वही पासवर्ड फिर से">
-        <button class="main-btn" type="submit">पासवर्ड बदल दो</button>
+        <label for="new-password2">नया password दोबारा लिखो</label>
+        <input id="new-password2" type="password" autocomplete="new-password" required minlength="8" placeholder="वही password फिर से">
+        <button class="main-btn" type="submit">password बदल दो</button>
       </form>
     </div>
   </main>
@@ -199,7 +199,7 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
     <a href="legal.html#disclaimer" style="color:var(--brand)">अस्वीकरण</a> •
     <a href="legal.html#terms" style="color:var(--brand)">शर्तें</a> •
     <a href="legal.html#copyright" style="color:var(--brand)">कॉपीराइट</a>
-    <p>यह स्वतंत्र अभ्यास वेबसाइट है — RSSB/RPSC/राजस्थान सरकार से संबंध नहीं। सब कुछ मुफ़्त — डेमो बिना लॉगिन, पूरा अध्ययन मुफ़्त लॉगिन से।</p>
+    <p>यह स्वतंत्र अभ्यास वेबसाइट है — RSSB/RPSC/राजस्थान सरकार से संबंध नहीं। सब कुछ FREE — डेमो बिना login, पूरी पढ़ाई free login से।</p>
     <p><b>© Vishal Vaishnav • PYQ Ghar</b> • pyqghar.com • Telegram: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer" style="color:var(--brand)">t.me/Pyqghar</a></p>
   </footer>
 </div>
@@ -207,7 +207,7 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
 <script src="data/auth-config.js?v=202"></script>
 <script src="data/vacancy.js?v=202"></script>
 <script defer src="assets/js/views.js?v=202"></script>
-<script src="assets/js/auth.js?v=215"></script>
-<script src="assets/js/login-page.js?v=215"></script>
+<script src="assets/js/auth.js?v=216"></script>
+<script src="assets/js/login-page.js?v=216"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v215';
+  window.SITE_VER = 'v216';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -38,12 +38,12 @@
     var s = String(src).replace(/https?:\/\/\S+/g, '');
     var paperOnly = s.match(/^(RSSB|RPSC)\s+official[^()]*\((Paper[^,)]*)/i);
     if (paperOnly) return paperOnly[1] + ' ' + paperOnly[2].trim();
-    var cuts = [/ • official/i, / • अंतिम कुंजी/, / • solved/i, /; cross/i,
+    var cuts = [/ • official/i, / • अंतिम answer key/, / • solved/i, /; cross/i,
       / — preliminary/i, / — final/i, / via /i, / \(deleted/i,
       / official (final|provisional|preliminary)/i, / preliminary key/i,
       / final answer key/i, / answer key/i, / cross-check/i,
       / milan ho gaya/i, / final key/i, / model key/i, / primary key/i,
-      / solved text/i, / solved paper/i, / — model/i, / • आधिकारिक/, / कुंजी/, / प्रारंभिक/, / अंतिम/, / संशोधित/, / मॉडल/, / provisional/i, / official/i, / solved/i, / key[ :]/i, / key$/i, / preliminary/i, / unofficial/i, / studyfry/i, / rajasthangyan/i, / prashn-uttar/i, / paper text/i];
+      / solved text/i, / solved paper/i, / — model/i, / • आधिकारिक/, / answer key/, / प्रारंभिक/, / अंतिम/, / संशोधित/, / मॉडल/, / provisional/i, / official/i, / solved/i, / key[ :]/i, / key$/i, / preliminary/i, / unofficial/i, / studyfry/i, / rajasthangyan/i, / prashn-uttar/i, / paper text/i];
     var end = s.length;
     cuts.forEach(function (re) { var m = s.search(re); if (m >= 0 && m < end) end = m; });
     s = s.slice(0, end).replace(/[\s•;—,-]+$/, '').trim();
@@ -64,26 +64,26 @@
   window.cleanExplanation = function (txt) {
     var s = String(txt == null ? '' : txt);
     if (!s) return s;
-    var SAF = /(कुंजी|final key|answer key|official (provisional|final|model)|provisional key|model key|primary key|cross[- ]?check|solved (paper|text)|मिलान हो गया|milan ho gaya|प्रोविजनल की|बोर्ड की अंतिम)/i;
+    var SAF = /(answer key|final key|answer key|official (provisional|final|model)|provisional key|model key|primary key|cross[- ]?check|solved (paper|text)|मिलान हो गया|milan ho gaya|प्रोविजनल की|बोर्ड की अंतिम)/i;
     /* Note:/नोट: ... kunji ... vaakya ke ant tak */
-    s = s.replace(/\s*(Note|नोट):\s*[^।.]*?(कुंजी|key)[^।.]*[।.]?/gi, '');
+    s = s.replace(/\s*(Note|नोट):\s*[^।.]*?(answer key|key)[^।.]*[।.]?/gi, '');
     /* Koshthak me safai ho to poora koshthak hatao */
     s = s.replace(/\s*\(([^()]*)\)/g, function (m, inner) { return SAF.test(inner) ? '' : m; });
     /* Vaakya-dar-vaakya: safai wala vaakya hatao, tathya wala rakho.
-       "आधिकारिक कुंजी अनुसार X" jaisi shuruaat me sirf upasarg hatao. */
+       "आधिकारिक answer key अनुसार X" jaisi shuruaat me sirf upasarg hatao. */
     var parts = s.split(/(?<=[।.])\s+/);
     var kept = [];
     parts.forEach(function (p) {
       var t = p.trim();
       if (!t) return;
-      t = t.replace(/(स्रोत|आधिकारिक|अंतिम|प्रारंभिक|मॉडल)?\s*(उत्तर\s+)?कुंजी\s*(\([^)]*\)\s*)?(के\s+)?(अनुसार|अनुरूप)\s*/gi, '')
-           .replace(/^(Trick:\s*)?(आधिकारिक\s+)?(अंतिम\s+|प्रारंभिक\s+|मॉडल\s+)?कुंजी\s*(\([^)]*\)\s*)?(के\s+)?(अनुसार|अनुरूप)\s*/i, '$1')
-           .replace(/^अंतिम कुंजी में\s*/i, '')
-           .replace(/^अंतिम कुंजी (का|की)\s*/i, 'सही $1 ')
+      t = t.replace(/(स्रोत|आधिकारिक|अंतिम|प्रारंभिक|मॉडल)?\s*(उत्तर\s+)?answer key\s*(\([^)]*\)\s*)?(के\s+)?(अनुसार|अनुरूप)\s*/gi, '')
+           .replace(/^(Trick:\s*)?(आधिकारिक\s+)?(अंतिम\s+|प्रारंभिक\s+|मॉडल\s+)?answer key\s*(\([^)]*\)\s*)?(के\s+)?(अनुसार|अनुरूप)\s*/i, '$1')
+           .replace(/^अंतिम answer key में\s*/i, '')
+           .replace(/^अंतिम answer key (का|की)\s*/i, 'सही $1 ')
            .replace(/^(official\s+)?(final|provisional|model|primary)\s+(answer\s+)?key\s+(ke\s+anusaar|according to)\s*/i, '');
       if (SAF.test(t)) {
         /* Vaakya me tathya bhi ho to kunji wala khand kaat kar rakho */
-        var cut = t.search(/\s*[;—-]\s*[^;—-]*(कुंजी|final key|answer key|cross[- ]?check)/i);
+        var cut = t.search(/\s*[;—-]\s*[^;—-]*(answer key|final key|answer key|cross[- ]?check)/i);
         if (cut > 12) { kept.push(t.slice(0, cut).trim().replace(/[,;—-]+$/, '') + '।'); return; }
         if (t.length > 90 && !/^(आधिकारिक|official|note)/i.test(t)) { kept.push(t); return; }
         return;
@@ -346,9 +346,9 @@
   window.caNote = function () {
     var c = window.caCounts();
     return 'करेंट अफेयर्स: कुल ' + c.total + ' अलग प्रश्न — ' + c.months +
-      ' महीना-वार टेस्ट और ' + c.mixed + ' मिक्स्ड मॉक में (मिक्स्ड मॉक में ' +
+      ' महीना-वार test और ' + c.mixed + ' मिक्स्ड mock में (मिक्स्ड mock में ' +
       'उन्हीं प्रश्नों का दोहराव है, नए प्रश्न नहीं जुड़ते)। इससे अलग ' +
-      c.pyqTopic + ' PYQ करेंट-अफेयर्स टॉपिक टेस्ट (' + c.pyqTopicQ +
+      c.pyqTopic + ' PYQ करेंट-अफेयर्स topic test (' + c.pyqTopicQ +
       ' प्रश्न) भी हैं • ' + c.range +
       (c.latestRunning ? ' (' + c.latestLabel + ' अभी चल रहा है, ' + c.latestQ + ' प्रश्न)' : '') +
       ' • हर सोमवार नया महीना जुड़ता है, पुराना महीना हटता है';
@@ -655,7 +655,7 @@
     if (!best) return '';
     var base = best.score + '/' + best.maxScore + ' (' + best.percent + '%)';
     if (test && best.maxScore !== test.marks) {
-      base += ' — पुराने ' + best.maxScore + '-अंक संस्करण में; अब टेस्ट ' + test.marks + ' अंक का है';
+      base += ' — पुराने ' + best.maxScore + '-अंक संस्करण में; अब test ' + test.marks + ' अंक का है';
     }
     return base;
   };
@@ -688,14 +688,14 @@
   /* UI labels only — questions/notes stay Hindi (technical terms already English) */
   var I18N = {
     home: ['होम', 'Home'], coach: ['चयन कोच', 'Selection Coach'],
-    tests: ['टेस्ट सीरीज़', 'Test Series'], pyq: ['PYQ (पिछले पेपर)', 'PYQ Papers'],
+    tests: ['test series', 'Test Series'], pyq: ['PYQ (पिछले पेपर)', 'PYQ Papers'],
     analysis: ['PYQ विश्लेषण', 'PYQ Analysis'],
-    syllabus: ['सिलेबस', 'Syllabus'], progress: ['मेरी प्रगति', 'My Progress'],
+    syllabus: ['syllabus', 'Syllabus'], progress: ['मेरी प्रगति', 'My Progress'],
     tagline: ['जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।', 'जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।'],
-    notebook: ['गलती रजिस्टर', 'Error Notebook'],
-    loading: ['लोड हो रहा है…', 'Loading…'],
+    notebook: ['गलती register', 'Error Notebook'],
+    loading: ['load हो रहा है…', 'Loading…'],
     today: ['आज की पढ़ाई', 'Today'], revision: ['दोहराव', 'Revision'],
-    notes: ['80/20 नोट्स', '80/20 Notes'], gkhub: ['GK केंद्र', 'GK Hub'],
+    notes: ['80/20 notes', '80/20 Notes'], gkhub: ['GK केंद्र', 'GK Hub'],
     ca: ['करेंट अफेयर्स', 'Current Affairs'], omr: ['OMR जाँच', 'OMR Checker'],
     mypadhai: ['मेरी पढ़ाई', 'My Study'], search: ['खोजो', '🔍 Search'],
     menu: ['☰ मेनू', '☰ Menu'], myexam: ['मेरी भर्ती', 'My Exam'], todayShort: ['आज', 'Today']
@@ -769,7 +769,7 @@
       navLink(bhartiHref, lbl('', 'भर्ती'), page === 'vacancy.html') +
       navLink('pyq.html', lbl('', 'PYQ बैंक')) +
       navLink('progress.html#notebook', lbl('', 'मेरी गलती')) +
-      navLink('profile.html', lbl('', 'प्रोफ़ाइल'));
+      navLink('profile.html', lbl('', 'Profile'));
   }
   function fixRootLinks(el) {
     if (!el) return;
@@ -786,9 +786,9 @@
       '<a class="logo" href="./"><img class="logo-mark" src="' + ROOT + 'assets/logo-mark.svg" alt="PYQ Ghar — जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।" width="174" height="60"></a>' +
       '<a class="header-tg" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer" title="टेलीग्राम चैनल से जुड़ो" aria-label="टेलीग्राम चैनल से जुड़ो"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg><span class="tg-txt">टेलीग्राम से जुड़ो</span></a>' +
       '<span class="font-pair" role="group" aria-label="अक्षर का आकार"><button type="button" class="pref-btn font-btn" id="hdr-font-down" title="अक्षर छोटे करो" aria-label="अक्षर छोटे करो">A−</button><button type="button" class="pref-btn font-btn" id="hdr-font-up" title="अक्षर बड़े करो" aria-label="अक्षर बड़े करो">A+</button></span>' +
-      '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">' + window.t('search') + '</a>' +
-      '<details class="pref-menu"><summary class="pref-btn" title="दिखावट की सेटिंग">' + window.t('menu') + '</summary>' +
-      '<div class="pref-bar" role="group" aria-label="दिखावट की सेटिंग">' +
+      '<a class="pref-btn header-search" href="tests.html" title="test खोजो" aria-label="test खोजो">' + window.t('search') + '</a>' +
+      '<details class="pref-menu"><summary class="pref-btn" title="दिखावट की setting">' + window.t('menu') + '</summary>' +
+      '<div class="pref-bar" role="group" aria-label="दिखावट की setting">' +
       '<nav class="menu-nav" aria-label="मुख्य नेविगेशन (मेनू)">' +
       navLink('index.html', window.t('today')) +
       navLink('tests.html', window.t('tests')) +
@@ -800,7 +800,7 @@
       navLink('coach.html', window.t('coach')) +
       navLink('meri-padhai.html', window.t('mypadhai')) +
       navLink('progress.html#notebook', 'मेरी गलती') +
-      navLink('profile.html', 'मेरी प्रोफ़ाइल') +
+      navLink('profile.html', 'मेरी Profile') +
       '</nav>' +
       '<button type="button" class="pref-btn" id="pref-theme" title="थीम बदलो: हल्की, गहरी या पढ़ने वाली">' + (prefs.theme === 'dark' ? 'पढ़ने वाली थीम' : (prefs.theme === 'sepia' ? 'हल्की थीम' : 'गहरी थीम')) + '</button>' +
       '<button type="button" class="pref-btn" id="pref-font-down" title="अक्षर छोटे करो">A− अक्षर छोटे</button>' +
@@ -850,8 +850,8 @@
         shift.className = 'desktop-notice';
         shift.setAttribute('role', 'note');
         shift.innerHTML = '<span><b>हम PYQ Ghar हो गए हैं</b> — नया पता <b>pyqghar.com</b> है। ' +
-          'अपनी प्रगति सुरक्षित रखने के लिए <a href="login.html"><b>मुफ़्त लॉगिन</b></a> कर लो, ' +
-          'फिर नए पते पर वही खाता खोलो — डेटा साथ आएगा।</span>';
+          'अपनी प्रगति सुरक्षित रखने के लिए <a href="login.html"><b>free login</b></a> कर लो, ' +
+          'फिर नए पते पर वही account खोलो — data साथ आएगा।</span>';
         header.insertAdjacentElement('afterend', shift);
       }
     } catch (e) {}
@@ -881,37 +881,37 @@
     }).join('');
     footer.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
-      '<div><h4>राजस्थान की 23 भर्तियों की टेस्ट सीरीज़</h4>' +
+      '<div><h4>राजस्थान की 23 भर्तियों की test series</h4>' +
       '<p class="foot-tagline">जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।</p>' +
-      '<p>सिलेबस-आधारित टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर — हर भर्ती अलग, स्तर नहीं मिलाया जाता। PYQ पढ़ाई मुफ़्त — डेमो बिना लॉगिन, पूरी PYQ सामग्री मुफ़्त लॉगिन से। Saathi प्रीमियम ₹99/6 महीने, 7-दिन का मुफ़्त ट्रायल।</p>' +
-      '<p><a href="syllabus.html">सभी 23 भर्तियों का सिलेबस →</a></p></div>' +
+      '<p>syllabus-आधारित topic test, फुल mock और असली PYQ पेपर — हर भर्ती अलग, स्तर नहीं मिलाया जाता। PYQ पढ़ाई FREE — डेमो बिना login, पूरी PYQ content free login से। Saathi premium ₹99/6 महीने, 7-दिन का free trial।</p>' +
+      '<p><a href="syllabus.html">सभी 23 भर्तियों का syllabus →</a></p></div>' +
       '<div><h4>भर्तियाँ (23)</h4>' + bhartiHtml + '</div>' +
       '<div><h4>पढ़ाई</h4><ul>' +
-      '<li><a href="tests.html?type=mock">फुल मॉक टेस्ट</a></li>' +
+      '<li><a href="tests.html?type=mock">फुल mock test</a></li>' +
       '<li><a href="pyq.html">PYQ पेपर</a></li>' +
       '<li><a href="coach.html">चयन कोच</a></li>' +
-      '<li><a href="notes.html">80/20 नोट्स</a></li>' +
+      '<li><a href="notes.html">80/20 notes</a></li>' +
       '<li><a href="gk-hub.html">GK विशेष केंद्र</a></li>' +
       '<li><a href="current-affairs.html">करेंट अफेयर्स</a></li>' +
       '<li><a href="revision.html">एक-पृष्ठ दोहराव</a></li>' +
       '<li><a href="omr-checker.html">CET OMR जाँच</a></li>' +
-      '<li><a href="meri-padhai.html#g8-hard">कठिन चुनौती</a></li>' +
+      '<li><a href="meri-padhai.html#g8-hard">Hard Challenge</a></li>' +
       '<li><a href="analysis.html">PYQ विश्लेषण</a></li>' +
       '<li><a href="progress.html">मेरी प्रगति</a></li>' +
-      '<li><a href="profile.html">मेरी प्रोफ़ाइल</a></li>' +
-      '<li><a href="saathi.html">Saathi प्रीमियम — ₹99/6 महीने</a></li></ul></div>' +
+      '<li><a href="profile.html">मेरी Profile</a></li>' +
+      '<li><a href="saathi.html">Saathi premium — ₹99/6 महीने</a></li></ul></div>' +
       '<div><h4>संपर्क व नियम</h4><ul>' +
       '<li>बनाया गया: <b>Vishal Vaishnav</b></li>' +
       '<li>WhatsApp: <a href="https://wa.me/916367180391" target="_blank" rel="noopener noreferrer">6367180391</a></li>' +
       '<li>Instagram: <a href="https://www.instagram.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
       '<li style="margin-top:10px"><a class="btn telegram" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> टेलीग्राम चैनल से जुड़ो</a></li>' +
       '<li>टेलीग्राम: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a> — रोज़ की अपडेट यहीं मिलेगी</li>' +
-      '<li><button type="button" class="foot-install" id="foot-install">ऐप इंस्टॉल करो — बिल्कुल मुफ़्त</button></li>' +
-      '<li><a href="login.html">लॉगिन / मेरा खाता</a></li>' +
+      '<li><button type="button" class="foot-install" id="foot-install">App install करो — बिल्कुल FREE</button></li>' +
+      '<li><a href="login.html">login / मेरा account</a></li>' +
       '<li><a href="privacy.html">गोपनीयता</a></li>' +
       '<li><a href="legal.html#disclaimer">अस्वीकरण</a> • <a href="legal.html#terms">शर्तें</a> • <a href="legal.html#copyright">कॉपीराइट / DMCA</a></li></ul></div></div>' +
-      '<p class="disclaimer"><b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b> — व्याख्या, नोट्स, कुंजी-व्यवस्था और डिज़ाइन बिना अनुमति नकल करके कहीं और लगाना या बेचना मना है।</p>' +
-      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा पैटर्न, सिलेबस और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (<span data-count="pyqTotal">—</span>) और करेंट अफेयर्स (<span data-count="caTotal">—</span>) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
+      '<p class="disclaimer"><b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b> — व्याख्या, notes, answer key-व्यवस्था और डिज़ाइन बिना अनुमति नकल करके कहीं और लगाना या बेचना मना है।</p>' +
+      '<p class="disclaimer">यह एक स्वतंत्र अभ्यास वेबसाइट है। इसका RSSB / RPSC / राजस्थान पुलिस या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा pattern, syllabus और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें। बैंक में केवल असली PYQ (<span data-count="pyqTotal">—</span>) और करेंट अफेयर्स (<span data-count="caTotal">—</span>) हैं; AI से बनाए अभ्यास प्रश्न हटा दिए गए हैं। PYQ के रूप में केवल वही प्रश्न/पेपर दिए गए हैं जिनका स्रोत स्पष्ट लिखा है।</p>' +
       '</div>';
   }
   fixRootLinks(header);
@@ -958,10 +958,10 @@
     box.id = 'install-help'; box.className = 'install-help'; box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'App install करने का तरीका');
     box.innerHTML = '<div class="install-help-card"><button type="button" class="install-close" aria-label="बंद करो">✕</button>' +
-      '<h3>PYQ Ghar ऐप — बिल्कुल मुफ़्त</h3>' +
-      '<p>Play Store की ज़रूरत नहीं है। यही वेबसाइट फ़ोन में ऐप बनकर इंस्टॉल हो जाएगी — चिह्न होम स्क्रीन पर रहेगा, बिना ब्राउज़र के खुलेगी, और एक बार खुले टेस्ट ऑफ़लाइन भी चलेंगे।</p>' +
+      '<h3>PYQ Ghar ऐप — बिल्कुल FREE</h3>' +
+      '<p>Play Store की ज़रूरत नहीं है। यही वेबसाइट phone में ऐप बनकर इंस्टॉल हो जाएगी — चिह्न होम स्क्रीन पर रहेगा, बिना ब्राउज़र के खुलेगी, और एक बार खुले test offline भी चलेंगे।</p>' +
       '<ol>' + steps + '</ol>' +
-      '<p class="install-note">डेमो मुफ़्त है, PYQ पढ़ाई मुफ़्त लॉगिन से, कोई अतिरिक्त जगह नहीं घेरता।</p></div>';
+      '<p class="install-note">Demo FREE है, PYQ पढ़ाई free login से, कोई अतिरिक्त जगह नहीं घेरता।</p></div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) { if (e.target === box || e.target.className === 'install-close') box.remove(); });
   }
@@ -991,7 +991,7 @@
       (page === 'index.html' || page === '')) {
     var bar = document.createElement('div');
     bar.id = 'install-bar'; bar.className = 'install-bar';
-    bar.innerHTML = '<button type="button" class="install-main" id="install-main">ऐप इंस्टॉल करो — मुफ़्त</button>' +
+    bar.innerHTML = '<button type="button" class="install-main" id="install-main">App install करो — FREE</button>' +
       '<button type="button" class="install-x" id="install-x" aria-label="अभी नहीं">✕</button>';
     document.body.appendChild(bar);
     document.body.classList.add('has-install-bar');
