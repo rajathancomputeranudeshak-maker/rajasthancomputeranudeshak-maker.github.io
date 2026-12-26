@@ -5,7 +5,10 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v221';
+  window.SITE_VER = 'v222';
+  /* Data file cache version: sirf data badle tab badlo, har update par
+     student ka cache dobara download na ho (smooth, 2026-12-26). */
+  window.DATA_VER = 'd221';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -163,24 +166,17 @@
     'data/questions-vdo-pyq.js',
     'data/questions-library-pyq.js', 'data/questions-library-pyq-b.js', 'data/questions-library-pyq-2.js', 'data/questions-library-pyq-2b.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js', 'data/questions-library-pyq-4b.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-5b.js', 'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js', 'data/questions-library-pyq-9.js'
   ];
-  function chunkForQid(id) {
-    if (/^(reet2017l2|reet2017l1|sci2022p1|sci2022p2|sci2026p1|sci2026p2|ras2026|sl2025b|sl2025d|st2025a|st2025b|st2025c|st2025d|si2021re-h|jamadar2025|si2025h0604|si2025p2-0604|reet2024l1|reet2024l2s2)-/.test(id)) return 'data/questions-library-pyq-9.js';
+  /* Exact prefix->chunk map (data se bana, 2026-12-26 smooth batch):
+     galat chunk chunne par poora bank load hota tha, ab sirf sahi chunk. */
+  var CHUNK_MAP = {"ca-ind":[0],"ca-raj":[0],"pyq-anu2026p1":[1],"pyq-anu2026p2":[1],"pyq-anu2022p1":[1],"pyq-anu2022p2":[1],"pyq-suchna2023":[1],"pol2025-13s2":[2],"pol2025-14s1":[2],"pol2025-14s2":[2],"pol2022s1":[2],"pol2022re":[2],"pol2020s1":[2],"pol2020-7s1":[2],"pol2018-14jul-s1":[2],"pol2018-14jul-s2":[2],"pol2018-15jul-s1":[2,3],"pol2018-15jul-s2":[3],"pol2020-6s2":[3],"pol2020-7s2":[3],"pol2020-8s1":[3],"pol2020-8s2":[3],"pol2022-13s2":[3],"pol2022-14s1":[3],"pol2022-15s1":[3],"pol2022-15s2":[3],"pat2025s1":[4],"pat2025s2":[4],"pat2021a":[4],"vdo2025":[5],"vdom2021":[5],"vdop2021s1":[5],"vdop2021s3":[5],"vdop2021s2":[5],"vdop2021s4":[5],"cet2024-grad-a15":[6],"cet2024-sr-q13":[6],"pyq-fourth-ds22":[6],"pyq-fourth-1xy2":[6],"ldc2026-p1":[6],"ldc2026-p2":[6],"jail2025-s1":[6],"ras2023":[6],"ras2024":[6],"si2021-p2":[6,7],"si2021-p1":[7],"si2016-p2":[7],"si2016-p1":[7],"schl2022":[7],"schl2024":[7],"schl2025":[7],"ras2021":[7],"ras2018":[7],"college-lecturer-2020-gs":[7],"acf-2018-gk":[7],"cet2024-sr-s17":[7],"jail2025-s2":[7],"si2021b-p1":[8],"si2021b-p2":[8],"si2021c-p1":[8],"si2021c-p2":[8],"reet2025-l2sm":[8],"agri2026":[8],"lab2026-p1":[8],"fg2022-130a":[8],"vanpal2026-g12p":[8],"reet2025-l1zz8":[8],"reet2025-l2sst":[8],"fg2022-130c":[8,9],"fg2022-130d":[9],"reet2025-l2dhd68":[9],"reet2025-l2pqr":[9],"reet2025-l12pp12":[9],"reet2025-l2xq190":[9],"cet2022-grad-131a":[9],"cet2022-grad-131b":[9],"cet2022-131c":[9],"cet2022-131d":[9],"jracc2023-p1":[10],"eoro2025":[10],"ras2016":[10],"ras2015":[10],"cet2022sr-134b":[10],"cet2024grad2-a11":[10],"cet2024grad2-a17":[10],"reet2022-l1":[10],"reet2022-l2sst":[10],"cet2022sr-134a":[10],"cet2022sr-134c":[10],"cet2022sr-134d":[10],"reet2022-l2scimath":[10],"reet2022-l2hindi":[10],"reet2022-l2sanskrit":[10],"reet2022-l2english":[10],"ras2013o":[10],"ras2013d":[10],"jracc2023-p2":[10],"cet2022sr-134e":[11],"cet2022sr-134f":[11],"reet2022-l2urdu":[11],"reet2022-l2punjabi":[11],"reet2022-l2sindhi":[11],"cet2024grad-b23":[11],"cet2024sr-r15":[11],"cet2024sr-t19":[11],"cet2024sr-p12":[11,12],"cet2024sr-v23":[12],"sr-teacher-2024-gka":[12],"protection-officer-2024-gs":[12],"computor2021-105":[12],"supervisor2026-4hj3":[12],"cond2025":[12],"agri2024":[12],"sr-teacher-2024-gkc":[12],"sr-teacher-2024-gkd":[12],"librarian-g3-2024-p1":[12],"agri23-77":[12],"fourth56hh":[13],"asst-prof-2023-gs3":[13],"hostel-2016":[13],"fourtha23z":[13],"fourthdb29":[13],"fourthjk1":[13],"deputy-jailor-2024-p1":[13],"deputy-jailor-2024-p2":[13],"cho2024":[13,14],"computor2024":[14,17],"steno2024s1":[14],"tpa2015":[14],"ra2016":[14],"geo2015":[14],"agri2021":[14],"ldc2024p1":[14,15],"supw2024b62":[14,15],"srt2022c":[14],"srt2018a":[14],"sl2018a":[15],"sl2018c":[15],"ldc2024p2":[15],"rpsc-st22a-re":[15],"rpsc-sl22b":[15],"rpsc-sl18b":[15],"vanpal2020s1":[15],"vanpal2020s2":[15],"st24b":[15],"tax2018p1":[15,17],"tax2018p2":[15,17],"ldc2018p1":[15,17],"lsa2022":[15,16],"lab2022sci-p2":[15,16,17],"lsa2025":[15],"srt2018b":[15],"srt2022b":[15],"srt2022d":[15],"so2023":[15],"pti2011":[15],"sl2024b":[15,16],"steno2024p2":[15],"agrisup2018":[15],"lsa2025-m002":[15],"lsa2025-m003":[15],"lsa2025-m004":[15],"lsa2025-m005":[15],"lsa2025-m006":[15],"lsa2025-m007":[15],"lsa2025-m008":[15],"lsa2025-m009":[15],"lsa2025-m010":[15],"lsa2025-m011":[15],"lsa2025-m012":[15],"lsa2025-m013":[15],"lsa2025-m014":[15],"lsa2025-m015":[15],"lsa2025-m016":[15],"lsa2025-m017":[15],"lsa2025-m018":[15],"lsa2025-m019":[15],"lsa2025-m021":[15],"lsa2025-m022":[15],"lsa2025-m023":[15],"lsa2025-m024":[15],"lsa2025-m025":[15],"lsa2025-m026":[15],"lsa2025-m027":[15],"lsa2025-m028":[15],"lsa2025-m030":[15],"lsa2025-m031":[15],"lsa2025-m032":[15],"lsa2025-m033":[15],"lsa2025-m034":[15],"lsa2025-m035":[15],"lsa2025-m036":[15],"lsa2025-m037":[15],"lsa2025-m038":[15],"lsa2025-m039":[15],"lsa2025-m040":[15],"lsa2025-m041":[15],"lsa2025-m042":[15],"lsa2025-m043":[15],"lsa2025-m044":[15],"lsa2025-m045":[15],"lsa2025-m046":[15],"lsa2025-m047":[15],"lsa2025-m048":[15],"lsa2025-m049":[15],"lsa2025-m050":[15],"lsa2025-m139":[15],"lsa2025-m141":[15],"lsa2025-m142":[15],"lsa2025-m143":[15],"lsa2025-m144":[15],"lsa2025-m145":[15],"lsa2025-m146":[15],"lsa2025-m147":[15],"lsa2025-m148":[15],"lsa2025-m149":[15],"lsa2025-m150":[15],"lsa2025-m051":[15],"lsa2025-m052":[15],"lsa2025-m053":[15],"lsa2025-m054":[15],"lsa2025-m055":[15],"lsa2025-m056":[15],"lsa2025-m057":[15],"lsa2025-m058":[15],"lsa2025-m059":[15],"lsa2025-m060":[15],"lsa2025-m061":[15],"lsa2025-m062":[15],"lsa2025-m063":[15],"lsa2025-m064":[15],"lsa2025-m065":[15],"lsa2025-m066":[15],"lsa2025-m068":[15],"lsa2025-m069":[15],"lsa2025-m070":[15],"lsa2025-m071":[15],"lsa2025-m072":[15],"lsa2025-m073":[15],"lsa2025-m074":[15],"lsa2025-m075":[15],"lsa2025-m076":[15],"lsa2025-m077":[15],"lsa2025-m078":[15],"lsa2025-m079":[15],"lsa2025-m080":[15],"lsa2025-m081":[15],"lsa2025-m082":[15],"lsa2025-m083":[15],"lsa2025-m084":[15],"lsa2025-m085":[15],"lsa2025-m086":[15],"lsa2025-m088":[15],"lsa2025-m089":[15],"lsa2025-m090":[15],"lsa2025-m091":[15],"lsa2025-m092":[15],"lsa2025-m093":[15],"lsa2025-m094":[15],"lsa2025-m095":[15],"lsa2025-m096":[15],"lsa2025-m097":[15],"lsa2025-m098":[15],"lsa2025-m099":[15],"lsa2025-m100":[15],"lsa2025-m101":[15],"lsa2025-m102":[15],"lsa2025-m103":[15],"lsa2025-m104":[15],"lsa2025-m105":[15],"lsa2025-m106":[15],"lsa2025-m107":[15],"lsa2025-m108":[15],"lsa2025-m109":[15],"lsa2025-m110":[15],"lsa2025-m111":[15],"lsa2025-m112":[15],"lsa2025-m113":[15],"lsa2025-m114":[15],"lsa2025-m115":[15],"lsa2025-m116":[15],"lsa2025-m117":[15],"lsa2025-m118":[15],"lsa2025-m119":[15],"lsa2025-m120":[15],"lsa2025-m121":[15],"lsa2025-m122":[15],"lsa2025-m123":[15],"lsa2025-m124":[15],"lsa2025-m125":[15],"lsa2025-m126":[15],"lsa2025-m127":[15],"lsa2025-m128":[15],"lsa2025-m129":[15],"lsa2025-m130":[15],"animal2024a13":[16],"supw2019-51":[16],"ras2012":[16],"ras2010":[16],"ras2008":[16],"rpsc-hm2018p1":[16],"si2025p2-0504":[16,17],"animal2024x12":[16],"animal2024c09":[16],"cl2014gs":[16],"sl2025c":[16],"pti2022p1":[16],"fg2022-132a":[16],"lab2026-p2":[17],"animal2024y11":[17],"animal2024b14":[17],"animal2024z10":[17],"ldc2018p2":[17],"supw2024x31":[17],"lab2022geo":[17],"pti2022p2":[17],"pyq-lib-si-2025-p1-hindi":[17],"lab2026geo":[17],"jamadar2025":[18],"si2025p2-0604":[18],"reet2024l1":[18],"reet2024l2s2":[18],"si2025h0604":[18],"ras2026":[18],"sl2025b":[18],"sl2025d":[18],"si2021re-h":[18],"st2025d":[18],"st2025b":[18],"st2025c":[18],"st2025a":[18],"sl2022c":[18],"sl2022d":[18],"sl2022e":[18],"sl2024c":[18],"sl2024d":[18],"sl2024e":[18],"sci2022p1":[18],"sci2022p2":[18],"sci2026p1":[18],"sci2026p2":[18],"reet2017l1":[18],"reet2017l2":[18]};
+  function chunksForQid(id) {
     if (!id) return null;
-    if (/^si2025p2-0504-q(004|018|024|028)$/.test(id) || /^(animal2024y11|animal2024b14|animal2024z10|ldc2018p2|supw2024x31|lab2022geo|lab2026geo|pti2022p2|pyq-lib-si-2025-p1-hindi)-/.test(id) || (/^computor2024-/.test(id) && +id.split('-q')[1] > 20) || /^lab2026-p2-/.test(id) || (/^lab2022sci-p2-/.test(id) && +id.split('-q')[1] > 40) || (/^(tax2018p1|tax2018p2|ldc2018p1)-/.test(id) && +id.split('-q')[1] > 20)) return 'data/questions-library-pyq-8.js';
-    if (/^(animal2024x12|animal2024c09|cl2014gs|sl2025c|pti2022p1|fg2022-132a|si2025p2-0504|rpsc-hm2018p1|animal2024a13|supw2019|ras2012|ras2010|ras2008)-/.test(id) || (/^sl2024b-/.test(id) && +id.split('-q')[1] > 10) || (/^lsa2022-/.test(id) && +id.split('-q')[1] > 20) || (/^lab2022sci-p2-/.test(id) && +id.split('-q')[1] > 20)) return 'data/questions-library-pyq-7.js';
-    if (/^(srt2018b|srt2022b|srt2022d|so2023|pti2011|sl2024b|steno2024p2|agrisup2018|ldc2024p2|vanrak2022s2|vanpal2020s1|vanpal2020s2|st24b|tax2018p1|tax2018p2|ldc2018p1|lsa2022|lab2022sci|lsa2025|rpsc-st22a-re|rpsc-sl22b|rpsc-sl18b|sl2018a|sl2018c)-/.test(id) || (/^ldc2024p1-/.test(id) && +id.split('-q')[1] > 50) || (/^supw2024b62-/.test(id) && +id.split('-q')[1] > 40)) return 'data/questions-library-pyq-6.js';
-    if (/^(cho2024|steno2024s1|computor2024|tpa2015|ra2016|geo2015|agri2021|fourth56hh|fourtha23z|fourthdb29|fourthjk1|deputy-jailor-2024|asst-prof-2023-gs3|hostel-2016|ldc2024p1|supw2024b62|srt2022c|srt2018a)-/.test(id)) return 'data/questions-library-pyq-5.js';
-    if (/^(cet2022sr-134[ef]|reet2022-l2(urdu|punjabi|sindhi)|cet2024grad-b23|cet2024sr-(r15|t19|p12|v23)|sr-teacher-2024-gk[acd]|librarian-g3-2024-p1|protection-officer-2024-gs|computor2021-105|supervisor2026-4hj3|cond2025|agri2024|agri23-77)-/.test(id)) return 'data/questions-library-pyq-4.js';
-    if (/^(cet2024|pyq-fourth|ldc2026|jail2025|ras2023|ras2024|si2021|si2016|schl2022|schl2024|schl2025|ras2021|ras2018|college-lecturer|acf-2018)-/.test(id)) return 'data/questions-library-pyq.js';
-    if (/^(si2021b|si2021c|reet2025|agri2026|lab2026|fg2022|vanpal2026|cet2022)-/.test(id)) return 'data/questions-library-pyq-2.js';
-    if (/^(jracc2023|eoro2025|ras2016|ras2015|cet2022sr|cet2024grad2|reet2022|ras2013o|ras2013d)-/.test(id)) return 'data/questions-library-pyq-3.js';
-    if (id.indexOf('pyq-') === 0) return 'data/pyq.js';
-    if (/^pol20/.test(id)) return 'data/questions-police-pyq.js';
-    if (/^pat20/.test(id)) return 'data/questions-patwar-pyq.js';
-    if (/^vdo/.test(id)) return 'data/questions-vdo-pyq.js';
-    if (id.indexOf('ca-') === 0) return 'data/questions-current.js';
-    return null; /* anjaan id = poora bank load (loadForQids) */
+    var p = id.replace(/-(q|s)?\d+$/, '');
+    var idx = CHUNK_MAP[p];
+    if (!idx) return null;
+    return idx.map(function (i) { return BANK_CHUNKS[i]; });
   }
+  function chunkForQid(id) { var c = chunksForQid(id); return c ? c[0] : null; }
   window.chunkForQid = chunkForQid;
   var loadedChunks = {}, chunkPromises = {};
   function loadChunk(src) {
@@ -188,7 +184,7 @@
     if (chunkPromises[src]) return chunkPromises[src];
     chunkPromises[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + src + '?' + window.SITE_VER;
+      s.src = ROOT + src + '?' + window.DATA_VER;
       s.onload = function () { loadedChunks[src] = true; resolve(); };
       s.onerror = function () { delete chunkPromises[src]; reject(new Error('load failed: ' + src)); };
       document.head.appendChild(s);
@@ -222,22 +218,10 @@
     var need = {}, unknown = false;
     (qids || []).forEach(function (id) {
       if (window.BANK_BY_ID && window.BANK_BY_ID[id]) return;
-      var c = chunkForQid(id);
-      if (c) need[c] = true; else unknown = true;
+      var cs = chunksForQid(id);
+      if (cs) cs.forEach(function (c) { need[c] = true; }); else unknown = true;
     });
     if (unknown) return window.loadBank();
-    /* Split chunks (v160 push size limit): original chunk chahiye to uska
-       -b hissa bhi load karo, warna aadhe prashn gayab rahenge. */
-    var SPLIT_B = {
-      'data/questions-police-pyq.js': 'data/questions-police-pyq-b.js',
-      'data/questions-library-pyq.js': 'data/questions-library-pyq-b.js',
-      'data/questions-library-pyq-2.js': 'data/questions-library-pyq-2b.js',
-      'data/questions-library-pyq-4.js': 'data/questions-library-pyq-4b.js',
-      'data/questions-library-pyq-5.js': 'data/questions-library-pyq-5b.js'
-    };
-    Object.keys(need).forEach(function (c) {
-      if (SPLIT_B[c]) need[SPLIT_B[c]] = true;
-    });
     var list = Object.keys(need).filter(function (c) { return !loadedChunks[c]; });
     if (!list.length) return Promise.resolve(window.BANK);
     return loadChunks(list);
@@ -267,7 +251,7 @@
     var meta = window.TESTS || null;
     testsFullPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/tests.js?' + window.SITE_VER;
+      s.src = ROOT + 'data/tests.js?' + window.DATA_VER;
       s.onload = function () {
         var full = window.TESTS || [];
         if (meta && meta.length) {
@@ -298,7 +282,7 @@
     lazyDataPromises[src] = new Promise(function (resolve) {
       var go = function () {
         var s = document.createElement('script');
-        s.src = ROOT + src + '?' + window.SITE_VER;
+        s.src = ROOT + src + '?' + window.DATA_VER;
         s.onload = function () { resolve(true); };
         s.onerror = function () { delete lazyDataPromises[src]; resolve(false); };
         document.head.appendChild(s);
@@ -379,7 +363,7 @@
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = ROOT + 'data/questions-en.js?' + window.SITE_VER;
+      s.src = ROOT + 'data/questions-en.js?' + window.DATA_VER;
       s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
@@ -428,7 +412,7 @@
     hiPromise = Promise.all([1, 2, 3, 4].map(function (n) {
       return new Promise(function (resolve, reject) {
         var sc = document.createElement('script');
-        sc.src = ROOT + 'data/questions-hi-' + n + '.js?' + window.SITE_VER;
+        sc.src = ROOT + 'data/questions-hi-' + n + '.js?' + window.DATA_VER;
         sc.onload = resolve;
         sc.onerror = function () { reject(new Error('Hindi data load failed')); };
         document.head.appendChild(sc);

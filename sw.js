@@ -1,17 +1,18 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v222';
+var CACHE = 'ssca-test-series-v223';
+var DATA_CACHE = 'pyqghar-data-v1'; /* data chunk cache update par nahi mit-ta */
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
   'tests.html', 'test.html', 'pyq.html', 'analysis.html',
   'syllabus.html', 'progress.html', 'gk-hub.html', 'notes.html',
-  '404.html','login.html','profile.html','saathi.html','assets/js/saathi.js?v=220','assets/js/payment.js?v=210','data/payment-config.js?v=210','assets/js/login-theme.js?v=201','assets/js/login-page.js?v=201','privacy.html','legal.html','assets/js/profile.js?v=201','assets/js/premium.js?v=170','assets/js/auth.js?v=201','assets/js/views.js?v=170','data/auth-config.js?v=170','current-affairs.html','revision.html','omr-checker.html','meri-padhai.html','assets/js/omr-checker.js?v=170','data/omr-keys.js?v=170','assets/js/top10.js?v=170','assets/js/ux-upgrade.js?v=170','assets/js/ca-page.js?v=170','assets/js/focus.js?v=220','assets/js/share.js?v=170','assets/js/revision.js?v=170', 'assets/css/style.css?v=218',
-  'assets/js/analysis.js?v=170', 'assets/js/app-features.js?v=170', 'assets/js/app-features2.js?v=170', 'assets/js/attempt.js?v=220',
-  'assets/js/cards.js?v=220', 'assets/js/coach-core.js?v=170', 'assets/js/coach.js?v=170','assets/js/coach-collapse.js?v=170', 'assets/js/common.js?v=220',
-  'assets/js/figure.js?v=170', 'assets/js/gk-hub.js?v=170', 'assets/js/home.js?v=170', 'assets/js/personal-report.js?v=170', 'assets/js/notes8020.js?v=170',
-  'assets/js/progress.js?v=170', 'assets/js/pyq.js?v=170', 'assets/js/syllabus.js?v=170', 'assets/js/tests.js?v=170',
-  'assets/js/vacancy.js?v=170', 'assets/js/feature389.js?v=170', 'assets/js/guide8.js?v=170', 'data/bank-index.js?v=170', 'data/site-counts.js?v=170', 'data/gk-hub-data.js?v=170', 'data/tests-meta.js?v=170',
-  'data/vacancy.js?v=170',
+  '404.html','login.html','profile.html','saathi.html','assets/js/saathi.js?v=220','assets/js/payment.js?v=210','data/payment-config.js?v=210','assets/js/login-theme.js?v=201','assets/js/login-page.js?v=201','privacy.html','legal.html','assets/js/profile.js?v=201','assets/js/premium.js?v=220','assets/js/auth.js?v=201','assets/js/views.js?v=220','data/auth-config.js?v=185','current-affairs.html','revision.html','omr-checker.html','meri-padhai.html','assets/js/omr-checker.js?v=220','data/omr-keys.js?v=185','assets/js/top10.js?v=220','assets/js/ux-upgrade.js?v=220','assets/js/ca-page.js?v=220','assets/js/focus.js?v=220','assets/js/share.js?v=220','assets/js/revision.js?v=220', 'assets/css/style.css?v=220',
+  'assets/js/analysis.js?v=220', 'assets/js/app-features.js?v=220', 'assets/js/app-features2.js?v=220', 'assets/js/attempt.js?v=220',
+  'assets/js/cards.js?v=220', 'assets/js/coach-core.js?v=220', 'assets/js/coach.js?v=220','assets/js/coach-collapse.js?v=220', 'assets/js/common.js?v=220',
+  'assets/js/figure.js?v=220', 'assets/js/gk-hub.js?v=220', 'assets/js/home.js?v=220', 'assets/js/personal-report.js?v=220', 'assets/js/notes8020.js?v=220',
+  'assets/js/progress.js?v=220', 'assets/js/pyq.js?v=220', 'assets/js/syllabus.js?v=220', 'assets/js/tests.js?v=220',
+  'assets/js/vacancy.js?v=220', 'assets/js/feature389.js?v=220', 'assets/js/guide8.js?v=220', 'data/bank-index.js?v=185', 'data/site-counts.js?v=185', 'data/gk-hub-data.js?v=185', 'data/tests-meta.js?v=185',
+  'data/vacancy.js?v=185',
   'favicon.svg', 'assets/logo-mark.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg', 'manifest.webmanifest'
   /* Bhaari data precache nahi (2026-12-22 audit: precache 2.96MB tha):
      data/tests.js (942 KB; halka tests-meta.js precache me hai taaki
@@ -33,7 +34,7 @@ self.addEventListener('install', function (event) {
 });
 self.addEventListener('activate', function (event) {
   event.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== 'ssca-offline-' + CACHE.replace('ssca-test-series-', ''); }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== DATA_CACHE && k !== 'ssca-offline-' + CACHE.replace('ssca-test-series-', ''); }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (event) {
@@ -41,20 +42,26 @@ self.addEventListener('fetch', function (event) {
   var url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).then(function (res) {
-      if (res && res.status === 200) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(event.request, copy); });
-      }
-      return res;
-    }).catch(function () { return caches.match(event.request, {ignoreSearch: true}).then(function (m) { return m || caches.match('index.html'); }); }));
+    /* Smooth: cache se turant page, peeche taaza copy (2026-12-26).
+       Pehli baar cache khaali ho to network. */
+    event.respondWith(caches.match(event.request, {ignoreSearch: true}).then(function (cached) {
+      var network = fetch(event.request).then(function (res) {
+        if (res && res.status === 200) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(event.request, copy); });
+        }
+        return res;
+      }).catch(function () { return cached || caches.match('index.html'); });
+      return cached || network;
+    }));
     return;
   }
   event.respondWith(caches.match(event.request).then(function (cached) {
     var network = fetch(event.request).then(function (res) {
       if (res && res.status === 200) {
         var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(event.request, copy); });
+        var target = url.pathname.indexOf('/data/') >= 0 ? DATA_CACHE : CACHE;
+        caches.open(target).then(function (c) { c.put(event.request, copy); });
       }
       return res;
     }).catch(function () { return cached; });
