@@ -303,7 +303,10 @@
         if (window.Prefs) window.Prefs.set({ qlang: qlang });
         rerender();
       };
-      if (next === 'en' && window.loadEnglish) window.loadEnglish().then(apply).catch(apply);
+      /* Pack se khula test: dono bhasha ke anuvaad pack me hi hain,
+         poori Hindi (2.56 MB) / English file toggle par nahi aayegi */
+      if (window.packCovers && window.packCovers(test.qids)) apply();
+      else if (next === 'en' && window.loadEnglish) window.loadEnglish().then(apply).catch(apply);
       else if (next === 'hi' && window.loadHindi) window.loadHindi().then(apply).catch(apply);
       else apply();
     });
@@ -998,7 +1001,7 @@
      koi istemaal hi nahi karta tha (sirf coach/analysis) — poori tarah
      hataya. Student data isse chhua nahi jaata. */
   if (window.loadDataLazy) {
-    if (!window.NOTES) window.loadDataLazy('data/notes.js').then(function () {
+    if (test.type === 'topic' && !window.NOTES) window.loadDataLazy('data/notes.js').then(function () {
       var slot = document.getElementById('micro-sheet-slot');
       if (slot && !slot.innerHTML) slot.innerHTML = microSheetHtml();
     });
@@ -1015,27 +1018,52 @@
     var test = (window.TESTS || []).concat(window.GK_HUB_TESTS || []).filter(function (x) { return x.id === id; })[0];
     return test ? test.qids : null;
   }
-  var qids = neededQids();
-  var missing = qids && qids.some(function (qid) { return !window.BANK_BY_ID[qid]; });
-  if (qids && ((missing && window.loadForQids) || window.loadHindi)) {
-    app.innerHTML = '<div class="empty"><h2>प्रश्न लोड हो रहे हैं…</h2><p>बस कुछ सेकंड लगेंगे। पहली बार के बाद test offline भी चलेगा।</p></div>';
-    var boot = function () { init(); };
-    var prep = (missing && window.loadForQids) ? window.loadForQids(qids) : Promise.resolve();
-    /* Hindi anuvaad pehle se load — Hindi mode me English prashn flash na ho */
-    if (window.loadHindi) prep = prep.then(function () { return window.loadHindi().catch(function () {}); });
-    if (window.Prefs && window.Prefs.get().qlang === 'en' && window.loadEnglish) {
-      prep = prep.then(function () { return window.loadEnglish().catch(function () {}); });
+  function loadError() {
+    app.innerHTML = '<div class="empty"><h2>प्रश्न लोड नहीं हो पाए</h2>' +
+      '<p>कोई बात नहीं — ऐसा कभी-कभी हो जाता है। आपका पिछला progress और अधूरा attempt सुरक्षित है। ' +
+      'एक बार फिर कोशिश करके देखें।</p>' +
+      '<p><button class="btn saffron" id="load-retry" type="button">फिर कोशिश करें (Retry)</button> ' +
+      '<a class="btn ghost" href="tests.html">test सूची पर जाएँ</a></p></div>';
+    var retryBtn = document.getElementById('load-retry');
+    if (retryBtn) retryBtn.addEventListener('click', function () { location.reload(); });
+  }
+  /* Purana raasta (chunk + Hindi filein): coach/wrong-retry ke liye,
+     aur pack fail ho jaye to fallback — test kabhi atakta nahi */
+  function bootOldWay() {
+    var qids = neededQids();
+    var missing = qids && qids.some(function (qid) { return !window.BANK_BY_ID[qid]; });
+    if (qids && ((missing && window.loadForQids) || window.loadHindi)) {
+      var prep = (missing && window.loadForQids) ? window.loadForQids(qids) : Promise.resolve();
+      /* Hindi anuvaad pehle se load — Hindi mode me English prashn flash na ho */
+      if (window.loadHindi) prep = prep.then(function () { return window.loadHindi().catch(function () {}); });
+      if (window.Prefs && window.Prefs.get().qlang === 'en' && window.loadEnglish) {
+        prep = prep.then(function () { return window.loadEnglish().catch(function () {}); });
+      }
+      prep.then(function () { init(); }).catch(loadError);
+    } else {
+      init();
     }
-    prep.then(boot).catch(function () {
-      app.innerHTML = '<div class="empty"><h2>प्रश्न लोड नहीं हो पाए</h2>' +
-        '<p>कोई बात नहीं — ऐसा कभी-कभी हो जाता है। आपका पिछला progress और अधूरा attempt सुरक्षित है। ' +
-        'एक बार फिर कोशिश करके देखें।</p>' +
-        '<p><button class="btn saffron" id="load-retry" type="button">फिर कोशिश करें (Retry)</button> ' +
-        '<a class="btn ghost" href="tests.html">test सूची पर जाएँ</a></p></div>';
-      var retryBtn = document.getElementById('load-retry');
-      if (retryBtn) retryBtn.addEventListener('click', function () { location.reload(); });
+  }
+  /* v225 smooth: asal test (735) pehle test-wise chhote pack se khulta
+     hai — sirf usi ke prashn/anuvaad/why. Gate (bina login / free login)
+     pack se PEHLE jaancha jaata hai: login-wala test guest ko pack
+     download hi nahi karata, init() wahi gate dikhata hai. Coach aur
+     wrong-retry dynamic hain, unka pack nahi — purana raasta. */
+  var bootId = new URLSearchParams(location.search).get('id') || '';
+  var bootTest = (window.TESTS || []).concat(window.GK_HUB_TESTS || [])
+    .filter(function (x) { return x.id === bootId; })[0] || null;
+  var gateBand = bootTest && window.Focus && !window.Focus.canStart(bootId);
+  if (bootTest && !gateBand && window.loadTestPack) {
+    app.innerHTML = '<div class="empty"><h2>प्रश्न लोड हो रहे हैं…</h2><p>बस एक पल। पहली बार के बाद test offline भी चलेगा।</p></div>';
+    window.loadTestPack(bootId).then(function () { init(); }).catch(function () {
+      /* Pack nahi aaya (offline pehli baar / purana cache): meta me qids
+         nahi hain, isliye pehle poora tests data, phir chunk raasta */
+      var full = window.loadTestsFull ? window.loadTestsFull() : Promise.resolve();
+      full.then(bootOldWay).catch(loadError);
     });
+  } else if (bootTest && gateBand) {
+    init(); /* gate sandesh; pack download nahi hua */
   } else {
-    init();
+    bootOldWay();
   }
 })();

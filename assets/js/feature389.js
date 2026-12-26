@@ -56,9 +56,12 @@
   var whyPromise = null;
   function loadWhy() {
     if (window.OPTION_WHY && window.OPTION_WHY.__complete) return Promise.resolve(window.OPTION_WHY);
+    /* v225: test pack se khula hai to usi test ki option-why pack me
+       aa chuki hai — solution par 10 MB ki 8 filein nahi aayengi */
+    if (window.__PACK_WHY_READY__) return Promise.resolve(window.OPTION_WHY || {});
     if (whyPromise) return whyPromise;
     var root = window.SITE_ROOT || './';
-    var ver = window.SITE_VER || 'v162';
+    var ver = window.DATA_VER || 'd224'; /* DATA_VER: har release par why cache dobara download na ho */
     function one(src) {
       return new Promise(function (resolve, reject) {
         var sc = document.createElement('script');

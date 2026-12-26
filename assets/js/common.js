@@ -5,10 +5,10 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v224';
+  window.SITE_VER = 'v225';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
-  window.DATA_VER = 'd223';
+  window.DATA_VER = 'd224';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -225,6 +225,69 @@
     var list = Object.keys(need).filter(function (c) { return !loadedChunks[c]; });
     if (!list.length) return Promise.resolve(window.BANK);
     return loadChunks(list);
+  };
+  /* --- Test-wise chhota pack (v225 smooth, 2026-12-27) ---
+     Test khulne par sirf usi test ke prashn + unke Hindi/English
+     anuvaad + option-why ek chhoti file (data/testpack/<id>.js,
+     beech wala ~43 KB) me aate hain — poora chunk (0.45–2.33 MB,
+     mock/topic me 9–16 chunk) aur Hindi filein (2.56 MB) nahi.
+     Pack asal bank se auto-banta hai (tools/generate-testpacks.js),
+     haath ka data nahi. Merge sirf memory me hai: BANK/BANK_BY_ID me
+     prashn, meta test object me qids/note (reference barkarar),
+     anuvaad/why map me sirf us test ke hisse. __complete kabhi
+     jhootha set nahi hota — poora data chahiye to purana raasta
+     (loadBank/loadHindi/loadWhy) waise hi chalega. Student data
+     (attempt/progress) isse kabhi chhua/delete nahi hota.
+     Pack fail ho (purana cache/offline pehli baar) to bulane wala
+     purane chunk raaste par girta hai — test kabhi atakta nahi. */
+  var packPromises = {}, packCovered = {};
+  window.packCovers = function (qids) {
+    return !!(qids && qids.length && qids.every(function (id) { return packCovered[id]; }));
+  };
+  window.loadTestPack = function (id) {
+    if (!/^[a-z0-9-]+$/.test(String(id || ''))) {
+      return Promise.reject(new Error('bad test id'));
+    }
+    if (packPromises[id]) return packPromises[id];
+    packPromises[id] = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = ROOT + 'data/testpack/' + id + '.js?' + window.DATA_VER;
+      s.onload = function () {
+        var pack = window.__TESTPACK__;
+        window.__TESTPACK__ = null;
+        if (!pack || pack.id !== id || !pack.test || !Array.isArray(pack.questions) ||
+            !Array.isArray(pack.test.qids) ||
+            pack.questions.length !== pack.test.qids.length) {
+          delete packPromises[id];
+          reject(new Error('pack mel nahi khaaya: ' + id));
+          return;
+        }
+        window.BANK = window.BANK || [];
+        window.BANK_BY_ID = window.BANK_BY_ID || {};
+        pack.questions.forEach(function (q) {
+          if (!window.BANK_BY_ID[q.id]) {
+            window.BANK_BY_ID[q.id] = q;
+            window.BANK.push(q);
+          }
+          packCovered[q.id] = 1;
+        });
+        window.QUESTIONS_HI = Object.assign(window.QUESTIONS_HI || {}, pack.hi || {});
+        window.QUESTIONS_EN = Object.assign(window.QUESTIONS_EN || {}, pack.en || {});
+        window.OPTION_WHY = Object.assign(window.OPTION_WHY || {}, pack.why || {});
+        window.__PACK_WHY_READY__ = true; /* solution ki why pack me hai */
+        /* Meta object me qids/note merge — pehle se pakde reference sahi rahein */
+        (window.TESTS || []).concat(window.GK_HUB_TESTS || []).forEach(function (t) {
+          if (t.id === id && !t.qids) { t.qids = pack.test.qids; t.note = pack.test.note; }
+        });
+        resolve(pack);
+      };
+      s.onerror = function () {
+        delete packPromises[id];
+        reject(new Error('pack load failed: ' + id));
+      };
+      document.head.appendChild(s);
+    });
+    return packPromises[id];
   };
   window.bankTotal = function () {
     return window.bankLoaded() ? window.BANK.length

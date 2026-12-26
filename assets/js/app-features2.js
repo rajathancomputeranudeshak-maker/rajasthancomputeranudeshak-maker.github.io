@@ -189,64 +189,54 @@
   }
 
   /* ---------- 19. Offline Pack per exam ---------- */
-  function examChunks(exam) {
-    var need = {}, qcount = 0, tcount = 0;
-    (window.TESTS || []).forEach(function (t) {
+  /* v225 smooth: offline pack ab bhaari chunk + Hindi + option-why
+     (kul ~20 MB) nahi lata — usi bharti ke test-wise chhote pack
+     lata hai. URL bilkul wahi jo page asal me maangta hai
+     (assets ?v=220, badli filein ?v=225, static data ?v=185, dynamic data ?DATA_VER),
+     warna cache me rakhi file offline milegi hi nahi. */
+  function examPacks(exam) {
+    var packs = [], qcount = 0, tcount = 0;
+    (window.TESTS || []).concat(window.GK_HUB_TESTS || []).forEach(function (t) {
       var ok = exam === 'both'
         ? (t.exam === 'both' || t.exam === 'suchna' || t.exam === 'anudeshak')
         : (window.vacancyAllowsTest ? window.vacancyAllowsTest(exam, t) : t.exam === exam);
       if (!ok) return;
       tcount++;
-      (t.qids || []).forEach(function (id) {
-        qcount++;
-        var c = window.chunkForQid ? window.chunkForQid(id) : null;
-        if (c) {
-          need[c] = true;
-          /* v160 split: asal chunk ke saath uska -b hissa bhi, warna
-             offline pack me aadhe prashn gayab rahenge */
-          var SPLIT_B = { 'data/questions-police-pyq.js': 'data/questions-police-pyq-b.js',
-            'data/questions-library-pyq.js': 'data/questions-library-pyq-b.js',
-            'data/questions-library-pyq-2.js': 'data/questions-library-pyq-2b.js',
-            'data/questions-library-pyq-4.js': 'data/questions-library-pyq-4b.js',
-            'data/questions-library-pyq-5.js': 'data/questions-library-pyq-5b.js' };
-          if (SPLIT_B[c]) need[SPLIT_B[c]] = true;
-        }
-      });
+      qcount += window.testQCount ? window.testQCount(t) : (t.qids || []).length;
+      packs.push('data/testpack/' + t.id + '.js?' + (window.DATA_VER || 'd224'));
     });
-    return { chunks: Object.keys(need), tests: tcount, qids: qcount };
+    return { packs: packs, tests: tcount, qids: qcount };
   }
   function downloadPack(exam, btn, statusEl) {
-    /* Chunk ginati asal qids se hai — meta page se aaye to pehle full. */
-    if (!window.TESTS_FULL && window.loadTestsFull) {
-      if (statusEl) statusEl.textContent = 'test के आँकड़े आ रहे हैं…';
-      window.loadTestsFull().then(function () { downloadPack(exam, btn, statusEl); })
-        .catch(function () { if (statusEl) statusEl.textContent = 'आँकड़े नहीं आए — इंटरनेट जाँचकर दोबारा कोशिश करो।'; });
-      return;
-    }
-    var info = examChunks(exam);
+    /* Pack ginati meta se bhi pakki hai (qcount sahit) — poora
+       tests.js pehle load karne ki zaroorat nahi */
+    var info = examPacks(exam);
+    var A = '?v=220', A225 = '?v=225', S185 = '?v=185', D = '?' + (window.DATA_VER || 'd224');
     var core = ['index.html', 'coach.html', 'tests.html', 'test.html', 'pyq.html', 'analysis.html',
-      'syllabus.html', 'progress.html', 'assets/css/style.css?v=' + CACHE_VER.slice(1),
-      'assets/js/common.js?v=' + CACHE_VER.slice(1), 'assets/js/cards.js?v=' + CACHE_VER.slice(1),
-      'assets/js/coach-core.js?v=' + CACHE_VER.slice(1), 'assets/js/app-features.js?v=' + CACHE_VER.slice(1),
-      'assets/js/app-features2.js?v=' + CACHE_VER.slice(1), 'assets/js/attempt.js?v=' + CACHE_VER.slice(1),
-      'assets/js/coach.js?v=' + CACHE_VER.slice(1), 'assets/js/figure.js?v=' + CACHE_VER.slice(1),
-      'data/bank-index.js?v=' + CACHE_VER.slice(1), 'data/tests.js?v=' + CACHE_VER.slice(1), 'data/tests-meta.js?v=' + CACHE_VER.slice(1),
-      'data/notes.js?v=' + CACHE_VER.slice(1), 'data/pyq-repeat.js?v=' + CACHE_VER.slice(1),
-      'data/master-pack.js?v=' + CACHE_VER.slice(1), 'data/taaza-aankade.js?v=' + CACHE_VER.slice(1),
+      'syllabus.html', 'progress.html', 'assets/css/style.css' + A,
+      'assets/js/common.js' + A225, 'assets/js/cards.js' + A, 'assets/js/focus.js' + A,
+      'assets/js/coach-core.js' + A, 'assets/js/app-features.js' + A,
+      'assets/js/app-features2.js' + A225, 'assets/js/attempt.js' + A225,
+      'assets/js/coach.js' + A, 'assets/js/figure.js' + A, 'assets/js/guide8.js' + A,
+      'assets/js/share.js' + A,
+      'data/bank-index.js' + S185, 'data/tests.js' + D, 'data/tests-meta.js' + S185,
+      'data/notes.js' + S185, 'data/notes.js' + D, 'data/pyq-repeat.js' + S185,
+      'data/master-pack.js' + S185, 'data/master-pack.js' + D, 'data/taaza-aankade.js' + S185,
+      'data/questions-en.js' + D,
       'vacancy.html','gk-hub.html','notes.html','current-affairs.html','revision.html','omr-checker.html',
-      'assets/js/feature389.js?v=' + CACHE_VER.slice(1), 'assets/js/top10.js?v=' + CACHE_VER.slice(1),
-      'assets/js/ux-upgrade.js?v=' + CACHE_VER.slice(1), 'assets/js/ca-page.js?v=' + CACHE_VER.slice(1),
-      'assets/js/revision.js?v=' + CACHE_VER.slice(1), 'assets/js/omr-checker.js?v=' + CACHE_VER.slice(1),
-      'assets/js/vacancy.js?v=' + CACHE_VER.slice(1), 'assets/js/gk-hub.js?v=' + CACHE_VER.slice(1),
-      'assets/js/notes8020.js?v=' + CACHE_VER.slice(1), 'assets/js/progress.js?v=' + CACHE_VER.slice(1),
-      'assets/js/pyq.js?v=' + CACHE_VER.slice(1), 'assets/js/syllabus.js?v=' + CACHE_VER.slice(1),
-      'assets/js/tests.js?v=' + CACHE_VER.slice(1), 'assets/js/analysis.js?v=' + CACHE_VER.slice(1),
-      'assets/js/coach-collapse.js?v=' + CACHE_VER.slice(1), 'assets/js/home.js?v=' + CACHE_VER.slice(1),
-      'data/questions-hi-1.js?v=' + CACHE_VER.slice(1), 'data/questions-hi-2.js?v=' + CACHE_VER.slice(1), 'data/questions-hi-3.js?v=' + CACHE_VER.slice(1), 'data/questions-hi-4.js?v=' + CACHE_VER.slice(1), 'data/option-why.js?v=' + CACHE_VER.slice(1), 'data/option-why-b.js?v=' + CACHE_VER.slice(1), 'data/option-why-2.js?v=' + CACHE_VER.slice(1), 'data/option-why-2b.js?v=' + CACHE_VER.slice(1), 'data/option-why-3.js?v=' + CACHE_VER.slice(1), 'data/option-why-3b.js?v=' + CACHE_VER.slice(1), 'data/option-why-4.js?v=' + CACHE_VER.slice(1), 'data/option-why-4b.js?v=' + CACHE_VER.slice(1), 'data/site-counts.js?v=' + CACHE_VER.slice(1),
-      'data/gk-hub-data.js?v=' + CACHE_VER.slice(1), 'data/vacancy.js?v=' + CACHE_VER.slice(1),
-      'data/notes-india.js?v=' + CACHE_VER.slice(1), 'data/omr-keys.js?v=' + CACHE_VER.slice(1),
-      'data/sudhar-suchi.js?v=' + CACHE_VER.slice(1), 'favicon.svg', 'manifest.webmanifest'];
-    var urls = core.concat(info.chunks.map(function (c) { return c + '?v=' + CACHE_VER.slice(1); }));
+      'assets/js/feature389.js' + A225, 'assets/js/top10.js' + A,
+      'assets/js/ux-upgrade.js' + A, 'assets/js/ca-page.js' + A,
+      'assets/js/revision.js' + A, 'assets/js/omr-checker.js' + A,
+      'assets/js/vacancy.js' + A, 'assets/js/gk-hub.js' + A,
+      'assets/js/notes8020.js' + A, 'assets/js/progress.js' + A,
+      'assets/js/pyq.js' + A, 'assets/js/syllabus.js' + A,
+      'assets/js/tests.js' + A, 'assets/js/analysis.js' + A,
+      'assets/js/coach-collapse.js' + A, 'assets/js/home.js' + A,
+      'data/site-counts.js' + S185,
+      'data/gk-hub-data.js' + S185, 'data/vacancy.js' + S185,
+      'data/notes-india.js' + S185, 'data/omr-keys.js' + S185,
+      'data/sudhar-suchi.js' + S185, 'favicon.svg', 'manifest.webmanifest'];
+    var urls = core.concat(info.packs);
     if (!('caches' in window)) {
       statusEl.textContent = 'इस browser में offline cache उपलब्ध नहीं है — Chrome/Edge में खोलकर कोशिश करें।';
       return;
@@ -464,7 +454,7 @@
         caOpen();
       };
       var s = document.createElement('script');
-      s.src = 'data/questions-current.js?v=' + CACHE_VER.slice(1);
+      s.src = 'data/questions-current.js?' + (window.DATA_VER || 'd224');
       s.onload = done;
       s.onerror = fail;
       document.head.appendChild(s);
