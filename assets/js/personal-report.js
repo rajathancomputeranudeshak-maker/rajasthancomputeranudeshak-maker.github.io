@@ -7,6 +7,7 @@
 (function () {
   'use strict';
   var PREF_KEY = 'ssca_personal_report_v1';
+  var BOT_URL = 'https://t.me/RAJASTHANPYQREPORTBOT?start=website';
 
   function read(k, d) {
     try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }
@@ -152,6 +153,71 @@
     return 'Aaj ka kaam दर्ज hai — kal wahi samay, wahi kram: backlog, mock, Roz 20.';
   }
 
+  /* Telegram report (Phase-2): bina login seedha bot (aam mission);
+     login par 6-ankon ka code banta hai, code bot ko bhejne se report
+     student ke apne data se banti hai. Token yahan kabhi nahi aata. */
+  function telegramHtml(r) {
+    var sub = '<br><small>🌅 सुबह 10 बजे मिशन • 🌙 रात 11 बजे हिसाब • बंद करने के लिए bot में STOP लिखो।</small>';
+    if (!r.loggedIn) {
+      return '<p style="margin:10px 0 0"><a class="btn" href="' + BOT_URL +
+        '" target="_blank" rel="noopener">✈️ Telegram पर रोज़ रिपोर्ट पाओ</a>' + sub +
+        '<br><small>बिना login आम मिशन मिलेंगे — free login करके code जोड़ोगे तो रिपोर्ट आपके अपने data से बनेगी।</small></p>';
+    }
+    return '<p style="margin:10px 0 0"><button type="button" class="btn" id="pr-telegram">' +
+      '✈️ Telegram पर रोज़ रिपोर्ट पाओ</button> <span id="pr-telegram-code"></span>' + sub + '</p>';
+  }
+  function authConfig(cb) {
+    if (window.AUTH_CONFIG && window.AUTH_CONFIG.url && window.AUTH_CONFIG.anonKey) {
+      cb(window.AUTH_CONFIG); return;
+    }
+    var s = document.createElement('script');
+    s.src = 'data/auth-config.js?' + (window.SITE_VER || 'v192');
+    s.onload = function () { cb(window.AUTH_CONFIG || null); };
+    s.onerror = function () { cb(null); };
+    document.head.appendChild(s);
+  }
+  function bindTelegram() {
+    var b = document.getElementById('pr-telegram');
+    if (!b) return;
+    b.onclick = function () {
+      var out = document.getElementById('pr-telegram-code');
+      var session = read('ssca_auth_session_v1', null);
+      if (!session || !session.access_token) {
+        if (out) out.textContent = 'पहले free login करो, फिर code बनेगा।';
+        return;
+      }
+      b.disabled = true;
+      if (out) out.textContent = 'Code बन रहा है…';
+      authConfig(function (cfg) {
+        if (!cfg) {
+          b.disabled = false;
+          if (out) out.textContent = 'Code नहीं बन पाया — internet check करके दोबारा try करो। पढ़ाई पर कोई असर नहीं।';
+          return;
+        }
+        fetch(String(cfg.url).replace(/\/+$/, '') + '/rest/v1/rpc/create_telegram_link_code', {
+          method: 'POST',
+          headers: {
+            apikey: cfg.anonKey,
+            authorization: 'Bearer ' + session.access_token,
+            'content-type': 'application/json'
+          },
+          body: '{}'
+        }).then(function (res) {
+          if (!res.ok) throw new Error('rpc ' + res.status);
+          return res.json();
+        }).then(function (code) {
+          b.disabled = false;
+          if (typeof code !== 'string' || !/^\d{6}$/.test(code)) throw new Error('code nahi bana');
+          if (out) out.innerHTML = 'Code: <b>' + esc(code) + '</b> (10 मिनट) — ' +
+            '<a href="' + BOT_URL + '" target="_blank" rel="noopener">bot खोलो</a> और ये code भेज दो।';
+        }).catch(function () {
+          b.disabled = false;
+          if (out) out.textContent = 'Code नहीं बन पाया — login/internet check करके दोबारा try करो। पढ़ाई पर कोई असर नहीं।';
+        });
+      });
+    };
+  }
+
   function render() {
     var host = document.getElementById('personal-report');
     if (!host) return;
@@ -200,7 +266,9 @@
     host.innerHTML = '<div class="panel" style="margin-bottom:14px">' +
       '<h3 style="margin-bottom:8px">' + head + '</h3>' +
       lines.map(function (l) { return '<p style="margin:4px 0">' + l + '</p>'; }).join('') +
+      telegramHtml(r) +
       '<p style="margin:8px 0 0"><button type="button" class="btn ghost" id="pr-stop">STOP — रिपोर्ट बंद करो</button></p></div>';
+    bindTelegram();
     var s = document.getElementById('pr-stop');
     if (s) s.onclick = function () {
       try { localStorage.setItem(PREF_KEY, JSON.stringify({ off: true })); } catch (e) {}
