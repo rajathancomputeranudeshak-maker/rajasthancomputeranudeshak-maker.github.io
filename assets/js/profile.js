@@ -180,7 +180,7 @@
         btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
       }
     }
-    mark('data-prof-theme', p.theme || 'sepia');
+    mark('data-prof-theme', p.theme || 'light');
     mark('data-prof-lang', p.lang === 'en' ? 'en' : 'hi');
     mark('data-prof-simple', p.simple ? 'on' : 'off');
   }

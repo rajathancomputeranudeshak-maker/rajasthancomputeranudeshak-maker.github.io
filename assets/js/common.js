@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v219';
+  window.SITE_VER = 'v220';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -64,9 +64,11 @@
   window.cleanExplanation = function (txt) {
     var s = String(txt == null ? '' : txt);
     if (!s) return s;
-    var SAF = /(answer key|final key|answer key|official (provisional|final|model)|provisional key|model key|primary key|cross[- ]?check|solved (paper|text)|मिलान हो गया|milan ho gaya|प्रोविजनल की|बोर्ड की अंतिम)/i;
+    /* v220 fix: Hindi 'कुंजी' shabd SAF me tha hi nahi, isliye 681 vyakhyaon me
+       kunji-safai line student ko dikh rahi thi. Ab Hindi roop bhi pakda jayega. */
+    var SAF = /(answer key|final key|official (provisional|final|model)|provisional key|model key|primary key|cross[- ]?check|solved (paper|text)|मिलान हो गया|milan ho gaya|प्रोविजनल की|बोर्ड की अंतिम|कुंजी|सुधारा गया|उत्तर सुधारा|master-क्रम|विवादित)/i;
     /* Note:/नोट: ... kunji ... vaakya ke ant tak */
-    s = s.replace(/\s*(Note|नोट):\s*[^।.]*?(answer key|key)[^।.]*[।.]?/gi, '');
+    s = s.replace(/\s*(Note|नोट):\s*[^।.]*?(answer key|key|कुंजी)[^।.]*[।.]?/gi, '');
     /* Koshthak me safai ho to poora koshthak hatao */
     s = s.replace(/\s*\(([^()]*)\)/g, function (m, inner) { return SAF.test(inner) ? '' : m; });
     /* Vaakya-dar-vaakya: safai wala vaakya hatao, tathya wala rakho.
@@ -80,10 +82,16 @@
            .replace(/^(Trick:\s*)?(आधिकारिक\s+)?(अंतिम\s+|प्रारंभिक\s+|मॉडल\s+)?answer key\s*(\([^)]*\)\s*)?(के\s+)?(अनुसार|अनुरूप)\s*/i, '$1')
            .replace(/^अंतिम answer key में\s*/i, '')
            .replace(/^अंतिम answer key (का|की)\s*/i, 'सही $1 ')
-           .replace(/^(official\s+)?(final|provisional|model|primary)\s+(answer\s+)?key\s+(ke\s+anusaar|according to)\s*/i, '');
+           .replace(/^(official\s+|RPSC\s+|RSSB\s+)?(final|provisional|model|primary)\s+(answer\s+)?key\s*(\([^)]*\)\s*)?(ke\s+anusaar|according to)\s*/i, '')
+           /* Hindi kunji upasarg: "आधिकारिक कुंजी के अनुसार X" -> "X" */
+           .replace(/^(Trick:\s*)?(आधिकारिक\s+|बोर्ड\s+की\s+|बोर्ड\s+|परीक्षा\s+|स्रोत\s+)?(अंतिम\s+|प्रारंभिक\s+|मॉडल\s+)?(उत्तर\s*[- ]?)?कुंजी\s*(\([^)]*\)\s*)?(के\s+)?(अनुसार|अनुरूप)\s*/i, '$1')
+           .replace(/^(आधिकारिक\s+|बोर्ड\s+की\s+)?(अंतिम\s+|प्रारंभिक\s+|मॉडल\s+)?कुंजी\s+में\s*/i, '')
+           .replace(/\s*\(?(परीक्षा\s+|आधिकारिक\s+)?कुंजी\s*(के\s+)?अनुसार\)?\s*$/i, '')
+           .replace(/(स्रोत\s+|आधिकारिक\s+|RPSC\s+|RSSB\s+|बोर्ड\s+की\s+|बोर्ड\s+)?(अंतिम\s+|प्रारंभिक\s+|मॉडल\s+)?कुंजी[- ]?(के\s+)?अनुसार\s*/gi, '')
+           .replace(/^(अंतिम\s+|आधिकारिक\s+|प्रारंभिक\s+|मॉडल\s+)?कुंजी\s+(का|की)\s+/i, 'सही $2 ');
       if (SAF.test(t)) {
         /* Vaakya me tathya bhi ho to kunji wala khand kaat kar rakho */
-        var cut = t.search(/\s*[;—-]\s*[^;—-]*(answer key|final key|answer key|cross[- ]?check)/i);
+        var cut = t.search(/\s*[;—-]\s*[^;—-]*(answer key|final key|cross[- ]?check|कुंजी|विवादित)/i);
         if (cut > 12) { kept.push(t.slice(0, cut).trim().replace(/[,;—-]+$/, '') + '।'); return; }
         if (t.length > 90 && !/^(आधिकारिक|official|note)/i.test(t)) { kept.push(t); return; }
         return;
@@ -663,7 +671,7 @@
   /* --- Preferences: theme, font size, UI language (persisted) --- */
   var PKEY = 'ssca_prefs_v1';
   var prefs = read(PKEY, {}) || {};
-  prefs.theme = (prefs.themeChosen && (prefs.theme === 'dark' || prefs.theme === 'light')) ? prefs.theme : 'sepia'; /* padhne wali theme default; student khud badle tabhi dusri */
+  prefs.theme = (prefs.themeChosen && (prefs.theme === 'dark' || prefs.theme === 'sepia')) ? prefs.theme : 'light'; /* halki theme default (Vishal 26-12-2026 raat); student khud chune to wahi barkarar */
   prefs.font = [0.85, 0.92, 1, 1.14, 1.28].indexOf(prefs.font) !== -1 ? prefs.font : 1;
   prefs.lang = prefs.lang === 'en' ? 'en' : 'hi';
   prefs.qlang = prefs.qlang === 'en' ? 'en' : 'hi';
