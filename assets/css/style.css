@@ -1050,7 +1050,7 @@ table.analysis.vac-analysis thead th:first-child{z-index:2;background:#eef4fa}
 
 /* R1 reorganize (2026-12-26): Profile page + Home 5-raste */
 .prof-head{display:flex;gap:16px;align-items:center}
-.prof-avatar{width:72px;height:72px;flex:0 0 72px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800;overflow:hidden}
+.prof-initial{width:72px;height:72px;flex:0 0 72px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800;overflow:hidden}
 .prof-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:0 0 8px}
 .prof-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--text);font-weight:700;text-decoration:none}
 .prof-row:last-child{border-bottom:0}
@@ -1065,3 +1065,35 @@ table.analysis.vac-analysis thead th:first-child{z-index:2;background:#eef4fa}
 .rasta-card:hover{text-decoration:none;border-color:var(--blue)}
 .rasta-card b{display:block;font-size:17px;margin-bottom:4px}
 .rasta-card span{color:var(--muted);font-size:14px}
+
+/* v201 profile screenshot fix (2026-12-26): header mobile overflow +
+   settings safed-par-safed. .pref-btn header ke gehre rang ke liye safed
+   hai; profile/menu ke halke card par wahi safed text gayab ho jata tha. */
+.prof-settings .pref-btn,.pref-menu .pref-bar .pref-btn{
+  background:var(--card);color:var(--ink);border:1.5px solid var(--line);
+}
+.prof-settings .pref-btn:hover,.pref-menu .pref-bar .pref-btn:hover{
+  background:var(--bg);border-color:var(--blue);
+}
+.header-login{white-space:nowrap;flex:none}
+@media(max-width:720px){
+  .header-in{gap:5px;flex-wrap:nowrap;min-width:0}
+  .logo{gap:6px;flex:0 1 auto;min-width:0}
+  img.logo-mark{width:36px;height:26px}
+  .logo b{font-size:13.5px}
+  .header-tg{padding:6px;flex:none}
+  .font-pair{gap:2px}
+  .font-pair .font-btn{padding:6px 5px;font-size:12.5px;min-height:40px}
+  .header-login{max-width:76px;overflow:hidden;text-overflow:ellipsis;
+    padding:6px 8px;font-size:12.5px;min-height:40px}
+  /* Khoj menu ke andar bhi hai (sab test); mobile header me jagah nahi */
+  .header-search{display:none}
+  .pref-menu{flex:none}
+  .pref-menu>summary{padding:6px 8px;font-size:12.5px;min-height:40px;
+    white-space:nowrap}
+}
+@media(max-width:380px){
+  .logo b{font-size:12.5px}
+  img.logo-mark{width:32px;height:24px}
+  .header-login{max-width:62px}
+}

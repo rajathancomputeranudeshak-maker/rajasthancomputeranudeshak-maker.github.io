@@ -684,8 +684,9 @@
   }
 
 
-  /* Profile (photo + basic) server par — profiles table + private
-     avatars bucket (tools/supabase-profile.sql). Table na bani ho to
+  /* Biodata (naam/bharti/jila/shiksha/mobile/janm-varsh) server par —
+     profiles table (tools/supabase-profile.sql). Photo wala kaam
+     2026-12-26 ko Vishal ke kehne par hataya gaya. Table na bani ho to
      chup-chaap local profile chalti rahe, site kabhi na ruke. */
   function saveProfile(prof) {
     var s = session(); if (!s || !s.user) return Promise.resolve(false);
@@ -693,7 +694,7 @@
     var base = { user_id: s.user.id, display_name: String(prof.name || '').slice(0, 60),
       exam: String(prof.exam || '').slice(0, 40),
       district: String(prof.district || '').slice(0, 60),
-      photo_path: prof.photoPath || null, updated_at: new Date().toISOString() };
+      updated_at: new Date().toISOString() };
     var full = Object.assign({}, base, {
       education: String(prof.education || '').slice(0, 40),
       mobile: String(prof.mobile || '').replace(/[\s-]/g, '').slice(0, 10) || null,
@@ -722,47 +723,6 @@
       return updatePassword(newPassword, cur.access_token);
     });
   }
-  function uploadPhoto(file) {
-    var s = session(); if (!s || !s.user) return Promise.reject(new Error('पहले लॉगिन करो।'));
-    if (file && file.type && file.type.indexOf('image/') !== 0) return Promise.reject(new Error('सिर्फ़ तस्वीर वाली फ़ाइल चुनो।'));
-    if (file && file.size > 5 * 1024 * 1024) return Promise.reject(new Error('फ़ोटो बहुत बड़ी है — 5 MB से छोटी फ़ोटो चुनो।'));
-    return new Promise(function (resolve, reject) {
-      var img = new Image(); var url = URL.createObjectURL(file);
-      img.onload = function () {
-        URL.revokeObjectURL(url);
-        var side = Math.min(img.width, img.height);
-        var cv = document.createElement('canvas'); cv.width = cv.height = 256;
-        cv.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
-        cv.toBlob(function (blob) {
-          if (!blob) { reject(new Error('फ़ोटो तैयार नहीं हुई।')); return; }
-          refreshIfNeeded().then(function () {
-            var c = cfg(); var cur = session();
-            return fetch(c.url + '/storage/v1/object/avatars/' + s.user.id + '/avatar.jpg', {
-              method: 'POST',
-              headers: { 'apikey': c.anonKey, 'Authorization': 'Bearer ' + cur.access_token,
-                'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
-              body: blob
-            });
-          }).then(function (r) {
-            if (!r.ok) throw new Error('फ़ोटो सर्वर पर सुरक्षित नहीं हुई — व्यवस्था बाकी हो सकती है। बाकी बायोडाटा सुरक्षित है।');
-            resolve(s.user.id + '/avatar.jpg');
-          }).catch(reject);
-        }, 'image/jpeg', 0.82);
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('फ़ोटो खुल नहीं पाई।')); };
-      img.src = url;
-    });
-  }
-  function photoUrl() {
-    var s = session(); if (!s || !s.user) return Promise.resolve(null);
-    return refreshIfNeeded().then(function () {
-      return api('/storage/v1/object/sign/avatars/' + s.user.id + '/avatar.jpg', {
-        method: 'POST', body: { expiresIn: 3600 }
-      });
-    }).then(function (d) {
-      return d && d.signedURL ? cfg().url + '/storage/v1' + d.signedURL : null;
-    }).catch(function () { return null; });
-  }
 
   window.Auth = {
     configured: configured,
@@ -776,7 +736,7 @@
     changePassword: changePassword,
     checkDevice: checkDevice,
     syncNow: syncNow, scheduleSync: scheduleSync, statusText: statusText,
-    saveProfile: saveProfile, uploadPhoto: uploadPhoto, photoUrl: photoUrl
+    saveProfile: saveProfile
   };
 
   /* ---------- Header me ek chhota login button (sirf config hone par) ---------- */
@@ -796,7 +756,10 @@
     a.style.display = 'inline-flex';
     a.style.alignItems = 'center';
     var prof = read('ssca_profile_v1', null);
-    a.textContent = u ? ('👤 ' + ((prof && prof.name) || String(u.email || 'Account').split('@')[0])) : '👤 लॉगिन';
+    /* Header me sirf pehla naam: poora naam mobile par lipat kar bada
+       gola ban jata tha aur menu screen se bahar kat jata tha. */
+    var firstName = String((prof && prof.name) || String(u && u.email || 'Account').split('@')[0]).trim().split(/\s+/)[0];
+    a.textContent = u ? ('👤 ' + firstName) : '👤 लॉगिन';
     a.title = u ? 'मेरा खाता और प्रगति' : 'लॉगिन करो — प्रगति हर फ़ोन में सुरक्षित';
     var search = bar.querySelector('.header-search');
     if (search) bar.insertBefore(a, search); else bar.appendChild(a);

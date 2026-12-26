@@ -1,5 +1,8 @@
 -- Biodata ke naye column (Supabase dashboard > SQL Editor, ek baar Run)
--- Naam/bharti/jila/photo pehle se hain (tools/supabase-profile.sql).
+-- Naam/bharti/jila pehle se hain (tools/supabase-profile.sql).
+-- Photo wala kaam hataya gaya hai — tools/supabase-profile.sql ab
+-- poori biodata table ek hi Run me bana deta hai, ye file sirf
+-- purani table ke liye hai.
 -- Mobile/janm-varsh vaikalpik hain. Aadhaar number kabhi nahi manga jayega.
 -- Ye SQL na chale to bhi biodata phone + progress sync me surakshit hai;
 -- saveProfile purane roop se save kar leta hai.

@@ -1,4 +1,4 @@
-/* Profile page (R1 reorganize, 2026-12-26): photo/naam/bharti, pragati,
+/* Profile page (R1 reorganize, 2026-12-26): naam/bharti, pragati,
    streak, test history, settings, Telegram report, madad/legal, logout —
    sab ek jagah, section-wise. Data wahi purani keys se; kuch mitta nahi. */
 (function () {
@@ -40,7 +40,7 @@
   }
   app.innerHTML =
     '<section class="panel prof-head">' +
-      '<div class="prof-avatar" id="prof-avatar" aria-hidden="true">' + esc(initial) + '</div>' +
+      '<div class="prof-initial" aria-hidden="true">' + esc(initial) + '</div>' +
       '<div><h2 style="margin:0">' + esc(name || 'विद्यार्थी') + '</h2>' +
       '<p class="sub" style="margin:2px 0">' + esc(examLabel) + (prof.district ? ' • ' + esc(prof.district) : '') + '</p>' +
       '<p class="sub" style="margin:2px 0" id="prof-login-state">डेमो मुफ़्त • पूरा अध्ययन मुफ़्त लॉगिन से</p></div>' +
@@ -109,7 +109,7 @@
     '</section>' +
 
     '<section class="panel"><h2 class="sec" style="margin-top:0">🆘 मदद व नियम</h2>' +
-      row('login.html', '🔐', 'लॉगिन / मेरा खाता', 'फ़ोटो, पासवर्ड, सुरक्षा') +
+      row('login.html', '🔐', 'लॉगिन / मेरा खाता', 'पासवर्ड, सुरक्षा') +
       row('privacy.html', '🔒', 'गोपनीयता', '') +
       row('legal.html#disclaimer', '📄', 'अस्वीकरण', '') +
       row('legal.html#terms', '📄', 'शर्तें', '') +
@@ -172,21 +172,13 @@
       location.href = 'login.html';
     }
   });
-  /* Login state + photo — auth.js common.js se der se load hota hai, thoda intezaar */
+  /* Login state — auth.js common.js se der se load hota hai, thoda intezaar */
   var tries = 0;
   (function waitAuth() {
     if (window.Auth && window.Auth.user) {
       var u = window.Auth.user();
       var el = document.getElementById('prof-login-state');
       if (el && u && u.email) el.textContent = 'लॉगिन: ' + u.email;
-      if (u && window.Auth.photoUrl) {
-        window.Auth.photoUrl().then(function (url) {
-          if (url) {
-            var av = document.getElementById('prof-avatar');
-            if (av) av.innerHTML = '<img src="' + esc(url) + '" alt="मेरी फ़ोटो" width="72" height="72" style="border-radius:50%;object-fit:cover;display:block">';
-          }
-        }).catch(function () {});
-      }
       return;
     }
     if (++tries < 20) setTimeout(waitAuth, 300);

@@ -107,7 +107,7 @@
     biodataState(prof);
     if (new URLSearchParams(location.search).get('setup')) {
       msg('account-msg', 'स्वागत है ✓ अब अपनी भर्ती चुनकर बायोडाटा सहेजो — उसके बाद होम पर सिर्फ़ आपकी भर्ती का मिशन, टेस्ट, असली पेपर और रिपोर्ट तैयार मिलेगा।', true);
-    } if(window.Auth.photoUrl)window.Auth.photoUrl().then(function(u){if(u){var im=$('profile-photo');im.src=u;im.style.display='block';}});
+    }
     var examSel = $('profile-exam');
     examSel.innerHTML = '<option value="">— भर्ती चुनो —</option>' + (window.VACANCY_ORDER || []).map(function (k) {
       return '<option value="' + k + '">' + window.VACANCIES[k].label + '</option>';
@@ -140,19 +140,6 @@
       if (p2.name) $('profile-name').value = p2.name;
       if (p2.exam) examSel.value = p2.exam;
     }).catch(function () {});
-    $('profile-photo-file').addEventListener('change', function (e) {
-      var f = e.target.files && e.target.files[0]; if (!f) return;
-      msg('account-msg', 'फ़ोटो सुरक्षित हो रही है…', true);
-      window.Auth.uploadPhoto(f).then(function (path) {
-        var old={}; try{old=JSON.parse(localStorage.getItem('ssca_profile_v1')||'{}')||{};}catch(x){}
-        old.photoPath=path; old.updatedAt=Date.now();
-        try{localStorage.setItem('ssca_profile_v1',JSON.stringify(old));}catch(x){}
-        if(window.Auth.saveProfile)window.Auth.saveProfile(old);
-        return window.Auth.photoUrl();
-      }).then(function(u){ if(u){var im=$('profile-photo');im.src=u;im.style.display='block';}
-        msg('account-msg','फ़ोटो सुरक्षित हो गई ✓',true);
-      }).catch(function(err){ msg('account-msg', err.message, false); });
-    });
     $('sync-btn').addEventListener('click', function () {
       var btn = $('sync-btn'); btn.disabled = true;
       window.Auth.syncNow().then(function (r) {
