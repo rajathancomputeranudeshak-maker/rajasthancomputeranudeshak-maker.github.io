@@ -5,32 +5,51 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v241';
+  window.SITE_VER = 'v242';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd241';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
-  /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
-     Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
+  /* Error bandobast: asal galti aaye to student ko saaf Hindi sandesh,
+     data surakshit. Aakhri galtiyaan sirf isi phone me note hoti hain
+     (koi server/tracking nahi).
+     Jhoothi chetaavni nahi (Vishal screenshot 27-12-2026, profile page
+     sahi chal raha tha phir bhi laal banner aaya): bahari script
+     (Google Analytics/font) ki galti "Script error." bankar aati hai
+     aur network/sync ki promise-galti par page bilkul sahi chalta hai —
+     in par banner nahi, sirf note. Banner sirf apni file ki asal
+     galti par, jahan page sach me atka ho. */
   (function () {
     var shown = false;
-    function note(kind, msg) {
+    function note(kind, msg, show) {
       try {
         var k = 'ssca_err_log_v1', a = JSON.parse(localStorage.getItem(k) || '[]');
         a.push({ t: Date.now(), page: location.pathname, kind: kind, msg: String(msg || '').slice(0, 200) });
         localStorage.setItem(k, JSON.stringify(a.slice(-10)));
       } catch (e) {}
-      if (shown || !document.body) return; shown = true;
+      if (!show || shown || !document.body) return; shown = true;
       var d = document.createElement('div'); d.className = 'err-toast'; d.setAttribute('role', 'alert');
       d.innerHTML = '<span>कुछ गड़बड़ हुई, पर आपकी प्रगति सुरक्षित है। page फिर से खोलो।</span><button type="button">फिर खोलो</button>';
       d.querySelector('button').addEventListener('click', function () { location.reload(); });
       document.body.appendChild(d);
       setTimeout(function () { if (d.parentNode) d.remove(); shown = false; }, 12000);
     }
-    window.addEventListener('error', function (e) { note('error', e.message); });
-    window.addEventListener('unhandledrejection', function (e) { note('promise', e.reason && e.reason.message); });
+    window.addEventListener('error', function (e) {
+      var msg = String((e && e.message) || '');
+      var file = String((e && e.filename) || '');
+      /* Bahari script ki galti: browser sirf "Script error." deta hai,
+         ya file dusri website ki hoti hai — page isse nahi rukta. */
+      var bahari = !msg || msg === 'Script error.' ||
+        (file && file.indexOf(location.origin) !== 0);
+      note('error', msg + (file ? ' @ ' + file.split('/').pop() + ':' + (e.lineno || '') : ''), !bahari);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      /* Network/sync ki galti par padhai chalti rehti hai, pragati phone
+         me surakshit hai — banner se student bekaar darta hai. Sirf note. */
+      note('promise', e.reason && e.reason.message, false);
+    });
   })();
 
   /* Student ko sirf paper ka naam dikhe — kunji-milan/status wali andar ki
