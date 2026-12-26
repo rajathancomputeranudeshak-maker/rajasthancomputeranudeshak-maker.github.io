@@ -1261,3 +1261,25 @@ img.logo-mark{aspect-ratio:58/39}
 body.home-new .home-main .home-sec{margin-top:18px}
 @media(max-width:560px){.tulna-grid{grid-template-columns:1fr}}
 
+
+/* v247 Vishal POV sudhar (27 Dec): header logo chhota, tab kate nahi,
+   filter chip header ke neeche dabe nahi, footer tagline dikhe. */
+img.logo-mark{width:150px;height:auto;aspect-ratio:174/60}
+.foot-tagline{color:#ffd98a}
+.demo-why{margin:6px 0 10px;padding-left:20px}
+.demo-why li{margin:4px 0}
+@media(max-width:720px){
+  img.logo-mark{width:104px;padding:3px 6px}
+  .header-in{padding:8px 0 2px;gap:6px}
+  .brand-tagline{font-size:13px;padding:0 0 6px}
+  header.site{min-height:0}
+  /* Filter chip sticky header ke neeche dab rahe the — mobile par
+     filter ab chipka nahi rahega, page ke saath chalega. */
+  .filters{position:static;top:auto;max-height:none;overflow:visible}
+  /* 8 tab ek kataar me, kata nahi: barabar hisse, chhote akshar */
+  .bottom-nav{display:grid;grid-template-columns:repeat(8,1fr)}
+  .bottom-nav a{min-width:0;padding:8px 0 7px}
+  .bottom-nav a span{font-size:11px;white-space:nowrap}
+  body.has-bottom-nav{padding-bottom:72px}
+}
+@media(min-width:721px){.filters{top:150px}}

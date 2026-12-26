@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v246';
+  window.SITE_VER = 'v247';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd245';
@@ -842,7 +842,7 @@
       navLink('pyq.html', lbl('Test'), page === 'pyq.html' || (page === 'tests.html' && q !== 'topic' && q !== 'mock')) +
       navLink('progress.html#notebook', lbl('गलती'), false) +
       navLink('tests.html?type=mock', lbl('Mock'), page === 'tests.html' && q === 'mock') +
-      navLink('progress.html', lbl('मेरी Report'), page === 'progress.html' || page === 'profile.html');
+      navLink('progress.html', bottom ? lbl('Report') : 'मेरी Report', page === 'progress.html' || page === 'profile.html');
   }
   function fixRootLinks(el) {
     if (!el) return;
