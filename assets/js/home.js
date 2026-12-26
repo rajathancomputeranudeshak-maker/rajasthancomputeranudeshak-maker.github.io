@@ -36,7 +36,7 @@
       '<p><b>' + window.esc(best.t.title) + '</b> — ' + answered + '/' + best.sv.qids.length +
       ' उत्तर दिए हैं। वहीं से आगे बढ़ो जहाँ छोड़ा था।</p>' +
       '<a class="btn hero-primary resume-btn" href="test.html?id=' + encodeURIComponent(best.t.id) +
-      '">Resume करो →</a></section>';
+      '">जारी रखो →</a></section>';
   })();
 
   function cats(elId, groups) {
@@ -84,13 +84,13 @@
         '<div class="ring-in"><b>' + ready.total + '</b><span>/100</span></div></div>' +
         '<div class="coach-banner-txt"><h3>चयन कोच — ' + ready.level + '</h3>' +
         '<p>180 दिन प्लान का दिन ' + day + ' • आज का मिशन तैयार है' +
-        (due ? ' • <b>' + due + ' प्रश्न रिवीजन due</b>' : ' • रिवीजन बाकी नहीं') + '</p></div>' +
+        (due ? ' • <b>' + due + ' प्रश्न रिवीजन बाकी</b>' : ' • रिवीजन बाकी नहीं') + '</p></div>' +
         '<a class="btn saffron" href="coach.html">आज का मिशन देखें</a></div>';
     } else {
       banner.innerHTML = '<div class="coach-banner"><div class="coach-banner-txt">' +
         '<h3>चयन कोच — Zero से Selection तक का निजी कोच</h3>' +
         '<p>50 प्रश्न का डायग्नोस्टिक टेस्ट दें, कोच आपके कमज़ोर विषय पहचानकर रोज़ का मिशन, Adaptive टेस्ट और 180 दिन का प्लान बनाएगा।</p></div>' +
-        '<a class="btn saffron" href="coach.html">Selection Coach शुरू करें</a></div>';
+        '<a class="btn saffron" href="coach.html">चयन कोच शुरू करें</a></div>';
     }
   }
 
@@ -109,7 +109,7 @@
       ];
     } else {
       steps = [
-        ['1', due ? ('रिवीजन due: ' + due + ' प्रश्न') : 'आज का मिशन', due ? 'पहले due रिवीजन, फिर नया' : 'कोच का आज का मिशन पूरा करो', 'coach.html', 'कोच खोलो'],
+        ['1', due ? ('रिवीजन बाकी: ' + due + ' प्रश्न') : 'आज का मिशन', due ? 'पहले बाकी रिवीजन, फिर नया' : 'कोच का आज का मिशन पूरा करो', 'coach.html', 'कोच खोलो'],
         ['2', wrong ? ('गलती रजिस्टर: ' + wrong + ' प्रश्न') : '80/20 नोट्स', wrong ? 'गलत हुए प्रश्न दोबारा सही करो' : 'कमज़ोर विषय के नोट्स पढ़ो', wrong ? 'progress.html' : 'notes.html', wrong ? 'गलतियाँ देखो' : 'नोट्स खोलो'],
         ['3', 'एक असली पेपर दो', 'PYQ पेपर असली समय-सीमा में दो', 'pyq.html', 'PYQ पेपर चुनो']
       ];
@@ -190,4 +190,60 @@
     '<h3>⭐ 80/20 Master Pack — हर भर्ती का अपना, उसी के सबसे ज़्यादा दोहराए जाने वाले प्रश्न</h3>' +
     '<p>सभी 23 भर्तियों का अलग Master Pack — सिर्फ़ उसी भर्ती के असली PYQ से, 50-50 के सेट, हर सेट 3 round। Pattern/Trap Drill, Score Blueprint, रोज़ 20 तथ्य और Flashcards भी चयन कोच में हैं।</p></div>' +
     '<a class="btn saffron" href="coach.html#master-pack">Master Pack खोलें</a></div>';
+})();
+
+/* v212 suvyavasthit kram: pariksha countdown sirf asal pakki taarikh par.
+   CET Graduate pariksha 16-18 Jan 2027 site par pehle se likhi hai
+   (OMR checker hissa) — countdown sirf tab, jab chuni bharti wahi ho.
+   Dusri bharti ki taarikh pakki nahi, isliye wahan countdown nahi;
+   student apni taarikh upar wale hisse me khud bhar sakta hai. */
+(function () {
+  'use strict';
+  var el = document.getElementById('exam-countdown');
+  if (!el) return;
+  var exam = null;
+  try { exam = JSON.parse(localStorage.getItem('ssca_my_exam_v1') || 'null'); } catch (e) {}
+  if (exam !== 'cetgrad') { el.innerHTML = ''; return; }
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var examDay = new Date(2027, 0, 16); /* 16 Jan 2027, pehla din */
+  var days = Math.round((examDay - today) / 86400000);
+  if (days < 0) { el.innerHTML = ''; return; }
+  el.innerHTML = '<section class="panel countdown-card"><h3>⏳ CET स्नातक परीक्षा — 16–18 जनवरी 2027</h3>' +
+    '<p class="count-big">' + (days === 0 ? 'परीक्षा <b>आज</b> से शुरू है' :
+      'परीक्षा में <b>' + days + ' दिन</b> बाकी') + '</p>' +
+    '<p>रोज़ का मिशन और गलती वापसी ही इन दिनों का सबसे अच्छा उपयोग है। ' +
+    'परीक्षा के बाद उत्तर मिलान के लिए <a href="omr-checker.html">OMR जाँच</a> यहीं मिलेगा।</p></section>';
+})();
+
+/* v212: baad me bharne wale hisso (top10.js) ke purane number wale
+   shirshak naye kram se milao, aur revision hisse me dohraaya gaya
+   Current Affairs card hatao (CA ka apna saaf hissa upar hai).
+   Kuch kata/chhupa nahi — sirf dohraav aur purana number gaya. */
+(function () {
+  'use strict';
+  function fix() {
+    var aaj = document.querySelector('#part-aaj .part-head');
+    if (aaj && aaj.textContent.indexOf('आज का 1 घंटा') === -1) {
+      aaj.textContent = 'आज का 1 घंटा और मेरी प्रगति';
+    }
+    var rev = document.querySelector('#part-revision .part-head');
+    if (rev && rev.textContent.indexOf('गलती वापसी') === -1) {
+      rev.textContent = 'गलती वापसी के रास्ते';
+    }
+    var panels = document.querySelectorAll('#part-revision .panel');
+    Array.prototype.forEach.call(panels, function (pn) {
+      if (pn.querySelector('a[href="current-affairs.html"]')) pn.remove();
+    });
+  }
+  fix();
+  if (window.MutationObserver) {
+    var obs = new MutationObserver(fix);
+    ['part-aaj', 'part-revision'].forEach(function (id) {
+      var host = document.getElementById(id);
+      if (host) obs.observe(host, { childList: true });
+    });
+    /* top10 bhar jaaye to nigrani band — faltu bojh nahi */
+    setTimeout(function () { obs.disconnect(); }, 15000);
+  }
 })();

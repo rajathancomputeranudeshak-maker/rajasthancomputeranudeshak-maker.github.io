@@ -1149,3 +1149,40 @@ img.logo-mark{width:168px;height:auto;object-fit:contain;padding:4px 8px;box-siz
 .pay-terms input{width:20px;height:20px;flex:none;margin-top:2px}
 .pay-history{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
 .pay-history li{border:1px solid var(--border,#ddd);border-radius:10px;padding:8px 10px}
+
+/* v212 suvyavasthit interface: header tagline, homepage kram, saaf nav.
+   Rang var(--card)/var(--ink)/var(--blue) se — light/dark/sepia teeno
+   me saaf; sepia default barkarar, koi chamak nahi. */
+/* 1. Header me logo ke neeche tagline patti — mobile par kata nahi */
+.brand-tagline{margin:0;padding:2px 0 8px;color:#fff;font-size:14.5px;
+  font-weight:700;line-height:1.45;letter-spacing:.1px}
+.foot-tagline{font-weight:700;color:var(--ink)}
+/* 2-7. Homepage hisso ke shirshak — ek jaise, saaf doori */
+.home-sec{margin:26px 0 12px;font-size:22px}
+.home-main .wrap>.home-sec:first-child{margin-top:6px}
+#onboard .panel,#resume-card .panel{margin-bottom:14px}
+#coach-banner .coach-banner,#personal-report .panel{margin-bottom:14px}
+/* 4. Current Affairs saaf card */
+.ca-home-card{margin-bottom:6px}
+.ca-home-card h3{margin:0 0 6px;font-size:18px}
+.ca-home-card p{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.6}
+/* 5. Countdown card (sirf pakki taarikh wali bharti par banta hai) */
+.countdown-card{margin-bottom:14px;border-left:5px solid var(--saffron)}
+.countdown-card h3{margin:0 0 4px;font-size:18px}
+.countdown-card p{margin:0 0 8px;color:var(--muted);font-size:15.5px;line-height:1.6}
+.countdown-card .count-big{color:var(--ink)}
+/* Hero: purana-naam pehchan chhoti, tagline mukhya */
+.hero .hero-old-name{color:#fff;opacity:.88;font-size:14px;margin:0 0 8px}
+.hero h1{max-width:820px}
+/* 8. Neeche nav: 5 tab ek jaise, active tab saaf dikhe */
+@media(max-width:720px){
+  .bottom-nav a{position:relative;min-height:56px;justify-content:center}
+  .bottom-nav a span{font-size:12.5px;line-height:1.25}
+  .bottom-nav a.active{color:var(--blue);background:#eaf3fb}
+  .bottom-nav a.active::before{content:"";position:absolute;top:0;left:18%;
+    right:18%;height:3px;border-radius:0 0 4px 4px;background:var(--blue)}
+  [data-theme="dark"] .bottom-nav a.active{background:#1d3555}
+  [data-theme="sepia"] .bottom-nav a.active{background:#f3e8cf}
+  .brand-tagline{font-size:13.5px;padding-bottom:6px}
+  .home-sec{font-size:20px;margin-top:22px}
+}

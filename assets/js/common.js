@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v211';
+  window.SITE_VER = 'v212';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -691,7 +691,7 @@
     tests: ['टेस्ट सीरीज़', 'Test Series'], pyq: ['PYQ (पिछले पेपर)', 'PYQ Papers'],
     analysis: ['PYQ Analysis', 'PYQ Analysis'],
     syllabus: ['सिलेबस', 'Syllabus'], progress: ['मेरी प्रगति', 'My Progress'],
-    tagline: ['टेस्ट सीरीज़ — तेईस भर्तियाँ, पूरा सिलेबस', 'Test Series — twenty-three recruitments, full syllabus'],
+    tagline: ['जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।', 'जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।'],
     notebook: ['गलती रजिस्टर', 'Error Notebook'],
     loading: ['लोड हो रहा है…', 'Loading…'],
     today: ['आज की पढ़ाई', 'Today'], revision: ['Revision', 'Revision'],
@@ -751,11 +751,25 @@
   var page = (location.pathname.split('/').pop() || 'index.html');
   var examParam = null;
   try { examParam = new URLSearchParams(location.search).get('exam'); } catch (e) {}
-  function navLink(href, label) {
-    var active = page === href ||
-      (page === 'vacancy.html' && href === 'vacancy.html?exam=' + examParam) ||
-      (page === 'test.html' && href === 'tests.html');
-    return '<a href="' + ROOT + href + '"' + (active ? ' class="active"' : '') + '>' + label + '</a>';
+  function navLink(href, label, forceActive) {
+    var base = href.split('#')[0].split('?')[0];
+    var active = forceActive != null ? forceActive :
+      (page === base || (page === '' && base === 'index.html') ||
+      (page === 'test.html' && base === 'tests.html'));
+    return '<a href="' + ROOT + href + '"' +
+      (active ? ' class="active" aria-current="page"' : '') + '>' + label + '</a>';
+  }
+  /* 5 mukhya raste: har page par ek jaise; active sirf asal page par.
+     Bharti link bina chunav ke index par jaata hai, isliye use index par
+     active nahi dikhana — active sirf vacancy page par. */
+  function mainNavLinks(bottom) {
+    var bhartiHref = myExamHref();
+    function lbl(ico, txt) { return bottom ? ico + '<span>' + txt + '</span>' : ico + ' ' + txt; }
+    return navLink('index.html', lbl('🏠', 'होम'), page === 'index.html' || page === '') +
+      navLink(bhartiHref, lbl('📝', 'भर्ती'), page === 'vacancy.html') +
+      navLink('pyq.html', lbl('📚', 'PYQ बैंक')) +
+      navLink('progress.html#notebook', lbl('❌', 'मेरी गलती')) +
+      navLink('profile.html', lbl('👤', 'प्रोफ़ाइल'));
   }
   function fixRootLinks(el) {
     if (!el) return;
@@ -769,8 +783,8 @@
   if (header) {
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
-      '<a class="logo" href="./"><img class="logo-mark" src="' + ROOT + 'assets/logo-mark.svg" alt="PYQ Ghar — तेईस भर्तियाँ, असली पेपर, रोज़ की पढ़ाई" width="174" height="60"></a>' +
-      '<a class="header-tg" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer" title="Telegram Channel Join करो" aria-label="Telegram Channel Join करो"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg><span class="tg-txt">Telegram Join</span></a>' +
+      '<a class="logo" href="./"><img class="logo-mark" src="' + ROOT + 'assets/logo-mark.svg" alt="PYQ Ghar — जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।" width="174" height="60"></a>' +
+      '<a class="header-tg" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer" title="टेलीग्राम चैनल से जुड़ो" aria-label="टेलीग्राम चैनल से जुड़ो"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg><span class="tg-txt">टेलीग्राम से जुड़ो</span></a>' +
       '<span class="font-pair" role="group" aria-label="अक्षर का आकार"><button type="button" class="pref-btn font-btn" id="hdr-font-down" title="अक्षर छोटे करो" aria-label="अक्षर छोटे करो">A−</button><button type="button" class="pref-btn font-btn" id="hdr-font-up" title="अक्षर बड़े करो" aria-label="अक्षर बड़े करो">A+</button></span>' +
       '<a class="pref-btn header-search" href="tests.html" title="टेस्ट खोजो" aria-label="टेस्ट खोजो">' + window.t('search') + '</a>' +
       '<details class="pref-menu"><summary class="pref-btn" title="दिखावट की सेटिंग">' + window.t('menu') + '</summary>' +
@@ -793,13 +807,9 @@
       '<button type="button" class="pref-btn" id="pref-font-up" title="अक्षर बड़े करो">A+ अक्षर बड़े</button>' +
       '<button type="button" class="pref-btn" id="pref-lang" title="स्क्रीन की भाषा (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी भाषा' : 'English भाषा') + '</button>' +
       '<button type="button" class="pref-btn" id="pref-simple" title="सरल मोड: कम भीड़, सिर्फ़ ज़रूरी चीज़ें">' + (prefs.simple ? 'सरल मोड बंद करो' : 'सरल मोड चालू करो') + '</button>' +
-      '</div></details></div><nav class="main" aria-label="मुख्य नेविगेशन">' +
-      navLink('index.html', '🏠 होम') +
-      navLink(myExamHref(), '📝 भर्ती') +
-      navLink('pyq.html', '📚 PYQ Bank') +
-      navLink('progress.html#notebook', '❌ मेरी गलती') +
-      navLink('profile.html', '👤 प्रोफ़ाइल') +
-      '</nav></div>';
+      '</div></details></div>' +
+      '<p class="brand-tagline">जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।</p>' +
+      '<nav class="main" aria-label="मुख्य नेविगेशन">' + mainNavLinks(false) + '</nav></div>';
     document.getElementById('pref-theme').addEventListener('click', function () {
       window.Prefs.set({ theme: prefs.theme === 'light' ? 'dark' : (prefs.theme === 'dark' ? 'sepia' : 'light') }); location.reload();
     });
@@ -822,7 +832,7 @@
         var notice = document.createElement('div');
         notice.className = 'desktop-notice';
         notice.setAttribute('role', 'note');
-        notice.innerHTML = '<span>🖥️ <b>बेहतर अनुभव के लिए</b> इस site को <b>Desktop site / Laptop</b> में खोलो — mobile पर सुधार चल रहा है। अक्षर छोटे-बड़े करने के लिए ऊपर <b>A− / A+</b> दबाओ।</span>' +
+        notice.innerHTML = '<span>🖥️ <b>बेहतर अनुभव के लिए</b> इस वेबसाइट को <b>डेस्कटॉप साइट / लैपटॉप</b> में खोलो — मोबाइल पर सुधार चल रहा है। अक्षर छोटे-बड़े करने के लिए ऊपर <b>A− / A+</b> दबाओ।</span>' +
           '<button type="button" class="desktop-notice-x" aria-label="सूचना बंद करो">✕</button>';
         header.insertAdjacentElement('afterend', notice);
         notice.querySelector('.desktop-notice-x').addEventListener('click', function () {
@@ -872,6 +882,7 @@
     footer.innerHTML =
       '<div class="wrap"><div class="foot-grid">' +
       '<div><h4>राजस्थान की 23 भर्तियों की टेस्ट सीरीज़</h4>' +
+      '<p class="foot-tagline">जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।</p>' +
       '<p>सिलेबस-आधारित टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर — हर भर्ती अलग, level mix नहीं। PYQ पढ़ाई FREE — demo बिना login, पूरा PYQ content free login से। Premium Saathi ₹99/6 महीने, 7-दिन FREE trial।</p>' +
       '<p><a href="syllabus.html">सभी 23 भर्तियों का सिलेबस →</a></p></div>' +
       '<div><h4>भर्तियाँ (23)</h4>' + bhartiHtml + '</div>' +
@@ -914,12 +925,7 @@
   if (document.body && page !== 'test.html') {
     var bn = document.createElement('nav');
     bn.className = 'bottom-nav'; bn.setAttribute('aria-label', 'मुख्य नेविगेशन (मोबाइल)');
-    bn.innerHTML =
-      navLink('index.html', '🏠<span>होम</span>') +
-      navLink(myExamHref(), '📝<span>भर्ती</span>') +
-      navLink('pyq.html', '📚<span>PYQ Bank</span>') +
-      navLink('progress.html#notebook', '❌<span>मेरी गलती</span>') +
-      navLink('profile.html', '👤<span>प्रोफ़ाइल</span>');
+    bn.innerHTML = mainNavLinks(true);
     document.body.appendChild(bn);
     document.body.classList.add('has-bottom-nav');
   }
