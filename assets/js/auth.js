@@ -672,6 +672,7 @@
       return Promise.resolve({ session: false, confirmEmail: true });
     }
     saveSession(data);
+    try { if (window.RPYQAnalytics) window.RPYQAnalytics.track('login_pura', { source_page: 'login' }); } catch (e) {}
     return claimDevice().then(function () { return syncNow(); }).then(
       function (r) { return { session: true, sync: r }; },
       function () { return { session: true, sync: null, syncError: true }; });

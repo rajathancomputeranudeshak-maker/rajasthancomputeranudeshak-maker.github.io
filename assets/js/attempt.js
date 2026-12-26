@@ -738,6 +738,7 @@
 
   function finish(auto) {
     if (finished) return;
+    try { if (window.RPYQAnalytics) window.RPYQAnalytics.track('test_pura', { question_count: questions.length, source_page: 'test' }); } catch (e) {}
     flushQTime();
     var finalElapsed = elapsedSecNow();
     finished = true; attemptLive = false; paused = false;

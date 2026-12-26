@@ -154,7 +154,16 @@
      Parameter sirf data-exam-id / data-test-type / data-button-id se aayenge. */
   document.addEventListener('click', function (event) {
     var el = event.target.closest && event.target.closest('[data-analytics-event]');
-    if (!el) return;
+    if (!el) {
+      var a = event.target.closest && event.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      var ev = /t\.me\//.test(h) ? 'telegram_click' : /youtube\.com/.test(h) ? 'youtube_click' :
+        /instagram\.com/.test(h) ? 'instagram_click' : /facebook\.com/.test(h) ? 'facebook_click' :
+        /(^|\/)test\.html/.test(h) ? 'test_shuru_click' : '';
+      if (ev) send(ev, { source_page: page });
+      return;
+    }
     send(cleanEventName(el.getAttribute('data-analytics-event')), {
       exam_id: el.getAttribute('data-exam-id') || '',
       test_type: el.getAttribute('data-test-type') || '',
