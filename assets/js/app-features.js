@@ -438,7 +438,7 @@
               '<p style="margin:6px 0">' + esc(window.displayQ ? window.displayQ(q).q : q.q) + '</p>' +
               '<button class="btn small ghost" type="button" data-roz="' + i + '">उत्तर देखें</button>' +
               '<div class="roz-ans" id="roz-ans-' + i + '" hidden><p><b>उत्तर: ' + esc(window.displayQ ? window.displayQ(q).options[q.answer] : q.options[q.answer]) + '</b></p>' +
-              '<p class="sub">' + esc(q.explanation) + '</p><p class="sub">' + esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</p></div></div>';
+              '<p class="sub">' + esc(window.cleanExplanation ? window.cleanExplanation(q.explanation) : q.explanation) + '</p></div></div>';
           }).join('');
         Array.prototype.forEach.call(document.querySelectorAll('[data-roz]'), function (b) {
           b.addEventListener('click', function () {
@@ -507,7 +507,7 @@
         ' • ' + esc(window.subjectLabel(q.subject)) + '</p>' +
         '<p style="font-size:17px"><b>' + esc(window.displayQ ? window.displayQ(q).q : q.q) + '</b></p>' +
         '<div id="flash-ans" hidden><p><b>उत्तर: ' + esc(window.displayQ ? window.displayQ(q).options[q.answer] : q.options[q.answer]) + '</b></p>' +
-        '<p class="sub">' + esc(q.explanation) + '</p></div>' +
+        '<p class="sub">' + esc(window.cleanExplanation ? window.cleanExplanation(q.explanation) : q.explanation) + '</p></div>' +
         '<div class="btn-row"><button class="btn" type="button" id="flash-flip">उत्तर देखें</button>' +
         '<button class="btn saffron" type="button" id="flash-known" hidden>✓ याद है</button>' +
         '<button class="btn ghost" type="button" id="flash-forgot" hidden>✗ भूल गया</button></div></div>';

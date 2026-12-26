@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://rajasthanpyq.dpdns.org';
-const VER = 'v193';
+const VER = 'v196';
 
 global.window = {};
 require(path.join(ROOT, 'data/vacancy.js'));
@@ -33,12 +33,28 @@ function esc(s) {
 }
 function fmt(n) { return Number(n || 0).toLocaleString('en-IN'); }
 
+
+const SEO = {
+  chaturth:['Rajasthan Chaturth Shreni','चतुर्थ श्रेणी'], cetgrad:['Rajasthan CET Graduation','CET स्नातक'],
+  cetsr:['Rajasthan CET 12th','CET 12वीं'], grade2:['Rajasthan 2nd Grade','वरिष्ठ अध्यापक'],
+  lab:['Rajasthan Lab Assistant','प्रयोगशाला सहायक'], jail:['Rajasthan Jail Prahari','जेल प्रहरी'],
+  lecturer:['Rajasthan School Lecturer','स्कूल व्याख्याता'], vanrakshak:['Rajasthan Van Rakshak','वन रक्षक'],
+  vanpal:['Rajasthan Vanpal','वनपाल'], agri:['Rajasthan Agri Supervisor','कृषि पर्यवेक्षक'],
+  mahila:['Rajasthan Mahila Supervisor','महिला पर्यवेक्षक'], jracct:['Rajasthan Junior Accountant','कनिष्ठ लेखाकार'],
+  eoro:['Rajasthan EO RO','EO/RO नगर निकाय'], ldc:['Rajasthan LDC','LDC कनिष्ठ सहायक'],
+  si:['Rajasthan Police SI','पुलिस SI'], pashu:['Rajasthan Pashu Parichar','पशु परिचर'],
+  reet:['Rajasthan REET','REET तृतीय श्रेणी'], ras:['Rajasthan RAS Pre','RAS प्रारम्भिक'],
+  suchna:['Rajasthan Suchna Sahayak','सूचना सहायक'], anudeshak:['Rajasthan Computer Anudeshak','कंप्यूटर अनुदेशक'],
+  police:['Rajasthan Police Constable','पुलिस कांस्टेबल'], patwar:['Rajasthan Patwar','पटवार'],
+  vdo:['Rajasthan VDO','VDO ग्राम विकास अधिकारी']
+};
+
 function pageHtml(slug) {
   const v = VACANCIES[slug];
   const url = SITE + '/bharti/' + slug + '.html';
-  const title = v.label + ' — टेस्ट सीरीज़, सिलेबस, PYQ पेपर | Rajasthan PYQ';
-  const desc = v.label + ' की मुफ़्त तैयारी: ' + v.pattern +
-    '। सिलेबस-आधारित टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर — सिर्फ़ इसी भर्ती के level पर, mix नहीं।';
+  const seo = SEO[slug] || [v.label, v.label];
+  const title = seo[0] + ' PYQ — ' + seo[1] + ' टेस्ट';
+  const desc = seo[1] + ' की मुफ़्त तैयारी — सिलेबस, टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर। Demo FREE, पूरा content free login से।';
   const pyqPapers = (COUNTS.pyqByExam && COUNTS.pyqByExam[slug]) || 0;
   const shareText = '📚 ' + v.label + ' की मुफ़्त तैयारी — सिलेबस, टॉपिक टेस्ट, फुल मॉक और असली PYQ पेपर एक ही जगह। Rajasthan PYQ पर बिल्कुल FREE:';
   const waShare = 'https://wa.me/?text=' + encodeURIComponent(shareText + '\n' + url);
@@ -118,17 +134,17 @@ function pageHtml(slug) {
 '<meta property="og:type" content="website">\n' +
 '<meta property="og:title" content="' + esc(title) + '">\n' +
 '<meta property="og:description" content="' + esc(desc) + '">\n' +
-'<meta property="og:image" content="' + SITE + '/assets/og-image.svg">\n' +
-'<meta property="og:image:type" content="image/svg+xml">\n' +
+'<meta property="og:image" content="' + SITE + '/assets/og-image.png">\n' +
+'<meta property="og:image:type" content="image/png">\n' +
 '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n' +
 '<meta property="og:site_name" content="Rajasthan PYQ">\n' +
 '<meta property="og:locale" content="hi_IN">\n' +
 '<meta name="twitter:card" content="summary_large_image">\n' +
 '<meta name="twitter:title" content="' + esc(title) + '">\n' +
 '<meta name="twitter:description" content="' + esc(desc) + '">\n' +
-'<meta name="twitter:image" content="' + SITE + '/assets/og-image.svg">\n' +
+'<meta name="twitter:image" content="' + SITE + '/assets/og-image.png">\n' +
 '<meta name="theme-color" content="#0b4f8a">\n' +
-'<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">\n' +
+'<link rel="icon" href="../favicon.svg" type="image/png" sizes="any">\n' +
 '<link rel="manifest" href="../manifest.webmanifest">\n' +
 '<meta name="mobile-web-app-capable" content="yes">\n' +
 '<meta name="apple-mobile-web-app-capable" content="yes">\n' +
