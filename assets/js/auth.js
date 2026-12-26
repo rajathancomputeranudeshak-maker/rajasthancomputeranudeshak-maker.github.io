@@ -53,6 +53,61 @@
     'tempinbox.com','mailnesia.com','mintemail.com','spamgourmet.com','mytemp.email',
     'tempmailo.com','burnermail.io','emailondeck.com','inboxkitten.com','mohmal.com',
     'tmail.com','tmpmail.org','anonbox.net','mailcatch.com','spambox.us','trash-mail.com'];
+  /* Asal bade email provider + unke sahi pate. Galat spelling wala
+     domain (gnail.coms, gamil.com, gmail.con, yahooo.com) inhi se
+     milakar roka jata hai — Vishal ne 26 Dec ko farzi gnail.coms
+     khata banakar dikhaya, wahi galti dobara nahi hogi. */
+  var KNOWN_DOMAINS = ['gmail.com','googlemail.com','yahoo.com','yahoo.co.in','yahoo.in',
+    'yahoo.co.uk','outlook.com','outlook.in','outlook.co.in','hotmail.com','hotmail.co.in',
+    'hotmail.co.uk','live.com','live.in','live.co.in','live.co.uk','rediffmail.com',
+    'rediff.com','icloud.com','me.com','mac.com','zoho.com','zoho.in','zoho.eu',
+    'proton.me','protonmail.com','protonmail.ch','pm.me','msn.com','aol.com','aol.co.uk',
+    'mail.com','email.com','ymail.com','rocketmail.com','gmx.com','gmx.net','gmx.de',
+    'yandex.com','yandex.ru','qq.com','163.com','126.com','fastmail.com','hushmail.com',
+    'tutanota.com','tuta.io','inbox.com','gail.com'];
+  var DOMAIN_STEMS = { gmail: 'gmail.com', googlemail: 'gmail.com', yahoo: 'yahoo.com',
+    outlook: 'outlook.com', hotmail: 'hotmail.com', rediffmail: 'rediffmail.com',
+    icloud: 'icloud.com', protonmail: 'protonmail.com', zoho: 'zoho.com',
+    live: 'live.com', msn: 'msn.com', aol: 'aol.com', ymail: 'ymail.com' };
+  var FAKE_LOCAL = ['fake','asdf','qwerty','dummy','test123','abc123','xyz123',
+    'tempmail','disposable','noemail','nomail','farzi','nakli'];
+  var FAKE_TLD = ['con','cmo','comm','coms','om','cm','coom','nett','orgg','inn','coo'];
+  function editDistance(a, b) {
+    var i, j, prev = [], cur = [];
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+          prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      }
+      prev = cur.slice();
+    }
+    return prev[b.length];
+  }
+  /* Galat-spelling domain par sahi pata sujhata hai, warna ''. */
+  function typoDomainSuggestion(domain) {
+    if (KNOWN_DOMAINS.indexOf(domain) !== -1) return '';
+    if (/\.(gov|nic|ac|edu)\.in$/.test(domain)) return '';
+    var stem = domain.split('.')[0];
+    if (DOMAIN_STEMS[stem]) return DOMAIN_STEMS[stem];
+    var stems = ['gmail','yahoo','outlook','hotmail','rediffmail','icloud'];
+    for (var s = 0; s < stems.length; s++) {
+      if (stem.indexOf(stems[s]) !== -1) return DOMAIN_STEMS[stems[s]];
+    }
+    var TYPO_MAP = { 'gamil.com': 'gmail.com', 'gmial.com': 'gmail.com',
+      'gnail.com': 'gmail.com', 'gmaill.com': 'gmail.com', 'gmal.com': 'gmail.com',
+      'yhaoo.com': 'yahoo.com', 'yahho.com': 'yahoo.com', 'hotmial.com': 'hotmail.com',
+      'outlok.com': 'outlook.com', 'rediffmal.com': 'rediffmail.com' };
+    if (TYPO_MAP[domain]) return TYPO_MAP[domain];
+    var best = '', bestD = 99;
+    for (var k = 0; k < KNOWN_DOMAINS.length; k++) {
+      var d = editDistance(domain, KNOWN_DOMAINS[k]);
+      if (d < bestD) { bestD = d; best = KNOWN_DOMAINS[k]; }
+    }
+    var limit = domain.length <= 8 ? 1 : 2;
+    return bestD <= limit ? best : '';
+  }
   var COMMON_PW = ['password','password1','12345678','123456789','qwerty123','11111111',
     '00000000','abcdefgh','rajasthan','student1','iloveyou','sunshine','football',
     'password123','1234567890','qwertyuiop','india123','bharat123','jaipur123','admin123'];
@@ -72,6 +127,17 @@
     var parts = email.split('@'), local = parts[0], domain = parts[1];
     if (DISPOSABLE.indexOf(domain) !== -1) {
       return 'यह अस्थायी ईमेल नहीं चलेगा — अपना असली ईमेल लिखो, प्रगति उसी से सुरक्षित रहेगी।';
+    }
+    var suggest = typoDomainSuggestion(domain);
+    if (suggest) {
+      return 'ईमेल में गलती लग रही है — क्या आपका मतलब ' + local + '@' + suggest +
+        ' है? सही असली ईमेल लिखो, गलत ईमेल से खाता नहीं बनेगा।';
+    }
+    if (FAKE_TLD.indexOf(domain.split('.').pop()) !== -1) {
+      return 'ईमेल का आखिरी हिस्सा गलत लग रहा है — अपना असली ईमेल लिखो, जैसे naam@gmail.com';
+    }
+    if (FAKE_LOCAL.indexOf(local) !== -1) {
+      return 'यह फर्जी ईमेल नहीं चलेगा — अपना असली ईमेल लिखो, प्रगति उसी से सुरक्षित रहेगी।';
     }
     if (local.indexOf('+') !== -1) {
       return 'ईमेल में + वाला दूसरा पता नहीं चलेगा — एक ईमेल से एक ही खाता बनेगा। अपना असली सादा ईमेल लिखो।';
