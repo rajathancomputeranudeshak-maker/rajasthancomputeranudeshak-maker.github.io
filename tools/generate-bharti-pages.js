@@ -154,7 +154,7 @@ function pageHtml(slug) {
 '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
 '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
 '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">\n' +
-'<script>try{var _p=JSON.parse(localStorage.getItem(\'ssca_prefs_v1\')||\'{}\');document.documentElement.setAttribute(\'data-theme\',_p.themeChosen&&(_p.theme===\'dark\'||_p.theme===\'light\')?_p.theme:\'sepia\');document.documentElement.style.setProperty(\'--fs\',[0.92,1,1.14,1.28].indexOf(_p.font)!==-1?_p.font:1);}catch(e){}</script>\n' +
+'<script>try{var _p=JSON.parse(localStorage.getItem(\'ssca_prefs_v1\')||\'{}\');document.documentElement.setAttribute(\'data-theme\',_p.themeChosen&&(_p.theme===\'dark\'||_p.theme===\'sepia\')?_p.theme:\'light\');document.documentElement.style.setProperty(\'--fs\',[0.92,1,1.14,1.28].indexOf(_p.font)!==-1?_p.font:1);}catch(e){}</script>\n' +
 '<link rel="stylesheet" href="../assets/css/style.css?' + VER + '">\n' +
 '<script type="application/ld+json">' + JSON.stringify(jsonLd) + '</script>\n' +
 '</head>\n<body>\n' +
