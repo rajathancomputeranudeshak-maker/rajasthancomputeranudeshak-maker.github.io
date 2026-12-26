@@ -184,7 +184,8 @@ function pageShell(o) {
     '<link rel="manifest" href="' + o.rel + 'manifest.webmanifest">\n' +
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-    '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">\n' +
+    '<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=optional" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Poppins:wght@700;800&display=optional" rel="stylesheet"></noscript>\n' +
+    '<style>/*v233 CLS reserve*/body{margin:0}header.site{min-height:142px;background:#073a66}footer.site{min-height:220px}@media(max-width:720px){header.site{min-height:89px}body{padding-bottom:64px}body.test-mode{padding-bottom:0}}#onboard:empty,#daily-hub:empty{min-height:180px}#morning-msg:empty,#today-path:empty,#personal-report:empty,#part-aaj:empty,#part-revision:empty{min-height:120px}#hero-stats{min-height:76px}</style>\n' +
     "<script>try{var _p=JSON.parse(localStorage.getItem('ssca_prefs_v1')||'{}');document.documentElement.setAttribute('data-theme',_p.themeChosen&&(_p.theme==='dark'||_p.theme==='sepia')?_p.theme:'light');document.documentElement.style.setProperty('--fs',[0.92,1,1.14,1.28].indexOf(_p.font)!==-1?_p.font:1);}catch(e){}</script>\n" +
     '<link rel="stylesheet" href="' + o.rel + 'assets/css/style.css?' + CSS_VER + '">\n' +
     '<script type="application/ld+json">' + JSON.stringify(jsonLd) + '</script>\n</head>\n<body>\n' +
@@ -198,7 +199,9 @@ function pageShell(o) {
     '<p class="disclaimer">यह एक स्वतंत्र अभ्यास website है। इसका RSSB / RPSC या राजस्थान सरकार से कोई संबंध नहीं है। परीक्षा pattern, syllabus और तिथियों की अंतिम जानकारी के लिए हमेशा आधिकारिक अधिसूचना देखें।</p>' +
     '<p><b>© Vishal Vaishnav • PYQ Ghar</b> • pyqghar.com • Telegram: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">t.me/Pyqghar</a> — बिना अनुमति नकल करना या बेचना मना है।</p>' +
     '<p><a href="' + o.rel + 'about.html">PYQ Ghar के बारे में</a> • <a href="' + o.rel + 'privacy.html">गोपनीयता</a> • <a href="' + o.rel + 'legal.html">नियम व अस्वीकरण</a></p>' +
-    '</div></footer>\n</body>\n</html>\n';
+    '</div></footer>\n' +
+    '<script src="' + o.rel + 'data/analytics-config.js" defer></script>\n' +
+    '<script src="' + o.rel + 'assets/js/analytics.js" defer></script>\n</body>\n</html>\n';
 }
 function writePage(relPath, html) {
   const full = path.join(ROOT, relPath);
@@ -250,17 +253,17 @@ bhartiPapers.forEach(t => {
   const paperLabel = (t.paper && !/^(लिखित पेपर|PYQ|पेपर)$/.test(t.paper)) ? t.paper : '';
   let title = seo[0] + (year ? ' ' + year : '') + ' Paper' +
     (paperLabel && !paperLabel.includes(year) ? ' ' + paperLabel : '') +
-    ' — ' + seo[1] + ' PYQ | PYQ Ghar';
+    ' — ' + seo[1] + ' PYQ उत्तर सहित FREE | PYQ Ghar';
   if (usedTitles.has(title)) {
     const tail = String(t.title).replace(/^[^—–-]*[—–-]\s*/, '').replace(/\s*PYQ.*$/, '').trim();
-    title = seo[0] + (year ? ' ' + year : '') + ' Paper ' + (tail || slug) + ' — ' + seo[1] + ' PYQ | PYQ Ghar';
+    title = seo[0] + (year ? ' ' + year : '') + ' Paper ' + (tail || slug) + ' — ' + seo[1] + ' PYQ उत्तर सहित FREE | PYQ Ghar';
   }
   if (usedTitles.has(title)) title = title.replace(' | PYQ Ghar', ' (' + slug + ') | PYQ Ghar');
   usedTitles.add(title);
 
   const qcount = (t.qids || []).length;
-  const desc = desc155(seo[1] + (year ? ' ' + year : '') + ' का असली PYQ paper — ' + qcount +
-    ' प्रश्न, व्याख्या के साथ FREE test। ' + FREE_LINE);
+  const desc = desc155(seo[0] + (year ? ' ' + year : '') + ' purana paper jawab sahit — ' + qcount +
+    ' prashn, vyakhya ke saath FREE mock test. Aadhe test bina login, baaki free login se.');
   const { dist, source } = paperDist(t);
   paperDistMap[t.id] = dist;
   const distRows = Object.entries(dist).sort((a, b) => b[1] - a[1]);
@@ -292,6 +295,12 @@ bhartiPapers.forEach(t => {
     (related.length ? '<h2 class="sec">' + esc(seo[1]) + ' के बाकी PYQ paper</h2>\n<p>' +
       related.map(x => '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="' +
         relSlug(x) + '.html">' + esc(x.title) + '</a>').join(' ') + '</p>\n' : '') +
+    '<h2 class="sec">आगे की तैयारी</h2>\n<p>' +
+    ['cetgrad','patwar','vdo','jracct','police'].filter(e => e !== t.exam).map(e =>
+      '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="../bharti/' + e + '.html">' +
+      esc(SEO[e][0]) + ' PYQ</a>').join(' ') +
+    ' <a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="../subject/index.html">विषय-वार topic test</a>' +
+    ' <a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="../current-affairs/index.html">Current Affairs test</a></p>\n' +
     '<p class="sub">पूरी website पर <b>' + fmt(COUNTS.testsTotal) + ' test</b> और <b>' + fmt(COUNTS.total) +
     ' प्रश्न</b> (' + fmt(COUNTS.pyqTotal) + ' असली PYQ + ' + fmt(COUNTS.caTotal) + ' Current Affairs) हैं।</p>';
   const relPath = 'paper/' + slug + '.html';
@@ -306,13 +315,14 @@ bhartiPapers.forEach(t => {
 
 /* Paper hub */
 {
-  const groups = ORDER.filter(e => paperByExam[e]).map(e =>
+  const HOT = ['cetgrad','patwar','vdo','jracct','police'];
+  const groups = [...HOT, ...ORDER.filter(e => !HOT.includes(e))].filter(e => paperByExam[e]).map(e =>
     '<section class="panel" style="margin-top:14px"><h3><a href="../bharti/' + e + '.html">' + esc(VAC[e].label) +
     '</a> — ' + paperByExam[e].length + ' paper</h3><ul class="note-points">' +
     paperByExam[e].map(t => '<li><a href="' + slugify(t.id.replace(/^pyq-/, '')) + '.html">' + esc(t.title) +
       '</a> (' + (t.qids || []).length + ' प्रश्न)</li>').join('') + '</ul></section>').join('\n');
-  const title = 'Rajasthan PYQ Papers — सभी भर्तियों के असली paper | PYQ Ghar';
-  const desc = desc155('23 भर्तियों के ' + bhartiPapers.length + ' असली PYQ paper, व्याख्या के साथ FREE test। ' + FREE_LINE);
+  const title = 'Rajasthan PYQ Paper Jawab Sahit — पुराने paper FREE test | PYQ Ghar';
+  const desc = desc155('Rajasthan ke ' + bhartiPapers.length + ' purane PYQ paper jawab sahit — CET, Patwar, VDO, Police, Junior Accountant samet 23 bharti, FREE mock test.');
   const body = '<h1 class="sec" style="margin-top:0">असली PYQ paper — भर्ती-वार</h1>\n' +
     '<p>यहाँ 23 भर्तियों के <b>' + bhartiPapers.length + ' असली पिछले paper</b> हैं। अपना paper चुनो, ' +
     'पूरे test की तरह दो, और हर गलती की व्याख्या पढ़ो। ' + FREE_LINE + '</p>\n' + groups;
@@ -338,9 +348,9 @@ subjectList.forEach(subj => {
     .sort((a, b) => paperDistMap[b.id][subj] - paperDistMap[a.id][subj]).slice(0, 10);
   const exams = [...new Set([...tests.map(t => t.exam), ...relPapers.map(t => t.exam)]
     .filter(e => ORDER.includes(e)))];
-  const title = roman + ' Test — ' + hindi + (tests.length ? ' topic test' : ' PYQ प्रश्न') + ' | PYQ Ghar';
-  const desc = desc155(hindi + (tests.length ? ' के ' + tests.length + ' topic test, bank में ' : ' के bank में ') +
-    fmt(qTotal) + ' प्रश्न। असली PYQ से अभ्यास, व्याख्या के साथ। ' + FREE_LINE);
+  const title = roman + ' PYQ Test — ' + hindi + (tests.length ? ' topic test' : ' PYQ प्रश्न') + ' FREE | PYQ Ghar';
+  const desc = desc155(roman + ' PYQ test — ' + hindi + (tests.length ? ' ke ' + tests.length + ' topic test, ' : ' ke ') +
+    fmt(qTotal) + ' purane paper ke prashn jawab sahit, FREE mock test.');
   const body =
     '<h1 class="sec" style="margin-top:0">' + esc(hindi) + (tests.length ? ' — topic test' : ' — PYQ प्रश्न') + '</h1>\n' +
     '<p>' + (tests.length
@@ -371,7 +381,7 @@ subjectList.forEach(subj => {
   manifest.subjectPages.push({ subject: subj, path: relPath, title, topicTests: tests.length, bankQuestions: qTotal, bytes });
 });
 {
-  const title = 'Subject-wise Test — विषय-वार topic test | PYQ Ghar';
+  const title = 'Rajasthan Subject-wise PYQ Test — विषय-वार topic test FREE | PYQ Ghar';
   const desc = desc155(subjectList.length + ' विषयों के ' + topicTests.length +
     ' topic test — असली PYQ से अभ्यास, व्याख्या के साथ। ' + FREE_LINE);
   const body = '<h1 class="sec" style="margin-top:0">विषय-वार topic test</h1>\n' +
@@ -403,7 +413,7 @@ months.forEach((m, idx) => {
   const ageMonths = (todayY - y) * 12 + (todayM - mo);
   const testId = 'ca-' + m;
   const hasTest = TESTS.some(t => t.id === testId);
-  const title = 'Rajasthan Current Affairs ' + MONTH_EN[mo - 1] + ' ' + y + ' — ' + MONTH_HI[mo - 1] + ' ' + y + ' करेंट अफेयर्स | PYQ Ghar';
+  const title = 'Rajasthan Current Affairs ' + MONTH_EN[mo - 1] + ' ' + y + ' — ' + MONTH_HI[mo - 1] + ' करेंट अफेयर्स FREE Test | PYQ Ghar';
   const desc = desc155(MONTH_HI[mo - 1] + ' ' + y + ' के ' + qs.length + ' Current Affairs प्रश्न (राजस्थान ' + raj +
     ', भारत ' + ind + '), व्याख्या के साथ FREE test। ' + FREE_LINE);
   const samples = sampleQuestions(qs.map(q => q.id), 5);
@@ -431,7 +441,7 @@ months.forEach((m, idx) => {
   manifest.caPages.push({ month: m, path: relPath, title, questions: qs.length, rajasthan: raj, india: ind, ageMonths, bytes });
 });
 {
-  const title = 'Rajasthan Current Affairs Month-wise — महीने-वार करेंट अफेयर्स | PYQ Ghar';
+  const title = 'Rajasthan Current Affairs Month-wise FREE Test — महीने-वार करेंट अफेयर्स | PYQ Ghar';
   const desc = desc155('राजस्थान + भारत Current Affairs, महीने-वार test और व्याख्या के साथ। कुल ' +
     fmt(COUNTS.caTotal) + ' प्रश्न। ' + FREE_LINE);
   const body = '<h1 class="sec" style="margin-top:0">Current Affairs — महीने-वार</h1>\n' +
@@ -471,7 +481,12 @@ months.forEach((m, idx) => {
     '<p>कोई प्रश्न, उत्तर या व्याख्या गलत लगे, या website में कोई दिक्कत आए, तो बताओ — सुधार ही इस website की पहचान है।</p>' +
     '<ul class="note-points">' +
     '<li>Telegram: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">t.me/Pyqghar</a></li>' +
-    '<li>Email: <a href="mailto:pyqghar@gmail.com">pyqghar@gmail.com</a></li></ul>' +
+    '<li>Email: <a href="mailto:pyqghar@gmail.com">pyqghar@gmail.com</a></li>' +
+    '<li>YouTube: <a href="https://youtube.com/@pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
+    '<li>Instagram: <a href="https://www.instagram.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
+    '<li>Facebook: <a href="https://facebook.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
+    '<li>X: <a href="https://x.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li></ul>' +
+    '<p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfm-MNonFCOEcWi-eQjthQLHrUyJzV_T69Adtcqwf0JX-Cw5Q/viewform" target="_blank" rel="noopener noreferrer"><b>Galti Report / Feedback form भरो</b></a> — नाम या mobile देना ज़रूरी नहीं है।</p>' +
     '<p>गलती बताते समय भर्ती का नाम, paper का साल और प्रश्न लिखकर भेजो, ताकि जाँच जल्दी हो सके।</p></section>\n' +
     '<div class="btn-row" style="margin:16px 0">' +
     '<a class="btn" href="vacancy.html">अपनी भर्ती चुनो</a>' +
@@ -494,7 +509,10 @@ months.forEach((m, idx) => {
   const all = [...new Set([...kept, ...sitemapNew])];
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    all.map(u => '  <url><loc>' + SITE + '/' + u + '</loc><lastmod>' + TODAY + '</lastmod></url>').join('\n') +
+    all.map(u => { const HOTB = ['bharti/cetgrad.html','bharti/patwar.html','bharti/vdo.html','bharti/jracct.html','bharti/police.html'];
+      const pr = u === '' ? '1.0' : HOTB.includes(u) ? '0.9' : /^(paper|subject|current-affairs|bharti)\//.test(u) ? '0.8' : '0.6';
+      const cf = u === '' || u.startsWith('current-affairs') ? 'daily' : 'weekly';
+      return '  <url><loc>' + SITE + '/' + u + '</loc><lastmod>' + TODAY + '</lastmod><changefreq>' + cf + '</changefreq><priority>' + pr + '</priority></url>'; }).join('\n') +
     '\n</urlset>\n';
   fs.writeFileSync(smPath, xml);
   manifest.sitemap = { before: oldUrls.length, after: all.length, removed: oldUrls.filter(u => !all.includes(u)) };
