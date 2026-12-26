@@ -49,32 +49,70 @@
      email aur kamzor password yahin rukenge. */
   var DISPOSABLE = ['tempmail.com','temp-mail.org','10minutemail.com','guerrillamail.com',
     'mailinator.com','yopmail.com','throwawaymail.com','fakeinbox.com','sharklasers.com',
-    'getnada.com','maildrop.cc','dispostable.com','trashmail.com','example.com','test.com'];
+    'getnada.com','maildrop.cc','dispostable.com','trashmail.com','example.com','test.com',
+    'tempinbox.com','mailnesia.com','mintemail.com','spamgourmet.com','mytemp.email',
+    'tempmailo.com','burnermail.io','emailondeck.com','inboxkitten.com','mohmal.com',
+    'tmail.com','tmpmail.org','anonbox.net','mailcatch.com','spambox.us','trash-mail.com'];
   var COMMON_PW = ['password','password1','12345678','123456789','qwerty123','11111111',
-    '00000000','abcdefgh','rajasthan','student1','iloveyou','sunshine','football'];
-  function validateEmail(email) {
-    email = String(email || '').trim().toLowerCase();
-    if (!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(email)) {
-      return 'Email sahi nahi lag raha — apna asal email likho, jaise naam@gmail.com';
+    '00000000','abcdefgh','rajasthan','student1','iloveyou','sunshine','football',
+    'password123','1234567890','qwertyuiop','india123','bharat123','jaipur123','admin123'];
+  function normalizeEmail(email) { return String(email || '').trim().toLowerCase(); }
+  /* forSignup=true par sakht jaanch: ek Gmail = ek hi khata. Gmail me
+     bindu (.) aur +tag se wahi inbox dusra khata ban jaata tha — naya
+     khata sirf saade asal pate se banega. Purane khate login par nahi
+     rukenge (login par sirf roop ki jaanch), warna asal vidyarthi
+     bahar band ho jayega. */
+  function validateEmail(email, forSignup) {
+    email = normalizeEmail(email);
+    if (!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(email) ||
+        email.indexOf('..') !== -1 || /^[._%+-]/.test(email) || /[._%+-]@/.test(email)) {
+      return 'ईमेल सही नहीं लग रहा — अपना असली ईमेल लिखो, जैसे naam@gmail.com';
     }
-    var domain = email.split('@')[1];
+    if (!forSignup) return '';
+    var parts = email.split('@'), local = parts[0], domain = parts[1];
     if (DISPOSABLE.indexOf(domain) !== -1) {
-      return 'Ye asthaayi (temporary) email nahi chalega — apna asal email likho, progress usi se surakshit rahegi.';
+      return 'यह अस्थायी ईमेल नहीं चलेगा — अपना असली ईमेल लिखो, प्रगति उसी से सुरक्षित रहेगी।';
+    }
+    if (local.indexOf('+') !== -1) {
+      return 'ईमेल में + वाला दूसरा पता नहीं चलेगा — एक ईमेल से एक ही खाता बनेगा। अपना असली सादा ईमेल लिखो।';
+    }
+    if ((domain === 'gmail.com' || domain === 'googlemail.com') && local.indexOf('.') !== -1) {
+      return 'Gmail में बिंदु (.) लगाकर दूसरा खाता नहीं बनेगा — एक Gmail से एक ही खाता। बिंदु हटाकर अपना असली Gmail लिखो।';
+    }
+    if (domain === 'googlemail.com') {
+      return 'googlemail की जगह अपना असली gmail.com वाला पता लिखो — एक Gmail से एक ही खाता बनेगा।';
     }
     return '';
   }
   function validatePassword(password, email) {
     password = String(password || '');
-    if (password.length < 8) return 'Password kam se kam 8 akshar ka rakho.';
+    if (password.length < 8) return 'पासवर्ड कम से कम 8 अक्षर का रखो।';
     if (!/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) {
-      return 'Password me akshar aur ank dono rakho — jaise padhai2027 jaisa kuch apna.';
+      return 'पासवर्ड में अक्षर और अंक दोनों रखो — जैसे padhai2027 जैसा कुछ अपना।';
     }
-    if (COMMON_PW.indexOf(password.toLowerCase()) !== -1) {
-      return 'Ye password bahut aam hai, koi bhi andaza laga lega — apna alag password rakho.';
+    if (COMMON_PW.indexOf(password.toLowerCase()) !== -1 ||
+        /(0123|1234|2345|3456|4567|5678|6789|abcd|qwerty)/i.test(password) ||
+        /^(.)\1+$/.test(password)) {
+      return 'यह पासवर्ड बहुत आम है, कोई भी अंदाज़ा लगा लेगा — अपना अलग मज़बूत पासवर्ड रखो।';
     }
-    var local = String(email || '').split('@')[0].toLowerCase();
-    if (local && local.length >= 4 && password.toLowerCase().indexOf(local) !== -1) {
-      return 'Password me apna email/naam mat rakho — kuch alag rakho.';
+    var local = normalizeEmail(email).split('@')[0].replace(/[^a-z0-9]/g, '');
+    if (local && local.length >= 4 &&
+        password.toLowerCase().replace(/[^a-z0-9]/g, '').indexOf(local) !== -1) {
+      return 'पासवर्ड में अपना ईमेल/नाम मत रखो — कुछ अलग रखो।';
+    }
+    return '';
+  }
+  /* Biodata jaanch: mobile/janm-varsh vaikalpik hain, diye jayein to
+     sahi roop ke hon. Aadhaar number kabhi nahi manga jayega. */
+  function validateBiodata(prof) {
+    prof = prof || {};
+    var mobile = String(prof.mobile || '').replace(/[\s-]/g, '');
+    if (mobile && !/^[6-9]\d{9}$/.test(mobile)) {
+      return 'मोबाइल नंबर सही नहीं लग रहा — 10 अंकों का अपना नंबर लिखो, या खाली छोड़ दो।';
+    }
+    var yr = String(prof.birthYear || '').trim();
+    if (yr && (!/^\d{4}$/.test(yr) || +yr < 1950 || +yr > new Date().getFullYear() - 5)) {
+      return 'जन्म वर्ष सही नहीं लग रहा — जैसे 2005, या खाली छोड़ दो।';
     }
     return '';
   }
@@ -290,7 +328,8 @@
 
   /* Node test ke liye (browser me ye hissa chalta nahi) */
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { mergeProgress: mergeProgress, mergeValue: mergeValue, mergeKey: mergeKey, PROGRESS_KEYS: PROGRESS_KEYS };
+    module.exports = { mergeProgress: mergeProgress, mergeValue: mergeValue, mergeKey: mergeKey, PROGRESS_KEYS: PROGRESS_KEYS,
+      validateEmail: validateEmail, validatePassword: validatePassword, validateBiodata: validateBiodata };
     return;
   }
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -338,25 +377,26 @@
         return data;
       });
     }, function () {
-      throw new Error('Server se sampark nahi ho paya. Internet check karo — bina login padhai jaari hai, progress is device me surakshit hai.');
+      throw new Error('सर्वर से संपर्क नहीं हो पाया। इंटरनेट जाँचो — बिना लॉगिन पढ़ाई जारी है, प्रगति इसी फ़ोन में सुरक्षित है।');
     });
   }
   function hindiError(msg, status) {
     var m = String(msg || '').toLowerCase();
-    if (m.indexOf('invalid login credentials') !== -1) return 'Email ya password galat hai. Dobara check karo, ya "Password bhool gaye?" se naya bana lo.';
-    if (m.indexOf('already registered') !== -1 || m.indexOf('already exists') !== -1) return 'Is email se account pehle se hai. Login karo, ya password reset karo.';
-    if (m.indexOf('email not confirmed') !== -1) return 'Email confirm nahi hua hai. Apne email me aaya confirm link dabao, phir login karo.';
-    if (m.indexOf('password') !== -1 && m.indexOf('at least') !== -1) return 'Password chhota hai — kam se kam 8 akshar ka rakho.';
-    if (m.indexOf('weak') !== -1) return 'Password kamzor hai — lamba password rakho, akshar+ank milakar.';
-    if (m.indexOf('invalid email') !== -1 || m.indexOf('unable to validate email') !== -1) return 'Email sahi nahi lag raha. Dobara check karo.';
-    if (m.indexOf('signup') !== -1 && m.indexOf('disabled') !== -1) return 'Naya account abhi band hai. Bina login padhai jaari hai.';
-    if (m.indexOf('captcha') !== -1) return 'Suraksha jaanch (captcha) poori nahi hui. Neeche wala box tick karke dobara try karo — bina login padhai jaari hai.';
-    if (m.indexOf('rate limit') !== -1 || m.indexOf('too many') !== -1 || status === 429) return 'Bahut zyada koshish ho gayi, ya email bhejne ki seema poori ho gayi. Ek ghante baad dobara try karo — tab tak bina login padhai jaari hai.';
-    if (m.indexOf('token') !== -1 && (m.indexOf('expired') !== -1 || m.indexOf('invalid') !== -1 || m.indexOf('not found') !== -1)) return 'Ye link purana ho gaya hai ya pehle istemal ho chuka hai. "Password bhool gaye?" se naya link mangao.';
-    if (m.indexOf('same password') !== -1 || m.indexOf('different from the old') !== -1) return 'Naya password purane se alag rakho.';
-    if (m.indexOf('session') !== -1 && m.indexOf('not found') !== -1) return 'Login ka samay khatm ho gaya. Dobara login karo — progress is device me surakshit hai.';
-    if (status === 503 || status === 502 || status === 504) return 'Login server abhi so raha hai. Padhai bina login jaari rakho, progress is device me surakshit hai.';
-    return 'Kuch gadbad hui, dobara try karo. (' + msg + ')';
+    if (m.indexOf('invalid login credentials') !== -1) return 'ईमेल या पासवर्ड गलत है। दोबारा जाँचो, या "पासवर्ड भूल गए?" से नया बना लो।';
+    if (m.indexOf('already registered') !== -1 || m.indexOf('already exists') !== -1) return 'इस ईमेल से खाता पहले से है — एक ईमेल से एक ही खाता। लॉगिन करो, या पासवर्ड नया बनाओ।';
+    if (m.indexOf('email not confirmed') !== -1) return 'ईमेल की पुष्टि नहीं हुई है। अपने ईमेल में आया पुष्टि वाला लिंक दबाओ, फिर लॉगिन करो।';
+    if (m.indexOf('password') !== -1 && m.indexOf('at least') !== -1) return 'पासवर्ड छोटा है — कम से कम 8 अक्षर का रखो।';
+    if (m.indexOf('weak') !== -1) return 'पासवर्ड कमज़ोर है — लंबा पासवर्ड रखो, अक्षर और अंक मिलाकर।';
+    if (m.indexOf('invalid email') !== -1 || m.indexOf('unable to validate email') !== -1) return 'ईमेल सही नहीं लग रहा। दोबारा जाँचो।';
+    if (m.indexOf('signup') !== -1 && m.indexOf('disabled') !== -1) return 'नया खाता अभी बंद है। बिना लॉगिन पढ़ाई जारी है।';
+    if (m.indexOf('captcha') !== -1) return 'सुरक्षा जाँच पूरी नहीं हुई। नीचे वाला खाना पूरा करके दोबारा कोशिश करो — बिना लॉगिन पढ़ाई जारी है।';
+    if (m.indexOf('rate limit') !== -1 || m.indexOf('too many') !== -1 || status === 429) return 'बहुत ज़्यादा कोशिश हो गई, या ईमेल भेजने की सीमा पूरी हो गई। एक घंटे बाद दोबारा कोशिश करो — तब तक बिना लॉगिन पढ़ाई जारी है।';
+    if (m.indexOf('token') !== -1 && (m.indexOf('expired') !== -1 || m.indexOf('invalid') !== -1 || m.indexOf('not found') !== -1)) return 'यह लिंक पुराना हो गया है या पहले इस्तेमाल हो चुका है। "पासवर्ड भूल गए?" से नया लिंक मँगाओ।';
+    if (m.indexOf('same password') !== -1 || m.indexOf('different from the old') !== -1) return 'नया पासवर्ड पुराने से अलग रखो।';
+    if (m.indexOf('session') !== -1 && m.indexOf('not found') !== -1) return 'लॉगिन का समय खत्म हो गया। दोबारा लॉगिन करो — प्रगति इसी फ़ोन में सुरक्षित है।';
+    if (status === 503 || status === 502 || status === 504) return 'लॉगिन सर्वर अभी उपलब्ध नहीं है। पढ़ाई बिना लॉगिन जारी रखो, प्रगति इसी फ़ोन में सुरक्षित है।';
+    /* Server ka kaccha angrezi sandesh student ko kabhi nahi dikhega */
+    return 'कुछ गड़बड़ हुई, दोबारा कोशिश करो। पढ़ाई और प्रगति सुरक्षित है।';
   }
 
   var refreshing = null;
@@ -422,13 +462,13 @@
     });
   }
   function statusText() {
-    if (!configured()) return 'Login setup baaki hai — guest mode me padhai jaari hai.';
+    if (!configured()) return 'लॉगिन की व्यवस्था बाकी है — अतिथि रूप में पढ़ाई जारी है।';
     var s = session();
-    if (!s || !s.user) return 'Guest mode — bina login padhai jaari hai.';
-    if (syncStatus === 'syncing') return 'Progress sync ho rahi hai…';
-    if (syncStatus === 'error') return 'Sync nahi ho paya — progress is device me surakshit hai, baad me dobara try hoga.';
-    if (lastSync) return 'Progress surakshit hai ✓ (aakhri sync ' + new Date(lastSync).toLocaleTimeString('hi-IN') + ')';
-    return 'Login hai — progress sync hogi.';
+    if (!s || !s.user) return 'अतिथि रूप — बिना लॉगिन पढ़ाई जारी है।';
+    if (syncStatus === 'syncing') return 'प्रगति सुरक्षित हो रही है…';
+    if (syncStatus === 'error') return 'प्रगति सर्वर पर नहीं जा पाई — वह इसी फ़ोन में सुरक्षित है, बाद में दोबारा कोशिश होगी।';
+    if (lastSync) return 'प्रगति सुरक्षित है ✓ (आखिरी बार ' + new Date(lastSync).toLocaleTimeString('hi-IN') + ' पर)';
+    return 'लॉगिन है — प्रगति सुरक्षित होगी।';
   }
 
   /* Cloud se laao, local se merge karo, merged dono jagah likho.
@@ -556,27 +596,30 @@
       function () { return { session: true, sync: null, syncError: true }; });
   }
   function signUp(email, password, captchaToken) {
-    var bad = validateEmail(email) || validatePassword(password, email);
+    email = normalizeEmail(email);
+    var bad = validateEmail(email, true) || validatePassword(password, email);
     if (bad) return Promise.reject(new Error(bad));
     return api('/auth/v1/signup', { method: 'POST', token: cfg().anonKey, body: withCaptcha({ email: email, password: password }, captchaToken) })
       .then(function (data) {
         if (data && data.access_token) return afterAuth(data);
         var u = (data && data.user) || data || {};
         if (Array.isArray(u.identities) && u.identities.length === 0) {
-          throw new Error('Is email se account pehle se hai. Login karo, ya password reset karo.');
+          throw new Error('इस ईमेल से खाता पहले से है — एक ईमेल से एक ही खाता। लॉगिन करो, या पासवर्ड नया बनाओ।');
         }
         return { session: false, confirmEmail: true };
       });
   }
   function signIn(email, password, captchaToken) {
+    email = normalizeEmail(email);
     var badE = validateEmail(email);
     if (badE) return Promise.reject(new Error(badE));
-    if (!password) return Promise.reject(new Error('Password likho.'));
+    if (!password) return Promise.reject(new Error('पासवर्ड लिखो।'));
     return api('/auth/v1/token?grant_type=password', {
       method: 'POST', token: cfg().anonKey, body: withCaptcha({ email: email, password: password }, captchaToken)
     }).then(afterAuth);
   }
   function resendConfirmation(email, captchaToken) {
+    email = normalizeEmail(email);
     var badE = validateEmail(email);
     if (badE) return Promise.reject(new Error(badE));
     return api('/auth/v1/resend', {
@@ -585,6 +628,9 @@
     });
   }
   function resetPassword(email, captchaToken) {
+    email = normalizeEmail(email);
+    var badE = validateEmail(email);
+    if (badE) return Promise.reject(new Error(badE));
     var redirect = location.origin + location.pathname.replace(/[^/]*$/, '') + 'login.html';
     return api('/auth/v1/recover?redirect_to=' + encodeURIComponent(redirect), {
       method: 'POST', token: cfg().anonKey, body: withCaptcha({ email: email }, captchaToken)
@@ -643,19 +689,43 @@
      chup-chaap local profile chalti rahe, site kabhi na ruke. */
   function saveProfile(prof) {
     var s = session(); if (!s || !s.user) return Promise.resolve(false);
-    return refreshIfNeeded().then(function () {
+    if (validateBiodata(prof)) return Promise.resolve(false);
+    var base = { user_id: s.user.id, display_name: String(prof.name || '').slice(0, 60),
+      exam: String(prof.exam || '').slice(0, 40),
+      district: String(prof.district || '').slice(0, 60),
+      photo_path: prof.photoPath || null, updated_at: new Date().toISOString() };
+    var full = Object.assign({}, base, {
+      education: String(prof.education || '').slice(0, 40),
+      mobile: String(prof.mobile || '').replace(/[\s-]/g, '').slice(0, 10) || null,
+      birth_year: prof.birthYear ? +prof.birthYear : null });
+    function post(body) {
       return api('/rest/v1/profiles?on_conflict=user_id', {
         method: 'POST',
         headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-        body: { user_id: s.user.id, display_name: String(prof.name || '').slice(0, 60),
-          exam: String(prof.exam || '').slice(0, 40),
-          district: String(prof.district || '').slice(0, 60),
-          photo_path: prof.photoPath || null, updated_at: new Date().toISOString() }
+        body: body
       });
-    }).then(function () { return true; }).catch(function () { return false; });
+    }
+    return refreshIfNeeded().then(function () { return post(full); })
+      .then(function () { return true; })
+      /* Biodata ke naye column server par na bane hon (SQL baaki) to
+         purane roop se save karo — biodata is phone + progress sync me
+         surakshit rahega, kuch mitega nahi. */
+      .catch(function () { return post(base).then(function () { return true; }); })
+      .catch(function () { return false; });
+  }
+  /* Login रहते hue password badlo — badalte hi baaki device band */
+  function changePassword(newPassword) {
+    var s = session();
+    if (!s || !s.access_token) return Promise.reject(new Error('पहले लॉगिन करो।'));
+    return refreshIfNeeded().then(function () {
+      var cur = session();
+      return updatePassword(newPassword, cur.access_token);
+    });
   }
   function uploadPhoto(file) {
-    var s = session(); if (!s || !s.user) return Promise.reject(new Error('Pehle login karo.'));
+    var s = session(); if (!s || !s.user) return Promise.reject(new Error('पहले लॉगिन करो।'));
+    if (file && file.type && file.type.indexOf('image/') !== 0) return Promise.reject(new Error('सिर्फ़ तस्वीर वाली फ़ाइल चुनो।'));
+    if (file && file.size > 5 * 1024 * 1024) return Promise.reject(new Error('फ़ोटो बहुत बड़ी है — 5 MB से छोटी फ़ोटो चुनो।'));
     return new Promise(function (resolve, reject) {
       var img = new Image(); var url = URL.createObjectURL(file);
       img.onload = function () {
@@ -664,7 +734,7 @@
         var cv = document.createElement('canvas'); cv.width = cv.height = 256;
         cv.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
         cv.toBlob(function (blob) {
-          if (!blob) { reject(new Error('Photo taiyaar nahi hui.')); return; }
+          if (!blob) { reject(new Error('फ़ोटो तैयार नहीं हुई।')); return; }
           refreshIfNeeded().then(function () {
             var c = cfg(); var cur = session();
             return fetch(c.url + '/storage/v1/object/avatars/' + s.user.id + '/avatar.jpg', {
@@ -674,12 +744,12 @@
               body: blob
             });
           }).then(function (r) {
-            if (!r.ok) throw new Error('Photo server par save nahi hui — setup baaki ho sakta hai. Profile baaki save hai.');
+            if (!r.ok) throw new Error('फ़ोटो सर्वर पर सुरक्षित नहीं हुई — व्यवस्था बाकी हो सकती है। बाकी बायोडाटा सुरक्षित है।');
             resolve(s.user.id + '/avatar.jpg');
           }).catch(reject);
         }, 'image/jpeg', 0.82);
       };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Photo khul nahi payi.')); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('फ़ोटो खुल नहीं पाई।')); };
       img.src = url;
     });
   }
@@ -702,7 +772,8 @@
     signInWithGoogle: signInWithGoogle, handleOAuthReturn: handleOAuthReturn,
     resetPassword: resetPassword, updatePassword: updatePassword,
     resendConfirmation: resendConfirmation,
-    validateEmail: validateEmail, validatePassword: validatePassword,
+    validateEmail: validateEmail, validatePassword: validatePassword, validateBiodata: validateBiodata,
+    changePassword: changePassword,
     checkDevice: checkDevice,
     syncNow: syncNow, scheduleSync: scheduleSync, statusText: statusText,
     saveProfile: saveProfile, uploadPhoto: uploadPhoto, photoUrl: photoUrl
@@ -726,7 +797,7 @@
     a.style.alignItems = 'center';
     var prof = read('ssca_profile_v1', null);
     a.textContent = u ? ('👤 ' + ((prof && prof.name) || String(u.email || 'Account').split('@')[0])) : '👤 लॉगिन';
-    a.title = u ? 'Mera account aur progress sync' : 'Login karo — progress har phone me surakshit';
+    a.title = u ? 'मेरा खाता और प्रगति' : 'लॉगिन करो — प्रगति हर फ़ोन में सुरक्षित';
     var search = bar.querySelector('.header-search');
     if (search) bar.insertBefore(a, search); else bar.appendChild(a);
   }

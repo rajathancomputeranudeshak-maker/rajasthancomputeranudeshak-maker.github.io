@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v197'; /* cache version — sw.js aur offline pack isi se milte hain */
+  window.SITE_VER = 'v198'; /* cache version — sw.js aur offline pack isi se milte hain */
   /* Error bandobast: galti aaye to student ko saaf Hindi sandesh, data surakshit.
      Aakhri galtiyaan sirf isi phone me note hoti hain (koi server/tracking nahi). */
   (function () {
@@ -542,19 +542,19 @@
       return { app: 'suchna-sahayak-anudeshak-test-series', version: 1, exportedAt: new Date().toISOString(), data: data };
     },
     importData: function (obj) {
-      if (!obj || typeof obj !== 'object') throw new Error('File mein sahi data nahi mila — ye backup file nahi lagti.');
+      if (!obj || typeof obj !== 'object') throw new Error('फ़ाइल में सही आँकड़े नहीं मिले — यह सुरक्षा-प्रति वाली फ़ाइल नहीं लगती।');
       if (obj.app !== 'suchna-sahayak-anudeshak-test-series') {
-        throw new Error('Ye is website ki backup file nahi hai (app naam match nahi hua).');
+        throw new Error('यह इस वेबसाइट की सुरक्षा-प्रति वाली फ़ाइल नहीं है।');
       }
-      if (!obj.data || typeof obj.data !== 'object') throw new Error('Backup file khaali hai — usmein progress data nahi hai.');
+      if (!obj.data || typeof obj.data !== 'object') throw new Error('सुरक्षा-प्रति वाली फ़ाइल खाली है — उसमें प्रगति के आँकड़े नहीं हैं।');
       var ARRAY_KEYS = { ssca_attempts_v1: 1, ssca_wrong_v1: 1, ssca_skipped_v1: 1, ssca_reports_v1: 1 };
       BACKUP_KEYS.forEach(function (k) {
         var v = obj.data[k]; if (v == null) return;
-        if (ARRAY_KEYS[k] && !Array.isArray(v)) throw new Error('Backup kharab hai: ' + k + ' sahi roop me nahi hai.');
-        if (!ARRAY_KEYS[k] && typeof v !== 'object' && typeof v !== 'number' && typeof v !== 'string') throw new Error('Backup kharab hai: ' + k);
+        if (ARRAY_KEYS[k] && !Array.isArray(v)) throw new Error('सुरक्षा-प्रति खराब है: ' + k + ' सही रूप में नहीं है।');
+        if (!ARRAY_KEYS[k] && typeof v !== 'object' && typeof v !== 'number' && typeof v !== 'string') throw new Error('सुरक्षा-प्रति खराब है: ' + k);
       });
       var known = BACKUP_KEYS.filter(function (k) { return obj.data[k] != null; });
-      if (!known.length) throw new Error('Backup file mein pehchana jaane wala progress data nahi mila.');
+      if (!known.length) throw new Error('सुरक्षा-प्रति वाली फ़ाइल में पहचानने योग्य प्रगति के आँकड़े नहीं मिले।');
       var current = {};
       BACKUP_KEYS.forEach(function (k) { var v = read(k, null); if (v != null) current[k] = v; });
       var imported = {};
@@ -576,7 +576,7 @@
       if (code.indexOf('SSCA1.') !== 0) throw new Error('Ye sahi backup code nahi hai (SSCA1. se shuru hona chahiye).');
       var json;
       try { json = decodeURIComponent(escape(atob(code.slice(6)))); }
-      catch (e) { throw new Error('Backup code adhoora ya kharab hai — poora code dobara copy karein.'); }
+      catch (e) { throw new Error('सुरक्षा-कोड अधूरा या खराब है — पूरा कोड दोबारा नकल करो।'); }
       return window.Backup.importData(JSON.parse(json));
     }
   };

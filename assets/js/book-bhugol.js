@@ -17,7 +17,7 @@ btn.onclick=function(){
  if(loading)return; loading=true; btn.disabled=true;
  var chain=Promise.resolve();
  for(var i=1;i<=TOTAL;i++){(function(n){
-  chain=chain.then(function(){ if(status)status.textContent='Book load ho rahi hai… hissa '+n+'/'+TOTAL; return loadPart(n); });
+  chain=chain.then(function(){ if(status)status.textContent='पुस्तक आ रही है… हिस्सा '+n+'/'+TOTAL; return loadPart(n); });
  })(i);}
  chain.then(function(){
   var b64=''; for(var i=1;i<=TOTAL;i++)b64+=window.BOOK_BHUGOL_PARTS[i];
@@ -30,7 +30,7 @@ btn.onclick=function(){
   if(status)status.textContent='Download shuru ho gaya — Rajasthan Bhugol Book, First Edition (100 page).';
   loading=false; btn.disabled=false;
  }).catch(function(){
-  if(status)status.textContent='Load nahi hua — internet check karke dobara try karo.';
+  if(status)status.textContent='पुस्तक नहीं आई — इंटरनेट जाँचकर दोबारा कोशिश करो।';
   loading=false; btn.disabled=false;
  });
 };

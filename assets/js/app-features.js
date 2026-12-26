@@ -130,7 +130,7 @@
   function reportBtn(qid) {
     var done = reports().some(function (r) { return r.qid === qid; });
     return ' <button type="button" class="btn small ghost report-btn" data-report="' + esc(qid) + '"' +
-      ' title="Report phone me save hoga aur WhatsApp khulega — bhejna aapke haath me hai">' +
+      ' title="रिपोर्ट फ़ोन में सुरक्षित होगी और WhatsApp खुलेगा — भेजना आपके हाथ में है">' +
       (done ? '✓ Report सेव है — फिर भेजें?' : '⚑ गलत प्रश्न report करें') + '</button>';
   }
   function bindReports(root) {

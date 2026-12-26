@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>लॉगिन — Rajasthan PYQ — 23 भर्तियाँ</title>
-<meta name="description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। Demo free है, पूरा content free login से खुलेगा।">
+<meta name="description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फ़ोन में सुरक्षित। डेमो मुफ़्त है, पूरा अध्ययन मुफ़्त लॉगिन से खुलेगा।">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://yenqyilddlxlohgyqqky.supabase.co; img-src 'self' data: blob: https://yenqyilddlxlohgyqqky.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'self'">
 <meta name="theme-color" content="#0b4f8a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="manifest" href="manifest.webmanifest">
@@ -41,12 +43,14 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
 .guest{display:block;text-align:center;margin-top:18px;min-height:48px;line-height:48px;border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none;font-weight:700}
 .points{margin:18px 2px 0;padding-left:20px;color:var(--muted)}
 .points li{margin:6px 0}
+.sec-h{font-size:1.02rem;margin:22px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text)}
 .status{color:var(--muted);font-size:.92rem;margin-top:12px}
 [hidden]{display:none!important}
 </style>
 <meta name="robots" content="noindex, follow">
 <meta property="og:title" content="लॉगिन — Rajasthan PYQ — 23 भर्तियाँ">
-<meta property="og:description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। Demo free है, पूरा content free login से खुलेगा।">
+<meta property="og:description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। डेमो मुफ़्त है, पूरा अध्ययन मुफ़्त लॉगिन से खुलेगा।">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://rajasthanpyq.dpdns.org/assets/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -54,7 +58,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
 <meta property="og:locale" content="hi_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="लॉगिन — Rajasthan PYQ — 23 भर्तियाँ">
-<meta name="twitter:description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। Demo free है, पूरा content free login से खुलेगा।">
+<meta name="twitter:description" content="Rajasthan PYQ टेस्ट सीरीज़ में मुफ़्त लॉगिन — आपकी प्रगति हर फोन में सुरक्षित। डेमो मुफ़्त है, पूरा अध्ययन मुफ़्त लॉगिन से खुलेगा।">
 <meta name="twitter:image" content="https://rajasthanpyq.dpdns.org/assets/og-image.png">
 </head>
 <body>
@@ -64,99 +68,126 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   <main class="card">
     <div id="setup-box" hidden>
       <h1>लॉगिन जल्द आ रहा है</h1>
-      <p class="sub">लॉगिन का setup अभी बाकी है, इसलिए यहाँ कोई नकली लॉगिन नहीं दिखाया जा रहा। आपकी पढ़ाई और प्रगति इस फोन में सुरक्षित है।</p>
-      <a class="guest" href="index.html">Demo पढ़ाई देखो →</a>
+      <p class="sub">लॉगिन की व्यवस्था अभी बाकी है, इसलिए यहाँ कोई नकली लॉगिन नहीं दिखाया जा रहा। आपकी पढ़ाई और प्रगति इस फ़ोन में सुरक्षित है।</p>
+      <a class="guest" href="index.html">डेमो पढ़ाई देखो →</a>
     </div>
 
     <div id="account-box" hidden>
-      <h1>मेरा Account</h1>
+      <h1>मेरा खाता</h1>
       <p class="sub" id="account-email"></p>
       <p class="status" data-auth-status></p>
       <div class="msg" id="account-msg" role="status"></div>
-      <div style="text-align:center"><img id="profile-photo" alt="मेरी photo" width="96" height="96" style="border-radius:50%;object-fit:cover;display:none;margin:0 auto">
-      <label for="profile-photo-file" style="display:inline-block;margin-top:8px;color:var(--brand);cursor:pointer">📷 Photo बदलो</label>
+
+      <h2 class="sec-h">१. मेरा बायोडाटा</h2>
+      <p class="sub" id="biodata-state"></p>
+      <div style="text-align:center"><img id="profile-photo" alt="मेरी फ़ोटो" width="96" height="96" style="border-radius:50%;object-fit:cover;display:none;margin:0 auto">
+      <label for="profile-photo-file" style="display:inline-block;margin-top:8px;color:var(--brand);cursor:pointer">📷 फ़ोटो बदलो</label>
       <input id="profile-photo-file" type="file" accept="image/*" hidden>
-      <p class="sub" style="margin:4px 0">Photo सिर्फ़ आपको दिखती है, server पर सुरक्षित है।</p></div>
-      <label for="profile-name">आपका नाम</label>
+      <p class="sub" style="margin:4px 0">फ़ोटो सिर्फ़ आपको दिखती है, सर्वर पर सुरक्षित है।</p></div>
+      <label for="profile-name">पूरा नाम</label>
       <input id="profile-name" type="text" autocomplete="name" maxlength="60" placeholder="जैसे: राहुल शर्मा">
       <label for="profile-exam">मेरी भर्ती</label>
-      <select id="profile-exam" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text)"></select>
-      <label for="profile-district">जिला (वैकल्पिक)</label>
+      <select id="profile-exam"></select>
+      <label for="profile-district">जिला</label>
       <input id="profile-district" type="text" maxlength="60" placeholder="जैसे: जयपुर">
-      <button class="main-btn" id="profile-save" type="button">Profile Save करो</button>
-      <button class="main-btn" id="sync-btn" type="button">अभी Progress Sync करो</button>
+      <label for="profile-education">शिक्षा</label>
+      <select id="profile-education">
+        <option value="">— शिक्षा चुनो —</option>
+        <option value="10vi">10वीं</option>
+        <option value="12vi">12वीं</option>
+        <option value="snatak">स्नातक</option>
+        <option value="parasn">परास्नातक</option>
+        <option value="anya">अन्य</option>
+      </select>
+      <label for="profile-mobile">मोबाइल नंबर (वैकल्पिक)</label>
+      <input id="profile-mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10 अंकों का अपना नंबर">
+      <label for="profile-birthyear">जन्म वर्ष (वैकल्पिक)</label>
+      <input id="profile-birthyear" type="number" inputmode="numeric" min="1950" max="2021" placeholder="जैसे: 2005">
+      <p class="sub">बायोडाटा आपके लॉगिन खाते से जुड़ा है। आधार नंबर हम कभी नहीं माँगेंगे — वह किसी को मत दो।</p>
+      <button class="main-btn" id="profile-save" type="button">बायोडाटा सहेजो</button>
+
+      <h2 class="sec-h">२. सुरक्षा</h2>
+      <p class="sub">एक खाता एक ही फ़ोन पर चलेगा — दूसरे फ़ोन पर लॉगिन करते ही पहला अपने आप बंद हो जाएगा। पासवर्ड बदलते ही बाकी सभी फ़ोन बंद हो जाएँगे।</p>
+      <label for="change-password">नया पासवर्ड</label>
+      <input id="change-password" type="password" autocomplete="new-password" placeholder="कम से कम 8 अक्षर, अक्षर + अंक">
+      <label for="change-password2">नया पासवर्ड दोबारा लिखो</label>
+      <input id="change-password2" type="password" autocomplete="new-password" placeholder="वही पासवर्ड फिर से">
+      <button class="main-btn" id="change-password-btn" type="button">पासवर्ड बदलो</button>
+
+      <h2 class="sec-h">३. प्रगति</h2>
+      <button class="main-btn" id="sync-btn" type="button">अभी प्रगति सुरक्षित करो</button>
       <a class="guest" href="index.html">पढ़ाई पर वापस जाओ →</a>
-      <button class="link-btn" id="logout-btn" type="button">Logout करो (प्रगति इस फोन में रहेगी)</button>
+      <button class="link-btn" id="logout-btn" type="button">लॉगआउट करो (प्रगति इस फ़ोन में रहेगी)</button>
     </div>
 
     <div id="auth-box" hidden>
       <h1 id="auth-title">वापस स्वागत है 👋</h1>
-      <p class="sub">लॉगिन बिल्कुल <b>FREE</b> है। लॉगिन से आपकी प्रगति — टेस्ट, गलती रजिस्टर, मिशन — हर फोन में सुरक्षित रहेगी। Demo free है, पूरा content free login से खुलेगा।</p>
+      <p class="sub">लॉगिन बिल्कुल <b>मुफ़्त</b> है। लॉगिन से आपकी प्रगति — टेस्ट, गलती खाता, मिशन — हर फ़ोन में सुरक्षित रहेगी। डेमो मुफ़्त है, पूरा अध्ययन मुफ़्त लॉगिन से खुलेगा।</p>
       <div id="google-box" hidden>
         <button class="google-btn" id="google-btn" type="button">Google से लॉगिन करो</button>
-        <div class="or-row">या email से</div>
+        <div class="or-row">या ईमेल से</div>
       </div>
-      <div class="tabs" role="tablist" aria-label="Login ya naya account">
+      <div class="tabs" role="tablist" aria-label="लॉगिन या नया खाता">
         <button type="button" id="tab-login" aria-selected="true">लॉगिन</button>
-        <button type="button" id="tab-signup" aria-selected="false">नया Account</button>
+        <button type="button" id="tab-signup" aria-selected="false">नया खाता</button>
       </div>
       <div class="msg" id="auth-msg" role="alert"></div>
       <form id="auth-form">
-        <label for="email">Email</label>
-        <input id="email" type="email" autocomplete="email" required placeholder="aapka@email.com">
-        <label for="password">Password</label>
+        <label for="email">ईमेल</label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="aapka@email.com">
+        <label for="password">पासवर्ड</label>
         <div class="pw-row">
-          <input id="password" type="password" autocomplete="current-password" required placeholder="अपना password">
-          <p class="sub" id="pw-hint" hidden style="margin:6px 0 0">नया password कम से कम <b>8 अक्षर</b> का रखो — अक्षर + अंक मिलाकर मज़बूत बनेगा।</p>
-          <button type="button" id="pw-toggle" aria-label="Password दिखाओ या छिपाओ">दिखाओ</button>
+          <input id="password" type="password" autocomplete="current-password" required placeholder="अपना पासवर्ड">
+          <p class="sub" id="pw-hint" hidden style="margin:6px 0 0">नया पासवर्ड कम से कम <b>8 अक्षर</b> का रखो — अक्षर + अंक मिलाकर मज़बूत बनेगा।</p>
+          <button type="button" id="pw-toggle" aria-label="पासवर्ड दिखाओ या छिपाओ">दिखाओ</button>
         </div>
         <div id="confirm-row" hidden>
-          <label for="password2">Password दोबारा लिखो</label>
-          <input id="password2" type="password" autocomplete="new-password" placeholder="वही password फिर से">
+          <label for="password2">पासवर्ड दोबारा लिखो</label>
+          <input id="password2" type="password" autocomplete="new-password" placeholder="वही पासवर्ड फिर से">
         </div>
         <div id="turnstile-box" hidden></div>
         <button class="main-btn" id="submit-btn" type="submit">लॉगिन करो</button>
       </form>
-      <button class="link-btn" id="reset-btn" type="button">Password भूल गए?</button>
-      <button class="link-btn" id="resend-btn" type="button">Confirm email नहीं आया? दोबारा भेजो</button>
-      <a class="guest" href="index.html">Demo पढ़ाई देखो →</a>
+      <button class="link-btn" id="reset-btn" type="button">पासवर्ड भूल गए?</button>
+      <button class="link-btn" id="resend-btn" type="button">पुष्टि वाला ईमेल नहीं आया? दोबारा भेजो</button>
+      <a class="guest" href="index.html">डेमो पढ़ाई देखो →</a>
       <ul class="points">
-        <li>कोई payment नहीं, कोई card नहीं — हमेशा free।</li>
-        <li>इस फोन की पुरानी प्रगति लॉगिन पर जुड़ जाएगी, मिटेगी नहीं।</li>
-        <li>Password हम नहीं देखते — सुरक्षित server पर रहता है।</li>
-        <li>एक account एक ही phone/device पर चलेगा — दूसरे device पर login करते ही पहला अपने आप logout हो जाएगा।</li>
-        <li>अपना असली email ही लिखो — progress और password-reset उसी से मिलेगा।</li>
+        <li>कोई भुगतान नहीं, कोई कार्ड नहीं — हमेशा मुफ़्त।</li>
+        <li>इस फ़ोन की पुरानी प्रगति लॉगिन पर जुड़ जाएगी, मिटेगी नहीं।</li>
+        <li>पासवर्ड हम नहीं देखते — सुरक्षित सर्वर पर रहता है।</li>
+        <li>एक खाता एक ही फ़ोन पर चलेगा — दूसरे फ़ोन पर लॉगिन करते ही पहला अपने आप बंद हो जाएगा।</li>
+        <li>एक ईमेल से एक ही खाता बनेगा — बिंदु (.) या + लगाकर दूसरा खाता नहीं बनेगा। अपना असली ईमेल ही लिखो।</li>
       </ul>
     </div>
 
     <div id="recovery-box" hidden>
-      <h1>नया Password बनाओ</h1>
-      <p class="sub">Email वाले link से आप यहाँ आए हैं। नया password लिखो, फिर लॉगिन करो।</p>
+      <h1>नया पासवर्ड बनाओ</h1>
+      <p class="sub">ईमेल वाले लिंक से आप यहाँ आए हैं। नया पासवर्ड लिखो, फिर लॉगिन करो।</p>
       <div class="msg" id="recovery-msg" role="alert"></div>
       <form id="recovery-form">
-        <label for="new-password">नया Password</label>
+        <label for="new-password">नया पासवर्ड</label>
         <input id="new-password" type="password" autocomplete="new-password" required minlength="8" placeholder="कम से कम 8 अक्षर">
-        <label for="new-password2">नया Password दोबारा लिखो</label>
-        <input id="new-password2" type="password" autocomplete="new-password" required minlength="8" placeholder="वही password फिर से">
-        <button class="main-btn" type="submit">Password बदल दो</button>
+        <label for="new-password2">नया पासवर्ड दोबारा लिखो</label>
+        <input id="new-password2" type="password" autocomplete="new-password" required minlength="8" placeholder="वही पासवर्ड फिर से">
+        <button class="main-btn" type="submit">पासवर्ड बदल दो</button>
       </form>
     </div>
   </main>
   <footer style="text-align:center;margin-top:18px;color:var(--muted);font-size:.92rem">
     <a href="index.html" style="color:var(--brand)">होम</a> •
-    <a href="privacy.html" style="color:var(--brand)">Privacy</a> •
-    <a href="legal.html#disclaimer" style="color:var(--brand)">Disclaimer</a> •
-    <a href="legal.html#terms" style="color:var(--brand)">Terms</a> •
-    <a href="legal.html#copyright" style="color:var(--brand)">Copyright</a>
-    <p>यह स्वतंत्र अभ्यास वेबसाइट है — RSSB/RPSC/राजस्थान सरकार से संबंध नहीं। सब कुछ FREE — demo बिना login, पूरा content free login से।</p>
+    <a href="privacy.html" style="color:var(--brand)">गोपनीयता</a> •
+    <a href="legal.html#disclaimer" style="color:var(--brand)">अस्वीकरण</a> •
+    <a href="legal.html#terms" style="color:var(--brand)">शर्तें</a> •
+    <a href="legal.html#copyright" style="color:var(--brand)">कॉपीराइट</a>
+    <p>यह स्वतंत्र अभ्यास वेबसाइट है — RSSB/RPSC/राजस्थान सरकार से संबंध नहीं। सब कुछ मुफ़्त — डेमो बिना लॉगिन, पूरा अध्ययन मुफ़्त लॉगिन से।</p>
     <p><b>© Vishal Vaishnav • Rajasthan PYQ</b> • rajasthanpyq.dpdns.org • Telegram: <a href="https://t.me/rajasthanpyqv" target="_blank" rel="noopener noreferrer" style="color:var(--brand)">t.me/rajasthanpyqv</a></p>
   </footer>
 </div>
 
-<script src="data/auth-config.js?v=185"></script>
-<script src="data/vacancy.js?v=185"></script>
-<script defer src="assets/js/views.js?v=185"></script>
-<script src="assets/js/auth.js?v=185"></script>
+<script src="data/auth-config.js?v=198"></script>
+<script src="data/vacancy.js?v=198"></script>
+<script defer src="assets/js/views.js?v=198"></script>
+<script src="assets/js/auth.js?v=198"></script>
 <script>
 (function () {
   'use strict';
@@ -216,14 +247,14 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     $('recovery-form').addEventListener('submit', function (e) {
       e.preventDefault();
       if ($('new-password').value !== $('new-password2').value) {
-        msg('recovery-msg', 'दोनों password एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false); return;
+        msg('recovery-msg', 'दोनों पासवर्ड एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false); return;
       }
       var rbtn = e.target.querySelector('button[type="submit"]');
       rbtn.disabled = true;
       window.Auth.updatePassword($('new-password').value, recoveryToken).then(function () {
         history.replaceState(null, '', location.pathname);
         show('auth-box');
-        msg('auth-msg', 'Password बदल गया ✓ अब नए password से लॉगिन करो।', true);
+        msg('auth-msg', 'पासवर्ड बदल गया ✓ अब नए पासवर्ड से लॉगिन करो। बाकी फ़ोन बंद कर दिए गए हैं।', true);
       }).catch(function (err) { rbtn.disabled = false; msg('recovery-msg', err.message, false); });
     });
     return;
@@ -233,12 +264,12 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
      phir page reload hokar account box dikhata hai (next surakshit). */
   if (window.Auth.handleOAuthReturn && hash.get('access_token') && !recoveryToken) {
     show('auth-box');
-    msg('auth-msg', 'Google login ho raha hai, ruko…', true);
+    msg('auth-msg', 'Google लॉगिन हो रहा है, रुको…', true);
     window.Auth.handleOAuthReturn().then(function () {
       var nx = new URLSearchParams(location.search).get('next');
       location.href = (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//') === -1) ? nx : 'login.html';
     }).catch(function () {
-      msg('auth-msg', 'Google login poora nahi ho paya. Dobara try karo, ya email se login karo — bina login padhai jaari hai.', false);
+      msg('auth-msg', 'Google लॉगिन पूरा नहीं हो पाया। दोबारा कोशिश करो, या ईमेल से लॉगिन करो — बिना लॉगिन पढ़ाई जारी है।', false);
     });
     return;
   }
@@ -251,7 +282,16 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     try { prof = JSON.parse(localStorage.getItem('ssca_profile_v1') || '{}') || {}; } catch (e) {}
     var myExam = null;
     try { myExam = JSON.parse(localStorage.getItem('ssca_my_exam_v1')); } catch (e) {}
-    $('profile-name').value = prof.name || ''; $('profile-district').value = prof.district || ''; if(window.Auth.photoUrl)window.Auth.photoUrl().then(function(u){if(u){var im=$('profile-photo');im.src=u;im.style.display='block';}});
+    $('profile-name').value = prof.name || ''; $('profile-district').value = prof.district || '';
+    $('profile-education').value = prof.education || ''; $('profile-mobile').value = prof.mobile || '';
+    $('profile-birthyear').value = prof.birthYear || '';
+    function biodataState(p) {
+      var fields = [p.name, p.exam, p.district, p.education, p.mobile, p.birthYear];
+      var done = fields.filter(function (x) { return !!x; }).length;
+      $('biodata-state').textContent = 'बायोडाटा ' + done + '/6 पूरा है' +
+        (done < 6 ? ' — बाकी जानकारी भरने से रिपोर्ट और मार्गदर्शन आपके हिसाब से बनेगा।' : ' ✓ पूरा है।');
+    }
+    biodataState(prof); if(window.Auth.photoUrl)window.Auth.photoUrl().then(function(u){if(u){var im=$('profile-photo');im.src=u;im.style.display='block';}});
     var examSel = $('profile-exam');
     examSel.innerHTML = '<option value="">— भर्ती चुनो —</option>' + (window.VACANCY_ORDER || []).map(function (k) {
       return '<option value="' + k + '">' + window.VACANCIES[k].label + '</option>';
@@ -260,12 +300,19 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     $('profile-save').addEventListener('click', function () {
       var name = $('profile-name').value.trim().slice(0, 60);
       var exam = examSel.value;
+      var bio = { name: name, exam: exam, district: $('profile-district').value.trim().slice(0, 60),
+        education: $('profile-education').value, mobile: $('profile-mobile').value.replace(/[\s-]/g, ''),
+        birthYear: $('profile-birthyear').value.trim() };
+      if (window.Auth.validateBiodata) {
+        var bioBad = window.Auth.validateBiodata(bio);
+        if (bioBad) { msg('account-msg', bioBad, false); return; }
+      }
       try {
-        var old={}; try{old=JSON.parse(localStorage.getItem('ssca_profile_v1')||'{}')||{};}catch(e){} old.name=name; old.exam=exam; old.district=$('profile-district').value.trim().slice(0,60); old.updatedAt=Date.now(); localStorage.setItem('ssca_profile_v1', JSON.stringify(old)); if(window.Auth.saveProfile)window.Auth.saveProfile(old);
+        var old={}; try{old=JSON.parse(localStorage.getItem('ssca_profile_v1')||'{}')||{};}catch(e){} old.name=name; old.exam=exam; old.district=bio.district; old.education=bio.education; old.mobile=bio.mobile; old.birthYear=bio.birthYear; old.updatedAt=Date.now(); biodataState(old); localStorage.setItem('ssca_profile_v1', JSON.stringify(old)); if(window.Auth.saveProfile)window.Auth.saveProfile(old);
         if (exam) localStorage.setItem('ssca_my_exam_v1', JSON.stringify(exam));
         else localStorage.removeItem('ssca_my_exam_v1');
       } catch (e) {}
-      msg('account-msg', 'Save हो गया ✓ नाम और भर्ती इस phone में सुरक्षित हैं और sync में भी जाएँगे। कुछ भी मिटा नहीं।', true);
+      msg('account-msg', 'सहेजा गया ✓ बायोडाटा आपके खाते से जुड़ गया है। कुछ भी मिटा नहीं।', true);
       if (window.Auth.scheduleSync) window.Auth.scheduleSync();
     });
     document.querySelector('[data-auth-status]').textContent = window.Auth.statusText();
@@ -279,7 +326,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     }).catch(function () {});
     $('profile-photo-file').addEventListener('change', function (e) {
       var f = e.target.files && e.target.files[0]; if (!f) return;
-      msg('account-msg', 'Photo save हो रही है…', true);
+      msg('account-msg', 'फ़ोटो सुरक्षित हो रही है…', true);
       window.Auth.uploadPhoto(f).then(function (path) {
         var old={}; try{old=JSON.parse(localStorage.getItem('ssca_profile_v1')||'{}')||{};}catch(x){}
         old.photoPath=path; old.updatedAt=Date.now();
@@ -287,16 +334,28 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
         if(window.Auth.saveProfile)window.Auth.saveProfile(old);
         return window.Auth.photoUrl();
       }).then(function(u){ if(u){var im=$('profile-photo');im.src=u;im.style.display='block';}
-        msg('account-msg','Photo save हो गई ✓',true);
+        msg('account-msg','फ़ोटो सुरक्षित हो गई ✓',true);
       }).catch(function(err){ msg('account-msg', err.message, false); });
     });
     $('sync-btn').addEventListener('click', function () {
       var btn = $('sync-btn'); btn.disabled = true;
       window.Auth.syncNow().then(function (r) {
         btn.disabled = false;
-        msg('account-msg', 'Sync हो गया ✓ कुल ' + (r ? r.mergedKeys : 0) + ' progress हिस्से सुरक्षित हैं, ' +
-          (r ? r.attempts : 0) + ' टेस्ट attempt समेत। कुछ भी मिटा नहीं।', true);
+        msg('account-msg', 'हो गया ✓ कुल ' + (r ? r.mergedKeys : 0) + ' प्रगति हिस्से सुरक्षित हैं, ' +
+          (r ? r.attempts : 0) + ' टेस्ट प्रयास समेत। कुछ भी मिटा नहीं।', true);
       }).catch(function (err) { btn.disabled = false; msg('account-msg', err.message, false); });
+    });
+    $('change-password-btn').addEventListener('click', function () {
+      var np = $('change-password').value;
+      if (np !== $('change-password2').value) {
+        msg('account-msg', 'दोनों पासवर्ड एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false); return;
+      }
+      var cbtn = $('change-password-btn'); cbtn.disabled = true;
+      window.Auth.changePassword(np).then(function () {
+        cbtn.disabled = false;
+        $('change-password').value = ''; $('change-password2').value = '';
+        msg('account-msg', 'पासवर्ड बदल गया ✓ बाकी सभी फ़ोन बंद कर दिए गए हैं।', true);
+      }).catch(function (err) { cbtn.disabled = false; msg('account-msg', err.message, false); });
     });
     $('logout-btn').addEventListener('click', function () {
       window.Auth.signOut().then(function () { location.reload(); });
@@ -308,7 +367,7 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   try {
     if (sessionStorage.getItem('ssca_kicked_v1') || new URLSearchParams(location.search).get('kicked')) {
       sessionStorage.removeItem('ssca_kicked_v1');
-      msg('auth-msg', 'इस account से दूसरे device पर login हो गया है, इसलिए यहाँ logout हो गया। एक account एक ही device पर चलता है। आपकी प्रगति इस phone में सुरक्षित है — दोबारा login करने पर यही device चालू हो जाएगा और दूसरा बंद।', false);
+      msg('auth-msg', 'इस खाते से दूसरे फ़ोन पर लॉगिन हो गया है, इसलिए यहाँ बंद हो गया। एक खाता एक ही फ़ोन पर चलता है। आपकी प्रगति इस फ़ोन में सुरक्षित है — दोबारा लॉगिन करने पर यही फ़ोन चालू हो जाएगा और दूसरा बंद।', false);
     }
   } catch (e) {}
   if (window.Auth.googleEnabled && window.Auth.googleEnabled()) {
@@ -322,17 +381,17 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
   initCaptcha();
   if (hashError) {
     history.replaceState(null, '', location.pathname);
-    msg('auth-msg', 'Email wala link purana ho gaya hai ya pehle istemal ho chuka hai. Neeche email likhkar "Password bhool gaye?" se naya link mangao.', false);
+    msg('auth-msg', 'ईमेल वाला लिंक पुराना हो गया है या पहले इस्तेमाल हो चुका है। नीचे ईमेल लिखकर "पासवर्ड भूल गए?" से नया लिंक मँगाओ।', false);
   }
   function setMode(m) {
     mode = m;
     $('tab-login').setAttribute('aria-selected', m === 'login' ? 'true' : 'false');
     $('tab-signup').setAttribute('aria-selected', m === 'signup' ? 'true' : 'false');
-    $('auth-title').textContent = m === 'login' ? 'वापस स्वागत है 👋' : 'Free Account बनाओ 🎯';
-    $('submit-btn').textContent = m === 'login' ? 'लॉगिन करो' : 'Account बनाओ — Free';
+    $('auth-title').textContent = m === 'login' ? 'वापस स्वागत है 👋' : 'मुफ़्त खाता बनाओ 🎯';
+    $('submit-btn').textContent = m === 'login' ? 'लॉगिन करो' : 'खाता बनाओ — मुफ़्त';
     $('password').setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
     if (m === 'signup') { $('password').setAttribute('minlength', '8'); $('password').placeholder = 'कम से कम 8 अक्षर'; }
-    else { $('password').removeAttribute('minlength'); $('password').placeholder = 'अपना password'; }
+    else { $('password').removeAttribute('minlength'); $('password').placeholder = 'अपना पासवर्ड'; }
     $('pw-hint').hidden = m !== 'signup';
     $('confirm-row').hidden = m !== 'signup';
     $('reset-btn').hidden = m !== 'login';
@@ -354,19 +413,19 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
     var lock = 0, fails = 0;
     try { lock = +localStorage.getItem('ssca_login_lock_v1') || 0; fails = +localStorage.getItem('ssca_login_fails_v1') || 0; } catch (e) {}
     if (Date.now() < lock) {
-      msg('auth-msg', 'बहुत बार गलत कोशिश हो गई। ' + Math.ceil((lock - Date.now()) / 1000) + ' second रुककर दोबारा try करो — तब तक demo पढ़ाई चालू है।', false);
+      msg('auth-msg', 'बहुत बार गलत कोशिश हो गई। ' + Math.ceil((lock - Date.now()) / 1000) + ' सेकंड रुककर दोबारा कोशिश करो — तब तक डेमो पढ़ाई चालू है।', false);
       return;
     }
     if (window.Auth.validateEmail) {
-      var bad = window.Auth.validateEmail(email) ||
+      var bad = window.Auth.validateEmail(email, mode === 'signup') ||
         (mode === 'signup' && window.Auth.validatePassword ? window.Auth.validatePassword(password, email) : '');
       if (bad) { msg('auth-msg', bad, false); return; }
     }
     if (mode === 'signup' && $('password2').value !== password) {
-      msg('auth-msg', 'दोनों password एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false);
+      msg('auth-msg', 'दोनों पासवर्ड एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false);
       $('password2').focus(); return;
     }
-    if (!captchaReady()) { msg('auth-msg', 'Pehle neeche wali suraksha jaanch (captcha) poori karo, phir dobara dabao.', false); return; }
+    if (!captchaReady()) { msg('auth-msg', 'पहले नीचे वाली सुरक्षा जाँच पूरी करो, फिर दोबारा दबाओ।', false); return; }
     var btn = $('submit-btn'); btn.disabled = true;
     btn.textContent = 'रुको, हो रहा है…';
     var work = mode === 'login' ? window.Auth.signIn(email, password, captchaToken) : window.Auth.signUp(email, password, captchaToken);
@@ -375,12 +434,12 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
       try { localStorage.removeItem('ssca_login_fails_v1'); localStorage.removeItem('ssca_login_lock_v1'); } catch (e) {}
       if (r && r.confirmEmail) {
         btn.disabled = false; setMode('login');
-        msg('auth-msg', 'Account बन गया ✓ अपने email में आया confirm link दबाओ, फिर यहाँ लॉगिन करो। इस फोन की प्रगति लॉगिन पर जुड़ जाएगी।', true);
+        msg('auth-msg', 'खाता बन गया ✓ अपने ईमेल में आया पुष्टि वाला लिंक दबाओ, फिर यहाँ लॉगिन करो। इस फ़ोन की प्रगति लॉगिन पर जुड़ जाएगी।', true);
         return;
       }
       msg('auth-msg', r && r.syncError
-        ? 'Login हो गया ✓ Sync अभी नहीं हो पाया — प्रगति इस phone में सुरक्षित है, बाद में अपने आप sync होगी। पढ़ाई पर ले जा रहे हैं…'
-        : 'हो गया ✓ प्रगति sync हो गई, कुछ भी मिटा नहीं। पढ़ाई पर ले जा रहे हैं…', true);
+        ? 'लॉगिन हो गया ✓ प्रगति अभी सर्वर पर नहीं गई — वह इस फ़ोन में सुरक्षित है, बाद में अपने आप जाएगी। पढ़ाई पर ले जा रहे हैं…'
+        : 'हो गया ✓ प्रगति सुरक्षित हो गई, कुछ भी मिटा नहीं। पढ़ाई पर ले जा रहे हैं…', true);
       var nx=new URLSearchParams(location.search).get('next'); setTimeout(function () { location.href = (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//')===-1) ? nx : 'index.html'; }, 900);
     }).catch(function (err) {
       btn.disabled = false; setMode(mode);
@@ -398,26 +457,26 @@ input:focus{outline:3px solid rgba(77,163,232,.45);border-color:var(--brand)}
 
   $('resend-btn').addEventListener('click', function () {
     var email = $('email').value.trim().toLowerCase();
-    if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो, फिर confirm email दोबारा मँगाओ।', false); $('email').focus(); return; }
-    if (!captchaReady()) { msg('auth-msg', 'Pehle suraksha jaanch (captcha) poori karo.', false); return; }
+    if (!email) { msg('auth-msg', 'पहले ऊपर अपना ईमेल लिखो, फिर पुष्टि वाला ईमेल दोबारा मँगाओ।', false); $('email').focus(); return; }
+    if (!captchaReady()) { msg('auth-msg', 'पहले सुरक्षा जाँच पूरी करो।', false); return; }
     var b = $('resend-btn'); b.disabled = true;
     var w = window.Auth.resendConfirmation(email, captchaToken); captchaReset();
     w.then(function () {
-      msg('auth-msg', 'Confirm email भेज दिया ✓ अपना email check करो (spam folder भी), link दबाकर फिर लॉगिन करो।', true);
+      msg('auth-msg', 'पुष्टि वाला ईमेल भेज दिया ✓ अपना ईमेल देखो (स्पैम वाला खाना भी), लिंक दबाकर फिर लॉगिन करो।', true);
       setTimeout(function () { b.disabled = false; }, 60000);
     }).catch(function (err) { b.disabled = false; msg('auth-msg', err.message, false); });
   });
   $('reset-btn').addEventListener('click', function () {
     var email = $('email').value.trim().toLowerCase();
-    if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो, फिर "Password भूल गए?" दबाओ।', false); $('email').focus(); return; }
-    if (!captchaReady()) { msg('auth-msg', 'Pehle neeche wali suraksha jaanch (captcha) poori karo, phir "Password bhool gaye?" dabao.', false); return; }
+    if (!email) { msg('auth-msg', 'पहले ऊपर अपना ईमेल लिखो, फिर "पासवर्ड भूल गए?" दबाओ।', false); $('email').focus(); return; }
+    if (!captchaReady()) { msg('auth-msg', 'पहले नीचे वाली सुरक्षा जाँच पूरी करो, फिर "पासवर्ड भूल गए?" दबाओ।', false); return; }
     var rbtn = $('reset-btn');
-    rbtn.disabled = true; rbtn.textContent = 'Link bheja ja raha hai…';
+    rbtn.disabled = true; rbtn.textContent = 'लिंक भेजा जा रहा है…';
     var resetWork = window.Auth.resetPassword(email, captchaToken); captchaReset(); resetWork.then(function () {
-      msg('auth-msg', 'Agar is email se account hai to password बदलने का link भेज दिया ✓ Email check करो (spam folder भी)। Link na aaye to ek ghante baad dobara try karo — email bhejne ki seema hoti hai, baar-baar dabane se link aur der se aayega.', true);
-      setTimeout(function () { rbtn.disabled = false; rbtn.textContent = 'Password भूल गए?'; }, 60000);
+      msg('auth-msg', 'अगर इस ईमेल से खाता है तो पासवर्ड बदलने का लिंक भेज दिया ✓ ईमेल देखो (स्पैम वाला खाना भी)। लिंक न आए तो एक घंटे बाद दोबारा कोशिश करो — ईमेल भेजने की सीमा होती है, बार-बार दबाने से लिंक और देर से आएगा।', true);
+      setTimeout(function () { rbtn.disabled = false; rbtn.textContent = 'पासवर्ड भूल गए?'; }, 60000);
     }).catch(function (err) {
-      rbtn.disabled = false; rbtn.textContent = 'Password भूल गए?';
+      rbtn.disabled = false; rbtn.textContent = 'पासवर्ड भूल गए?';
       msg('auth-msg', err.message, false);
     });
   });

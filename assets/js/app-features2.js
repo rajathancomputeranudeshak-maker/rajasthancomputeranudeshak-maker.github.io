@@ -218,9 +218,9 @@
   function downloadPack(exam, btn, statusEl) {
     /* Chunk ginati asal qids se hai — meta page se aaye to pehle full. */
     if (!window.TESTS_FULL && window.loadTestsFull) {
-      if (statusEl) statusEl.textContent = 'Test data load ho raha hai…';
+      if (statusEl) statusEl.textContent = 'टेस्ट के आँकड़े आ रहे हैं…';
       window.loadTestsFull().then(function () { downloadPack(exam, btn, statusEl); })
-        .catch(function () { if (statusEl) statusEl.textContent = 'Load nahi hua — internet check karke dobara try karo.'; });
+        .catch(function () { if (statusEl) statusEl.textContent = 'आँकड़े नहीं आए — इंटरनेट जाँचकर दोबारा कोशिश करो।'; });
       return;
     }
     var info = examChunks(exam);

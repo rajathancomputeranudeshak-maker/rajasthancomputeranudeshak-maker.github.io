@@ -126,42 +126,42 @@
   function weakLabel(w) {
     if (!w) return null;
     var label = (window.subjectLabel ? window.subjectLabel(w.subject) : w.subject);
-    return label + ' (' + w.correct + '/' + w.total + ' sahi, ' + w.pct + '%)';
+    return label + ' (' + w.correct + '/' + w.total + ' सही, ' + w.pct + '%)';
   }
 
   function missions(r, when) {
     var m = [];
     m.push(r.backlog > 0
-      ? 'Backlog: ' + r.backlog + ' khuli galti — pehle inka revision'
-      : 'Backlog: khuli galti 0 — galti khata saaf hai');
+      ? 'बची गलती: ' + r.backlog + ' खुली गलती — पहले इनका दोहराव'
+      : 'बची गलती: खुली गलती 0 — गलती खाता साफ़ है');
     m.push(when === 'today' && r.sum.mocks > 0
-      ? 'Mock: aaj ka mock ho gaya (' + r.sum.mocks + ') — result ki galtiyan dekho'
-      : 'Mock: ' + (when === 'today' ? 'aaj' : 'kal') + ' 1 full mock' +
-        (r.examLabel ? ' (' + r.examLabel + ')' : '') + ', samay par');
+      ? 'मॉक: आज का मॉक हो गया (' + r.sum.mocks + ') — परिणाम की गलतियाँ देखो'
+      : 'मॉक: ' + (when === 'today' ? 'आज' : 'कल') + ' 1 पूरा मॉक' +
+        (r.examLabel ? ' (' + r.examLabel + ')' : '') + ', समय पर');
     m.push(r.weak
-      ? 'Kamzor vishay: ' + weakLabel(r.weak) + ' — Roz 20 isi se shuru karo'
-      : 'Roz 20: aaj ke 20 prashn (kamzor vishay ka data abhi nahi hai)');
+      ? 'कमज़ोर विषय: ' + weakLabel(r.weak) + ' — रोज़ 20 इसी से शुरू करो'
+      : 'रोज़ 20: आज के 20 प्रश्न (कमज़ोर विषय के आँकड़े अभी नहीं हैं)');
     return m;
   }
 
   function idea(r) {
     var s = r.sum;
-    if (!s.tests) return 'Aaj test ka data nahi hai — kal pehla kadam: Roz 20 se shuruaat, phir 1 mock.';
-    if (s.e > s.correct && s.e >= 5) return 'E (chhoda) zyada hai (' + s.e + ') — pehle aasan prashn pakke karo, E sirf sach me na aane par.';
-    if (s.wrong > s.correct) return 'Galat (' + s.wrong + ') sahi (' + s.correct + ') se zyada — speed se pehle sahi karna, tukka kam karo.';
-    if (r.weak) return 'Sabse zyada number ' + weakLabel(r.weak) + ' sudharne se badhenge — kal ka pehla ghanta isi ko do.';
-    return 'Aaj ka kaam दर्ज hai — kal wahi samay, wahi kram: backlog, mock, Roz 20.';
+    if (!s.tests) return 'आज टेस्ट के आँकड़े नहीं हैं — कल पहला कदम: रोज़ 20 से शुरुआत, फिर 1 मॉक।';
+    if (s.e > s.correct && s.e >= 5) return 'E (छोड़ा) ज़्यादा है (' + s.e + ') — पहले आसान प्रश्न पक्के करो, E सिर्फ़ सच में न आने पर।';
+    if (s.wrong > s.correct) return 'गलत (' + s.wrong + ') सही (' + s.correct + ') से ज़्यादा — गति से पहले सही करना, तुक्का कम करो।';
+    if (r.weak) return 'सबसे ज़्यादा अंक ' + weakLabel(r.weak) + ' सुधारने से बढ़ेंगे — कल का पहला घंटा इसी को दो।';
+    return 'आज का काम दर्ज है — कल वही समय, वही क्रम: बची गलती, मॉक, रोज़ 20।';
   }
 
   /* Telegram report (Phase-2): bina login seedha bot (aam mission);
      login par 6-ankon ka code banta hai, code bot ko bhejne se report
      student ke apne data se banti hai. Token yahan kabhi nahi aata. */
   function telegramHtml(r) {
-    var sub = '<br><small>🌅 सुबह 10 बजे मिशन • 🌙 रात 11 बजे हिसाब • बंद करने के लिए bot में STOP लिखो।</small>';
+    var sub = '<br><small>🌅 सुबह 10 बजे मिशन • 🌙 रात 11 बजे हिसाब • बंद करने के लिए बॉट में STOP लिखो।</small>';
     if (!r.loggedIn) {
       return '<p style="margin:10px 0 0"><a class="btn" href="' + BOT_URL +
         '" target="_blank" rel="noopener">✈️ Telegram पर रोज़ रिपोर्ट पाओ</a>' + sub +
-        '<br><small>बिना login आम मिशन मिलेंगे — free login करके code जोड़ोगे तो रिपोर्ट आपके अपने data से बनेगी।</small></p>';
+        '<br><small>बिना लॉगिन आम मिशन मिलेंगे — मुफ़्त लॉगिन करके कोड जोड़ोगे तो रिपोर्ट आपके अपने आँकड़ों से बनेगी।</small></p>';
     }
     return '<p style="margin:10px 0 0"><button type="button" class="btn" id="pr-telegram">' +
       '✈️ Telegram पर रोज़ रिपोर्ट पाओ</button> <span id="pr-telegram-code"></span>' + sub + '</p>';
@@ -183,15 +183,15 @@
       var out = document.getElementById('pr-telegram-code');
       var session = read('ssca_auth_session_v1', null);
       if (!session || !session.access_token) {
-        if (out) out.textContent = 'पहले free login करो, फिर code बनेगा।';
+        if (out) out.textContent = 'पहले मुफ़्त लॉगिन करो, फिर कोड बनेगा।';
         return;
       }
       b.disabled = true;
-      if (out) out.textContent = 'Code बन रहा है…';
+      if (out) out.textContent = 'कोड बन रहा है…';
       authConfig(function (cfg) {
         if (!cfg) {
           b.disabled = false;
-          if (out) out.textContent = 'Code नहीं बन पाया — internet check करके दोबारा try करो। पढ़ाई पर कोई असर नहीं।';
+          if (out) out.textContent = 'कोड नहीं बन पाया — इंटरनेट जाँचकर दोबारा कोशिश करो। पढ़ाई पर कोई असर नहीं।';
           return;
         }
         /* Purana access_token (1 ghante me expire) error deta tha —
@@ -228,11 +228,11 @@
         }).then(function (code) {
           b.disabled = false;
           if (typeof code !== 'string' || !/^\d{6}$/.test(code)) throw new Error('code nahi bana');
-          if (out) out.innerHTML = 'Code: <b>' + esc(code) + '</b> (10 मिनट) — ' +
-            '<a href="' + BOT_URL + '" target="_blank" rel="noopener">bot खोलो</a> और ये code भेज दो।';
+          if (out) out.innerHTML = 'कोड: <b>' + esc(code) + '</b> (10 मिनट) — ' +
+            '<a href="' + BOT_URL + '" target="_blank" rel="noopener">बॉट खोलो</a> और यह कोड भेज दो।';
         }).catch(function () {
           b.disabled = false;
-          if (out) out.textContent = 'Code नहीं बन पाया — login/internet check करके दोबारा try करो। पढ़ाई पर कोई असर नहीं।';
+          if (out) out.textContent = 'कोड नहीं बन पाया — लॉगिन/इंटरनेट जाँचकर दोबारा कोशिश करो। पढ़ाई पर कोई असर नहीं।';
         });
         });
       });
@@ -259,30 +259,30 @@
     if (r.mode === 'morning') {
       head = '🌅 सुबह की रिपोर्ट — आज के 3 मिशन' + (r.name ? ', ' + esc(r.name) : '');
       missions(r, 'today').forEach(function (x, i) { lines.push((i + 1) + '. ' + esc(x)); });
-      lines.push('खुला backlog: <b>' + r.backlog + '</b> गलती • Roz 20 आज: <b>' +
+      lines.push('खुली बची गलती: <b>' + r.backlog + '</b> • रोज़ 20 आज: <b>' +
         Math.min(r.rozToday, 20) + '/20</b>');
-      if (!r.hasData) lines.push('आपका पढ़ाई data अभी नहीं है — पहला test देते ही रिपोर्ट personal बन जाएगी।' +
+      if (!r.hasData) lines.push('आपके पढ़ाई के आँकड़े अभी नहीं हैं — पहला टेस्ट देते ही रिपोर्ट आपकी अपनी बन जाएगी।' +
         (r.examLabel ? ' भर्ती: ' + esc(r.examLabel) + '।' : ' पहले अपनी भर्ती चुनो।'));
-      else if (r.prevTests === 0) lines.push('सच: कल कोई test नहीं हुआ — आज mock वाला मिशन छूटना नहीं चाहिए।');
+      else if (r.prevTests === 0) lines.push('सच: कल कोई टेस्ट नहीं हुआ — आज मॉक वाला मिशन छूटना नहीं चाहिए।');
     } else {
       head = '🌙 रात का हिसाब — ' + esc(r.date) + (r.name ? ', ' + esc(r.name) : '');
       if (!r.sum.tests) {
-        lines.push('आज test का <b>data नहीं है</b> — कोई attempt दर्ज नहीं। झूठी तसल्ली नहीं: कल का पहला मिशन Roz 20 + 1 mock है।');
+        lines.push('आज टेस्ट के <b>आँकड़े नहीं हैं</b> — कोई प्रयास दर्ज नहीं। झूठी तसल्ली नहीं: कल का पहला मिशन रोज़ 20 + 1 मॉक है।');
       } else {
-        lines.push('Test: <b>' + r.sum.tests + '</b> (mock ' + r.sum.mocks + ') • सही <b>' + r.sum.correct +
+        lines.push('टेस्ट: <b>' + r.sum.tests + '</b> (मॉक ' + r.sum.mocks + ') • सही <b>' + r.sum.correct +
           '</b> • गलत <b>' + r.sum.wrong + '</b> • छोड़े <b>' + r.sum.skipped + '</b> (E ' + r.sum.e + ')');
-        lines.push('Score: <b>' + r.sum.score + '/' + r.sum.maxScore + '</b>');
+        lines.push('अंक: <b>' + r.sum.score + '/' + r.sum.maxScore + '</b>');
       }
-      lines.push('Backlog बचा: <b>' + r.backlog + '</b> खुली गलती • Roz 20 आज: <b>' +
+      lines.push('बची गलती: <b>' + r.backlog + '</b> खुली गलती • रोज़ 20 आज: <b>' +
         Math.min(r.rozToday, 20) + '/20</b>');
       lines.push(r.weak ? 'कमज़ोर विषय: <b>' + esc(weakLabel(r.weak)) + '</b>'
-                        : 'कमज़ोर विषय: data नहीं है (कम से कम 5 प्रश्न का विषय-data चाहिए)।');
+                        : 'कमज़ोर विषय: आँकड़े नहीं हैं (कम से कम 5 प्रश्न के विषय-आँकड़े चाहिए)।');
       lines.push('<b>कल के 3 मिशन:</b>');
       missions(r, 'tomorrow').forEach(function (x, i) { lines.push((i + 1) + '. ' + esc(x)); });
-      lines.push('💡 आज का idea: ' + esc(idea(r)));
+      lines.push('💡 आज का सुझाव: ' + esc(idea(r)));
     }
     if (!r.loggedIn) {
-      lines.push('<small>बिना login रिपोर्ट सिर्फ़ इसी device के data से है — free login से progress account में sync होगा। Demo FREE, पूरा content free login से।</small>');
+      lines.push('<small>बिना लॉगिन रिपोर्ट सिर्फ़ इसी फ़ोन के आँकड़ों से है — मुफ़्त लॉगिन से प्रगति खाते में सुरक्षित होगी। डेमो मुफ़्त, पूरा अध्ययन मुफ़्त लॉगिन से।</small>');
     }
     host.innerHTML = '<div class="panel" style="margin-bottom:14px">' +
       '<h3 style="margin-bottom:8px">' + head + '</h3>' +
