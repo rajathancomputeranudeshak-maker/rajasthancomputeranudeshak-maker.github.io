@@ -1,6 +1,6 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v279';
+var CACHE = 'ssca-test-series-v280';
 var DATA_CACHE = 'pyqghar-data-v1'; /* data chunk + test pack cache update par nahi mit-ta; pack pehli baar khulne par yahi runtime-cache hota hai, phir test offline bhi turant khulta hai (v225) */
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
