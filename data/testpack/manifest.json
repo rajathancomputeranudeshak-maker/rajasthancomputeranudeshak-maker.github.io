@@ -190,8 +190,8 @@
   },
   "pyq-lib-ldc2026-p1": {
    "q": 125,
-   "bytes": 290936,
-   "sha256": "b9483593f9a08ff2"
+   "bytes": 333573,
+   "sha256": "4792ffb647cf01fb"
   },
   "pyq-lib-ldc2026-p2": {
    "q": 132,
@@ -3390,8 +3390,8 @@
   },
   "mock-ldc-p1-1": {
    "q": 110,
-   "bytes": 253602,
-   "sha256": "a2bc984f8ab3081d"
+   "bytes": 293362,
+   "sha256": "3def98b493ff1d4d"
   },
   "mock-ldc-p2-1": {
    "q": 108,
@@ -3620,8 +3620,8 @@
   },
   "gk-raj-mock-7": {
    "q": 50,
-   "bytes": 94697,
-   "sha256": "a740dd8992b4d037"
+   "bytes": 95442,
+   "sha256": "9a65e8a7c0200f9a"
   },
   "gk-raj-mock-8": {
    "q": 50,
@@ -3670,8 +3670,8 @@
   },
   "gk-india-mock-5": {
    "q": 49,
-   "bytes": 87525,
-   "sha256": "c4bd1a0a874c259a"
+   "bytes": 88171,
+   "sha256": "ff34981cee95267c"
   },
   "gk-india-mock-6": {
    "q": 50,
@@ -3679,5 +3679,5 @@
    "sha256": "3eb8b5121418b269"
   }
  },
- "totalBytes": 63034326
+ "totalBytes": 63118114
 }
