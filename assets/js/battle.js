@@ -158,6 +158,16 @@
     var load = window.loadForQids ? window.loadForQids(b.ids) : Promise.resolve();
     load.then(function () {
       var qs = b.ids.map(function (id) { return window.BANK_BY_ID[id]; }).filter(Boolean);
+      /* Kuch prashn na mile to ek baar poora bank load karke phir jaancho —
+         chunk map kabhi purana ho jaye to bhi paper atke nahi (v274). */
+      if (qs.length < b.ids.length && window.loadBank) {
+        return window.loadBank().then(function () {
+          qs = b.ids.map(function (id) { return window.BANK_BY_ID[id]; }).filter(Boolean);
+          return qs;
+        });
+      }
+      return qs;
+    }).then(function (qs) {
       if (qs.length < b.ids.length) {
         root.innerHTML = '<div class="card"><h2>Paper load नहीं हुआ</h2><p>Network जाँचकर फिर खोलो।</p><p><a class="btn" href="battle.html">Battle पर वापस</a></p></div>';
         return;
