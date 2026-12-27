@@ -1283,3 +1283,27 @@ img.logo-mark{width:150px;height:auto;aspect-ratio:174/60}
   body.has-bottom-nav{padding-bottom:72px}
 }
 @media(min-width:721px){.filters{top:150px}}
+
+/* v256 A-to-Z organise: sab feature 4 saaf box me, halka rang highlight,
+   simple clean — koi chamak/gradient nahi, dark/sepia me bhi chalega. */
+.feat-group{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);
+  border-radius:var(--radius);padding:14px 14px 4px;margin:12px 0;box-shadow:var(--shadow)}
+.feat-group-t{margin:0 0 4px;font-size:17px}
+.feat-group .feature-grid{margin:8px 0 10px}
+.feat-group.g-padhai{border-top-color:var(--green)}
+.feat-group.g-ca{border-top-color:var(--saffron)}
+.feat-group.g-report{border-top-color:var(--teal)}
+.feature-box{border-left:5px solid var(--blue);background:rgba(11,79,138,.045);
+  transition:transform .12s ease,box-shadow .12s ease}
+.g-padhai .feature-box{border-left-color:var(--green);background:rgba(23,138,76,.05)}
+.g-ca .feature-box{border-left-color:var(--saffron);background:rgba(232,118,10,.055)}
+.g-report .feature-box{border-left-color:var(--teal);background:rgba(14,124,123,.05)}
+.feature-box:hover,.feature-box:focus-visible{text-decoration:none;transform:translateY(-2px);
+  box-shadow:0 4px 14px rgba(11,79,138,.14)}
+h2.sec{border-left:5px solid var(--saffron);padding-left:10px}
+.exam-card{transition:transform .12s ease,box-shadow .12s ease}
+.exam-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(11,79,138,.13)}
+.panel.ca-home-card{border-left:5px solid var(--saffron)}
+#calendar{border-left:5px solid var(--teal)}
+#strategy{border-left:5px solid var(--green)}
+@media(max-width:560px){.feat-group{padding:12px 10px 2px}.feature-box{padding:12px}}
