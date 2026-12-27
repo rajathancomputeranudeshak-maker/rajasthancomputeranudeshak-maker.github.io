@@ -62,7 +62,7 @@
     '<section class="panel"><h2 class="sec" style="margin-top:0">मेरा बायोडाटा</h2>' +
       '<p class="sub" id="prof-biodata-state"></p>' +
       '<label for="prof-name">आपका नाम</label>' +
-      '<input id="prof-name" type="text" autocomplete="name" maxlength="60" value="' + esc(name) + '" placeholder="जैसे: राहुल शर्मा" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' +
+      '<input id="prof-name" type="text" autocomplete="name" maxlength="60" value="' + esc(name) + '" placeholder="जैसे: जयेश सुथार" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' +
       '<label for="prof-exam">मेरी भर्ती (बदलने पर पूरी पढ़ाई उसी भर्ती का होगा)</label>' +
       '<select id="prof-exam" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' + examOptions + '</select>' +
       '<label for="prof-district">जिला</label>' +
