@@ -80,8 +80,8 @@
   },
   "pyq-vdo2025": {
    "q": 159,
-   "bytes": 250428,
-   "sha256": "b47073a25ce5785c"
+   "bytes": 325567,
+   "sha256": "693dd5391c8e03cf"
   },
   "pyq-vdom2021": {
    "q": 138,
@@ -3315,13 +3315,13 @@
   },
   "mock-police-3": {
    "q": 150,
-   "bytes": 242000,
-   "sha256": "4f48dec4aa9d0adf"
+   "bytes": 243904,
+   "sha256": "03a8798ca13754d5"
   },
   "mock-police-4": {
    "q": 150,
-   "bytes": 246214,
-   "sha256": "78bbc899f5a92774"
+   "bytes": 247172,
+   "sha256": "602cf11fc3bd4ca5"
   },
   "mock-police-5": {
    "q": 150,
@@ -3330,8 +3330,8 @@
   },
   "mock-police-6": {
    "q": 150,
-   "bytes": 247674,
-   "sha256": "ac123ff69e373a10"
+   "bytes": 248532,
+   "sha256": "ade35b827a3a5ca8"
   },
   "mock-police-7": {
    "q": 150,
@@ -3355,18 +3355,18 @@
   },
   "mock-vdo-1": {
    "q": 160,
-   "bytes": 257311,
-   "sha256": "64539fa5308faee1"
+   "bytes": 280817,
+   "sha256": "ea758cef342ba257"
   },
   "mock-vdo-2": {
    "q": 160,
-   "bytes": 256210,
-   "sha256": "0119ffffe58f8c8a"
+   "bytes": 282026,
+   "sha256": "150839f38e9fd44f"
   },
   "mock-vdo-3": {
    "q": 160,
-   "bytes": 263727,
-   "sha256": "e044956c36d5fc78"
+   "bytes": 280376,
+   "sha256": "75495791798779b9"
   },
   "mock-anu-p1-1": {
    "q": 100,
@@ -3679,5 +3679,5 @@
    "sha256": "dac665fdcc961eeb"
   }
  },
- "totalBytes": 62377346
+ "totalBytes": 62522176
 }
