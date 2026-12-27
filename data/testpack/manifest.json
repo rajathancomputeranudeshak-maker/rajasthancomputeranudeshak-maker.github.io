@@ -175,8 +175,8 @@
   },
   "pyq-lib-cet-sr-2024": {
    "q": 130,
-   "bytes": 226155,
-   "sha256": "aed131a1cecd597f"
+   "bytes": 264531,
+   "sha256": "7ae6a093a2d5016e"
   },
   "pyq-lib-fourth-ds22": {
    "q": 105,
@@ -1910,8 +1910,8 @@
   },
   "topic-pyq-hindi-52": {
    "q": 25,
-   "bytes": 36669,
-   "sha256": "6a76db0fcf88dd05"
+   "bytes": 37479,
+   "sha256": "53f52e64b14ee508"
   },
   "topic-pyq-hindi-53": {
    "q": 25,
@@ -3275,8 +3275,8 @@
   },
   "mock-suchna-2": {
    "q": 150,
-   "bytes": 294089,
-   "sha256": "0d47e3689a60a323"
+   "bytes": 296500,
+   "sha256": "22a031ef08b88d40"
   },
   "ca-mixed-1": {
    "q": 50,
@@ -3385,8 +3385,8 @@
   },
   "mock-cetsr-1": {
    "q": 150,
-   "bytes": 260630,
-   "sha256": "b544c773a3856216"
+   "bytes": 288094,
+   "sha256": "5813daebf99e26d8"
   },
   "mock-ldc-p1-1": {
    "q": 110,
@@ -3590,8 +3590,8 @@
   },
   "gk-raj-mock-1": {
    "q": 49,
-   "bytes": 86397,
-   "sha256": "f0e48d127c5d204c"
+   "bytes": 87125,
+   "sha256": "88583af5282607fa"
   },
   "gk-raj-mock-2": {
    "q": 50,
@@ -3600,8 +3600,8 @@
   },
   "gk-raj-mock-3": {
    "q": 49,
-   "bytes": 83627,
-   "sha256": "135deeeda21e8ad1"
+   "bytes": 84388,
+   "sha256": "d9a3ba856a2dbd98"
   },
   "gk-raj-mock-4": {
    "q": 50,
@@ -3610,8 +3610,8 @@
   },
   "gk-raj-mock-5": {
    "q": 49,
-   "bytes": 83655,
-   "sha256": "02ed5079940a2d51"
+   "bytes": 84456,
+   "sha256": "da6c33a35f27992e"
   },
   "gk-raj-mock-6": {
    "q": 50,
@@ -3630,8 +3630,8 @@
   },
   "gk-raj-mock-9": {
    "q": 50,
-   "bytes": 87231,
-   "sha256": "be25f1971667210f"
+   "bytes": 88119,
+   "sha256": "a9e94498306f21a2"
   },
   "gk-raj-mock-10": {
    "q": 50,
@@ -3645,8 +3645,8 @@
   },
   "gk-raj-mock-12": {
    "q": 50,
-   "bytes": 89609,
-   "sha256": "2189946a72bdbd51"
+   "bytes": 90407,
+   "sha256": "4f15f75c2e2d6ad5"
   },
   "gk-india-mock-1": {
    "q": 50,
@@ -3679,5 +3679,5 @@
    "sha256": "dac665fdcc961eeb"
   }
  },
- "totalBytes": 61700087
+ "totalBytes": 61773124
 }
