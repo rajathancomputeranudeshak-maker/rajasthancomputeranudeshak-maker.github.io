@@ -37,9 +37,17 @@
       '</b></p>';
   }
   function cardHtml(full) {
-    var head = '<div class="saathi-head"><h2>PYQ Ghar Saathi <span class="saathi-badge">FREE</span></h2>' +
-      '<p>Saathi तुम्हारा अपना साथी है — आने वाली परीक्षा के pattern वाला Target Mock, ' +
-      'रोज़ की report और तुम्हारी ग़लतियों की वापसी, सब FREE।</p></div>';
+    /* v258: homepage par Saathi card band box me (Vishal aadesh);
+       saathi.html (full) aur profile par pehle jaisa khula. */
+    var page = (location.pathname.split('/').pop() || 'index.html');
+    var band = !full && (page === 'index.html' || page === '');
+    var head = (band
+      ? '<summary><b>PYQ Ghar Saathi</b> <span class="saathi-badge">FREE</span> <span class="paper-hint">— खोलो</span></summary>' +
+        '<p>Saathi तुम्हारा अपना साथी है — आने वाली परीक्षा के pattern वाला Target Mock, ' +
+        'रोज़ की report और तुम्हारी ग़लतियों की वापसी, सब FREE।</p>'
+      : '<div class="saathi-head"><h2>PYQ Ghar Saathi <span class="saathi-badge">FREE</span></h2>' +
+        '<p>Saathi तुम्हारा अपना साथी है — आने वाली परीक्षा के pattern वाला Target Mock, ' +
+        'रोज़ की report और तुम्हारी ग़लतियों की वापसी, सब FREE।</p></div>');
     var body = full ? featureList()
       : '<p class="saathi-note">Target Mock Series • Telegram पर रोज़ की report • ग़लती वापसी • कमज़ोरी की जाँच • गलती print</p>';
     var cta = user()
@@ -47,7 +55,9 @@
       : '<div class="btn-row"><a class="btn saffron" href="tests.html">बिना login test शुरू करो</a>' +
         '<a class="btn ghost" href="login.html?next=saathi.html">free login करो</a></div>';
     var more = full ? '' : '<p class="saathi-note"><a href="saathi.html"><b>Saathi में क्या-क्या मिलेगा, पूरा देखो →</b></a></p>';
-    return '<section class="panel saathi-card">' + head + body + freeLine() + cta + more + '</section>';
+    return band
+      ? '<details class="panel saathi-card home-box">' + head + body + freeLine() + cta + more + '</details>'
+      : '<section class="panel saathi-card">' + head + body + freeLine() + cta + more + '</section>';
   }
   function hubHtml() {
     return '<section class="panel saathi-card"><h2>तुम्हारी Saathi features <span class="saathi-badge">FREE</span></h2>' +

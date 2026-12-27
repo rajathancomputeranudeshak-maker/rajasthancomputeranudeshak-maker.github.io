@@ -719,10 +719,16 @@
     var main = document.querySelector('main .wrap') || document.querySelector('main');
     if (!main || document.getElementById('g8-entry')) return;
     var g = galtiSummary();
-    var div = document.createElement('div');
-    div.className = 'panel g8-entry'; div.id = 'g8-entry';
-    div.innerHTML = '<b> मेरी पढ़ाई</b> — गलती खाता' + (g.open ? ' (' + g.open + ' खुली)' : '') +
-      ', कमज़ोरी पहचान, Score Blueprint, अपना mock, रविवार पेपर, ज़िला-नक्शा। ' +
+    /* v258: homepage par Meri padhai band box me (Vishal aadesh);
+       baaki pageon par ek-line pravesh pehle jaisa. */
+    var home = (page === 'index.html' || page === '');
+    var div = document.createElement(home ? 'details' : 'div');
+    div.className = 'panel g8-entry' + (home ? ' home-box' : ''); div.id = 'g8-entry';
+    div.innerHTML = (home
+      ? '<summary><b>मेरी पढ़ाई</b> <span class="paper-hint">— गलती खाता' + (g.open ? ' (' + g.open + ' खुली)' : '') + ', खोलो</span></summary><p>गलती खाता' + (g.open ? ' (' + g.open + ' खुली)' : '') +
+        ', कमज़ोरी पहचान, Score Blueprint, अपना mock, रविवार पेपर, ज़िला-नक्शा।</p>'
+      : '<b> मेरी पढ़ाई</b> — गलती खाता' + (g.open ? ' (' + g.open + ' खुली)' : '') +
+        ', कमज़ोरी पहचान, Score Blueprint, अपना mock, रविवार पेपर, ज़िला-नक्शा। ') +
       '<a class="btn small" href="meri-padhai.html">खोलो →</a>';
     main.appendChild(div);
   }

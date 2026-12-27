@@ -150,10 +150,12 @@ if(part1){
 /* Part 3: Revision */
 var part3=document.getElementById('part-revision');
 if(part3){
+ /* v258: khule bade card band box me (Vishal aadesh) — summary par
+    naam + hint, kholne par pura card; link/ginati sab barkarar. */
  part3.innerHTML='<h2 class="sec part-head">3⃣ Revision</h2><div class="top10-grid">'+
-  '<section class="panel"><h3> गलती register</h3><p>'+wrong.length+' खुली गलती — कल, 3रे और 7वें दिन लौटती हैं।</p><a class="btn small" href="progress.html#notebook">खोलो →</a></section>'+
-  '<section class="panel"><h3> रोज़ 20 तथ्य</h3><p>'+(exam?esc(EXAMS[exam][0])+' के अपने असली PYQ से 20 तथ्य, 5 मिनट।':'आपकी भर्ती के अपने असली PYQ से 20 तथ्य, 5 मिनट।')+'</p><a class="btn small" href="coach.html#roz20-btn">आज के 20 खोलो →</a></section>'+
-  '<section class="panel"><h3> 1-Page Revision</h3><p>हर विषय का एक page — परीक्षा से पहले वाली रात के लिए।</p><a class="btn small" href="revision.html">1-Page खोलो →</a></section>'+
-  '<section class="panel"><h3> Current Affairs</h3><p>महीना-दर-महीना, राजस्थान + भारत। World CA नहीं।</p><a class="btn small" href="current-affairs.html">CA page खोलो →</a></section></div>';
+  '<details class="panel home-box"><summary><b>गलती register</b> <span class="paper-hint">— '+wrong.length+' खुली गलती, खोलो</span></summary><p>'+wrong.length+' खुली गलती — कल, 3रे और 7वें दिन लौटती हैं।</p><a class="btn small" href="progress.html#notebook">खोलो →</a></details>'+
+  '<details class="panel home-box"><summary><b>रोज़ 20 तथ्य</b> <span class="paper-hint">— 5 मिनट, खोलो</span></summary><p>'+(exam?esc(EXAMS[exam][0])+' के अपने असली PYQ से 20 तथ्य, 5 मिनट।':'आपकी भर्ती के अपने असली PYQ से 20 तथ्य, 5 मिनट।')+'</p><a class="btn small" href="coach.html#roz20-btn">आज के 20 खोलो →</a></details>'+
+  '<details class="panel home-box"><summary><b>1-Page Revision</b> <span class="paper-hint">— हर विषय एक page, खोलो</span></summary><p>हर विषय का एक page — परीक्षा से पहले वाली रात के लिए।</p><a class="btn small" href="revision.html">1-Page खोलो →</a></details>'+
+  '<details class="panel home-box"><summary><b>Current Affairs</b> <span class="paper-hint">— महीना-दर-महीना, खोलो</span></summary><p>महीना-दर-महीना, राजस्थान + भारत। World CA नहीं।</p><a class="btn small" href="current-affairs.html">CA page खोलो →</a></details></div>';
 }
 })();
