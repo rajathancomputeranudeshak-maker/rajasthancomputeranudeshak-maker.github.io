@@ -1,6 +1,6 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v251';
+var CACHE = 'ssca-test-series-v252';
 var DATA_CACHE = 'pyqghar-data-v1'; /* data chunk + test pack cache update par nahi mit-ta; pack pehli baar khulne par yahi runtime-cache hota hai, phir test offline bhi turant khulta hai (v225) */
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
@@ -13,7 +13,7 @@ var PRECACHE = [
   'assets/js/progress.js?v=220', 'assets/js/pyq.js?v=220', 'assets/js/syllabus.js?v=220', 'assets/js/tests.js?v=220',
   'assets/js/vacancy.js?v=246', 'assets/js/feature389.js?v=225', 'assets/js/guide8.js?v=220', 'data/bank-index.js?v=185', 'data/site-counts.js?v=242', 'data/gk-hub-data.js?v=185', 'data/tests-meta.js?v=185',
   'data/vacancy.js?v=185',
-  'favicon.svg', 'assets/logo-mark.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg', 'manifest.webmanifest'
+  'favicon.svg', 'assets/logo-mark.svg', 'assets/icons/icon.svg', 'assets/icons/icon-maskable.svg', 'assets/icons/icon-192.png', 'manifest.webmanifest'
   /* Bhaari data precache nahi (2026-12-22 audit: precache 2.96MB tha):
      data/tests.js (942 KB; halka tests-meta.js precache me hai taaki
      list page pehli baar se offline khulein), notes.js, notes-india.js, pyq-repeat.js,
