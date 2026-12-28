@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /login.html
+Disallow: /progress.html
+Disallow: /profile.html
+Disallow: /test.html
+Disallow: /diagnostic/
+Disallow: /tools/
 
 Sitemap: https://pyqghar.com/sitemap.xml
