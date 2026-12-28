@@ -25,7 +25,7 @@ wFull.TESTS.forEach((f, i) => {
   assert.ok(!('qids' in m) && !('note' in m), 'meta me qids/note nahi: ' + f.id);
   Object.keys(f).forEach(k => {
     if (k === 'qids' || k === 'note') return;
-    assert.deepStrictEqual(m[k], f[k], k + ' ' + f.id);
+    assert.strictEqual(JSON.stringify(m[k]), JSON.stringify(f[k]), k + ' ' + f.id);
   });
 });
 console.log('meta sync OK:', wMeta.TESTS.length, 'tests');

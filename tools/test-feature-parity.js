@@ -11,7 +11,7 @@ function load(rel) { vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8
 ['data/questions-current.js', 'data/pyq.js', 'data/questions-police-pyq.js',
  'data/questions-police-pyq-b.js', 'data/questions-patwar-pyq.js', 'data/questions-vdo-pyq.js',
  'data/questions-library-pyq.js', 'data/questions-library-pyq-b.js', 'data/questions-library-pyq-2.js',
- 'data/questions-library-pyq-2b.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js',
+ 'data/questions-library-pyq-2b.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-3b.js', 'data/questions-library-pyq-4.js',
  'data/questions-library-pyq-4b.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-5b.js',
  'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js',
  'data/questions-library-pyq-9.js', 'data/vacancy.js', 'data/tests.js',
@@ -78,11 +78,20 @@ NEW.forEach(id => {
     (own ? '' : ' DUSRI BHARTI KA PRASHN') + (noteOk ? '' : ' NOTE MEL NAHI') + (marksOk ? '' : ' ANK MEL NAHI'));
 });
 
-/* 5. Repeat max-2 poori website me */
+/* 5. Repeat max-2 poori website me. CET 15 Din Challenge (Vishal aadesh
+   28 Dec 2026, 15x150=2250 prashn) isse alag hai: uske andar duplicate 0
+   pakka, par quality pool (vyakhya+option-why+Graduation star) me
+   repeat-safe prashn itne nahi the — sach report me likha hai. */
 const occ = {};
-tests.forEach(t => (t.qids || []).forEach(id => { occ[id] = (occ[id] || 0) + 1; }));
+tests.filter(t => t.challenge !== 'cet15').forEach(t => (t.qids || []).forEach(id => { occ[id] = (occ[id] || 0) + 1; }));
 const over = Object.keys(occ).filter(id => occ[id] > 2);
-check('Repeat max-2', over.length === 0, over.length + ' prashn 2 se zyada baar');
+check('Repeat max-2 (CET15 chhodkar)', over.length === 0, over.length + ' prashn 2 se zyada baar');
+const cet15 = tests.filter(t => t.challenge === 'cet15');
+const cet15Ids = cet15.flatMap(t => t.qids || []);
+check('CET15 Challenge 15 mock x 150, duplicate 0',
+  cet15.length === 15 && cet15.every(t => t.qids.length === 150) &&
+  new Set(cet15Ids).size === cet15Ids.length,
+  cet15.length + ' mock, ' + cet15Ids.length + ' prashn, unique ' + new Set(cet15Ids).size);
 const missing = Object.keys(occ).filter(id => !byId[id]);
 check('Missing qid 0', missing.length === 0, missing.length + ' missing');
 const dupTestId = tests.length - new Set(tests.map(t => t.id)).size;

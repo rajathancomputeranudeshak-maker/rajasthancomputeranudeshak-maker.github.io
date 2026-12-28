@@ -31,12 +31,12 @@ const bank = [].concat(window.QUESTIONS_CURRENT || [], window.QUESTIONS_POLICE_P
 const byId = {}; bank.forEach(q => { byId[q.id] = q; });
 const tests = (window.TESTS || []).concat(window.GK_HUB_TESTS || []);
 
-/* 1) Ginati pakki: 20,300 / 735, duplicate 0 */
+/* 1) Ginati pakki: 20,300 / 750 (735 + CET 15 Din Challenge ke 15), duplicate 0 */
 assert.strictEqual(bank.length, 20300, 'bank ginati');
 assert.strictEqual(Object.keys(byId).length, 20300, 'bank duplicate 0');
-assert.strictEqual(tests.length, 735, 'test ginati');
+assert.strictEqual(tests.length, 750, 'test ginati');
 assert.strictEqual(window.SITE_COUNTS.total, 20300, 'SITE_COUNTS total');
-assert.strictEqual(window.SITE_COUNTS.testsTotal, 735, 'SITE_COUNTS tests');
+assert.strictEqual(window.SITE_COUNTS.testsTotal, 750, 'SITE_COUNTS tests');
 const ca = bank.filter(q => String(q.id).indexOf('ca-') === 0).length;
 assert.strictEqual(ca, 317, 'CA ginati');
 assert.strictEqual(bank.length - ca, 19983, 'asal PYQ ginati');
@@ -44,7 +44,7 @@ assert.strictEqual(bank.length - ca, 19983, 'asal PYQ ginati');
 /* 2) Har test ka pack asal data se field-by-field mel khaye */
 const packDir = path.join(root, 'data', 'testpack');
 const files = fs.readdirSync(packDir).filter(f => f.endsWith('.js'));
-assert.strictEqual(files.length, 735, 'pack file ginati');
+assert.strictEqual(files.length, 750, 'pack file ginati');
 let total = 0, max = 0, maxId = '';
 const sizes = [];
 tests.forEach(t => {
@@ -68,14 +68,14 @@ tests.forEach(t => {
   if (bytes > max) { max = bytes; maxId = t.id; }
 });
 sizes.sort((a, b) => a - b);
-console.log('pack mel OK: 735 pack, kul', total, 'byte, beech wala (median)',
+console.log('pack mel OK: 750 pack, kul', total, 'byte, beech wala (median)',
   sizes[Math.floor(sizes.length / 2)], 'byte, sabse bada', maxId, max, 'byte');
 
 /* 3) Manifest mel */
 const man = JSON.parse(fs.readFileSync(path.join(packDir, 'manifest.json'), 'utf8'));
-assert.strictEqual(man.bank, 20300); assert.strictEqual(man.tests, 735);
+assert.strictEqual(man.bank, 20300); assert.strictEqual(man.tests, 750);
 assert.strictEqual(man.totalBytes, total, 'manifest kul byte');
-assert.strictEqual(Object.keys(man.packs).length, 735, 'manifest pack ginati');
+assert.strictEqual(Object.keys(man.packs).length, 750, 'manifest pack ginati');
 
 /* 4) loadTestPack merge simulation: meta page + nakli script loader.
    Student storage pehle/baad ek jaisa rehna chahiye. */
