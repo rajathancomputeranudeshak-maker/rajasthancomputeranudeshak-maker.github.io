@@ -64,6 +64,10 @@
     show('recovery-box');
     $('recovery-form').addEventListener('submit', function (e) {
       e.preventDefault();
+      if ($('new-password').value.length < 8) {
+        msg('recovery-msg', 'नया password कम से कम 8 अक्षर का रखो — अक्षर + अंक मिलाकर मज़बूत बनेगा।', false);
+        $('new-password').focus(); return;
+      }
       if ($('new-password').value !== $('new-password2').value) {
         msg('recovery-msg', 'दोनों password एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false); return;
       }
@@ -119,6 +123,18 @@
     try { prof = JSON.parse(localStorage.getItem('ssca_profile_v1') || '{}') || {}; } catch (e) {}
     var myExam = null;
     try { myExam = JSON.parse(localStorage.getItem('ssca_my_exam_v1')); } catch (e) {}
+    /* Google naam auto-fill: profile me naam khaali ho to Google wala
+       naam bhar do aur save bhi kar do (purana naam kabhi nahi badlega) */
+    if (!prof.name && user.user_metadata) {
+      var gname2 = user.user_metadata.full_name || user.user_metadata.name;
+      if (gname2) {
+        prof.name = String(gname2).slice(0, 60); prof.updatedAt = Date.now();
+        try {
+          localStorage.setItem('ssca_profile_v1', JSON.stringify(prof));
+          if (window.Auth.saveProfile) window.Auth.saveProfile(prof);
+        } catch (e) {}
+      }
+    }
     $('profile-name').value = prof.name || ''; $('profile-district').value = prof.district || '';
     $('profile-education').value = prof.education || ''; $('profile-mobile').value = prof.mobile || '';
     $('profile-birthyear').value = prof.birthYear || '';
@@ -131,6 +147,13 @@
     biodataState(prof);
     if (new URLSearchParams(location.search).get('setup')) {
       msg('account-msg', 'स्वागत है ✓ अब अपनी भर्ती चुनकर बायोडाटा सहेजो — उसके बाद Home पर सिर्फ़ आपकी भर्ती का mission, test, असली पेपर और report तैयार मिलेगा।', true);
+    } else {
+      /* Pehle se login ho to saaf batao — dobara login ki chetaavni nahi */
+      var nx0 = new URLSearchParams(location.search).get('next');
+      var backDest = (nx0 && /^[a-z0-9._/?=&%#-]+$/i.test(nx0) && nx0.indexOf('//') === -1) ? nx0 : 'index.html';
+      msg('account-msg', 'आप पहले से login हो ✓ दोबारा login करने की ज़रूरत नहीं है। प्रगति सुरक्षित है — नीचे से पढ़ाई पर वापस जाओ, या यहीं बायोडाटा देखो।', true);
+      var backLink = document.querySelector('#account-box a.guest');
+      if (backLink) { backLink.href = backDest; backLink.textContent = 'पढ़ाई पर वापस जाओ →'; }
     }
     var examSel = $('profile-exam');
     examSel.innerHTML = '<option value="">— भर्ती चुनो —</option>' + (window.VACANCY_ORDER || []).map(function (k) {
@@ -174,6 +197,10 @@
     });
     $('change-password-btn').addEventListener('click', function () {
       var np = $('change-password').value;
+      if (np.length < 8) {
+        msg('account-msg', 'नया password कम से कम 8 अक्षर का रखो — अक्षर + अंक मिलाकर मज़बूत बनेगा।', false);
+        $('change-password').focus(); return;
+      }
       if (np !== $('change-password2').value) {
         msg('account-msg', 'दोनों password एक जैसे नहीं हैं — दोबारा ध्यान से लिखो।', false); return;
       }
@@ -185,15 +212,29 @@
       }).catch(function (err) { cbtn.disabled = false; msg('account-msg', err.message, false); });
     });
     $('logout-btn').addEventListener('click', function () {
-      window.Auth.signOut().then(function () { location.reload(); });
+      var lb = $('logout-btn');
+      lb.disabled = true; lb.textContent = 'लॉगआउट हो रहा है…';
+      window.Auth.signOut().then(function () {
+        try { sessionStorage.setItem('ssca_logged_out_v1', '1'); } catch (e) {}
+        location.reload();
+      }).catch(function () {
+        try { sessionStorage.setItem('ssca_logged_out_v1', '1'); } catch (e) {}
+        location.reload();
+      });
     });
     return;
   }
 
   show('auth-box');
   try {
-    if (sessionStorage.getItem('ssca_kicked_v1') || new URLSearchParams(location.search).get('kicked')) {
+    if (sessionStorage.getItem('ssca_logged_out_v1')) {
+      sessionStorage.removeItem('ssca_logged_out_v1');
+      msg('auth-msg', 'लॉगआउट हो गया ✓ आपकी प्रगति इस phone में सुरक्षित है, कुछ मिटा नहीं। दोबारा login करने पर वही प्रगति मिलेगी। बिना login भी आधी पढ़ाई चालू है।', true);
+    } else if (sessionStorage.getItem('ssca_kicked_v1') || new URLSearchParams(location.search).get('kicked')) {
       sessionStorage.removeItem('ssca_kicked_v1');
+      /* ?kicked=1 URL me na pada rahe — refresh par purani chetaavni
+         dobara nahi aayegi */
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
       msg('auth-msg', 'इस account से दूसरे phone पर login हो गया है, इसलिए यहाँ बंद हो गया। एक account एक ही phone पर चलता है। आपकी प्रगति इस phone में सुरक्षित है — दोबारा login करने पर यही phone चालू हो जाएगा और दूसरा बंद।', false);
     }
   } catch (e) {}
@@ -263,7 +304,7 @@
     mode = m;
     $('tab-login').setAttribute('aria-selected', m === 'login' ? 'true' : 'false');
     $('tab-signup').setAttribute('aria-selected', m === 'signup' ? 'true' : 'false');
-    $('auth-title').textContent = m === 'login' ? 'Welcome back' : 'free account बनाओ';
+    $('auth-title').textContent = m === 'login' ? 'वापस स्वागत है' : 'free account बनाओ';
     $('submit-btn').textContent = m === 'login' ? 'login करो' : 'account बनाओ — FREE';
     $('password').setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
     if (m === 'signup') { $('password').setAttribute('minlength', '8'); $('password').placeholder = 'कम से कम 8 अक्षर'; }
@@ -273,7 +314,12 @@
     $('signup-fields').hidden = m !== 'signup';
     if (m === 'signup') bhartiReady();
     $('reset-btn').hidden = m !== 'login';
+    $('submit-btn').hidden = false;
     if (otpMode) {
+      /* OTP chalu hai to password ka shabd hi nahi — student confuse
+         hota tha ki password likhe ya code */
+      var pp = $('point-password');
+      if (pp) pp.textContent = 'password याद रखने की ज़रूरत नहीं — email पर आया OTP code ही login है, code किसी को मत बताओ।';
       var pwLabel = document.querySelector('label[for="password"]');
       if (pwLabel) pwLabel.hidden = true;
       $('password').closest('.pw-row').hidden = true;
@@ -284,6 +330,7 @@
       $('submit-btn').textContent = 'email पर OTP code भेजो';
     }
   }
+  setMode('login'); /* pehli baar bhi OTP/password sahi roop dikhe */
   $('tab-login').addEventListener('click', function () { setMode('login'); });
   $('tab-signup').addEventListener('click', function () { setMode('signup'); });
   $('pw-toggle').addEventListener('click', function () {
@@ -294,6 +341,8 @@
 
   $('auth-form').addEventListener('submit', function (e) {
     e.preventDefault();
+    /* OTP box khula ho to Enter = code jaancho, naya code mat bhejo */
+    if (otpMode && !$('otp-box').hidden) { $('otp-verify-btn').click(); return; }
     var email = $('email').value.trim().toLowerCase();
     var password = $('password').value;
     /* Galat koshishon par thodi der rok (is device par) — password
@@ -303,6 +352,14 @@
     if (Date.now() < lock) {
       msg('auth-msg', 'बहुत बार गलत कोशिश हो गई। ' + Math.ceil((lock - Date.now()) / 1000) + ' सेकंड रुककर दोबारा कोशिश करो — तब तक Demo पढ़ाई चालू है।', false);
       return;
+    }
+    if (!email) {
+      msg('auth-msg', 'पहले अपना email लिखो — जैसे naam@gmail.com', false);
+      $('email').focus(); return;
+    }
+    if (!otpMode && !password) {
+      msg('auth-msg', 'password लिखो।', false);
+      $('password').focus(); return;
     }
     if (window.Auth.validateEmail) {
       var bad = window.Auth.validateEmail(email, mode === 'signup') ||
@@ -374,7 +431,9 @@
       otpEmail = email;
       otpCooldownUntil = Date.now() + 60000;
       btn.disabled = false; setMode(mode);
+      btn.hidden = true; /* ab kaam sirf code likhna hai */
       $('otp-box').hidden = false;
+      updateOtpCount();
       $('otp-code').value = ''; $('otp-code').focus();
       msg('auth-msg', 'OTP code आपके email पर भेज दिया ✓ email खोलकर 6 अंकों का code नीचे लिखो। code किसी को मत बताओ।', true);
     }).catch(function (err) {
@@ -388,9 +447,27 @@
     if (!captchaReady()) { msg('auth-msg', 'पहले सुरक्षा जाँच पूरी करो, फिर नया code मँगाओ।', false); return; }
     sendOtp(email);
   });
+  function updateOtpCount() {
+    var n = $('otp-code').value.replace(/\D/g, '').length;
+    var el = $('otp-count');
+    if (el) el.textContent = n + '/6 अंक लिखे हैं' +
+      (n === 6 ? ' ✓ अब नीचे वाला button दबाओ।' : ' — पूरे 6 अंक लिखो।');
+    return n;
+  }
+  $('otp-code').addEventListener('input', function () {
+    var v = $('otp-code').value.replace(/\D/g, '').slice(0, 6);
+    if ($('otp-code').value !== v) $('otp-code').value = v;
+    updateOtpCount();
+  });
   $('otp-verify-btn').addEventListener('click', function () {
     var email = otpEmail || $('email').value.trim().toLowerCase();
     var code = $('otp-code').value.replace(/\D/g, '');
+    /* Adhoora code galat koshish nahi gina jayega — saaf Hindi error */
+    if (code.length !== 6) {
+      msg('auth-msg', 'OTP code पूरे 6 अंकों का होता है — अभी ' + code.length +
+        ' अंक लिखे हैं। email में आया पूरा code लिखो।', false);
+      $('otp-code').focus(); return;
+    }
     if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो और OTP code मँगाओ।', false); return; }
     var lock = 0;
     try { lock = +localStorage.getItem('ssca_login_lock_v1') || 0; } catch (e) {}

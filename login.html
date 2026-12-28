@@ -125,7 +125,7 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
     </div>
 
     <div id="auth-box" hidden>
-      <h1 id="auth-title">Welcome back</h1>
+      <h1 id="auth-title">वापस स्वागत है</h1>
       <p class="sub">login बिल्कुल <b>FREE</b> है। login से आपकी प्रगति — test, गलती खाता, mission — हर phone में सुरक्षित रहेगी। सब कुछ FREE है — आधे test बिना login, बाकी free login से।</p>
       <div id="google-box" hidden>
         <button class="google-btn" id="google-btn" type="button">Google से login करो</button>
@@ -137,7 +137,7 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
         <button type="button" id="tab-signup" aria-selected="false">नया account</button>
       </div>
       <div class="msg" id="auth-msg" role="alert"></div>
-      <form id="auth-form">
+      <form id="auth-form" novalidate>
         <div id="signup-fields" hidden>
           <p class="sub" style="margin:0">पहले अपना परिचय दो — account बनते ही आपकी भर्ती का पूरी पढ़ाई तैयार मिलेगा।</p>
           <label for="signup-name">पूरा नाम</label>
@@ -173,7 +173,8 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
         <button class="main-btn" id="submit-btn" type="submit">login करो</button>
         <div id="otp-box" hidden>
           <label for="otp-code">email में आया 6 अंकों का OTP code</label>
-          <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="जैसे: 123456">
+          <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-describedby="otp-count" placeholder="जैसे: 123456">
+          <p class="trust-note" id="otp-count" role="status">0/6 अंक लिखे हैं — पूरे 6 अंक लिखो।</p>
           <button class="main-btn" id="otp-verify-btn" type="button">code जाँचकर login करो</button>
           <button class="link-btn" id="otp-resend-btn" type="button">नया code भेजो</button>
           <p class="trust-note">code सिर्फ़ आपके email में आता है — PYQ Ghar का कोई आदमी code कभी नहीं माँगेगा। किसी को code मत बताओ।</p>
@@ -185,7 +186,7 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
       <ul class="points">
         <li>सब कुछ FREE है — आधे test बिना login, बाकी free login से।</li>
         <li>इस phone की पुरानी प्रगति login पर जुड़ जाएगी, मिटेगी नहीं।</li>
-        <li>password हम नहीं देखते — सुरक्षित सर्वर पर रहता है।</li>
+        <li id="point-password">password हम नहीं देखते — सुरक्षित सर्वर पर रहता है।</li>
         <li>एक account एक ही phone पर चलेगा — दूसरे phone पर login करते ही पहला अपने आप बंद हो जाएगा।</li>
         <li>एक email से एक ही account बनेगा — बिंदु (.) या + लगाकर दूसरा account नहीं बनेगा। अपना असली email ही लिखो।</li>
       </ul>
@@ -195,7 +196,7 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
       <h1>नया password बनाओ</h1>
       <p class="sub">email वाले लिंक से आप यहाँ आए हैं। नया password लिखो, फिर login करो।</p>
       <div class="msg" id="recovery-msg" role="alert"></div>
-      <form id="recovery-form">
+      <form id="recovery-form" novalidate>
         <label for="new-password">नया password</label>
         <input id="new-password" type="password" autocomplete="new-password" required minlength="8" placeholder="कम से कम 8 अक्षर">
         <label for="new-password2">नया password दोबारा लिखो</label>
@@ -218,7 +219,7 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
 <script src="data/auth-config.js?v=250"></script>
 <script src="data/vacancy.js?v=202"></script>
 <script defer src="assets/js/views.js?v=220"></script>
-<script src="assets/js/auth.js?v=248"></script>
-<script src="assets/js/login-page.js?v=248"></script>
+<script src="assets/js/auth.js?v=300"></script>
+<script src="assets/js/login-page.js?v=300"></script>
 </body>
 </html>

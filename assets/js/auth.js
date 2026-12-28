@@ -438,7 +438,12 @@
       access_token: s.access_token,
       refresh_token: s.refresh_token || '',
       expires_at: s.expires_at || (Math.floor(Date.now() / 1000) + (s.expires_in || 3600)),
-      user: s.user ? { id: s.user.id, email: s.user.email, email_confirmed_at: s.user.email_confirmed_at || null } : (session() || {}).user || null
+      user: s.user ? { id: s.user.id, email: s.user.email, email_confirmed_at: s.user.email_confirmed_at || null,
+        user_metadata: s.user.user_metadata ? {
+          full_name: String(s.user.user_metadata.full_name || '').slice(0, 60),
+          name: String(s.user.user_metadata.name || '').slice(0, 60)
+        } : ((session() || {}).user || {}).user_metadata || null
+      } : (session() || {}).user || null
     });
   }
   function clearSession() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
@@ -875,13 +880,14 @@
     a.id = 'header-login';
     a.className = 'pref-btn header-login';
     a.href = root + 'login.html';
-    a.style.minHeight = '44px';
+    a.style.minHeight = '48px';
     a.style.display = 'inline-flex';
     a.style.alignItems = 'center';
     var prof = read('ssca_profile_v1', null);
     /* Header me sirf pehla naam: poora naam mobile par lipat kar bada
        gola ban jata tha aur menu screen se bahar kat jata tha. */
-    var firstName = String((prof && prof.name) || String(u && u.email || 'Account').split('@')[0]).trim().split(/\s+/)[0];
+    var googleName = u && u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name);
+    var firstName = String((prof && prof.name) || googleName || String(u && u.email || 'Account').split('@')[0]).trim().split(/\s+/)[0];
     a.textContent = u ? firstName : 'login';
     a.title = u ? 'मेरा account और प्रगति' : 'login करो — प्रगति हर phone में सुरक्षित';
     var search = bar.querySelector('.header-search');
