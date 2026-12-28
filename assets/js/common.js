@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v297';
+  window.SITE_VER = 'v298';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd294';
@@ -641,13 +641,13 @@
     /* Copy-paste backup code — dusre phone/domain par bina file ke le jaane ke liye */
     exportCode: function () {
       var json = JSON.stringify(window.Backup.exportData());
-      return 'SSCA1.' + btoa(unescape(encodeURIComponent(json)));
+      return 'PYQG.' + btoa(unescape(encodeURIComponent(json)));
     },
     importCode: function (code) {
       code = String(code || '').trim();
-      if (code.indexOf('SSCA1.') !== 0) throw new Error('यह सही सुरक्षा-कोड नहीं है (SSCA1. से शुरू होना चाहिए)।');
+      if (code.indexOf('PYQG.') !== 0 && code.indexOf('SSCA1.') !== 0) throw new Error('यह सही सुरक्षा-कोड नहीं है (PYQG. से शुरू होना चाहिए)।');
       var json;
-      try { json = decodeURIComponent(escape(atob(code.slice(6)))); }
+      try { json = decodeURIComponent(escape(atob(code.slice(code.indexOf('.')+1)))); }
       catch (e) { throw new Error('सुरक्षा-कोड अधूरा या खराब है — पूरा कोड दोबारा नकल करो।'); }
       return window.Backup.importData(JSON.parse(json));
     }

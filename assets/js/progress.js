@@ -123,7 +123,7 @@
     '<input type="file" id="backup-file" accept="application/json,.json" hidden>' +
     '<button class="btn ghost" id="backup-code-copy" type="button"> Backup Code Copy करें</button></div>' +
     '<p class="sub">दूसरे phone/domain पर ले जाना हो तो code copy करके वहाँ नीचे paste कर दें — file की ज़रूरत नहीं। Progress इसी device में IndexedDB में भी auto-mirror होती है, localStorage clear होने पर वापस आ जाती है।</p>' +
-    '<div class="btn-row"><input id="backup-code-input" type="text" placeholder="यहाँ backup code paste करें (SSCA1.…)" style="flex:1;min-width:220px;padding:10px;border:1px solid var(--border,#ccc);border-radius:8px">' +
+    '<div class="btn-row"><input id="backup-code-input" type="text" placeholder="यहाँ backup code paste करें (PYQG.…)" style="flex:1;min-width:220px;padding:10px;border:1px solid var(--border,#ccc);border-radius:8px">' +
     '<button class="btn" id="backup-code-import" type="button">Code से Restore करें</button></div>' +
     '<p id="backup-msg" class="sub"></p></div>';
   function bindBackup() {
