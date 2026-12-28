@@ -57,10 +57,15 @@ smUrls.forEach(u => {
   const f = u === '' ? path.join(ROOT, 'index.html') : path.join(ROOT, u);
   if (!fs.existsSync(f)) errors.push('sitemap: file nahi hai -> ' + u);
 });
-pages.forEach(p => { if (!smUrls.includes(p)) errors.push('sitemap me nahi: ' + p); });
+/* v301: subject/maths.html numeracy me mila diya — sitemap se bahar jaan-bujh kar */
+pages.forEach(p => { if (p !== 'subject/maths.html' && !smUrls.includes(p)) errors.push('sitemap me nahi: ' + p); });
+['login.html','progress.html','profile.html','test.html','subject/maths.html'].forEach(p => {
+  if (smUrls.includes(p)) errors.push('private/merged page sitemap me hai: ' + p); });
 if (new Set(smUrls).size !== smUrls.length) errors.push('sitemap me duplicate URL');
 const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
 if (!robots.includes('Sitemap: https://pyqghar.com/sitemap.xml')) errors.push('robots.txt me sitemap line nahi');
+['/login.html','/progress.html','/profile.html','/test.html','/diagnostic/'].forEach(p => {
+  if (!robots.includes('Disallow: ' + p)) errors.push('robots me disallow nahi: ' + p); });
 
 console.log('page jaanche:', pages.length, '| kul aakaar:', (totalBytes / 1024).toFixed(0), 'KB',
   '| sabse bada:', maxPage[0], (maxPage[1] / 1024).toFixed(1), 'KB',

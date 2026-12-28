@@ -27,7 +27,7 @@ const BANK_CHUNKS = ['data/questions-current.js', 'data/pyq.js',
   'data/questions-patwar-pyq.js', 'data/questions-vdo-pyq.js',
   'data/questions-library-pyq.js', 'data/questions-library-pyq-b.js',
   'data/questions-library-pyq-2.js', 'data/questions-library-pyq-2b.js',
-  'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js',
+  'data/questions-library-pyq-3.js', 'data/questions-library-pyq-3b.js', 'data/questions-library-pyq-4.js',
   'data/questions-library-pyq-4b.js', 'data/questions-library-pyq-5.js',
   'data/questions-library-pyq-5b.js', 'data/questions-library-pyq-6.js',
   'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js',
@@ -66,7 +66,7 @@ const SUBJECTS = {
   district: ['Jila Vishesh', 'जिला विशेष'], culture: ['Rajasthan Kala Sanskriti', 'कला एवं संस्कृति'],
   polity: ['Rajasthan Rajniti', 'राजनीति एवं प्रशासन'], economy: ['Rajasthan Arthvyavastha', 'अर्थव्यवस्था एवं योजनाएँ'],
   law: ['Mahila Bal Kanoon', 'महिला/बाल अधिकार एवं कानून'], hindi: ['Hindi Vyakaran', 'सामान्य हिंदी'],
-  english: ['General English', 'General English'], maths: ['Maths', 'गणित (Maths)'],
+  english: ['General English', 'General English'], maths: ['Maths', 'गणित एवं DI'] /* v301 maths+numeracy ek naam */,
   sanskrit: ['Sanskrit', 'संस्कृत'], revenue: ['Bhu Abhilekh Rajsav', 'भूमि अभिलेख एवं राजस्व'],
   panchayat: ['Panchayati Raj', 'पंचायती राज एवं ग्रामीण विकास'], science: ['Samanya Vigyan', 'सामान्य विज्ञान'],
   reasoning: ['Reasoning', 'तर्कशक्ति (Reasoning)'], numeracy: ['Maths DI', 'गणित एवं DI'],
@@ -137,14 +137,15 @@ function sampleQuestions(qids, n) {
 function sampleHtml(qs, sourceLine) {
   if (!qs.length) return '';
   const items = qs.map((q, i) => {
-    const opts = q.options.map((o, j) =>
-      '<li' + (j === q.answer ? ' style="font-weight:700"' : '') + '>' + esc(o) +
-      (j === q.answer ? ' — सही उत्तर' : '') + '</li>').join('');
+    /* v301: jawab khula nahi — toggle ke peeche, student pehle khud soche */
+    const opts = q.options.map(o => '<li>' + esc(o) + '</li>').join('');
     let expl = cleanExpl(q.explanation);
     if (Array.from(expl).length > 620) expl = Array.from(expl).slice(0, 617).join('') + '…';
     return '<section class="panel" style="margin-top:14px"><h3>नमूना प्रश्न ' + (i + 1) + '</h3>' +
       '<p>' + esc(q.q) + '</p><ol>' + opts + '</ol>' +
-      '<p><b>व्याख्या:</b> ' + esc(expl) + '</p>' +
+      '<details class="ans-reveal"><summary>उत्तर देखें / Reveal Answer</summary>' +
+      '<p class="ans-line"><b>सही उत्तर:</b> ' + esc(q.options[q.answer]) + '</p>' +
+      '<p><b>व्याख्या:</b> ' + esc(expl) + '</p></details>' +
       (sourceLine ? '<p class="sub">' + esc(sourceLine(q)) + '</p>' : '') + '</section>';
   }).join('\n');
   return '<h2 class="sec">नमूना प्रश्न — व्याख्या के साथ</h2>\n' + items;
@@ -317,10 +318,13 @@ bhartiPapers.forEach(t => {
 {
   const HOT = ['cetgrad','patwar','vdo','jracct','police'];
   const groups = [...HOT, ...ORDER.filter(e => !HOT.includes(e))].filter(e => paperByExam[e]).map(e =>
-    '<section class="panel" style="margin-top:14px"><h3><a href="../bharti/' + e + '.html">' + esc(VAC[e].label) +
-    '</a> — ' + paperByExam[e].length + ' paper</h3><ul class="note-points">' +
+    /* v257: paper list band box me — scroll kam, link HTML me (SEO barkarar) */
+    '<details class="panel paper-group" style="margin-top:14px"><summary><b>' + esc(VAC[e].label) +
+    '</b> — ' + paperByExam[e].length + ' paper <span class="paper-hint">· खोलकर paper चुनो</span></summary>' +
+    '<p class="sub" style="margin:10px 0"><a href="../bharti/' + e + '.html">' + esc(VAC[e].label) +
+    ' — भर्ती page खोलो</a></p><ul class="note-points">' +
     paperByExam[e].map(t => '<li><a href="' + slugify(t.id.replace(/^pyq-/, '')) + '.html">' + esc(t.title) +
-      '</a> (' + (t.qids || []).length + ' प्रश्न)</li>').join('') + '</ul></section>').join('\n');
+      '</a> (' + (t.qids || []).length + ' प्रश्न)</li>').join('') + '</ul></details>').join('\n');
   const title = 'Rajasthan PYQ Paper Jawab Sahit — पुराने paper FREE test | PYQ Ghar';
   const desc = desc155('Rajasthan ke ' + bhartiPapers.length + ' purane PYQ paper jawab sahit — CET, Patwar, VDO, Police, Junior Accountant samet 23 bharti, FREE mock test.');
   const body = '<h1 class="sec" style="margin-top:0">असली PYQ paper — भर्ती-वार</h1>\n' +
@@ -504,8 +508,10 @@ months.forEach((m, idx) => {
   const smPath = path.join(ROOT, 'sitemap.xml');
   const old = fs.existsSync(smPath) ? fs.readFileSync(smPath, 'utf8') : '';
   const oldUrls = [...old.matchAll(/<loc>https:\/\/pyqghar\.com\/([^<]*)<\/loc>/g)].map(m => m[1]);
-  /* saathi.html: premium band hai, sitemap se hatao (page file nahi chhui) */
-  const kept = oldUrls.filter(u => u !== 'saathi.html');
+  /* v301: private/merged page sitemap me nahi (robots me bhi disallow) */
+  const PRIVATE = ['404.html','login.html','profile.html','progress.html','test.html',
+    'diagnostic/index.html','subject/maths.html'];
+  const kept = oldUrls.filter(u => !PRIVATE.includes(u));
   const all = [...new Set([...kept, ...sitemapNew])];
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

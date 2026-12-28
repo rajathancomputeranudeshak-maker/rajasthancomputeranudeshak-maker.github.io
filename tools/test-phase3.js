@@ -55,7 +55,7 @@ ok(testsJs.includes("history.pushState({ pyqTests: 1 }") &&
 
 /* 13) English toggle / mishran / CA Hindi / theory jawab */
 const common = read('assets/js/common.js');
-ok(common.includes("window.SITE_VER = 'v300'"), '13: SITE_VER v300');
+ok(common.includes("window.SITE_VER = 'v301'"), '13: SITE_VER v301 (Phase-4 me badha)');
 ok(!common.includes('pref-lang') && common.includes("prefs.lang = 'hi'"),
   '13: aadha English screen toggle hataya, screen Hindi');
 const attempt = read('assets/js/attempt.js');
@@ -102,7 +102,7 @@ ok(loginPage.includes('ssca_logged_out_v1') && loginPage.includes('लॉगआ�
   '15: logout ke baad sandesh');
 
 /* Cache */
-ok(read('sw.js').includes("var CACHE = 'ssca-test-series-v301'"), 'cache v301 (sw.js aakhir me jayega)');
+ok(read('sw.js').includes("var CACHE = 'ssca-test-series-v302'"), 'cache v302 (Phase-4, sw.js aakhir me jayega)');
 
 console.log('\nPhase-3 jaanch: ' + pass + ' pass, ' + fail + ' fail');
 process.exit(fail ? 1 : 0);
