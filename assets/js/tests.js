@@ -16,18 +16,142 @@
     page: 1
   };
   if (state.subject !== 'all' && !(window.SUBJECTS && window.SUBJECTS[state.subject])) state.subject = 'all';
+  state.qRaw = (params.get('q') || '').trim();
+  /* PHASE3-SEARCH-START: Hindi-English paryaay khoj. Student 'bhugol',
+     'geography' ya 'भूगोल' — teeno likhe, ek hi test mile. Har shabd
+     alag jaancha jaata hai (police mock = dono shabd milne chahiye). */
+  var SYNONYMS = [
+    ['भूगोल', 'geography', 'bhugol'],
+    ['इतिहास', 'history', 'itihas'],
+    ['राजनीति', 'polity', 'politics', 'rajneeti', 'राजव्यवस्था'],
+    ['अर्थशास्त्र', 'economics', 'arthashastra', 'अर्थव्यवस्था', 'economy'],
+    ['गणित', 'maths', 'math', 'mathematics', 'ganit'],
+    ['तर्क', 'reasoning', 'tark', 'रीजनिंग'],
+    ['विज्ञान', 'science', 'vigyan'],
+    ['कंप्यूटर', 'computer', 'कम्प्यूटर'],
+    ['हिंदी', 'hindi'],
+    ['अंग्रेजी', 'english', 'angreji', 'अंग्रेज़ी'],
+    ['संस्कृत', 'sanskrit'],
+    ['करेंट', 'current', 'अफेयर्स', 'affairs', 'ca', 'समसामयिक'],
+    ['मॉक', 'mock'],
+    ['पेपर', 'paper', 'pyq', 'पिछला', 'पुराना'],
+    ['राजस्थान', 'rajasthan'],
+    ['भारत', 'india', 'भारतीय'],
+    ['पुलिस', 'police'],
+    ['कांस्टेबल', 'constable'],
+    ['पटवार', 'patwar'],
+    ['अध्यापक', 'teacher', 'reet', 'रीट'],
+    ['व्याख्याता', 'lecturer'],
+    ['कृषि', 'agriculture', 'agri', 'krishi'],
+    ['प्रयोगशाला', 'laboratory', 'lab', 'labassistant'],
+    ['जेल', 'jail', 'प्रहरी', 'prahari'],
+    ['वन', 'forest', 'van', 'रक्षक', 'rakshak', 'वनपाल', 'vanpal'],
+    ['महिला', 'women', 'mahila', 'पर्यवेक्षक', 'supervisor'],
+    ['लेखाकार', 'accountant', 'junioraccountant'],
+    ['सूचना', 'informatics', 'suchna', 'सहायक', 'assistant'],
+    ['अनुदेशक', 'instructor', 'anudeshak'],
+    ['परिचर', 'attendant', 'pashu', 'पशु'],
+    ['चतुर्थ', 'fourth', 'classiv', 'श्रेणी'],
+    ['स्नातक', 'graduate', 'graduation', 'cetgrad'],
+    ['वरिष्ठ', 'senior', 'माध्यमिक', 'secondary', 'cetsr'],
+    ['कनिष्ठ', 'junior', 'ldc', 'clerk'],
+    ['ग्राम', 'vdo', 'विकास', 'अधिकारी'],
+    ['सामान्य', 'general', 'gk', 'ज्ञान'],
+    ['विषय', 'topic'],
+    ['कला', 'culture', 'संस्कृति', 'sanskriti'],
+    ['पर्यावरण', 'environment', 'paryavaran'],
+    ['शिक्षा', 'pedagogy', 'शिक्षाशास्त्र', 'education'],
+    ['बाल', 'child', 'विकास'],
+    ['नगर', 'municipal', 'eoro', 'निकाय'],
+    ['ras', 'आरएएस', 'प्रारम्भिक', 'prelims'],
+    ['si', 'उपनिरीक्षक', 'प्लाटून']
+  ];
+  function normSearch(t) {
+    return String(t == null ? '' : t).toLowerCase()
+      .replace(/[\u093c\u200c\u200d]/g, '')
+      .replace(/[^\u0900-\u097fa-z0-9]+/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function expandToken(tok) {
+    for (var i = 0; i < SYNONYMS.length; i++) {
+      var g = SYNONYMS[i].map(normSearch);
+      if (g.indexOf(tok) !== -1) return g;
+    }
+    return [tok];
+  }
+  function searchMatch(haystack, query) {
+    var q = normSearch(query);
+    if (!q) return true;
+    var hay = ' ' + normSearch(haystack) + ' ';
+    var hayFlat = hay.replace(/ /g, '');
+    return q.split(' ').every(function (tok) {
+      return expandToken(tok).some(function (alt) {
+        /* Chhote English shabd (ca, si, gk, lab) sirf poore shabd ke
+           roop me — warna 'ca' har dusre title me ghus jaata tha. */
+        if (/^[a-z]{1,3}$/.test(alt)) return hay.indexOf(' ' + alt + ' ') !== -1;
+        return hay.indexOf(alt) !== -1 || hayFlat.indexOf(alt.replace(/ /g, '')) !== -1;
+      });
+    });
+  }
+  /* PHASE3-SEARCH-END */
+
+  /* --- Back sync: filter/search URL me rahe, browser Back dabane par
+     pichhli khoj wapas aaye (page chhodkar nahi). --- */
+  var restoring = false, searchPushTimer = null, lastPushedQ = state.qRaw;
+  function stateUrl() {
+    var u = new URLSearchParams();
+    if (state.exam !== 'all') u.set('exam', state.exam);
+    if (state.type !== 'all') u.set('type', state.type);
+    if (state.subject !== 'all') u.set('subject', state.subject);
+    if (state.status !== 'all') u.set('status', state.status);
+    if (state.sort !== 'default') u.set('sort', state.sort);
+    if (state.qRaw) u.set('q', state.qRaw);
+    var qs = u.toString();
+    return location.pathname + (qs ? '?' + qs : '');
+  }
+  function syncUrl(push) {
+    if (restoring) return;
+    try {
+      if (push) history.pushState({ pyqTests: 1 }, '', stateUrl());
+      else history.replaceState({ pyqTests: 1 }, '', stateUrl());
+      lastPushedQ = state.qRaw;
+    } catch (e) {}
+  }
+  window.addEventListener('popstate', function () {
+    var p = new URLSearchParams(location.search);
+    restoring = true;
+    state.exam = EXAM_KEYS.indexOf(p.get('exam')) !== -1 ? p.get('exam') : 'all';
+    state.type = ['all', 'topic', 'mock', 'pyq'].indexOf(p.get('type')) !== -1 ? p.get('type') : 'all';
+    state.subject = (p.get('subject') && window.SUBJECTS && window.SUBJECTS[p.get('subject')]) ? p.get('subject') : 'all';
+    state.status = ['all', 'attempted', 'pending'].indexOf(p.get('status')) !== -1 ? p.get('status') : 'all';
+    state.sort = ['default', 'pending-first', 'attempted-first', 'name', 'unseen-first'].indexOf(p.get('sort')) !== -1 ? p.get('sort') : 'default';
+    state.qRaw = (p.get('q') || '').trim();
+    state.q = state.qRaw.toLowerCase();
+    state.page = 1;
+    lastPushedQ = state.qRaw;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-k]'), function (c) {
+      c.classList.toggle('on', state[c.getAttribute('data-k')] === c.getAttribute('data-v'));
+    });
+    var se = document.getElementById('f-search');
+    if (se) se.value = state.qRaw;
+    var ss = document.getElementById('f-sort');
+    if (ss) ss.value = state.sort;
+    render();
+    restoring = false;
+  });
   function pageSize() { return window.innerWidth <= 720 ? 12 : 24; }
   var CA_NOTE = window.caNote ? window.caNote() : 'Current Affairs — महीना-वार test';
 
   function chips(elId, options, key) {
     var el = document.getElementById(elId);
     el.innerHTML = options.map(function (o) {
-      return '<button type="button" class="chip' + (state[key] === o[0] ? ' on' : '') + '" data-v="' + o[0] + '">' + o[1] + '</button>';
+      return '<button type="button" class="chip' + (state[key] === o[0] ? ' on' : '') + '" data-k="' + key + '" data-v="' + o[0] + '">' + o[1] + '</button>';
     }).join(' ');
     el.addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
       state[key] = b.getAttribute('data-v'); state.page = 1;
       Array.prototype.forEach.call(el.children, function (c) { c.classList.toggle('on', c === b); });
+      syncUrl(true);
       render();
     });
   }
@@ -68,12 +192,12 @@
     sel.value = state.subject;
   }
   rebuildSubjects();
-  sel.addEventListener('change', function () { state.subject = sel.value; state.page = 1; render(); });
+  sel.addEventListener('change', function () { state.subject = sel.value; state.page = 1; syncUrl(true); render(); });
 
   var sortSel = document.getElementById('f-sort');
   if (sortSel) {
     sortSel.value = state.sort;
-    sortSel.addEventListener('change', function () { state.sort = sortSel.value; state.page = 1; render(); });
+    sortSel.addEventListener('change', function () { state.sort = sortSel.value; state.page = 1; syncUrl(true); render(); });
   }
   /* "Sabse zyada naye prashn pehle" asal qids maangta hai — page meta se
      khulta hai, ye sort chune tabhi poora tests.js lazy-load hoga. */
@@ -87,9 +211,16 @@
       });
   }
 
-  var searchEl = document.getElementById('f-search'); if (state.q) searchEl.value = params.get('q');
+  var searchEl = document.getElementById('f-search'); if (state.qRaw) searchEl.value = state.qRaw;
   searchEl.addEventListener('input', function (e) {
-    state.q = e.target.value.trim().toLowerCase(); state.page = 1; render();
+    state.qRaw = e.target.value.trim();
+    state.q = state.qRaw.toLowerCase(); state.page = 1; render();
+    /* Har akshar par history nahi — rukne par ek entry, Back se
+       pichhli khoj milegi. */
+    clearTimeout(searchPushTimer);
+    searchPushTimer = setTimeout(function () {
+      if (state.qRaw !== lastPushedQ) syncUrl(true);
+    }, 700);
   });
 
   function attemptedIds() {
@@ -110,7 +241,9 @@
       if (state.exam !== 'all' && !window.vacancyAllowsTest && t.exam !== state.exam && t.exam !== 'both') return false;
       if (state.type !== 'all' && t.type !== state.type) return false;
       if (state.subject !== 'all' && t.subject !== state.subject) return false;
-      if (state.q && (t.title + ' ' + window.subjectLabel(t.subject || '') + ' ' + (t.search || '') + ' ' + (t.paper || '') + ' ' + t.id).toLowerCase().indexOf(state.q) === -1) return false;
+      if (state.q && !searchMatch(t.title + ' ' + window.subjectLabel(t.subject || '') + ' ' +
+        (t.subject || '') + ' ' + (t.search || '') + ' ' + (t.paper || '') + ' ' + t.id + ' ' +
+        ((window.EXAM_LABEL && window.EXAM_LABEL[t.exam]) || t.exam || '') + ' ' + (t.type || ''), state.qRaw)) return false;
       return true;
     });
     var attemptedCount = base.filter(function (t) { return done[t.id]; }).length;
@@ -151,8 +284,8 @@
       ' — हर test में समय, नेगेटिव मार्किंग और अंत में पूरा विश्लेषण मिलेगा।';
     var caNote = document.getElementById('ca-note');
     if (caNote) {
-      var showCa = state.subject === 'current' || state.q === 'ca' ||
-        state.q.indexOf('करेंट') !== -1 || state.q.indexOf('अफेयर्स') !== -1 || state.q.indexOf('current') !== -1;
+      var showCa = state.subject === 'current' ||
+        searchMatch('current affairs करंट अफेयर्स', state.qRaw) && !!state.q;
       caNote.hidden = !showCa;
       if (showCa) caNote.textContent = CA_NOTE;
     }
@@ -184,6 +317,7 @@
       }
     }
   }
+  syncUrl(false); /* pehli haalat URL me pakki — Back yahin laayega */
   var resizeT = null;
   window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(render, 150); });
   render();

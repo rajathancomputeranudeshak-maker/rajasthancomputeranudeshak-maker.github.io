@@ -20,7 +20,19 @@ if(bh){
   bh.innerHTML=label?(' <b>'+label+'</b> में Current Affairs: <b>'+(W[exam]||'सामान्य ज्ञान खंड के अंदर आता है — pakki sankhya syllabus me alag se nahi hai')+'</b>। नीचे Rajasthan + India theory महीना-दर-महीना है, भर्ती बदलनी हो तो <a href="profile.html">Profile</a> से बदलो।')
     :'अपनी भर्ती <a href="profile.html">Profile</a> में चुनो — यहाँ दिखेगा कि उसमें Current Affairs कितना आता है। नीचे Rajasthan + India theory महीना-दर-महीना है।';
 }
-/* Theory accordion: har point prashn ki verified vyakhya se */
+/* Theory accordion: har point prashn ki verified vyakhya se.
+   v300: 'स्मरण-बिंदु: सही उत्तर …' wali line theory me nahi dikhegi —
+   test se pehle jawab khula mil jaata tha. Tathya waisa hi rahega,
+   jawab test ke baad vyakhya me milega. */
+function theoryText(t){
+  return String(t||'')
+    .replace(/^\s*सही उत्तर\s*:[^।]*।\s*/,'')
+    .replace(/\s*स्मरण-बिंदु:\s*सही उत्तर[^।]*।/g,'')
+    .replace(/\s*सही उत्तर\s*['‘][^'’]*['’]\s*है।/g,'')
+    .replace(/\s*(अन्य विकल्प|बाकी विकल्प)[^।]*।/g,'')
+    .replace(/^\s*कारण:\s*/,'')
+    .replace(/\s+/g,' ').trim();
+}
 var th=document.getElementById('ca-theory'), pts=window.CA_THEORY||[];
 if(th&&pts.length){
   var months=[...new Set(pts.map(function(p){return p.m;}))].sort().reverse();
@@ -29,10 +41,10 @@ if(th&&pts.length){
     var mp=pts.filter(function(p){return p.m===m;});
     var cats={}; mp.forEach(function(p){(cats[p.c]=cats[p.c]||[]).push(p);});
     return '<details'+(i===0?' open':'')+' style="margin:10px 0;border:1px solid var(--line,#d8e2ee);border-radius:14px;padding:12px 16px">'+
-      '<summary style="font-weight:800;cursor:pointer;min-height:44px">'+MN[m.slice(5)]+' '+m.slice(0,4)+' — '+mp.length+' theory point</summary>'+
+      '<summary style="font-weight:800;cursor:pointer;min-height:48px">'+MN[m.slice(5)]+' '+m.slice(0,4)+' — '+mp.length+' theory point</summary>'+
       Object.keys(cats).map(function(c){
         return '<h3>'+window.esc(c)+' ('+cats[c].length+')</h3><ul>'+
-          cats[c].map(function(p){return '<li>'+window.esc(p.t)+' <span class="sub">['+(p.r==='rajasthan'?'राजस्थान':'भारत')+']</span></li>';}).join('')+'</ul>';
+          cats[c].map(function(p){return '<li>'+window.esc(theoryText(p.t))+' <span class="sub">['+(p.r==='rajasthan'?'राजस्थान':'भारत')+']</span></li>';}).join('')+'</ul>';
       }).join('')+
       '<p><a class="btn" href="test.html?id=ca-'+m+'">इस महीने का test दो →</a></p></details>';
   }).join('');
