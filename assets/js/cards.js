@@ -34,6 +34,11 @@
       poolHtml = '<div class="meta"><span>छोटा पूल: इस विषय के कुल <b>' + poolTotal +
         '</b> असली प्रश्नों में से topic test में <b>' + qn + '</b> — बाकी PYQ पेपर/mock में हैं (दोहराव अधिकतम 2 बार का नियम)</span></div>';
     }
+    /* Adhoora paper badge (v299): mul paper se kam prashn hon to card par
+       saaf '144/150 prashn' — paperTotal data/tests.js se, ginati qn asal. */
+    var paperHtml = (t.type === 'pyq' && t.paperTotal && qn < t.paperTotal)
+      ? '<div class="meta"><span>मूल पेपर के <b>' + qn + '/' + t.paperTotal +
+        ' प्रश्न</b> — बाकी figure/हटाए गए/CA प्रश्न छोड़े गए हैं</span></div>' : '';
     return '<article class="tcard">' +
       '<div class="tags"><span class="tag ' + t.type + '">' + (TYPE_LABEL[t.type] || t.type || '') + '</span>' +
       '<span class="tag plain">' + (window.Focus && window.Focus.isFree(t.id) ? 'FREE — बिना login' : 'FREE — free login से') + '</span>' +
@@ -43,7 +48,7 @@
       '<div class="meta"><span><b>' + qn + '</b> प्रश्न</span>' +
       '<span><b>' + ((t.marks > 0 && !(t.perQ > 0 && t.marks < t.perQ * qn - Math.max(0.51, t.perQ * qn * 0.01))) ? t.marks : Math.round((t.perQ || 1) * qn * 100) / 100) + '</b> अंक</span>' +
       '<span><b>' + t.minutes + '</b> मिनट</span>' +
-      '<span>' + neg + '</span></div>' + poolHtml + uuHtml +
+      '<span>' + neg + '</span></div>' + paperHtml + poolHtml + uuHtml +
       (best ? '<div class="best">सर्वश्रेष्ठ स्कोर: ' + best.score + '/' + best.maxScore + ' (' + best.percent + '%) • ' + attempts + ' प्रयास</div>' : '') +
       '<div class="spacer"></div>' +
       (window.Focus && !window.Focus.canStart(t.id)

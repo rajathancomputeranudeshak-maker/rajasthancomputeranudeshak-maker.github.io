@@ -338,7 +338,7 @@
       }).join('') + '</div></div>' +
       '<div class="panel"><h3> आज का सारांश + कल का plan</h3>' +
       '<p>आज: <b>' + todayAtt.length + ' test, ' + tQ + ' प्रश्न</b> (' + tC + ' सही, ' + tW + ' गलत' +
-      (tC + tW ? ', सटीकता ' + Math.round(tC / (tC + tW) * 100) + '%' : '') + '), समय ' +
+      (tC + tW ? ', प्रयास किए सवालों की सटीकता ' + Math.round(tC / (tC + tW) * 100) + '% (' + tC + '/' + (tC + tW) + ')' : '') + '), समय ' +
       window.fmtTime(tTime) + '। Streak: <b>' + streak + ' दिन</b>।' +
       (missionTotal ? ' mission: ' + missionDone + '/' + missionTotal + ' पूरे।' : '') + '</p>' +
       '<p><b>कल का plan:</b> ' +
