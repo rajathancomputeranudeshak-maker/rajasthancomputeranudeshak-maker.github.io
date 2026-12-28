@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v299';
+  window.SITE_VER = 'v300';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd295';
@@ -734,7 +734,7 @@
   var prefs = read(PKEY, {}) || {};
   prefs.theme = (prefs.themeChosen && (prefs.theme === 'dark' || prefs.theme === 'sepia')) ? prefs.theme : 'light'; /* halki theme default (Vishal 26-12-2026 raat); student khud chune to wahi barkarar */
   prefs.font = [0.85, 0.92, 1, 1.14, 1.28].indexOf(prefs.font) !== -1 ? prefs.font : 1;
-  prefs.lang = prefs.lang === 'en' ? 'en' : 'hi';
+  prefs.lang = 'hi'; /* v300: English screen toggle hataya — aadha-adhura tha, mishran lagta tha */
   prefs.qlang = prefs.qlang === 'en' ? 'en' : 'hi';
   prefs.simple = prefs.simple === true; /* saral mode opt-in: chalu ho to asal me panel chhupe */
   window.Prefs = {
@@ -881,7 +881,6 @@
       '<button type="button" class="pref-btn" id="pref-theme" title="थीम बदलो: हल्की, गहरी या पढ़ने वाली">' + (prefs.theme === 'dark' ? 'पढ़ने वाली थीम' : (prefs.theme === 'sepia' ? 'हल्की थीम' : 'गहरी थीम')) + '</button>' +
       '<button type="button" class="pref-btn" id="pref-font-down" title="अक्षर छोटे करो">A− अक्षर छोटे</button>' +
       '<button type="button" class="pref-btn" id="pref-font-up" title="अक्षर बड़े करो">A+ अक्षर बड़े</button>' +
-      '<button type="button" class="pref-btn" id="pref-lang" title="स्क्रीन की भाषा (प्रश्न हिंदी में रहेंगे)">' + (prefs.lang === 'en' ? 'हिंदी भाषा' : 'English भाषा') + '</button>' +
       '<button type="button" class="pref-btn" id="pref-simple" title="सरल मोड: कम भीड़, सिर्फ़ ज़रूरी चीज़ें">' + (prefs.simple ? 'सरल मोड बंद करो' : 'सरल मोड चालू करो') + '</button>' +
       '</div></details></div>' +
       '<p class="brand-tagline">जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।</p>' +
@@ -915,9 +914,6 @@
         header.insertAdjacentElement('afterend', shift);
       }
     } catch (e) {}
-    document.getElementById('pref-lang').addEventListener('click', function () {
-      window.Prefs.set({ lang: prefs.lang === 'en' ? 'hi' : 'en' }); location.reload();
-    });
     document.getElementById('pref-simple').addEventListener('click', function () {
       window.Prefs.set({ simple: !prefs.simple }); location.reload();
     });

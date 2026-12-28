@@ -12,6 +12,45 @@
   var isNew = !exam;
   document.body.classList.add(isNew ? 'home-new' : 'home-returning');
 
+  /* --- v300 Phase-3: pehli screen par bharti chunav (guest prompt).
+     Chunav ssca_my_exam_v1 me save + coach profile sync, phir usi
+     bharti ka hub. Pehle ye chunav 4 box ke neeche daba tha. --- */
+  var gb = document.getElementById('guest-bharti');
+  if (gb && window.VACANCY_ORDER && window.VACANCIES) {
+    var escGb = function (t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var chosen = (exam && window.VACANCIES[exam]) ? exam : '';
+    gb.innerHTML =
+      (chosen
+        ? '<p class="fs-chosen">तुम्हारी भर्ती: ' + escGb(window.VACANCIES[chosen].label) + '</p>'
+        : '<label for="guest-bharti-sel">पहले अपनी भर्ती चुनो — उसी के test और रोज़ का plan सबसे ऊपर मिलेगा।</label>') +
+      '<select id="guest-bharti-sel" aria-label="अपनी भर्ती चुनो">' +
+      '<option value="">— भर्ती चुनो (23) —</option>' +
+      window.VACANCY_ORDER.map(function (k) {
+        return '<option value="' + k + '"' + (k === chosen ? ' selected' : '') + '>' +
+          escGb(window.VACANCIES[k].label) + '</option>';
+      }).join('') + '</select>' +
+      '<button type="button" class="btn" id="guest-bharti-go">' +
+      (chosen ? 'मेरी भर्ती के test शुरू करो' : 'चुनो और test शुरू करो') + '</button>';
+    document.getElementById('guest-bharti-go').addEventListener('click', function () {
+      var sel = document.getElementById('guest-bharti-sel');
+      var v = sel.value;
+      if (!v || !window.VACANCIES[v]) { sel.focus(); return; }
+      try {
+        localStorage.setItem('ssca_my_exam_v1', JSON.stringify(v));
+        var prof = read('ssca_coach_profile_v1', null) || {};
+        prof.track = v;
+        if (!prof.hours) prof.hours = 4;
+        if (!prof.startDate) {
+          var d = new Date();
+          prof.startDate = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') +
+            '-' + String(d.getDate()).padStart(2, '0');
+        }
+        localStorage.setItem('ssca_coach_profile_v1', JSON.stringify(prof));
+      } catch (e) {}
+      location.href = 'vacancy.html?exam=' + encodeURIComponent(v);
+    });
+  }
+
   /* --- Aaj ka kaam: ek card, resume + mission + galti ek jagah --- */
   var aaj = document.getElementById('aaj-kaam');
   if (aaj) {
