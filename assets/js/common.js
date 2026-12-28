@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v292';
+  window.SITE_VER = 'v293';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd291';
@@ -1104,7 +1104,22 @@
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(ROOT + 'sw.js?' + window.SITE_VER).catch(function () {});
+      navigator.serviceWorker.register(ROOT + 'sw.js?' + window.SITE_VER).then(function (reg) {
+        if (reg && reg.update) reg.update().catch(function () {});
+      }).catch(function () {});
+      /* Naya version aaye to page ek baar khud taaza ho jaye, taaki purane
+         cache wale dost ko naya feature dikhe. Test/Battle ke beech reload
+         nahi — wahan jawab kho sakta hai. */
+      var hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController) { hadController = true; return; }
+        if (/(test|battle)\.html/.test(location.pathname)) return;
+        try {
+          if (sessionStorage.getItem('ssca_sw_reloaded') === window.SITE_VER) return;
+          sessionStorage.setItem('ssca_sw_reloaded', window.SITE_VER);
+        } catch (e) {}
+        location.reload();
+      });
     });
   }
 })();
