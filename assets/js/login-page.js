@@ -6,7 +6,7 @@
   'use strict';
   var mode = 'login';
   /* Email OTP chalu ho (config flag) to email raasta password ki jagah
-     code wala: pehle OTP bhejo, phir 6 ank jaancho. Flag band ho to
+     code wala: pehle OTP bhejo, phir 8 ank jaancho. Flag band ho to
      purana password flow jaisa tha waisa hi — kuch nahi toot-ta. */
   var otpMode = !!(window.Auth && window.Auth.emailOtpEnabled && window.Auth.emailOtpEnabled());
   var otpEmail = '', otpCooldownUntil = 0;
@@ -328,6 +328,7 @@
       $('reset-btn').hidden = true;
       $('resend-btn').hidden = true;
       $('submit-btn').textContent = 'email पर OTP code भेजो';
+      var on = $('otp-note'); if (on) on.hidden = false;
     }
   }
   setMode('login'); /* pehli baar bhi OTP/password sahi roop dikhe */
@@ -435,7 +436,7 @@
       $('otp-box').hidden = false;
       updateOtpCount();
       $('otp-code').value = ''; $('otp-code').focus();
-      msg('auth-msg', 'OTP code आपके email पर भेज दिया ✓ email खोलकर 6 अंकों का code नीचे लिखो। code किसी को मत बताओ।', true);
+      msg('auth-msg', 'OTP code आपके email पर भेज दिया ✓ email खोलकर 8 अंकों का पूरा code नीचे लिखो। code किसी को मत बताओ।', true);
     }).catch(function (err) {
       btn.disabled = false; setMode(mode);
       msg('auth-msg', err.message, false);
@@ -450,12 +451,14 @@
   function updateOtpCount() {
     var n = $('otp-code').value.replace(/\D/g, '').length;
     var el = $('otp-count');
-    if (el) el.textContent = n + '/6 अंक लिखे हैं' +
-      (n === 6 ? ' ✓ अब नीचे वाला button दबाओ।' : ' — पूरे 6 अंक लिखो।');
+    if (el) el.textContent = n + '/8 अंक लिखे हैं' +
+      (n === 8 ? ' ✓ अब नीचे वाला button दबाओ।' : n > 8 ? ' — code 8 अंकों का होता है, email वाला पूरा code जाँचो।' : ' — पूरे 8 अंक लिखो।');
     return n;
   }
   $('otp-code').addEventListener('input', function () {
-    var v = $('otp-code').value.replace(/\D/g, '').slice(0, 6);
+    /* Chup-chaap kaatna band: jo ank likhe wo dikhenge, ginati neeche
+       saaf dikhti hai. Sirf ank ke alawa wala akshar hat-ta hai. */
+    var v = $('otp-code').value.replace(/\D/g, '');
     if ($('otp-code').value !== v) $('otp-code').value = v;
     updateOtpCount();
   });
@@ -463,9 +466,9 @@
     var email = otpEmail || $('email').value.trim().toLowerCase();
     var code = $('otp-code').value.replace(/\D/g, '');
     /* Adhoora code galat koshish nahi gina jayega — saaf Hindi error */
-    if (code.length !== 6) {
-      msg('auth-msg', 'OTP code पूरे 6 अंकों का होता है — अभी ' + code.length +
-        ' अंक लिखे हैं। email में आया पूरा code लिखो।', false);
+    if (code.length < 6 || code.length > 10) {
+      msg('auth-msg', 'OTP code email में 8 अंकों का आया होगा — अभी ' + code.length +
+        ' अंक लिखे हैं। email में आया पूरा code लिखो, कोई अंक छूटे नहीं।', false);
       $('otp-code').focus(); return;
     }
     if (!email) { msg('auth-msg', 'पहले ऊपर अपना email लिखो और OTP code मँगाओ।', false); return; }

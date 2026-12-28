@@ -159,6 +159,7 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
         </div>
         <label for="email">email</label>
         <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="aapka@email.com">
+        <p class="trust-note" id="otp-note" hidden>password नहीं लगेगा — email लिखो, उस पर <b>8 अंकों का OTP code</b> आएगा, वही code नीचे लिखकर login होगा।</p>
         <label for="password">password</label>
         <div class="pw-row">
           <input id="password" type="password" autocomplete="current-password" required placeholder="अपना password">
@@ -172,9 +173,9 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
         <div id="turnstile-box" hidden></div>
         <button class="main-btn" id="submit-btn" type="submit">login करो</button>
         <div id="otp-box" hidden>
-          <label for="otp-code">email में आया 6 अंकों का OTP code</label>
-          <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-describedby="otp-count" placeholder="जैसे: 123456">
-          <p class="trust-note" id="otp-count" role="status">0/6 अंक लिखे हैं — पूरे 6 अंक लिखो।</p>
+          <label for="otp-code">email में आया 8 अंकों का OTP code</label>
+          <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]{6,10}" aria-describedby="otp-count" placeholder="जैसे: 12345678">
+          <p class="trust-note" id="otp-count" role="status">0/8 अंक लिखे हैं — पूरे 8 अंक लिखो।</p>
           <button class="main-btn" id="otp-verify-btn" type="button">code जाँचकर login करो</button>
           <button class="link-btn" id="otp-resend-btn" type="button">नया code भेजो</button>
           <p class="trust-note">code सिर्फ़ आपके email में आता है — PYQ Ghar का कोई आदमी code कभी नहीं माँगेगा। किसी को code मत बताओ।</p>
@@ -219,7 +220,7 @@ select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12p
 <script src="data/auth-config.js?v=250"></script>
 <script src="data/vacancy.js?v=202"></script>
 <script defer src="assets/js/views.js?v=220"></script>
-<script src="assets/js/auth.js?v=300"></script>
-<script src="assets/js/login-page.js?v=300"></script>
+<script src="assets/js/auth.js?v=303"></script>
+<script src="assets/js/login-page.js?v=303"></script>
 </body>
 </html>

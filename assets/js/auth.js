@@ -481,7 +481,11 @@
   }
   function hindiError(msg, status) {
     var m = String(msg || '').toLowerCase();
-    if (m.indexOf('otp') !== -1 && (m.indexOf('invalid') !== -1 || m.indexOf('expired') !== -1)) return 'OTP code गलत है या पुराना हो गया है। email में आया सबसे नया 6 अंकों का code लिखो, या नया code मँगाओ।';
+    if (m.indexOf('otp') !== -1 || m.indexOf('token') !== -1) {
+      if (m.indexOf('expired') !== -1 && m.indexOf('invalid') === -1) return 'OTP code का समय खत्म हो गया है। नया code मँगाकर तुरंत लिखो।';
+      if (m.indexOf('invalid') !== -1 && m.indexOf('expired') === -1) return 'OTP code गलत है। email में आया सबसे नया 8 अंकों का code जाँचकर लिखो।';
+      if (m.indexOf('expired') !== -1 || m.indexOf('invalid') !== -1) return 'OTP code गलत है या पुराना हो गया है। email में आया सबसे नया 8 अंकों का code लिखो, या नया code मँगाओ।';
+    }
     if (m.indexOf('invalid login credentials') !== -1) return 'email या password गलत है। दोबारा जाँचो, या "password भूल गए?" से नया बना लो।';
     if (m.indexOf('already registered') !== -1 || m.indexOf('already exists') !== -1) return 'इस email से account पहले से है — एक email से एक ही account। login करो, या password नया बनाओ।';
     if (m.indexOf('email not confirmed') !== -1) return 'email की पुष्टि नहीं हुई है। अपने email में आया पुष्टि वाला लिंक दबाओ, फिर login करो।';
@@ -720,7 +724,7 @@
     }).then(afterAuth);
   }
   /* Email OTP: code bhejo (Supabase /auth/v1/otp). Template me
-     {{ .Token }} hoga tabhi 6 ank ka code aayega, warna magic link.
+     {{ .Token }} hoga tabhi code aayega (Supabase setting: 8 ank), warna magic link.
      create_user true: naya student OTP se hi khata bana lega, par
      khata tabhi khulega jab email kholkar code likhega — farzi band.
      Captcha token yahi lagta hai (ek-baar ka). */
@@ -739,7 +743,10 @@
   function verifyEmailOtp(email, code) {
     email = normalizeEmail(email);
     code = String(code || '').replace(/\D/g, '');
-    if (!/^\d{6}$/.test(code)) return Promise.reject(new Error('email में आया 6 अंकों का OTP code लिखो।'));
+    /* Mail me 8 ank aata hai (Supabase OTP length 8). 6-10 ki chhoot
+       isliye ki setting kabhi badle to login phir na toote — asal
+       jaanch server karta hai, yahan code kaata nahi jata. */
+    if (!/^\d{6,10}$/.test(code)) return Promise.reject(new Error('email में आया 8 अंकों का पूरा OTP code लिखो।'));
     return api('/auth/v1/verify', {
       method: 'POST', token: cfg().anonKey,
       body: { type: 'email', email: email, token: code }
