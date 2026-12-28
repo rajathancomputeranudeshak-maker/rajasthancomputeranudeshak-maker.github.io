@@ -141,7 +141,10 @@
     var ownNote = '';
     if (state.exam !== 'all' && state.exam !== 'library') {
       var ownN = base.filter(function (t) { return t.exam === state.exam; }).length;
-      ownNote = ' • इनमें इस भर्ती के अपने ' + ownN + ' test, बाकी साझा common विषय + GK/CA test हैं';
+      var sharedN = base.length - ownN;
+      ownNote = ' • इस भर्ती के लिए कुल ' + base.length + ' test = अपने ' + ownN +
+        ' (इसी भर्ती के पेपर/mock/topic) + साझा ' + sharedN +
+        ' (common विषय + GK/CA — दूसरी भर्ती के पेपर नहीं)';
     }
     document.getElementById('count-line').textContent =
       list.length + ' test दिख रहे हैं (कुल ' + total + ') • दिए हुए ' + attemptedCount + ' • बाकी ' + pendingCount + ownNote +

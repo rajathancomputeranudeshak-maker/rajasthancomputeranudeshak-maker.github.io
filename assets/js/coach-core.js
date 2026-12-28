@@ -1156,7 +1156,9 @@
     var bySubject = {};
     entries.forEach(function (e) { bySubject[e.q.subject] = (bySubject[e.q.subject] || 0) + 1; });
     return { entries: entries, bySubject: bySubject, unified: uni,
-      openCount: entries.filter(function (e) { return e.kind !== 'skipped'; }).length,
+      /* Ek hi ginati: homepage galtiState().open == notebook openCount.
+         Entries bank-load par nirbhar hain, ginati nahi. */
+      openCount: uni.open,
       wrongCount: entries.filter(function (e) { return e.kind === 'wrong'; }).length,
       skippedCount: entries.filter(function (e) { return e.kind === 'skipped'; }).length,
       eCount: entries.filter(function (e) { return e.kind === 'e'; }).length,
