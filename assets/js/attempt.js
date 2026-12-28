@@ -772,7 +772,9 @@
     var score = r2(correct * perQ - wrong * test.negative - blank * omrPenaltyPerQ);
     var percent = Math.round((score / test.marks) * 1000) / 10;
     var attempted = correct + wrong;
-    var accuracy = attempted ? Math.round((correct / attempted) * 1000) / 10 : 0;
+    /* Sateekta = kul prashnon me sahi (1/25 par 100% wala bhram nahi);
+       prayas-ki-sateekta alag se Negative Analyzer me dikhti hai. */
+    var accuracy = questions.length ? Math.round((correct / questions.length) * 1000) / 10 : 0;
 
     var timeA = window.F389 ? window.F389.timeAnalysis(test, questions, answers, qTimes, timeTaken, totalSec) : null;
     /* wrong-retry bhi asal kaam hai (v168 P1): attempt save hoga tabhi
@@ -937,7 +939,7 @@
         ? '<div class="stat"><b>' + eCount + '</b><span>E चिह्नित (कटौती नहीं)</span></div>' +
           '<div class="stat"><b>' + blank + '</b><span>बिल्कुल खाली (−' + omrPenaltyTotal + ' अंक)</span></div>'
         : '') +
-      '<div class="stat"><b>' + (attempted ? accuracy + '%' : '—') + '</b><span>सटीकता (Accuracy)</span></div>' +
+      '<div class="stat"><b>' + accuracy + '%</b><span>सटीकता — कुल ' + questions.length + ' प्रश्नों में ' + correct + ' सही</span></div>' +
       '<div class="stat"><b>' + window.fmtTime(timeTaken) + '</b><span>लिया गया समय</span></div>' +
       '</div>' +
       '<div class="btn-row" style="margin-bottom:20px">' +
@@ -1090,7 +1092,7 @@
       init();
     }
   }
-  /* v225 smooth: asal test (735) pehle test-wise chhote pack se khulta
+  /* v225 smooth: asal test (750) pehle test-wise chhote pack se khulta
      hai — sirf usi ke prashn/anuvaad/why. Gate (bina login / free login)
      pack se PEHLE jaancha jaata hai: login-wala test guest ko pack
      download hi nahi karata, init() wahi gate dikhata hai. Coach aur
