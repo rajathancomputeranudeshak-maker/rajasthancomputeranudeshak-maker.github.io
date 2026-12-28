@@ -65,7 +65,7 @@
       /* Tab band/kill ho jaye to bhi qTimes+elapsed ka snapshot taaza rahe;
          bahar bita samay Feature-8 me "prashnon se bahar" row me aayega */
       if (attemptLive && !finished) saveAttempt();
-    } else startQTime();
+    } else { startQTime(); if (attemptLive && !finished) tick(); }
   });
   var totalSec = test.minutes * 60, remain = totalSec, finished = false;
   var LETTERS = ['A', 'B', 'C', 'D'];
@@ -221,11 +221,54 @@
     };
   }
   window.addEventListener('beforeunload', function (e) {
-    if (attemptLive && !finished) {
+    if (attemptLive && !finished && !leavingTest) {
       saveAttempt();
       e.preventDefault();
       e.returnValue = '';
     }
+  });
+
+  /* --- Back warning modal: test chalte hue Back dabaye to seedha bahar
+     nahi — pehle saaf chetaavni, attempt save rahega ye bhi likha.
+     Guard entry history me ek baar judti hai; Back par modal khulta
+     hai aur guard dobara lag jaata hai, taaki galti se dusra Back bhi
+     test na uda de. 'Bahar jao' par hi asal me bahar. --- */
+  var backGuardArmed = false, leavingTest = false;
+  function armBackGuard() {
+    if (backGuardArmed) return;
+    try {
+      history.pushState({ pyqTestGuard: 1 }, '', location.href);
+      backGuardArmed = true;
+    } catch (e) {}
+  }
+  function hideBackModal() {
+    var bg = document.getElementById('back-bg');
+    if (bg) bg.classList.remove('show');
+  }
+  window.addEventListener('popstate', function () {
+    if (leavingTest || !attemptLive || finished) return;
+    backGuardArmed = false;
+    armBackGuard();
+    saveAttempt();
+    var doneN = answers.filter(function (a) { return a >= 0; }).length;
+    var txt = document.getElementById('back-text');
+    if (txt) txt.textContent = 'test अभी चल रहा है — ' + questions.length + ' में से ' + doneN +
+      ' उत्तर दिए हैं और ' + window.fmtTime(Math.max(0, remain)) + ' समय बचा है। ' +
+      'बाहर जाने पर attempt save रहेगा और यहीं से Resume कर सकोगे, पर timer ' +
+      (strictMode ? 'Strict Mock में चलता रहेगा।' : 'यहीं रुक जाएगा — वापस आकर Resume करने पर वहीं से चलेगा।');
+    var bg = document.getElementById('back-bg');
+    if (bg) bg.classList.add('show');
+  });
+  var backStayBtn = document.getElementById('back-stay');
+  if (backStayBtn) backStayBtn.addEventListener('click', hideBackModal);
+  var backLeaveBtn = document.getElementById('back-leave');
+  if (backLeaveBtn) backLeaveBtn.addEventListener('click', function () {
+    saveAttempt();
+    leavingTest = true;
+    hideBackModal();
+    try { history.go(-2); } catch (e) {}
+    /* Seedha test khula tha (peeche koi page nahi) to test suchi par */
+    setTimeout(function () { location.href = 'tests.html'; }, 500);
   });
 
   /* --- Code-block rendering: pehle esc (XSS-safe), phir code jaisi lines <pre> me --- */
@@ -277,18 +320,33 @@
     });
     return html;
   }
-  var qlang = (window.Prefs && window.Prefs.get().qlang === 'en') ? 'en' : 'hi';
+  /* Current Affairs hamesha Hindi se shuru (v300) — pichhle test me
+     English chuna tha to bhi CA Hindi me khulega; test ke andar
+     button se English dekh sakte ho, wo chunav CA ke liye save nahi
+     hoga taaki agla CA phir Hindi se shuru ho. */
+  var isCaTest = test.subject === 'current' || /^ca-/.test(test.id || '');
+  var qlang = isCaTest ? 'hi'
+    : ((window.Prefs && window.Prefs.get().qlang === 'en') ? 'en' : 'hi');
   function qView(q, idx) {
     var perm = (idx != null && optionPerms[idx]) || [0, 1, 2, 3];
     function permuted(opts) { return perm.map(function (oi) { return opts[oi]; }); }
     if (qlang !== 'en') { var hi = window.hiFor ? window.hiFor(q) : null;
-      if (hi) return { q: hi.q, options: permuted(hi.options), en: false, missing: false };
-      return { q: q.q, options: permuted(q.options), en: false, missing: false }; }
+      if (hi) return { q: hi.q, options: permuted(hi.options), en: false, missing: false, missingHi: false };
+      /* Hindi mode me English prashn chup-chaap na ghuse — note lagega.
+         English vishay ka prashn English hi rahega, uspar note nahi. */
+      var missingHi = q.subject !== 'english' && window.storedEnglish && window.storedEnglish(q);
+      return { q: q.q, options: permuted(q.options), en: false, missing: false, missingHi: !!missingHi }; }
     var en = window.enFor ? window.enFor(q) : null;
-    if (en) return { q: en.q, options: permuted(en.options), en: true, missing: false };
+    if (en) return { q: en.q, options: permuted(en.options), en: true, missing: false, missingHi: false };
     /* English-origin sawal (Devanagari hi nahi) par 'anuvad uplabdh nahi' galat hai —
        missing tabhi jab asal text Hindi ho. */
-    return { q: q.q, options: permuted(q.options), en: false, missing: /[\u0900-\u097F]/.test(q.q || '') };
+    return { q: q.q, options: permuted(q.options), en: false, missingHi: false,
+      missing: /[\u0900-\u097F]/.test(q.q || '') };
+  }
+  function langNoteHtml(v) {
+    if (v && v.missing) return '<p class="lang-note">इस प्रश्न का English अनुवाद उपलब्ध नहीं है — मूल हिंदी प्रश्न दिख रहा है।</p>';
+    if (v && v.missingHi) return '<p class="lang-note">इस प्रश्न का हिंदी अनुवाद उपलब्ध नहीं है — मूल English प्रश्न दिख रहा है।</p>';
+    return '';
   }
   function langBtnHtml() {
     /* Sirf chhota bhasha button — ginati wali line student ko confuse karti thi */
@@ -302,7 +360,7 @@
       var next = qlang === 'en' ? 'hi' : 'en';
       var apply = function () {
         qlang = next;
-        if (window.Prefs) window.Prefs.set({ qlang: qlang });
+        if (window.Prefs && !isCaTest) window.Prefs.set({ qlang: qlang });
         rerender();
       };
       /* Pack se khula test: dono bhasha ke anuvaad pack me hi hain,
@@ -487,6 +545,7 @@
   }
   function beginAttempt() {
     attemptLive = true; finished = false;
+    armBackGuard();
     startedAt = startedWall;
     segmentStart = (paused && !strictMode) ? null : Date.now();
     document.getElementById('attempt-head').hidden = false;
@@ -567,7 +626,7 @@
     remain = totalSec - Math.floor(elapsedSecNow());
     var el = document.getElementById('timer');
     if (el) {
-      el.textContent = window.fmtTime(remain);
+      el.textContent = window.fmtTime(Math.max(0, remain));
       el.classList.toggle('low', remain <= 300);
     }
     if ((!paused || strictMode) && remain <= 0 && !finished) finish(true);
@@ -589,6 +648,7 @@
       (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') +
       (q.caMonth ? ' • <span class="tag topic">CA अभ्यास: ' + window.esc(q.caMonth) + '</span>' : '') +
       (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
+      langNoteHtml(v) +
       '<div class="qtext">' + richText(v.q) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
       '<div class="opts">' + v.options.map(function (o, di) {
         var oi = optionPerms[cur][di];
@@ -745,6 +805,13 @@
     flushQTime();
     var finalElapsed = elapsedSecNow();
     finished = true; attemptLive = false; paused = false;
+    hideBackModal();
+    if (backGuardArmed) {
+      backGuardArmed = false;
+      leavingTest = true; /* guard entry chup-chaap paar karo, result yahin rahe */
+      try { history.back(); } catch (e) {}
+      setTimeout(function () { leavingTest = false; }, 300);
+    }
     document.body.classList.remove('attempt-live', 'strict-paused');
     clearInterval(timerInt); clearInterval(autosaveInt);
     clearSaved();
@@ -863,7 +930,7 @@
       return '<div class="sol"><div class="qnum">प्रश्न ' + (i + 1) + ' • ' + window.esc(window.subjectLabel(q.subject)) + ' ' + verdict +
         (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') +
         (q.caMonth ? ' <span class="tag topic">CA अभ्यास: ' + window.esc(q.caMonth) + '</span>' : '') +
-        (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
+        (window.AppF ? window.AppF.qChips(q) : '') + '</div>' + langNoteHtml(v) +
         '<div class="qtext">' + richText(v.q) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
         '<div class="opts">' + v.options.map(function (o, di) {
           var oi = optionPerms[i][di];
