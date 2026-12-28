@@ -4,13 +4,13 @@
 var ORDER=[
  ['india_polity','भारत राजव्यवस्था','★★★'],['india_history','भारत इतिहास','★★★'],['india_geography','भारत भूगोल','★★★'],['india_science','भारत विज्ञान','★★★'],['science','सामान्य विज्ञान (मक्खन)','★★★'],['india_economy','भारत अर्थव्यवस्था','★★'],
  ['geography','राजस्थान भूगोल','★★★'],['culture','राजस्थान कला-संस्कृति','★★★'],['history','राजस्थान इतिहास','★★★'],['polity','राजव्यवस्था','★★★'],['district','जिला विशेष','★★'],
- ['reasoning','तर्कशक्ति','★★★'],['numeracy','गणित (चुनिंदा)','★★'],['hindi','हिंदी','★★★'],['english','English','★★'],['fundamentals','कंप्यूटर मूलभूत','★★★'],['office','MS Office','★★★'],['programming','Programming','★★★'],['dbms','DBMS','★★★'],['networks','Networks','★★'],['os','OS','★★'],['dsa','DSA','★★'],['security','Network Security','★★'],['sad','System Analysis & Design','★'],['web','Internet/Web/IoT','★★'],['pedagogy','शिक्षाशास्त्र','★★'],['itdev','IT Developments','★'],['economy','राजस्थान अर्थव्यवस्था/योजना','★★'],['current','Current Affairs','★★'],['panchayat','पंचायती राज','★★'],['law','कानून (पुलिस)','★★'],['revenue','भूमि अभिलेख/राजस्व','★'],['makkhan','मास्टर चेकलिस्ट','★★']];
+ ['reasoning','तर्कशक्ति','★★★'],['numeracy','गणित एवं DI','★★'],['hindi','हिंदी','★★★'],['english','English','★★'],['fundamentals','कंप्यूटर मूलभूत','★★★'],['office','MS Office','★★★'],['programming','Programming','★★★'],['dbms','DBMS','★★★'],['networks','Networks','★★'],['os','OS','★★'],['dsa','DSA','★★'],['security','Network Security','★★'],['sad','System Analysis & Design','★'],['web','Internet/Web/IoT','★★'],['pedagogy','शिक्षाशास्त्र','★★'],['itdev','IT Developments','★'],['economy','राजस्थान अर्थव्यवस्था/योजना','★★'],['current','Current Affairs','★★'],['panchayat','पंचायती राज','★★'],['law','कानून (पुलिस)','★★'],['revenue','भूमि अभिलेख/राजस्व','★'],['makkhan','मास्टर चेकलिस्ट','★★']];
 function data(k){return (window.NOTES_INDIA&&window.NOTES_INDIA[k])||(window.NOTES&&window.NOTES[k]);}
 var app=document.getElementById('notes-app'); if(!app)return;
 var heroStats=document.getElementById('notes-hero-stats');
 if(heroStats){
  var avail=ORDER.filter(function(o){return data(o[0]);});
- var secs=0,pts=0;avail.forEach(function(o){var d=data(o[0]);secs+=d.sections.length;d.sections.forEach(function(s){pts+=s.points.length;});});
+ var secs=0,pts=0;avail.forEach(function(o){var d=data(o[0]);var cp=cleanPoints(d);secs+=cp.length;cp.forEach(function(s){pts+=s.points.length;});});
  heroStats.innerHTML='<div class="hero-stats"><div class="hstat"><b>'+avail.length+'</b><span>विषय</span></div><div class="hstat"><b>'+secs+'</b><span>page (topic)</span></div><div class="hstat"><b>'+pts+'</b><span>शॉर्ट नोट पॉइंट</span></div></div>';
 }
 var cur=ORDER[0][0], page=0, PER=12, lastQuery='';
@@ -37,7 +37,14 @@ function gotoSection(sub,secIdx){
  for(var i=0;i<d.sections.length;i++){var n=partCount(d.sections[i].points.length);
   if(i===secIdx){target=acc;break;} acc+=n;}
  page=target; render(); window.scrollTo(0,0);
-} function pages(d){var out=[];d.sections.forEach(function(sec,si){var n=sec.points.length,parts=partCount(n),base=Math.floor(n/parts),rem=n%parts,start=0;
+} function cleanPoints(d){/* v301: ek hi bullet do baar na dikhe; Hindi spacing (space pehle comma/danda baad) saaf */
+ var seen={},out=[];
+ d.sections.forEach(function(sec){var pts=[];
+  sec.points.forEach(function(p){var t=String(p).replace(/\s+/g,' ').replace(/\s+([।,;:!?])/g,'$1').trim();
+   if(t&&!seen[t]){seen[t]=1;pts.push(t);}});
+  if(pts.length)out.push({h:sec.h,points:pts});});
+ return out;}
+function pages(d){var out=[];cleanPoints(d).forEach(function(sec,si){var n=sec.points.length,parts=partCount(n),base=Math.floor(n/parts),rem=n%parts,start=0;
  for(var pi=0;pi<parts;pi++){var size=base+(pi<rem?1:0);out.push({h:sec.h+(parts>1?' (भाग '+(pi+1)+'/'+parts+')':''),secH:sec.h,secIdx:si,points:sec.points.slice(start,start+size)});start+=size;}});return out;}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function render(){
