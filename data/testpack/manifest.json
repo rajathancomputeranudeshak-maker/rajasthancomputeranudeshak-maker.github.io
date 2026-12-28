@@ -170,8 +170,8 @@
   },
   "pyq-lib-cet-grad-2024": {
    "q": 131,
-   "bytes": 280069,
-   "sha256": "4e0093c5ac7532da"
+   "bytes": 280067,
+   "sha256": "f9c9ad87224037e4"
   },
   "pyq-lib-cet-sr-2024": {
    "q": 130,
@@ -240,8 +240,8 @@
   },
   "pyq-lib-school-lecturer-paper-i-ga-gs-group-a-2024-23-06-2025": {
    "q": 63,
-   "bytes": 111207,
-   "sha256": "0e70bdfbf4e750de"
+   "bytes": 111234,
+   "sha256": "f486c0e42542b10e"
   },
   "pyq-lib-school-lecturer-paper-i-ga-gs-group-a-2025-31-05-2026": {
    "q": 63,
@@ -370,8 +370,8 @@
   },
   "pyq-lib-cet-grad-2022-131c": {
    "q": 127,
-   "bytes": 250168,
-   "sha256": "74fbf62acbdbab56"
+   "bytes": 250780,
+   "sha256": "696f69101afd1502"
   },
   "pyq-lib-cet-grad-2022-131d": {
    "q": 127,
@@ -390,8 +390,8 @@
   },
   "pyq-lib-junior-accountant-2023-paper-ii": {
    "q": 135,
-   "bytes": 301890,
-   "sha256": "928fce97671d33d5"
+   "bytes": 301878,
+   "sha256": "c6e08bc4762e9515"
   },
   "pyq-lib-eo-ro-re-exam-2025": {
    "q": 96,
@@ -655,8 +655,8 @@
   },
   "lib-supervisor-woman-anganwadi-2024-b62-partial": {
    "q": 144,
-   "bytes": 223278,
-   "sha256": "0b0c9d1bc268c849"
+   "bytes": 223823,
+   "sha256": "e0a71ff8e4de050d"
   },
   "lib-sr-teacher-2022-gk-group-c": {
    "q": 79,
@@ -925,23 +925,23 @@
   },
   "ca-2026-05": {
    "q": 39,
-   "bytes": 98917,
-   "sha256": "5bee111d77507fea"
+   "bytes": 96287,
+   "sha256": "652ed68df0a6eaf2"
   },
   "ca-2026-06": {
    "q": 40,
-   "bytes": 95483,
-   "sha256": "e25e66ee62303549"
+   "bytes": 94873,
+   "sha256": "28ff04bb7d4d6642"
   },
   "ca-2026-07": {
    "q": 40,
-   "bytes": 94639,
-   "sha256": "540ea8b3653e41aa"
+   "bytes": 93462,
+   "sha256": "dda979fba988aede"
   },
   "ca-2026-08": {
    "q": 39,
-   "bytes": 95179,
-   "sha256": "fd36c050eb707ff6"
+   "bytes": 94400,
+   "sha256": "a1ea4a99fa3e8484"
   },
   "ca-2026-09": {
    "q": 38,
@@ -950,13 +950,13 @@
   },
   "ca-2026-10": {
    "q": 39,
-   "bytes": 93239,
-   "sha256": "0babf6ce4837d882"
+   "bytes": 90773,
+   "sha256": "38b3c5363d223e63"
   },
   "ca-2026-11": {
    "q": 34,
-   "bytes": 80168,
-   "sha256": "957dea9024fec81a"
+   "bytes": 78944,
+   "sha256": "8db1aa9c35531afa"
   },
   "ca-2026-12": {
    "q": 48,
@@ -1215,8 +1215,8 @@
   },
   "topic-pyq-science-51": {
    "q": 25,
-   "bytes": 45746,
-   "sha256": "e145f0de9beb02b0"
+   "bytes": 46358,
+   "sha256": "2b2713134fe4f7d3"
   },
   "topic-pyq-science-52": {
    "q": 25,
@@ -3200,8 +3200,8 @@
   },
   "topic-pyq-law-2": {
    "q": 20,
-   "bytes": 38919,
-   "sha256": "5c2fd680ba8fd713"
+   "bytes": 39464,
+   "sha256": "5427858154fc1b52"
   },
   "topic-pyq-current-1": {
    "q": 25,
@@ -3270,8 +3270,8 @@
   },
   "mock-suchna-1": {
    "q": 150,
-   "bytes": 309985,
-   "sha256": "4d60b67b93d998f9"
+   "bytes": 310000,
+   "sha256": "8d0ac018dd7579a8"
   },
   "mock-suchna-2": {
    "q": 150,
@@ -3285,18 +3285,18 @@
   },
   "ca-mixed-2": {
    "q": 50,
-   "bytes": 118134,
-   "sha256": "1dd31d6b914ba433"
+   "bytes": 117504,
+   "sha256": "c133bac6457aeb44"
   },
   "ca-mixed-3": {
    "q": 50,
-   "bytes": 123061,
-   "sha256": "a96dbaaf691a6bb8"
+   "bytes": 122456,
+   "sha256": "2e1015b4a6ed9406"
   },
   "ca-mixed-4": {
    "q": 50,
-   "bytes": 127537,
-   "sha256": "ac048f5097fb8bb9"
+   "bytes": 126772,
+   "sha256": "84051e3e74450e50"
   },
   "ca-mixed-5": {
    "q": 50,
@@ -3435,8 +3435,8 @@
   },
   "mock-lecturer-hard-1": {
    "q": 32,
-   "bytes": 57638,
-   "sha256": "e943d9583e78fe79"
+   "bytes": 57665,
+   "sha256": "b89cc7ca8064bb1b"
   },
   "mock-vanrakshak-hard-1": {
    "q": 50,
@@ -3505,8 +3505,8 @@
   },
   "mock-jracct-p2-1": {
    "q": 100,
-   "bytes": 223677,
-   "sha256": "e940e44d163766b0"
+   "bytes": 223665,
+   "sha256": "3108153133cfb088"
   },
   "mock-jracct-p1-1": {
    "q": 22,
@@ -3590,18 +3590,18 @@
   },
   "mock-cet15-01": {
    "q": 150,
-   "bytes": 332075,
-   "sha256": "011053aa9bfb24f3"
+   "bytes": 330238,
+   "sha256": "88e66dc8ac75ec41"
   },
   "mock-cet15-02": {
    "q": 150,
-   "bytes": 322719,
-   "sha256": "6af712b7beb76051"
+   "bytes": 320142,
+   "sha256": "16db1f7357fbcd2c"
   },
   "mock-cet15-03": {
    "q": 150,
-   "bytes": 326089,
-   "sha256": "4968c8b6b1db4cb2"
+   "bytes": 322787,
+   "sha256": "90e801d1c1713308"
   },
   "mock-cet15-04": {
    "q": 150,
@@ -3754,5 +3754,5 @@
    "sha256": "36ea86dccab71796"
   }
  },
- "totalBytes": 69824309
+ "totalBytes": 69808064
 }
