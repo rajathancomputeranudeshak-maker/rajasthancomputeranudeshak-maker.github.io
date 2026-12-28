@@ -73,7 +73,9 @@
      (v168 P1): topic practice, CA Mixed, GK Special, coach aur wrong-retry
      par default OFF — practice me khaali chhodne ki katauti card par dikhe
      bina score kam nahi karegi. User intro par toggle kar sakta hai. */
+  var isCet15 = test.challenge === 'cet15';
   function omrDefault() {
+    if (isCet15) return true; /* CET asal niyam: E pakka, band nahi hoga */
     if (test.type !== 'pyq' && test.type !== 'mock') return false;
     if (test.subject === 'current') return false; /* CA Mixed Mock practice hai */
     return ['anudeshak', 'suchna', 'patwar', 'vdo',
@@ -346,6 +348,7 @@
     else if (introStrict === null) introStrict = saved ? saved.strictMode : test.type === 'mock';
     if (introIa === null) introIa = saved ? saved.iaMode : 'asal';
     if (isIA2023) introOmr = introIa === 'asal';
+    if (isCet15) introOmr = true;
     var uu = window.testUniqueUnseen ? window.testUniqueUnseen(test)
       : { total: questions.length, unique: questions.length, unseen: questions.length, seen: 0 };
     var typeLabel = (window.TYPE_LABEL && window.TYPE_LABEL[test.type]) || test.type || '';
@@ -394,7 +397,7 @@
           '<b>सिर्फ़ सही गिनती:</b> कोई कटौती नहीं — खाली/E पर भी 0, स्कोर = सही × प्रति-प्रश्न अंक</label>' +
           '<small>दोनों हिसाब result पर साथ दिखेंगे, ताकि असली नियम का असर साफ़ दिखे।</small></span></div>'
         : '') +
-      '<label class="omr-toggle"><input type="checkbox" id="omr-toggle"' + (introOmr ? ' checked' : '') + (isIA2023 ? ' disabled' : '') + '>' +
+      '<label class="omr-toggle"><input type="checkbox" id="omr-toggle"' + (introOmr ? ' checked' : '') + ((isIA2023 || isCet15) ? ' disabled' : '') + '>' +
       '<span><b>OMR Option-E mode</b><br><small>हर प्रश्न में पाँचवाँ विकल्प E “प्रयास नहीं किया” मिलेगा। E भरने पर कटौती नहीं; बिल्कुल खाली छोड़ने पर प्रति प्रश्न −' +
       r2((test.perQ || (test.marks / questions.length)) / 3) + ' अंक (प्रश्न के अंक का 1/3) कटेगा — असली OMR नियम जैसा।</small></span></label>' +
       '<div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div>' +
@@ -584,7 +587,7 @@
       '<div class="qcard"><div class="qnum">प्रश्न ' + (cur + 1) + ' / ' + questions.length +
       ' • ' + window.esc(window.subjectLabel(q.subject)) +
       (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') +
-      (q.caMonth ? ' • <span class="tag topic">CA: ' + window.esc(q.caMonth) + '</span>' : '') +
+      (q.caMonth ? ' • <span class="tag topic">CA अभ्यास: ' + window.esc(q.caMonth) + '</span>' : '') +
       (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
       '<div class="qtext">' + richText(v.q) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
       '<div class="opts">' + v.options.map(function (o, di) {
@@ -797,6 +800,46 @@
       window.Store.removeSkipped(rightIds.concat(wrongIds));
     }
 
+    function cet15ReportHtml() {
+      /* Bucket kram test.bucketQuota se; qids usi kram me bane hain,
+         shuffle se pehle ka kram baseQuestions me hai. */
+      var bucketOf = {}, pos = 0;
+      (test.bucketQuota || []).forEach(function (bq) {
+        for (var k = 0; k < bq[1] && pos < baseQuestions.length; k++, pos++) bucketOf[baseQuestions[pos].id] = bq[0];
+      });
+      var byB = {}, byTopic = {};
+      questions.forEach(function (q, i) {
+        var b = bucketOf[q.id] || window.subjectLabel(q.subject);
+        var d = byB[b] || (byB[b] = { total: 0, correct: 0, wrong: 0, e: 0, blank: 0 });
+        d.total++;
+        if (answers[i] === -1) { if (eMarked[i]) d.e++; else d.blank++; }
+        else if (answers[i] === q.answer) d.correct++; else d.wrong++;
+        if (answers[i] !== q.answer) {
+          var tk = b + ' — ' + (q.topic || '');
+          byTopic[tk] = (byTopic[tk] || 0) + 1;
+        }
+      });
+      var brows = Object.keys(byB).map(function (b) {
+        var d = byB[b];
+        var ank = Math.round((d.correct * perQ - d.wrong * test.negative - d.blank * (perQ / 3)) * 100) / 100;
+        return { b: b, d: d, ank: ank, pct: d.total ? d.correct / d.total : 0 };
+      }).sort(function (a, c) { return a.pct - c.pct; });
+      var weak = brows.slice(0, 3).map(function (r) { return r.b; }).join(', ');
+      var weakTopics = Object.keys(byTopic).sort(function (a, c) { return byTopic[c] - byTopic[a]; }).slice(0, 5);
+      var nextDay = (test.day || 0) + 1;
+      return '<div class="panel" style="margin-bottom:20px"><h3>CET 15 दिन Challenge — दिन ' + test.day + ' report</h3>' +
+        '<p>सही <b>' + correct + '</b> • गलत <b>' + wrong + '</b> • E <b>' + eCount + '</b> • खाली <b>' + blank + '</b> — गलत और E वाले प्रश्न आपकी <b>गलती Notebook</b> में अपने आप जुड़ गए हैं, revision वहीं से होगा।</p>' +
+        '<table class="analysis"><tr><th>खंड</th><th>सही</th><th>गलत</th><th>E/खाली</th><th>अंक</th></tr>' +
+        brows.map(function (r) {
+          return '<tr><td>' + window.esc(r.b) + '</td><td>' + r.d.correct + '/' + r.d.total + '</td><td>' + r.d.wrong +
+            '</td><td>' + r.d.e + '/' + r.d.blank + '</td><td>' + r.ank + '</td></tr>';
+        }).join('') + '</table>' +
+        '<p><b>कमज़ोर खंड:</b> ' + window.esc(weak) + (weakTopics.length ? '<br><b>कमज़ोर topic:</b> ' + window.esc(weakTopics.join(' • ')) : '') + '</p>' +
+        (nextDay <= 15
+          ? '<p><b>कल का लक्ष्य:</b> दिन ' + nextDay + ' का mock — उससे पहले आज की गलती Notebook दोहराओ। <a class="btn small" href="test.html?id=mock-cet15-' + (nextDay < 10 ? '0' : '') + nextDay + '">दिन ' + nextDay + ' mock खोलो →</a></p>'
+          : '<p><b>Challenge पूरा!</b> अब गलती Notebook के सारे प्रश्न दोहराकर एक full mock फिर दो।</p>') +
+        '<p class="sub">© 2026 PYQ Ghar | www.pyqghar.com | Telegram: t.me/Pyqghar | Vishal Vaishnav</p></div>';
+    }
     var rows = Object.keys(bySubject).sort(function (a, b) {
       return (bySubject[a].correct / bySubject[a].total) - (bySubject[b].correct / bySubject[b].total);
     }).map(function (s) {
@@ -817,6 +860,7 @@
       var v = qView(q, i);
       return '<div class="sol"><div class="qnum">प्रश्न ' + (i + 1) + ' • ' + window.esc(window.subjectLabel(q.subject)) + ' ' + verdict +
         (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') +
+        (q.caMonth ? ' <span class="tag topic">CA अभ्यास: ' + window.esc(q.caMonth) + '</span>' : '') +
         (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
         '<div class="qtext">' + richText(v.q) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
         '<div class="opts">' + v.options.map(function (o, di) {
@@ -923,6 +967,7 @@
       (timeA && window.F389 ? window.F389.timeCardHtml(timeA) : '') +
       '<p><a class="btn" href="#solutions-wrap">▼ सभी हल (व्याख्या सहित) देखो</a></p>' +
       negHtml +
+      (isCet15 ? cet15ReportHtml() : '') +
       '<h2 class="sec">विषय-वार विश्लेषण</h2><p class="sub">सबसे कमज़ोर विषय सबसे ऊपर है — पहले उसी का topic test दें।</p>' +
       '<table class="analysis"><tr><th>विषय</th><th>सही</th><th>गलत</th><th>छोड़े</th><th></th><th>%</th></tr>' + rows + '</table>' +
       '<h2 class="sec">सभी प्रश्नों के हल</h2><div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() +
