@@ -1381,3 +1381,27 @@ img,svg,video,table,pre{max-width:100%}
 .ans-reveal summary{min-height:48px;display:flex;align-items:center;font-weight:800;color:var(--blue);cursor:pointer}
 .ans-reveal .ans-line{font-weight:700}
 .subject-group{margin-top:14px}
+
+/* ===== v305 CET15 P1 overflow sudhar (29 Dec 2026) =====
+   Jad: overflow-wrap:anywhere pehle se tha, par .attempt-grid ka
+   1fr column aur grid/flex baccho ka min-width:auto lambe English
+   prashn/vikalp par dabbe ko 360px se bahar dhakel deta tha —
+   text kata, Next/palette bahar atka. Ab har star par min-width:0
+   aur column minmax(0,1fr) hai, isliye side-scroll 0 rahega. */
+.attempt-grid{grid-template-columns:minmax(0,1fr) 290px}
+.attempt-grid>*{min-width:0}
+#q-area,.qcard,.opts,.palette-card{min-width:0;max-width:100%}
+.qtext,.qnum{max-width:100%;overflow-wrap:anywhere}
+.qnum .tag{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:middle}
+.opt{min-width:0;max-width:100%}
+.opt>span{min-width:0;overflow-wrap:anywhere}
+.qtext table,.opt table{display:block;max-width:100%;overflow-x:auto}
+.qnav{max-width:100%}
+.qnav .btn{min-width:0;overflow-wrap:anywhere}
+.palette{max-width:100%}
+@media(max-width:860px){.attempt-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+  .qnav .btn{flex:1 1 42%}
+  .qnav>span{display:none}
+  .qcard{padding:16px 12px}
+}
