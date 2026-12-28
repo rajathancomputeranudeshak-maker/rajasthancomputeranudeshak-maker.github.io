@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://pyqghar.com';
-const VER = 'v206';
+const VER = 'v299';
 
 global.window = {};
 require(path.join(ROOT, 'data/vacancy.js'));
@@ -32,6 +32,13 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 function fmt(n) { return Number(n || 0).toLocaleString('en-IN'); }
+/* v299 guard: Devanagari ke beech English 'status' ghusne par page mat banao
+   (bigda hua mishrit shabd dobara na aaye). Meta wala
+   apple-mobile-web-app-status-bar-style isse bahar hai. */
+function assertNoStatusBug(html, slug) {
+  const bad = html.match(/[\u0900-\u097F]status|status-[\u0900-\u097F]|status[\u0900-\u097F]/g);
+  if (bad) { console.error('STATUS-BUG', slug, bad); process.exit(1); }
+}
 
 
 const SEO = {
@@ -222,6 +229,7 @@ fs.mkdirSync(outDir, { recursive: true });
 let totalBytes = 0;
 ORDER.forEach(function (slug) {
   const html = pageHtml(slug);
+  assertNoStatusBug(html, slug);
   fs.writeFileSync(path.join(outDir, slug + '.html'), html);
   totalBytes += Buffer.byteLength(html);
   console.log('bharti/' + slug + '.html', Buffer.byteLength(html), 'bytes');
