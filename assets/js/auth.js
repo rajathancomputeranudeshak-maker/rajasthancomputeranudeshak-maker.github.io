@@ -19,7 +19,8 @@
     'ssca_attempt_inprogress_v1', 'ssca_exam_date_v1', 'ssca_offline_packs_v1', 'ssca_typing_last_passage_v1',
     'ssca_done_qids_v1', 'ssca_answered_qids_v1', 'ssca_last_time_analysis_v1', 'ssca_my_exam_v1',
     'ssca_daily_mission_v1', 'ssca_hour_plan_v1', 'ssca_install_dismissed_v1', 'ssca_galti_v1',
-    'ssca_profile_v1', 'ssca_notes_bookmarks_v1', 'ssca_omr_answers_v1', 'ssca_saathi_v1'];
+    'ssca_profile_v1', 'ssca_notes_bookmarks_v1', 'ssca_omr_answers_v1', 'ssca_saathi_v1',
+    'ssca_battle_history_v1', 'ssca_battle_record_v1'];
   var SESSION_KEY = 'ssca_auth_session_v1';
 
   function cfg() {
@@ -277,6 +278,16 @@
       case 'ssca_typing_v1':
         return unionBy(a, b, function (x) { return x.at + '|' + x.lang + '|' + x.wpm; })
           .sort(function (x, y) { return x.at - y.at; }).slice(-100);
+      case 'ssca_battle_history_v1':
+        return unionBy(a, b, function (x) { return x.code; })
+          .sort(function (x, y) { return (y.at || 0) - (x.at || 0); }).slice(0, 50);
+      case 'ssca_battle_record_v1': {
+        var doneU = unionBy(a.done || [], b.done || [], function (x) { return x; });
+        var big = ((a.win || 0) + (a.loss || 0) + (a.draw || 0)) >= ((b.win || 0) + (b.loss || 0) + (b.draw || 0)) ? a : b;
+        return { win: Math.max(a.win || 0, b.win || 0), loss: Math.max(a.loss || 0, b.loss || 0),
+          draw: Math.max(a.draw || 0, b.draw || 0), streak: big.streak || 0,
+          best: Math.max(a.best || 0, b.best || 0), done: doneU.slice(-200) };
+      }
       case 'ssca_reports_v1':
         return unionBy(a, b, function (x) { return x.qid + '|' + x.at; });
       case 'ssca_revision_v1': {

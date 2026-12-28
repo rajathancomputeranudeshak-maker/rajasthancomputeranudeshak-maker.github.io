@@ -1,4 +1,4 @@
-/* Dost se Battle LIVE v290 (2026-12-28) — quiz/live game roop.
+/* Dost se Battle LIVE v292 (2026-12-28) — quiz/live game roop.
    Host 2 mode chunta hai: LIVE (jawab dete hi green/red + number
    saath-saath judta hai) ya SUSPENSE (sabke submit ke baad aakhir
    me result). 2 se 10 khiladi, neeche player suchi sabko, rematch
@@ -72,7 +72,19 @@
     '.bt-code{font-size:34px;letter-spacing:6px;font-weight:800;color:#b21f1f}' +
     '.bt-exp{border-radius:14px;padding:12px 14px;margin:10px 0;border:3px solid #d7dee4}' +
     '.bt-exp.ok{border-color:#12b76a;background:#f2fdf7}.bt-exp.no{border-color:#e11d48;background:#fff5f7}' +
-    '.bt-exp.skip{border-color:#f5b301;background:#fffdf2}';
+    '.bt-exp.skip{border-color:#f5b301;background:#fffdf2}' +
+    '.bt-hero{padding:12px 12px;border-radius:14px}.bt-hero h2{font-size:22px;margin:2px 0}.bt-hero p{margin:4px 0;font-size:15px}' +
+    '.bt-bigbtn{padding:13px 8px;font-size:17px;border-radius:13px;min-height:52px}' +
+    '.bt-mode label{padding:9px 6px;border-radius:13px}.bt-top{padding:10px;border-radius:13px}' +
+    '.bt-pill{padding:4px 10px;font-size:15px}.bt-pills{gap:6px;margin-top:6px}' +
+    '.bt-opt{padding:11px 11px;margin:5px 0;border-radius:12px;font-size:16.5px;min-height:48px}' +
+    '.bt-letter{width:26px;height:26px;line-height:26px;margin-right:7px}' +
+    '.bt-feed{padding:10px;margin:8px 0;font-size:16px}.bt-theory{padding:10px;margin:8px 0}' +
+    '.bt-prow{padding:6px 8px;margin:5px 0;border-radius:11px;gap:8px}.bt-ava{width:32px;height:32px;font-size:16px}' +
+    '.bt-code{font-size:28px;letter-spacing:5px}.bt-exp{padding:9px 11px;margin:7px 0}' +
+    '.bt-hist{padding:8px 10px;margin:6px 0;border-radius:12px;border:2px solid #e2eaf0;background:#f6f9fb}' +
+    '.bt-hist.win{border-color:#12b76a;background:#f2fdf7}.bt-hist.loss{border-color:#e11d48;background:#fff5f7}' +
+    '.bt-hist.draw{border-color:#f5b301;background:#fffdf2}';
   document.head.appendChild(style);
   var AVA_COLORS = ['#f107a3', '#0083b0', '#ff8a00', '#12b76a', '#7b2ff7', '#e11d48', '#0ea5a4', '#b45309', '#2563eb', '#65a30d'];
   function avaColor(name) { var h = 0; String(name || '?').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) % 997; }); return AVA_COLORS[h % AVA_COLORS.length]; }
@@ -147,6 +159,32 @@
     else if (mine < bestOther) { r.loss++; r.streak = 0; }
     else r.draw++;
     write('ssca_battle_record_v1', r); return r;
+  }
+
+  function history() { var h = read('ssca_battle_history_v1', []); return Array.isArray(h) ? h : []; }
+  function saveHistory(entry) {
+    var h = history();
+    if (h.some(function (x) { return x.code === entry.code; })) return h;
+    h.unshift(entry); if (h.length > 50) h = h.slice(0, 50);
+    write('ssca_battle_history_v1', h); return h;
+  }
+  function historyHtml(limit) {
+    var h = history().slice(0, limit || 10);
+    if (!h.length) return '';
+    return '<h3>🗂️ Battle history — kisse jeeta, kisse hara</h3>' + h.map(function (x) {
+      var icon = x.result === 'win' ? '🏆 Jeet' : x.result === 'loss' ? '💔 Haar' : '🤝 Barabar';
+      var d = new Date(x.at || 0);
+      var when = isNaN(d) ? '' : d.toLocaleDateString('hi-IN', { day: 'numeric', month: 'short' }) + ' ' +
+        d.toLocaleTimeString('hi-IN', { hour: 'numeric', minute: '2-digit' });
+      var opp = (x.opponents || []).map(function (o) {
+        return esc(o.name) + ' ' + scoreText(o.score) + ' ank (' + esc(o.acc) + ')';
+      }).join(' · ');
+      return '<div class="bt-hist ' + x.result + '"><b>' + icon + '</b> · ' + when +
+        ' · ' + (x.mode === 'suspense' ? '🤫 Suspense' : '⚡ Live') + ' · ' + x.n + ' prashn<br>' +
+        'Tum: <b>⭐ ' + scoreText(x.myScore) + ' ank</b> · Accuracy <b>' + esc(x.myAcc) + '</b>' +
+        (x.rank ? ' · Rank ' + x.rank + '/' + x.total : '') +
+        (opp ? '<br>Saamne: ' + opp : '') + '</div>';
+    }).join('');
   }
   function guestGate() {
     if (!loggedIn() && guestPlayed() >= GUEST_FREE) {
@@ -533,7 +571,7 @@
     }
     var name = read('ssca_battle_name_v1', '');
     root.innerHTML = resumeHtml +
-      '<div class="bt-hero"><div style="font-size:40px">⚔️🎮🏆</div><h2>दोस्त से Battle</h2>' +
+      '<div class="bt-hero"><div style="font-size:26px">⚔️🎮🏆</div><h2>दोस्त से Battle</h2>' +
       '<p><b>2 से 10 दोस्त</b> · एक ही असली PYQ paper · सब phone पर <b>live</b><br>' +
       'सही पर <b>हरा ✓ +1</b> · गलत पर <b>लाल ✗ −1/3</b> · कौन आगे, live दिखेगा!</p></div>' +
       '<div class="card"><p>' + recordLine() + '</p><p>' + guestLine() + '</p>' +
@@ -541,7 +579,7 @@
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
       '<button class="bt-bigbtn bt-host" type="button" id="bt-host-btn">🏠 Host बनाओ<br><small style="font-size:14px">मैं paper + mode चुनूँगा</small></button>' +
       '<button class="bt-bigbtn bt-join" type="button" id="bt-join-btn">🤝 Join करो<br><small style="font-size:14px">दोस्त ने बुलाया है</small></button></div>' +
-      '<div id="bt-panel"></div></div>';
+      '<div id="bt-panel"></div></div>' + (history().length ? '<div class="card">' + historyHtml(10) + '</div>' : '');
     var panel = document.getElementById('bt-panel');
     function myName() {
       var v = document.getElementById('bt-name').value.trim();
@@ -936,6 +974,11 @@
     else if (mine.score < bestOther) verdict = '🏆 ' + esc(top.name) + ' जीत गया';
     else verdict = '🤝 मुक़ाबला बराबर रहा';
     applyResult(S.code, mine.score, bestOther);
+    saveHistory({ code: S.code, at: Date.now(), mode: S.mode, n: S.n,
+      result: mine.score > bestOther ? 'win' : mine.score < bestOther ? 'loss' : 'draw',
+      myScore: mine.score, myAcc: accText(mine.correct, mine.wrong),
+      rank: list.indexOf(mine) + 1, total: list.length,
+      opponents: others.map(function (p) { return { name: p.name, score: p.score, acc: accText(p.correct, p.wrong) }; }) });
     saveSession();
     var medals = ['🥇', '🥈', '🥉'];
     var rankHtml = list.map(function (p, i) {
@@ -960,7 +1003,7 @@
     } else {
       rematchHtml = '<p>🔁 Host Rematch बनाएगा तो यहीं button आ जाएगा — page खुला रखो।</p>';
     }
-    root.innerHTML = '<div class="bt-hero"><div style="font-size:44px">🎉🏆🎉</div><h2>' + verdict + '</h2>' +
+    root.innerHTML = '<div class="bt-hero"><div style="font-size:28px">🎉🏆🎉</div><h2>' + verdict + '</h2>' +
       '<p>' + modeLabel() + ' · ' + S.n + ' प्रश्न' + (tieTop ? ' · ऊपर बराबरी रही' : '') + '</p></div>' +
       '<div class="card"><h2>👥 Final ranking — पूरा मुक़ाबला</h2>' + rankHtml +
       '<p>' + recordLine() + '<br>' + guestLine() + '</p>' + rematchHtml +
@@ -968,7 +1011,7 @@
       encodeURIComponent(shareText + ' https://pyqghar.com/battle.html') + '">💬 WhatsApp पर result भेजो</a> ' +
       '<button class="btn saffron" type="button" id="bt-again">🎮 नया Battle (नए दोस्त)</button></p>' +
       '<p style="color:var(--muted)">© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram t.me/Pyqghar</p></div>' +
-      explanations();
+      '<div class="card">' + historyHtml(5) + '</div>' + explanations();
     var rm = document.getElementById('bt-rematch');
     if (rm) rm.addEventListener('click', function () {
       if (guestGate()) return;
