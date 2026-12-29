@@ -1,6 +1,6 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v310';
+var CACHE = 'ssca-test-series-v311';
 var DATA_CACHE = 'pyqghar-data-v1'; /* data chunk + test pack cache update par nahi mit-ta; pack pehli baar khulne par yahi runtime-cache hota hai, phir test offline bhi turant khulta hai (v225) */
 var PRECACHE = [
   './', 'index.html', 'vacancy.html', 'coach.html',
@@ -8,7 +8,7 @@ var PRECACHE = [
   'syllabus.html', 'progress.html', 'gk-hub.html', 'notes.html',
   '404.html','login.html','profile.html','saathi.html','assets/js/saathi.js?v=258','assets/js/payment.js?v=210','data/payment-config.js?v=210','assets/js/login-theme.js?v=201','assets/js/login-page.js?v=300','privacy.html','legal.html','assets/js/profile.js?v=242','assets/js/premium.js?v=220','assets/js/auth.js?v=300','assets/js/views.js?v=242','data/auth-config.js?v=250','current-affairs.html','revision.html','omr-checker.html','meri-padhai.html','yaad-karo.html','battle.html','assets/js/battle.js?v=292','assets/js/yaad-karo.js?v=252','assets/js/omr-checker.js?v=220','data/omr-keys.js?v=185','assets/js/top10.js?v=258','assets/js/ux-upgrade.js?v=220','assets/js/ca-page.js?v=300','assets/js/focus.js?v=307','assets/js/share.js?v=220','assets/js/revision.js?v=220', 'assets/css/style.css?v=307',
   'assets/js/analysis.js?v=220', 'assets/js/app-features.js?v=220', 'assets/js/app-features2.js?v=225', 'assets/js/attempt.js?v=307',
-  'assets/js/cards.js?v=220', 'assets/js/coach-core.js?v=242', 'assets/js/coach.js?v=220','assets/js/coach-collapse.js?v=220', 'assets/js/common.js?v=309','assets/js/organise.js?v=300',
+  'assets/js/cards.js?v=220', 'assets/js/coach-core.js?v=242', 'assets/js/coach.js?v=220','assets/js/coach-collapse.js?v=220', 'assets/js/common.js?v=310','assets/js/organise.js?v=300',
   'assets/js/figure.js?v=220', 'assets/js/gk-hub.js?v=220', 'assets/js/home.js?v=220', 'assets/js/personal-report.js?v=220', 'assets/js/notes8020.js?v=301',
   'assets/js/progress.js?v=220', 'assets/js/pyq.js?v=220', 'assets/js/syllabus.js?v=220', 'assets/js/tests.js?v=300',
   'assets/js/vacancy.js?v=246', 'assets/js/feature389.js?v=225', 'assets/js/guide8.js?v=258', 'data/bank-index.js?v=185', 'data/site-counts.js?v=307', 'data/gk-hub-data.js?v=185', 'data/tests-meta.js?v=185',
