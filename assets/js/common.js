@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v321';
+  window.SITE_VER = 'v322';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd312';
@@ -254,6 +254,31 @@
      (attempt/progress) isse kabhi chhua/delete nahi hota.
      Pack fail ho (purana cache/offline pehli baar) to bulane wala
      purane chunk raaste par girta hai — test kabhi atakta nahi. */
+
+  /* v322 smooth: test card par ungli/mouse aate hi uska chhota pack
+     pehle se prefetch — click ke baad page+pack serial wait ghata.
+     Sirf iraada dikhne par, saare test nahi (data bache). Login-gate
+     wala test guest ke liye prefetch nahi. */
+  var prefetchedPacks = {};
+  function prefetchPack(id) {
+    if (!id || prefetchedPacks[id]) return;
+    if (window.Focus && window.Focus.canStart && !window.Focus.canStart(id)) return;
+    prefetchedPacks[id] = true;
+    var l = document.createElement('link');
+    l.rel = 'prefetch'; l.as = 'script';
+    l.href = ROOT + 'data/testpack/' + encodeURIComponent(id) + '.js?' + window.DATA_VER;
+    document.head.appendChild(l);
+  }
+  window.prefetchTestPack = prefetchPack;
+  ['pointerover', 'touchstart', 'focusin'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="test.html?id="]') : null;
+      if (!a) return;
+      var m = /[?&]id=([^&#]+)/.exec(a.getAttribute('href') || '');
+      if (m) prefetchPack(decodeURIComponent(m[1]));
+    }, { passive: true, capture: true });
+  });
+
   var packPromises = {}, packCovered = {};
   window.packCovers = function (qids) {
     return !!(qids && qids.length && qids.every(function (id) { return packCovered[id]; }));

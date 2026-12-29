@@ -1,6 +1,31 @@
 (function () {
   'use strict';
   var app = document.getElementById('app');
+  /* v322 smooth: result-only bhaari script (coach-core/guide8/feature389
+     ~158KB) test shuru hone ke raaste se hataye — pehla prashn jaldi.
+     Test chalte hue idle samay me load hote hain; submit pehle aa jaye
+     to finish() inke aane ka intezaar karta hai, record kabhi nahi chhoot-ta. */
+  var lazyResultReady = null, lazyResultTried = false, lazyResultDone = false;
+  function loadResultScripts() {
+    if (lazyResultReady) return lazyResultReady;
+    var files = [];
+    if (!window.Coach) files.push('assets/js/coach-core.js?v=220');
+    if (!window.Guide8) files.push('assets/js/guide8.js?v=220');
+    if (!window.F389) files.push('assets/js/feature389.js?v=225');
+    lazyResultTried = true;
+    lazyResultReady = files.reduce(function (chain, src) {
+      return chain.then(function () {
+        return new Promise(function (resolve) {
+          var sc = document.createElement('script');
+          sc.src = src; sc.onload = resolve; sc.onerror = resolve;
+          document.head.appendChild(sc);
+        });
+      });
+    }, Promise.resolve()).then(function () { lazyResultDone = true; });
+    return lazyResultReady;
+  }
+  if (window.requestIdleCallback) requestIdleCallback(function () { loadResultScripts(); }, { timeout: 4000 });
+  else setTimeout(loadResultScripts, 2000);
   function init() {
   var id = new URLSearchParams(location.search).get('id') || '';
   var test = null;
@@ -830,6 +855,12 @@
 
   function finish(auto) {
     if (finished) return;
+    if (!lazyResultDone && (!window.Coach || !window.Guide8 || !window.F389)) {
+      /* Result script abhi raaste me hain — record surakshit rakhne ke
+         liye unke aate hi finish dobara; timer-auto par bhi yahi. */
+      loadResultScripts().then(function () { finish(auto); });
+      return;
+    }
     try { if (window.RPYQAnalytics) window.RPYQAnalytics.track('test_pura', { question_count: questions.length, source_page: 'test' }); } catch (e) {}
     flushQTime();
     var finalElapsed = elapsedSecNow();
