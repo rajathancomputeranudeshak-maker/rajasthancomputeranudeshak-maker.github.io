@@ -86,6 +86,22 @@
   var roundMode = false, introRound = null, curRound = 1;
   /* Shuffle (topic/mock) / asal order (PYQ paper), Strict Mock, IA 2023 scoring mode */
   var baseQuestions = questions.slice();
+  /* CET15 vishay label: subjectLabel history/geography/polity/economy ko
+     hamesha Rajasthan bolta hai — Bharat wale prashn par galat label aata
+     tha (INA -> Rajasthan Itihas). CET15 me qids bucketQuota kram me hain,
+     isliye khand ka asal label hi dikhao. */
+  var cetBucketOf = {};
+  if (isCet15 && test.bucketQuota) {
+    var bPos = 0;
+    test.bucketQuota.forEach(function (bq) {
+      for (var bk = 0; bk < bq[1] && bPos < baseQuestions.length; bk++, bPos++) {
+        cetBucketOf[baseQuestions[bPos].id] = bq[0];
+      }
+    });
+  }
+  function qLabel(q) {
+    return (isCet15 && cetBucketOf[q.id]) || window.subjectLabel(q.subject);
+  }
   var optionPerms = questions.map(function () { return [0, 1, 2, 3]; });
   var isPyqTest = test.type === 'pyq';
   var isIA2023 = test.id === 'pyq-suchna2023';
@@ -456,8 +472,11 @@
           '<small>दोनों हिसाब result पर साथ दिखेंगे, ताकि असली नियम का असर साफ़ दिखे।</small></span></div>'
         : '') +
       '<label class="omr-toggle"><input type="checkbox" id="omr-toggle"' + (introOmr ? ' checked' : '') + ((isIA2023 || isCet15) ? ' disabled' : '') + '>' +
-      '<span><b>OMR Option-E mode</b><br><small>हर प्रश्न में पाँचवाँ विकल्प E “प्रयास नहीं किया” मिलेगा। E भरने पर कटौती नहीं; बिल्कुल खाली छोड़ने पर प्रति प्रश्न −' +
-      r2((test.perQ || (test.marks / questions.length)) / 3) + ' अंक (प्रश्न के अंक का 1/3) कटेगा — असली OMR नियम जैसा।</small></span></label>' +
+      '<span><b>OMR Option-E mode</b><br><small>' + (isCet15
+        ? 'CET असली नियम: E विकल्प पक्का रहेगा, बंद नहीं होगा।'
+        : 'हर प्रश्न में पाँचवाँ विकल्प E “प्रयास नहीं किया” मिलेगा। E भरने पर कटौती नहीं; बिल्कुल खाली छोड़ने पर प्रति प्रश्न −' +
+          r2((test.perQ || (test.marks / questions.length)) / 3) + ' अंक (प्रश्न के अंक का 1/3) कटेगा — असली OMR नियम जैसा।') +
+      '</small></span></label>' +
       '<div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div>' +
       (saved
         ? '<div class="note resume-note"><b>अधूरा attempt मिला:</b> ' + savedDone + '/' + questions.length +
@@ -551,7 +570,7 @@
     document.getElementById('attempt-head').hidden = false;
     document.getElementById('attempt-title').textContent = test.title;
     var negEl = document.getElementById('attempt-neg');
-    if (negEl) negEl.textContent = 'नेगेटिव मार्किंग: ' + negText();
+    if (negEl) negEl.textContent = isCet15 ? '' : 'नेगेटिव मार्किंग: ' + negText();
     app.innerHTML =
       '<div class="btn-row" style="align-items:center;margin-bottom:12px">' + langBtnHtml() + '</div>' +
       '<div class="attempt-grid"><div id="q-area"></div>' +
@@ -636,6 +655,12 @@
     if (i < 0 || i >= questions.length) return;
     flushQTime();
     cur = i; renderQ(); renderPalette(); startQTime(); saveAttempt();
+    /* Palette mobile par prashn ke neeche hai — number dabane par prashn
+       screen ke bahar reh jata tha. Prashn ko upar lao. */
+    var qa = document.getElementById('q-area');
+    if (qa && qa.getBoundingClientRect().top < 0) {
+      qa.scrollIntoView({ block: 'start' });
+    }
   }
 
   function renderQ() {
@@ -644,7 +669,7 @@
     seen[cur] = true;
     document.getElementById('q-area').innerHTML =
       '<div class="qcard"><div class="qnum">प्रश्न ' + (cur + 1) + ' / ' + questions.length +
-      ' • ' + window.esc(window.subjectLabel(q.subject)) +
+      ' • ' + window.esc(qLabel(q)) +
       (q.source && q.source !== 'practice' ? ' • <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') +
       (q.caMonth ? ' • <span class="tag topic">CA अभ्यास: ' + window.esc(q.caMonth) + '</span>' : '') +
       (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
@@ -741,6 +766,10 @@
     Array.prototype.forEach.call(pal.children, function (b) {
       b.addEventListener('click', function () { goTo(parseInt(b.getAttribute('data-i'), 10)); });
     });
+    var curBtn = pal.children[cur];
+    if (curBtn && pal.scrollHeight > pal.clientHeight) {
+      pal.scrollTop = Math.max(0, curBtn.offsetTop - pal.clientHeight / 2);
+    }
     var done = answers.filter(function (a) { return a >= 0; }).length;
     var eCount = eMarked.filter(Boolean).length;
     renderRoundBar();
@@ -927,7 +956,7 @@
            : '<span class="verdict skip">छोड़ा गया' + (omrMode ? ' (खाली: −' + r2(omrPenaltyPerQ) + ')' : '') + '</span>')
         : answers[i] === q.answer ? '<span class="verdict ok">सही</span>' : '<span class="verdict no">गलत</span>';
       var v = qView(q, i);
-      return '<div class="sol"><div class="qnum">प्रश्न ' + (i + 1) + ' • ' + window.esc(window.subjectLabel(q.subject)) + ' ' + verdict +
+      return '<div class="sol"><div class="qnum">प्रश्न ' + (i + 1) + ' • ' + window.esc(qLabel(q)) + ' ' + verdict +
         (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') +
         (q.caMonth ? ' <span class="tag topic">CA अभ्यास: ' + window.esc(q.caMonth) + '</span>' : '') +
         (window.AppF ? window.AppF.qChips(q) : '') + '</div>' + langNoteHtml(v) +

@@ -5,10 +5,10 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v306';
+  window.SITE_VER = 'v307';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
-  window.DATA_VER = 'd299';
+  window.DATA_VER = 'd300';
   window.SITE_NAME = 'PYQ Ghar';
   window.SITE_URL = 'https://pyqghar.com';
   window.SITE_TELEGRAM = 'https://t.me/Pyqghar'; /* cache version — sw.js aur offline pack isi se milte hain */
@@ -798,6 +798,7 @@
     var c = window.SITE_COUNTS; if (!c) return;
     var map = { total: c.total, pyqTotal: c.pyqTotal, caTotal: c.caTotal, testsTotal: c.testsTotal,
       topicTests: c.byType.topic, mockTests: c.byType.mock, pyqPapers: c.byType.pyq,
+      freeTests: c.freeTests, loginTests: c.loginTests,
       libraryPapers: c.pyqByExam.library, policePapers: c.pyqByExam.police,
       patwarPapers: c.pyqByExam.patwar, vdoPapers: c.pyqByExam.vdo };
     document.querySelectorAll('[data-count]').forEach(function (el) {

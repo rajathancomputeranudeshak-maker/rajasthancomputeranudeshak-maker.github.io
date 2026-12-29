@@ -70,7 +70,7 @@
     var groups = {};
     all.forEach(function (t) {
       if (!t || !t.id) return;
-      /* CET 15 Din Challenge ka apna niyam hai (pehle 3 bina login,
+      /* CET 15 Din Challenge ka apna niyam hai (pehle 5 bina login,
          baaki free login) — aadha-aadha baantware me mat gino, warna
          purane teston ki FREE ginati badal jayegi. */
       if (String(t.id).indexOf('mock-cet15-') === 0) return;
@@ -102,9 +102,9 @@
     return set;
   }
   function isFree(id) {
-    /* CET 15 Din Challenge: din 1-3 bina login FREE, din 4-15 free login */
+    /* CET 15 Din Challenge: din 1-5 bina login FREE, din 6-15 free login (Vishal niyam v307) */
     var cet15 = /^mock-cet15-(\d\d)$/.exec(String(id));
-    if (cet15) return Number(cet15[1]) <= 3;
+    if (cet15) return Number(cet15[1]) <= 5;
     if (isDemo(id)) return true;
     if (id === 'wrong-retry' || String(id).indexOf('coach-') === 0) return true;
     return !!freeSet()[id];

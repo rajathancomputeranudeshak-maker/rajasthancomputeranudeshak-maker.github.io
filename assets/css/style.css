@@ -1405,3 +1405,16 @@ img,svg,video,table,pre{max-width:100%}
   .qnav>span{display:none}
   .qcard{padding:16px 12px}
 }
+
+/* ===== v307 CET15 palette sudhar =====
+   Seen rang ki jad: .pal.seen CSS me .pal.answered ke BAAD tha, isliye
+   jawab diya prashn bhi neela "seen" dikhta tha, hara nahi. Answered/
+   e-marked/marked ko seen se upar rakho. Palette apne dabbe me scroll
+   ho — 150 number page ke bahar na jayein, current number andar dikhe. */
+.palette{max-height:46vh;overflow-y:auto;overscroll-behavior:contain;padding:2px}
+.pal.seen.answered{background:var(--green);border-color:var(--green);color:#fff}
+.pal.seen.e-marked{background:#7c5cbf;border-color:#7c5cbf;color:#fff}
+.pal.seen.marked{background:var(--amber);border-color:var(--amber);color:#fff}
+.pal.seen.answered.marked{background:linear-gradient(135deg,var(--green) 55%,var(--amber) 55%);color:#fff}
+.pal.seen.e-marked.marked{background:linear-gradient(135deg,#7c5cbf 55%,var(--amber) 55%);color:#fff}
+[data-theme="dark"] .pal.seen.answered{background:#146c3c;border-color:#146c3c;color:#fff}
