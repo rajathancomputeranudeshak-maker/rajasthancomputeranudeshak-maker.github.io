@@ -291,9 +291,12 @@ const NEW = mocks.map((qids, i) => {
     challenge: 'cet15', day: day,
     bucketQuota: QUOTA.map(([b, label, per]) => [label, per]),
     qids, marks: 300, minutes: 180, negative: 0.6667, perQ: 2,
-    note: 'CET Graduation असली pattern: 150 प्रश्न • 300 अंक • 3 घंटे • सही +2 • गलत −2/3 • विकल्प E (नहीं आता) = 0 • बिल्कुल खाली = −2/3 • सारे प्रश्न असली PYQ (Current Affairs के 6 प्रश्न CA अभ्यास हैं) • कठिनाई: आसान ' +
-      dc.easy + ' / मध्यम ' + dc.medium + ' / कठिन ' + dc.hard +
-      (day <= 3 ? ' • यह mock बिना login FREE है' : ' • यह mock free login से खुलेगा, पैसा कहीं नहीं') +
+    /* v307: difficulty daava + scoring dohraav note me nahi (intro pattern
+       list me ek jagah); pehle 5 mock bina login. Day4-15 specialist
+       sudhar ke liye iske baad tools/fix-cet15-day4-15.js chalana zaroori. */
+    note: 'CET Graduation असली pattern: 150 प्रश्न • 300 अंक • 3 घंटे • ' +
+      'सारे प्रश्न असली PYQ (Current Affairs के 6 प्रश्न CA अभ्यास हैं)' +
+      (day <= 5 ? ' • यह mock बिना login FREE है' : ' • यह mock free login से खुलेगा, पैसा कहीं नहीं') +
       ' • © 2026 PYQ Ghar | www.pyqghar.com | Telegram: t.me/Pyqghar | Vishal Vaishnav'
   };
 });

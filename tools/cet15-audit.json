@@ -1,0 +1,140 @@
+{
+ "mocks": 15,
+ "perMock": [
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150,
+  150
+ ],
+ "totalQ": 2250,
+ "unique": 2250,
+ "duplicate": 0,
+ "ca": 90,
+ "ai": 0,
+ "shortExpl": 0,
+ "noWhy": 0,
+ "pendingKey": 0,
+ "diff": {
+  "easy": 595,
+  "medium": 961,
+  "hard": 694
+ },
+ "perMockDiff": [
+  {
+   "easy": 38,
+   "medium": 60,
+   "hard": 52
+  },
+  {
+   "easy": 38,
+   "medium": 60,
+   "hard": 52
+  },
+  {
+   "easy": 38,
+   "medium": 60,
+   "hard": 52
+  },
+  {
+   "easy": 38,
+   "medium": 63,
+   "hard": 49
+  },
+  {
+   "easy": 38,
+   "medium": 63,
+   "hard": 49
+  },
+  {
+   "easy": 38,
+   "medium": 63,
+   "hard": 49
+  },
+  {
+   "easy": 38,
+   "medium": 63,
+   "hard": 49
+  },
+  {
+   "easy": 38,
+   "medium": 66,
+   "hard": 46
+  },
+  {
+   "easy": 40,
+   "medium": 63,
+   "hard": 47
+  },
+  {
+   "easy": 41,
+   "medium": 65,
+   "hard": 44
+  },
+  {
+   "easy": 39,
+   "medium": 68,
+   "hard": 43
+  },
+  {
+   "easy": 38,
+   "medium": 69,
+   "hard": 43
+  },
+  {
+   "easy": 43,
+   "medium": 67,
+   "hard": 40
+  },
+  {
+   "easy": 46,
+   "medium": 64,
+   "hard": 40
+  },
+  {
+   "easy": 44,
+   "medium": 67,
+   "hard": 39
+  }
+ ],
+ "keyClass": {
+  "final": 1948,
+  "primary": 66,
+  "cross": 146
+ },
+ "sourceExam": {
+  "cetgrad": 702,
+  "si": 103,
+  "ldc": 203,
+  "lecturer": 149,
+  "vdo": 225,
+  "ras": 121,
+  "suchna": 28,
+  "agri": 22,
+  "lab": 34,
+  "jracct": 60,
+  "grade2": 89,
+  "anudeshak": 138,
+  "patwar": 201,
+  "vanpal": 23,
+  "mahila": 44,
+  "eoro": 18
+ },
+ "occHist": {
+  "1": 28,
+  "2": 668,
+  "3": 1548,
+  "4": 6
+ },
+ "day4to15Replacements": 191
+}
