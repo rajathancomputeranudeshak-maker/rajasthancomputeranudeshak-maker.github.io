@@ -32,9 +32,12 @@
   style.textContent =
     '.bt-hero{background:linear-gradient(135deg,#7b2ff7,#f107a3 55%,#ff8a00);color:#fff;border-radius:18px;padding:20px 16px;text-align:center;box-shadow:0 8px 24px rgba(241,7,163,.28)}' +
     '.bt-hero h2{color:#fff;margin:4px 0;font-size:28px}.bt-hero p{color:#fff}' +
-    '.bt-bigbtn{width:100%;padding:18px 10px;font-size:20px;border-radius:16px;border:0;cursor:pointer;color:#fff;font-weight:800}' +
-    '.bt-host{background:linear-gradient(135deg,#ff8a00,#f107a3)}.bt-join{background:linear-gradient(135deg,#00b4db,#0083b0)}' +
-    '.bt-start{background:linear-gradient(135deg,#11998e,#38ef7d);color:#06351f}' +
+    '.bt-bigbtn{width:100%;padding:18px 10px;font-size:20px;border-radius:16px;border:0;cursor:pointer;color:#fff;font-weight:800;box-shadow:0 6px 18px rgba(11,79,138,.30),inset 0 2px 0 rgba(255,255,255,.35);transition:transform .12s,box-shadow .12s}' +
+    '.bt-bigbtn:active{transform:scale(.97);box-shadow:0 2px 8px rgba(11,79,138,.30)}' +
+    '.bt-wa{background:linear-gradient(135deg,#128c4a,#25d366);color:#fff}' +
+    '.bt-copybtn{background:linear-gradient(135deg,#0b4f8a,#2563eb);color:#fff}' +
+    '.bt-host{background:linear-gradient(135deg,#ff8a00,#f107a3)}.bt-join{background:linear-gradient(135deg,#00b4db,#0077b6)}' +
+    '.bt-start{background:linear-gradient(135deg,#0e9f6e,#38ef7d);color:#04331c}' +
     '.bt-start:disabled{background:#b9c4cc;color:#5a6a72;cursor:not-allowed}' +
     '.bt-mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     '.bt-mode label{border:3px solid #d7dee4;border-radius:16px;padding:14px 10px;cursor:pointer;text-align:center;background:#fff}' +
@@ -171,19 +174,19 @@
   function historyHtml(limit) {
     var h = history().slice(0, limit || 10);
     if (!h.length) return '';
-    return '<h3>🗂️ Battle history — kisse jeeta, kisse hara</h3>' + h.map(function (x) {
-      var icon = x.result === 'win' ? '🏆 Jeet' : x.result === 'loss' ? '💔 Haar' : '🤝 Barabar';
+    return '<h3>🗂️ Battle history — किससे जीते, किससे हारे</h3>' + h.map(function (x) {
+      var icon = x.result === 'win' ? '🏆 जीत' : x.result === 'loss' ? '💔 हार' : '🤝 बराबर';
       var d = new Date(x.at || 0);
       var when = isNaN(d) ? '' : d.toLocaleDateString('hi-IN', { day: 'numeric', month: 'short' }) + ' ' +
         d.toLocaleTimeString('hi-IN', { hour: 'numeric', minute: '2-digit' });
       var opp = (x.opponents || []).map(function (o) {
-        return esc(o.name) + ' ' + scoreText(o.score) + ' ank (' + esc(o.acc) + ')';
+        return esc(o.name) + ' ' + scoreText(o.score) + ' अंक (' + esc(o.acc) + ')';
       }).join(' · ');
       return '<div class="bt-hist ' + x.result + '"><b>' + icon + '</b> · ' + when +
-        ' · ' + (x.mode === 'suspense' ? '🤫 Suspense' : '⚡ Live') + ' · ' + x.n + ' prashn<br>' +
-        'Tum: <b>⭐ ' + scoreText(x.myScore) + ' ank</b> · Accuracy <b>' + esc(x.myAcc) + '</b>' +
+        ' · ' + (x.mode === 'suspense' ? '🤫 Suspense' : '⚡ Live') + ' · ' + x.n + ' प्रश्न<br>' +
+        'तुम: <b>⭐ ' + scoreText(x.myScore) + ' अंक</b> · Accuracy <b>' + esc(x.myAcc) + '</b>' +
         (x.rank ? ' · Rank ' + x.rank + '/' + x.total : '') +
-        (opp ? '<br>Saamne: ' + opp : '') + '</div>';
+        (opp ? '<br>सामने: ' + opp : '') + '</div>';
     }).join('');
   }
   function guestGate() {
@@ -269,7 +272,7 @@
     var list = playerList();
     var showScore = S.mode === 'live' || S.phase === 'result';
     return '<div class="bt-players"><h3 style="margin:6px 0">' + (title || '👥 खिलाड़ी सूची') +
-      ' (' + list.length + '/' + (S.maxPlayers || 10) + ')</h3>' +
+      ' (' + list.length + ' खिलाड़ी)</h3>' +
       list.map(function (p, i) {
         var pct = S.n ? Math.min(100, Math.round(p.answered * 100 / S.n)) : 0;
         return '<div class="bt-prow' + (p.me ? ' me' : '') + (i === 0 && S.started ? ' first' : '') + '">' +
@@ -387,14 +390,35 @@
     if (reTimer) { clearTimeout(reTimer); reTimer = null; }
     if (ws) { try { ws.close(); } catch (e) {} ws = null; }
   }
+  function inRoster(id) {
+    return !S.playerIds || !S.playerIds.length || S.playerIds.indexOf(id) !== -1;
+  }
+  function showLate() {
+    disconnect();
+    root.innerHTML = '<div class="bt-hero"><div style="font-size:40px">⏰⚔️</div><h2>Battle शुरू हो चुका है</h2>' +
+      '<p>ये मुक़ाबला पहले ही शुरू हो गया है, बीच में नया खिलाड़ी नहीं जुड़ सकता — ' +
+      'वरना result सबका बिगड़ जाएगा।</p></div>' +
+      '<div class="card"><p>Host से कहो अगला Battle बनाए, या खुद Host बनकर दोस्तों को बुलाओ — ' +
+      '2 से 10 दोस्त, बिल्कुल FREE! 🔥</p>' +
+      '<p><a class="bt-bigbtn bt-start" style="display:block;text-align:center;text-decoration:none" href="battle.html">🎮 नया Battle बनाओ</a></p>' +
+      '<p style="color:var(--muted)">© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram t.me/Pyqghar</p></div>';
+    S = null; saveSession();
+  }
   function ensurePlayer(id, name, role) {
     S.players = S.players || {};
+    /* Roster lock (v315 bug fix): Battle shuru hone ke baad sirf wahi
+       khiladi andar rahenge jo start ke samay lobby me the. Teesra
+       baad me judkar result nahi rokega, use saaf sandesh jayega. */
+    if (S.started && S.playerIds && S.playerIds.length && !inRoster(id)) {
+      if (S.role === 'host') broadcast('late', { to: id });
+      return null;
+    }
     if (!S.players[id]) {
-      /* Limit: minimum 2, maximum 10 — host lobby full ho to naya
-         khiladi andar nahi, use saaf sandesh jayega. */
+      /* Khiladi select option hataya (Vishal aadesh v315): limit pakki
+         2 se 10, lobby full ho to naya khiladi andar nahi. */
       var count = 1 + Object.keys(S.players).length;
-      if (S.role === 'host' && !S.started && count >= (S.maxPlayers || 10)) {
-        broadcast('full', { to: id });
+      if (!S.started && count >= 10) {
+        if (S.role === 'host') broadcast('full', { to: id });
         return null;
       }
       S.players[id] = { name: name || 'दोस्त', role: role || 'guest', ready: false, answered: 0, present: true, submit: null, score: 0, correct: 0, wrong: 0 };
@@ -460,14 +484,22 @@
     if (event === 'full') {
       if (p.to === ME && !S.started) {
         disconnect();
-        root.innerHTML = '<div class="card"><h2>Battle full हो गया 😅</h2>' +
-          '<p>इस Battle में खिलाड़ी पूरे हो गए हैं (limit पूरी)। Host से कहो नया Battle बनाए या limit बढ़ाए, फिर Join करो।</p>' +
-          '<p><a class="btn saffron" href="battle.html">Battle home</a></p></div>';
+        root.innerHTML = '<div class="bt-hero"><div style="font-size:40px">👥🔥</div><h2>Battle full हो गया!</h2>' +
+          '<p>इस मुक़ाबले में 10 खिलाड़ी पूरे हो गए हैं।</p></div>' +
+          '<div class="card"><p>Host से कहो अगला Battle बनाए, या खुद Host बनकर दोस्तों को चुनौती दो — बिल्कुल FREE!</p>' +
+          '<p><a class="bt-bigbtn bt-start" style="display:block;text-align:center;text-decoration:none" href="battle.html">🎮 नया Battle बनाओ</a></p></div>';
         S = null; saveSession();
       }
       return;
     }
+    if (event === 'late') {
+      if (p.to === ME && !S.started) showLate();
+      return;
+    }
     if (event === 'hello') {
+      if (S.role === 'host' && S.started && S.playerIds.length && !inRoster(p.from)) {
+        broadcast('late', { to: p.from }); return;
+      }
       mergePlayer(p);
       if (S.role === 'host') {
         broadcast('config', { sync: mySync() });
@@ -483,6 +515,7 @@
       if (S.role === 'guest') {
         var wasEmpty = !S.ids.length;
         adoptConfig(sy, p.name);
+        if (sy.started && sy.playerIds && sy.playerIds.length && sy.playerIds.indexOf(ME) === -1 && !S.started) { showLate(); return; }
         if (wasEmpty && S.ids.length && S.phase === 'lobby') showLobby();
         if (sy.started && sy.startAt && !S.started) beginPlay(sy.startAt);
       }
@@ -492,6 +525,7 @@
     if (event === 'ready') { var pl = mergePlayer(p); if (pl) pl.ready = !!p.ready; saveSession(); refreshLiveUI(); return; }
     if (event === 'start') {
       if (S.role !== 'guest') return;
+      if (p.playerIds && p.playerIds.length && p.playerIds.indexOf(ME) === -1) { showLate(); return; }
       mergePlayer(p);
       adoptConfig(p, p.name);
       if (p.playerIds && p.playerIds.length) S.playerIds = p.playerIds;
@@ -588,8 +622,6 @@
     }
     document.getElementById('bt-host-btn').addEventListener('click', function () {
       if (guestGate()) return;
-      var maxOpts = '';
-      for (var i = 2; i <= 10; i++) maxOpts += '<option value="' + i + '"' + (i === 10 ? ' selected' : '') + '>अधिकतम ' + i + ' खिलाड़ी</option>';
       panel.innerHTML =
         '<hr><h3>🏠 Host — सब तुम चुनो</h3>' +
         '<p><b>Mode चुनो:</b></p><div class="bt-mode">' +
@@ -599,7 +631,7 @@
         '<span style="font-size:30px">🤫</span><br><b>Suspense mode</b><br><small>कोई रंग/अंक नहीं — सबके submit के बाद आखिर में result खुलेगा</small></label></div>' +
         '<p><label>प्रश्न कितने?<br><select id="bt-n" style="width:100%;font-size:17px;padding:9px">' +
         '<option value="10">10 प्रश्न · 5 minute</option><option value="20" selected>20 प्रश्न · 10 minute</option><option value="30">30 प्रश्न · 15 minute</option></select></label></p>' +
-        '<p><label>खिलाड़ी limit (कम से कम 2, ज़्यादा से ज़्यादा 10)<br><select id="bt-max" style="width:100%;font-size:17px;padding:9px">' + maxOpts + '</select></label></p>' +
+        '<p>👥 <b>2 से 10 दोस्त</b> जुड़ सकते हैं — जितने आएँ, सब साथ खेलेंगे। कम से कम 2 होते ही start खुलेगा।</p>' +
         '<p><label>मैदान चुनो<br><select id="bt-area" style="width:100%;font-size:17px;padding:9px">' +
         '<option value="raj">राजस्थान GK</option><option value="india">भारत GK</option><option value="both" selected>राजस्थान + भारत GK</option></select></label></p>' +
         '<p><label>Topic (चाहो तो)<br><select id="bt-topic" style="width:100%;font-size:17px;padding:9px"></select></label></p>' +
@@ -629,7 +661,7 @@
         if (picked.ids.length < n) { alert('इस topic में इतने प्रश्न नहीं हैं, दूसरा topic चुनो।'); return; }
         startSession({
           code: code6(), role: 'host', myName: host, hostName: host, n: n,
-          mode: modeVal(), maxPlayers: +document.getElementById('bt-max').value,
+          mode: modeVal(), maxPlayers: 10,
           area: areaEl.value, topic: topicEl.value, ids: picked.ids,
           answers: picked.ids.map(function () { return -1; }), idx: 0,
           readyMe: false, started: false, startAt: 0, players: {}, playerIds: [],
@@ -709,7 +741,10 @@
   function showLobby(soft) {
     if (!S || S.phase !== 'lobby') return;
     var link = inviteLink();
-    var waText = S.myName + ' ने PYQ Ghar पर live Battle बनाया है! Code: ' + S.code + ' — link खोलकर Join करो, सब साथ खेलेंगे:';
+    var waText = '⚔️ चुनौती स्वीकार है? ' + S.myName + ' ने तुम्हें PYQ Ghar Battle में बुलाया है! 🔥\n' +
+      '🏆 ' + S.n + ' असली PYQ प्रश्न · ' + (S.mode === 'suspense' ? '🤫 Suspense mode — result आखिर में खुलेगा!' : '⚡ Live mode — सही पर हरा +1, गलत पर लाल −1/3, rank live बदलेगी!') + '\n' +
+      '👥 2 से 10 दोस्त एक साथ · बिल्कुल FREE, login भी नहीं चाहिए\n' +
+      '🎮 Battle code: ' + S.code + '\n👉 नीचे link खोलो, नाम लिखो, Ready करो — देखते हैं कौन जीतेगा! 😎';
     var present = presentPlayers();
     var allReady = present.length >= 2 && present.every(function (p) { return p.ready; });
     var canStart = S.role === 'host' && allReady && S.paperReady;
@@ -719,14 +754,14 @@
     root.innerHTML =
       '<div class="bt-hero"><h2>🎮 Battle Lobby</h2><p>' + modeLabel() + ' · ' +
       esc((AREAS[S.area] || {}).label || 'GK') + (S.topic ? ' · ' + esc(S.topic) : '') +
-      ' · ' + S.n + ' प्रश्न · ' + (S.n / 2) + ' minute<br>सही <b>+1</b> · गलत <b>−1/3</b> · खिलाड़ी ' +
-      present.length + '/' + S.maxPlayers + ' (कम से कम 2)</p></div>' +
+      ' · ' + S.n + ' प्रश्न · ' + (S.n / 2) + ' minute<br>सही <b>+1</b> · गलत <b>−1/3</b> · ' +
+      present.length + ' खिलाड़ी जुड़े हैं (2 से 10)</p></div>' +
       '<div class="card" style="text-align:center"><p>' + (S.connected ? '🟢 Live जुड़ा है' : '🟡 जुड़ रहे हैं… network जाँचो') + '</p>' +
       '<p>Battle code<br><span class="bt-code">' + esc(S.code) + '</span></p><p>' + paperLine + '</p>' +
       (S.role === 'host'
-        ? '<p><a class="btn saffron" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + encodeURIComponent(waText + ' ' + link) + '">💬 WhatsApp पर दोस्तों को बुलाओ</a></p>' +
-          '<p><button class="btn ghost" type="button" id="bt-copy">🔗 Link copy करो</button> ' +
-          '<button class="btn ghost" type="button" id="bt-copy-code">Code copy करो</button></p>' +
+        ? '<p><a class="bt-bigbtn bt-wa" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + encodeURIComponent(waText + '\n' + link + '\n📲 रोज़ की तैयारी: Telegram t.me/Pyqghar') + '">💬 WhatsApp पर दोस्तों को चुनौती भेजो</a></p>' +
+          '<p><button class="bt-bigbtn bt-copybtn" type="button" id="bt-copy">🔗 बुलावा copy करो (कहीं भी भेजो)</button></p>' +
+          '<p><button class="btn ghost" type="button" id="bt-copy-code">सिर्फ़ code copy करो</button></p>' +
           '<p><input readonly value="' + esc(link) + '" style="width:100%" onclick="this.select()"></p>'
         : '<p>Host <b>' + esc(S.hostName || 'दोस्त') + '</b> start करेगा, paper सब phone पर एक साथ खुलेगा। इस page को खुला रखो।</p>') +
       '<p><button class="bt-bigbtn ' + (S.readyMe ? 'bt-join' : 'bt-host') + '" type="button" id="bt-ready"' +
@@ -748,7 +783,7 @@
         else el.textContent = 'ऊपर से copy करो';
       });
     }
-    bindCopy(copy, link, 'Link copy हो गया ✓');
+    bindCopy(copy, waText + '\n' + link + '\n📲 Telegram: t.me/Pyqghar', 'बुलावा copy हो गया ✓ अब दोस्त को भेज दो!');
     bindCopy(copyCode, S.code, 'Code copy हो गया ✓');
     document.getElementById('bt-ready').addEventListener('click', function () {
       S.readyMe = !S.readyMe; saveSession(); presenceTrack(true);
@@ -991,9 +1026,9 @@
         ' · ⏱️ speed ' + (p.submit ? fmtUsed(p.submit.used) : 'submit नहीं किया') + '</small></span>' +
         statusChip(p) + '</div>';
     }).join('');
-    var shareText = 'PYQ Ghar Battle ' + modeLabel() + ': ' + list.map(function (p) {
-      return p.name + ' ' + scoreText(p.score);
-    }).join(' · ') + '. अगला मुक़ाबला तुमसे?';
+    var shareText = '⚔️ PYQ Ghar Battle का result आ गया! 🏆\n' + list.map(function (p, i) {
+      return (medals[i] || (i + 1) + '.') + ' ' + p.name + ' — ' + scoreText(p.score) + ' अंक (Accuracy ' + accText(p.correct, p.wrong) + ')';
+    }).join('\n') + '\n🔥 अगला मुक़ाबला तुमसे! 2 से 10 दोस्त, असली PYQ प्रश्न, बिल्कुल FREE — हिम्मत है तो आ जाओ! 😎';
     var rematchHtml;
     if (S.role === 'host') {
       rematchHtml = '<button class="bt-bigbtn bt-start" type="button" id="bt-rematch">🔁 Rematch — वही दोस्त, नया paper</button>' +
@@ -1007,8 +1042,8 @@
       '<p>' + modeLabel() + ' · ' + S.n + ' प्रश्न' + (tieTop ? ' · ऊपर बराबरी रही' : '') + '</p></div>' +
       '<div class="card"><h2>👥 Final ranking — पूरा मुक़ाबला</h2>' + rankHtml +
       '<p>' + recordLine() + '<br>' + guestLine() + '</p>' + rematchHtml +
-      '<p><a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' +
-      encodeURIComponent(shareText + ' https://pyqghar.com/battle.html') + '">💬 WhatsApp पर result भेजो</a> ' +
+      '<p><a class="bt-bigbtn bt-wa" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' +
+      encodeURIComponent(shareText + '\n🎮 Battle खेलो: https://pyqghar.com/battle.html\n📲 Telegram: t.me/Pyqghar') + '">💬 WhatsApp पर result भेजकर चुनौती दो</a></p><p>' +
       '<button class="btn saffron" type="button" id="bt-again">🎮 नया Battle (नए दोस्त)</button></p>' +
       '<p style="color:var(--muted)">© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram t.me/Pyqghar</p></div>' +
       '<div class="card">' + historyHtml(5) + '</div>' + explanations();
