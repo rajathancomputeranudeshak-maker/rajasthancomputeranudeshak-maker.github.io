@@ -1,7 +1,7 @@
 /* Dost se Battle LIVE v292 (2026-12-28) — quiz/live game roop.
-   Host 2 mode chunta hai: LIVE (jawab dete hi green/red + number
-   saath-saath judta hai) ya SUSPENSE (sabke submit ke baad aakhir
-   me result). 2 se 10 khiladi, neeche player suchi sabko, rematch
+   Host 2 mode chunta hai: SUSPENSE default/pehle (sabke submit ke
+   baad aakhir me result) ya LIVE baad me (jawab dete hi green/red +
+   number saath-saath judta hai). 2 se 10 khiladi, neeche player suchi sabko, rematch
    wahi doston ke saath. Bina login 10 game free, phir free login.
    Raasta: Supabase Realtime broadcast+presence, bina SQL/paisa. */
 (function () {
@@ -469,7 +469,7 @@
     var fresh = !S.ids.length;
     if (fresh) {
       S.ids = sy.ids; S.n = sy.n || sy.ids.length; S.area = sy.area || S.area;
-      S.topic = sy.topicName || ''; S.mode = sy.mode || 'live';
+      S.topic = sy.topicName || ''; S.mode = sy.mode || 'suspense';
       S.maxPlayers = Math.min(10, Math.max(2, sy.maxPlayers || 10));
       S.hostName = sy.hostName || fromName || '';
       S.answers = S.ids.map(function () { return -1; });
@@ -625,10 +625,10 @@
       panel.innerHTML =
         '<hr><h3>🏠 Host — सब तुम चुनो</h3>' +
         '<p><b>Mode चुनो:</b></p><div class="bt-mode">' +
-        '<label id="bt-mode-live" class="on-live"><input type="radio" name="bt-mode" value="live" checked>' +
-        '<span style="font-size:30px">⚡</span><br><b>Live mode</b><br><small>जवाब देते ही हरा/लाल, अंक साथ-साथ जुड़ेगा, rank live बदलेगी</small></label>' +
-        '<label id="bt-mode-sus"><input type="radio" name="bt-mode" value="suspense">' +
-        '<span style="font-size:30px">🤫</span><br><b>Suspense mode</b><br><small>कोई रंग/अंक नहीं — सबके submit के बाद आखिर में result खुलेगा</small></label></div>' +
+        '<label id="bt-mode-sus" class="on-sus"><input type="radio" name="bt-mode" value="suspense" checked>' +
+        '<span style="font-size:30px">🤫</span><br><b>Suspense mode</b><br><small>कोई रंग/अंक नहीं — सबके submit के बाद आखिर में result खुलेगा</small></label>' +
+        '<label id="bt-mode-live"><input type="radio" name="bt-mode" value="live">' +
+        '<span style="font-size:30px">⚡</span><br><b>Live mode</b><br><small>जवाब देते ही हरा/लाल, अंक साथ-साथ जुड़ेगा, rank live बदलेगी</small></label></div>' +
         '<p><label>प्रश्न कितने?<br><select id="bt-n" style="width:100%;font-size:17px;padding:9px">' +
         '<option value="10">10 प्रश्न · 5 minute</option><option value="20" selected>20 प्रश्न · 10 minute</option><option value="30">30 प्रश्न · 15 minute</option></select></label></p>' +
         '<p>👥 <b>2 से 10 दोस्त</b> जुड़ सकते हैं — जितने आएँ, सब साथ खेलेंगे। कम से कम 2 होते ही start खुलेगा।</p>' +
@@ -700,7 +700,7 @@
   function joinSession(c, guest) {
     startSession({
       code: c, role: 'guest', myName: guest, hostName: '', n: 20,
-      mode: 'live', maxPlayers: 10, area: 'both', topic: '', ids: [], answers: [], idx: 0,
+      mode: 'suspense', maxPlayers: 10, area: 'both', topic: '', ids: [], answers: [], idx: 0,
       readyMe: false, started: false, startAt: 0, players: {}, playerIds: [],
       mySubmit: null, phase: 'lobby', createdAt: Date.now(),
       guestCounted: false, finished: false, rematchCode: ''
@@ -719,7 +719,7 @@
   }
   function startSession(s, isResume) {
     S = s; S.connected = false; S.presence = {};
-    S.mode = S.mode || 'live';
+    S.mode = S.mode || 'suspense';
     S.maxPlayers = Math.min(10, Math.max(2, S.maxPlayers || 10));
     S.players = S.players || {}; S.playerIds = S.playerIds || [];
     if (!S.answers) S.answers = (S.ids || []).map(function () { return -1; });
