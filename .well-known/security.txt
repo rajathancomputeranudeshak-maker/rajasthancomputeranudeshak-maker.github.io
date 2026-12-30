@@ -1,0 +1,6 @@
+Contact: mailto:pyqghar@gmail.com
+Contact: https://t.me/Pyqghar
+Expires: 2027-12-31T23:59:59+05:30
+Preferred-Languages: hi, en
+Canonical: https://pyqghar.com/.well-known/security.txt
+Policy: https://pyqghar.com/privacy.html
