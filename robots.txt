@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /login.html
+Disallow: /admin.html
 Disallow: /progress.html
 Disallow: /profile.html
 Disallow: /test.html

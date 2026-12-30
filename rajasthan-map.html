@@ -104,6 +104,7 @@
 <section class="hero coach-hero" style="padding:14px 0 10px"><div class="wrap"><h1>🔒 राजस्थान नक्शा — New Year Offer 🎉</h1><p>पूरी राजस्थान भूगोल एक Mind Map में तैयार है — target पूरा होते ही <b>सबके लिए FREE</b> खुलेगा, बिना login, बिना पैसा।</p></div></section>
 <main><div class="wrap" id="raj-map-app"><div class="empty"><h2>load हो रहा है…</h2></div></div></main>
 <footer class="site" id="site-footer"></footer>
+<script src="data/auth-config.js?v=250"></script>
 <script defer src="data/site-counts.js?v=307"></script>
 <script defer src="assets/js/common.js?v=342"></script>
 <script>
@@ -111,7 +112,7 @@
    8 Jan 2027 se apne aap sabke liye khul jayega (CET se pehle revision mile).
    Lock me map ka data/script load hi nahi hota. */
 var MAP_OFFER={unlocked:false,telegramStart:89,telegramTarget:250,instagramStart:78,instagramTarget:250,autoUnlock:'2027-01-08T00:00:00+05:30'};
-(function(){
+function mapOfferStart(){
   var open=MAP_OFFER.unlocked||Date.now()>=new Date(MAP_OFFER.autoUnlock).getTime();
   var app=document.getElementById('raj-map-app');
   if(open){
@@ -144,6 +145,24 @@ var MAP_OFFER={unlocked:false,telegramStart:89,telegramTarget:250,instagramStart
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareText).then(done).catch(done);}
     else{var t=document.createElement('textarea');t.value=shareText;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}t.remove();done();}
   });
+}
+/* Admin panel se badli ginati server se aati hai; na aaye to upar wali
+   sthir ginati chalegi, page kabhi atkega nahi. */
+(function(){
+  var done=false;
+  function go(){if(done)return;done=true;mapOfferStart();}
+  setTimeout(go,2500);
+  try{
+    fetch('https://yenqyilddlxlohgyqqky.supabase.co/rest/v1/site_settings?key=eq.map_offer&select=value',
+      {headers:{'apikey':(window.AUTH_CONFIG||{}).anonKey||''}})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(rows){
+        var v=rows&&rows[0]&&rows[0].value;
+        if(v){['unlocked','telegramStart','telegramTarget','instagramStart','instagramTarget'].forEach(function(k){
+          if(v[k]!=null)MAP_OFFER[k]=v[k];});}
+        go();
+      }).catch(go);
+  }catch(e){go();}
 })();
 </script>
 <script src="data/analytics-config.js" defer></script>
