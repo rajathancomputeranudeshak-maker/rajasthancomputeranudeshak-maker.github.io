@@ -485,7 +485,7 @@ months.forEach((m, idx) => {
     '<p>कोई प्रश्न, उत्तर या व्याख्या गलत लगे, या website में कोई दिक्कत आए, तो बताओ — सुधार ही इस website की पहचान है।</p>' +
     '<ul class="note-points">' +
     '<li>Telegram: <a href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">t.me/Pyqghar</a></li>' +
-    '<li>Email: <a href="mailto:pyqghar@gmail.com">pyqghar@gmail.com</a></li>' +
+    '<li>Email: pyqghar [at] gmail.com</li>' +
     '<li>YouTube: <a href="https://youtube.com/@pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
     '<li>Instagram: <a href="https://www.instagram.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
     '<li>Facebook: <a href="https://facebook.com/pyqghar" target="_blank" rel="noopener noreferrer">@pyqghar</a></li>' +
