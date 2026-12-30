@@ -109,16 +109,32 @@
 <footer class="site" id="site-footer"></footer>
 <script src="data/auth-config.js?v=250"></script>
 <script defer src="data/site-counts.js?v=307"></script>
-<script defer src="assets/js/common.js?v=349"></script>
+<script defer src="assets/js/common.js?v=352"></script>
 <script>
 /* New Year Offer lock — target pura hone par UNLOCKED true karke 1 card push.
    8 Jan 2027 se apne aap sabke liye khul jayega (CET se pehle revision mile).
    Lock me map ka data/script load hi nahi hota. */
 var MAP_OFFER={unlocked:false,telegramStart:89,telegramTarget:250,instagramStart:78,instagramTarget:250,autoUnlock:'2027-01-08T00:00:00+05:30'};
+/* Malik view: Vishal ke 2 admin email se login ho to tala uske liye khula —
+   poora map dekh/edit-jaanch sakta hai. Student ke liye tala waisa hi hai. */
+function mapMalikHai(){
+  try{
+    var s=JSON.parse(localStorage.getItem('ssca_auth_session_v1'));
+    var em=s&&s.user&&String(s.user.email||'').toLowerCase();
+    return em==='pyqghar@gmail.com'||em==='vishalvaishnav7023@gmail.com';
+  }catch(e){return false;}
+}
 function mapOfferStart(){
-  var open=MAP_OFFER.unlocked||Date.now()>=new Date(MAP_OFFER.autoUnlock).getTime();
+  var malik=mapMalikHai();
+  var open=malik||MAP_OFFER.unlocked||Date.now()>=new Date(MAP_OFFER.autoUnlock).getTime();
   var app=document.getElementById('raj-map-app');
   if(open){
+    if(malik&&!MAP_OFFER.unlocked){
+      var note=document.createElement('div');
+      note.style.cssText='max-width:640px;margin:10px auto;background:#fff3bf;border:2px solid #fab005;border-radius:12px;padding:10px 14px;font-weight:700;text-align:center';
+      note.textContent='👑 Malik view — tala sirf aapke liye khula hai, student ke liye band hai (Telegram '+MAP_OFFER.telegramStart+'/'+MAP_OFFER.telegramTarget+', Instagram '+MAP_OFFER.instagramStart+'/'+MAP_OFFER.instagramTarget+').';
+      app.parentNode.insertBefore(note,app);
+    }
     ['data/rajasthan-map.js?v=336','data/rajasthan-geo.js?v=336','data/rajasthan-mindmap.js?v=336','assets/js/rajasthan-map.js?v=336'].forEach(function(src){
       var sc=document.createElement('script');sc.src=src;sc.async=false;document.body.appendChild(sc);
     });

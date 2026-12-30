@@ -34,9 +34,11 @@ app.innerHTML='<div class="ad-card"><h1>🔐 Admin Panel</h1><p>Namaste bhai �
 Promise.all([
   api('/rest/v1/rpc/admin_stats',{method:'POST',body:{}}).catch(function(e){return{error:String(e.message||e)};}),
   api('/rest/v1/site_settings?select=key,value,updated_at&order=key').catch(function(){return null;}),
-  api('/rest/v1/rpc/admin_audit_list',{method:'POST',body:{}}).catch(function(){return null;})
+  api('/rest/v1/rpc/admin_audit_list',{method:'POST',body:{}}).catch(function(){return null;}),
+  api('/rest/v1/rpc/admin_students',{method:'POST',body:{}}).catch(function(e){return{error:String(e.message||e)};}),
+  api('/rest/v1/rpc/admin_views',{method:'POST',body:{}}).catch(function(){return null;})
 ]).then(function(res){
-  var st=res[0]||{}, all=res[1]||[], audit=res[2]||[];
+  var st=res[0]||{}, all=res[1]||[], audit=res[2]||[], stu=res[3]||{}, views30=res[4]||[];
   var byKey={}; all.forEach(function(r){byKey[r.key]=r.value;});
   var set=byKey.map_offer||{unlocked:false,telegramStart:89,telegramTarget:250,instagramStart:78,instagramTarget:250};
   var ann=byKey.announcement||{enabled:false,text:'',link:''};
@@ -51,6 +53,28 @@ Promise.all([
   var auditRows=(audit||[]).map(function(a){
     return '<tr><td>'+esc(String(a.at||'').slice(0,16).replace('T',' '))+'</td><td>'+esc(a.who)+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.detail)+'</td></tr>';
   }).join('');
+  function dt(v){return v?esc(String(v).slice(0,16).replace('T',' ')):'—';}
+  var stuList=stu.students||[];
+  var stuRows=stuList.map(function(u,i){
+    var khoj=esc(((u.student_code||'')+' '+(u.naam||'')+' '+(u.email||'')+' '+(u.bharti||'')+' '+(u.jila||'')+' '+(u.mobile||'')).toLowerCase());
+    return '<div class="ad-stu" data-khoj="'+khoj+'" style="border-top:1px solid var(--line,#eee);padding:12px 0">'
+      +'<b>'+esc(u.student_code||'ID nahi bani')+'</b> · '+esc(u.naam||'(naam nahi)')
+      +(u.block_hai?' <span style="color:#e03131;font-weight:800">🚫 BLOCK</span>':' <span style="color:#2b8a3e;font-weight:800">✅ Chalu</span>')+'<br>'
+      +'📧 '+esc(u.email)+'<br>'
+      +'🎯 Bharti: '+esc(u.bharti||'—')+' · 📍 Jila: '+esc(u.jila||'—')+' · 🎓 '+esc(u.shiksha||'—')
+      +(u.mobile?' · 📱 '+esc(u.mobile):'')+'<br>'
+      +'<small>Join: '+dt(u.join_taarikh)+' · Aakhri login: '+dt(u.aakhri_login)
+      +' · Progress taaza: '+dt(u.progress_taaza)+' ('+esc(u.progress_size||0)+' byte)</small><br>'
+      +'<button type="button" data-stu-data="'+i+'">👁️ Data dekho / edit karo</button> '
+      +(u.block_hai
+        ?'<button type="button" data-stu-block="'+i+'" data-block="0">✅ Unblock karo</button> '
+        :'<button type="button" data-stu-block="'+i+'" data-block="1" style="background:#e8590c">🚫 Block karo</button> ')
+      +'<button type="button" data-stu-del="'+i+'" style="background:#e03131">🗑️ Delete karo</button>'
+      +'</div>';
+  }).join('');
+  var viewRows=(views30||[]).map(function(v){
+    return '<tr><td>'+esc(v.day)+'</td><td>'+esc(v.page)+'</td><td>'+esc(v.views)+'</td></tr>';
+  }).join('');
   app.innerHTML=
    '<div class="ad-card"><h1>🔐 Admin Panel — Full Access</h1><p>'+esc(email)+' se login hai. Sab setting yahin se badal sakte ho.</p>'
   +(st.error?'<p><b>⚠️ Server data nahi aaya:</b> '+esc(st.error)+'<br>Supabase me <b>tools/supabase-admin-full.sql</b> ek baar Run karna baaki ho sakta hai.</p>':'')
@@ -62,6 +86,23 @@ Promise.all([
   +'<div><div class="ad-num">'+esc(counts.total||20300)+'</div>❓ Kul prashn</div>'
   +'</div></div>'
   +(rows?'<div class="ad-card"><h2>📄 Sabse zyada khule page (7 din)</h2><table><tr><th>Page</th><th>Views</th></tr>'+rows+'</table></div>':'')
+  +'<div class="ad-card"><h2>🌐 Poori Website View (malik ke liye sab khula)</h2>'
+  +'<p>Map ka tala aapke login par apne aap khula dikhega — student ke liye band rahega. Har page yahin se kholo aur jaancho:</p><p>'
+  +'<a href="index.html">🏠 Homepage</a> · <a href="rajasthan-map.html">🗺️ Rajasthan Map (malik view)</a> · '
+  +'<a href="tests.html">📝 Tests</a> · <a href="battle.html">⚔️ Battle</a> · <a href="coach.html">🧭 Coach</a> · '
+  +'<a href="notes.html">📚 Notes</a> · <a href="current-affairs.html">📰 Current Affairs</a> · '
+  +'<a href="login.html">🔑 Login</a> · <a href="profile.html">👤 Profile</a> · <a href="progress.html">📊 Progress</a> · '
+  +'<a href="yaad-karo.html">🧠 Yaad Karo</a> · <a href="omr-checker.html">⭕ OMR Checker</a> · <a href="about.html">ℹ️ About</a></p>'
+  +'<p>Setting/banner/map-target yahin neeche se edit hota hai. Prashn/test ka matter card push se badalta hai — wo kaam Muse karega, aap bas bolo.</p></div>'
+  +'<div class="ad-card"><h2>🎓 Student Suchi — kis id se login kiya</h2>'
+  +(stu.error?'<p><b>⚠️ Student data nahi aaya:</b> '+esc(stu.error)+'<br>Supabase me <b>tools/supabase-admin-students.sql</b> ek baar Run karna baaki ho sakta hai.</p>'
+    :'<p>Kul registered: <b>'+esc(stu.total==null?'—':stu.total)+'</b> · Block: <b>'+esc(stu.blocked==null?'—':stu.blocked)+'</b>'
+     +(stuList.length?' · Neeche '+stuList.length+' student (aakhri login wale pehle)':'')+'</p>'
+     +'<label>Khojo (naam / email / Student ID / bharti / jila / mobile)</label>'
+     +'<input id="ad-stu-khoj" placeholder="likhte hi suchi chhanti jayegi">'
+     +(stuRows||'<p>Abhi koi student nahi mila.</p>'))
+  +'<div id="ad-stu-detail"></div><p id="ad-stu-msg"></p></div>'
+  +(viewRows?'<div class="ad-card"><h2>👀 Views ka poora record (30 din)</h2><div style="max-height:320px;overflow:auto"><table><tr><th>Din</th><th>Page</th><th>Views</th></tr>'+viewRows+'</table></div></div>':'')
   +'<div class="ad-card"><h2>📢 Ghoshna Banner (sab page par upar)</h2>'
   +'<label>Ghoshna likho</label><input id="ad-ann-text" maxlength="160" value="'+esc(ann.text)+'" placeholder="Jaise: 1 Jan se CET 15 Din Challenge FREE">'
   +'<label>Link (chaaho to)</label><input id="ad-ann-link" maxlength="200" value="'+esc(ann.link)+'" placeholder="https://t.me/Pyqghar">'
@@ -97,8 +138,7 @@ Promise.all([
   +'<div class="ad-card"><h2>🧾 Audit — khatarnak kaam ka record</h2>'
   +(auditRows?'<table><tr><th>Samay</th><th>Kisne</th><th>Kaam</th><th>Detail</th></tr>'+auditRows+'</table>'
              :'<p>Abhi koi record nahi (ya SQL Run baaki hai).</p>')+'</div>'
-  +'<div class="ad-card"><h2>🔗 Jaldi jaanch</h2><p>'
-  +'<a href="index.html">Homepage</a> · <a href="rajasthan-map.html">Map page</a> · <a href="battle.html">Battle</a> · <a href="tests.html">Tests</a></p></div>';
+  +'';
   function $(id){return document.getElementById(id);}
   /* WARNING box: asa karne se kya hoga saaf dikhao, phir malik ki marji.
      "Meri marji hai, karo" hamesha chalu hai — koi limitation nahi. */
@@ -189,8 +229,8 @@ Promise.all([
       });})
       .catch(function(e){freshToken=null;$('ad-otp-msg').textContent='⚠️ Pushti nahi hui: '+e.message;});
   });
-  function danger(title,lines,fnName,body,word){
-    var msg=$('ad-danger-msg');
+  function danger(title,lines,fnName,body,word,msgId,onDone){
+    var msg=$(msgId||'ad-danger-msg');
     warn(title,lines.concat(['Ye kaam audit record me likha jayega — kisne, kab, kya kiya.',
       freshToken?'OTP chabi lagi hui hai, "karo" dabate hi turant ho jayega.'
                 :'OTP chabi abhi nahi lagi — "karo" ke baad pehle apne email par OTP mangakar pushti karni hogi, phir ye button dobara dabana hoga.']),true,function(){
@@ -198,7 +238,7 @@ Promise.all([
       msg.textContent='Ho raha hai…';
       body.p_confirm=word;
       api('/rest/v1/rpc/'+fnName,{method:'POST',body:body,token:freshToken})
-        .then(function(d){msg.textContent='✅ Ho gaya: '+JSON.stringify(d)+' — audit me likh gaya.';})
+        .then(function(d){msg.textContent='✅ Ho gaya: '+JSON.stringify(d)+' — audit me likh gaya. Suchi taaza karne ko page refresh karo.';if(onDone)onDone(d);})
         .catch(function(e){msg.textContent='⚠️ Nahi hua: '+e.message+' (OTP purana ho to dobara pushti; SQL Run baaki ho sakta hai)';});
     });
   }
@@ -221,5 +261,93 @@ Promise.all([
     danger('Student progress mitana',['Is student ('+uid+') ka server par saved progress — test record, streak, galti wala data — hamesha ke liye mit jayega.',
       'Student ko dobara shuru se padhai record banana padega. Uska account/login nahi mitega, sirf progress mitega.'],
       'admin_delete_progress',{p_user_id:uid},'MITAO');});
+  /* ---- Student suchi: khoj, data view/edit, block/unblock, delete ---- */
+  var khojBox=$('ad-stu-khoj');
+  if(khojBox)khojBox.addEventListener('input',function(){
+    var q=khojBox.value.trim().toLowerCase();
+    app.querySelectorAll('.ad-stu').forEach(function(el){
+      el.style.display=(!q||el.getAttribute('data-khoj').indexOf(q)>-1)?'':'none';
+    });
+  });
+  app.querySelectorAll('[data-stu-block]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var u=stuList[+btn.getAttribute('data-stu-block')], block=btn.getAttribute('data-block')==='1';
+      var pehchan=(u.student_code||'')+' '+u.email;
+      if(block){
+        danger('Student BLOCK karna — '+pehchan,
+          ['Ye student ('+pehchan+') ab login nahi kar payega — email/Google/OTP sab band.',
+           'Agar wo abhi login hai to uska chalu session turant khatm ho jayega, website se bahar ho jayega.',
+           'Uska data/progress nahi mitega. Unblock karte hi wapas sab chalu ho jayega.'],
+          'admin_block_student',{p_user_id:u.user_id,p_block:true},'BLOCK','ad-stu-msg');
+      }else{
+        danger('Student UNBLOCK karna — '+pehchan,
+          ['Ye student ('+pehchan+') dobara login kar payega, uska purana data/progress waisa hi milega.'],
+          'admin_block_student',{p_user_id:u.user_id,p_block:false},'BLOCK','ad-stu-msg');
+      }
+    });
+  });
+  app.querySelectorAll('[data-stu-del]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var u=stuList[+btn.getAttribute('data-stu-del')];
+      var pehchan=(u.student_code||'')+' '+u.email;
+      danger('Student DELETE karna — '+pehchan,
+        ['Is student ('+pehchan+') ka account hamesha ke liye mit jayega — login, Student ID, profile, progress, streak sab.',
+         'Ye wapas NAHI aayega. Wahi email dobara register kare to naya account banega, purana data nahi milega.',
+         'Sirf rokna hai to Delete ki jagah Block karo — data surakshit rahega.'],
+        'admin_delete_student',{p_user_id:u.user_id},'MITAO','ad-stu-msg');
+    });
+  });
+  app.querySelectorAll('[data-stu-data]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var u=stuList[+btn.getAttribute('data-stu-data')], box=$('ad-stu-detail');
+      box.innerHTML='<p>Data load ho raha hai…</p>';
+      api('/rest/v1/rpc/admin_student_data',{method:'POST',body:{p_user_id:u.user_id}})
+      .then(function(d){
+        if(!d||d.error)throw new Error((d&&d.error)||'data nahi mila');
+        var p=d.profile||{};
+        box.innerHTML='<div style="border:2px solid var(--teal,#0ca678);border-radius:14px;padding:14px;margin-top:14px">'
+          +'<h3>👁️ '+esc(d.student_code||'')+' · '+esc(d.email)+(d.block_hai?' 🚫 BLOCK':'')+'</h3>'
+          +'<p><small>Join: '+dt(d.join_taarikh)+' · Aakhri login: '+dt(d.aakhri_login)+' · Progress taaza: '+dt(d.progress_taaza)+'</small></p>'
+          +'<label>Naam</label><input id="ad-sd-naam" maxlength="60" value="'+esc(p.display_name||'')+'">'
+          +'<label>Bharti</label><input id="ad-sd-bharti" maxlength="40" value="'+esc(p.exam||'')+'">'
+          +'<label>Jila</label><input id="ad-sd-jila" maxlength="60" value="'+esc(p.district||'')+'">'
+          +'<label>Shiksha</label><input id="ad-sd-shiksha" maxlength="40" value="'+esc(p.education||'')+'">'
+          +'<label>Mobile (10 ank, khaali bhi chalega)</label><input id="ad-sd-mobile" maxlength="10" inputmode="numeric" value="'+esc(p.mobile||'')+'">'
+          +'<button id="ad-sd-save" type="button">💾 Profile edit save karo</button>'
+          +'<label>Progress data (poora JSON — test record, streak, galti sab isme hai)</label>'
+          +'<textarea id="ad-sd-progress" rows="10" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line,#ccc)">'
+          +esc(JSON.stringify(d.progress||{},null,1))+'</textarea>'
+          +'<button id="ad-sd-progress-save" type="button" style="background:#e8590c">⚠️ Progress data badlo (OTP lagega)</button>'
+          +'<p id="ad-sd-msg"></p></div>';
+        box.scrollIntoView({behavior:'smooth',block:'nearest'});
+        $('ad-sd-save').addEventListener('click',function(){
+          var mob=$('ad-sd-mobile').value.trim();
+          if(mob&&!/^[6-9][0-9]{9}$/.test(mob)){$('ad-sd-msg').textContent='⚠️ Mobile 10 ank ka sahi number rakho ya khaali chhodo.';return;}
+          warn('Student profile edit — '+d.email,
+            ['Naam/bharti/jila/shiksha/mobile turant badal jayega, student ko apni profile me naya dikhega.',
+             'Galat ho jaye to yahin se dobara edit karke theek kar sakte ho.'],false,function(){
+            $('ad-sd-msg').textContent='Save ho raha hai…';
+            api('/rest/v1/rpc/admin_update_student',{method:'POST',body:{
+              p_user_id:u.user_id,p_naam:$('ad-sd-naam').value.trim(),p_bharti:$('ad-sd-bharti').value.trim(),
+              p_jila:$('ad-sd-jila').value.trim(),p_shiksha:$('ad-sd-shiksha').value.trim(),p_mobile:mob}})
+              .then(function(){$('ad-sd-msg').textContent='✅ Profile save ho gaya — audit me likh gaya.';})
+              .catch(function(e){$('ad-sd-msg').textContent='⚠️ Save nahi hua: '+e.message+' (SQL Run baaki ho sakta hai)';});
+          });
+        });
+        $('ad-sd-progress-save').addEventListener('click',function(){
+          var v;
+          try{v=JSON.parse($('ad-sd-progress').value);}
+          catch(e){$('ad-sd-msg').textContent='⚠️ Progress JSON galat hai, save nahi kiya.';return;}
+          if(!v||typeof v!=='object'||Array.isArray(v)){$('ad-sd-msg').textContent='⚠️ Progress JSON object { } hona chahiye.';return;}
+          danger('Student progress badalna — '+d.email,
+            ['Is student ka server progress upar wale JSON se badal jayega — test record, streak, galti wala data naya wala ho jayega.',
+             'Purana progress wapas nahi aayega. JSON galat hua to student ka record gadbad dikh sakta hai.',
+             'Student ke phone ka local data agli sync par isse mil sakta hai.'],
+            'admin_set_progress',{p_user_id:u.user_id,p_data:v},'BADLO','ad-sd-msg');
+        });
+      })
+      .catch(function(e){box.innerHTML='<p>⚠️ Data nahi aaya: '+esc(e.message)+' (tools/supabase-admin-students.sql Run baaki ho sakta hai)</p>';});
+    });
+  });
 });
 })();
