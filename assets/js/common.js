@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v336';
+  window.SITE_VER = 'v338';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd320';
@@ -880,13 +880,20 @@
     }
     var q = '';
     try { q = new URLSearchParams(location.search).get('type') || ''; } catch (e) {}
+    /* v338 (Vishal 31 Dec screenshot): niche 9 tab ho gaye the, Report
+       dusri line me gir gaya. Niche sirf 6 important tab — Ghar, Naksha,
+       Padhai, Test, Mock, Report — ek line saaf bar. Duplicate/kam-kaam
+       wale niche se hate: Yojana (Ghar ke feature box + upar nav me hai),
+       Abhyaas (Test page se topic test milta hai), Galti (Report page ke
+       andar hi notebook hai). Upar wale (desktop) nav me teeno bache hain,
+       koi feature khoya nahi. */
     return navLink('index.html', lbl('घर', 'ghar'), page === 'index.html' || page === '') +
-      navLink('coach.html', lbl('योजना', 'yojana'), page === 'coach.html' || page === 'meri-padhai.html') +
+      (bottom ? '' : navLink('coach.html', lbl('योजना', 'yojana'), page === 'coach.html' || page === 'meri-padhai.html')) +
       navLink('rajasthan-map.html', lbl('नक्शा', 'naksha'), page === 'rajasthan-map.html') +
       navLink('notes.html', lbl('पढ़ाई', 'padhai'), page === 'notes.html' || page === 'gk-hub.html' || page === 'current-affairs.html' || page === 'syllabus.html') +
-      navLink('tests.html?type=topic', lbl('अभ्यास', 'abhyaas'), page === 'tests.html' && q === 'topic') +
-      navLink('pyq.html', lbl('Test', 'test'), page === 'pyq.html' || (page === 'tests.html' && q !== 'topic' && q !== 'mock')) +
-      navLink('progress.html#notebook', lbl('गलती', 'galti'), false) +
+      (bottom ? '' : navLink('tests.html?type=topic', lbl('अभ्यास', 'abhyaas'), page === 'tests.html' && q === 'topic')) +
+      navLink('pyq.html', lbl('Test', 'test'), page === 'pyq.html' || (page === 'tests.html' && q !== 'mock')) +
+      (bottom ? '' : navLink('progress.html#notebook', lbl('गलती', 'galti'), false)) +
       navLink('tests.html?type=mock', lbl('Mock', 'mock'), page === 'tests.html' && q === 'mock') +
       navLink('progress.html', bottom ? lbl('Report', 'report') : 'मेरी Report', page === 'progress.html' || page === 'profile.html');
   }
