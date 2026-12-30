@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v326';
+  window.SITE_VER = 'v327';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd316';
@@ -861,17 +861,32 @@
     /* v246 app jaisa tab bar (Vishal FINAL): Ghar | Yojana | Padhai |
        Abhyaas | Test | Galti | Mock | Meri Report — har tab asal page
        par, koi demo nahi. Bharti chunav Ghar ke card grid + menu me hai. */
-    function lbl(txt) { return bottom ? '<span>' + txt + '</span>' : txt; }
+    function ico(paths) {
+      return '<span class="bn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg></span>';
+    }
+    var icons = {
+      ghar: ico('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>'),
+      yojana: ico('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>'),
+      padhai: ico('<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Z"/><path d="M12 6v14"/>'),
+      abhyaas: ico('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
+      test: ico('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
+      galti: ico('<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>'),
+      mock: ico('<path d="M9 2h6M12 2v3"/><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/>'),
+      report: ico('<path d="M5 20v-9M12 20V4M19 20v-6"/><path d="M3 20h18"/>')
+    };
+    function lbl(txt, icon) {
+      return bottom ? icons[icon] + '<span class="bn-lbl">' + txt + '</span>' : txt;
+    }
     var q = '';
     try { q = new URLSearchParams(location.search).get('type') || ''; } catch (e) {}
-    return navLink('index.html', lbl('घर'), page === 'index.html' || page === '') +
-      navLink('coach.html', lbl('योजना'), page === 'coach.html' || page === 'meri-padhai.html') +
-      navLink('notes.html', lbl('पढ़ाई'), page === 'notes.html' || page === 'gk-hub.html' || page === 'current-affairs.html' || page === 'syllabus.html') +
-      navLink('tests.html?type=topic', lbl('अभ्यास'), page === 'tests.html' && q === 'topic') +
-      navLink('pyq.html', lbl('Test'), page === 'pyq.html' || (page === 'tests.html' && q !== 'topic' && q !== 'mock')) +
-      navLink('progress.html#notebook', lbl('गलती'), false) +
-      navLink('tests.html?type=mock', lbl('Mock'), page === 'tests.html' && q === 'mock') +
-      navLink('progress.html', bottom ? lbl('Report') : 'मेरी Report', page === 'progress.html' || page === 'profile.html');
+    return navLink('index.html', lbl('घर', 'ghar'), page === 'index.html' || page === '') +
+      navLink('coach.html', lbl('योजना', 'yojana'), page === 'coach.html' || page === 'meri-padhai.html') +
+      navLink('notes.html', lbl('पढ़ाई', 'padhai'), page === 'notes.html' || page === 'gk-hub.html' || page === 'current-affairs.html' || page === 'syllabus.html') +
+      navLink('tests.html?type=topic', lbl('अभ्यास', 'abhyaas'), page === 'tests.html' && q === 'topic') +
+      navLink('pyq.html', lbl('Test', 'test'), page === 'pyq.html' || (page === 'tests.html' && q !== 'topic' && q !== 'mock')) +
+      navLink('progress.html#notebook', lbl('गलती', 'galti'), false) +
+      navLink('tests.html?type=mock', lbl('Mock', 'mock'), page === 'tests.html' && q === 'mock') +
+      navLink('progress.html', bottom ? lbl('Report', 'report') : 'मेरी Report', page === 'progress.html' || page === 'profile.html');
   }
   function fixRootLinks(el) {
     if (!el) return;
