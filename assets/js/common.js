@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v348';
+  window.SITE_VER = 'v350';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd324';
@@ -964,6 +964,26 @@
           'फिर नए पते पर वही account खोलो — data साथ आएगा।</span>';
         header.insertAdjacentElement('afterend', shift);
       }
+    } catch (e) {}
+    /* Admin ghoshna banner (v349): site_settings announcement, admin panel se
+       badalta hai. Text hamesha textContent se — koi HTML/script nahi chalega.
+       Na aaye/band ho to kuch nahi dikhta, page kabhi atkega nahi. */
+    try {
+      fetch('https://yenqyilddlxlohgyqqky.supabase.co/rest/v1/site_settings?key=eq.announcement&select=value',
+        {headers:{'apikey':(window.AUTH_CONFIG||{}).anonKey||'sb_publishable_DZJVv78VFPIxOvpDTfKsqw_InSIDggJ'}})
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(rows){
+          var v=rows&&rows[0]&&rows[0].value;
+          if(!v||!v.enabled||!v.text)return;
+          var bar=document.createElement('div');
+          bar.className='desktop-notice'; bar.setAttribute('role','note');
+          bar.style.cssText='background:#fff3bf;color:#5f3dc4;font-weight:700;text-align:center;padding:10px 14px';
+          if(v.link&&/^https:\/\//.test(v.link)){
+            var a=document.createElement('a'); a.href=v.link; a.target='_blank';
+            a.rel='noopener noreferrer'; a.textContent='📢 '+v.text; bar.appendChild(a);
+          } else { bar.textContent='📢 '+v.text; }
+          header.insertAdjacentElement('afterend', bar);
+        }).catch(function(){});
     } catch (e) {}
     document.getElementById('pref-simple').addEventListener('click', function () {
       window.Prefs.set({ simple: !prefs.simple }); location.reload();
