@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v332';
+  window.SITE_VER = 'v336';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd320';
@@ -872,7 +872,8 @@
       test: ico('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
       galti: ico('<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>'),
       mock: ico('<path d="M9 2h6M12 2v3"/><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/>'),
-      report: ico('<path d="M5 20v-9M12 20V4M19 20v-6"/><path d="M3 20h18"/>')
+      report: ico('<path d="M5 20v-9M12 20V4M19 20v-6"/><path d="M3 20h18"/>'),
+      naksha: ico('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>')
     };
     function lbl(txt, icon) {
       return bottom ? icons[icon] + '<span class="bn-lbl">' + txt + '</span>' : txt;
@@ -881,6 +882,7 @@
     try { q = new URLSearchParams(location.search).get('type') || ''; } catch (e) {}
     return navLink('index.html', lbl('घर', 'ghar'), page === 'index.html' || page === '') +
       navLink('coach.html', lbl('योजना', 'yojana'), page === 'coach.html' || page === 'meri-padhai.html') +
+      navLink('rajasthan-map.html', lbl('नक्शा', 'naksha'), page === 'rajasthan-map.html') +
       navLink('notes.html', lbl('पढ़ाई', 'padhai'), page === 'notes.html' || page === 'gk-hub.html' || page === 'current-affairs.html' || page === 'syllabus.html') +
       navLink('tests.html?type=topic', lbl('अभ्यास', 'abhyaas'), page === 'tests.html' && q === 'topic') +
       navLink('pyq.html', lbl('Test', 'test'), page === 'pyq.html' || (page === 'tests.html' && q !== 'topic' && q !== 'mock')) +
@@ -916,6 +918,7 @@
       navLink('coach.html', 'चयन कोच') +
       navLink('meri-padhai.html', window.t('mypadhai')) +
       navLink('gk-hub.html', 'GK Special') +
+      navLink('rajasthan-map.html', '🗺️ राजस्थान नक्शा 3D') +
       navLink('omr-checker.html', window.t('omr')) +
       navLink('profile.html', 'Profile') +
       '</nav>' +
