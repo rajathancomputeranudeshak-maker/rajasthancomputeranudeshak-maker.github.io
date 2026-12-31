@@ -9,7 +9,9 @@
     'जयपुर': '#f4a259', 'जोधपुर': '#e9c46a', 'उदयपुर': '#7fb069',
     'अजमेर': '#5aa9e6', 'भरतपुर': '#ef6f6c', 'बीकानेर': '#c39bd3', 'कोटा': '#48c9b0'
   };
-  var mode = 'mind';            /* mind | geo | dekho | quiz */
+  var mode = 'anim';            /* anim | mind | geo | dekho | quiz */
+  var animI = 0, animPlay = false, animTimer = null, animVoice = false;
+  try { animVoice = localStorage.getItem('rm_voice') === '1'; } catch (e) {}
   var sel = null, divFilter = '';
   var quiz = null, quizKind = 'river', quizKindView = 'river';
   var layers = { nadi: true, pahad: true, nh: true, jheel: false, bandh: false, udyan: false, kshetra: true, khanij: false, jalvayu: false, mitti: false, fasal: false, urja: false, kila: false };
@@ -62,12 +64,14 @@
       s += G.rivers.map(function (r, i) {
         var on = geoSel && geoSel.kind === 'nadi' && geoSel.i === i;
         var quizOn = mode === 'quiz' && quizKindView === 'river' && quiz && quiz.cur === r;
-        var col = quizOn ? '#e8590c' : on ? '#d9480f' : '#1473c8';
-        var wdt = (quizOn || on) ? r.w * 2.6 : r.w * 1.7;
-        return '<path class="rm-river" data-i="' + i + '" d="' + smoothPath(r.pts) + '" fill="none" stroke="' + col + '" stroke-width="' + wdt + '" stroke-linecap="round" opacity="0.92"><title>' + esc(r.hi) + ' नदी</title></path>' +
+        var animOn = mode === 'anim' && ANIM[animI] && ANIM[animI].river === i;
+        var col = (quizOn || animOn) ? '#e8590c' : on ? '#d9480f' : '#1473c8';
+        var wdt = (quizOn || on || animOn) ? r.w * 2.6 : r.w * 1.7;
+        return '<path class="rm-river' + (animOn ? ' rm-flow' : '') + '" data-i="' + i + '" d="' + smoothPath(r.pts) + '" fill="none" stroke="' + col + '" stroke-width="' + wdt + '" stroke-linecap="round" opacity="0.92"><title>' + esc(r.hi) + ' नदी</title></path>' +
+          (animOn ? '<path class="rm-flowdash" d="' + smoothPath(r.pts) + '" fill="none" stroke="#fff" stroke-width="' + Math.max(2, r.w) + '" stroke-linecap="round" stroke-dasharray="3 14" opacity="0.95"/>' : '') +
           '<path class="rm-river-hit" data-i="' + i + '" d="' + smoothPath(r.pts) + '" fill="none" stroke="transparent" stroke-width="17" stroke-linecap="round" style="cursor:pointer"/>';
       }).join('');
-      if (mode === 'geo') {
+      if (mode === 'geo' || (mode === 'anim' && ANIM[animI] && ANIM[animI].labels)) {
         s += G.rivers.filter(function (r) { return r.w >= 2; }).map(function (r) {
           var p = r.pts[Math.floor(r.pts.length / 2)];
           return '<text class="rm-rlabel" x="' + (p[0] + 5) + '" y="' + (p[1] - 5) + '">' + esc(r.hi) + '</text>';
@@ -126,7 +130,12 @@
           '<text x="' + p.xy[0] + '" y="' + (p.xy[1] + 4) + '" text-anchor="middle" font-size="11" fill="#fff">' + pl[2] + '</text>';
       });
     });
-    if (layers.kshetra && mode === 'geo') {
+    if (mode === 'anim' && ANIM[animI] && ANIM[animI].point) {
+      var ap = ANIM[animI].point;
+      s += '<circle class="rm-pulse" cx="' + ap[0] + '" cy="' + ap[1] + '" r="16" fill="none" stroke="#e8590c" stroke-width="4"/>' +
+           '<circle cx="' + ap[0] + '" cy="' + ap[1] + '" r="6" fill="#e8590c" stroke="#fff" stroke-width="2.4"/>';
+    }
+    if (layers.kshetra && (mode === 'geo' || (mode === 'anim' && ANIM[animI] && ANIM[animI].labels))) {
       s += G.regions.map(function (r, i) {
         return '<text class="rm-region" data-i="' + i + '" x="' + r.xy[0] + '" y="' + r.xy[1] + '" text-anchor="middle">' + esc(r.hi) + '</text>';
       }).join('');
@@ -134,10 +143,16 @@
     return s;
   }
   function mapSvg() {
-    var geoMode = mode === 'geo' || (mode === 'quiz' && quizKindView !== 'district');
+    var geoMode = mode === 'geo' || mode === 'anim' || (mode === 'quiz' && quizKindView !== 'district');
     var inner = '<svg viewBox="0 0 ' + window.RAJ_MAP.w + ' ' + window.RAJ_MAP.h + '" role="img" aria-label="राजस्थान का नक्शा — ज़िले, नदियाँ और भूगोल">' +
       (geoMode ? terrainDefs() : '') + districtPaths(geoMode) + (geoMode ? geoLayers() : '') + '</svg>';
     if (!geoMode) return '<div class="rm-mapbox">' + inner + '</div>';
+    if (mode === 'anim') {
+      var sc = ANIM[animI], z = sc.cam[2];
+      var tx = (0.5 / z - sc.cam[0] / window.RAJ_MAP.w) * 100;
+      var ty = (0.5 / z - sc.cam[1] / window.RAJ_MAP.h) * 100;
+      return '<div class="rm-stage rm-animstage" id="rm-stage"><div class="rm-tilt rm-cam" id="rm-tilt" style="transform:rotateX(' + sc.cam[3] + 'deg) scale(' + z + ') translate(' + tx + '%,' + ty + '%)">' + inner + '</div></div>';
+    }
     var t = view.on3d
       ? 'transform:rotateX(' + view.tilt + 'deg) scale(' + view.zoom + ') translate(' + view.x + 'px,' + view.y + 'px)'
       : 'transform:scale(' + view.zoom + ') translate(' + view.x + 'px,' + view.y + 'px)';
@@ -431,9 +446,147 @@ sections + noteHtml();
     });
   }
 
+
+  /* 🎬 Animation Yatra — reel jaisi udaan, par script/scene apne, copy nahi.
+     Camera har scene par zoom/pan hota hai, nadi behti dikhti hai. */
+  var ANIM = [
+    { icon: '🇮🇳', title: 'भारत का सबसे बड़ा राज्य — राजस्थान', big: '3,42,239 km²',
+      text: 'क्षेत्रफल में राजस्थान पूरे भारत में नंबर 1 है — देश का 10.41% हिस्सा अकेले इसी राज्य का है। 41 ज़िले, 7 संभाग।',
+      pyq: 'PYQ point: क्षेत्रफल 3,42,239 वर्ग किमी, भारत का 10.41% — हर साल आता है।',
+      cam: [380, 346, 1.02, 30], layers: { nadi: false, pahad: false, nh: false, kshetra: false, jheel: false, khanij: false } },
+    { icon: '⛰️', title: 'अरावली — दुनिया की सबसे पुरानी पहाड़ी', big: 'गुरु शिखर 1,722 m',
+      text: 'अरावली दक्षिण-पश्चिम से उत्तर-पूर्व तिरछी खड़ी है — राज्य को दो हिस्सों में बाँटती है। सबसे ऊँची चोटी गुरु शिखर, माउंट आबू (सिरोही)।',
+      pyq: 'PYQ point: चोटी क्रम — गुरु शिखर > सेर > दिलवाड़ा। Trick: "गुरु से जरा अच्छा कुंभ तारा"।',
+      cam: [400, 420, 1.55, 42], point: [289, 534], layers: { nadi: false, pahad: true, nh: false, kshetra: true, jheel: false, khanij: false } },
+    { icon: '🏜️', title: 'थार — पश्चिम का रेगिस्तान', big: 'राज्य का 61%',
+      text: 'अरावली के पश्चिम में विशाल थार मरुस्थल है — जैसलमेर, बाड़मेर, बीकानेर। वर्षा सबसे कम, पर सौर ऊर्जा में यही इलाका आगे है।',
+      pyq: 'PYQ point: थार = 61% क्षेत्रफल, सबसे कम वर्षा जैसलमेर, भड़ला सौर पार्क फलोदी।',
+      cam: [160, 330, 1.6, 36], point: [107, 314], layers: { nadi: false, pahad: true, nh: false, kshetra: true, jheel: false, khanij: false } },
+    { icon: '🌊', title: 'चंबल — एकमात्र बारहमासी नदी', big: 'कोटा से धौलपुर',
+      text: 'जानापाव पहाड़ी (मध्य प्रदेश) से निकलकर चित्तौड़गढ़ से राजस्थान में घुसती है, कोटा–सवाई माधोपुर–धौलपुर होकर यमुना में मिलती है। साल भर पानी!',
+      pyq: 'PYQ point: चंबल पर 4 बाँध — गांधी सागर, राणा प्रताप, जवाहर, कोटा बैराज। Trick: "गां-रा-ज-को"।',
+      cam: [630, 410, 1.65, 40], river: 0, layers: { nadi: true, pahad: false, nh: false, kshetra: false, jheel: false, khanij: false } },
+    { icon: '🌊', title: 'बनास — पूरी राजस्थान की नदी', big: 'सबसे लंबी आंतरिक नदी',
+      text: 'कुंभलगढ़ की पहाड़ियों से निकलती है और पूरा सफर राजस्थान के अंदर ही करके चंबल में मिल जाती है — राज्य के भीतर बहने वाली सबसे लंबी नदी।',
+      pyq: 'PYQ point: बनास उद्गम कुंभलगढ़, संगम चंबल से (रामेश्वर, सवाई माधोपुर)।',
+      cam: [470, 460, 1.6, 40], river: 1, layers: { nadi: true, pahad: false, nh: false, kshetra: false, jheel: false, khanij: false } },
+    { icon: '🌊', title: 'लूनी — मीठी से खारी', big: 'अजमेर → कच्छ का रण',
+      text: 'नाग पहाड़ी (अजमेर) से निकलती है, पहले मीठी, फिर बालोतरा के बाद खारी हो जाती है और कच्छ के रण में समा जाती है।',
+      pyq: 'PYQ point: लूनी का पानी बालोतरा के बाद खारा — यह line सीधे PYQ में आई है।',
+      cam: [300, 460, 1.6, 40], river: 2, layers: { nadi: true, pahad: false, nh: false, kshetra: false, jheel: false, khanij: false } },
+    { icon: '🌊', title: 'माही — कर्क रेखा दो बार!', big: 'बाँसवाड़ा की शान',
+      text: 'माही एकमात्र ऐसी नदी है जो कर्क रेखा को दो बार काटती है। बाँसवाड़ा–डूंगरपुर होकर खंभात की खाड़ी में गिरती है।',
+      pyq: 'PYQ point: "कर्क रेखा दो बार" = माही। माही बजाज सागर बाँध बाँसवाड़ा में।',
+      cam: [400, 600, 1.8, 40], river: 3, layers: { nadi: true, pahad: false, nh: false, kshetra: false, jheel: false, khanij: false } },
+    { icon: '💧', title: 'सांभर — नमक की झील', big: 'सबसे बड़ी खारी झील',
+      text: 'जयपुर के पास सांभर भारत की सबसे बड़ी अंतःस्थलीय खारी झील है — देश के नमक उत्पादन का बड़ा हिस्सा यहीं से आता है।',
+      pyq: 'PYQ point: सांभर = सबसे बड़ी खारी झील; मीठी सबसे बड़ी जयसमंद (ढेबर)।',
+      cam: [498, 312, 2.0, 38], point: [498, 312], layers: { nadi: true, pahad: false, nh: false, kshetra: false, jheel: true, khanij: false } },
+    { icon: '🛣️', title: 'NH हाईवे + खनिज की झलक', big: 'NH-48 · NH-52',
+      text: 'NH-48 दिल्ली–जयपुर–अहमदाबाद और NH-52 सीकर–कोटा राज्य की धमनियाँ हैं। मकराना का संगमरमर और खेतड़ी का ताँबा दुनिया भर में प्रसिद्ध है।',
+      pyq: 'PYQ point: NH-48 सबसे व्यस्त, मकराना संगमरमर (डीडवाना-कुचामन), खेतड़ी ताँबा (झुंझुनू)।',
+      cam: [470, 360, 1.35, 34], layers: { nadi: false, pahad: false, nh: true, kshetra: false, jheel: false, khanij: true } },
+    { icon: '🏆', title: 'पूरी भूगोल एक नज़र में!', big: 'अब Quiz में पहचानो 🎯',
+      text: 'अरावली, थार, चंबल–बनास–लूनी–माही, सांभर, NH और खनिज — सब एक साथ। यही नक्शा Mind Map tab में याद trick के साथ है।',
+      pyq: 'अगला कदम: Map Quiz में 10 सवाल — नदी, ज़िला, NH पहचानो, score दोस्त को भेजो!',
+      cam: [380, 346, 1.02, 26], labels: true, layers: { nadi: true, pahad: true, nh: true, kshetra: true, jheel: true, khanij: false } }
+  ];
+  function animStop() {
+    if (animTimer) { clearTimeout(animTimer); animTimer = null; }
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  }
+  function animSpeak(sc) {
+    if (!animVoice || !window.speechSynthesis) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(sc.title + '। ' + sc.text);
+      u.lang = 'hi-IN'; u.rate = 0.98;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function renderAnim() {
+    var sc = ANIM[animI];
+    Object.keys(sc.layers).forEach(function (k) { layers[k] = sc.layers[k]; });
+    var segs = ANIM.map(function (x, i) {
+      var cls = i < animI ? 'done' : i === animI ? ('now' + (animPlay ? ' play' : '')) : '';
+      return '<span class="rm-seg ' + cls + '"><i></i></span>';
+    }).join('');
+    var last = animI === ANIM.length - 1;
+    app.innerHTML = tabsHtml() +
+      '<div class="rm-animwrap" id="rm-animwrap">' +
+      '<div class="rm-segs">' + segs + '</div>' +
+      mapSvg() +
+      '<div class="rm-scenecard" key="' + animI + '">' +
+      '<div class="rm-scenehead"><span class="rm-sceneicon">' + sc.icon + '</span><div><h2>' + esc(sc.title) + '</h2>' +
+      '<div class="rm-scenebig">' + esc(sc.big) + '</div></div>' +
+      '<span class="rm-sceneno">' + (animI + 1) + '/' + ANIM.length + '</span></div>' +
+      '<p>' + esc(sc.text) + '</p><p class="rm-pyq">' + esc(sc.pyq) + '</p>' +
+      (last ? '<div class="rm-animcta"><button class="rm-btn wa" id="rm-goquiz" type="button">🎯 Map Quiz खेलो — 10 सवाल</button>' +
+              '<button class="rm-btn cp" id="rm-gomind" type="button">🧠 Mind Map से याद करो</button></div>' : '') +
+      '</div>' +
+      '<div class="rm-animbar">' +
+      '<button class="rm-chip" id="rm-prev" ' + (animI === 0 ? 'disabled' : '') + '>⏮ पिछला</button>' +
+      '<button class="rm-chip rm-playbtn" id="rm-play">' + (animPlay ? '⏸ रोको' : '▶ चलाओ') + '</button>' +
+      '<button class="rm-chip" id="rm-next">' + (last ? '↺ फिर से' : 'अगला ⏭') + '</button>' +
+      '<button class="rm-chip' + (animVoice ? ' on' : '') + '" id="rm-voice" title="आवाज़">🔊 आवाज़ ' + (animVoice ? 'चालू' : 'बंद') + '</button>' +
+      '<button class="rm-chip" id="rm-full" title="पूरी screen">⛶</button>' +
+      '</div>' +
+      '<p class="rm-hint">▶ दबाओ — नक्शा खुद उड़ेगा: अरावली, थार, नदियाँ, सांभर… हर scene 6-7 second, PYQ point साथ में। आवाज़ चालू करो तो बोलेगा भी।</p>' +
+      '</div>' + noteHtml();
+    bindCommon();
+    function go(i, keepPlay) {
+      animStop();
+      animI = ((i % ANIM.length) + ANIM.length) % ANIM.length;
+      if (!keepPlay) animPlay = false;
+      renderAnim();
+      if (animPlay) animSpeak(ANIM[animI]);
+    }
+    document.getElementById('rm-prev').addEventListener('click', function () { go(animI - 1, animPlay); });
+    document.getElementById('rm-next').addEventListener('click', function () { go(animI + 1, animPlay); });
+    document.getElementById('rm-play').addEventListener('click', function () {
+      animPlay = !animPlay;
+      if (!animPlay) animStop();
+      renderAnim();
+      if (animPlay) animSpeak(ANIM[animI]);
+    });
+    document.getElementById('rm-voice').addEventListener('click', function () {
+      animVoice = !animVoice;
+      try { localStorage.setItem('rm_voice', animVoice ? '1' : '0'); } catch (e) {}
+      if (!animVoice) { try { speechSynthesis.cancel(); } catch (e) {} }
+      renderAnim();
+      if (animVoice && animPlay) animSpeak(ANIM[animI]);
+    });
+    document.getElementById('rm-full').addEventListener('click', function () {
+      var w = document.getElementById('rm-animwrap');
+      try { if (document.fullscreenElement) document.exitFullscreen(); else if (w.requestFullscreen) w.requestFullscreen(); } catch (e) {}
+    });
+    var gq = document.getElementById('rm-goquiz');
+    if (gq) gq.addEventListener('click', function () { animStop(); animPlay = false; mode = 'quiz'; startQuiz(); });
+    var gm = document.getElementById('rm-gomind');
+    if (gm) gm.addEventListener('click', function () { animStop(); animPlay = false; mode = 'mind'; renderMind(); });
+    /* swipe left/right = agla/pichhla scene */
+    var stage = document.getElementById('rm-stage'), sx = null;
+    if (stage) {
+      stage.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+      stage.addEventListener('pointerup', function (e) {
+        if (sx === null) return;
+        var dx = e.clientX - sx; sx = null;
+        if (dx < -45) go(animI + 1, animPlay);
+        else if (dx > 45 && animI > 0) go(animI - 1, animPlay);
+      });
+    }
+    if (animPlay) {
+      animTimer = setTimeout(function () {
+        if (mode !== 'anim' || !animPlay) return;
+        if (animI >= ANIM.length - 1) { animPlay = false; renderAnim(); return; }
+        go(animI + 1, true);
+      }, 6800);
+    }
+  }
   function tabsHtml() {
     return '<div class="rm-tabs">' +
-      '<button class="rm-tab rm-special' + (mode === 'mind' ? ' on' : '') + '" data-mode="mind">🧠 Mind Map Revision <span class="rm-new">NEW</span></button>' +
+      '<button class="rm-tab rm-special' + (mode === 'anim' ? ' on' : '') + '" data-mode="anim">🎬 Animation Yatra <span class="rm-new">NEW</span></button>' +
+      '<button class="rm-tab' + (mode === 'mind' ? ' on' : '') + '" data-mode="mind">🧠 Mind Map Revision</button>' +
       '<button class="rm-tab' + (mode === 'geo' ? ' on' : '') + '" data-mode="geo">🌊 नदियाँ व भूगोल <span class="rm-new">SPECIAL</span></button>' +
       '<button class="rm-tab' + (mode === 'dekho' ? ' on' : '') + '" data-mode="dekho">🗺️ ज़िला देखो</button>' +
       '<button class="rm-tab' + (mode === 'quiz' ? ' on' : '') + '" data-mode="quiz">🎯 Map Quiz</button></div>';
@@ -441,14 +594,15 @@ sections + noteHtml();
   function noteHtml() {
     return '<p class="rm-note">ज़िला सीमा: LGD / NIC Bharatmaps के नक्शे से सरल करके ली गई (CC BY 4.0)। नदी/पर्वत/NH/खनिज/फसल/ऊर्जा/किले की जगह पढ़ाई के लिए लगभग दिखाई गई है — सरकारी काम के लिए नहीं। भारत का नक्शा बाद में आएगा। © Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram t.me/Pyqghar</p>';
   }
-  function render() { if (mode === 'mind') renderMind(); else if (mode === 'geo') renderGeo(); else if (mode === 'dekho') renderDekho(); else renderQuiz(); }
+  function render() { if (mode === 'anim') renderAnim(); else if (mode === 'mind') renderMind(); else if (mode === 'geo') renderGeo(); else if (mode === 'dekho') renderDekho(); else renderQuiz(); }
   function bindCommon() {
     app.querySelectorAll('.rm-tab').forEach(function (b) {
       b.addEventListener('click', function () {
+        if (b.dataset.mode !== 'anim') { animStop(); animPlay = false; }
         mode = b.dataset.mode;
         if (mode === 'quiz') startQuiz(); else render();
       });
     });
   }
-  renderMind();
+  renderAnim();
 })();
