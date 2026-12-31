@@ -22,13 +22,18 @@ var freshToken=null;
 function api(path,opts){
   opts=opts||{};
   return fetch(base+path,{method:opts.method||'GET',
-    headers:{'apikey':c.anonKey,'Authorization':'Bearer '+(opts.token||s.access_token),'Content-Type':'application/json','Prefer':'return=representation'},
+    headers:{'apikey':c.anonKey,'Authorization':'Bearer '+(opts.token||s.access_token),'Content-Type':'application/json','Prefer':opts.prefer||'return=representation'},
     body:opts.body==null?undefined:JSON.stringify(opts.body)})
     .then(function(r){return r.text().then(function(t){var d=null;try{d=t?JSON.parse(t):null;}catch(e){}
       if(!r.ok)throw new Error((d&&(d.message||d.hint))||('HTTP '+r.status));return d;});});
 }
 function saveSetting(key,value){
-  return api('/rest/v1/site_settings?on_conflict=key',{method:'POST',body:[{key:key,value:value}]});
+  /* Upsert: on_conflict ke saath resolution=merge-duplicates header zaroori
+     hai, warna PostgREST plain INSERT karta hai aur maujooda key par
+     duplicate key error aata hai (31 Dec 2026 Map Lock Target save bug). */
+  return api('/rest/v1/site_settings?on_conflict=key',{method:'POST',
+    prefer:'resolution=merge-duplicates,return=representation',
+    body:[{key:key,value:value}]});
 }
 app.innerHTML='<div class="ad-card"><h1>🔐 Admin Panel</h1><p>Namaste bhai 🙏 Data load ho raha hai…</p></div>';
 Promise.all([
