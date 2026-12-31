@@ -18,7 +18,7 @@ function load(rel) { vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8
 const CHUNKS = ['data/questions-current.js', 'data/pyq.js', 'data/questions-police-pyq.js',
   'data/questions-police-pyq-b.js', 'data/questions-patwar-pyq.js', 'data/questions-vdo-pyq.js',
   'data/questions-library-pyq.js', 'data/questions-library-pyq-b.js', 'data/questions-library-pyq-2.js',
-  'data/questions-library-pyq-2b.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js',
+  'data/questions-library-pyq-2b.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-3b.js', 'data/questions-library-pyq-4.js',
   'data/questions-library-pyq-4b.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-5b.js',
   'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js',
   'data/questions-library-pyq-9.js'];
@@ -27,7 +27,7 @@ load('data/tests.js'); load('data/gk-hub-data.js');
 [1, 2, 3, 4].forEach(n => load('data/questions-hi-' + n + '.js'));
 load('data/questions-en.js');
 ['option-why.js', 'option-why-b.js', 'option-why-2.js', 'option-why-2b.js',
- 'option-why-3.js', 'option-why-3b.js', 'option-why-4.js', 'option-why-4b.js']
+ 'option-why-3.js', 'option-why-3b.js', 'option-why-4.js', 'option-why-4b.js', 'option-why-5.js']
   .forEach(f => load('data/' + f));
 
 const bank = [].concat(window.QUESTIONS_CURRENT || [], window.QUESTIONS_POLICE_PYQ || [],
