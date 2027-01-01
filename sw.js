@@ -1,11 +1,11 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v362';
+var CACHE = 'ssca-test-series-v363';
 var DATA_CACHE = 'pyqghar-data-v1'; /* data chunk + test pack cache update par nahi mit-ta */
 var PRECACHE = [
   './', 'index.html', 'tests.html', 'test.html', 'battle.html', 'login.html', '404.html', 'rajasthan-map.html',
   'assets/css/style.css?v=329',
-  'assets/js/common.js?v=361', 'assets/js/attempt.js?v=322', 'assets/js/battle.js?v=321',
+  'assets/js/common.js?v=362', 'assets/js/attempt.js?v=362', 'assets/js/battle.js?v=321',
   'assets/js/focus.js?v=307', 'assets/js/cards.js?v=220', 'assets/js/app-features.js?v=220',
   'assets/js/figure.js?v=220', 'assets/js/share.js?v=220', 'assets/js/tests.js?v=300',
   'assets/js/organise.js?v=321', 'assets/js/auth.js?v=300', 'assets/js/login-page.js?v=300',
