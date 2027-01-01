@@ -224,7 +224,7 @@
       'data/master-pack.js' + S185, 'data/master-pack.js' + D, 'data/taaza-aankade.js' + S185,
       'data/questions-en.js' + D,
       'vacancy.html','gk-hub.html','notes.html','current-affairs.html','revision.html','omr-checker.html',
-      'assets/js/feature389.js?v=362', 'assets/js/top10.js' + A,
+      'assets/js/feature389.js?v=368', 'assets/js/top10.js' + A,
       'assets/js/ux-upgrade.js' + A, 'assets/js/ca-page.js' + A,
       'assets/js/revision.js' + A, 'assets/js/omr-checker.js' + A,
       'assets/js/vacancy.js' + A, 'assets/js/gk-hub.js' + A,
