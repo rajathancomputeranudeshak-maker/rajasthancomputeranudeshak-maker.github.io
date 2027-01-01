@@ -72,7 +72,7 @@ assert.ok(card.includes('<b>150</b> प्रश्न') && card.includes('Uniqu
 const ca = w.caCounts();
 assert.strictEqual(ca.total, 317, 'caCounts total meta par');
 assert.strictEqual(ca.caTests, 13, 'caCounts tests meta par');
-assert.ok(ca.pyqTopicQ > 0 && ca.latestQ === 48, 'caCounts qcount fallback: ' + JSON.stringify(ca));
+assert.ok(ca.pyqTopicQ > 0 && ca.latestQ === 7, 'caCounts qcount fallback: ' + JSON.stringify(ca));
 console.log('meta card + caCounts OK:', JSON.stringify(ca));
 
 /* seen bhara ho to unseen andaz nahi — null */

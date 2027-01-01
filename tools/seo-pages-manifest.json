@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27",
+ "generated": "2027-01-02",
  "counts": {
   "pyqTestsTotal": 204,
   "paperPages": 172,
@@ -8,14 +8,14 @@
   "caPages": 8,
   "hubs": 3,
   "newPagesTotal": 214,
-  "bankLoaded": 20292,
+  "bankLoaded": 20300,
   "siteCounts": {
-   "total": 20292,
+   "total": 20300,
    "pyqTotal": 19983,
-   "caTotal": 309,
-   "testsTotal": 735
+   "caTotal": 317,
+   "testsTotal": 750
   },
-  "testsInData": 717
+  "testsInData": 732
  },
  "paperPages": [
   {
@@ -2349,14 +2349,24 @@
  ],
  "caPages": [
   {
+   "month": "2027-01",
+   "path": "current-affairs/2027-01.html",
+   "title": "Rajasthan Current Affairs January 2027 — जनवरी करेंट अफेयर्स FREE Test | PYQ Ghar",
+   "questions": 7,
+   "rajasthan": 1,
+   "india": 6,
+   "ageMonths": 0,
+   "bytes": 18940
+  },
+  {
    "month": "2026-12",
    "path": "current-affairs/2026-12.html",
    "title": "Rajasthan Current Affairs December 2026 — दिसंबर करेंट अफेयर्स FREE Test | PYQ Ghar",
-   "questions": 40,
-   "rajasthan": 23,
-   "india": 17,
-   "ageMonths": 0,
-   "bytes": 15725
+   "questions": 80,
+   "rajasthan": 52,
+   "india": 28,
+   "ageMonths": 1,
+   "bytes": 19551
   },
   {
    "month": "2026-11",
@@ -2365,8 +2375,8 @@
    "questions": 34,
    "rajasthan": 21,
    "india": 13,
-   "ageMonths": 1,
-   "bytes": 15262
+   "ageMonths": 2,
+   "bytes": 17073
   },
   {
    "month": "2026-10",
@@ -2375,8 +2385,8 @@
    "questions": 39,
    "rajasthan": 25,
    "india": 14,
-   "ageMonths": 2,
-   "bytes": 15321
+   "ageMonths": 3,
+   "bytes": 16608
   },
   {
    "month": "2026-09",
@@ -2385,8 +2395,8 @@
    "questions": 38,
    "rajasthan": 23,
    "india": 15,
-   "ageMonths": 3,
-   "bytes": 15258
+   "ageMonths": 4,
+   "bytes": 17101
   },
   {
    "month": "2026-08",
@@ -2395,8 +2405,8 @@
    "questions": 39,
    "rajasthan": 24,
    "india": 15,
-   "ageMonths": 4,
-   "bytes": 14854
+   "ageMonths": 5,
+   "bytes": 16006
   },
   {
    "month": "2026-07",
@@ -2405,8 +2415,8 @@
    "questions": 40,
    "rajasthan": 25,
    "india": 15,
-   "ageMonths": 5,
-   "bytes": 15399
+   "ageMonths": 6,
+   "bytes": 17200
   },
   {
    "month": "2026-06",
@@ -2415,18 +2425,8 @@
    "questions": 40,
    "rajasthan": 25,
    "india": 15,
-   "ageMonths": 6,
-   "bytes": 14725
-  },
-  {
-   "month": "2026-05",
-   "path": "current-affairs/2026-05.html",
-   "title": "Rajasthan Current Affairs May 2026 — मई करेंट अफेयर्स FREE Test | PYQ Ghar",
-   "questions": 39,
-   "rajasthan": 24,
-   "india": 15,
    "ageMonths": 7,
-   "bytes": 16043
+   "bytes": 16292
   }
  ],
  "hubs": [
@@ -2440,7 +2440,7 @@
   },
   {
    "path": "current-affairs/index.html",
-   "bytes": 7862
+   "bytes": 8860
   }
  ],
  "notes": [],
