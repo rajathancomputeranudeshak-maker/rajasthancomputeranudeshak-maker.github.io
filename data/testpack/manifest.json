@@ -15,13 +15,13 @@
   },
   "pyq-anu2022p1": {
    "q": 93,
-   "bytes": 213220,
-   "sha256": "f13168bd5e8813ae"
+   "bytes": 213509,
+   "sha256": "2fcecebc4766f4df"
   },
   "pyq-anu2022p2": {
    "q": 96,
-   "bytes": 231016,
-   "sha256": "ca855d3032c806d3"
+   "bytes": 231328,
+   "sha256": "494842b642933f7e"
   },
   "pyq-suchna2023": {
    "q": 133,
@@ -70,13 +70,13 @@
   },
   "pyq-patwar-2025s2": {
    "q": 141,
-   "bytes": 257785,
-   "sha256": "efa2bc9f61ad72bb"
+   "bytes": 258211,
+   "sha256": "df5120f8ebebe5b2"
   },
   "pyq-patwar-2021a": {
    "q": 143,
-   "bytes": 281545,
-   "sha256": "4dd4610b27a4c366"
+   "bytes": 281760,
+   "sha256": "4de42444b2e4bece"
   },
   "pyq-vdo2025": {
    "q": 159,
@@ -135,8 +135,8 @@
   },
   "pyq-pol2020-7s2": {
    "q": 126,
-   "bytes": 226817,
-   "sha256": "5ae8d227d90ef8f7"
+   "bytes": 227240,
+   "sha256": "b2c5f9dd2023c19d"
   },
   "pyq-pol2020-8s1": {
    "q": 136,
@@ -155,8 +155,8 @@
   },
   "pyq-pol2022-14s1": {
    "q": 128,
-   "bytes": 227350,
-   "sha256": "d58d1d8886b5aea1"
+   "bytes": 227456,
+   "sha256": "b74a83ce08d8c247"
   },
   "pyq-pol2022-15s1": {
    "q": 135,
@@ -165,18 +165,18 @@
   },
   "pyq-pol2022-15s2": {
    "q": 138,
-   "bytes": 237920,
-   "sha256": "f90a2bf1a9c01264"
+   "bytes": 237806,
+   "sha256": "b94e69738450b5f0"
   },
   "pyq-lib-cet-grad-2024": {
    "q": 131,
-   "bytes": 337919,
-   "sha256": "06b6d4869bc2b1ee"
+   "bytes": 338209,
+   "sha256": "ad430a64667d1e3c"
   },
   "pyq-lib-cet-sr-2024": {
    "q": 130,
-   "bytes": 317093,
-   "sha256": "b4ef3f94d9809b24"
+   "bytes": 317672,
+   "sha256": "e2e87ae15e1f93de"
   },
   "pyq-lib-fourth-ds22": {
    "q": 105,
@@ -185,18 +185,18 @@
   },
   "pyq-lib-fourth-1xy2": {
    "q": 105,
-   "bytes": 208033,
-   "sha256": "6dc6b8f5072144dc"
+   "bytes": 208578,
+   "sha256": "1c2f559e9f110794"
   },
   "pyq-lib-ldc2026-p1": {
    "q": 125,
-   "bytes": 370624,
-   "sha256": "1a62fafa4ebe865d"
+   "bytes": 370845,
+   "sha256": "b5f45a7d8d3b1c92"
   },
   "pyq-lib-ldc2026-p2": {
    "q": 132,
-   "bytes": 289994,
-   "sha256": "9c040f53e25e13b6"
+   "bytes": 290078,
+   "sha256": "6a0ff1cdac23a365"
   },
   "pyq-lib-jail2025-s1": {
    "q": 77,
@@ -220,28 +220,28 @@
   },
   "pyq-lib-si-2021-paper-i-general-hindi-13-09-2021": {
    "q": 96,
-   "bytes": 183590,
-   "sha256": "c1938803cb4691e5"
+   "bytes": 193955,
+   "sha256": "e049479746fdceee"
   },
   "pyq-lib-si-2016-paper-ii-gk-gs-07-10-2018": {
    "q": 69,
-   "bytes": 132555,
-   "sha256": "181b617a9220550b"
+   "bytes": 133090,
+   "sha256": "2aac870d0302e429"
   },
   "pyq-lib-si-2016-paper-i-general-hindi-07-10-2018": {
    "q": 89,
-   "bytes": 161602,
-   "sha256": "787f24015f9fd855"
+   "bytes": 172906,
+   "sha256": "cde2c1e3177eda28"
   },
   "pyq-lib-school-lecturer-paper-i-ga-gs-group-a-2022-11-10-2022": {
    "q": 61,
-   "bytes": 137334,
-   "sha256": "8ec83d719c3160ea"
+   "bytes": 138038,
+   "sha256": "2c6b71492f8b5004"
   },
   "pyq-lib-school-lecturer-paper-i-ga-gs-group-a-2024-23-06-2025": {
    "q": 63,
-   "bytes": 137257,
-   "sha256": "476f05f8e5604090"
+   "bytes": 137372,
+   "sha256": "8a20fd49dca046b0"
   },
   "pyq-lib-school-lecturer-paper-i-ga-gs-group-a-2025-31-05-2026": {
    "q": 63,
@@ -260,28 +260,28 @@
   },
   "pyq-lib-si-2021-paper-i-general-hindi-14-09-2021": {
    "q": 89,
-   "bytes": 159804,
-   "sha256": "fe71b9295ca2ccb8"
+   "bytes": 167804,
+   "sha256": "1ef751633e249584"
   },
   "pyq-lib-si-2021-paper-ii-gk-gs-14-09-2021": {
    "q": 83,
-   "bytes": 160837,
-   "sha256": "423e86923532ff6b"
+   "bytes": 161358,
+   "sha256": "a9e16c05671d5ed9"
   },
   "pyq-lib-si-2021-paper-i-general-hindi-15-09-2021": {
    "q": 83,
-   "bytes": 138795,
-   "sha256": "d95778544ddc6fdc"
+   "bytes": 150461,
+   "sha256": "410c9bdd2fb3ed6c"
   },
   "pyq-lib-si-2021-paper-ii-gk-gs-15-09-2021": {
    "q": 68,
-   "bytes": 138141,
-   "sha256": "e4d483edbf267047"
+   "bytes": 138798,
+   "sha256": "a99bde59a1740c38"
   },
   "pyq-lib-reet-mains-2025-l2sm": {
    "q": 110,
-   "bytes": 338189,
-   "sha256": "3110d3b06e1f49f0"
+   "bytes": 338246,
+   "sha256": "9749ba2dbe006fb6"
   },
   "pyq-lib-agri-supervisor-2026": {
    "q": 96,
@@ -305,8 +305,8 @@
   },
   "pyq-lib-reet-mains-2025-l1zz8": {
    "q": 101,
-   "bytes": 238083,
-   "sha256": "6decf99a73a4124f"
+   "bytes": 239434,
+   "sha256": "5e34d0c29ba11f20"
   },
   "pyq-lib-reet-mains-2025-l2sst": {
    "q": 130,
@@ -325,23 +325,23 @@
   },
   "pyq-lib-reet2025-l2-hindi-dhd68": {
    "q": 79,
-   "bytes": 191197,
-   "sha256": "393358d49c88b3ef"
+   "bytes": 192151,
+   "sha256": "9e586e6fa8de8946"
   },
   "pyq-lib-reet2025-l2-english-pqr": {
    "q": 130,
-   "bytes": 312262,
-   "sha256": "a8e28d2c86548659"
+   "bytes": 313230,
+   "sha256": "9f7341807d9eee6a"
   },
   "pyq-lib-reet2025-l1-sanskrit-2pp12": {
    "q": 93,
-   "bytes": 227057,
-   "sha256": "29c408eb667e01d5"
+   "bytes": 227560,
+   "sha256": "43842bd69c24bfdd"
   },
   "pyq-lib-reet2025-l2-sanskrit-xq190": {
    "q": 97,
-   "bytes": 230386,
-   "sha256": "2ce29483455397c7"
+   "bytes": 232803,
+   "sha256": "383747a3035cddf9"
   },
   "pyq-lib-college-lecturer-2020-gs": {
    "q": 53,
@@ -360,13 +360,13 @@
   },
   "pyq-lib-cet-grad-2022-131b": {
    "q": 127,
-   "bytes": 262721,
-   "sha256": "fc3fb7d30422a8ea"
+   "bytes": 263211,
+   "sha256": "979ef88a2a33c990"
   },
   "pyq-lib-cet-sr-2024-s17": {
    "q": 131,
-   "bytes": 309245,
-   "sha256": "4a7c7a4af310b01d"
+   "bytes": 309807,
+   "sha256": "bcfda2fe47e1bfab"
   },
   "pyq-lib-cet-grad-2022-131c": {
    "q": 127,
@@ -400,8 +400,8 @@
   },
   "pyq-lib-ras-pre-2016": {
    "q": 102,
-   "bytes": 195537,
-   "sha256": "36709c00b77229d5"
+   "bytes": 195829,
+   "sha256": "655e07bd5304af40"
   },
   "pyq-lib-ras-pre-2013-reexam-2015": {
    "q": 100,
@@ -430,8 +430,8 @@
   },
   "pyq-lib-reet-mains-2022-level-2-social-science": {
    "q": 120,
-   "bytes": 222259,
-   "sha256": "b01f1f5d3be84475"
+   "bytes": 222918,
+   "sha256": "81dd8a08983b3e68"
   },
   "pyq-lib-cet-senior-secondary-2022-134a": {
    "q": 106,
@@ -470,13 +470,13 @@
   },
   "pyq-lib-ras2013-orig": {
    "q": 108,
-   "bytes": 223734,
-   "sha256": "a8779a91637b13e0"
+   "bytes": 224365,
+   "sha256": "0f361ecfee7dc1e2"
   },
   "pyq-lib-ras2013-dausa": {
    "q": 91,
-   "bytes": 184673,
-   "sha256": "184442f77c4b3283"
+   "bytes": 184877,
+   "sha256": "b0bf473e30aae731"
   },
   "pyq-lib-cet-senior-secondary-2022-134e": {
    "q": 117,
@@ -520,8 +520,8 @@
   },
   "pyq-lib-cet-senior-secondary-2024-p12": {
    "q": 127,
-   "bytes": 236990,
-   "sha256": "52ffb277dad850d4"
+   "bytes": 236934,
+   "sha256": "990670b441bca3ca"
   },
   "pyq-lib-cet-senior-secondary-2024-v23": {
    "q": 137,
@@ -530,8 +530,8 @@
   },
   "pyq-lib-sr-teacher-2024-gk-group-a": {
    "q": 83,
-   "bytes": 186608,
-   "sha256": "d74e88d00d9ae790"
+   "bytes": 186955,
+   "sha256": "a21fcb21b8fecc98"
   },
   "pyq-lib-protection-officer-2024-gs": {
    "q": 122,
@@ -540,18 +540,18 @@
   },
   "pyq-lib-computor-2021-105": {
    "q": 91,
-   "bytes": 169452,
-   "sha256": "50544a3601f47bfd"
+   "bytes": 169547,
+   "sha256": "3a82cb1749db57a8"
   },
   "pyq-lib-supervisor-woman-2026-4hj3": {
    "q": 95,
-   "bytes": 267745,
-   "sha256": "cae4cfd4af25a10b"
+   "bytes": 267952,
+   "sha256": "dfaa48d1f0db8044"
   },
   "pyq-lib-rssb-conductor-2025": {
    "q": 71,
-   "bytes": 121234,
-   "sha256": "1d473a42d80522b1"
+   "bytes": 121570,
+   "sha256": "4563045a061a4760"
   },
   "pyq-lib-rssb-agri-supervisor-2024": {
    "q": 93,
@@ -575,8 +575,8 @@
   },
   "pyq-lib-rssb-fourth-class-2025-56hh": {
    "q": 107,
-   "bytes": 225694,
-   "sha256": "93f17f6f25c494c3"
+   "bytes": 226764,
+   "sha256": "61f480fcc43555f6"
   },
   "pyq-lib-asst-prof-2023-paper3-gs-rajasthan": {
    "q": 47,
@@ -585,8 +585,8 @@
   },
   "pyq-lib-hostel-superintendent-2016": {
    "q": 84,
-   "bytes": 162185,
-   "sha256": "04511a152e9cfec4"
+   "bytes": 162678,
+   "sha256": "2adc1d325f750c1d"
   },
   "pyq-lib-rssb-fourth-class-2025-a23z": {
    "q": 108,
@@ -600,18 +600,18 @@
   },
   "pyq-lib-rssb-fourth-class-2025-jk1": {
    "q": 104,
-   "bytes": 198373,
-   "sha256": "9238113cccfce162"
+   "bytes": 198451,
+   "sha256": "4e28c64a1fba3a2a"
   },
   "pyq-lib-deputy-jailor-2024-paper1-hindi": {
    "q": 136,
-   "bytes": 289829,
-   "sha256": "4a66a704d76af4c2"
+   "bytes": 294189,
+   "sha256": "0f31fdbd5e9e6380"
   },
   "pyq-lib-deputy-jailor-2024-paper2-gk": {
    "q": 120,
-   "bytes": 259765,
-   "sha256": "5ce8f157de44cf05"
+   "bytes": 260369,
+   "sha256": "1d49eb4bf0d5ccd1"
   },
   "pyq-lib-cho-2024": {
    "q": 91,
@@ -625,8 +625,8 @@
   },
   "pyq-lib-steno-2024-s1-partial": {
    "q": 128,
-   "bytes": 222875,
-   "sha256": "8c76cfb5341e2945"
+   "bytes": 226873,
+   "sha256": "025cd456dfa4a102"
   },
   "pyq-lib-tpa-2015": {
    "q": 72,
@@ -635,8 +635,8 @@
   },
   "pyq-lib-research-asst-2016": {
    "q": 110,
-   "bytes": 197538,
-   "sha256": "5f847eeb1812e14b"
+   "bytes": 198007,
+   "sha256": "3d03f3cc3959b956"
   },
   "pyq-lib-geologist-2015": {
    "q": 90,
@@ -655,8 +655,8 @@
   },
   "lib-supervisor-woman-anganwadi-2024-b62-partial": {
    "q": 144,
-   "bytes": 264936,
-   "sha256": "7e13aa7d26495fca"
+   "bytes": 268148,
+   "sha256": "5958032bbfdd7262"
   },
   "lib-sr-teacher-2022-gk-group-c": {
    "q": 79,
@@ -670,18 +670,18 @@
   },
   "lib-school-lecturer-2018-gk-group-a": {
    "q": 61,
-   "bytes": 107205,
-   "sha256": "f0d19bb95c8727a4"
+   "bytes": 107238,
+   "sha256": "7d5234465f0e00d1"
   },
   "lib-school-lecturer-2018-gk-group-c": {
    "q": 62,
-   "bytes": 102481,
-   "sha256": "408d2295e6062b2b"
+   "bytes": 102915,
+   "sha256": "e0fcfe30b8dc293a"
   },
   "lib-ldc-2024-p2-k12": {
    "q": 129,
-   "bytes": 207776,
-   "sha256": "c0a84c96a054088e"
+   "bytes": 208673,
+   "sha256": "0b7ab44d7640f617"
   },
   "lib-sr-teacher-2022-gk-group-a-reexam": {
    "q": 71,
@@ -690,13 +690,13 @@
   },
   "lib-school-lecturer-2022-gk-group-b": {
    "q": 60,
-   "bytes": 112645,
-   "sha256": "b7b41d522697cd03"
+   "bytes": 113079,
+   "sha256": "bb02d470013b268a"
   },
   "lib-school-lecturer-2018-gk-group-b": {
    "q": 61,
-   "bytes": 107143,
-   "sha256": "45fc373f1e205bfe"
+   "bytes": 108489,
+   "sha256": "c89c1e7531858e19"
   },
   "lib-vanpal-2020-s1-partial": {
    "q": 79,
@@ -715,8 +715,8 @@
   },
   "lib-tax-assistant-2018-p1-partial": {
    "q": 62,
-   "bytes": 99388,
-   "sha256": "bcf4df65df2a9306"
+   "bytes": 100137,
+   "sha256": "41e5f505757c6dee"
   },
   "lib-tax-assistant-2018-p2-partial": {
    "q": 82,
@@ -740,8 +740,8 @@
   },
   "lib-livestock-assistant-2025-partial": {
    "q": 144,
-   "bytes": 210069,
-   "sha256": "7de0fb67b180698a"
+   "bytes": 211445,
+   "sha256": "906f4601fe4796a2"
   },
   "lib-sr-teacher-2018-gk-group-b": {
    "q": 83,
@@ -760,8 +760,8 @@
   },
   "lib-statistical-officer-2023-gk-partial": {
    "q": 48,
-   "bytes": 87414,
-   "sha256": "91cd2a2258f7df75"
+   "bytes": 87493,
+   "sha256": "6e4da3de66e26d77"
   },
   "lib-pti-grade3-2011-p1-partial": {
    "q": 96,
@@ -775,8 +775,8 @@
   },
   "lib-stenographer-2024-paper2": {
    "q": 101,
-   "bytes": 144798,
-   "sha256": "7fff3d409f6d2fd7"
+   "bytes": 153405,
+   "sha256": "2ea1f7a187fadb77"
   },
   "lib-agriculture-supervisor-2018": {
    "q": 59,
@@ -790,8 +790,8 @@
   },
   "pyq-lib-supervisor-woman-2019-51": {
    "q": 144,
-   "bytes": 324430,
-   "sha256": "c4f508d508710175"
+   "bytes": 329198,
+   "sha256": "b6ac79558e5dbbec"
   },
   "pyq-lib-ras-pre-2012-gk": {
    "q": 62,
@@ -810,8 +810,8 @@
   },
   "pyq-lib-headmaster-2018-paper1-part": {
    "q": 145,
-   "bytes": 213683,
-   "sha256": "824e2e369373680d"
+   "bytes": 214288,
+   "sha256": "9b6d9fe7b64963e1"
   },
   "pyq-lib-si-2025-paper-ii-gk-gs-05-04-2026-part": {
    "q": 64,
@@ -835,13 +835,13 @@
   },
   "pyq-lib-school-lecturer-paper-i-gs-group-c-2025-10-06-2026": {
    "q": 60,
-   "bytes": 101162,
-   "sha256": "6bb25e19d68cab34"
+   "bytes": 102071,
+   "sha256": "10f769bdd8ecfbfa"
   },
   "pyq-lib-pti-grade3-2022-paper1-128a": {
    "q": 88,
-   "bytes": 160050,
-   "sha256": "10a29b787466dc6a"
+   "bytes": 160310,
+   "sha256": "77bfdf21bcb02abc"
   },
   "pyq-lib-van-rakshak-132a": {
    "q": 76,
@@ -855,8 +855,8 @@
   },
   "pyq-lib-animal-attendant-2024-y11": {
    "q": 140,
-   "bytes": 361404,
-   "sha256": "a1bebfa221309f04"
+   "bytes": 361675,
+   "sha256": "4421bf125c0bfbcc"
   },
   "pyq-lib-animal-attendant-2024-b14": {
    "q": 128,
@@ -875,8 +875,8 @@
   },
   "lib-supervisor-woman-empowerment-2024-x31-partial": {
    "q": 118,
-   "bytes": 195118,
-   "sha256": "65712309cafeebd4"
+   "bytes": 199496,
+   "sha256": "9777d26a1477b46e"
   },
   "lib-lab-assistant-geography-2022-partial": {
    "q": 46,
@@ -890,13 +890,13 @@
   },
   "pyq-lib-si-2025-paper-i-general-hindi-05-04-2026": {
    "q": 89,
-   "bytes": 157120,
-   "sha256": "c8f0941b11f55c19"
+   "bytes": 158876,
+   "sha256": "33868a3f1bbf340d"
   },
   "pyq-lib-si-2025-paper-i-general-hindi-06-04-2026": {
    "q": 100,
-   "bytes": 183248,
-   "sha256": "25e79928ad654199"
+   "bytes": 187315,
+   "sha256": "64e69363d0ac2ae6"
   },
   "pyq-lib-lab-assistant-geography-2026-6y89-partial": {
    "q": 68,
@@ -910,18 +910,18 @@
   },
   "pyq-lib-si-2025-paper-ii-gk-gs-06-04-2026-part": {
    "q": 68,
-   "bytes": 138621,
-   "sha256": "6f310ff4b86cb644"
+   "bytes": 138823,
+   "sha256": "7cfd267fdf068703"
   },
   "pyq-lib-reet2024-elig-l1-s1-partial": {
    "q": 82,
-   "bytes": 148127,
-   "sha256": "51e2dd5fbed3d098"
+   "bytes": 148280,
+   "sha256": "3985fbb1abb39ec0"
   },
   "pyq-lib-reet2024-elig-l2-s2-partial": {
    "q": 54,
-   "bytes": 106524,
-   "sha256": "050d6a4ed1af8f70"
+   "bytes": 107220,
+   "sha256": "418dc28d2a63eb74"
   },
   "ca-2026-05": {
    "q": 39,
@@ -975,8 +975,8 @@
   },
   "topic-pyq-science-3": {
    "q": 25,
-   "bytes": 52889,
-   "sha256": "9f18ac6f5f6366e2"
+   "bytes": 53062,
+   "sha256": "276946cf22939804"
   },
   "topic-pyq-science-4": {
    "q": 24,
@@ -985,8 +985,8 @@
   },
   "topic-pyq-science-5": {
    "q": 25,
-   "bytes": 56688,
-   "sha256": "c7422d63732ceb10"
+   "bytes": 57096,
+   "sha256": "3c5eccbb97e88df2"
   },
   "topic-pyq-science-6": {
    "q": 25,
@@ -995,18 +995,18 @@
   },
   "topic-pyq-science-7": {
    "q": 25,
-   "bytes": 50870,
-   "sha256": "3ef700a2531281ec"
+   "bytes": 50977,
+   "sha256": "fb7a57e3ccc963d1"
   },
   "topic-pyq-science-8": {
    "q": 25,
-   "bytes": 53820,
-   "sha256": "3e1cb2843cb6bb7d"
+   "bytes": 54145,
+   "sha256": "c53cd307c5ac724c"
   },
   "topic-pyq-science-9": {
    "q": 25,
-   "bytes": 54048,
-   "sha256": "fd46cbc9110dab1e"
+   "bytes": 54244,
+   "sha256": "a3345fa77c7240d2"
   },
   "topic-pyq-science-10": {
    "q": 25,
@@ -1035,8 +1035,8 @@
   },
   "topic-pyq-science-15": {
    "q": 25,
-   "bytes": 52623,
-   "sha256": "9d582900c5822017"
+   "bytes": 52854,
+   "sha256": "86213abee00685d2"
   },
   "topic-pyq-science-16": {
    "q": 25,
@@ -1045,8 +1045,8 @@
   },
   "topic-pyq-science-17": {
    "q": 25,
-   "bytes": 52623,
-   "sha256": "74bb726b69de3269"
+   "bytes": 52828,
+   "sha256": "ddcf77f1f71c2da5"
   },
   "topic-pyq-science-18": {
    "q": 24,
@@ -1065,8 +1065,8 @@
   },
   "topic-pyq-science-21": {
    "q": 25,
-   "bytes": 57297,
-   "sha256": "854eadf67dd15cd2"
+   "bytes": 58096,
+   "sha256": "5d246810ec10cfd3"
   },
   "topic-pyq-science-22": {
    "q": 25,
@@ -1075,13 +1075,13 @@
   },
   "topic-pyq-science-23": {
    "q": 25,
-   "bytes": 52971,
-   "sha256": "6d6f704c36848400"
+   "bytes": 53340,
+   "sha256": "303b194198826df6"
   },
   "topic-pyq-science-24": {
    "q": 25,
-   "bytes": 54730,
-   "sha256": "3678d411d71f7a53"
+   "bytes": 55307,
+   "sha256": "68634ec1793e4d05"
   },
   "topic-pyq-science-25": {
    "q": 25,
@@ -1095,8 +1095,8 @@
   },
   "topic-pyq-science-27": {
    "q": 25,
-   "bytes": 55548,
-   "sha256": "81a8643d350ac893"
+   "bytes": 55846,
+   "sha256": "8e2551fc4a6f218e"
   },
   "topic-pyq-science-28": {
    "q": 24,
@@ -1105,18 +1105,18 @@
   },
   "topic-pyq-science-29": {
    "q": 25,
-   "bytes": 59129,
-   "sha256": "647ec2f7f7390266"
+   "bytes": 59365,
+   "sha256": "00cef563220fd4a8"
   },
   "topic-pyq-science-30": {
    "q": 25,
-   "bytes": 55340,
-   "sha256": "e878ef56e24638b0"
+   "bytes": 55543,
+   "sha256": "9fce467b7b570520"
   },
   "topic-pyq-science-31": {
    "q": 25,
-   "bytes": 57276,
-   "sha256": "ce89de76ccc3454e"
+   "bytes": 57471,
+   "sha256": "4894f0f587909ea8"
   },
   "topic-pyq-science-32": {
    "q": 25,
@@ -1130,13 +1130,13 @@
   },
   "topic-pyq-science-34": {
    "q": 25,
-   "bytes": 56452,
-   "sha256": "975d564a1a5347cc"
+   "bytes": 56536,
+   "sha256": "c9b250af83927507"
   },
   "topic-pyq-science-35": {
    "q": 25,
-   "bytes": 56611,
-   "sha256": "683f252edad93d3a"
+   "bytes": 56847,
+   "sha256": "acd7396ed21e521c"
   },
   "topic-pyq-science-36": {
    "q": 25,
@@ -1145,8 +1145,8 @@
   },
   "topic-pyq-science-37": {
    "q": 25,
-   "bytes": 50085,
-   "sha256": "bf1afdf05a7f3c83"
+   "bytes": 50346,
+   "sha256": "9bfa049487f39d68"
   },
   "topic-pyq-science-38": {
    "q": 25,
@@ -1155,8 +1155,8 @@
   },
   "topic-pyq-science-39": {
    "q": 25,
-   "bytes": 52975,
-   "sha256": "952080934bc2c2b1"
+   "bytes": 53125,
+   "sha256": "01934d6fb59d18a2"
   },
   "topic-pyq-science-40": {
    "q": 25,
@@ -1165,23 +1165,23 @@
   },
   "topic-pyq-science-41": {
    "q": 25,
-   "bytes": 55570,
-   "sha256": "97b19cd697535e17"
+   "bytes": 55914,
+   "sha256": "700f781bc33c23ef"
   },
   "topic-pyq-science-42": {
    "q": 25,
-   "bytes": 50985,
-   "sha256": "68e482b8c861912d"
+   "bytes": 51601,
+   "sha256": "91aadbbff66e9622"
   },
   "topic-pyq-science-43": {
    "q": 25,
-   "bytes": 54862,
-   "sha256": "6fe62a120825995a"
+   "bytes": 55119,
+   "sha256": "62f5af910b722269"
   },
   "topic-pyq-science-44": {
    "q": 24,
-   "bytes": 47905,
-   "sha256": "c4ba05031b2fde07"
+   "bytes": 48245,
+   "sha256": "18989e4944830771"
   },
   "topic-pyq-science-45": {
    "q": 25,
@@ -1190,28 +1190,28 @@
   },
   "topic-pyq-science-46": {
    "q": 25,
-   "bytes": 55328,
-   "sha256": "86a7550384489c0f"
+   "bytes": 55628,
+   "sha256": "6bd05a9a708dcfb1"
   },
   "topic-pyq-science-47": {
    "q": 25,
-   "bytes": 57024,
-   "sha256": "91aa13601e260e58"
+   "bytes": 57351,
+   "sha256": "45e773770434c928"
   },
   "topic-pyq-science-48": {
    "q": 25,
-   "bytes": 54038,
-   "sha256": "05a50dc835e2627b"
+   "bytes": 54269,
+   "sha256": "9510cd117f50f8b5"
   },
   "topic-pyq-science-49": {
    "q": 25,
-   "bytes": 56401,
-   "sha256": "7e6c89ffda9c44d8"
+   "bytes": 56744,
+   "sha256": "5991e8f09fcadd6a"
   },
   "topic-pyq-science-50": {
    "q": 25,
-   "bytes": 54077,
-   "sha256": "37d780b86d43d9c2"
+   "bytes": 54214,
+   "sha256": "71f5b0bf0f5cf218"
   },
   "topic-pyq-science-51": {
    "q": 25,
@@ -1220,23 +1220,23 @@
   },
   "topic-pyq-science-52": {
    "q": 25,
-   "bytes": 55199,
-   "sha256": "dd8a23b7f456dca9"
+   "bytes": 55359,
+   "sha256": "f9bb1b0dd1a79ffb"
   },
   "topic-pyq-science-53": {
    "q": 25,
-   "bytes": 49248,
-   "sha256": "02dbee03ce89a685"
+   "bytes": 49362,
+   "sha256": "debe4651900075b1"
   },
   "topic-pyq-science-54": {
    "q": 25,
-   "bytes": 45779,
-   "sha256": "65fa60d87832ea7c"
+   "bytes": 46186,
+   "sha256": "0860fcdcd8f583d4"
   },
   "topic-pyq-science-55": {
    "q": 25,
-   "bytes": 49804,
-   "sha256": "69ef435373d09813"
+   "bytes": 50272,
+   "sha256": "5c1e304621d237fd"
   },
   "topic-pyq-science-56": {
    "q": 25,
@@ -1245,58 +1245,58 @@
   },
   "topic-pyq-science-57": {
    "q": 25,
-   "bytes": 52973,
-   "sha256": "b2a6fd8c03e857c3"
+   "bytes": 53367,
+   "sha256": "91769a2e811fc22f"
   },
   "topic-pyq-science-58": {
    "q": 25,
-   "bytes": 52819,
-   "sha256": "a8fc5c23283d41e6"
+   "bytes": 52985,
+   "sha256": "0da2349f2c5bb99c"
   },
   "topic-pyq-science-59": {
    "q": 25,
-   "bytes": 54277,
-   "sha256": "a57c6c266d2dfa10"
+   "bytes": 54442,
+   "sha256": "35a8ab6bbb689452"
   },
   "topic-pyq-science-60": {
    "q": 24,
-   "bytes": 44822,
-   "sha256": "6abd653eb44c0ff4"
+   "bytes": 45162,
+   "sha256": "58188526362ddc02"
   },
   "topic-pyq-science-61": {
    "q": 25,
-   "bytes": 49583,
-   "sha256": "22a7c158b66d6df4"
+   "bytes": 50508,
+   "sha256": "f648a50da39bcaa5"
   },
   "topic-pyq-science-62": {
    "q": 25,
-   "bytes": 49277,
-   "sha256": "336e5f9893529fb8"
+   "bytes": 49858,
+   "sha256": "f60c2b1acdf2a335"
   },
   "topic-pyq-science-63": {
    "q": 25,
-   "bytes": 55285,
-   "sha256": "2797c37e3394c883"
+   "bytes": 55887,
+   "sha256": "c7b94f975e0b95e2"
   },
   "topic-pyq-science-64": {
    "q": 25,
-   "bytes": 53640,
-   "sha256": "da22eb10c8ccfdc6"
+   "bytes": 53791,
+   "sha256": "0896be7646b50928"
   },
   "topic-pyq-science-65": {
    "q": 25,
-   "bytes": 54685,
-   "sha256": "bc3e02a98d9f49fa"
+   "bytes": 54914,
+   "sha256": "2c73a6a72af1a350"
   },
   "topic-pyq-science-66": {
    "q": 25,
-   "bytes": 51160,
-   "sha256": "bec08e87aba5fe62"
+   "bytes": 51402,
+   "sha256": "f3e27eaab4933902"
   },
   "topic-pyq-science-67": {
    "q": 24,
-   "bytes": 48357,
-   "sha256": "b6f03c299abad556"
+   "bytes": 48846,
+   "sha256": "2b3a0eb0e8ddbfe0"
   },
   "topic-pyq-science-68": {
    "q": 25,
@@ -1305,13 +1305,13 @@
   },
   "topic-pyq-science-69": {
    "q": 25,
-   "bytes": 48280,
-   "sha256": "6c77ac6a2fcd9d63"
+   "bytes": 48809,
+   "sha256": "27a356253a59b98e"
   },
   "topic-pyq-science-70": {
    "q": 25,
-   "bytes": 54320,
-   "sha256": "2ada92634d389c8c"
+   "bytes": 54836,
+   "sha256": "991056952b3b52d6"
   },
   "topic-pyq-science-71": {
    "q": 25,
@@ -1320,13 +1320,13 @@
   },
   "topic-pyq-science-72": {
    "q": 25,
-   "bytes": 55502,
-   "sha256": "44b0e0dd21634da4"
+   "bytes": 55718,
+   "sha256": "15cd576317fe893d"
   },
   "topic-pyq-science-73": {
    "q": 23,
-   "bytes": 41130,
-   "sha256": "afe62397b155e5d8"
+   "bytes": 41420,
+   "sha256": "043406e952442789"
   },
   "topic-pyq-geography-1": {
    "q": 25,
@@ -1655,198 +1655,198 @@
   },
   "topic-pyq-hindi-1": {
    "q": 24,
-   "bytes": 45493,
-   "sha256": "56f512cde9f1ea1d"
+   "bytes": 47462,
+   "sha256": "ca2fcaeb6f014ac8"
   },
   "topic-pyq-hindi-2": {
    "q": 25,
-   "bytes": 50044,
-   "sha256": "b203d2f57ce3a854"
+   "bytes": 51255,
+   "sha256": "673bf8d03165bb2a"
   },
   "topic-pyq-hindi-3": {
    "q": 25,
-   "bytes": 50630,
-   "sha256": "374eae1751bb4fd0"
+   "bytes": 51364,
+   "sha256": "0dfc222b9ac42903"
   },
   "topic-pyq-hindi-4": {
    "q": 24,
-   "bytes": 47234,
-   "sha256": "c0699e6da47b2b02"
+   "bytes": 47651,
+   "sha256": "6305b82ed1521e28"
   },
   "topic-pyq-hindi-5": {
    "q": 25,
-   "bytes": 53146,
-   "sha256": "0cc34fc4aae5b6f2"
+   "bytes": 53648,
+   "sha256": "bccca1fb77d26e7c"
   },
   "topic-pyq-hindi-6": {
    "q": 25,
-   "bytes": 51826,
-   "sha256": "ee47c48640f41247"
+   "bytes": 52346,
+   "sha256": "05256ef45aa33a27"
   },
   "topic-pyq-hindi-7": {
    "q": 25,
-   "bytes": 50323,
-   "sha256": "990ff33d1d770847"
+   "bytes": 51816,
+   "sha256": "40dcc43d2364d0dc"
   },
   "topic-pyq-hindi-8": {
    "q": 25,
-   "bytes": 48868,
-   "sha256": "877274caeecf9bc4"
+   "bytes": 50636,
+   "sha256": "d367aecaaca4f0aa"
   },
   "topic-pyq-hindi-9": {
    "q": 25,
-   "bytes": 50002,
-   "sha256": "a5dc2cdab1b89997"
+   "bytes": 50694,
+   "sha256": "a0d059980aaddd3b"
   },
   "topic-pyq-hindi-10": {
    "q": 25,
-   "bytes": 45990,
-   "sha256": "f32a94d080e7a21c"
+   "bytes": 46889,
+   "sha256": "4a8b68f3f2e74a58"
   },
   "topic-pyq-hindi-11": {
    "q": 25,
-   "bytes": 51513,
-   "sha256": "98848cf06b30093f"
+   "bytes": 52779,
+   "sha256": "494dc298794f316f"
   },
   "topic-pyq-hindi-12": {
    "q": 25,
-   "bytes": 48468,
-   "sha256": "f752ae280b2800ea"
+   "bytes": 49226,
+   "sha256": "0bd487a0c7955c42"
   },
   "topic-pyq-hindi-13": {
    "q": 24,
-   "bytes": 48346,
-   "sha256": "9ccfbaffc31c94a6"
+   "bytes": 49318,
+   "sha256": "e65fb03c6300da9b"
   },
   "topic-pyq-hindi-14": {
    "q": 25,
-   "bytes": 48620,
-   "sha256": "6f77959ce5f05d23"
+   "bytes": 50876,
+   "sha256": "ef97d5b59f0c6ad6"
   },
   "topic-pyq-hindi-15": {
    "q": 25,
-   "bytes": 49996,
-   "sha256": "102ea48d7b35da15"
+   "bytes": 51254,
+   "sha256": "e7b072e373f2ecbe"
   },
   "topic-pyq-hindi-16": {
    "q": 25,
-   "bytes": 51414,
-   "sha256": "44194fb623992c4b"
+   "bytes": 52273,
+   "sha256": "55d35e9fd947f8e4"
   },
   "topic-pyq-hindi-17": {
    "q": 25,
-   "bytes": 49935,
-   "sha256": "9531a79ca1d2fc45"
+   "bytes": 51140,
+   "sha256": "00cfd2654c5e28a0"
   },
   "topic-pyq-hindi-18": {
    "q": 25,
-   "bytes": 47169,
-   "sha256": "e45dde48ef2b0ea2"
+   "bytes": 47369,
+   "sha256": "535098713c66a5e1"
   },
   "topic-pyq-hindi-19": {
    "q": 25,
-   "bytes": 50106,
-   "sha256": "9094115b95c46893"
+   "bytes": 50811,
+   "sha256": "1d1b91fb1ba32364"
   },
   "topic-pyq-hindi-20": {
    "q": 25,
-   "bytes": 53297,
-   "sha256": "19007f6b35a9b724"
+   "bytes": 53620,
+   "sha256": "623040e610b9d3cf"
   },
   "topic-pyq-hindi-21": {
    "q": 25,
-   "bytes": 49156,
-   "sha256": "703eb6c2bccc267d"
+   "bytes": 50853,
+   "sha256": "a2589b6fc46942ce"
   },
   "topic-pyq-hindi-22": {
    "q": 25,
-   "bytes": 45491,
-   "sha256": "7800313ba047373a"
+   "bytes": 47928,
+   "sha256": "49d357ad6bd3a610"
   },
   "topic-pyq-hindi-23": {
    "q": 25,
-   "bytes": 45652,
-   "sha256": "941af825a71c4cff"
+   "bytes": 47240,
+   "sha256": "2ceb425d60df60d8"
   },
   "topic-pyq-hindi-24": {
    "q": 25,
-   "bytes": 52561,
-   "sha256": "1b46255101f4c19b"
+   "bytes": 54143,
+   "sha256": "65769fd43860f781"
   },
   "topic-pyq-hindi-25": {
    "q": 25,
-   "bytes": 51645,
-   "sha256": "764ff869eb42bcd5"
+   "bytes": 52476,
+   "sha256": "bf22786a6621a0e6"
   },
   "topic-pyq-hindi-26": {
    "q": 25,
-   "bytes": 48870,
-   "sha256": "6c7c7d92746e6fdb"
+   "bytes": 49682,
+   "sha256": "c8da7dbb7e814054"
   },
   "topic-pyq-hindi-27": {
    "q": 25,
-   "bytes": 49559,
-   "sha256": "8bb90b3e03fb725d"
+   "bytes": 50914,
+   "sha256": "eb2346fa53b84fef"
   },
   "topic-pyq-hindi-28": {
    "q": 25,
-   "bytes": 43173,
-   "sha256": "663c5a1132315548"
+   "bytes": 43995,
+   "sha256": "1184c2de00a152e9"
   },
   "topic-pyq-hindi-29": {
    "q": 25,
-   "bytes": 45180,
-   "sha256": "5365ec9249756577"
+   "bytes": 46564,
+   "sha256": "fd787b801e08f8be"
   },
   "topic-pyq-hindi-30": {
    "q": 24,
-   "bytes": 45977,
-   "sha256": "7def2ba3a5d39ad2"
+   "bytes": 46996,
+   "sha256": "3f686747b30d6fe3"
   },
   "topic-pyq-hindi-31": {
    "q": 25,
-   "bytes": 47984,
-   "sha256": "c06c790bd92653cc"
+   "bytes": 48890,
+   "sha256": "5d70306b958ea048"
   },
   "topic-pyq-hindi-32": {
    "q": 25,
-   "bytes": 49124,
-   "sha256": "fd3b3aedda605357"
+   "bytes": 49787,
+   "sha256": "eef86e9826f0e628"
   },
   "topic-pyq-hindi-33": {
    "q": 25,
-   "bytes": 50750,
-   "sha256": "06196eab421b71d7"
+   "bytes": 51398,
+   "sha256": "f7ca28ecabb5ca21"
   },
   "topic-pyq-hindi-34": {
    "q": 25,
-   "bytes": 49367,
-   "sha256": "50f38f6cf6951992"
+   "bytes": 50863,
+   "sha256": "15419c5195c9c341"
   },
   "topic-pyq-hindi-35": {
    "q": 25,
-   "bytes": 49543,
-   "sha256": "077d27a0a31e5c41"
+   "bytes": 50547,
+   "sha256": "cc8d9a45de8328c3"
   },
   "topic-pyq-hindi-36": {
    "q": 25,
-   "bytes": 46070,
-   "sha256": "106fedce5d7fae03"
+   "bytes": 46805,
+   "sha256": "73e5221dedf81690"
   },
   "topic-pyq-hindi-37": {
    "q": 25,
-   "bytes": 48653,
-   "sha256": "10b39f1de18b4c62"
+   "bytes": 49724,
+   "sha256": "e4c17bec7207abd5"
   },
   "topic-pyq-hindi-38": {
    "q": 25,
-   "bytes": 49458,
-   "sha256": "c3c79ec2efea1695"
+   "bytes": 50489,
+   "sha256": "1d117d18d27f4222"
   },
   "topic-pyq-hindi-39": {
    "q": 25,
-   "bytes": 49228,
-   "sha256": "74955d2bd9bb1c88"
+   "bytes": 50654,
+   "sha256": "dc168107d9846a7d"
   },
   "topic-pyq-hindi-40": {
    "q": 25,
@@ -1855,78 +1855,78 @@
   },
   "topic-pyq-hindi-41": {
    "q": 25,
-   "bytes": 51657,
-   "sha256": "aca456f3cf418b34"
+   "bytes": 52343,
+   "sha256": "39986eceb3ec5635"
   },
   "topic-pyq-hindi-42": {
    "q": 25,
-   "bytes": 50409,
-   "sha256": "d6b113573e9a3023"
+   "bytes": 51001,
+   "sha256": "96b8b1084ef91c5d"
   },
   "topic-pyq-hindi-43": {
    "q": 25,
-   "bytes": 44563,
-   "sha256": "9816f76f455b04c2"
+   "bytes": 45583,
+   "sha256": "82c73a992cd76001"
   },
   "topic-pyq-hindi-44": {
    "q": 25,
-   "bytes": 45919,
-   "sha256": "af25874aecc556cf"
+   "bytes": 48056,
+   "sha256": "f294aff7728c3ffe"
   },
   "topic-pyq-hindi-45": {
    "q": 25,
-   "bytes": 46716,
-   "sha256": "0067de7655ecd6cb"
+   "bytes": 48700,
+   "sha256": "5155e87e7ef10358"
   },
   "topic-pyq-hindi-46": {
    "q": 25,
-   "bytes": 46507,
-   "sha256": "a1d3d70e482a41fe"
+   "bytes": 47855,
+   "sha256": "35f6a66030b93e0d"
   },
   "topic-pyq-hindi-47": {
    "q": 25,
-   "bytes": 48362,
-   "sha256": "4d924790656a19b6"
+   "bytes": 49318,
+   "sha256": "33f9253604c68afb"
   },
   "topic-pyq-hindi-48": {
    "q": 25,
-   "bytes": 44577,
-   "sha256": "58471a60c4b5ca74"
+   "bytes": 45794,
+   "sha256": "915cb58f6b9a14df"
   },
   "topic-pyq-hindi-49": {
    "q": 25,
-   "bytes": 44189,
-   "sha256": "763b9e1951d5b355"
+   "bytes": 44696,
+   "sha256": "4790f6a528dac068"
   },
   "topic-pyq-hindi-50": {
    "q": 25,
-   "bytes": 49887,
-   "sha256": "c8af9aaae74952d1"
+   "bytes": 50684,
+   "sha256": "159227cabb6eff3b"
   },
   "topic-pyq-hindi-51": {
    "q": 25,
-   "bytes": 48020,
-   "sha256": "336ef5042f2ac1de"
+   "bytes": 49624,
+   "sha256": "e80cbb109f87a6c3"
   },
   "topic-pyq-hindi-52": {
    "q": 25,
-   "bytes": 45928,
-   "sha256": "de658941c75c0af4"
+   "bytes": 47004,
+   "sha256": "25fcb756fdf1b1e2"
   },
   "topic-pyq-hindi-53": {
    "q": 25,
-   "bytes": 46437,
-   "sha256": "95f5a06d4d3bc520"
+   "bytes": 47284,
+   "sha256": "b9e41578896c88bf"
   },
   "topic-pyq-hindi-54": {
    "q": 25,
-   "bytes": 48225,
-   "sha256": "8fe2f5aa2a85899c"
+   "bytes": 49988,
+   "sha256": "a5a2ee5337355d22"
   },
   "topic-pyq-hindi-55": {
    "q": 27,
-   "bytes": 54657,
-   "sha256": "800b765f24d757c4"
+   "bytes": 55566,
+   "sha256": "31406582e9a8ba6f"
   },
   "topic-pyq-culture-1": {
    "q": 24,
@@ -2245,8 +2245,8 @@
   },
   "topic-pyq-numeracy-20": {
    "q": 25,
-   "bytes": 45680,
-   "sha256": "f5b5e8fb4b546c25"
+   "bytes": 45986,
+   "sha256": "49d9a268df5aba6d"
   },
   "topic-pyq-numeracy-21": {
    "q": 25,
@@ -2290,8 +2290,8 @@
   },
   "topic-pyq-numeracy-29": {
    "q": 25,
-   "bytes": 48058,
-   "sha256": "00a3a653c6d45b91"
+   "bytes": 48363,
+   "sha256": "aaa8af1508f8baeb"
   },
   "topic-pyq-numeracy-30": {
    "q": 25,
@@ -2535,8 +2535,8 @@
   },
   "topic-pyq-polity-2": {
    "q": 25,
-   "bytes": 66659,
-   "sha256": "f25aee76b38b8fba"
+   "bytes": 66754,
+   "sha256": "254681b0bcccc57d"
   },
   "topic-pyq-polity-3": {
    "q": 24,
@@ -2545,8 +2545,8 @@
   },
   "topic-pyq-polity-4": {
    "q": 25,
-   "bytes": 60927,
-   "sha256": "decfe404c506aff1"
+   "bytes": 61218,
+   "sha256": "7853093612d8b5a5"
   },
   "topic-pyq-polity-5": {
    "q": 25,
@@ -2595,8 +2595,8 @@
   },
   "topic-pyq-polity-14": {
    "q": 25,
-   "bytes": 60664,
-   "sha256": "654c52af9bb9e75f"
+   "bytes": 61323,
+   "sha256": "0f376a5f58466317"
   },
   "topic-pyq-polity-15": {
    "q": 25,
@@ -2685,43 +2685,43 @@
   },
   "topic-pyq-english-1": {
    "q": 25,
-   "bytes": 43469,
-   "sha256": "af8c25059aab1de5"
+   "bytes": 43636,
+   "sha256": "63e0181cc46fbcef"
   },
   "topic-pyq-english-2": {
    "q": 25,
-   "bytes": 39895,
-   "sha256": "7ee46ca24550d8d5"
+   "bytes": 40010,
+   "sha256": "7b9ef5f4fa09be58"
   },
   "topic-pyq-english-3": {
    "q": 25,
-   "bytes": 40159,
-   "sha256": "9e07ee4b3dc80b64"
+   "bytes": 40596,
+   "sha256": "a3f9628f9bf0d142"
   },
   "topic-pyq-english-4": {
    "q": 25,
-   "bytes": 41864,
-   "sha256": "39c0a074445ad7d9"
+   "bytes": 41936,
+   "sha256": "5a135b36d8cb3442"
   },
   "topic-pyq-english-5": {
    "q": 25,
-   "bytes": 46726,
-   "sha256": "b7b3c5f83cc307cd"
+   "bytes": 46874,
+   "sha256": "5086f27a8a35f995"
   },
   "topic-pyq-english-6": {
    "q": 25,
-   "bytes": 37287,
-   "sha256": "d619d8dcfc939cfb"
+   "bytes": 37774,
+   "sha256": "485ac7fb6ee4978e"
   },
   "topic-pyq-english-7": {
    "q": 25,
-   "bytes": 39300,
-   "sha256": "ef9f78994b81680d"
+   "bytes": 39679,
+   "sha256": "372b91d430cebe47"
   },
   "topic-pyq-english-8": {
    "q": 25,
-   "bytes": 39845,
-   "sha256": "e6f246dfb62b2071"
+   "bytes": 40194,
+   "sha256": "0c730740c6481b0c"
   },
   "topic-pyq-english-9": {
    "q": 25,
@@ -2730,23 +2730,23 @@
   },
   "topic-pyq-english-10": {
    "q": 25,
-   "bytes": 45746,
-   "sha256": "a1d19a66ff75f2d6"
+   "bytes": 46116,
+   "sha256": "f4a0138b259d4565"
   },
   "topic-pyq-english-11": {
    "q": 25,
-   "bytes": 38937,
-   "sha256": "fcd9442db5fafb54"
+   "bytes": 39780,
+   "sha256": "ed9c87a80cfb1df2"
   },
   "topic-pyq-english-12": {
    "q": 25,
-   "bytes": 45894,
-   "sha256": "7214c60d07decec6"
+   "bytes": 46669,
+   "sha256": "75a11a03fbb8f26b"
   },
   "topic-pyq-english-13": {
    "q": 25,
-   "bytes": 39933,
-   "sha256": "fbacdb90b0bc7ab4"
+   "bytes": 39992,
+   "sha256": "838abf2e4e428eb2"
   },
   "topic-pyq-english-14": {
    "q": 25,
@@ -2755,63 +2755,63 @@
   },
   "topic-pyq-english-15": {
    "q": 25,
-   "bytes": 44497,
-   "sha256": "2db32c9bd8b635cd"
+   "bytes": 44876,
+   "sha256": "cc56b9418c0e0bbc"
   },
   "topic-pyq-english-16": {
    "q": 25,
-   "bytes": 40844,
-   "sha256": "f82f05abcff8a668"
+   "bytes": 40979,
+   "sha256": "46886edb09b39ec8"
   },
   "topic-pyq-english-17": {
    "q": 25,
-   "bytes": 44093,
-   "sha256": "9f80a3568222fcb1"
+   "bytes": 45210,
+   "sha256": "5c618ef0cbc23e2f"
   },
   "topic-pyq-english-18": {
    "q": 25,
-   "bytes": 35799,
-   "sha256": "7234c1339e65afc0"
+   "bytes": 36891,
+   "sha256": "d6803507f7bbb394"
   },
   "topic-pyq-english-19": {
    "q": 25,
-   "bytes": 42284,
-   "sha256": "74d03462ef2642d9"
+   "bytes": 42431,
+   "sha256": "77cf927ca57cb016"
   },
   "topic-pyq-english-20": {
    "q": 25,
-   "bytes": 42029,
-   "sha256": "5a33d8311ef15e97"
+   "bytes": 42343,
+   "sha256": "287efa45bb6e6f86"
   },
   "topic-pyq-english-21": {
    "q": 25,
-   "bytes": 39769,
-   "sha256": "80fe86ebcdb7ef69"
+   "bytes": 40352,
+   "sha256": "6e5b2f7b5abdf753"
   },
   "topic-pyq-english-22": {
    "q": 25,
-   "bytes": 40738,
-   "sha256": "bababb1e69f8049c"
+   "bytes": 41357,
+   "sha256": "0f52f409e6462ea8"
   },
   "topic-pyq-english-23": {
    "q": 25,
-   "bytes": 39260,
-   "sha256": "d2f4a08968e4a722"
+   "bytes": 39731,
+   "sha256": "fe770f8f5625d731"
   },
   "topic-pyq-english-24": {
    "q": 25,
-   "bytes": 42393,
-   "sha256": "df2bdd9b87a1a0da"
+   "bytes": 42645,
+   "sha256": "875073a2148142a3"
   },
   "topic-pyq-english-25": {
    "q": 25,
-   "bytes": 38505,
-   "sha256": "8a65ed5d84c045b3"
+   "bytes": 39095,
+   "sha256": "b9f73164f98f4829"
   },
   "topic-pyq-english-26": {
    "q": 25,
-   "bytes": 41542,
-   "sha256": "ff7bb90d58a5c714"
+   "bytes": 41985,
+   "sha256": "6ee4606421dcea2e"
   },
   "topic-pyq-pedagogy-1": {
    "q": 25,
@@ -2890,8 +2890,8 @@
   },
   "topic-pyq-pedagogy-16": {
    "q": 25,
-   "bytes": 57387,
-   "sha256": "d707aa5cc0d4cc1f"
+   "bytes": 57622,
+   "sha256": "72e59a049dc88347"
   },
   "topic-pyq-pedagogy-17": {
    "q": 25,
@@ -2905,8 +2905,8 @@
   },
   "topic-pyq-pedagogy-19": {
    "q": 24,
-   "bytes": 60426,
-   "sha256": "28f2f4f8ea4adced"
+   "bytes": 60809,
+   "sha256": "fcd7665bde05e123"
   },
   "topic-pyq-pedagogy-20": {
    "q": 25,
@@ -2925,8 +2925,8 @@
   },
   "topic-pyq-pedagogy-23": {
    "q": 25,
-   "bytes": 59509,
-   "sha256": "a5ec924e6f50316d"
+   "bytes": 59662,
+   "sha256": "459c2f34ebf07cf5"
   },
   "topic-pyq-pedagogy-24": {
    "q": 25,
@@ -2940,8 +2940,8 @@
   },
   "topic-pyq-economy-1": {
    "q": 25,
-   "bytes": 54672,
-   "sha256": "9bcd314a8f7fbfc1"
+   "bytes": 54750,
+   "sha256": "125bf5bf2275e132"
   },
   "topic-pyq-economy-2": {
    "q": 25,
@@ -2975,8 +2975,8 @@
   },
   "topic-pyq-economy-8": {
    "q": 25,
-   "bytes": 58849,
-   "sha256": "ab8484e91d59816c"
+   "bytes": 59453,
+   "sha256": "8f25de6962724b64"
   },
   "topic-pyq-economy-9": {
    "q": 25,
@@ -3005,8 +3005,8 @@
   },
   "topic-pyq-economy-14": {
    "q": 25,
-   "bytes": 59552,
-   "sha256": "4243a696c6bb46ec"
+   "bytes": 59888,
+   "sha256": "faf0ab2c9d799243"
   },
   "topic-pyq-economy-15": {
    "q": 25,
@@ -3020,8 +3020,8 @@
   },
   "topic-pyq-economy-17": {
    "q": 25,
-   "bytes": 50020,
-   "sha256": "5e0ec3a6540f1d53"
+   "bytes": 50329,
+   "sha256": "d8286e00fbba4ef5"
   },
   "topic-pyq-economy-18": {
    "q": 8,
@@ -3050,8 +3050,8 @@
   },
   "topic-pyq-reasoning-5": {
    "q": 25,
-   "bytes": 51439,
-   "sha256": "5eee39269435d86c"
+   "bytes": 51436,
+   "sha256": "8f7957814866bd84"
   },
   "topic-pyq-reasoning-6": {
    "q": 25,
@@ -3100,13 +3100,13 @@
   },
   "topic-pyq-fundamentals-1": {
    "q": 25,
-   "bytes": 51746,
-   "sha256": "166e8858fd6da81a"
+   "bytes": 51881,
+   "sha256": "47c009b76bfc99f3"
   },
   "topic-pyq-fundamentals-2": {
    "q": 25,
-   "bytes": 58743,
-   "sha256": "3f80ce500ee80c16"
+   "bytes": 58994,
+   "sha256": "dfec1311ee3393d0"
   },
   "topic-pyq-fundamentals-3": {
    "q": 25,
@@ -3125,18 +3125,18 @@
   },
   "topic-pyq-fundamentals-6": {
    "q": 25,
-   "bytes": 49308,
-   "sha256": "9ec365883f8a6d63"
+   "bytes": 49548,
+   "sha256": "b5f7153615860bc0"
   },
   "topic-pyq-fundamentals-7": {
    "q": 25,
-   "bytes": 48083,
-   "sha256": "4ad83559a0b4042e"
+   "bytes": 48169,
+   "sha256": "4e1717a25951faa7"
   },
   "topic-pyq-fundamentals-8": {
    "q": 25,
-   "bytes": 47440,
-   "sha256": "73b80ea77d897c64"
+   "bytes": 47753,
+   "sha256": "eaad871c85dfaf83"
   },
   "topic-pyq-fundamentals-9": {
    "q": 25,
@@ -3145,18 +3145,18 @@
   },
   "topic-pyq-fundamentals-10": {
    "q": 25,
-   "bytes": 52367,
-   "sha256": "50895e7eb51cc9ef"
+   "bytes": 52446,
+   "sha256": "fe59a14e3b83e063"
   },
   "topic-pyq-fundamentals-11": {
    "q": 24,
-   "bytes": 50985,
-   "sha256": "2297076eb5fc0171"
+   "bytes": 51332,
+   "sha256": "f9b8269a7986c17d"
   },
   "topic-pyq-fundamentals-12": {
    "q": 30,
-   "bytes": 57826,
-   "sha256": "3efaf49e53281f3e"
+   "bytes": 58148,
+   "sha256": "e1bb0676d9be8c84"
   },
   "topic-pyq-india-gk-1": {
    "q": 25,
@@ -3165,8 +3165,8 @@
   },
   "topic-pyq-india-gk-2": {
    "q": 25,
-   "bytes": 50846,
-   "sha256": "2195536d92906ddb"
+   "bytes": 51050,
+   "sha256": "9013f92af4a8e2b6"
   },
   "topic-pyq-india-gk-3": {
    "q": 18,
@@ -3305,8 +3305,8 @@
   },
   "mock-police-1": {
    "q": 150,
-   "bytes": 280554,
-   "sha256": "089fdb27d9f298e6"
+   "bytes": 280731,
+   "sha256": "fbf3594a4256d7d2"
   },
   "mock-police-2": {
    "q": 150,
@@ -3340,13 +3340,13 @@
   },
   "mock-police-8": {
    "q": 150,
-   "bytes": 275699,
-   "sha256": "112a8c5370350649"
+   "bytes": 275945,
+   "sha256": "df7377dbc8a1b86d"
   },
   "mock-patwar-1": {
    "q": 150,
-   "bytes": 302886,
-   "sha256": "f9d9a227076f67dd"
+   "bytes": 303527,
+   "sha256": "6f649e4c3d83d9ff"
   },
   "mock-patwar-2": {
    "q": 150,
@@ -3380,33 +3380,33 @@
   },
   "mock-cetgrad-1": {
    "q": 150,
-   "bytes": 375394,
-   "sha256": "71990ba0d8f45a43"
+   "bytes": 375684,
+   "sha256": "f7dbf62fb513e439"
   },
   "mock-cetsr-1": {
    "q": 150,
-   "bytes": 352983,
-   "sha256": "c92ce1b427afbccb"
+   "bytes": 353562,
+   "sha256": "6cffde62f3903d4b"
   },
   "mock-ldc-p1-1": {
    "q": 110,
-   "bytes": 324578,
-   "sha256": "822159a80843c4d1"
+   "bytes": 324799,
+   "sha256": "1cb042883c54c02f"
   },
   "mock-ldc-p2-1": {
    "q": 108,
-   "bytes": 233692,
-   "sha256": "ca0fb736ab8e4e7d"
+   "bytes": 233776,
+   "sha256": "01823d22623daa23"
   },
   "mock-si-p1-1": {
    "q": 50,
-   "bytes": 97708,
-   "sha256": "5dff60ef087a30a6"
+   "bytes": 101321,
+   "sha256": "d729513e61a0d167"
   },
   "mock-si-p2-1": {
    "q": 50,
-   "bytes": 113205,
-   "sha256": "58b514588a97f274"
+   "bytes": 113361,
+   "sha256": "40ea9ed10e0fd6ce"
   },
   "mock-reet-l2-hard-1": {
    "q": 70,
@@ -3425,8 +3425,8 @@
   },
   "mock-chaturth-1": {
    "q": 100,
-   "bytes": 234846,
-   "sha256": "1f5cbcdfdc24ae15"
+   "bytes": 235391,
+   "sha256": "3ea6b1089670eb53"
   },
   "mock-jail-1": {
    "q": 50,
@@ -3455,13 +3455,13 @@
   },
   "pyq-lib-ras-pre-2026": {
    "q": 127,
-   "bytes": 363941,
-   "sha256": "781545ffe1299389"
+   "bytes": 362201,
+   "sha256": "58b36659d9a40eb3"
   },
   "pyq-lib-school-lecturer-paper-i-ga-gs-group-b-2025-03-06-2026": {
    "q": 62,
-   "bytes": 148739,
-   "sha256": "01a07959e91213d2"
+   "bytes": 148726,
+   "sha256": "8927ec0105d5a57e"
   },
   "pyq-lib-school-lecturer-paper-i-gk-group-d-2025-11-06-2026": {
    "q": 87,
@@ -3470,8 +3470,8 @@
   },
   "pyq-lib-si-2021-reexam-paper-i-general-hindi-20-09-2026": {
    "q": 99,
-   "bytes": 206356,
-   "sha256": "3aba0bc3bf7b323a"
+   "bytes": 210764,
+   "sha256": "9b90d2d61b579ab9"
   },
   "pyq-lib-senior-teacher-paper-i-gk-group-d-2025-16-07-2026": {
    "q": 90,
@@ -3530,8 +3530,8 @@
   },
   "lib-school-lecturer-2022-gk-group-c": {
    "q": 58,
-   "bytes": 76229,
-   "sha256": "7bf96cc3f572cf99"
+   "bytes": 77111,
+   "sha256": "8b4ff085de2dcc94"
   },
   "lib-school-lecturer-2022-gk-group-d": {
    "q": 62,
@@ -3590,18 +3590,18 @@
   },
   "mock-cet15-01": {
    "q": 150,
-   "bytes": 391742,
-   "sha256": "fd23781968883aa4"
+   "bytes": 391543,
+   "sha256": "27d8e9249fef632c"
   },
   "mock-cet15-02": {
    "q": 150,
-   "bytes": 377505,
-   "sha256": "7566c6f2b096d479"
+   "bytes": 377795,
+   "sha256": "1b9303844a2380e2"
   },
   "mock-cet15-03": {
    "q": 150,
-   "bytes": 382576,
-   "sha256": "03d16c316a67040c"
+   "bytes": 382978,
+   "sha256": "df917bdb81803d63"
   },
   "mock-cet15-04": {
    "q": 150,
@@ -3610,28 +3610,28 @@
   },
   "mock-cet15-05": {
    "q": 150,
-   "bytes": 377636,
-   "sha256": "75001c680c023391"
+   "bytes": 378373,
+   "sha256": "e082bbeb99aa129c"
   },
   "mock-cet15-06": {
    "q": 150,
-   "bytes": 366521,
-   "sha256": "a4a6eb4799f63842"
+   "bytes": 368231,
+   "sha256": "fb816677df07941e"
   },
   "mock-cet15-07": {
    "q": 150,
-   "bytes": 370681,
-   "sha256": "67b0da0edea7e8b1"
+   "bytes": 371237,
+   "sha256": "b3ec432ba3b5a7ca"
   },
   "mock-cet15-08": {
    "q": 150,
-   "bytes": 369493,
-   "sha256": "b87f4402424adf87"
+   "bytes": 369919,
+   "sha256": "7bb19164ed5995c4"
   },
   "mock-cet15-09": {
    "q": 150,
-   "bytes": 361549,
-   "sha256": "c44578ec84573c04"
+   "bytes": 361838,
+   "sha256": "3341702ed1243660"
   },
   "mock-cet15-10": {
    "q": 150,
@@ -3640,23 +3640,23 @@
   },
   "mock-cet15-11": {
    "q": 150,
-   "bytes": 361867,
-   "sha256": "12e4589eb81fb581"
+   "bytes": 361604,
+   "sha256": "c327d8836aa05653"
   },
   "mock-cet15-12": {
    "q": 150,
-   "bytes": 350178,
-   "sha256": "c6a7ebe2dd51df34"
+   "bytes": 349907,
+   "sha256": "17546dcc4752649a"
   },
   "mock-cet15-13": {
    "q": 150,
-   "bytes": 380940,
-   "sha256": "14270e6141a5f96f"
+   "bytes": 381073,
+   "sha256": "80a9298745d9584c"
   },
   "mock-cet15-14": {
    "q": 150,
-   "bytes": 372917,
-   "sha256": "dd56731fa9f89c4d"
+   "bytes": 372895,
+   "sha256": "9409c2a9aa5d77d4"
   },
   "mock-cet15-15": {
    "q": 150,
@@ -3740,13 +3740,13 @@
   },
   "gk-india-mock-4": {
    "q": 49,
-   "bytes": 111131,
-   "sha256": "2753ec32c7245aae"
+   "bytes": 111423,
+   "sha256": "f412846aa4a5917f"
   },
   "gk-india-mock-5": {
    "q": 49,
-   "bytes": 116321,
-   "sha256": "01450644f8fccd8d"
+   "bytes": 116581,
+   "sha256": "dd82567648cf1b00"
   },
   "gk-india-mock-6": {
    "q": 50,
@@ -3754,5 +3754,5 @@
    "sha256": "e10938c315bbf8fd"
   }
  },
- "totalBytes": 82162983
+ "totalBytes": 82371936
 }
