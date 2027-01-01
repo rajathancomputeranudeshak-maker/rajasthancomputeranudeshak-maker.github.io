@@ -11,7 +11,7 @@
     var files = [];
     if (!window.Coach) files.push('assets/js/coach-core.js?v=220');
     if (!window.Guide8) files.push('assets/js/guide8.js?v=220');
-    if (!window.F389) files.push('assets/js/feature389.js?v=362');
+    if (!window.F389) files.push('assets/js/feature389.js?v=368');
     lazyResultTried = true;
     lazyResultReady = files.reduce(function (chain, src) {
       return chain.then(function () {
