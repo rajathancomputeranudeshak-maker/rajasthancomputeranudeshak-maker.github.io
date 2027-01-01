@@ -1532,3 +1532,34 @@ img,svg,video,table,pre{max-width:100%}
 @media(max-width:360px){
   .bottom-nav .bn-lbl{font-size:10.5px}
 }
+
+/* Samjho section (Padhai tab, v367) */
+.samjho{margin:18px 0;padding:16px;border:1px solid var(--border,#d8e2ec);border-radius:14px;background:var(--surface,#fff)}
+.samjho h2{margin:0 0 4px;font-size:22px}
+.samjho-sub{margin:0 0 12px;opacity:.85}
+.samjho-modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.samjho-mode{text-align:left;padding:10px;border:1px solid var(--border,#d8e2ec);border-radius:10px;background:transparent;cursor:pointer;min-height:48px;color:inherit;font:inherit}
+.samjho-mode b{display:block;font-size:15px}
+.samjho-mode span{font-size:12.5px;opacity:.8}
+.samjho-mode.on{border-color:#0b4f8a;box-shadow:inset 0 0 0 1px #0b4f8a}
+.samjho-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.samjho-row select{max-width:100%;padding:9px;border-radius:8px;font:inherit}
+.samjho-row button,.samjho-btn,.samjho-q button{padding:10px 16px;border-radius:9px;border:1px solid #0b4f8a;background:#0b4f8a;color:#fff;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
+.samjho-row button[disabled]{opacity:.45;cursor:default}
+.samjho-big{font-size:19px;line-height:1.65}
+.samjho-count{opacity:.75;font-size:13px}
+.samjho-points li{margin:7px 0;line-height:1.6}
+.samjho-pin{background:none;border:none;cursor:pointer;font-size:15px;padding:2px 4px}
+.samjho-chips{display:flex;flex-wrap:wrap;gap:8px}
+.samjho-chip{padding:8px 12px;border:1px solid var(--border,#d8e2ec);border-radius:999px;text-decoration:none;color:inherit}
+.samjho-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.samjho-card{position:relative;background:#fff8c9;color:#333;padding:12px 28px 12px 12px;border-radius:8px;line-height:1.55}
+.samjho-card button{position:absolute;top:4px;right:6px;background:none;border:none;cursor:pointer}
+.samjho textarea{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;font:inherit}
+.samjho-map ul{line-height:2}
+.samjho-map button,.samjho-table button{background:none;border:none;color:#0b4f8a;cursor:pointer;font:inherit;text-align:left;padding:0}
+.samjho-tablewrap{overflow-x:auto}
+.samjho-table{border-collapse:collapse;width:100%}
+.samjho-table th,.samjho-table td{border:1px solid var(--border,#d8e2ec);padding:8px;text-align:left;vertical-align:top}
+.samjho-q{margin:12px 0;padding:12px;border:1px solid var(--border,#d8e2ec);border-radius:10px}
+@media(max-width:720px){.samjho-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.samjho-big{font-size:17.5px}}
