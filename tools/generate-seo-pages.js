@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://pyqghar.com';
-const CSS_VER = 'v224';
+const CSS_VER = 'v=301';
 const argDate = (process.argv.find(a => a.startsWith('--date=')) || '').slice(7);
 const TODAY = argDate || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 const TAGLINE = 'जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।';
@@ -164,7 +164,7 @@ function pageShell(o) {
           item: c[1] ? SITE + '/' + c[1] : url })) }
     ]
   };
-  return '<!DOCTYPE html>\n<html lang="hi">\n<head>\n<meta charset="UTF-8">\n' +
+  return '<!DOCTYPE html>\n<html lang="hi">\n<head>\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src \'self\'; script-src \'self\' \'unsafe-inline\' https://www.googletagmanager.com https://challenges.cloudflare.com https://checkout.razorpay.com; style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src \'self\' https://fonts.gstatic.com data:; img-src \'self\' data: blob: https:; connect-src \'self\' https://yenqyilddlxlohgyqqky.supabase.co wss://yenqyilddlxlohgyqqky.supabase.co https://*.google-analytics.com https://www.googletagmanager.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://checkout.razorpay.com; object-src \'none\'; base-uri \'self\'; form-action \'self\'; manifest-src \'self\'; worker-src \'self\' blob:; media-src \'self\' blob: data:\">\n<meta name=\"referrer\" content=\"strict-origin-when-cross-origin\">\n\n<meta charset="UTF-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<title>' + esc(o.title) + '</title>\n' +
     '<meta name="description" content="' + esc(o.desc) + '">\n' +
@@ -175,13 +175,14 @@ function pageShell(o) {
     '<meta property="og:image" content="' + SITE + '/assets/og-image.png">\n' +
     '<meta property="og:image:type" content="image/png">\n' +
     '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n' +
+    '<meta property="og:image:alt" content="PYQ Ghar — राजस्थान 23 भर्तियों की FREE test series, असली PYQ पेपर">\n' +
     '<meta property="og:site_name" content="PYQ Ghar">\n<meta property="og:locale" content="hi_IN">\n' +
     '<meta name="twitter:card" content="summary_large_image">\n' +
     '<meta name="twitter:title" content="' + esc(o.title) + '">\n' +
     '<meta name="twitter:description" content="' + esc(o.desc) + '">\n' +
     '<meta name="twitter:image" content="' + SITE + '/assets/og-image.png">\n' +
     '<meta name="theme-color" content="#0b4f8a">\n' +
-    '<link rel="icon" href="' + o.rel + 'favicon.svg" type="image/png" sizes="any">\n' +
+    '<link rel="icon" href="' + o.rel + 'favicon.svg" type="image/svg+xml" sizes="any">\n' +
     '<link rel="manifest" href="' + o.rel + 'manifest.webmanifest">\n' +
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
@@ -512,7 +513,7 @@ months.forEach((m, idx) => {
   const PRIVATE = ['404.html','login.html','profile.html','progress.html','test.html',
     'diagnostic/index.html','subject/maths.html'];
   const kept = oldUrls.filter(u => !PRIVATE.includes(u));
-  const all = [...new Set([...kept, ...sitemapNew])];
+  const all = [...new Set([...kept, ...sitemapNew])].filter(u => !PRIVATE.includes(u) && !(/^current-affairs\/\d{4}-\d{2}\.html$/.test(u) && !sitemapNew.includes(u)));
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     all.map(u => { const HOTB = ['bharti/cetgrad.html','bharti/patwar.html','bharti/vdo.html','bharti/jracct.html','bharti/police.html'];
