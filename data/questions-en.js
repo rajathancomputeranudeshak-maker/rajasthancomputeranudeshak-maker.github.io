@@ -3943,3 +3943,481 @@ window.QUESTIONS_EN = {"ca-ind-014":{"options":["5.00%","5.25%","5.50%","6.25%"]
 };
   Object.keys(X).forEach(function (id) { E[id] = Object.assign({}, E[id] || {}, X[id]); });
 })();
+
+/* v378 pending: bina-English 47 CA (Dec 2026 ke 40 + Jan 2027 ke 7) ke English q/options/expl — Hindi mool prashn/vyakhya ka anuvaad, jawab-kram aparivartit. */
+(function () {
+  var E = window.QUESTIONS_EN = window.QUESTIONS_EN || {};
+  var X = {
+ "ca-ind-120": {
+  "expl": "President Droupadi Murmu gave the Pradhan Mantri Rashtriya Bal Puraskar 2026 to 22 children from 16 states and Union Territories at Vigyan Bhawan, New Delhi, on Veer Bal Diwas, including three posthumous awards; it is given to children aged 5 to 18 in six categories. Here 16 is the number of states/UTs, not children, and the award is national, not limited to Rajasthan. Trick: Bal Puraskar 2026 = 22 children, 16 states/UTs.",
+  "options": [
+   "16 children, from 22 states/Union Territories",
+   "22 children, from 16 states/Union Territories",
+   "25 children, from 25 states/Union Territories",
+   "22 children, only from 22 districts of Rajasthan"
+  ],
+  "q": "On 26 December 2026, how many children were given the Pradhan Mantri Rashtriya Bal Puraskar 2026?"
+ },
+ "ca-ind-121": {
+  "expl": "The Ministry of Rural Development approved an additional 50 days of guaranteed employment under VB-G RAM G in notified drought-affected areas of five states — Karnataka, Andhra Pradesh, Rajasthan, Telangana and Maharashtra — taking the total in FY 2026-27 to 175 days instead of the stipulated 125 days. Trick: 125 + 50 = 175, five states, Rajasthan included.",
+  "options": [
+   "100 days",
+   "125 days",
+   "150 days",
+   "175 days"
+  ],
+  "q": "According to the decision announced by PIB on 24 December 2026, in the financial year 2026-27, how many days of guaranteed employment in total will rural households in drought-affected areas get under VB-G RAM G?"
+ },
+ "ca-raj-191": {
+  "expl": "Nagauri Paan Methi (Trigonella corniculata L., sold as kasuri methi) of Nagaur district received the GI tag — Rajasthan's 25th GI product and the first in the spice category; the application was made by APMC, Nagaur. It is not the state's first GI product overall, the crop is of Nagaur (not Bikaner), and it is a species different from ordinary fenugreek, grown for its leaves. Trick: Nagauri Paan Methi = 25th GI, first among spices, Nagaur.",
+  "options": [
+   "It is Rajasthan's 25th GI product and the first GI product in the spice category",
+   "It is Rajasthan's first GI product",
+   "It is a crop of Bikaner district and the GI application was made by APMC Bikaner",
+   "It is ordinary fenugreek (Trigonella foenum-graecum) itself, only the name has changed"
+  ],
+  "q": "Which statement about Nagauri Paan Methi, which received the GI tag in December 2026, is correct?"
+ },
+ "ca-raj-192": {
+  "expl": "Chief Minister Bhajanlal Sharma announced on 21 December 2026 that the social security pension will rise by ₹100 to ₹1,450 per month from 1 January 2027, benefiting about 91.83 lakh pensioners. The new amount is not ₹1,500, the old amount was ₹1,350 (not ₹1,250), and the increase is not limited to widow pension. Trick: 1350 + 100 = 1450, from 1 January 2027.",
+  "options": [
+   "Increased from ₹1,350 to ₹1,450 per month, effective from 1 January 2027",
+   "Increased from ₹1,350 to ₹1,500 per month, effective from 1 December 2026",
+   "Increased from ₹1,250 to ₹1,450 per month, effective from 1 April 2027",
+   "Increased from ₹1,350 to ₹1,450 per month, applicable only to widow pension"
+  ],
+  "q": "What is the correct description of the increase announced in December 2026 in Rajasthan's social security pension?"
+ },
+ "ca-raj-193": {
+  "expl": "At the state-level Good Governance Day programme in Udaipur, a package of 2,561 projects worth ₹6,967 crore was presented — foundation stones for 1,648 projects (₹3,800 crore) and inauguration of 913 completed projects (₹3,166 crore) — and ₹657 crore was sent to beneficiaries' accounts under schemes of eight departments. So 1,648/₹3,800 crore is only the foundation-stone part, 913 is only the inaugurated part, and the programme was in Udaipur, not Jaipur. Trick: Udaipur = 2561 projects, 6967 crore, 657 DBT.",
+  "options": [
+   "2,561 projects, ₹6,967 crore; along with a ₹657 crore DBT transfer",
+   "1,648 projects, ₹3,800 crore was the entire package",
+   "913 projects, ₹6,967 crore; DBT ₹65 crore",
+   "2,561 projects, ₹10,000 crore; the programme was held in Jaipur"
+  ],
+  "q": "What is the correct description of the Rajasthan development package announced at Udaipur on Good Governance Day, 25 December 2026?"
+ },
+ "ca-raj-194": {
+  "expl": "As per the written reply to Lok Sabha Unstarred Question 781 (PIB, 24 December 2026), Rajasthan and Haryana agreed on 17 February 2024 for the DPR and on 29 June 2026 for construction/implementation; a maximum of 577 MCM water is proposed during July–October for drinking water and other needs, and the DPR construction period is 72 months from the work order. It is a proposed maximum, not a year-round guarantee or a completed project, and the beneficiary districts are Churu-Sikar-Jhunjhunu etc. Trick: Yamuna 577 MCM = July–October, Shekhawati, 72 months.",
+  "options": [
+   "A maximum of 577 MCM water through an underground pipeline during July–October, for Churu-Sikar-Jhunjhunu etc.; the DPR was submitted to the Central Water Commission on 19 May 2026",
+   "577 MCM water will be available every month throughout the year and the project is complete",
+   "The water is only for Jaipur-Ajmer and the DPR has not been prepared yet",
+   "The construction period is 24 months from the work order and there is no agreement with Haryana"
+  ],
+  "q": "According to the reply given in the Lok Sabha on 24 December 2026, what is the correct description of the project to bring Yamuna water to Rajasthan?"
+ },
+ "ca-raj-196": {
+  "expl": "A total of 232 medal-winning sportspersons, including 71 para medal winners, will get out-of-turn appointment in government service — Police Service 22, Excise Service 12, Jail Service 7 and Subordinate Ministerial Service 191 posts; 11 international medal winners in state/state subordinate service and 221 national medal winners in Rajasthan subordinate service. The total is 232 (71 is the para count) and appointments are in four services, not police alone. Trick: 232 = 11 international + 221 national, para 71.",
+  "options": [
+   "A total of 232 sportspersons, including 71 para medal winners; 11 international and 221 national medal winners",
+   "A total of 71 sportspersons, including 232 para medal winners",
+   "A total of 232 sportspersons, all to be appointed only to 232 posts in the police service",
+   "A total of 221 sportspersons, including 11 para and 210 national medal winners"
+  ],
+  "q": "What is the correct description of the out-of-turn government appointment of medal-winning sportspersons in Rajasthan in December 2026?"
+ },
+ "ca-raj-197": {
+  "expl": "The Ministry of Road Transport and Highways approved ATMS on 2,447 km of national highways in Rajasthan with an investment of ₹638 crore, spread over 32 highway stretches, with 24x7 monitoring through integrated software. The length is 2,447 km and the investment ₹638 crore (not the reverse), and it is not limited to the Jaipur Ring Road. Trick: ATMS Rajasthan = 2447 km, 638 crore, 32 stretches.",
+  "options": [
+   "2,447 km, ₹638 crore, 32 highway stretches; monitoring will be linked to the 'Abhay' command control centre",
+   "638 km, ₹2,447 crore, 32 highway stretches",
+   "2,447 km, ₹638 crore, applicable only on the Jaipur Ring Road",
+   "4,447 km, ₹1,638 crore, 62 highway stretches"
+  ],
+  "q": "What is the correct description of the Advanced Traffic Management System (ATMS) approved in December 2026 on Rajasthan's national highways?"
+ },
+ "ca-raj-198": {
+  "expl": "The Chief Minister raised the distance-based rates from ₹180 (51–100 km) to ₹315 (more than 500 km) per quintal and raised the subsidy on green fodder, except sugarcane, from ₹100 to ₹125 per quintal. The rate is in five distance slabs, not uniform, and the green fodder subsidy increased by ₹25, it did not decrease.",
+  "options": [
+   "₹180 for 51–100 km and ₹315 per quintal for more than 500 km; green fodder (except sugarcane) ₹100 to ₹125 per quintal",
+   "₹150 for 51–100 km and ₹300 per quintal for more than 500 km",
+   "A uniform ₹250 per quintal for all distances",
+   "Green fodder subsidy reduced from ₹125 to ₹100 per quintal"
+  ],
+  "q": "What are the revised rates of fodder transport subsidy in Rajasthan in December 2026?"
+ },
+ "ca-raj-199": {
+  "expl": "The campaign started from Jatwara village in Bassi tehsil of Jaipur district; camps were to be held in about 14,500 gram panchayats and urban bodies for banking, insurance, pension, KCC, Aadhaar seeding and re-KYC. It did not start from Sanganer or Chaksu, and the number is about 14,500, not 5,000 or 1,450.",
+  "options": [
+   "From Sanganer (Jaipur); about 5,000",
+   "From Jatwara (Bassi, Jaipur); about 14,500",
+   "From Jatwara (Bassi, Jaipur); about 1,450",
+   "From Chaksu (Jaipur); about 14,500"
+  ],
+  "q": "On 5 December 2026, from where did RBI Governor Sanjay Malhotra launch the Rajasthan Financial Inclusion Saturation Campaign, and in how many gram panchayats/urban bodies were camps to be held?"
+ },
+ "ca-raj-200": {
+  "expl": "The Rajasthan International Centre, Jaipur, received 5 stars in the public building category; these were the country's first DCR certificates. The 4.5-star rating went to My Home Raka, Hyderabad (a residential complex); no 4-star or 3.5-star certificate was given in this round.",
+  "options": [
+   "4 star",
+   "4.5 star",
+   "5 star",
+   "3.5 star"
+  ],
+  "q": "In TRAI's first Digital Connectivity Rating certificates on 14 December 2026, what rating did the Rajasthan International Centre, Jaipur, receive?"
+ },
+ "ca-raj-201": {
+  "expl": "The Common Application Form (CAF 2.0) and the Rajasthan Development Support Portal (RDSP 2.0) were launched, and the Samman went to 5 persons in total. Jan Aadhaar 2.0 was not the second platform, the CAF version is 2.0 (not 1.0), and Raj Nivesh/e-Mitra were not launched at this event.",
+  "options": [
+   "CAF 2.0 and Jan Aadhaar 2.0; 11 persons",
+   "CAF 1.0 and RDSP 2.0; 7 persons",
+   "Raj Nivesh and e-Mitra 2.0; 5 persons",
+   "CAF 2.0 and RDSP 2.0; 5 persons"
+  ],
+  "q": "Which is the correct pair of the two digital platforms launched at the second Pravasi Rajasthani Diwas on 10 December 2026 and the number of recipients of the Pravasi Rajasthani Samman?"
+ },
+ "ca-raj-202": {
+  "expl": "The MoU was signed with the NFSU Jaipur campus — for training, online certification and expert assistance in cyber crime, digital forensics, AI, deepfake and cryptocurrency crimes; its duration is five years. IIT Jodhpur and MNIT were not parties to this agreement, and the Police Academy is a training venue, not the university party.",
+  "options": [
+   "IIT Jodhpur",
+   "Malaviya National Institute of Technology (MNIT)",
+   "National Forensic Sciences University (NFSU)",
+   "Rajasthan Police Academy"
+  ],
+  "q": "On 16 December 2026, with which institution's Jaipur campus did Rajasthan Police sign a five-year MoU?"
+ },
+ "ca-raj-203": {
+  "expl": "RCRICE was set up with ₹70 crore of private investment; Nitin Gadkari announced ₹25 crore from the ministry for research proposals on alternative fuel, biofuel and battery technology. The amounts are not reversed, and ₹70 crore is private investment, not government money.",
+  "options": [
+   "The centre was built with ₹25 crore private investment; the ministry announced ₹70 crore",
+   "The centre was built with ₹70 crore private investment; the Ministry of Road Transport announced ₹25 crore for alternative fuel/biofuel research",
+   "The centre was built with ₹70 crore from the central government; no additional announcement was made",
+   "The centre was built for ₹100 crore; an announcement of ₹50 crore was made"
+  ],
+  "q": "Which description of the inauguration of the Rishabh Clean Energy Research Centre at IIT Jodhpur on 14 December 2026 is correct?"
+ },
+ "ca-raj-204": {
+  "expl": "For 607 posts, 12,744 candidates were declared provisionally qualified for the main examination; the General/OBC/EWS cut-off was 70.69 and the main examination is scheduled for 1–2 May 2027. The figure 3,16,468 was of candidates who appeared, 20,102 was of the previous cycle (2021), and 60.85 is the SC category cut-off.",
+  "options": [
+   "3,16,468 candidates qualified; main examination in January 2027",
+   "20,102 candidates qualified; general cut-off 70.69",
+   "12,744 candidates qualified; general cut-off 60.85",
+   "12,744 candidates qualified for the main examination; general cut-off 70.69"
+  ],
+  "q": "What is the correct description of the RPSC RAS Preliminary Examination 2026 result declared on 21 December 2026?"
+ },
+ "ca-raj-205": {
+  "expl": "The mascot of the games, which began from SMS Stadium, Jaipur, is 'Maru', based on the state bird, the Great Indian Bustard (godawan); 16 games will be held in three phases and more than 25 lakh registrations were made. Maru is not based on the chinkara, camel or peacock, and the number of games is 16, not 10 or 25.",
+  "options": [
+   "Mascot 'Maru' (Great Indian Bustard); 16 games, three phases; more than 25 lakh registrations",
+   "Mascot 'Maru' (chinkara); 10 games, two phases",
+   "A camel named 'Godawan' as mascot; 16 games, one phase",
+   "Mascot 'Maru' (peacock); 25 games, three phases"
+  ],
+  "q": "What is the correct description of the Khelo Rajasthan Games 2026, which began on 22 December 2026?"
+ },
+ "ca-raj-206": {
+  "expl": "Under social security pension, more than ₹1,047 crore was transferred by DBT to 77.45 lakh pensioners and about ₹65 crore under Palanhar to 4.93 lakh beneficiaries; along with this, 2,500 scooters and 10,000 assistive devices were given. The ₹657 crore figure is of the 25 December Udaipur DBT, and 91.83 lakh is the number to benefit from the increased pension.",
+  "options": [
+   "Pension ₹657 crore and Palanhar ₹65 crore; 1,000 scooters",
+   "Pension more than ₹1,047 crore (77.45 lakh) and Palanhar about ₹65 crore (4.93 lakh); 2,500 scooters and 10,000 assistive devices",
+   "Pension ₹1,047 crore (91.83 lakh) and Palanhar ₹482 crore",
+   "Only 2,500 scooters were distributed, no DBT took place"
+  ],
+  "q": "What transfer/distribution took place at the Specially-abled Honour Ceremony in Jaipur on 21 December 2026?"
+ },
+ "ca-raj-207": {
+  "expl": "Rajasthan has 17.77 lakh registered MSMEs with about ₹42,000 crore investment; under One District One Product, gems and jewellery has been chosen for Jaipur. The MSME count is not 27.77 or 7.77 lakh, the investment is about ₹42,000 crore (not ₹4,200 crore), and Jaipur's ODOP is not handicraft, marble or textile.",
+  "options": [
+   "27.77 lakh MSMEs, ₹42,000 crore investment; ODOP product handicraft",
+   "7.77 lakh MSMEs, ₹12,000 crore investment; ODOP product marble",
+   "17.77 lakh MSMEs, ₹4,200 crore investment; ODOP product textile",
+   "17.77 lakh MSMEs registered, about ₹42,000 crore investment; Jaipur's ODOP product gems and jewellery"
+  ],
+  "q": "Which is the correct set of figures stated by the Chief Minister at the Jaipur Jewellery Show on 22 December 2026?"
+ },
+ "ca-raj-208": {
+  "expl": "The five-day Sambhar Festival was held from 25 to 29 December 2026 in the Sambhar lake area (Jhapok/Sambhar town) with the support of Rajasthan Tourism etc. The venue was Sambhar, not Pushkar or Jaipur city, and it was in the last week of December, not January.",
+  "options": [
+   "25–29 December 2026, Sambhar (Jaipur district)",
+   "25–27 December 2026, Pushkar",
+   "1–5 January 2027, Sambhar",
+   "20–24 December 2026, Jaipur city"
+  ],
+  "q": "When and where was the Sambhar Festival 2026 held?"
+ },
+ "ca-raj-209": {
+  "expl": "A dedicated paint testing laboratory was started at NTH Jaipur of the Department of Consumer Affairs, which will check the quality of paint/coating of manufacturers including MSMEs; it was inaugurated virtually by Pralhad Joshi. It is not for testing medicines, edible oil or textiles.",
+  "options": [
+   "Medicines and vaccines",
+   "Edible oil",
+   "Paint and coating (enamel, primer, road-marking paint etc.)",
+   "Textiles and garments"
+  ],
+  "q": "The new laboratory started in December 2026 at the National Test House (NTH), Jaipur, is for testing what?"
+ },
+ "ca-raj-210": {
+  "expl": "As in October, in November too Sikar remained first and Jhunjhunu second; Churu and Didwana-Kuchaman were jointly third and Bharatpur fifth; Dholpur came from 33rd to 19th place. Churu was not first, Bharatpur was fifth (not second or third), and Dholpur was 19th.",
+  "options": [
+   "Churu first, Sikar second; Jhunjhunu fifth",
+   "Jhunjhunu first, Sikar second; Bharatpur third",
+   "Sikar first, Bharatpur second; Dholpur third",
+   "Sikar first, Jhunjhunu second; Churu and Didwana-Kuchaman jointly third"
+  ],
+  "q": "What is the correct description of the Rajasthan government school district ranking (November 2026)?"
+ },
+ "ca-raj-211": {
+  "expl": "Maharashtra was first and Haryana second; Rajasthan was third with 22 gold, 18 silver and 17 bronze (57 in total). The 58 gold and top place were Maharashtra's, second place and 49 gold were Haryana's, and Rajasthan's total was 57, not 37.",
+  "options": [
+   "First; 143 medals including 58 gold",
+   "Second; 103 medals including 49 gold",
+   "Third; 22 gold, 18 silver, 17 bronze — 57 medals in total",
+   "Third; 37 medals in total including 22 gold"
+  ],
+  "q": "What was Rajasthan's performance in the 8th Khelo India Youth Games 2026 (11–22 December, Telangana)?"
+ },
+ "ca-raj-212": {
+  "expl": "The rules bring platform workers such as delivery, courier, e-commerce and event management within social security coverage; fixed-term employees get gratuity on one year of service and unorganised workers can register online by self-declaration. Gig/platform workers are specifically included, these are not government pension rules, and no ₹10,000 monthly allowance was announced.",
+  "options": [
+   "Only for employees of the organised sector; gig workers are out",
+   "Gig and platform workers are also in scope; fixed-term employees get gratuity on one year of service; unorganised workers can register online by self-declaration",
+   "Pension rules only for government employees",
+   "A monthly allowance of ₹10,000 was fixed for gig workers"
+  ],
+  "q": "What is the correct description of the Rajasthan Social Security Code Rules, 2026, approved by the Rajasthan Cabinet on 30 December 2026?"
+ },
+ "ca-raj-213": {
+  "expl": "By amending the Rajasthan Subordinate and Ministerial Service (CET) Rules, 2022, 34 post categories of secondary level will come under CET; about 1,500 immediate and about 20,000 recruitments in two years will become easier. The expansion is for class 10 level posts, not graduation or class 8, and CET has been expanded, not ended.",
+  "options": [
+   "34 post categories of secondary (class 10) level in CET; a path to about 1,500 immediate recruitments and about 20,000 recruitments in the next two years",
+   "34 post categories of graduation level in CET; 20,000 immediate recruitments",
+   "34 post categories of class 8 level in CET",
+   "Ending CET and holding a separate examination by each department"
+  ],
+  "q": "According to the Cabinet decision of 30 December 2026, what is the correct description of the expansion of the scope of CET?"
+ },
+ "ca-raj-214": {
+  "expl": "The policy, with the vision of 'Sahkar se Samriddhi', provides for a multipurpose Gram Seva Sahkari Samiti in every gram panchayat and a purchase-sale cooperative society in every block; the target is to take membership to 2 crore by 2047. PACS will be in every gram panchayat, not one per district, and the target year is 2047, not 2030.",
+  "options": [
+   "Closing cooperative societies and handing them over to private companies",
+   "One PACS in each district; member target 20 lakh by 2047",
+   "A multipurpose Gram Seva Sahkari Samiti (PACS) in each gram panchayat; target of taking cooperative membership to 2 crore by 2047",
+   "Member target 2 crore by 2030"
+  ],
+  "q": "What is the correct description of the Rajasthan State Cooperative Policy, 2026, approved on 30 December 2026?"
+ },
+ "ca-raj-215": {
+  "expl": "The camps will be held from 7 to 25 January 2027 in all gram panchayats and urban body wards, where problems related to land, housing, water, electricity etc. will be taken up. The 2 January date was an earlier announcement; urban wards are also included and the venue is not only district headquarters.",
+  "options": [
+   "2–25 January 2027",
+   "1–31 January 2027, only in gram panchayats",
+   "7–15 January 2027, only at district headquarters",
+   "7–25 January 2027, in all gram panchayats and urban wards"
+  ],
+  "q": "According to the Cabinet decision of 30 December 2026, when will the rural and urban problem-resolution camps be held?"
+ },
+ "ca-raj-216": {
+  "expl": "The proposal to allot 1,020 hectares of government land in Bikaner, Barmer, Phalodi and Jaisalmer for solar projects of about 1,240 MW was approved. The land and capacity are not double this, the districts are four districts of western Rajasthan (not Jaipur-Ajmer), and the land is 1,020 hectares, not 500.",
+  "options": [
+   "2,040 hectares, Jodhpur-Pali; about 2,480 MW",
+   "1,020 hectares, Bikaner-Barmer-Phalodi-Jaisalmer; about 1,240 MW",
+   "1,020 hectares, Jaipur-Ajmer; about 500 MW",
+   "500 hectares, Bikaner-Jaisalmer; about 1,240 MW"
+  ],
+  "q": "On 30 December 2026, which proposal for land allotment for solar projects did the Cabinet approve?"
+ },
+ "ca-raj-217": {
+  "expl": "A total of 69 institutions — 52 ashram hostels, 10 college hostels, 4 multipurpose hostels and 3 residential schools — will be named after Govind Guru, Rana Punja, Veerbala Kalibai etc. The figure 52 is only of ashram hostels, and 34 is the number of post categories brought under CET.",
+  "options": [
+   "69 (52 ashram hostels, 10 college hostels, 4 multipurpose hostels, 3 residential schools)",
+   "52",
+   "100",
+   "34"
+  ],
+  "q": "On 30 December 2026, how many educational/residential institutions of the Scheduled Area were decided to be named after tribal heroes and heroines?"
+ },
+ "ca-raj-218": {
+  "expl": "Under the 60-day action plan, attention will be given to machinery rental centres in every gram panchayat in phases, a target of 50,000 machinery units in total, and irrigation pipeline subsidy for about 2 lakh farmers. The 2 lakh figure is linked to pipeline subsidy, not solar pumps, and there was no announcement of free tractor distribution.",
+  "options": [
+   "Free solar pumps to 2 lakh farmers",
+   "Rental centres only at district headquarters; 5,000 machine units",
+   "Free distribution of 50,000 tractors",
+   "Agricultural machinery rental centres in each gram panchayat in phases; 50,000 agricultural machinery units in the state and irrigation pipeline subsidy to about 2 lakh farmers"
+  ],
+  "q": "According to the Agriculture Department review of 30 December 2026, Rajasthan's target is—"
+ },
+ "ca-raj-219": {
+  "expl": "Mission Madhunetra AI identifies early signs of diabetic retinopathy by AI analysis of retina photographs of diabetes patients; 2,496 screenings have been done and the report is generally received in 24–72 hours. It is a screening mission, not surgery, vaccination or blood pressure screening.",
+  "options": [
+   "Cataract surgery mission; 2,496 operations",
+   "AI-based retina screening of diabetes patients; 2,496 screenings, report in 24–72 hours",
+   "AI portal for children's vaccination; 24,960 registrations",
+   "Blood pressure screening mission; report in 7 days"
+  ],
+  "q": "According to the state government update of 30 December 2026, what is the correct description of Mission Madhunetra AI?"
+ },
+ "ca-ind-122": {
+  "expl": "Retired Supreme Court judge Satish Chandra Sharma took charge as Chairperson at Nirvachan Sadan; the Commission is constituted under the Delimitation Act, 2026 for two years from 30 December 2026, and the CEC is an ex-officio member. Ranjana Desai was chairperson of the previous Delimitation Commission, and the tenure is two years, not five.",
+  "options": [
+   "Justice Ranjana Prakash Desai; five years",
+   "Justice Satish Chandra Sharma (retired); two years from 30 December 2026",
+   "Chief Election Commissioner Gyanesh Kumar; two years",
+   "Justice Satish Chandra Sharma; five years"
+  ],
+  "q": "Who took charge as Chairperson of the Delimitation Commission on 31 December 2026, and what is the Commission's tenure?"
+ },
+ "ca-ind-123": {
+  "expl": "The Constitution (107th Amendment), Delimitation (Second) and Union Territories Laws (Amendment) Second Acts, 2026 received Presidential assent on 12 December 2026; by increasing seats by 50%, one-third women's reservation will apply in the Lok Sabha and state assemblies and the new arrangement will remain till 2051. Women's reservation is one-third, not 50%, and 3 December was the Rajya Sabha passage date.",
+  "options": [
+   "Assent on 12 December 2026; women's reservation 50%; seats unchanged",
+   "Assent on 3 December 2026; seats doubled; arrangement till 2041",
+   "Presidential assent on 12 December 2026; one-third women's reservation with a 50% increase in seats over the present number; the new arrangement will remain unchanged till 2051",
+   "Women's reservation only in the Lok Sabha, not in state assemblies"
+  ],
+  "q": "What is the correct description of the three-Act package of December 2026 (women's reservation and delimitation)?"
+ },
+ "ca-ind-124": {
+  "expl": "The scheme is effective from 1 January 2017; till 15 December 2026, ₹22,148 crore had been given to 4.76 crore beneficiaries. The amount is ₹5,000 for the first child and ₹6,000 if the second child is a girl. Beneficiaries are 4.76 crore, not lakh, and the scheme is effective from 2017, not 2019.",
+  "options": [
+   "The scheme started in 2019",
+   "4.76 lakh beneficiaries; ₹6,000 for the first child",
+   "2.76 crore beneficiaries; ₹5,000 for both children",
+   "Till 15 December 2026, ₹22,148 crore to 4.76 crore beneficiaries; ₹5,000 for the first child, ₹6,000 if the second child is a girl"
+  ],
+  "q": "What is the correct description of the Pradhan Mantri Matru Vandana Yojana, which completed ten years on 31 December 2026?"
+ },
+ "ca-ind-125": {
+  "expl": "The waiver was extended by one more year, from 1 January 2027 to 31 December 2027; this facility is for updating through the Aadhaar mobile app. The extension is of a full year, not six months, and 31 December 2026 was the old limit.",
+  "options": [
+   "Till 31 December 2027",
+   "Till 30 June 2027",
+   "Till 31 December 2026",
+   "The waiver was ended"
+  ],
+  "q": "Till when did UIDAI extend the fee waiver on updating the email address through the Aadhaar mobile app?"
+ },
+ "ca-ind-126": {
+  "expl": "The services sector's GVA share was 55.8% in Q2 FY2026-27 and its share in employment is about 30%; with April–November services exports of 294.21 billion dollars (9.59% growth), India is the seventh largest services exporter. The export figure is 294.21, not 94.21 billion dollars, and 30% is the employment share.",
+  "options": [
+   "55.8% share in GVA; services exports 94.21 billion dollars",
+   "30% share in GVA; first place in exports",
+   "55.8% share in GVA in the second quarter of FY 2026-27; services exports of 294.21 billion dollars in April–November 2026-27, seventh place in the world",
+   "55.8% share in employment; 30% in GVA"
+  ],
+  "q": "According to the PIB fact sheet of 31 December 2026, what is the correct description of India's services sector?"
+ },
+ "ca-ind-127": {
+  "expl": "The Mission established four Thematic Hubs — the quantum computing hub is at IISc Bengaluru with C-DAC — and launched the integrated Qniverse platform for access to simulators/emulators etc. All hubs are not at IISc, the hubs are four (not two), and Qniverse is a computing platform, not a satellite.",
+  "options": [
+   "Four hubs, all at IISc Bengaluru",
+   "Two hubs and the Qniverse satellite",
+   "Only the Qniverse platform, no hub",
+   "Four thematic hubs (quantum computing, communication, sensing and metrology, materials and devices) and the Qniverse platform"
+  ],
+  "q": "What is the correct description of the initiative launched under the National Quantum Mission on 31 December 2026?"
+ },
+ "ca-ind-128": {
+  "expl": "Till 22 December 2026, drone survey had been done in 3.28 lakh villages and 3.63 crore property cards made for 2.29 lakh villages; till 24 December, ₹2,250.12 crore had been given in 17,081 loans on the basis of the cards. The scheme period has been extended till 31 March 2027. Cards are 3.63 crore, not lakh.",
+  "options": [
+   "Till 22 December 2026, 3.63 crore property cards for 2.29 lakh villages; ₹2,250.12 crore in 17,081 loans on the cards",
+   "3.63 lakh property cards; the scheme ended in 2025",
+   "Drone survey completed in 2.29 crore villages",
+   "There is no loan facility on property cards"
+  ],
+  "q": "What was the status of the SVAMITVA scheme in December 2026?"
+ },
+ "ca-ind-129": {
+  "expl": "The outlay of the Pradhan Mantri Kaushal evam Rozgar Parivartan (Upgraded ITI) scheme is ₹60,000 crore — Centre ₹30,000, states ₹20,000 and industry ₹10,000 crore — and 1,000 government ITIs (200 hubs, 800 spokes) will be upgraded in the hub-spoke model. It is an ITI upgradation scheme, not for universities or only private ITIs.",
+  "options": [
+   "Total outlay ₹6,000 crore; 100 ITIs",
+   "Total outlay ₹60,000 crore; upgradation of 1,000 government ITIs (200 hubs and 800 spokes)",
+   "₹60,000 crore only for private ITIs",
+   "Establishment of 1,000 new universities"
+  ],
+  "q": "What is the correct description of the PM-SETU scheme?"
+ },
+ "ca-ind-130": {
+  "expl": "The Prime Minister will give more than 71,000 appointment letters through video conference and about ₹3,900 crore incentive will be distributed under PM-VBRY for more than 16.6 lakh first-time employees and more than 1 lakh employers. This is the 21st Rozgar Mela, and 71,000 letters is the national total, not Rajasthan's alone.",
+  "options": [
+   "This is the first Rozgar Mela",
+   "7,100 appointment letters; incentive ₹390 crore",
+   "71,000 appointment letters only in Rajasthan",
+   "More than 71,000 appointment letters; PM-VBRY incentive of about ₹3,900 crore"
+  ],
+  "q": "What is the correct description of the 21st Rozgar Mela of 2 January 2027?"
+ },
+ "ca-ind-131": {
+  "expl": "Keeping in view the raw material requirement of the domestic textile industry, the exemption was extended by six months till 30 June 2027 through Notification 48/2026-Customs. The extension is till June 2027, not March, and it is of six months, not one year.",
+  "options": [
+   "30 June 2027",
+   "31 March 2027",
+   "31 December 2026",
+   "31 December 2027"
+  ],
+  "q": "Till which date was the customs duty exemption on cotton imports extended?"
+ },
+ "ca-ind-132": {
+  "expl": "For the tenth edition, students, teachers and parents can register till 23 January 2027; 'Pariksha Utsav' activities will be held from 12 January (National Youth Day) to 23 January (Parakram Diwas). Registration is also for students and parents, and 12 January is the start of activities, not the closing date.",
+  "options": [
+   "10th edition; registration only for teachers",
+   "9th edition; registration till 23 December 2026",
+   "10th edition; registration till 23 January 2027; school activities from 12–23 January",
+   "Registration closes on 12 January 2027"
+  ],
+  "q": "What is the correct description of Pariksha Pe Charcha 2027?"
+ },
+ "ca-ind-133": {
+  "expl": "The SAJAG dashboard was launched to monitor complaint trends; NCH facilitated refunds of more than ₹165 crore at the pre-litigation stage. Service is available in 17 languages on toll-free 1915. The refund period is April 2025 to November 2026, and 14447 is a number linked to crop insurance.",
+  "options": [
+   "SAJAG dashboard; refund ₹16.5 crore; helpline 1915, 7 languages",
+   "SAJAG dashboard launched; refund of more than ₹165 crore during 25 April 2025–30 November 2026; helpline 1915, 17 languages",
+   "Refund of ₹165 crore only in December 2026",
+   "The helpline number is 14447"
+  ],
+  "q": "Which is the correct set regarding the National Consumer Helpline (NCH) in the PIB statement of 1 January 2027?"
+ },
+ "ca-ind-134": {
+  "expl": "Five cubs were born in the second litter of seven-year-old Veera; the total number became 68, of which 49 were born in India. The number before the birth was 63, the total is not 73, and those born in India are 49, not 19.",
+  "options": [
+   "68, of which 49 were born in India",
+   "63",
+   "73, of which 49 were born in India",
+   "68, of which 19 were born in India"
+  ],
+  "q": "After the birth of five cubs to the female cheetah Veera at Kuno National Park on 1 January 2027, how many cheetahs did India have?"
+ },
+ "ca-ind-135": {
+  "expl": "In December 2026, production was 111.22 MT (9.48% more than last year's 101.58 MT) and dispatch was 104.95 MT (16.46% more than 90.11 MT); the figures are provisional. The 90.11 MT figure was dispatch in December 2025, and both production and dispatch grew.",
+  "options": [
+   "Dispatch was 90.11 MT",
+   "Production 104.95 MT; dispatch 111.22 MT",
+   "Both production and dispatch declined",
+   "Production 111.22 MT (9.48% growth); dispatch 104.95 MT (16.46% growth)"
+  ],
+  "q": "What is the correct description of India's coal production and dispatch in December 2026 (PIB, 1 January 2027)?"
+ },
+ "ca-ind-136": {
+  "expl": "According to Section 5 of the Delimitation Act, 2026, there will be 10 associate members for consultation for each state/UT — 5 Lok Sabha members nominated by the Lok Sabha Speaker and 5 Assembly members nominated by the concerned Assembly Speaker. Nomination is not by the Governor, and associate members are 10, not 5.",
+  "options": [
+   "A total of 10 — all nominated by the Governor",
+   "A total of 5 — all nominated by the Lok Sabha Speaker",
+   "A total of 10 — for the concerned state/UT, 5 MPs nominated by the Lok Sabha Speaker and 5 MLAs nominated by the Assembly Speaker",
+   "No associate members, only the Chairperson and the CEC"
+  ],
+  "q": "According to the PIB statement of 1 January 2027, what is the arrangement of Associate Members in the Delimitation Commission?"
+ },
+ "ca-raj-220": {
+  "expl": "On farmers' demand, the last date was extended from 31 December 2026 to 15 January 2027; application is possible with a self-declaration form and crop survey/sowing certificate. The 31 December date was the old last date, and no extension to 31 January or 15 February was given.",
+  "options": [
+   "31 December 2026",
+   "31 January 2027",
+   "15 January 2027",
+   "15 February 2027"
+  ],
+  "q": "What is the extended last date for enrolment in the Pradhan Mantri Fasal Bima Yojana (PMFBY) in Rajasthan for Rabi 2026-27?"
+ },
+ "ca-raj-221": {
+  "expl": "From the EPFO Rajasthan zone, a total of ₹126.54 crore — ₹21.58 crore to employees (45,655) and ₹104.96 crore to establishments (3,877) — was to be distributed along with the 21st Rozgar Mela. The ₹3,900 crore figure is the national total, 3,877 is the number of establishments, and ₹21.58 crore is only the employees' share.",
+  "options": [
+   "₹126.54 crore; 45,655 employees and 3,877 establishments",
+   "₹3,900 crore; 45,655 employees",
+   "₹126.54 crore; only 3,877 employees",
+   "₹21.58 crore in total; 45,655 establishments"
+  ],
+  "q": "What is the correct description of the incentive distribution in Rajasthan under PM-VBRY on 2 January 2027?"
+ }
+};
+  Object.keys(X).forEach(function (id) { E[id] = Object.assign({}, E[id] || {}, X[id]); });
+})();

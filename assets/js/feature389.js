@@ -74,7 +74,8 @@
     whyPromise = one('data/option-why.js').then(function () {
       return Promise.all([one('data/option-why-b.js'), one('data/option-why-2.js'), one('data/option-why-2b.js'), one('data/option-why-3.js'), one('data/option-why-3b.js'), one('data/option-why-4.js'), one('data/option-why-4b.js')])
         .then(function () { return one('data/option-why-5.js'); }) /* v362 patch */
-        .then(function () { return one('data/option-why-6.js'); }); /* v368 patch sabse aakhir me */
+        .then(function () { return one('data/option-why-6.js'); }) /* v368 patch */
+        .then(function () { return one('data/option-why-7.js'); }); /* v378 patch sabse aakhir me */
     }).then(function () {
       window.OPTION_WHY = window.OPTION_WHY || {};
       window.OPTION_WHY.__complete = true;
