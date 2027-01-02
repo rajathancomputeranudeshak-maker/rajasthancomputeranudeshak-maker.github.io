@@ -35,12 +35,13 @@ const gk = load('data/gk-hub-data.js').GK_HUB_TESTS || [];
 ok(counts.testsTotal === tests.length + gk.length, 'testsTotal takraav');
 ok(counts.testsTotal === 750, 'kul test 750 hona chahiye, hai ' + counts.testsTotal);
 const caDec = tests.find(t => t.id === 'ca-2026-12');
-ok(caDec && caDec.qids.length === 80, 'Dec CA qids 80');
-ok(caDec.title.includes('(80 प्रश्न)') && caDec.marks === 80 && caDec.minutes === 80, 'Dec CA title/marks 80');
+const caDec2 = tests.find(t => t.id === 'ca-2026-12b');
+ok(caDec && caDec.qids.length === 40 && caDec2 && caDec2.qids.length === 40, 'Dec CA qids 40+40');
+ok(caDec.title.includes('(40 प्रश्न)') && caDec.marks === 40 && caDec.minutes === 40, 'Dec CA title/marks 40');
 const caPage = fs.readFileSync(path.join(root, 'current-affairs/2026-12.html'), 'utf8');
 ok(caPage.includes('80 Current Affairs प्रश्न (राजस्थान 52, भारत 28)'), 'Dec CA page 80/52/28');
 ok(!caPage.includes('44 Current Affairs'), 'Dec CA page purani 44 ginati');
-console.log('ginati OK: test 750, Dec CA 80 (Raj 52 + Bharat 28)');
+console.log('ginati OK: test 750, Dec CA 40+40=80 (Raj 52 + Bharat 28)');
 
 /* 3) Adhoora paper: Police/Patwar/CET/Computer paperTotal + note ginati */
 let badge = 0;
