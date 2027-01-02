@@ -1291,9 +1291,22 @@
     }).join('');
 
     var solFilter = 'all';
+    /* v409 chunk-render: 150 hal ek saath banane se result page phone par
+       bhaari padta tha. Pehle 30, 'aur hal dikhao' se 30-30 aur.
+       Filter/lang badle to 30 par reset; option-why der se aaye to
+       student jitna khol chuka hai utna bana rehta hai. Print se pehle
+       saare hal render ho jaate hain (beforeprint), print ke baad wapas. */
+    var SOL_CHUNK = 30, solShown = SOL_CHUNK;
     function solKind(i) { return answers[i] === -1 ? 'skip' : (answers[i] === questions[i].answer ? 'ok' : 'no'); }
-    function solutionsHtml() { return questions.map(function (q, i) {
-      if (solFilter !== 'all' && solKind(i) !== solFilter) return '';
+    function solIndexes() {
+      var out = [];
+      questions.forEach(function (q, i) { if (solFilter === 'all' || solKind(i) === solFilter) out.push(i); });
+      return out;
+    }
+    function solutionsHtml() {
+      var idxs = solIndexes();
+      var shown = idxs.slice(0, solShown);
+      var body = shown.map(function (i) { var q = questions[i];
       var verdict = answers[i] === -1
         ? (eMarked[i] ? '<span class="verdict skip">E — प्रयास नहीं किया</span>'
            : '<span class="verdict skip">छोड़ा गया' + (omrMode ? ' (खाली: −' + r2(omrPenaltyPerQ) + ')' : '') + '</span>')
@@ -1323,7 +1336,15 @@
         (q.source && q.source !== 'practice'
           ? '<button type="button" class="btn small bridge-btn" data-bridge="' + window.esc(q.id) + '">इसी concept पर 5 और असली PYQ हल करो →</button>'
           : '') + '</div>';
-    }).join(''); }
+      }).join('');
+      if (idxs.length > shown.length) {
+        body += '<div class="no-print" style="text-align:center;margin:16px 0">' +
+          '<p class="sub">' + shown.length + ' / ' + idxs.length + ' हल दिख रहे हैं</p>' +
+          '<button type="button" class="btn" id="sol-more">और हल दिखाओ (' +
+          Math.min(SOL_CHUNK, idxs.length - shown.length) + ' और, कुल ' + idxs.length + ') ▼</button></div>';
+      }
+      return body;
+    }
 
 
     var negHtml = '';
@@ -1436,11 +1457,20 @@
         });
       });
     }
-    function renderSolutions() {
+    function bindSolMore() {
+      var more = document.getElementById('sol-more');
+      if (more) more.addEventListener('click', function () {
+        solShown += SOL_CHUNK;
+        renderSolutions(false);
+      });
+    }
+    function renderSolutions(reset) {
+      if (reset) solShown = SOL_CHUNK;
       var wrap = document.getElementById('solutions-wrap');
       if (!wrap) return;
       wrap.innerHTML = solutionsHtml() || '<p class="sub">इस श्रेणी में कोई प्रश्न नहीं है।</p>';
       bindBridge();
+      bindSolMore();
       if (window.F389) window.F389.bindWhy(app);
       if (window.Guide8) window.Guide8.bindGalti(app);
       if (window.AppF) window.AppF.bindReports(app);
@@ -1450,16 +1480,33 @@
       var b = e.target.closest('[data-sol]'); if (!b) return;
       solFilter = b.getAttribute('data-sol');
       Array.prototype.forEach.call(solFilterEl.children, function (c) { c.classList.toggle('on', c === b); });
-      renderSolutions();
+      renderSolutions(true);
     });
     bindBridge();
+    bindSolMore();
+    /* Print par saare hal: beforeprint me poora render, afterprint me
+       student jahan tha wahi chunk wapas. Sirf is result ke liye. */
+    var solShownBeforePrint = null;
+    var solPrintId = (window.__solPrintId = (window.__solPrintId || 0) + 1);
+    window.addEventListener('beforeprint', function () {
+      if (window.__solPrintId !== solPrintId) return; /* purane result ka listener chup */
+      if (!document.getElementById('solutions-wrap')) return;
+      if (solShownBeforePrint === null) solShownBeforePrint = solShown;
+      solShown = questions.length;
+      renderSolutions(false);
+    });
+    window.addEventListener('afterprint', function () {
+      if (window.__solPrintId !== solPrintId || solShownBeforePrint === null) return;
+      solShown = solShownBeforePrint; solShownBeforePrint = null;
+      renderSolutions(false);
+    });
     if (window.F389) window.F389.bindWhy(app);
     if (window.Guide8) window.Guide8.bindGalti(app);
     /* option-why lazy: solution banne ke baad load, aate hi why-button jodo.
        Load fail (offline, pehli baar) ho to solution waise hi rehta hai. */
     if (window.F389 && window.F389.loadWhy && !(window.OPTION_WHY && window.OPTION_WHY.__complete)) {
       window.F389.loadWhy().then(function () {
-        renderSolutions();
+        renderSolutions(false); /* khula hua chunk bana rahe, sirf why jude */
       }).catch(function () {});
     }
     if (window.AppF) window.AppF.bindReports(app);
@@ -1473,7 +1520,7 @@
         row.innerHTML = langBtnHtml();
         if (keep) row.appendChild(keep);
       }
-      renderSolutions();
+      renderSolutions(true); /* bhasha badli — pehle 30 se shuru, page halka rahe */
       if (window.F389) window.F389.bindWhy(app);
       if (window.Guide8) window.Guide8.bindGalti(app);
     if (window.Guide8) window.Guide8.bindGalti(app);

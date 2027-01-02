@@ -17,7 +17,139 @@
     return { isWebView: wv, app: app, isIOS: ios,
       saveData: conn.saveData === true || /^(slow-)?2g$/.test(conn.effectiveType || '') };
   })();
-  window.SITE_VER = 'v408';
+  window.SITE_VER = 'v409';
+
+  /* v409 WebView print/download fallback: Telegram/WhatsApp/Instagram
+     in-app browser (PYQEnv.isWebView) me blob download aur window.print
+     aksar chup-chaap fail hote hain. PYQSave wahi kaam karta hai jo pehle
+     hota tha (asal browser me kuch nahi badla), par WebView ho ya download
+     fail ho jaye to neeche banner aata hai: text copy karo ya link copy
+     karke Chrome/browser me kholo — wahan download/print pakka chalega.
+     Student data kahin bheja nahi jaata, copy sirf usi phone me hoti hai. */
+  window.PYQSave = (function () {
+    function isWV() { return !!(window.PYQEnv && window.PYQEnv.isWebView); }
+    function copyText(text, done) {
+      text = String(text == null ? '' : text);
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand && document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) { if (done) done(true); return; }
+        } catch (e) {}
+        try { window.prompt('नीचे का text copy कर लो:', text); if (done) done(true); }
+        catch (e2) { if (done) done(false); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { if (done) done(true); }, fallback);
+      } else fallback();
+    }
+    function banner(msg, copyValue, copyLabel) {
+      try {
+        var old = document.getElementById('pyq-save-banner');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var box = document.createElement('div');
+        box.id = 'pyq-save-banner'; box.setAttribute('role', 'alert');
+        box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:76px;z-index:99999;' +
+          'background:#fff8e6;color:#4a3200;border:2px solid #e8760a;border-radius:12px;' +
+          'padding:12px 14px;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.25)';
+        var p = document.createElement('div'); p.textContent = msg; box.appendChild(p);
+        var row = document.createElement('div');
+        row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:10px';
+        function btn(label, fn) {
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+          b.style.cssText = 'min-height:44px;padding:8px 14px;border-radius:9px;border:1px solid #b45a00;' +
+            'background:#fff;color:#7a3c00;font-size:15px;font-weight:700;cursor:pointer';
+          b.addEventListener('click', fn); row.appendChild(b); return b;
+        }
+        if (copyValue != null && copyValue !== '') {
+          var cb = btn(copyLabel || 'Text copy करो', function () {
+            copyText(copyValue, function (ok) {
+              cb.textContent = ok ? '✓ Copy हो गया' : 'Copy नहीं हुआ — फिर कोशिश करो';
+            });
+          });
+        }
+        var lb = btn('Page का link copy करो', function () {
+          copyText(location.href, function (ok) {
+            lb.textContent = ok ? '✓ Link copy हो गया — Chrome में paste करो' : 'Link copy नहीं हुआ';
+          });
+        });
+        btn('बंद करो', function () { if (box.parentNode) box.parentNode.removeChild(box); });
+        box.appendChild(row);
+        (document.body || document.documentElement).appendChild(box);
+      } catch (e) {}
+    }
+    function wvMsg(what) {
+      var app = (window.PYQEnv && window.PYQEnv.app) || '';
+      var where = app === 'telegram' ? 'Telegram' : app === 'whatsapp' ? 'WhatsApp'
+        : app === 'instagram' ? 'Instagram' : app === 'facebook' ? 'Facebook' : 'इस app के अंदर वाले browser';
+      return where + ' में ' + what + ' कई बार चुप-चाप fail हो जाता है। ' +
+        'ऊपर ⋮ menu से “Browser में खोलो / Open in Chrome” चुनो, या नीचे से link copy करके Chrome में paste करो — ' +
+        'वहाँ यही page खुलेगा और download/print ठीक चलेगा। तब तक text copy करके Notes/WhatsApp में भी रख सकते हो।';
+    }
+    /* Asal download koshish; WebView/fail par banner. Return {ok, webview} */
+    function downloadBlob(blob, filename, opts) {
+      opts = opts || {};
+      var ok = false;
+      try {
+        if (!window.URL || !URL.createObjectURL) throw new Error('no blob url');
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a); a.click();
+        setTimeout(function () {
+          try { URL.revokeObjectURL(a.href); } catch (e) {}
+          if (a.parentNode) a.parentNode.removeChild(a);
+        }, 2000);
+        ok = true;
+      } catch (e) { ok = false; }
+      if (!ok || isWV()) {
+        banner((ok ? '' : 'Download इस browser में नहीं हो पाया। ') +
+          wvMsg('file download'), opts.text, opts.copyLabel || 'File का text copy करो');
+      }
+      return { ok: ok, webview: isWV() };
+    }
+    function downloadText(filename, text, mime, opts) {
+      opts = opts || {};
+      if (opts.text == null) opts.text = text;
+      var blob;
+      try { blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' }); }
+      catch (e) { banner('Download इस browser में नहीं हो पाया। ' + wvMsg('file download'), text, opts.copyLabel); return { ok: false, webview: isWV() }; }
+      return downloadBlob(blob, filename, opts);
+    }
+    /* Print: asal browser me seedha window.print (purana behaviour);
+       WebView me pehle salah banner, phir bhi print koshish. */
+    function printPage(opts) {
+      opts = opts || {};
+      if (isWV()) banner(wvMsg('Print/PDF'), opts.text, opts.copyLabel || 'Text copy करो');
+      try { window.print(); return { ok: true, webview: isWV() }; }
+      catch (e) {
+        if (!isWV()) banner('Print इस browser में नहीं खुला। ' + wvMsg('Print/PDF'), opts.text, opts.copyLabel);
+        return { ok: false, webview: isWV() };
+      }
+    }
+    /* Nayi window me HTML (OMR jaisi sheet): popup/WebView fail ho to
+       wahi HTML file download + banner, taaki sheet haath se na jaaye. */
+    function openHtml(html, filename, opts) {
+      opts = opts || {};
+      if (!isWV()) {
+        var w = null;
+        try { w = window.open('', '_blank'); } catch (e) {}
+        if (w) {
+          try { w.document.open(); w.document.write(html); w.document.close(); return { ok: true, webview: false }; }
+          catch (e2) {}
+        }
+      }
+      var r = downloadText(filename || 'pyqghar-sheet.html', html, 'text/html;charset=utf-8',
+        { text: opts.text != null ? opts.text : html, copyLabel: opts.copyLabel || 'Sheet का text copy करो' });
+      return { ok: r.ok, webview: isWV(), fallback: true };
+    }
+    return { downloadBlob: downloadBlob, downloadText: downloadText, printPage: printPage,
+      openHtml: openHtml, copyText: copyText, banner: banner, isWebView: isWV };
+  })();
   window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */

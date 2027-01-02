@@ -28,10 +28,12 @@
       '<h1>गलती register — ' + notebook.openCount + ' खुली गलती, ' + notebook.dueCount + ' आज due</h1>' +
       '<p>Galti loop: कल (48 घंटे के अंदर), फिर गलती के 3रे और 7वें दिन। Download: ' + new Date().toLocaleString('hi-IN') + '</p>' +
       rows + '<footer style="border-top:2px solid #333;margin-top:18px;padding-top:10px;font-weight:700">© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar — बिना अनुमति copy/बेचना मना है।</footer></body></html>';
+    var fname = 'galti-register-' + new Date().toISOString().slice(0, 10) + '.html';
+    if (window.PYQSave) { window.PYQSave.downloadText(fname, html, 'text/html;charset=utf-8', { copyLabel: 'गलती register का text copy करो' }); return; }
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'galti-register-' + new Date().toISOString().slice(0, 10) + '.html';
+    a.download = fname;
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
@@ -46,7 +48,7 @@
     var dl = document.getElementById('nb-download');
     if (dl) dl.addEventListener('click', downloadNotebook);
     var pr = document.getElementById('nb-print');
-    if (pr && !pr.__bound) { pr.__bound = true; pr.addEventListener('click', function () { window.print(); }); }
+    if (pr && !pr.__bound) { pr.__bound = true; pr.addEventListener('click', function () { if (window.PYQSave) window.PYQSave.printPage(); else window.print(); }); }
   }
   function importMsg(merged) {
     var r = merged.__reconciliation || {};
@@ -129,14 +131,23 @@
   function bindBackup() {
     var ex = document.getElementById('backup-export');
     if (ex) ex.addEventListener('click', function () {
-      var blob = new Blob([JSON.stringify(window.Backup.exportData(), null, 2)], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'suchna-anudeshak-backup-' + new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.json';
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-      document.getElementById('backup-msg').textContent = 'बैकअप download हो गया (' +
-        new Date().toLocaleString('hi-IN') + ')। इसे सुरक्षित रखें — यही आपकी progress की सुरक्षित copy है। page refresh करने पर ऊपर पिछला बैकअप तारीख़ update दिखेगी।';
+      var backupText = JSON.stringify(window.Backup.exportData(), null, 2);
+      var backupName = 'suchna-anudeshak-backup-' + new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '') + '.json';
+      var saveRes = window.PYQSave
+        ? window.PYQSave.downloadText(backupName, backupText, 'application/json', { copyLabel: 'Backup text copy करो' })
+        : null;
+      if (!saveRes) {
+        var blob = new Blob([backupText], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = backupName;
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      }
+      document.getElementById('backup-msg').textContent = (saveRes && (saveRes.webview || !saveRes.ok)
+        ? 'बैकअप download की कोशिश हुई (' + new Date().toLocaleString('hi-IN') + ') — इस app के browser में file न आए तो नीचे वाले banner से backup text copy कर लो या link copy करके Chrome में यही page खोलकर फिर download करो। यही आपकी progress की सुरक्षित copy है।'
+        : 'बैकअप download हो गया (' +
+        new Date().toLocaleString('hi-IN') + ')। इसे सुरक्षित रखें — यही आपकी progress की सुरक्षित copy है। page refresh करने पर ऊपर पिछला बैकअप तारीख़ update दिखेगी।');
     });
     var cc = document.getElementById('backup-code-copy');
     if (cc) cc.addEventListener('click', function () {

@@ -227,6 +227,7 @@
       '<p class="note">नियम: गोला पूरा भरें • जो प्रश्न न आए उस पर <b>E</b> भरें (कटौती नहीं) • बिल्कुल खाली छोड़ने पर कटौती लगती है, 10% से ज़्यादा खाली = जोखिम।</p>' +
       '<button onclick="window.print()">Print / PDF सेव करें</button>' +
       '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
+    if (window.PYQSave) { window.PYQSave.openHtml(html, 'omr-sheet-' + count + '.html'); return; }
     var w = window.open('', '_blank');
     if (!w) { window.alert('Popup block हो गया — browser में popup allow करके फिर कोशिश करें।'); return; }
     w.document.open(); w.document.write(html); w.document.close();
@@ -469,8 +470,13 @@
     });
     var exp = document.getElementById('report-export');
     if (exp) exp.addEventListener('click', function () {
-      var blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), reports: reports() }, null, 2)],
-        { type: 'application/json' });
+      var reportText = JSON.stringify({ exportedAt: new Date().toISOString(), reports: reports() }, null, 2);
+      if (window.PYQSave) {
+        window.PYQSave.downloadText('galat-prashn-report-' + today + '.json', reportText,
+          'application/json', { copyLabel: 'Report text copy करो' });
+        return;
+      }
+      var blob = new Blob([reportText], { type: 'application/json' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'galat-prashn-report-' + today + '.json';
