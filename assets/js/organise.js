@@ -76,19 +76,45 @@
       aaj.innerHTML = html;
     }
   }
-  /* Byora band khand: #byora ya uske andar ke purane anchor
-     (#part-aaj, #personal-report aadi) par aane se khand khul jaaye,
-     taaki purane link/feature kabhi band darwaze par na atke. */
-  var byora = document.getElementById('byora');
-  function openByora() {
-    if (!byora || !location.hash) return;
-    var t = document.getElementById(location.hash.slice(1));
-    if (t && (t === byora || byora.contains(t))) { byora.open = true; }
+  /* v392 P1 hash-open: band khand (byora, bharti-box, calendar/strategy,
+     galti, tulna) ke andar ke purane anchor (#part-aaj, #calendar,
+     #strategy, #bharti-chuno, #premium-card aadi) par aane se woh khand
+     khul jaaye, taaki purane link/feature kabhi band darwaze par na atke.
+     #bharti-chuno summary ke andar hai — uska details bhi ancestor hai. */
+  function openDetailsFor(t) {
+    if (!t) return;
+    if (t.tagName === 'DETAILS') t.open = true;
+    var p = t.parentElement;
+    while (p) { if (p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
   }
-  window.addEventListener('hashchange', openByora);
-  openByora();
-  var byoraLink = document.getElementById('aaj-byora-link');
-  if (byoraLink && byora) byoraLink.addEventListener('click', function () { byora.open = true; });
+  function hashTarget() {
+    if (!location.hash || location.hash.length < 2) return null;
+    var id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    return document.getElementById(id);
+  }
+  function openHashDetails() {
+    var t = hashTarget();
+    if (!t) return;
+    openDetailsFor(t);
+    /* Band khand ke andar ka anchor browser khud sahi jagah nahi le
+       jaata; khulne ke baad wahi jagah dikhao. */
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () { t.scrollIntoView(); });
+    }
+  }
+  window.addEventListener('hashchange', openHashDetails);
+  openHashDetails();
+  /* Same-page click: hash pehle se wahi ho to hashchange nahi chalta,
+     isliye click par bhi khand kholo (aaj-byora, calendar, bharti aadi). */
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    try { id = decodeURIComponent(id); } catch (err) {}
+    openDetailsFor(document.getElementById(id));
+  });
 
   /* --- Demo asal PYQ (v247, Vishal POV): har bar ALAG sawal.
      Pool ke 20 sawal bank ke asal PYQ hain, vyakhya + har galat

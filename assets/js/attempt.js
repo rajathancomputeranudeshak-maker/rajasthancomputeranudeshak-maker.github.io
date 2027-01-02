@@ -361,6 +361,245 @@
     });
     return html;
   }
+  /* --- Match-table rendering (v392): "सुमेलित कीजिए / Match List-I..."
+     wale prashn ek lambi line me ghuse rehte the; ab do column ki
+     table banti hai. Suraksha teen gate se: (1) keyword, (2) options
+     code-roop me (a-1, b-2... / iv iii ii i), (3) text me do label
+     sequence (a b c d + i ii iii iv jaisi) sahi kram me. Aakhir me
+     token-preservation: table me original ka ek bhi shabd ghata/badha
+     to parse fail aur purana richText hi dikhega. Jawab/options kabhi
+     nahi badalte — ye sirf prashn-text ka dikhawa hai. --- */
+  var MATCH_KW = /सुमेल|मिलान|मिलाएं|मिलाएँ|मिलाइए|मिलाओ|मेलयत|तालिका|मेल\s*(कीजिए|कीजिये|करिए|करें|करे|करो)|सूची|स्तंभ|स्तम्भ|कॉलम|सही\s+कूट|कूट\s+चुनिए|match|list[-\s]?(i{1,2}|1|2)\b|column/i;
+  function isCodeOpt(o) {
+    o = String(o == null ? '' : o).trim();
+    if (!o) return false;
+    var lab = '\\(?(?:[A-Ea-eकखगघ]|[1-9]|i{1,3}|iv|v|I{1,3}|IV|V)\\)?';
+    var pairs = o.match(new RegExp('(?:^|[\\s,;])' + lab + '\\s*[-–—:=]\\s*' + lab + '(?=$|[\\s,;.])', 'g'));
+    if (pairs && pairs.length >= 3) return true;
+    var compact = o.match(/(?:^|[\s,;])[a-eA-E][1-9](?=$|[\s,;.])/g);
+    if (compact && compact.length >= 3) return true;
+    var compact2 = o.match(/(?:^|[\s,;])[1-9][a-eA-E](?=$|[\s,;.])/g);
+    if (compact2 && compact2.length >= 3) return true;
+    /* bare sequence: "iv iii ii i" / "(ii) (iii) (iv) (i)" / "3, 1, 4, 2" */
+    if (/^\(?(?:[1-9]|i{1,3}|iv|v|I{1,3}|IV|V|[a-eA-E])\)?(?:\s*[, ]\s*\(?(?:[1-9]|i{1,3}|iv|v|I{1,3}|IV|V|[a-eA-E])\)?){2,}\.?$/.test(o)) return true;
+    return false;
+  }
+  var MATCH_FAMILIES = [
+    ['A', 'B', 'C', 'D', 'E'],
+    ['a', 'b', 'c', 'd', 'e'],
+    ['i', 'ii', 'iii', 'iv', 'v'],
+    ['I', 'II', 'III', 'IV', 'V'],
+    ['1', '2', '3', '4', '5'],
+    ['क', 'ख', 'ग', 'घ', 'ङ']
+  ];
+  function matchLabelTokens(text, fam, isNum, includeBare) {
+    var out = [];
+    fam.forEach(function (lab, li) {
+      var escLab = lab.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      /* roop: (a) | a. | a) — pehle boundary, baad me space/Devanagari/
+         bada akshar (a.Vitamin jaisa bina-space bhi); ank-family me
+         dashamlav (1.5) label nahi banta */
+      var after = isNum ? '(?=$|[\\s\\u0900-\\u097FA-Z(\\u201c"\'])'
+                        : '(?=$|[\\s\\u0900-\\u097FA-Z0-9(\\u201c"\'])';
+      var re = new RegExp('(^|[\\s;:,।—–\\-\\[(\\u201c"\'])((?:\\(\\s*' + escLab + '\\s*\\))|(?:' + escLab + '\\s*[.)]))' + after, 'g');
+      var m;
+      while ((m = re.exec(text)) !== null) {
+        var start = m.index + m[1].length;
+        out.push({ label: lab, li: li, start: start, end: m.index + m[0].length, bare: false });
+      }
+      if (!includeBare) return;
+      /* Bare label: "A दिल्ली, B उत्तर प्रदेश, ..." — comma/semicolon
+         wali jaanch aage parseMatch me hoti hai */
+      var reBare = new RegExp('(^|[\\s;:,])(' + escLab + ')(?=\\s\\S)', 'g');
+      while ((m = reBare.exec(text)) !== null) {
+        var bs = m.index + m[1].length;
+        if (out.some(function (t) { return t.start === bs; })) continue;
+        out.push({ label: lab, li: li, start: bs, end: bs + lab.length, bare: true });
+      }
+    });
+    out.sort(function (x, y) { return x.start - y.start; });
+    return out;
+  }
+  function matchSequences(text, fam, isNum, includeBare) {
+    var toks = matchLabelTokens(text, fam, isNum, includeBare);
+    var out = [];
+    for (var len = 3; len <= 5; len++) {
+      var starts = toks.filter(function (t) { return t.li === 0; }).reverse();
+      for (var si = 0; si < starts.length; si++) {
+        var chosen = [starts[si]], pos = starts[si].start, ok = true;
+        for (var li = 1; li < len; li++) {
+          var cand = toks.filter(function (t) { return t.li === li && t.start > pos; });
+          if (!cand.length) { ok = false; break; }
+          chosen.push(cand[0]); pos = cand[0].start;
+        }
+        if (!ok) continue;
+        var first = chosen[0].start, last = chosen[len - 1].start;
+        var extra = toks.filter(function (t) {
+          return chosen.indexOf(t) === -1 && t.start > first && t.start < last;
+        });
+        if (extra.length) continue;
+        out.push(chosen); /* har sambhav shuruaat; pair chunav pattern+score se */
+      }
+    }
+    return out;
+  }
+  function matchTokensOf(s) {
+    /* । (danda) shabd ka hissa nahi — header alag karne par token na tute */
+    return String(s || '').toLowerCase().match(/[a-z0-9\u0900-\u0963\u0966-\u097F]+/g) || [];
+  }
+  function matchSameTokens(a, b) {
+    var ta = matchTokensOf(a).sort(), tb = matchTokensOf(b).sort();
+    if (ta.length !== tb.length) return false;
+    for (var i = 0; i < ta.length; i++) if (ta[i] !== tb[i]) return false;
+    return true;
+  }
+  function matchCleanItem(s) {
+    s = String(s || '').replace(/^[\s,;:।—–\-|]+/, '').replace(/[\s,;:—–\-|]+$/, '').trim();
+    while (/[)\]]$/.test(s) && (s.match(/\)/g) || []).length > (s.match(/\(/g) || []).length)
+      s = s.slice(0, -1).replace(/[\s,;:—–\-|]+$/, '').trim();
+    while (/^[(\\[]/.test(s) && (s.match(/\(/g) || []).length > (s.match(/\)/g) || []).length)
+      s = s.slice(1).replace(/^[\s,;:।—–\-|]+/, '').trim();
+    return s;
+  }
+  function parseMatch(text, options) {
+    text = String(text == null ? '' : text);
+    if (!text || /```/.test(text)) return null;
+    if (!MATCH_KW.test(text)) return null;
+    if (!options || options.filter(isCodeOpt).length < 3) return null;
+    var seqs = [];
+    MATCH_FAMILIES.forEach(function (fam, fi) {
+      var found = matchSequences(text, fam, fi === 4, false);
+      if (!found.length) found = matchSequences(text, fam, fi === 4, true);
+      found.forEach(function (s) { seqs.push(s); });
+    });
+    if (seqs.length < 2) return null;
+    /* Do sequence ka pair: ya do block (11112222), ya baari-baari
+       (12121212); lambai me 1 se zyada antar nahi. Sabse zyada label
+       wala pair, barabari par sabse pehle shuru hone wala. */
+    var pair = null, bestScore = -1, bestMinStart = Infinity;
+    for (var i = 0; i < seqs.length; i++) for (var j = 0; j < seqs.length; j++) {
+      if (i === j) continue;
+      var A = seqs[i], B = seqs[j];
+      if (A[0].label === B[0].label && A[1].label === B[1].label) continue;
+      if (Math.abs(A.length - B.length) > 1) continue;
+      var tags = A.map(function (t) { return { p: t.start, f: 0 }; })
+        .concat(B.map(function (t) { return { p: t.start, f: 1 }; }))
+        .sort(function (x, y) { return x.p - y.p; })
+        .map(function (x) { return x.f; }).join('');
+      var block = /^0+1+$/.test(tags) || /^1+0+$/.test(tags);
+      var inter = /^(01)+0?$/.test(tags) || /^(10)+1?$/.test(tags);
+      if (!block && !inter) continue;
+      var score = A.length + B.length - Math.abs(A.length - B.length) * 0.5;
+      var minStart = Math.min(A[0].start, B[0].start);
+      if (score > bestScore || (score === bestScore && minStart < bestMinStart)) {
+        bestScore = score; bestMinStart = minStart;
+        pair = A[0].start < B[0].start ? [A, B] : [B, A];
+      }
+    }
+    if (!pair) return null;
+    var L = pair[0], R = pair[1];
+    var all = L.map(function (t) { return { t: t, side: 0 }; })
+      .concat(R.map(function (t) { return { t: t, side: 1 }; }))
+      .sort(function (x, y) { return x.t.start - y.t.start; });
+    /* Bare label wali sequence: har item (aakhiri chhodkar) comma/
+       semicolon par khatm ho — warna ye label nahi, aam shabd hai */
+    if (L.some(function (t) { return t.bare; }) || R.some(function (t) { return t.bare; })) {
+      for (var bk = 0; bk < all.length - 1; bk++) {
+        var bRaw = text.slice(all[bk].t.end, all[bk + 1].t.start).trim();
+        if (!/[,;]$/.test(bRaw)) return null;
+      }
+    }
+    var intro = text.slice(0, all[0].t.start);
+    var items = [[], []], labels = [[], []];
+    for (var k = 0; k < all.length; k++) {
+      var segEnd = k + 1 < all.length ? all[k + 1].t.start : text.length;
+      items[all[k].side].push(text.slice(all[k].t.end, segEnd));
+      labels[all[k].side].push(all[k].t.label);
+    }
+    /* Aakhiri item ke peeche "कूट (A B C D) :" jaisa suffix alag karo */
+    var suffix = '';
+    var lastSide = all[all.length - 1].side;
+    var lastRaw = items[lastSide][items[lastSide].length - 1];
+    var sufM = lastRaw.match(/^(.*?)([।.;—–-]\s*(?:(?:सही\s+)?कूट[^।]*|codes?\s*[:：]?[^।]*|choose\b[^।]*|correct\s+code\b[^।]*|उपर्युक्त[^।]*कूट[^।]*|से\s+सही\s+मिलान[^।]*|सही\s+मिलान\s+चुनिए[^।]*|मिलान\s+चुनिए[^।]*))\s*$/i)
+      || lastRaw.match(/^(.*?)(\s+(?:कूट\s*(?:\([^)]*\))?\s*[:：—–-]?|codes?\s*[:：]))\s*$/i);
+    if (sufM && sufM[1].trim()) {
+      items[lastSide][items[lastSide].length - 1] = sufM[1];
+      suffix = matchCleanItem(sufM[2]);
+    }
+    /* Dusre column ka header pehle column ke aakhiri item ke peeche
+       chipka hota hai ("...; Founder:" / "— राज्यपाल:") — alag karo */
+    var header1 = '', header2 = '';
+    var blockLR = L[L.length - 1].start < R[0].start;
+    function wordCount(s) { return matchTokensOf(s).length; }
+    if (blockLR) {
+      var lr = items[0][items[0].length - 1];
+      var hm = lr.match(/^(.*?)[;।—–\n]\s*([^;।—–\n]{2,50}?)\s*[:：—–-]?\s*$/)
+        || lr.match(/^(.*?),\s*([^,;।—–]{2,40}?)\s*$/);
+      if (hm && hm[1].trim()) {
+        var cand = matchCleanItem(hm[2]);
+        var headerish = /सूची|स्तंभ|स्तम्भ|कॉलम|list|column/i.test(cand)
+          || /[:：—–-]\s*$/.test(lr.trim()) || wordCount(cand) <= 3;
+        if (cand && wordCount(cand) <= 5 && headerish && !/\d/.test(cand)) {
+          var sepStrong = /[;।—–\n]\s*[^;।—–\n]*$/.test(lr);
+          if (sepStrong || /सूची|स्तंभ|स्तम्भ|कॉलम|list|column/i.test(cand)) {
+            items[0][items[0].length - 1] = hm[1]; header2 = cand;
+          }
+        }
+      }
+      if (!header2) {
+        var lr3 = items[0][items[0].length - 1];
+        var hm3 = lr3.match(/^(.*?)\s*\)\s*([^)]{2,50}?)\s*\(?\s*$/);
+        if (hm3 && hm3[1].trim() && /सूची|स्तंभ|स्तम्भ|कॉलम|list|column/i.test(hm3[2]) && wordCount(hm3[2]) <= 6) {
+          items[0][items[0].length - 1] = hm3[1]; header2 = matchCleanItem(hm3[2]);
+        }
+      }
+    }
+    /* Pehle column ka header intro ke aakhir me ("- Institution:" /
+       "सूची-I (पद) –" / ": संप्रदाय") */
+    var introClean = intro.replace(/[\s]+$/, '');
+    var h1m = introClean.match(/^(.*?[:：;—–-])\s*((?:सूची|स्तंभ|स्तम्भ|कॉलम|list|column)(?:[-\s]?(?:I{1,2}|1|2|A|B|अ|ब|क|ख))?\s*(?:\([^)]{0,40}\))?)\s*[:：—–-]?\s*$/i)
+      || introClean.match(/^(.*?[:：])\s*([^:：]{2,40}?)\s*[-—–]?\s*$/);
+    if (h1m && h1m[1].trim() && wordCount(h1m[2]) <= 5 && MATCH_KW.test(h1m[1])) {
+      header1 = matchCleanItem(h1m[2]); intro = h1m[1];
+    }
+    if (blockLR && !header2 && header1) {
+      var lr2 = items[0][items[0].length - 1];
+      var hm2 = lr2.match(/^(.*?),\s*([^,;।—–]{2,40}?)\s*$/);
+      if (hm2 && hm2[1].trim() && wordCount(hm2[2]) <= 3 && !/\d/.test(hm2[2])) {
+        items[0][items[0].length - 1] = hm2[1]; header2 = matchCleanItem(hm2[2]);
+      }
+    }
+    var cleanItems = items.map(function (col) { return col.map(matchCleanItem); });
+    if (cleanItems[0].some(function (x) { return !x; })
+      || cleanItems[1].some(function (x) { return !x; })) return null;
+    intro = intro.trim();
+    /* Token-preservation: original ke saare shabd exactly ek baar —
+       kuch ghata/badha to table nahi, purana richText */
+    var rebuilt = [intro, header1, header2, suffix].join(' ') + ' ' +
+      labels[0].join(' ') + ' ' + labels[1].join(' ') + ' ' +
+      cleanItems[0].join(' ') + ' ' + cleanItems[1].join(' ');
+    if (!matchSameTokens(text, rebuilt)) return null;
+    return { intro: intro, header1: header1, header2: header2, labels: labels, items: cleanItems, suffix: suffix };
+  }
+  function matchHtml(text, options) {
+    var p = null;
+    try { p = parseMatch(text, options); } catch (e) { p = null; }
+    if (!p) return richText(text);
+    var html = '';
+    if (p.intro) html += richText(p.intro);
+    html += '<table class="match-table">';
+    if (p.header1 || p.header2)
+      html += '<thead><tr><th>' + richText(p.header1) + '</th><th>' + richText(p.header2) + '</th></tr></thead>';
+    html += '<tbody>';
+    var rows = Math.max(p.items[0].length, p.items[1].length);
+    for (var r = 0; r < rows; r++) {
+      html += '<tr><td>' + (p.items[0][r] ? '<b>' + window.esc(p.labels[0][r]) + '.</b> ' + richText(p.items[0][r]) : '') +
+        '</td><td>' + (p.items[1][r] ? '<b>' + window.esc(p.labels[1][r]) + '.</b> ' + richText(p.items[1][r]) : '') + '</td></tr>';
+    }
+    html += '</tbody></table>';
+    if (p.suffix) html += richText(p.suffix);
+    return html;
+  }
   /* Current Affairs hamesha Hindi se shuru (v300) — pichhle test me
      English chuna tha to bhi CA Hindi me khulega; test ke andar
      button se English dekh sakte ho, wo chunav CA ke liye save nahi
@@ -720,7 +959,7 @@
       (q.caMonth ? ' • <span class="tag topic">CA अभ्यास: ' + window.esc(q.caMonth) + '</span>' : '') +
       (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
       langNoteHtml(v) +
-      '<div class="qtext">' + richText(v.q) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
+      '<div class="qtext">' + matchHtml(v.q, v.options) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
       '<div class="opts">' + v.options.map(function (o, di) {
         var oi = optionPerms[cur][di];
         return '<button type="button" class="opt' + (answers[cur] === oi ? ' sel' : '') + '" data-i="' + oi + '">' +
@@ -1022,7 +1261,7 @@
         (q.source && q.source !== 'practice' ? ' <span class="tag pyq">' + window.esc(window.cleanSource ? window.cleanSource(q.source) : q.source) + '</span>' : '') +
         (q.caMonth ? ' <span class="tag topic">CA अभ्यास: ' + window.esc(q.caMonth) + '</span>' : '') +
         (window.AppF ? window.AppF.qChips(q) : '') + '</div>' + langNoteHtml(v) +
-        '<div class="qtext">' + richText(v.q) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
+        '<div class="qtext">' + matchHtml(v.q, v.options) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
         '<div class="opts">' + v.options.map(function (o, di) {
           var oi = optionPerms[i][di];
           var cls = 'opt' + (oi === q.answer ? ' correct' : (oi === answers[i] ? ' wrong' : ''));
@@ -1230,6 +1469,20 @@
     var test = (window.TESTS || []).concat(window.GK_HUB_TESTS || []).filter(function (x) { return x.id === id; })[0];
     return test ? test.qids : null;
   }
+  /* v392 skeleton: pack/chunk load hote samay khaali screen ki jagah
+     prashn-card jaisa dhacha — student ko pata chale test khul raha hai.
+     Asli text bhi rakha hai (screen reader + dheema net). */
+  function skeletonHtml(note) {
+    return '<div class="skel" role="status" aria-busy="true" aria-label="प्रश्न लोड हो रहे हैं">' +
+      '<div class="skel-card" aria-hidden="true">' +
+      '<div class="skel-line w40"></div>' +
+      '<div class="skel-line"></div><div class="skel-line w80"></div>' +
+      '<div class="skel-btn"></div><div class="skel-btn"></div>' +
+      '<div class="skel-btn"></div><div class="skel-btn"></div>' +
+      '</div>' +
+      '<p class="sub" style="text-align:center;margin-top:14px">प्रश्न लोड हो रहे हैं…' +
+      (note ? ' ' + note : '') + '</p></div>';
+  }
   function loadError() {
     app.innerHTML = '<div class="empty"><h2>प्रश्न लोड नहीं हो पाए</h2>' +
       '<p>कोई बात नहीं — ऐसा कभी-कभी हो जाता है। आपका पिछला progress और अधूरा attempt सुरक्षित है। ' +
@@ -1245,6 +1498,7 @@
     var qids = neededQids();
     var missing = qids && qids.some(function (qid) { return !window.BANK_BY_ID[qid]; });
     if (qids && ((missing && window.loadForQids) || window.loadHindi)) {
+      app.innerHTML = skeletonHtml('');
       var prep = (missing && window.loadForQids) ? window.loadForQids(qids) : Promise.resolve();
       /* Hindi anuvaad pehle se load — Hindi mode me English prashn flash na ho */
       if (window.loadHindi) prep = prep.then(function () { return window.loadHindi().catch(function () {}); });
@@ -1266,7 +1520,7 @@
     .filter(function (x) { return x.id === bootId; })[0] || null;
   var gateBand = bootTest && window.Focus && !window.Focus.canStart(bootId);
   if (bootTest && !gateBand && window.loadTestPack) {
-    app.innerHTML = '<div class="empty"><h2>प्रश्न लोड हो रहे हैं…</h2><p>बस एक पल। पहली बार के बाद test offline भी चलेगा।</p></div>';
+    app.innerHTML = skeletonHtml('बस एक पल। पहली बार के बाद test offline भी चलेगा।');
     window.loadTestPack(bootId).then(function () { init(); }).catch(function () {
       /* Pack nahi aaya (offline pehli baar / purana cache): meta me qids
          nahi hain, isliye pehle poora tests data, phir chunk raasta */

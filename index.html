@@ -43,12 +43,21 @@ footer.site{min-height:220px}main{padding:26px 0 44px}
 .guest-bharti label{font-weight:800;flex:1 1 100%}
 .guest-bharti select{flex:1 1 200px;min-height:48px;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:#17233b;min-width:0}
 .guest-bharti .btn{min-height:48px;background:#fff;color:var(--blue-dark)!important}
+/*v392 P1: hero band first-screen me mila — purana naam, search, hero-stats, CA line yahin*/
+.first-screen .hero-old-name{margin:0 0 6px;font-size:14px;opacity:.9;color:#fff}
+.first-screen .hero-search{display:flex;gap:8px;margin:12px 0 0;max-width:none}
+.first-screen .hero-search input{flex:1;padding:12px 14px;border:0;border-radius:10px;font:inherit;min-width:0}
+.first-screen .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.first-screen .hero-stats .hstat{padding:8px 6px;min-width:0}
+.first-screen .loading-note{color:#fff}
+.first-screen .fs-ca{margin:10px 0 0;font-size:14.5px;opacity:.95}
+@media(max-width:560px){.first-screen .hero-stats{grid-template-columns:1fr 1fr}}
 .btn{display:inline-block;background:var(--blue);color:#fff!important;border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:center}
 #onboard:empty{min-height:180px}#part-revision:empty{min-height:120px}#hero-stats{min-height:76px}
 @media(max-width:720px){header.site{min-height:89px}body{padding-bottom:64px}}
 @media(max-width:560px){.first-screen{padding:14px 14px 12px}.fs-stats{gap:8px}.fs-stat{padding:8px 6px}.guest-bharti select,.guest-bharti .btn{flex:1 1 100%}}
 </style>
-<link rel="preload" as="style" href="assets/css/style.css?v=392" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="assets/css/style.css?v=392"></noscript>
+<link rel="preload" as="style" href="assets/css/style.css?v=393" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="assets/css/style.css?v=393"></noscript>
 <meta property="og:image" content="https://pyqghar.com/assets/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -65,7 +74,9 @@ footer.site{min-height:220px}main{padding:26px 0 44px}
 <header class="site" id="site-header"></header>
 <main class="home-main">
   <div class="wrap">
+    <!-- v392 P1: alag hero band hata, uski khaas cheezein first-screen me mili hain -->
     <section class="first-screen" aria-label="PYQ Ghar parichay">
+      <p class="sub hero-old-name"><b>PYQ Ghar</b> (पुराना Rajasthan PYQ) — नाम नया, पढ़ाई वही।</p>
       <h1>जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।</h1>
       <div class="fs-stats">
         <div class="fs-stat"><b>23</b><span>भर्तियाँ</span></div>
@@ -74,6 +85,9 @@ footer.site{min-height:220px}main{padding:26px 0 44px}
       </div>
       <p class="fs-free">सब कुछ FREE है — आधे test बिना login (<span data-count="freeTests">376</span> test), बाकी free login से (<span data-count="loginTests">374</span> test)।</p>
       <div class="guest-bharti" id="guest-bharti"></div>
+      <form class="hero-search" action="tests.html" method="get" role="search"><input name="q" type="search" placeholder="test खोजो — जैसे: भूगोल, पुलिस mock, पटवार" aria-label="test खोजो"><button class="btn ghost" type="submit">खोजो</button></form>
+      <div class="hero-stats" id="hero-stats"><span class="loading-note">load हो रहा है…</span></div>
+      <p class="fs-ca">PYQ असली पिछले पेपरों से हैं; करेंट अफेयर्स के 317 प्रश्न अभ्यास के लिए बनाए गए हैं — कोई झूठा वादा नहीं, बस रोज़ का साफ़ plan।</p>
     </section>
     <div id="resume-card"></div>
     <div id="aaj-kaam"></div>
@@ -115,7 +129,8 @@ footer.site{min-height:220px}main{padding:26px 0 44px}
          upar "आज का काम" hi ek card hai, koi feature/link hata nahi. -->
     <details class="coach-sec" id="byora">
       <summary><h2 class="sec">आज की पढ़ाई का पूरा ब्योरा</h2></summary>
-      <p class="sub">mission की गिनती, streak, score graph, चयन कोच, आज का रास्ता और रोज़ की report — सब यहीं है, बस एक जगह सिमटा हुआ।</p>
+      <p class="sub">आज का target, mission की गिनती, streak, score graph, चयन कोच, आज का रास्ता और रोज़ की report — सब यहीं है, बस एक जगह सिमटा हुआ।</p>
+      <div id="premium-card"></div>
       <div id="morning-msg"></div>
       <div id="daily-hub"></div>
       <div id="part-aaj"></div>
@@ -129,9 +144,9 @@ footer.site{min-height:220px}main{padding:26px 0 44px}
       <p>योजनाएँ, बजट, आर्थिक समीक्षा और ताज़ा सरकारी आँकड़े। बैंक में <b><span data-count="caTotal">—</span> Current Affairs प्रश्न</b> हैं — महीना-दर-महीना test और मिक्स्ड mock के साथ। विश्व Current Affairs नहीं है।</p>
       <div class="btn-row"><a class="btn" href="current-affairs.html">Current Affairs क्विज़ शुरू करो</a></div>
     </section>
-    <h2 class="sec home-sec">रोज़ का लक्ष्य और परीक्षा</h2>
-    <div id="premium-card"></div>
     <div id="exam-countdown"></div>
+    <details class="coach-sec">
+      <summary><h2 class="sec">परीक्षा Calendar और 20 दिन की रणनीति</h2></summary>
     <section class="panel" id="calendar">
       <h3 style="margin-top:0">परीक्षा Calendar</h3>
       <p><b>CET स्नातक परीक्षा: 16–18 जनवरी 2027</b> — <span id="cal-days">दिन गिने जा रहे हैं…</span></p>
@@ -150,24 +165,12 @@ footer.site{min-height:220px}main{padding:26px 0 44px}
       <p>पूरी रणनीति की PDF Telegram पर मिलेगी — join करने का यही कारण है।</p>
       <div class="btn-row"><a class="btn telegram" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer">Telegram join करो — PDF पाओ</a><a class="btn ghost" href="tests.html?type=mock">Full mock दो</a></div>
     </section>
-    <h2 class="sec home-sec">मेरी गलती और दोहराव</h2>
+    </details>
+    <details class="coach-sec">
+      <summary><h2 class="sec">मेरी गलती और दोहराव</h2></summary>
     <div id="part-revision"></div>
+    </details>
     <div data-saathi-card></div>
-  </div>
-</main>
-<section class="hero">
-  <div class="wrap">
-    <p class="sub hero-old-name"><b>PYQ Ghar</b> (पुराना Rajasthan PYQ) — नाम नया, पढ़ाई वही।</p>
-    <div class="free-badge">सब कुछ FREE है — आधे test बिना login, बाकी free login से।</div>
-    <h2>राजस्थान की 23 भर्तियों की FREE test series</h2>
-    <p>PYQ Ghar राजस्थान की 23 सरकारी भर्तियों की FREE test series website है — असली पिछले पेपर (PYQ) व्याख्या सहित, topic test और full mock। सब कुछ FREE है: 376 test बिना login, 374 test free login से। PYQ असली पिछले पेपरों से हैं; करेंट अफेयर्स के 317 प्रश्न अभ्यास के लिए बनाए गए हैं — कोई झूठा वादा नहीं, बस रोज़ का साफ़ plan।</p>
-    <div class="hero-cta"><a class="btn hero-primary" href="#bharti-chuno">अपनी भर्ती चुनो ↓</a><a class="btn saffron" href="meri-padhai.html#g8-hard">Hard Challenge — सिर्फ़ hard PYQ</a><a class="btn telegram" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg> टेलीग्राम चैनल से जुड़ो</a>
-    <form class="hero-search" action="tests.html" method="get" role="search"><input name="q" type="search" placeholder="test खोजो — जैसे: भूगोल, पुलिस mock, पटवार" aria-label="test खोजो"><button class="btn ghost" type="submit">खोजो</button></form></div>
-    <div class="hero-stats" id="hero-stats"><span class="loading-note">load हो रहा है…</span></div>
-  </div>
-</section>
-<main>
-  <div class="wrap">
     <!-- v243 organise: "sirf 5 raste" panel hataya — bottom/top nav wahi 5 raste har page par deta hai. -->
     <section class="panel demo-panel" id="demo-pyq">
       <p class="demo-tag">PYQ · 2nd Grade अध्यापक परीक्षा · 29.01.2023</p>
@@ -187,8 +190,8 @@ footer.site{min-height:220px}main{padding:26px 0 44px}
         <div class="btn-row"><a class="btn" href="#bharti-chuno">अपनी भर्ती का test शुरू करो</a></div>
       </div>
     </section>
-    <section class="panel tulna-panel">
-      <h2 class="sec" style="margin-top:0">बिना plan vs PYQ Ghar के साथ</h2>
+    <details class="coach-sec tulna-panel">
+      <summary><h2 class="sec">बिना plan vs PYQ Ghar के साथ</h2></summary>
       <div class="tulna-grid">
         <div class="tulna-col tulna-bina"><h3>बिना plan</h3><ul>
           <li>रोज़ सोचते रहो — आज क्या पढ़ूँ?</li><li>पढ़ा हुआ दोहराव न होने से भूल जाओ</li>
@@ -197,8 +200,9 @@ footer.site{min-height:220px}main{padding:26px 0 44px}
           <li>आज का काम एक card में, रोज़ छोटा लक्ष्य</li><li>गलती अपने आप जमा, सही समय पर दोहराव</li>
           <li>हर प्रश्न की हिंदी व्याख्या — सही क्यों; ज़्यादातर में गलत विकल्प की वजह भी</li><li>असली PYQ पेपर से असली स्तर की पहचान</li></ul></div>
       </div>
-    </section>
-    <h2 class="sec exam-sec" id="bharti-chuno">अपनी भर्ती चुनो — syllabus, test, PYQ, notes सब एक जगह</h2>
+    </details>
+    <details class="coach-sec" id="bharti-box">
+      <summary><h2 class="sec exam-sec" id="bharti-chuno">अपनी भर्ती चुनो — syllabus, test, PYQ, notes सब एक जगह</h2></summary>
     <div class="exam-grid">
       <article class="exam-card">
         <h3>चतुर्थ श्रेणी कर्मचारी</h3><div class="exam-meta">120 प्रश्न • 200 अंक • 2 घंटे</div>
@@ -533,7 +537,7 @@ footer.site{min-height:220px}main{padding:26px 0 44px}
         </div>
       </article>
     </div>
-    
+    </details>
 
     <!-- v243 organise: dohra 23-chip panel hataya — upar 23 bharti card pehle se hain. -->
     <details class="all-tests"><summary class="more-sum">सभी test देखो — PYQ पेपर, topic test, full mock (<span data-count="testsTotal">—</span> test पीछे हैं, mission आगे है)</summary>
@@ -566,14 +570,14 @@ footer.site{min-height:220px}main{padding:26px 0 44px}
 <script defer src="data/gk-hub-data.js?v=185"></script>
 <script defer src="data/site-counts.js?v=307"></script>
 <script defer src="data/vacancy.js?v=185"></script>
-<script defer src="assets/js/common.js?v=392"></script>
+<script defer src="assets/js/common.js?v=393"></script>
 <script defer src="assets/js/focus.js?v=307"></script>
 <script defer src="assets/js/cards.js?v=220"></script>
 <script defer src="assets/js/coach-core.js?v=220"></script>
 <script defer src="assets/js/home.js?v=220"></script><script defer src="assets/js/personal-report.js?v=220"></script><script defer src="assets/js/ux-upgrade.js?v=220"></script><script defer src="assets/js/top10.js?v=258"></script>
 <script defer src="assets/js/guide8.js?v=258"></script><script defer src="assets/js/premium.js?v=220"></script>
 <script defer src="assets/js/share.js?v=220"></script><script defer src="assets/js/saathi.js?v=258"></script>
-<script defer src="assets/js/organise.js?v=321"></script>
+<script defer src="assets/js/organise.js?v=393"></script>
 <script src="data/analytics-config.js" defer></script>
 <script src="assets/js/analytics.js" defer></script>
 </body>

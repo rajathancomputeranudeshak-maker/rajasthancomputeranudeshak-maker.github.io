@@ -1612,3 +1612,24 @@ img,svg,video,table,pre{max-width:100%}
 }
 .lang-cover{font-size:13px;color:var(--muted);margin:6px 0 0}
 .legend i.lg-cur{background:transparent!important;outline:2.5px solid var(--blue);outline-offset:1px}
+
+/* ===== v392 match-table + skeleton ===== */
+/* Match prashn ki do-column table: fixed layout taaki 320px par bhi
+   bahar na nikle, lambe shabd cell ke andar hi tutein */
+.match-table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0 4px;font-size:.94em;font-weight:500}
+.match-table th,.match-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;overflow-wrap:break-word;word-break:normal}
+.match-table th{background:var(--bg);font-weight:700}
+.match-table tbody tr:nth-child(even) td{background:var(--bg)}
+.qtext .match-table{white-space:normal}
+/* Loading skeleton: prashn-card jaisa dhacha, halki chamak */
+.skel{max-width:760px;margin:8px auto}
+.skel-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.skel-line,.skel-btn{border-radius:8px;background:linear-gradient(90deg,var(--line) 25%,var(--bg) 50%,var(--line) 75%);background-size:200% 100%;animation:skel-shimmer 1.4s ease-in-out infinite}
+.skel-line{height:16px;margin:0 0 12px}
+.skel-line.w40{width:40%}
+.skel-line.w80{width:80%}
+.skel-btn{height:48px;margin:14px 0 0;border-radius:12px}
+@keyframes skel-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skel-line,.skel-btn{animation:none}}
+
+.skel-line.w70{width:70%}.skel-line.w100{width:100%}.test-grid .loading-note{grid-column:1/-1}
