@@ -17,7 +17,7 @@
     return { isWebView: wv, app: app, isIOS: ios,
       saveData: conn.saveData === true || /^(slow-)?2g$/.test(conn.effectiveType || '') };
   })();
-  window.SITE_VER = 'v414';
+  window.SITE_VER = 'v415';
 
   /* v411 native dialog hatao: alert/confirm/prompt WebView/phone par
      sabse kharab dikhte the. Site ka apna Hindi dialog — ek samay ek,
@@ -241,7 +241,7 @@
   window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
-  window.DATA_VER = 'd361';
+  window.DATA_VER = 'd362';
   /* v380 shaq-safai (Vishal aadesh 2027-01-02): saari verification ke baad
      bhi shaq wale 199 prashn bank/test se hate; pakke 16 ke
      option-why/vyakhya sudhre. Suchi data/removed-shaq.js me bhi hai.
