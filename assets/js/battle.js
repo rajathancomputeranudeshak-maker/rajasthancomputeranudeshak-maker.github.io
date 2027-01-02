@@ -42,7 +42,7 @@
     '.bt-start:disabled{background:#b9c4cc;color:#5a6a72;cursor:not-allowed}' +
     '.bt-mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     '.bt-mode label{border:3px solid #d7dee4;border-radius:16px;padding:14px 10px;cursor:pointer;text-align:center;background:#fff}' +
-    '.bt-mode input{display:none}.bt-mode label.on-live{border-color:#12b76a;background:#e9fdf3}' +
+    '.bt-mode input{position:absolute;opacity:0;width:1px;height:1px}.bt-mode label:focus-within{outline:3px solid #1D4ED8;outline-offset:2px}.bt-mode label.on-live{border-color:#12b76a;background:#e9fdf3}' +
     '.bt-mode label.on-sus{border-color:#7b2ff7;background:#f4edff}' +
     '.bt-top{background:linear-gradient(135deg,#1a2a6c,#b21f1f 60%,#fdbb2d);color:#fff;border-radius:16px;padding:14px}' +
     '.bt-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}' +
@@ -348,6 +348,14 @@
       if (hbTimer) clearInterval(hbTimer);
       hbTimer = setInterval(function () { wsSend('phoenix', 'heartbeat', {}); }, 25000);
       if (syncTimer) clearInterval(syncTimer);
+      if (!window.__btVis) { window.__btVis = true;
+        document.addEventListener('visibilitychange', function () {
+          if (!S || document.hidden) return;
+          try { presenceTrack(); broadcast('sync', { sync: mySync() }); } catch (e) {}
+          if (!S.connected) { try { connect(); } catch (e) {} }
+          if (typeof tick === 'function') { try { tick(); } catch (e) {} }
+        });
+      }
       syncTimer = setInterval(function () {
         if (!S || S.finished || !S.connected) return;
         presenceTrack();

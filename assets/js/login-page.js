@@ -238,7 +238,7 @@
       msg('auth-msg', 'इस account से दूसरे phone पर login हो गया है, इसलिए यहाँ बंद हो गया। एक account एक ही phone पर चलता है। आपकी प्रगति इस phone में सुरक्षित है — दोबारा login करने पर यही phone चालू हो जाएगा और दूसरा बंद।', false);
     }
   } catch (e) {}
-  if (/FBAN|FBAV|Instagram|Telegram|Line\/|; wv\)/i.test(navigator.userAgent)) { var _gb=$('google-box'); if(_gb)_gb.hidden=true; msg('auth-msg','App के अंदर Google login नहीं चलता — email OTP से login करो, या page Chrome में खोलो।',false); }
+  if ((window.PYQEnv && PYQEnv.isWebView) || /FBAN|FBAV|Instagram|Telegram|WhatsApp|Messenger|Line\/|; wv\)/i.test(navigator.userAgent)) { var _gb=$('google-box'); if(_gb)_gb.hidden=true; msg('auth-msg','App के अंदर Google login नहीं चलता — email OTP से login करो, या link copy करके Chrome/Safari में खोलो: ' + location.origin + location.pathname, false); }
   else if (window.Auth.googleEnabled && window.Auth.googleEnabled()) {
     $('google-box').hidden = false;
     $('google-btn').addEventListener('click', function () { if($('google-btn').disabled)return; $('google-btn').disabled=true; setTimeout(function(){$('google-btn').disabled=false;},5000);

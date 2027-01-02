@@ -187,7 +187,7 @@
 
   /* --- Autosave / resume: ek map, per test id. Coach dynamic aur wrong-retry me
      qids match check hota hai — sawal badal gaye hon to purana save bekaar. --- */
-  var SAVE_KEY = 'ssca_attempt_inprogress_v1';
+  var SAVE_KEY = 'ssca_attempt_inprogress_v1'; var saveWarned = false;
   function readSaveMap() {
     try {
       var m = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
@@ -210,8 +210,19 @@
         qids: questions.map(function (q) { return q.id; }), savedAt: Date.now(), attemptId: attemptId,
         qTimes: qTimes.map(function (x) { return Math.round(x * 10) / 10; })
       };
+      var cutoff = Date.now() - 7 * 24 * 3600 * 1000;
+      Object.keys(map).forEach(function (k) { if (k !== test.id && (!map[k] || (map[k].savedAt || 0) < cutoff)) delete map[k]; });
       localStorage.setItem(SAVE_KEY, JSON.stringify(map));
-    } catch (e) { /* storage full/blocked: test bina autosave ke chalta rahe */ }
+      saveWarned = false;
+    } catch (e) {
+      if (!saveWarned) { saveWarned = true;
+        var w = document.getElementById('save-warn');
+        if (!w) { w = document.createElement('div'); w.id = 'save-warn'; w.className = 'panel';
+          w.setAttribute('role', 'alert'); w.style.cssText = 'border:2px solid #b45309;margin:10px 0';
+          w.textContent = '⚠️ जवाब phone में save नहीं हो पा रहे — browser storage भरा है या इस app में बंद है। test पूरा करके परिणाम का screenshot ले लो, और Chrome में खोलकर जगह खाली करो।';
+          var qa = document.getElementById('q-area'); if (qa && qa.parentNode) qa.parentNode.insertBefore(w, qa); }
+      }
+    }
   }
   function clearSaved() {
     try {
@@ -980,14 +991,14 @@
       (q.caMonth ? ' • <span class="tag topic">CA अभ्यास: ' + window.esc(q.caMonth) + '</span>' : '') +
       (window.AppF ? window.AppF.qChips(q) : '') + '</div>' +
       langNoteHtml(v) +
-      '<div class="qtext">' + matchHtml(v.q, v.options) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
-      '<div class="opts">' + v.options.map(function (o, di) {
+      '<div class="qtext"' + (v.en ? ' lang="en"' : '') + '>' + matchHtml(v.q, v.options) + '</div>' + (window.renderFigure ? window.renderFigure(q) : '') +
+      '<div class="opts" role="group" aria-label="विकल्प"' + (v.en ? ' lang="en"' : '') + '>' + v.options.map(function (o, di) {
         var oi = optionPerms[cur][di];
-        return '<button type="button" class="opt' + (answers[cur] === oi ? ' sel' : '') + '" data-i="' + oi + '">' +
-          '<span class="letter">' + LETTERS[di] + '</span><span>' + richText(o) + '</span></button>';
+        return '<button type="button" class="opt' + (answers[cur] === oi ? ' sel' : '') + '" data-i="' + oi + '" aria-pressed="' + (answers[cur] === oi) + '">' +
+          '<span class="letter">' + LETTERS[di] + (answers[cur] === oi ? ' ✓' : '') + '</span><span>' + richText(o) + '</span></button>';
       }).join('') +
       (omrMode
-        ? '<button type="button" class="opt e-opt' + (eMarked[cur] ? ' sel' : '') + '" data-e="1">' +
+        ? '<button type="button" class="opt e-opt' + (eMarked[cur] ? ' sel' : '') + '" data-e="1" aria-pressed="' + !!eMarked[cur] + '">' +
           '<span class="letter">E</span><span>प्रयास नहीं किया (E)</span></button>'
         : '') +
       '</div>' +
@@ -1005,9 +1016,12 @@
     Array.prototype.forEach.call(document.querySelectorAll('.opt'), function (b) {
       b.addEventListener('click', function () {
         if (paused || submitting || finished) return;
-        if (b.getAttribute('data-e')) { answers[cur] = -1; eMarked[cur] = true; }
-        else { answers[cur] = parseInt(b.getAttribute('data-i'), 10); eMarked[cur] = false; }
+        var wasE = !!b.getAttribute('data-e'), wasI = b.getAttribute('data-i');
+        if (wasE) { answers[cur] = -1; eMarked[cur] = true; }
+        else { answers[cur] = parseInt(wasI, 10); eMarked[cur] = false; }
         renderQ(); renderPalette(); saveAttempt();
+        var nb = document.querySelector(wasE ? '.opt[data-e]' : '.opt[data-i="' + wasI + '"]');
+        if (nb) nb.focus({ preventScroll: true }); /* keyboard/SR focus body par na gire */
       });
     });
     var prev = document.getElementById('prev-btn');
@@ -1166,7 +1180,7 @@
     }
     document.body.classList.remove('attempt-live', 'strict-paused');
     clearInterval(timerInt); clearInterval(autosaveInt);
-    clearSaved();
+    /* v407 P0: clearSaved addAttempt ki pushti ke BAAD — pehle hatane se quota/crash par attempt kho jaata tha */
     var confirmBg2 = document.getElementById('confirm-bg');
     if (confirmBg2) confirmBg2.classList.remove('show'); /* timer-auto-submit par modal result ke upar na ruke */
     updatePauseUi();
@@ -1209,13 +1223,15 @@
       qids: questions.map(function(q){return q.id;}), answers: answers.slice(), eMarkedArr: eMarked.slice(), optionPerms: optionPerms.map(function(x){return x.slice();}),
       perQ: perQ, negative: test.negative, exam: test.exam||null, type: test.type||null, auto: !!auto
     });
+    if (addedAttempt !== null) clearSaved(); /* save pusht tabhi in-progress hatao */
     try { history.replaceState(null, '', 'test.html?id=' + encodeURIComponent(test.id) + '&result=' + encodeURIComponent(attemptId || '')); } catch (e) {}
-    if (addedAttempt !== false && timeA && window.F389) { window.F389.saveTimeAnalysis(timeA); window.F389.markDone(questions, answers); }
-    if (addedAttempt !== false && window.AppF) window.AppF.recordFinish(test, percent);
-    if (addedAttempt !== false && window.Coach) {
+    try { if (window.Auth && Auth.scheduleSync) Auth.scheduleSync(); } catch (e) {}
+    if (addedAttempt === true && timeA && window.F389) { window.F389.saveTimeAnalysis(timeA); window.F389.markDone(questions, answers); }
+    if (addedAttempt === true && window.AppF) window.AppF.recordFinish(test, percent);
+    if (addedAttempt === true && window.Coach) {
       window.Coach.recordResult(test, questions, answers, eMarked);
     }
-    if (addedAttempt !== false && window.Guide8) window.Guide8.recordResult(questions, answers, eMarked);
+    if (addedAttempt === true && window.Guide8) window.Guide8.recordResult(questions, answers, eMarked);
     if (!window.Coach) {
       window.Store.addWrong(wrongIds);
       window.Store.removeWrong(rightIds);
@@ -1349,6 +1365,9 @@
     }
 
     app.innerHTML =
+      (addedAttempt === null
+        ? '<div class="panel" role="alert" style="border:2px solid #b91c1c;margin-bottom:14px">⚠️ परिणाम phone में save नहीं हो पाया — storage भरा है। इस screen का screenshot ले लो, जगह खाली करके test फिर खोलो, जवाब यहीं सुरक्षित रखे हैं।</div>'
+        : (!navigator.onLine ? '<div class="panel" style="margin-bottom:14px">इंटरनेट नहीं है — परिणाम इसी phone में सुरक्षित है, net आते ही अपने आप sync होगा।</div>' : '')) +
       '<div class="score-hero"><div>' + (auto ? 'समय समाप्त — test जमा हो गया' : 'test पूर्ण') + '</div>' +
       '<div class="big">' + score + ' / ' + test.marks + '</div>' +
       '<div>' + window.esc(test.title) + ' • ' + percent + '%' +
@@ -1495,7 +1514,7 @@
      micro-sheet slot bhar jaata hai. data/pyq-repeat.js test page par
      koi istemaal hi nahi karta tha (sirf coach/analysis) — poori tarah
      hataya. Student data isse chhua nahi jaata. */
-  if (window.loadDataLazy) {
+  if (window.loadDataLazy && !(window.PYQEnv && PYQEnv.saveData)) { /* v407: data-saver/2G par 1MB idle download nahi */
     if (test.type === 'topic' && !window.NOTES) window.loadDataLazy('data/notes.js').then(function () {
       var slot = document.getElementById('micro-sheet-slot');
       if (slot && !slot.innerHTML) slot.innerHTML = microSheetHtml();

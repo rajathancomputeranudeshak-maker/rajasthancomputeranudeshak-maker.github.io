@@ -923,6 +923,7 @@
         if (localDirty()) syncNow().catch(function () {});
       });
       setInterval(scheduleSync, 5 * 60 * 1000);
+      window.addEventListener('online', function () { if (localDirty()) syncNow().then(paintHeader).catch(function () {}); }); /* v407: net wapas = turant sync */
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

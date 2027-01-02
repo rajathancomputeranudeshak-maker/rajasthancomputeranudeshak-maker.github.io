@@ -5,7 +5,19 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v406';
+  /* v407 mobile audit: WebView pehchan (Telegram/WhatsApp/Instagram/iOS in-app)
+     + Save-Data/2G par bhaari idle download rokne ka ek sanket */
+  window.PYQEnv = (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua);
+    var app = /Telegram/i.test(ua) ? 'telegram' : /WhatsApp/i.test(ua) ? 'whatsapp'
+      : /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV|Messenger/i.test(ua) ? 'facebook' : '';
+    var wv = !!app || /; wv\)/.test(ua) || (ios && /AppleWebKit/.test(ua) && /Mobile\//.test(ua) && !/Safari\//.test(ua));
+    var conn = navigator.connection || {};
+    return { isWebView: wv, app: app, isIOS: ios,
+      saveData: conn.saveData === true || /^(slow-)?2g$/.test(conn.effectiveType || '') };
+  })();
+  window.SITE_VER = 'v407';
   window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
@@ -579,11 +591,21 @@
   /* --- Storage: attempts + wrong notebook --- */
   var KEY = 'ssca_attempts_v1', WKEY = 'ssca_wrong_v1', SKEY = 'ssca_skipped_v1';
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
-  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 
   window.Store = {
     attempts: function () { return read(KEY, []); },
-    addAttempt: function (a) { var all = read(KEY, []); if (a.attemptId && all.some(function(x){return x.attemptId===a.attemptId;})) return false; all.push(a); if (all.length>500) all=all.slice(-500); write(KEY, all); return true; },
+    addAttempt: function (a) {
+      var all = read(KEY, []);
+      if (a.attemptId && all.some(function (x) { return x.attemptId === a.attemptId; })) return false; /* pehle se save */
+      all.push(a); if (all.length > 500) all = all.slice(-500);
+      if (!write(KEY, all)) { /* quota: purane aadhe hata kar ek baar aur */
+        all = all.slice(-150);
+        if (!write(KEY, all)) return null; /* save nahi hua — caller chetaavni de */
+      }
+      var back = read(KEY, []); /* read-back pushti: chup-chaap kho na jaaye */
+      return (!a.attemptId || back.some(function (x) { return x.attemptId === a.attemptId; })) ? true : null;
+    },
     bestFor: function (testId) {
       var best = null;
       read(KEY, []).forEach(function (a) {

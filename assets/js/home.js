@@ -257,6 +257,7 @@
       document.body.appendChild(sc);
     });
   }
-  if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 4000 });
+  if (window.PYQEnv && PYQEnv.saveData) { /* data-saver: idle bhaari script nahi */ }
+  else if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 4000 });
   else setTimeout(load, 2500);
 })();
