@@ -1,14 +1,14 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v400';
+var CACHE = 'ssca-test-series-v401';
 var DATA_CACHE = 'pyqghar-data-v1'; /* data chunk + test pack cache update par nahi mit-ta */
 var PRECACHE = [
-  './', 'index.html', 'tests.html', 'test.html', 'battle.html', 'login.html', '404.html', 'rajasthan-map.html',
-  'assets/css/style.css?v=395',
-  'assets/js/common.js?v=399', 'assets/js/attempt.js?v=399', 'assets/js/battle.js?v=399',
-  'assets/js/focus.js?v=307', 'assets/js/cards.js?v=399', 'assets/js/app-features.js?v=220',
-  'assets/js/figure.js?v=220', 'assets/js/share.js?v=220', 'assets/js/tests.js?v=395',
-  'assets/js/organise.js?v=321', 'assets/js/auth.js?v=300', 'assets/js/login-page.js?v=300',
+  'index.html', 'tests.html', 'test.html', 'battle.html', 'login.html', '404.html', 'rajasthan-map.html',
+  'assets/css/style.css?v=398',
+  'assets/js/common.js?v=400', 'assets/js/attempt.js?v=400', 'assets/js/battle.js?v=400',
+  'assets/js/focus.js?v=398', 'assets/js/cards.js?v=400', 'assets/js/app-features.js?v=220',
+  'assets/js/figure.js?v=220', 'assets/js/share.js?v=398', 'assets/js/tests.js?v=395',
+  'assets/js/organise.js?v=393', 'assets/js/auth.js?v=400', 'assets/js/login-page.js?v=400',
   'data/tests-meta.js?v=185', 'data/bank-index.js?v=185', 'data/gk-hub-data.js?v=185',
   'data/site-counts.js?v=307', 'data/auth-config.js?v=250',
   'favicon.svg', 'manifest.webmanifest'
@@ -27,6 +27,15 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== DATA_CACHE && k !== 'ssca-offline-' + CACHE.replace('ssca-test-series-', ''); }).map(function (k) { return caches.delete(k); }));
+  }).then(function () {
+    /* v400 SRE: DATA_CACHE bina seema badhta tha — purane pack saaf,
+       aakhri 250 entry rakho taaki quota par poora cache na ude */
+    return caches.open(DATA_CACHE).then(function (c) {
+      return c.keys().then(function (reqs) {
+        var extra = reqs.slice(0, Math.max(0, reqs.length - 250));
+        return Promise.all(extra.map(function (r) { return c.delete(r); }));
+      });
+    }).catch(function () { return null; });
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (event) {

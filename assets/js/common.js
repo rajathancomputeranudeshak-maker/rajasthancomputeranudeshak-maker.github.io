@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v399';
+  window.SITE_VER = 'v400';
   window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
@@ -974,7 +974,7 @@
   if (header) {
     header.innerHTML =
       '<div class="wrap"><div class="header-in">' +
-      '<a class="logo" href="./"><img class="logo-mark" src="' + ROOT + 'assets/logo-mark.svg" alt="PYQ Ghar — जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।" width="174" height="60"></a>' +
+      '<a class="logo" href="./"><img class="logo-mark" src="' + ROOT + 'assets/logo-mark.svg" alt="PYQ Ghar — जहाँ हर ग़लती, सिलेक्शन की तैयारी बनती है।" width="58" height="39"></a>' +
       '<a class="header-tg" href="https://t.me/Pyqghar" target="_blank" rel="noopener noreferrer" title="टेलीग्राम चैनल से जुड़ो" aria-label="टेलीग्राम चैनल से जुड़ो"><svg class="tg-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.9z"/></svg><span class="tg-txt">टेलीग्राम से जुड़ो</span></a>' +
       '<span class="font-pair" role="group" aria-label="अक्षर का आकार"><button type="button" class="pref-btn font-btn" id="hdr-font-down" title="अक्षर छोटे करो" aria-label="अक्षर छोटे करो">A−</button><button type="button" class="pref-btn font-btn" id="hdr-font-up" title="अक्षर बड़े करो" aria-label="अक्षर बड़े करो">A+</button></span>' +
       '<a class="pref-btn header-search" href="tests.html" title="test खोजो" aria-label="test खोजो">' + window.t('search') + '</a>' +

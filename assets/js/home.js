@@ -247,3 +247,16 @@
     setTimeout(function () { obs.disconnect(); }, 15000);
   }
 })();
+
+/* v400 SRE: guide8+saathi homepage pehle load se bahar — band hisse
+   ke hain, idle samay par aayenge, feature waisa hi chalega */
+(function () {
+  function load() {
+    ['assets/js/guide8.js?v=400', 'assets/js/saathi.js?v=400'].forEach(function (src) {
+      var sc = document.createElement('script'); sc.src = src; sc.defer = true;
+      document.body.appendChild(sc);
+    });
+  }
+  if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 4000 });
+  else setTimeout(load, 2500);
+})();

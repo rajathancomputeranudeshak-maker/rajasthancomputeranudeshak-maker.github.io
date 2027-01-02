@@ -380,15 +380,16 @@
       refreshLiveUI();
       if (!wsClosedByUs) scheduleReconnect();
     };
-    ws.onerror = function () { try { ws.close(); } catch (e) {} };
+    ws.onerror = function () { try { myWs.close(); } catch (e) {} };
   }
   function scheduleReconnect() {
     if (reTimer || !S || S.finished) return;
-    var wait = Math.min(8000, 1000 * Math.pow(2, reTry++));
+    var wait = Math.min(8000, 1000 * Math.pow(2, reTry++)) + Math.floor(Math.random()*700); /* jitter: sab phone ek saath na takrayen */
     reTimer = setTimeout(function () { reTimer = null; if (S && !S.finished) connect(); }, wait);
   }
   function disconnect() {
     wsClosedByUs = true;
+    if (typeof tickTimer !== 'undefined' && tickTimer) { clearInterval(tickTimer); tickTimer = null; }
     if (hbTimer) clearInterval(hbTimer);
     if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
     if (reTimer) { clearTimeout(reTimer); reTimer = null; }
@@ -577,9 +578,16 @@
     var list = playerList();
     return list.length >= 2 && list.every(function (p) { return p.submitted; });
   }
+  var _lobbySig = '';
   function refreshLiveUI() {
     if (!S || S.finished) return;
-    if (S.phase === 'lobby') showLobby(true);
+    if (S.phase === 'lobby') {
+      /* v400 SRE: har sync par poora lobby dobara mat banao — sirf
+         roster/ready/connected badle tabhi (tap/focus bachega) */
+      var sig = [S.connected?1:0, S.role, Object.keys(S.players||{}).sort().map(function(k){var q=S.players[k]||{};return k+':'+(q.ready?1:0)+':'+(q.present===false?0:1)+':'+(q.name||'');}).join(',')].join('|');
+      if (sig === _lobbySig && document.getElementById('bt-ready')) return;
+      _lobbySig = sig; showLobby(true);
+    }
     else if (S.phase === 'play') updateHud();
     else if (S.phase === 'waiting') showWaiting(true);
   }
