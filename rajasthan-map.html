@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com https://checkout.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://yenqyilddlxlohgyqqky.supabase.co wss://yenqyilddlxlohgyqqky.supabase.co https://*.google-analytics.com https://www.googletagmanager.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://checkout.razorpay.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self' blob:; media-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+pHUa7IGbrKXqGle7QepArCfAttMYv/gioEUQW6dhNY=' 'sha256-/VQa/fej0pDDacO3eiWgzZWm356AFe7/rWy6RY5RL+Y=' 'sha256-7q+wfEsdnVawWPkBuaZge4fCGUA/icx4Fn1351TD2c4=' 'sha256-8UIUAuIdPqhicaAtMhPXbnBNCGBLYwp9LdDkhrWt3K4=' 'sha256-UGz81mCW2UtMrMm5YcxwCGhN7637SJeasuuDuIC306o=' 'sha256-aWDNjAuzFb0sjZ0hrPlDWH6CdWGXSAMLxyeu2uEZ+hU=' 'sha256-mtZeYD9sp61QVMbylSYVLiwSWCDgg7Ml/ZUhzoPfP0g=' 'sha256-qFi6uhNq72pd3pM4CoXfXmZ2J1qWS+2OB02iI4g2FXo=' 'sha256-sS3ymbSWPZKPDdL2vuHQZo6VdTNoSkVt5415cUdz5ts=' https://www.googletagmanager.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://yenqyilddlxlohgyqqky.supabase.co wss://yenqyilddlxlohgyqqky.supabase.co https://*.google-analytics.com https://www.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self' blob:; media-src 'self' blob: data:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta charset="UTF-8">
@@ -142,7 +142,7 @@
 <footer class="site" id="site-footer"></footer>
 <script src="data/auth-config.js?v=250"></script>
 <script defer src="data/site-counts.js?v=307"></script>
-<script defer src="assets/js/common.js?v=393"></script>
+<script defer src="assets/js/common.js?v=399"></script>
 <script>
 /* New Year Offer lock — target pura hone par UNLOCKED true karke 1 card push.
    8 Jan 2027 se apne aap sabke liye khul jayega (CET se pehle revision mile).
@@ -210,8 +210,9 @@ function mapOfferStart(){
       .then(function(r){return r.ok?r.json():null;})
       .then(function(rows){
         var v=rows&&rows[0]&&rows[0].value;
-        if(v){['unlocked','telegramStart','telegramTarget','instagramStart','instagramTarget'].forEach(function(k){
-          if(v[k]!=null)MAP_OFFER[k]=v[k];});}
+        if(v){if(v.unlocked!=null)MAP_OFFER.unlocked=!!v.unlocked;
+          ['telegramStart','telegramTarget','instagramStart','instagramTarget'].forEach(function(k){
+          var num=Number(v[k]); if(v[k]!=null&&isFinite(num)&&num>=0)MAP_OFFER[k]=Math.round(num);});}
         go();
       }).catch(go);
   }catch(e){go();}
