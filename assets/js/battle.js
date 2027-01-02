@@ -1050,17 +1050,33 @@
     if (mine.score > bestOther) verdict = '🏆 तुम जीत गए!';
     else if (mine.score < bestOther) verdict = '🏆 ' + esc(top.name) + ' जीत गया';
     else verdict = '🤝 मुक़ाबला बराबर रहा';
+    /* v410 shared-rank: ank + tiebreak (galat ginati, samay) teeno barabar
+       hon to ek hi rank/medal (1,1,3). Sirf ank barabar par tiebreak alag
+       ho to rank alag — sort wala hi kram. */
+    function rankOf(p) {
+      var used = function (x) { return (x.submit && x.submit.used != null) ? x.submit.used : null; };
+      return 1 + list.filter(function (x) {
+        if (Math.round(x.score * 100) !== Math.round(p.score * 100)) return Math.round(x.score * 100) > Math.round(p.score * 100);
+        if (x.wrong !== p.wrong) return x.wrong < p.wrong;
+        var xu = used(x), pu = used(p);
+        if (xu == null && pu == null) return false;
+        if (xu == null) return false;
+        if (pu == null) return true;
+        return xu < pu;
+      }).length;
+    }
     applyResult(S.code, mine.score, bestOther);
     saveHistory({ code: S.code, at: Date.now(), mode: S.mode, n: S.n,
       result: mine.score > bestOther ? 'win' : mine.score < bestOther ? 'loss' : 'draw',
       myScore: mine.score, myAcc: accText(mine.correct, mine.wrong),
-      rank: list.indexOf(mine) + 1, total: list.length,
+      rank: rankOf(mine), total: list.length,
       opponents: others.map(function (p) { return { name: p.name, score: p.score, acc: accText(p.correct, p.wrong) }; }) });
     saveSession();
     var medals = ['🥇', '🥈', '🥉'];
     var rankHtml = list.map(function (p, i) {
-      return '<div class="bt-prow' + (p.me ? ' me' : '') + (i === 0 ? ' first' : '') + '">' +
-        '<span class="bt-rank">' + (medals[i] || (i + 1)) + '</span>' +
+      var rk = rankOf(p);
+      return '<div class="bt-prow' + (p.me ? ' me' : '') + (rk === 1 ? ' first' : '') + '">' +
+        '<span class="bt-rank">' + (medals[rk - 1] || rk) + '</span>' +
         '<span class="bt-ava" style="background:' + avaColor(p.name) + '">' + esc(String(p.name || '?').slice(0, 1)) + '</span>' +
         '<span style="flex:1;min-width:0"><b>' + esc(p.name) + '</b>' + (p.role === 'host' ? ' 🏠 Host' : '') + (p.me ? ' (तुम)' : '') +
         '<br><small>⭐ <b>' + scoreText(p.score) + ' अंक</b> · ✅ सही ' + p.correct + ' · ❌ गलत ' + p.wrong +
@@ -1069,7 +1085,8 @@
         statusChip(p) + '</div>';
     }).join('');
     var shareText = '⚔️ PYQ Ghar Battle का result आ गया! 🏆\n' + list.map(function (p, i) {
-      return (medals[i] || (i + 1) + '.') + ' ' + p.name + ' — ' + scoreText(p.score) + ' अंक (Accuracy ' + accText(p.correct, p.wrong) + ')';
+      var rk = rankOf(p);
+      return (medals[rk - 1] || rk + '.') + ' ' + p.name + ' — ' + scoreText(p.score) + ' अंक (Accuracy ' + accText(p.correct, p.wrong) + ')';
     }).join('\n') + '\n🔥 अगला मुक़ाबला तुमसे! 2 से 10 दोस्त, असली PYQ प्रश्न, बिल्कुल FREE — हिम्मत है तो आ जाओ! 😎';
     var rematchHtml;
     if (S.role === 'host') {

@@ -69,8 +69,22 @@
   pyqHtml += '<p style="margin-top:14px"><a class="btn ghost" href="pyq.html">सभी PYQ पेपर देखें →</a></p>';
   document.getElementById('pyq-highlight').innerHTML = pyqHtml;
 
-  /* Selection Coach banner */
+  /* Selection Coach banner — v410: coach-core pehle load se bahar (idle par
+     aata hai), tab tak imaandar placeholder/generic banner, phir asal. */
+  function renderCoachBanner() {
   var banner = document.getElementById('coach-banner');
+  if (!banner) return;
+  if (!window.Coach) {
+    var hasCoach = false;
+    try { hasCoach = !!(localStorage.getItem('ssca_coach_profile_v1') || localStorage.getItem('ssca_coach_diagnostic_v1')); } catch (e) {}
+    banner.innerHTML = hasCoach
+      ? '<div class="coach-banner"><div class="coach-banner-txt"><h3>चयन कोच</h3><p>आज का mission load हो रहा है…</p></div></div>'
+      : '<div class="coach-banner"><div class="coach-banner-txt">' +
+        '<h3>चयन कोच — शून्य से चयन तक का निजी कोच</h3>' +
+        '<p>50 प्रश्न का डायग्नोस्टिक test दें, कोच आपके कमज़ोर विषय पहचानकर रोज़ का mission, आपके स्तर के हिसाब से test और 180 दिन का plan बनाएगा।</p></div>' +
+        '<a class="btn saffron" href="coach.html">चयन कोच शुरू करें</a></div>';
+    return;
+  }
   if (banner && window.Coach) {
     var prof = window.Coach.profile();
     var diag = window.Coach.diagnostic();
@@ -93,8 +107,12 @@
         '<a class="btn saffron" href="coach.html">चयन कोच शुरू करें</a></div>';
     }
   }
+  }
+  renderCoachBanner();
+  document.addEventListener('pyq-coach-ready', renderCoachBanner);
 
   /* Aaj kya padhun — ek saaf rasta, bhatkav khatm. Haalat ke hisaab se 3 kadam. */
+  function renderTodayPath() {
   var tp = document.getElementById('today-path');
   if (tp) {
     var attempts = window.Store.attempts();
@@ -120,13 +138,18 @@
           '</h3><p>' + st[2] + '</p><a class="btn small" href="' + st[3] + '">' + st[4] + '</a></article>';
       }).join('') + '</div></section>';
   }
+  }
+  renderTodayPath();
+  document.addEventListener('pyq-coach-ready', renderTodayPath);
 })();
 
 /* Daily Sprint CTA (homepage) */
 (function () {
   'use strict';
+  function initSprint() {
   var el = document.getElementById('sprint-cta');
-  if (!el || !window.Coach) return;
+  if (!el || !window.Coach || el.dataset.coachDone) return;
+  el.dataset.coachDone = '1';
   var today = window.Coach.dateKey();
   var done = window.Store.attempts().some(function (a) {
     return a.testId === 'coach-sprint' && window.Coach.dateKey(a.at) === today;
@@ -153,13 +176,18 @@
     }).catch(function () { btn.disabled = false; btn.textContent = 'net नहीं आया — दोबारा दबाओ'; });
 
   });
+  }
+  initSprint();
+  document.addEventListener('pyq-coach-ready', initSprint);
 })();
 
 /* Hard-mode Paper II drills CTA (homepage) */
 (function () {
   'use strict';
+  function initDrill() {
   var el = document.getElementById('drill-cta');
-  if (!el || !window.Coach || !window.Coach.DRILLS) return;
+  if (!el || !window.Coach || !window.Coach.DRILLS || el.dataset.coachDone) return;
+  el.dataset.coachDone = '1';
   var prof0 = window.Coach.profile();
   if (!prof0 || prof0.track !== 'anudeshak') { el.innerHTML = ''; return; } /* Paper-II drill sirf Anudeshak ki hai — baaki 22 bharti ko mat dikhao */
   var today = window.Coach.dateKey();
@@ -180,6 +208,9 @@
       }).catch(function () { b.disabled = false; b.textContent = 'net नहीं आया — दोबारा दबाओ'; });
     });
   });
+  }
+  initDrill();
+  document.addEventListener('pyq-coach-ready', initDrill);
 })();
 
 /* 80/20 Master Pack CTA (homepage) */
@@ -247,6 +278,36 @@
     /* top10 bhar jaaye to nigrani band — faltu bojh nahi */
     setTimeout(function () { obs.disconnect(); }, 15000);
   }
+})();
+
+/* v410 coach lazy: coach-core (82.7 KB raw / 24.7 KB gz) homepage ke pehle
+   load se bahar. Idle (max 1.5s) ya pehli interaction par aata hai; phir
+   banner/today-path/sprint/drill 'pyq-coach-ready' se asal data bharte hain
+   aur mission (ux-upgrade) + kamzori/galti (top10) Coach ke saath dobara
+   render hote hain — bina iske mission 0/0 jhootha dikhta. Coach na aaye
+   (net fail) to placeholder/generic banner hi rahega, page tootta nahi. */
+(function () {
+  if (window.Coach) return;
+  var started = false;
+  function loadScript(src) {
+    return new Promise(function (res) {
+      var sc = document.createElement('script');
+      sc.src = src; sc.onload = res; sc.onerror = res;
+      document.body.appendChild(sc);
+    });
+  }
+  function load() {
+    if (started) return; started = true;
+    loadScript('assets/js/coach-core.js?v=395').then(function () {
+      document.dispatchEvent(new Event('pyq-coach-ready'));
+      return loadScript('assets/js/ux-upgrade.js?v=410');
+    }).then(function () { return loadScript('assets/js/top10.js?v=410'); });
+  }
+  if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 1500 });
+  else setTimeout(load, 1000);
+  ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
+    window.addEventListener(ev, load, { once: true, passive: true });
+  });
 })();
 
 /* v400 SRE: guide8+saathi homepage pehle load se bahar — band hisse

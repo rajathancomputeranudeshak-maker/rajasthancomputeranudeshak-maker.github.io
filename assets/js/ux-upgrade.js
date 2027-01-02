@@ -42,6 +42,9 @@ function renderOnboard(){
 renderOnboard();
 
 var hub=document.getElementById('daily-hub'); if(!hub)return;
+/* v410: coach-core idle par aata hai — tab tak jhootha mission 0/0 nahi,
+   imaandar placeholder. Coach aane par home.js is file ko dobara chalata hai. */
+if(!window.Coach){hub.innerHTML='<section class="panel daily-hub"><h2>आज का mission</h2><p class="sub">Mission load हो रहा है…</p></section>';return;}
 var attempts=(window.Store?window.Store.attempts():[]);
 var streak=(window.Coach&&window.Coach.streak)?window.Coach.streak(attempts,dayKey()):0;
 var today=dayKey(), doneToday=attempts.filter(function(a){return dayKey(a.at)===today;}).length;

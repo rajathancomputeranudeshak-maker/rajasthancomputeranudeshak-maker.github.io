@@ -17,7 +17,7 @@
     return { isWebView: wv, app: app, isIOS: ios,
       saveData: conn.saveData === true || /^(slow-)?2g$/.test(conn.effectiveType || '') };
   })();
-  window.SITE_VER = 'v409';
+  window.SITE_VER = 'v410';
 
   /* v409 WebView print/download fallback: Telegram/WhatsApp/Instagram
      in-app browser (PYQEnv.isWebView) me blob download aur window.print
