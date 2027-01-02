@@ -60,7 +60,16 @@
   }
 
   function safeUrl() {
-    return location.origin + location.pathname;
+    var u = location.origin + location.pathname;
+    try {
+      var q = new URLSearchParams(location.search), keep = [];
+      ['utm_source','utm_medium','utm_campaign'].forEach(function (k) {
+        var v = (q.get(k) || '').replace(/[^\w\- ]/g, '').trim().slice(0, 60);
+        if (v) keep.push(k + '=' + encodeURIComponent(v));
+      });
+      if (keep.length) u += '?' + keep.join('&');
+    } catch (e) {}
+    return u;
   }
 
   function send(name, params) {
@@ -158,9 +167,10 @@
       var a = event.target.closest && event.target.closest('a[href]');
       if (!a) return;
       var h = a.getAttribute('href') || '';
-      var ev = /t\.me\//.test(h) ? 'telegram_click' : /youtube\.com/.test(h) ? 'youtube_click' :
+      var ev = /(wa\.me|api\.whatsapp|t\.me\/share)/.test(h) ? 'result_shared' : /t\.me\//.test(h) ? 'telegram_channel_clicked' : /youtube\.com/.test(h) ? 'youtube_click' :
         /instagram\.com/.test(h) ? 'instagram_click' : /facebook\.com/.test(h) ? 'facebook_click' :
-        /(^|\/)test\.html/.test(h) ? 'test_shuru_click' : '';
+        /(^|\/)bharti\//.test(h) ? 'exam_selected' :
+        /(^|\/)test\.html/.test(h) ? 'mock_test_started' : '';
       if (ev) send(ev, { source_page: page });
       return;
     }

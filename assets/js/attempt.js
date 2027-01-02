@@ -1153,7 +1153,7 @@
       loadResultScripts().then(function () { submitting = false; finish(auto); });
       return;
     }
-    try { if (window.RPYQAnalytics) window.RPYQAnalytics.track('test_pura', { question_count: questions.length, source_page: 'test' }); } catch (e) {}
+    try { if (window.RPYQAnalytics) window.RPYQAnalytics.track('mock_test_submitted', { question_count: questions.length, source_page: 'test' }); } catch (e) {}
     flushQTime();
     var finalElapsed = elapsedSecNow();
     finished = true; attemptLive = false; paused = false;
