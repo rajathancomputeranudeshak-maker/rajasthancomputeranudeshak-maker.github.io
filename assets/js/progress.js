@@ -71,7 +71,7 @@
     var status = e.dueToday ? '<span class="verdict no">आज रिवीजन due</span>'
       : e.due ? '<span class="verdict skip">रिवीजन: ' + e.due + ' (stage ' + ((e.stage || 0) + 1) + '/' + (e.stages || 3) + ')</span>'
       : '<span class="verdict skip">रिवीजन कतार में नहीं</span>';
-    return '<div class="nb-entry" data-subject="' + q.subject + '">' +
+    return '<div class="nb-entry" data-subject="' + window.esc(q.subject) + '">' +
       '<div class="qnum">' + window.esc(window.subjectLabel(q.subject)) + ' • ' +
       (e.kind === 'wrong' ? '<span class="verdict no">गलत हुआ था</span>' : e.kind === 'e' ? '<span class="verdict skip">E चिह्नित था — रिवीजन कतार में</span>' : '<span class="verdict skip">छोड़ा था</span>') +
       ' ' + status +
@@ -94,7 +94,7 @@
       '<div class="filters no-print"><div class="filter-row"><span class="flabel">विषय</span>' +
       '<select class="sel" id="nb-filter"><option value="">सभी विषय (' + notebook.entries.length + ')</option>' +
       Object.keys(notebook.bySubject).sort().map(function (s) {
-        return '<option value="' + s + '">' + window.esc(window.subjectLabel(s)) + ' (' + notebook.bySubject[s] + ')</option>';
+        return '<option value="' + window.esc(s) + '">' + window.esc(window.subjectLabel(s)) + ' (' + window.esc(notebook.bySubject[s]) + ')</option>';
       }).join('') + '</select>' +
       '<button class="btn small" id="nb-print" type="button"> Print / PDF</button>' +
       '<button class="btn small" id="nb-download" type="button">⬇ गलती register Download</button>' +
@@ -197,14 +197,14 @@
     return (agg[a].correct / agg[a].total) - (agg[b].correct / agg[b].total);
   }).map(function (s) {
     var pct = Math.round((agg[s].correct / agg[s].total) * 100);
-    return '<tr><td>' + window.esc(window.subjectLabel(s)) + '</td><td>' + agg[s].correct + '/' + agg[s].total + '</td>' +
+    return '<tr><td>' + window.esc(window.subjectLabel(s)) + '</td><td>' + window.esc(agg[s].correct) + '/' + window.esc(agg[s].total) + '</td>' +
       '<td><div class="bar"><i style="width:' + pct + '%"></i></div></td><td>' + pct + '%</td>' +
-      '<td><a href="tests.html?type=topic&subject=' + s + '">test दें</a></td></tr>';
+      '<td><a href="tests.html?type=topic&subject=' + encodeURIComponent(s) + '">test दें</a></td></tr>';
   }).join('');
 
   var history = attempts.slice().reverse().slice(0, 30).map(function (a) {
     return '<tr><td>' + new Date(a.at).toLocaleDateString('hi-IN') + '</td><td>' + window.esc(a.title) + '</td>' +
-      '<td>' + a.score + '/' + a.maxScore + '</td><td>' + a.percent + '%</td><td>' + a.accuracy + '%</td></tr>';
+      '<td>' + window.esc(a.score) + '/' + window.esc(a.maxScore) + '</td><td>' + window.esc(a.percent) + '%</td><td>' + window.esc(a.accuracy) + '%</td></tr>';
   }).join('');
 
 

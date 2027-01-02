@@ -31,7 +31,8 @@ function saveSetting(key,value){
   /* Upsert: on_conflict ke saath resolution=merge-duplicates header zaroori
      hai, warna PostgREST plain INSERT karta hai aur maujooda key par
      duplicate key error aata hai (31 Dec 2026 Map Lock Target save bug). */
-  return api('/rest/v1/site_settings?on_conflict=key',{method:'POST',
+  if(!freshToken)return Promise.reject(new Error('Pehle neeche Khatarnak section me OTP pushti karo — setting badalna OTP ke baad hoga.'));
+  return api('/rest/v1/site_settings?on_conflict=key',{method:'POST',token:freshToken,
     prefer:'resolution=merge-duplicates,return=representation',
     body:[{key:key,value:value}]});
 }
@@ -39,8 +40,8 @@ app.innerHTML='<div class="ad-card"><h1>🔐 Admin Panel</h1><p>Namaste bhai �
 Promise.all([
   api('/rest/v1/rpc/admin_stats',{method:'POST',body:{}}).catch(function(e){return{error:String(e.message||e)};}),
   api('/rest/v1/site_settings?select=key,value,updated_at&order=key').catch(function(){return null;}),
-  api('/rest/v1/rpc/admin_audit_list',{method:'POST',body:{}}).catch(function(){return null;}),
-  api('/rest/v1/rpc/admin_students',{method:'POST',body:{}}).catch(function(e){return{error:String(e.message||e)};}),
+  Promise.resolve(null), /* audit OTP ke baad (PII detail ho sakta hai) */
+  Promise.resolve(null), /* student PII OTP ke baad hi */
   api('/rest/v1/rpc/admin_views',{method:'POST',body:{}}).catch(function(){return null;})
 ]).then(function(res){
   var st=res[0]||{}, all=res[1]||[], audit=res[2]||[], stu=res[3]||{}, views30=res[4]||[];
@@ -82,7 +83,7 @@ Promise.all([
   }).join('');
   app.innerHTML=
    '<div class="ad-card"><h1>🔐 Admin Panel — Full Access</h1><p>'+esc(email)+' se login hai. Sab setting yahin se badal sakte ho.</p>'
-  +(st.error?'<p><b>⚠️ Server data nahi aaya:</b> '+esc(st.error)+'<br>Supabase me <b>tools/supabase-admin-full.sql</b> ek baar Run karna baaki ho sakta hai.</p>':'')
+  +(st.error?'<p><b>⚠️ Server data nahi aaya:</b> '+esc(st.error)+'<br>SQL Run baaki ho sakta hai — Muse se bolo.</p>':'')
   +'<div class="ad-grid">'
   +'<div><div class="ad-num">'+esc(st.views_today==null?'—':st.views_today)+'</div>👀 Aaj ke views</div>'
   +'<div><div class="ad-num">'+esc(st.views_total==null?'—':st.views_total)+'</div>👀 Kul views</div>'
@@ -100,12 +101,8 @@ Promise.all([
   +'<a href="yaad-karo.html">🧠 Yaad Karo</a> · <a href="omr-checker.html">⭕ OMR Checker</a> · <a href="about.html">ℹ️ About</a></p>'
   +'<p>Setting/banner/map-target yahin neeche se edit hota hai. Prashn/test ka matter card push se badalta hai — wo kaam Muse karega, aap bas bolo.</p></div>'
   +'<div class="ad-card"><h2>🎓 Student Suchi — kis id se login kiya</h2>'
-  +(stu.error?'<p><b>⚠️ Student data nahi aaya:</b> '+esc(stu.error)+'<br>Supabase me <b>tools/supabase-admin-students.sql</b> ek baar Run karna baaki ho sakta hai.</p>'
-    :'<p>Kul registered: <b>'+esc(stu.total==null?'—':stu.total)+'</b> · Block: <b>'+esc(stu.blocked==null?'—':stu.blocked)+'</b>'
-     +(stuList.length?' · Neeche '+stuList.length+' student (aakhri login wale pehle)':'')+'</p>'
-     +'<label>Khojo (naam / email / Student ID / bharti / jila / mobile)</label>'
-     +'<input id="ad-stu-khoj" placeholder="likhte hi suchi chhanti jayegi">'
-     +(stuRows||'<p>Abhi koi student nahi mila.</p>'))
+  +'<div id="ad-stu-body"><p>🔒 Naam/email/mobile wali suchi suraksha ke liye <b>OTP pushti ke baad</b> khulti hai — session chori ho jaye to bhi PII nahi milega.</p>'
+  +'<button id="ad-goto-otp" type="button">📩 OTP pushti par jao</button></div>'
   +'<div id="ad-stu-detail"></div><p id="ad-stu-msg"></p></div>'
   +(viewRows?'<div class="ad-card"><h2>👀 Views ka poora record (30 din)</h2><div style="max-height:320px;overflow:auto"><table><tr><th>Din</th><th>Page</th><th>Views</th></tr>'+viewRows+'</table></div></div>':'')
   +'<div class="ad-card"><h2>📢 Ghoshna Banner (sab page par upar)</h2>'
@@ -141,10 +138,10 @@ Promise.all([
   +'<button id="ad-del-progress" type="button" style="background:#e03131">🗑️ Student progress mitao</button>'
   +'<p id="ad-danger-msg"></p></div>'
   +'<div class="ad-card"><h2>🧾 Audit — khatarnak kaam ka record</h2>'
-  +(auditRows?'<table><tr><th>Samay</th><th>Kisne</th><th>Kaam</th><th>Detail</th></tr>'+auditRows+'</table>'
-             :'<p>Abhi koi record nahi (ya SQL Run baaki hai).</p>')+'</div>'
+  +'<div id="ad-audit-body"><p>🔒 Audit record OTP pushti ke baad dikhega.</p></div></div>'
   +'';
   function $(id){return document.getElementById(id);}
+  var gotoOtp=$('ad-goto-otp'); if(gotoOtp)gotoOtp.addEventListener('click',function(){var b=$('ad-otp-send'); if(b){b.scrollIntoView({behavior:'smooth',block:'center'}); b.focus();}});
   /* WARNING box: asa karne se kya hoga saaf dikhao, phir malik ki marji.
      "Meri marji hai, karo" hamesha chalu hai — koi limitation nahi. */
   function warn(title,lines,dangerYes,onYes){
@@ -155,6 +152,7 @@ Promise.all([
       +'<h2 style="margin:0 0 10px">⚠️ Warning — '+esc(title)+'</h2>'
       +'<p style="margin:0 0 8px"><b>Asa karne se ye hoga:</b></p><ul style="margin:0 0 14px;padding-left:20px">'
       +lines.map(function(l){return '<li style="margin:6px 0">'+esc(l)+'</li>';}).join('')+'</ul>'
+      +(freshToken?'':'<p style="margin:0 0 14px">🔑 OTP pushti abhi baaki hai — pehle neeche Khatarnak section me OTP pushti karo, phir ye kaam hoga.</p>')
       +'<p style="margin:0 0 14px">Aap malik ho — warning ke baad aapki marji, koi limitation nahi.</p>'
       +'<button id="ad-warn-no" type="button" style="margin-right:8px">✋ Ruko, nahi karna</button>'
       +'<button id="ad-warn-yes" type="button"'+(dangerYes?' style="background:#e03131"':'')+'>✅ Samajh gaya — meri marji hai, karo</button></div>';
@@ -230,7 +228,8 @@ Promise.all([
       .then(function(r){return r.json().then(function(d){
         if(!r.ok||!d.access_token)throw new Error((d&&(d.msg||d.message))||'code galat/expire');
         freshToken=d.access_token;
-        $('ad-otp-msg').textContent='✅ OTP pushti ho gayi — 10 minute ke andar khatarnak kaam ho sakta hai.';
+        $('ad-otp-msg').textContent='✅ OTP pushti ho gayi — 10 minute ke andar khatarnak kaam ho sakta hai. Student suchi load ho rahi hai…';
+        loadPii();
       });})
       .catch(function(e){freshToken=null;$('ad-otp-msg').textContent='⚠️ Pushti nahi hui: '+e.message;});
   });
@@ -266,7 +265,50 @@ Promise.all([
     danger('Student progress mitana',['Is student ('+uid+') ka server par saved progress — test record, streak, galti wala data — hamesha ke liye mit jayega.',
       'Student ko dobara shuru se padhai record banana padega. Uska account/login nahi mitega, sirf progress mitega.'],
       'admin_delete_progress',{p_user_id:uid},'MITAO');});
-  /* ---- Student suchi: khoj, data view/edit, block/unblock, delete ---- */
+  /* ---- Student suchi: OTP ke baad hi load (PII) ---- */
+  function renderStudents(stu){
+    stuList=(stu&&stu.students)||[];
+    var body=$('ad-stu-body'); if(!body)return;
+    if(!stu||stu.error){body.innerHTML='<p><b>⚠️ Student data nahi aaya:</b> '+esc((stu&&stu.error)||'jawab khaali')+'<br>OTP purana ho to dobara pushti karo; SQL Run baaki ho to Muse se bolo.</p>';return;}
+    var rowsHtml=stuList.map(function(u,i){
+      var khoj=esc(((u.student_code||'')+' '+(u.naam||'')+' '+(u.email||'')+' '+(u.bharti||'')+' '+(u.jila||'')+' '+(u.mobile||'')).toLowerCase());
+      return '<div class="ad-stu" data-khoj="'+khoj+'" style="border-top:1px solid var(--line,#eee);padding:12px 0">'
+        +'<b>'+esc(u.student_code||'ID nahi bani')+'</b> · '+esc(u.naam||'(naam nahi)')
+        +(u.block_hai?' <span style="color:#e03131;font-weight:800">🚫 BLOCK</span>':' <span style="color:#2b8a3e;font-weight:800">✅ Chalu</span>')+'<br>'
+        +'📧 '+esc(u.email)+'<br>'
+        +'🎯 Bharti: '+esc(u.bharti||'—')+' · 📍 Jila: '+esc(u.jila||'—')+' · 🎓 '+esc(u.shiksha||'—')
+        +(u.mobile?' · 📱 '+esc(u.mobile):'')+'<br>'
+        +'<small>Join: '+dt(u.join_taarikh)+' · Aakhri login: '+dt(u.aakhri_login)
+        +' · Progress taaza: '+dt(u.progress_taaza)+' ('+esc(u.progress_size||0)+' byte)</small><br>'
+        +'<button type="button" data-stu-data="'+i+'">👁️ Data dekho / edit karo</button> '
+        +(u.block_hai
+          ?'<button type="button" data-stu-block="'+i+'" data-block="0">✅ Unblock karo</button> '
+          :'<button type="button" data-stu-block="'+i+'" data-block="1" style="background:#e8590c">🚫 Block karo</button> ')
+        +'<button type="button" data-stu-del="'+i+'" style="background:#e03131">🗑️ Delete karo</button>'
+        +'</div>';
+    }).join('');
+    body.innerHTML='<p>Kul registered: <b>'+esc(stu.total==null?'—':stu.total)+'</b> · Block: <b>'+esc(stu.blocked==null?'—':stu.blocked)+'</b>'
+      +(stuList.length?' · Neeche '+stuList.length+' student (aakhri login wale pehle)':'')+'</p>'
+      +'<label>Khojo (naam / email / Student ID / bharti / jila / mobile)</label>'
+      +'<input id="ad-stu-khoj" placeholder="likhte hi suchi chhanti jayegi">'
+      +(rowsHtml||'<p>Abhi koi student nahi mila.</p>');
+    bindStudents();
+  }
+  function loadPii(){
+    if(!freshToken)return;
+    api('/rest/v1/rpc/admin_students',{method:'POST',body:{},token:freshToken})
+      .then(renderStudents)
+      .catch(function(e){renderStudents({error:String(e.message||e)});});
+    api('/rest/v1/rpc/admin_audit_list',{method:'POST',body:{},token:freshToken})
+      .then(function(audit){
+        var rows=(audit||[]).map(function(a){
+          return '<tr><td>'+esc(String(a.at||'').slice(0,16).replace('T',' '))+'</td><td>'+esc(a.who)+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.detail)+'</td></tr>';
+        }).join('');
+        var ab=$('ad-audit-body');
+        if(ab)ab.innerHTML=rows?'<table><tr><th>Samay</th><th>Kisne</th><th>Kaam</th><th>Detail</th></tr>'+rows+'</table>':'<p>Abhi koi record nahi.</p>';
+      }).catch(function(){});
+  }
+  function bindStudents(){
   var khojBox=$('ad-stu-khoj');
   if(khojBox)khojBox.addEventListener('input',function(){
     var q=khojBox.value.trim().toLowerCase();
@@ -306,7 +348,7 @@ Promise.all([
     btn.addEventListener('click',function(){
       var u=stuList[+btn.getAttribute('data-stu-data')], box=$('ad-stu-detail');
       box.innerHTML='<p>Data load ho raha hai…</p>';
-      api('/rest/v1/rpc/admin_student_data',{method:'POST',body:{p_user_id:u.user_id}})
+      api('/rest/v1/rpc/admin_student_data',{method:'POST',body:{p_user_id:u.user_id},token:freshToken})
       .then(function(d){
         if(!d||d.error)throw new Error((d&&d.error)||'data nahi mila');
         var p=d.profile||{};
@@ -332,7 +374,8 @@ Promise.all([
             ['Naam/bharti/jila/shiksha/mobile turant badal jayega, student ko apni profile me naya dikhega.',
              'Galat ho jaye to yahin se dobara edit karke theek kar sakte ho.'],false,function(){
             $('ad-sd-msg').textContent='Save ho raha hai…';
-            api('/rest/v1/rpc/admin_update_student',{method:'POST',body:{
+            if(!freshToken){$('ad-sd-msg').textContent='⚠️ OTP pushti purani ho gayi — dobara OTP pushti karke save karo.';return;}
+            api('/rest/v1/rpc/admin_update_student',{method:'POST',token:freshToken,body:{
               p_user_id:u.user_id,p_naam:$('ad-sd-naam').value.trim(),p_bharti:$('ad-sd-bharti').value.trim(),
               p_jila:$('ad-sd-jila').value.trim(),p_shiksha:$('ad-sd-shiksha').value.trim(),p_mobile:mob}})
               .then(function(){$('ad-sd-msg').textContent='✅ Profile save ho gaya — audit me likh gaya.';})
@@ -351,8 +394,9 @@ Promise.all([
             'admin_set_progress',{p_user_id:u.user_id,p_data:v},'BADLO','ad-sd-msg');
         });
       })
-      .catch(function(e){box.innerHTML='<p>⚠️ Data nahi aaya: '+esc(e.message)+' (tools/supabase-admin-students.sql Run baaki ho sakta hai)</p>';});
+      .catch(function(e){box.innerHTML='<p>⚠️ Data nahi aaya: '+esc(e.message)+' (OTP purana ya SQL Run baaki ho sakta hai)</p>';});
     });
   });
+  }
 });
 })();

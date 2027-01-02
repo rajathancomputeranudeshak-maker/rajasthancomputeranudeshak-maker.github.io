@@ -49,7 +49,7 @@
       '<span><b>' + ((t.marks > 0 && !(t.perQ > 0 && t.marks < t.perQ * qn - Math.max(0.51, t.perQ * qn * 0.01))) ? t.marks : Math.round((t.perQ || 1) * qn * 100) / 100) + '</b> अंक</span>' +
       '<span><b>' + t.minutes + '</b> मिनट</span>' +
       '<span>' + neg + '</span></div>' + paperHtml + poolHtml + uuHtml +
-      (best ? '<div class="best">सर्वश्रेष्ठ स्कोर: ' + best.score + '/' + best.maxScore + ' (' + best.percent + '%) • ' + attempts + ' प्रयास</div>' : '') +
+      (best ? '<div class="best">सर्वश्रेष्ठ स्कोर: ' + window.esc(best.score) + '/' + window.esc(best.maxScore) + ' (' + window.esc(best.percent) + '%) • ' + attempts + ' प्रयास</div>' : '') +
       '<div class="spacer"></div>' +
       (window.Focus && !window.Focus.canStart(t.id)
         ? '<a class="btn" href="' + window.Focus.loginUrl('test.html?id=' + t.id) + '"> Free login से खोलो</a>'

@@ -18,7 +18,7 @@
   function record() { return read('ssca_battle_record_v1', { win: 0, loss: 0, draw: 0, streak: 0, best: 0, done: [] }); }
   function uid() {
     var u = read('ssca_battle_uid_v1', '');
-    if (!u) { u = 'u' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); write('ssca_battle_uid_v1', u); }
+    if (!u) { var b=new Uint32Array(3); if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(b); else b.forEach(function(_,i){b[i]=Math.random()*4294967296;}); u='u'+Array.prototype.map.call(b,function(x){return x.toString(36);}).join(''); write('ssca_battle_uid_v1', u); }
     return u;
   }
   var ME = uid();
@@ -151,9 +151,9 @@
   function recordLine() {
     var r = record();
     if (!r.win && !r.loss && !r.draw) return 'अभी कोई Battle नहीं खेला — पहला मुक़ाबला बनाओ।';
-    return 'तुम्हारा record: <b>' + r.win + ' जीत · ' + r.loss + ' हार · ' + r.draw + ' बराबर</b>' +
-      (r.streak > 1 ? ' · 🔥 लगातार <b>' + r.streak + ' जीत</b> की streak' : '') +
-      (r.best > 1 ? ' · सबसे अच्छी streak ' + r.best : '');
+    return 'तुम्हारा record: <b>' + esc(r.win) + ' जीत · ' + esc(r.loss) + ' हार · ' + esc(r.draw) + ' बराबर</b>' +
+      (r.streak > 1 ? ' · 🔥 लगातार <b>' + esc(r.streak) + ' जीत</b> की streak' : '') +
+      (r.best > 1 ? ' · सबसे अच्छी streak ' + esc(r.best) : '');
   }
   function applyResult(code, mine, bestOther) {
     var r = record();
@@ -183,10 +183,10 @@
       var opp = (x.opponents || []).map(function (o) {
         return esc(o.name) + ' ' + scoreText(o.score) + ' अंक (' + esc(o.acc) + ')';
       }).join(' · ');
-      return '<div class="bt-hist ' + x.result + '"><b>' + icon + '</b> · ' + when +
-        ' · ' + (x.mode === 'suspense' ? '🤫 Suspense' : '⚡ Live') + ' · ' + x.n + ' प्रश्न<br>' +
+      return '<div class="bt-hist ' + (x.result === 'win' || x.result === 'loss' ? x.result : 'draw') + '"><b>' + icon + '</b> · ' + when +
+        ' · ' + (x.mode === 'suspense' ? '🤫 Suspense' : '⚡ Live') + ' · ' + esc(x.n) + ' प्रश्न<br>' +
         'तुम: <b>⭐ ' + scoreText(x.myScore) + ' अंक</b> · Accuracy <b>' + esc(x.myAcc) + '</b>' +
-        (x.rank ? ' · Rank ' + x.rank + '/' + x.total : '') +
+        (x.rank ? ' · Rank ' + esc(x.rank) + '/' + esc(x.total) : '') +
         (opp ? '<br>सामने: ' + opp : '') + '</div>';
     }).join('');
   }
@@ -355,7 +355,7 @@
       }, 5000);
     };
     var myWs = ws, myTopic = topic();
-    ws.onmessage = function (m) { if (ws!==myWs || !S || topic()!==myTopic) return;
+    ws.onmessage = function (m) { if (ws!==myWs || !S || topic()!==myTopic) return; if (typeof m.data==='string' && m.data.length>65536) return;
       var d; try { d = JSON.parse(m.data); } catch (e) { return; }
       if (d.event === 'phx_close' || d.event === 'phx_error' ||
           (d.event === 'system' && d.payload && d.payload.status === 'error')) {
@@ -452,8 +452,8 @@
       if (!p) return;
       p.present = true;
       if (typeof meta.ready === 'boolean' && !S.started) p.ready = meta.ready;
-      p.answered = Math.max(p.answered || 0, intIn(meta.answered,0,S.n||20));
-      if (S.mode === 'live') { p.correct=intIn(meta.correct,0,S.n||20); p.wrong=intIn(meta.wrong,0,(S.n||20)-p.correct); p.score=Math.round((p.correct-p.wrong/3)*100)/100; }
+      if (S.started) p.answered = Math.max(p.answered || 0, intIn(meta.answered,0,S.n||20));
+      if (S.started && S.mode === 'live') { p.correct=intIn(meta.correct,0,S.n||20); p.wrong=intIn(meta.wrong,0,(S.n||20)-p.correct); p.score=Math.round((p.correct-p.wrong/3)*100)/100; }
     });
     saveSession(); refreshLiveUI();
   }
@@ -464,13 +464,15 @@
     pl.present = true;
     var sy = p.sync || p;
     if (typeof sy.ready === 'boolean' && !S.started) pl.ready = sy.ready;
-    pl.answered = Math.max(pl.answered || 0, intIn(sy.answered,0,S.n||20));
-    if (S.mode === 'live') { pl.correct=intIn(sy.correct,0,S.n||20); pl.wrong=intIn(sy.wrong,0,(S.n||20)-pl.correct); pl.score=Math.round((pl.correct-pl.wrong/3)*100)/100; }
-    if (sy.submit) { var sc=intIn(sy.submit.correct,0,S.n||20), sw=intIn(sy.submit.wrong,0,(S.n||20)-sc); pl.submit={correct:sc,wrong:sw,score:Math.round((sc-sw/3)*100)/100,used:intIn(sy.submit.used,0,86400)}; pl.correct=sc; pl.wrong=sw; pl.score=pl.submit.score; pl.answered=Math.max(pl.answered||0,sc+sw); }
+    if (S.started) pl.answered = Math.max(pl.answered || 0, intIn(sy.answered,0,S.n||20));
+    if (S.started && S.mode === 'live') { pl.correct=intIn(sy.correct,0,S.n||20); pl.wrong=intIn(sy.wrong,0,(S.n||20)-pl.correct); pl.score=Math.round((pl.correct-pl.wrong/3)*100)/100; }
+    if (S.started && sy.submit) { var sc=intIn(sy.submit.correct,0,S.n||20), sw=intIn(sy.submit.wrong,0,(S.n||20)-sc); pl.submit={correct:sc,wrong:sw,score:Math.round((sc-sw/3)*100)/100,used:intIn(sy.submit.used,0,86400)}; pl.correct=sc; pl.wrong=sw; pl.score=pl.submit.score; pl.answered=Math.max(pl.answered||0,sc+sw); }
     return pl;
   }
   function adoptConfig(sy, fromName) {
     if (!sy || !Array.isArray(sy.ids) || !sy.ids.length || sy.ids.length>20 || new Set(sy.ids).size!==sy.ids.length) return false;
+    var poolIds={}; (pool.rows||[]).forEach(function(r){poolIds[r[0]]=1;});
+    if (sy.ids.some(function(id){return typeof id!=='string'||id.length>60||!poolIds[id];})) return false;
     var fresh = !S.ids.length;
     if (fresh) {
       S.ids = sy.ids.map(String); S.n = S.ids.length; S.area = AREAS[sy.area] ? sy.area : S.area;
@@ -481,11 +483,19 @@
       if (joinWaitTimer) { clearTimeout(joinWaitTimer); joinWaitTimer = null; }
       preloadPaper();
     }
-    if (sy.playerIds && sy.playerIds.length && !S.playerIds.length) S.playerIds = sy.playerIds;
+    if (Array.isArray(sy.playerIds) && sy.playerIds.length && !S.playerIds.length) S.playerIds = sy.playerIds.slice(0,10).map(function(x){return String(x).slice(0,40);});
     return fresh;
   }
   function onBroadcast(event, p) {
-    if (!S || !p || p.from === ME) return;
+    if (!S || !p || p.from === ME || typeof p.from !== 'string' || p.from.length > 40) return;
+    /* Host pehchan bandho: pehla host-role wala hi host; uske baad
+       config/start/host-left/full/late/rematch sirf usi id se.
+       (Broadcast public hai — id nakal phir bhi mumkin, asal server-
+       authority backend phase me; ye aam gadbad/teesre ko rokta hai.) */
+    if (S.role === 'guest' && p.role === 'host' && !S.hostId) S.hostId = p.from;
+    var hostOnly = {config:1,start:1,'host-left':1,full:1,late:1,rematch:1};
+    if (S.role === 'guest' && hostOnly[event] && S.hostId && p.from !== S.hostId) return;
+    if (S.role === 'guest' && (event === 'start' || event === 'host-left') && p.role !== 'host' && p.from !== S.hostId) return;
     if (event === 'full') {
       if (p.to === ME && !S.started) {
         disconnect();
@@ -522,21 +532,22 @@
         adoptConfig(sy, p.name);
         if (sy.started && sy.playerIds && sy.playerIds.length && sy.playerIds.indexOf(ME) === -1 && !S.started) { showLate(); return; }
         if (wasEmpty && S.ids.length && S.phase === 'lobby') showLobby();
-        if (sy.started && sy.startAt && !S.started) beginPlay(sy.startAt);
+        if (sy.started && sy.startAt && !S.started) { var sAt=+sy.startAt; if (sAt < Date.now()-600000 || sAt > Date.now()+30000) sAt = Date.now()+2000; beginPlay(sAt); }
       }
       if (S.role === 'host' && event === 'sync' && S.started && !sy.started) broadcast('start', startPayload());
       saveSession(); if (S.mySubmit && allSubmitted()) showResult(false); else refreshLiveUI(); return;
     }
     if (event === 'host-left') { if (S.role==='guest' && !S.started) { disconnect(); root.innerHTML='<div class="card"><h2>Host lobby छोड़ गया</h2><p>नया Battle बनाओ या दोस्त से नया code माँगो।</p><p><a class="btn saffron" href="battle.html">Battle home</a></p></div>'; S=null; saveSession(); } return; }
-    if (event === 'ready') { var pl = mergePlayer(p); if (pl) pl.ready = !!p.ready; saveSession(); refreshLiveUI(); return; }
+    if (event === 'ready') { var pl = mergePlayer(p); if (pl && !S.started) pl.ready = !!p.ready; saveSession(); refreshLiveUI(); return; }
     if (event === 'start') {
       if (S.role !== 'guest') return;
       if (p.playerIds && p.playerIds.length && p.playerIds.indexOf(ME) === -1) { showLate(); return; }
       mergePlayer(p);
       adoptConfig(p, p.name);
-      if (p.playerIds && p.playerIds.length) S.playerIds = p.playerIds;
+      if (Array.isArray(p.playerIds) && p.playerIds.length) S.playerIds = p.playerIds.slice(0,10).map(function(x){return String(x).slice(0,40);});
       if (p.mode==='live'||p.mode==='suspense') S.mode = p.mode;
-      beginPlay(p.startAt || Date.now());
+      var stAt=+p.startAt||Date.now(); if (stAt < Date.now()-600000 || stAt > Date.now()+30000) stAt = Date.now()+2000;
+      beginPlay(stAt);
       return;
     }
     if (event === 'progress') { mergePlayer(p); saveSession(); refreshLiveUI(); return; }
@@ -546,7 +557,7 @@
       return;
     }
     if (event === 'rematch') {
-      S.rematchCode = p.newCode; saveSession();
+      if (!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(String(p.newCode||''))) return; S.rematchCode = p.newCode; saveSession();
       if (S.phase === 'result') showResult(false, true);
       else refreshLiveUI();
       return;

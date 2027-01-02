@@ -150,13 +150,13 @@
     }
     var shown = (a.subjects || []).filter(function (s) { return s.sec > 0; });
     var subRows = shown.slice(0, 6).map(function (s) {
-      return row(esc(window.subjectLabel(s.subject)) + ' (' + s.total + ' प्रश्न)', s.sec);
+      return row(esc(window.subjectLabel(s.subject)) + ' (' + esc(s.total) + ' प्रश्न)', s.sec);
     }).join('');
     var restSec = shown.slice(6).reduce(function (x, s) { return x + s.sec; }, 0);
     if (restSec > 0) subRows += row('बाकी विषय', restSec);
     if (otherSec > 0) subRows += row('प्रश्नों से बाहर (दूसरी tab / strict break)', otherSec);
     var topRows = (a.top || []).map(function (x) {
-      return '<li>प्रश्न ' + x.n + ' — ' + fmtDur(x.sec) + ', ' + esc(x.verdict) +
+      return '<li>प्रश्न ' + esc(x.n) + ' — ' + fmtDur(x.sec) + ', ' + esc(x.verdict) +
         ' <span class="sub">(' + esc(window.subjectLabel(x.subject)) + ')</span></li>';
     }).join('');
     return '<div class="panel time-card"><h3>⏱ समय का हिसाब</h3>' +

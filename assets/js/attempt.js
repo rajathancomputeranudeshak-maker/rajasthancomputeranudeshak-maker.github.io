@@ -739,7 +739,7 @@
       '<li><span>कुल अंक</span><b>' + test.marks + '</b></li>' +
       '<li><span>समय</span><b>' + test.minutes + ' मिनट</b></li>' +
       '<li><span>नेगेटिव मार्किंग</span><b>' + negText() + '</b></li>' +
-      (best ? '<li><span>आपका सर्वश्रेष्ठ स्कोर</span><b>' + best.score + '/' + best.maxScore + ' (' + best.percent + '%)</b></li>' : '') +
+      (best ? '<li><span>आपका सर्वश्रेष्ठ स्कोर</span><b>' + window.esc(best.score) + '/' + window.esc(best.maxScore) + ' (' + window.esc(best.percent) + '%)</b></li>' : '') +
       '</ul>' +
       '<p>' + (isPyqTest
         ? '<b>PYQ असली पेपर के क्रम में है</b> — प्रश्न और विकल्प का क्रम नहीं बदलेगा।'
@@ -784,7 +784,7 @@
           '<a class="btn ghost" href="tests.html">वापस test सूची</a></div>') +
       (past.length ? '<h3 style="margin-top:24px">पिछले प्रयास</h3><table class="analysis"><tr><th>तारीख़</th><th>स्कोर</th><th>सटीकता</th></tr>' +
         past.slice().reverse().map(function (a) {
-          return '<tr><td>' + new Date(a.at).toLocaleString('hi-IN') + '</td><td>' + a.score + '/' + a.maxScore + '</td><td>' + ((a.correct || 0) + (a.wrong || 0) ? a.accuracy + '%' : '—') + '</td></tr>';
+          return '<tr><td>' + new Date(a.at).toLocaleString('hi-IN') + '</td><td>' + window.esc(a.score) + '/' + window.esc(a.maxScore) + '</td><td>' + ((a.correct || 0) + (a.wrong || 0) ? window.esc(a.accuracy) + '%' : '—') + '</td></tr>';
         }).join('') + '</table>' : '') +
       '</div>';
     var omrBox = document.getElementById('omr-toggle');
@@ -1475,7 +1475,7 @@
     var qs = (rec.qids || []).map(function (qid) { return byId[qid]; }).filter(Boolean);
     document.getElementById('attempt-head').hidden = true;
     app.innerHTML = '<div class="panel"><h2>परिणाम — ' + window.esc(test.title) + '</h2>' +
-      '<p>अंक <b>' + rec.score + ' / ' + rec.maxScore + '</b> • सही <b>' + rec.correct + '</b> • गलत <b>' + rec.wrong + '</b> • छोड़े <b>' + rec.skipped + '</b></p>' +
+      '<p>अंक <b>' + window.esc(rec.score) + ' / ' + window.esc(rec.maxScore) + '</b> • सही <b>' + window.esc(rec.correct) + '</b> • गलत <b>' + window.esc(rec.wrong) + '</b> • छोड़े <b>' + window.esc(rec.skipped) + '</b></p>' +
       '<p><a class="btn" href="test.html?id=' + encodeURIComponent(test.id) + '">फिर से test दो</a> <a class="btn ghost" href="tests.html">test series</a></p></div>' +
       qs.map(function (q, i) {
         var a = (rec.answers || [])[i];

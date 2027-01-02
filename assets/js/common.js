@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v398';
+  window.SITE_VER = 'v399';
   window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
@@ -677,6 +677,32 @@
       write('ssca_last_backup_v1', Date.now());
       return { app: 'suchna-sahayak-anudeshak-test-series', version: 1, exportedAt: new Date().toISOString(), data: data };
     },
+    /* XSS suraksha (v398 audit): backup code/file kisi aur ka bhi ho sakta
+       hai — import hua data seedha localStorage me jaakar innerHTML me
+       dikhta hai. Isliye sankhya-wale field hamesha asal number banein
+       (score me '<img onerror>' jaisi string kabhi na ghuse), aur
+       __proto__/constructor jaise khatarnak key hat jayein. Naam/title
+       jaise text field waise hi rahenge — dikhane ki jagah esc() hai. */
+    sanitizeImported: function (v, depth) {
+      var NUM = { score: 1, maxScore: 1, percent: 1, accuracy: 1, correct: 1,
+        wrong: 1, skipped: 1, e: 1, eMarked: 1, blank: 1, at: 1, timeTaken: 1,
+        totalSec: 1, wpm: 1, grossWpm: 1, acc: 1, total: 1, stage: 1,
+        stages: 1, lapses: 1, streak: 1, rounds: 1, best: 1, win: 1, loss: 1,
+        draw: 1, rank: 1, n: 1, sec: 1, qTimeSum: 1, otherSec: 1, used: 1,
+        answered: 1, myScore: 1, hours: 1, targetPct: 1, savedAt: 1 };
+      function walk(x, d) {
+        if (!x || typeof x !== 'object' || d > 8) return x;
+        if (Array.isArray(x)) return x.map(function (i) { return walk(i, d + 1); });
+        var out = {};
+        Object.keys(x).forEach(function (k) {
+          if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+          if (NUM[k]) { var num = Number(x[k]); out[k] = isFinite(num) ? num : 0; }
+          else out[k] = walk(x[k], d + 1);
+        });
+        return out;
+      }
+      return walk(v, depth || 0);
+    },
     importData: function (obj) {
       if (!obj || typeof obj !== 'object') throw new Error('फ़ाइल में सही आँकड़े नहीं मिले — यह सुरक्षा-प्रति वाली फ़ाइल नहीं लगती।');
       if (obj.app !== 'suchna-sahayak-anudeshak-test-series') {
@@ -694,7 +720,7 @@
       var current = {};
       BACKUP_KEYS.forEach(function (k) { var v = read(k, null); if (v != null) current[k] = v; });
       var imported = {};
-      BACKUP_KEYS.forEach(function (k) { if (obj.data[k] != null) imported[k] = obj.data[k]; });
+      BACKUP_KEYS.forEach(function (k) { if (obj.data[k] != null) imported[k] = window.Backup.sanitizeImported(obj.data[k]); });
       var merged = (window.Coach && window.Coach.mergeBackup)
         ? window.Coach.mergeBackup(current, imported)
         : Object.assign({}, imported, current);
@@ -786,9 +812,9 @@
   /* Best-score label that stays honest when a test's question count changed */
   window.bestLabel = function (best, test) {
     if (!best) return '';
-    var base = best.score + '/' + best.maxScore + ' (' + best.percent + '%)';
+    var base = window.esc(best.score) + '/' + window.esc(best.maxScore) + ' (' + window.esc(best.percent) + '%)';
     if (test && best.maxScore !== test.marks) {
-      base += ' — पुराने ' + best.maxScore + '-अंक संस्करण में; अब test ' + test.marks + ' अंक का है';
+      base += ' — पुराने ' + window.esc(best.maxScore) + '-अंक संस्करण में; अब test ' + window.esc(test.marks) + ' अंक का है';
     }
     return base;
   };
