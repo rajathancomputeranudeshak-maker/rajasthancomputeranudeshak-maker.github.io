@@ -53,11 +53,12 @@
   if (window.Focus && !window.Focus.canStart(id)) {
     app.innerHTML = '<div class="empty"><h2>यह test free login से खुलेगा</h2>' +
       '<p>सब कुछ FREE है — आधे test बिना login, बाकी <b>free login</b> से। आपकी प्रगति सुरक्षित रहेगी।</p>' +
-      '<p><a class="btn" href="' + window.Focus.loginUrl('test.html?id=' + id) + '">Free login करो →</a> ' +
+      '<p><a class="btn" href="' + window.Focus.loginUrl('test.html?id=' + encodeURIComponent(id)) + '">Free login करो →</a> ' +
       '<a class="btn ghost" href="tests.html">बिना login वाले test देखो</a></p></div>';
     return;
   }
   var questions = test.qids.map(function (qid) { return window.BANK_BY_ID[qid]; }).filter(Boolean);
+  if (!questions.length) { app.innerHTML = '<div class="empty"><h2>इस test में प्रश्न उपलब्ध नहीं हैं</h2><p><a class="btn" href="tests.html">test series देखें</a></p></div>'; return; }
   /* Scoring suraksha: kuch library tests me marks gayab/purana (perQ x prashn se
      bahut kam) hai — usse percent NaN ya 100% se upar chala jata tha. Asal
      adhiktam ank = perQ x uplabdh prashn; marks usse bada ho (partial paper ka
@@ -648,8 +649,9 @@
     var b = document.getElementById('qlang-btn');
     if (!b) return;
     b.addEventListener('click', function () {
-      var next = qlang === 'en' ? 'hi' : 'en';
+      var next = qlang === 'en' ? 'hi' : 'en'; var _live0=attemptLive,_fin0=finished;
       var apply = function () {
+        if (submitting || attemptLive!==_live0 || finished!==_fin0) { b.disabled = false; return; }
         qlang = next;
         if (window.Prefs && !isCaTest) window.Prefs.set({ qlang: qlang });
         rerender();
@@ -761,7 +763,7 @@
           ' समय बचा है' + (saved.paused ? ' (Pause किया हुआ था)' : '') + '।</div>' +
           '<div class="btn-row intro-start-bar"><button class="btn saffron" id="resume-btn" type="button">Resume करें (' +
           savedDone + ' उत्तर दिए, ' + window.fmtTime(savedRemain) + ' समय बचा)</button>' +
-          '<button class="btn ghost" id="fresh-btn" type="button">नया शुरू करें</button>' +
+          (saved.strictMode && savedRemain<=0 ? '' : '<button class="btn ghost" id="fresh-btn" type="button">नया शुरू करें</button>') +
           '<a class="btn ghost" href="tests.html">वापस test सूची</a></div>'
         : '<div class="btn-row intro-start-bar"><button class="btn saffron" id="start-btn" type="button">test शुरू करें</button>' +
           '<a class="btn ghost" href="tests.html">वापस test सूची</a></div>') +
@@ -788,11 +790,11 @@
       if (introRound && omrBox) { omrBox.checked = true; introOmr = true; }
     });
     var startBtn = document.getElementById('start-btn');
-    if (startBtn) startBtn.addEventListener('click', startFresh);
+    if (startBtn) startBtn.addEventListener('click', function(){ if(startBtn.disabled)return; startBtn.disabled=true; startFresh(); });
     var resumeBtn = document.getElementById('resume-btn');
-    if (resumeBtn) resumeBtn.addEventListener('click', function () { resumeSaved(saved); });
+    if (resumeBtn) resumeBtn.addEventListener('click', function () { if(resumeBtn.disabled)return; resumeBtn.disabled=true; resumeSaved(saved); });
     var freshBtn = document.getElementById('fresh-btn');
-    if (freshBtn) freshBtn.addEventListener('click', function () { clearSaved(); startFresh(); });
+    if (freshBtn) freshBtn.addEventListener('click', function () { if(freshBtn.disabled)return; freshBtn.disabled=true; clearSaved(); startFresh(); });
     bindLangBtn(showIntro);
   }
 
@@ -905,7 +907,7 @@
     if (pt) pt.textContent = paused ? 'Resume करें' : (strictMode ? 'Break (timer चलेगा)' : 'Pause करें');
   }
   function pauseAttempt() {
-    if (!attemptLive || finished || paused) return;
+    if (!attemptLive || finished || paused || submitting) return;
     if (!strictMode) { elapsedBase = elapsedSecNow(); segmentStart = null; }
     /* Strict: segmentStart chalta rehta hai — timer nahi rukta */
     flushQTime();
@@ -983,7 +985,7 @@
 
     Array.prototype.forEach.call(document.querySelectorAll('.opt'), function (b) {
       b.addEventListener('click', function () {
-        if (paused) return;
+        if (paused || submitting || finished) return;
         if (b.getAttribute('data-e')) { answers[cur] = -1; eMarked[cur] = true; }
         else { answers[cur] = parseInt(b.getAttribute('data-i'), 10); eMarked[cur] = false; }
         renderQ(); renderPalette(); saveAttempt();
@@ -994,11 +996,11 @@
     var next = document.getElementById('next-btn');
     if (next) next.addEventListener('click', function () { goTo(cur + 1); });
     document.getElementById('clear-btn').addEventListener('click', function () {
-      if (paused) return;
+      if (paused || submitting || finished) return;
       answers[cur] = -1; eMarked[cur] = false; renderQ(); renderPalette(); saveAttempt();
     });
     document.getElementById('mark-btn').addEventListener('click', function () {
-      if (paused) return;
+      if (paused || submitting || finished) return;
       marked[cur] = !marked[cur]; renderQ(); renderPalette(); saveAttempt();
     });
     if (window.AppF) window.AppF.bindReports(document.getElementById('q-area'));
@@ -1071,7 +1073,7 @@
   }
 
   function askSubmit() {
-    if (paused) return;
+    if (paused || submitting || finished || !attemptLive) return;
     var done = answers.filter(function (a) { return a >= 0; }).length;
     var eCount = eMarked.filter(Boolean).length;
     var blank = questions.length - done - eCount;
@@ -1096,7 +1098,7 @@
   document.getElementById('confirm-no').addEventListener('click', function () {
     document.getElementById('confirm-bg').classList.remove('show');
   });
-  document.getElementById('confirm-yes').addEventListener('click', function () {
+  document.getElementById('confirm-yes').addEventListener('click', function () { if (submitting || finished) return;
     document.getElementById('confirm-bg').classList.remove('show');
     finish(false);
   });
@@ -1107,7 +1109,8 @@
     var tag = e.target && e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
     var confirmBg = document.getElementById('confirm-bg');
-    if (confirmBg && confirmBg.classList.contains('show')) return; /* modal khula: peeche jawab na badle */
+    if (confirmBg && confirmBg.classList.contains('show')) return;
+    var backBg=document.getElementById('back-bg'); if(backBg&&backBg.classList.contains('show'))return;
     if (e.key >= '1' && e.key <= '4') {
       answers[cur] = optionPerms[cur][parseInt(e.key, 10) - 1]; eMarked[cur] = false;
       renderQ(); renderPalette(); saveAttempt();

@@ -1633,3 +1633,7 @@ img,svg,video,table,pre{max-width:100%}
 @media(prefers-reduced-motion:reduce){.skel-line,.skel-btn{animation:none}}
 
 .skel-line.w70{width:70%}.skel-line.w100{width:100%}.test-grid .loading-note{grid-column:1/-1}
+
+[data-theme="sepia"] .pal.seen.answered{background:#047857;border-color:#047857;color:#fff}
+[data-theme="sepia"] .pal.seen.marked{background:#F59E0B;border-color:#d97706;color:#3a2a00}
+[data-theme="sepia"] .pal.seen.answered.marked{background:linear-gradient(135deg,#047857 50%,#F59E0B 50%);color:#fff}

@@ -12,7 +12,7 @@
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function loggedIn() { var s = read('ssca_auth_session_v1', null); return !!(s && (s.access_token || s.user)); }
-  function guestPlayed() { return +localStorage.getItem('ssca_battle_guest_v1') || 0; }
+  function guestPlayed() { try { return +localStorage.getItem('ssca_battle_guest_v1') || 0; } catch(e){ return 0; } }
   var GUEST_FREE = 10;
   function record() { return read('ssca_battle_record_v1', { win: 0, loss: 0, draw: 0, streak: 0, best: 0, done: [] }); }
   function uid() {
@@ -140,7 +140,7 @@
   function params() {
     var h = location.hash.replace(/^#/, ''), out = {};
     h.split('&').forEach(function (p) {
-      var i = p.indexOf('='); if (i > 0) out[decodeURIComponent(p.slice(0, i))] = decodeURIComponent(p.slice(i + 1));
+      var i = p.indexOf('='); if (i > 0) { try { out[decodeURIComponent(p.slice(0, i))] = decodeURIComponent(p.slice(i + 1)); } catch(e){} }
     });
     return out;
   }
@@ -194,7 +194,7 @@
       root.innerHTML = '<div class="card"><h2>' + GUEST_FREE + ' Battle पूरे हो गए 🎮</h2>' +
         '<p>बिना login ' + GUEST_FREE + ' Battle मिलते हैं। आगे खेलने के लिए free login करो — पैसा बिल्कुल नहीं लगेगा, ' +
         'login के बाद <b>बहुत सारे Battle</b> खेल सकते हो, record और streak सुरक्षित रहेगा।</p>' +
-        '<p><a class="btn saffron" href="login.html">Free login करो →</a></p><p>' + recordLine() + '</p></div>';
+        '<p><a class="btn saffron" href="login.html?next=' + encodeURIComponent('battle.html' + location.hash) + '">Free login करो →</a></p><p>' + recordLine() + '</p></div>';
       return true;
     }
     return false;
@@ -331,6 +331,7 @@
     };
   }
   function connect() {
+    if (ws && (ws.readyState===0||ws.readyState===1)) return;
     var cfg = rtConfig();
     if (!cfg.url || !cfg.key) { showNetError('Battle server की setting नहीं मिली।'); return; }
     var host = cfg.url.replace(/^https?:\/\//, '');
@@ -352,7 +353,8 @@
         broadcast('sync', { sync: mySync() });
       }, 5000);
     };
-    ws.onmessage = function (m) {
+    var myWs = ws, myTopic = topic();
+    ws.onmessage = function (m) { if (ws!==myWs || !S || topic()!==myTopic) return;
       var d; try { d = JSON.parse(m.data); } catch (e) { return; }
       if (d.event === 'phx_close' || d.event === 'phx_error' ||
           (d.event === 'system' && d.payload && d.payload.status === 'error')) {
@@ -368,10 +370,11 @@
         refreshLiveUI();
         return;
       }
+      if (d.topic !== myTopic) return;
       if (d.event === 'presence_state' || d.event === 'presence_diff') { onPresence(d); return; }
       if (d.event === 'broadcast' && d.payload) onBroadcast(d.payload.event, d.payload.payload || {});
     };
-    ws.onclose = function () {
+    ws.onclose = function () { if (ws!==myWs) return; ws=null;
       if (S) S.connected = false;
       refreshLiveUI();
       if (!wsClosedByUs) scheduleReconnect();
@@ -388,6 +391,7 @@
     if (hbTimer) clearInterval(hbTimer);
     if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
     if (reTimer) { clearTimeout(reTimer); reTimer = null; }
+    if (joinWaitTimer) { clearTimeout(joinWaitTimer); joinWaitTimer = null; }
     if (ws) { try { ws.close(); } catch (e) {} ws = null; }
   }
   function inRoster(id) {
@@ -416,7 +420,7 @@
     if (!S.players[id]) {
       /* Khiladi select option hataya (Vishal aadesh v315): limit pakki
          2 se 10, lobby full ho to naya khiladi andar nahi. */
-      var count = 1 + Object.keys(S.players).length;
+      var count = 1 + Object.keys(S.players).filter(function(k){return S.players[k].present;}).length;
       if (!S.started && count >= 10) {
         if (S.role === 'host') broadcast('full', { to: id });
         return null;
@@ -461,11 +465,11 @@
     if (typeof sy.ready === 'boolean' && !S.started) pl.ready = sy.ready;
     if (typeof sy.answered === 'number') pl.answered = Math.max(pl.answered || 0, sy.answered);
     if (S.mode === 'live' && typeof sy.score === 'number') { pl.score = sy.score; pl.correct = sy.correct || 0; pl.wrong = sy.wrong || 0; }
-    if (sy.submit) { pl.submit = sy.submit; pl.answered = Math.max(pl.answered || 0, (sy.submit.correct || 0) + (sy.submit.wrong || 0)); }
+    if (sy.submit && isFinite(sy.submit.score) && Math.abs(sy.submit.score) <= (S.n||20) && sy.submit.correct>=0 && sy.submit.wrong>=0 && sy.submit.correct+sy.submit.wrong <= (S.n||20)) { pl.submit = sy.submit; pl.answered = Math.max(pl.answered || 0, (sy.submit.correct || 0) + (sy.submit.wrong || 0)); }
     return pl;
   }
   function adoptConfig(sy, fromName) {
-    if (!sy || !sy.ids || !sy.ids.length) return false;
+    if (!sy || !Array.isArray(sy.ids) || !sy.ids.length || sy.ids.length>20 || new Set(sy.ids).size!==sy.ids.length) return false;
     var fresh = !S.ids.length;
     if (fresh) {
       S.ids = sy.ids; S.n = sy.n || sy.ids.length; S.area = sy.area || S.area;
@@ -520,8 +524,9 @@
         if (sy.started && sy.startAt && !S.started) beginPlay(sy.startAt);
       }
       if (S.role === 'host' && event === 'sync' && S.started && !sy.started) broadcast('start', startPayload());
-      saveSession(); refreshLiveUI(); return;
+      saveSession(); if (S.mySubmit && allSubmitted()) showResult(false); else refreshLiveUI(); return;
     }
+    if (event === 'host-left') { if (S.role==='guest' && !S.started) { disconnect(); root.innerHTML='<div class="card"><h2>Host lobby छोड़ गया</h2><p>नया Battle बनाओ या दोस्त से नया code माँगो।</p><p><a class="btn saffron" href="battle.html">Battle home</a></p></div>'; S=null; saveSession(); } return; }
     if (event === 'ready') { var pl = mergePlayer(p); if (pl) pl.ready = !!p.ready; saveSession(); refreshLiveUI(); return; }
     if (event === 'start') {
       if (S.role !== 'guest') return;
@@ -567,14 +572,15 @@
     else if (S.phase === 'waiting') showWaiting(true);
   }
   function preloadPaper() {
-    if (!S.ids || !S.ids.length) return Promise.resolve(false);
+    if (!S || !S.ids || !S.ids.length) return Promise.resolve(false);
+    var _sess=S, _code=S.code, _ids=S.ids.slice();
     S.paperReady = false;
-    var load = window.loadForQids ? window.loadForQids(S.ids) : Promise.resolve();
+    var load = window.loadForQids ? window.loadForQids(_ids) : Promise.resolve();
     return load.then(function () {
-      var qs = S.ids.map(function (id) { return window.BANK_BY_ID && window.BANK_BY_ID[id]; }).filter(Boolean);
-      if (qs.length < S.ids.length && window.loadBank) {
+      var qs = _ids.map(function (id) { return window.BANK_BY_ID && window.BANK_BY_ID[id]; }).filter(Boolean);
+      if (qs.length < _ids.length && window.loadBank) {
         return window.loadBank().then(function () {
-          return S.ids.map(function (id) { return window.BANK_BY_ID[id]; }).filter(Boolean);
+          return _ids.map(function (id) { return window.BANK_BY_ID[id]; }).filter(Boolean);
         });
       }
       return qs;
@@ -582,11 +588,12 @@
       if (window.loadHindi) return window.loadHindi().catch(function () {}).then(function () { return qs; });
       return qs;
     }).then(function (qs) {
-      S.qs = qs; S.paperReady = qs.length === S.ids.length;
+      if (S!==_sess || S.code!==_code) return false;
+      S.qs = qs; S.paperReady = qs.length === _ids.length;
       myLive();
       refreshLiveUI();
       return S.paperReady;
-    }).catch(function () { S.paperReady = false; refreshLiveUI(); return false; });
+    }).catch(function () { if(S===_sess){S.paperReady = false; refreshLiveUI();} return false; });
   }
 
   /* ================= Home: Host / Join ================= */
@@ -654,7 +661,7 @@
         document.getElementById('bt-pool').textContent = 'इस मैदान में ' + areaRows(areaEl.value, '').length.toLocaleString('en-IN') + ' असली प्रश्न हैं।';
       }
       areaEl.addEventListener('change', fillTopics); fillTopics();
-      document.getElementById('bt-create').addEventListener('click', function () {
+      document.getElementById('bt-create').addEventListener('click', function () { var _b=document.getElementById('bt-create'); if(_b.disabled)return; _b.disabled=true;
         var host = myName(); if (!host) return;
         var n = +document.getElementById('bt-n').value;
         var picked = pick(areaEl.value, topicEl.value, n);
@@ -678,9 +685,10 @@
         '<p><label>Battle code (6 अंक/अक्षर)<br><input id="bt-code" maxlength="6" value="' + esc(code) + '" placeholder="जैसे: AM3BQX" style="width:100%;text-transform:uppercase;font-size:24px;letter-spacing:4px;padding:10px"></label></p>' +
         '<p>Host को lobby खुला रखना होगा। Join करते ही सब एक-दूसरे को lobby में दिखेंगे, सब ready करेंगे, Host start करेगा।</p>' +
         '<p><button class="bt-bigbtn bt-join" type="button" id="bt-join-go">🎮 Lobby में जाओ →</button></p>';
-      document.getElementById('bt-join-go').addEventListener('click', function () {
+      document.getElementById('bt-join-go').addEventListener('click', function () { var _b=document.getElementById('bt-join-go'); if(_b.disabled)return; _b.disabled=true; setTimeout(function(){_b.disabled=false;},3000);
         var guest = myName(); if (!guest) return;
         var c = document.getElementById('bt-code').value.trim().toUpperCase();
+        if (!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(c)) { alert('Battle code 6 अंक/अक्षर का होना चाहिए।'); return; }
         if (c.length !== 6) { alert('Code 6 अंक/अक्षर का होता है, दोस्त से फिर पूछो।'); return; }
         joinSession(c, guest);
       });
@@ -721,11 +729,11 @@
     S = s; S.connected = false; S.presence = {};
     S.mode = S.mode || 'suspense';
     S.maxPlayers = Math.min(10, Math.max(2, S.maxPlayers || 10));
-    S.players = S.players || {}; S.playerIds = S.playerIds || [];
+    S.players = S.players || {}; S.playerIds = S.playerIds || []; S.idx=Math.max(0,Math.floor(+S.idx||0)); if(Array.isArray(S.answers)) S.answers=S.answers.map(function(a){return a>=0&&a<=3?Math.floor(a):-1;});
     if (!S.answers) S.answers = (S.ids || []).map(function () { return -1; });
     saveSession();
     if (S.mySubmit && allSubmitted()) { preloadPaper().then(function () { showResult(false); }); connect(); return; }
-    if (S.started && S.mySubmit) { S.phase = 'waiting'; showWaiting(); connect(); preloadPaper(); return; }
+    if (S.started && S.mySubmit) { S.phase = 'waiting'; showWaiting(); connect(); preloadPaper(); startTick(); return; }
     if (S.started) { connect(); preloadPaper().then(function () { beginPlay(S.startAt, true); }); showCountdown(); return; }
     S.phase = 'lobby';
     showLobby();
@@ -765,7 +773,7 @@
           '<p><input readonly value="' + esc(link) + '" style="width:100%" onclick="this.select()"></p>'
         : '<p>Host <b>' + esc(S.hostName || 'दोस्त') + '</b> start करेगा, paper सब phone पर एक साथ खुलेगा। इस page को खुला रखो।</p>') +
       '<p><button class="bt-bigbtn ' + (S.readyMe ? 'bt-join' : 'bt-host') + '" type="button" id="bt-ready"' +
-      (S.ids.length && !S.paperReady ? ' disabled' : '') + '>' +
+      (!S.ids.length || !S.paperReady ? ' disabled' : '') + '>' +
       (S.readyMe ? '✅ Ready हूँ! (बदलना है तो दबाओ)' : '✋ मैं Ready हूँ') + '</button></p>' +
       (S.role === 'host'
         ? '<p><button class="bt-bigbtn bt-start" type="button" id="bt-start"' + (canStart ? '' : ' disabled') + '>▶ Battle शुरू करो</button></p>' +
@@ -779,7 +787,7 @@
     var copy = document.getElementById('bt-copy'), copyCode = document.getElementById('bt-copy-code');
     function bindCopy(el, text, done) {
       if (el) el.addEventListener('click', function () {
-        if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { el.textContent = done; });
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { el.textContent = done; }).catch(function(){ el.textContent='ऊपर से copy करो'; });
         else el.textContent = 'ऊपर से copy करो';
       });
     }
@@ -792,7 +800,7 @@
     });
     var start = document.getElementById('bt-start');
     if (start) start.addEventListener('click', function () {
-      if (!canStart) return;
+      var _p=presentPlayers(); if (start.disabled || S.started || !S.connected || !S.paperReady || _p.length<2 || !_p.every(function(x){return x.ready;})) { showLobby(true); return; } start.disabled=true;
       S.playerIds = presentPlayers().map(function (p) { return p.id; });
       S.startAt = Date.now() + 4000;
       saveSession();
@@ -800,6 +808,7 @@
       beginPlay(S.startAt);
     });
     document.getElementById('bt-leave').addEventListener('click', function () {
+      if (S.role==='host' && !S.started) broadcast('host-left',{});
       disconnect(); S = null; saveSession(); location.hash = ''; showHome('');
     });
     if (!soft) window.scrollTo(0, 0);
@@ -825,7 +834,7 @@
     saveSession();
     if (!S.paperReady) {
       root.innerHTML = '<div class="card"><h2>Paper तैयार हो रहा है…</h2><p>समय चल रहा है, बस एक क्षण।</p></div>';
-      preloadPaper().then(function (ok) {
+      var _code=S.code; preloadPaper().then(function (ok) { if(!S||S.code!==_code||S.mySubmit)return;
         if (!ok) { root.innerHTML = '<div class="card"><h2>Paper load नहीं हुआ</h2><p>Network जाँचकर page refresh करो — वही Battle resume होगा।</p></div>'; return; }
         beginPlay(S.startAt, true);
       });
@@ -929,6 +938,7 @@
       '<div id="bt-players">' + playersHtml('👥 खिलाड़ी सूची — live') + '</div></div>';
     root.querySelectorAll('[data-opt]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        if (!S || S.mySubmit || S.finished || Date.now() > S.startAt + totalSec()*1000) return;
         if (live && S.answers[idx] >= 0) return; /* live me jawab pakka, badal nahi sakte */
         S.answers[idx] = +btn.getAttribute('data-opt');
         myLive();
@@ -945,7 +955,7 @@
     var prev = document.getElementById('bt-prev'), next = document.getElementById('bt-next'), sub = document.getElementById('bt-submit');
     if (prev) prev.addEventListener('click', function () { S.idx = idx - 1; saveSession(); renderQuestion(); });
     if (next) next.addEventListener('click', function () { S.idx = idx + 1; saveSession(); renderQuestion(); });
-    if (sub) sub.addEventListener('click', function () {
+    if (sub) sub.addEventListener('click', function () { if(sub.disabled||S.mySubmit)return; sub.disabled=true;
       var leftQ = S.n - answeredCount();
       if (leftQ > 0 && !confirm(leftQ + ' प्रश्न बचे हैं। सच में submit करोगे?')) return;
       finish(false);
@@ -996,6 +1006,7 @@
   }
   function showResult(walkover, keepScroll) {
     if (!S || !S.mySubmit) return;
+    if (S.finished && S.phase==='result' && !keepScroll) return;
     S.finished = true; S.phase = 'result';
     if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
     var list = playerList();
@@ -1057,7 +1068,8 @@
       var newCode = code6();
       broadcast('rematch', { newCode: newCode });
       var keep = { myName: S.myName, n: S.n, mode: S.mode, maxPlayers: S.maxPlayers, area: S.area, topic: S.topic };
-      setTimeout(function () {
+      var _oldCode=S.code; setTimeout(function () {
+        if(!S||S.code!==_oldCode||S.phase!=='result')return;
         disconnect();
         startSession({
           code: newCode, role: 'host', myName: keep.myName, hostName: keep.myName, n: keep.n,
@@ -1098,4 +1110,5 @@
   if (p.result) showOldResult(p);
   else if (p.join && p.q && p.hs) showHome('');
   else showHome(p.join ? String(p.join).toUpperCase().slice(0, 6) : '');
+  window.addEventListener('hashchange',function(){ if(!S||S.finished) location.reload(); });
 })();

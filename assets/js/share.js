@@ -59,8 +59,8 @@
     var copy = document.getElementById('share-copy');
     if (copy) copy.addEventListener('click', function () {
       var done = function () { copy.textContent = ' Copy हो गया'; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + '\n' + url).then(done, done);
-      else done();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + '\n' + url).then(done, function(){copy.textContent=' Copy नहीं हुआ — link ऊपर से copy करो';});
+      else copy.textContent=' Copy नहीं हुआ — link ऊपर से copy करो';
     });
     var nat = document.getElementById('share-native');
     if (nat) nat.addEventListener('click', function () {

@@ -113,7 +113,7 @@
     if (loggedIn()) return true;
     if (isFree(id)) return true;
     var ip = read('ssca_attempt_inprogress_v1', null);
-    if (ip && ip.id === id) return true; /* adhoora attempt kabhi mat roko */
+    if (ip && ip[id]) return true; /* adhoora attempt kabhi mat roko */
     return false;
   }
   function loginUrl(next) {

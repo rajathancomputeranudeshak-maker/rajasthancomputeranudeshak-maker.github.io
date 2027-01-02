@@ -238,9 +238,10 @@
       msg('auth-msg', 'इस account से दूसरे phone पर login हो गया है, इसलिए यहाँ बंद हो गया। एक account एक ही phone पर चलता है। आपकी प्रगति इस phone में सुरक्षित है — दोबारा login करने पर यही phone चालू हो जाएगा और दूसरा बंद।', false);
     }
   } catch (e) {}
-  if (window.Auth.googleEnabled && window.Auth.googleEnabled()) {
+  if (/FBAN|FBAV|Instagram|Telegram|Line\/|; wv\)/i.test(navigator.userAgent)) { var _gb=$('google-box'); if(_gb)_gb.hidden=true; msg('auth-msg','App के अंदर Google login नहीं चलता — email OTP से login करो, या page Chrome में खोलो।',false); }
+  else if (window.Auth.googleEnabled && window.Auth.googleEnabled()) {
     $('google-box').hidden = false;
-    $('google-btn').addEventListener('click', function () {
+    $('google-btn').addEventListener('click', function () { if($('google-btn').disabled)return; $('google-btn').disabled=true; setTimeout(function(){$('google-btn').disabled=false;},5000);
       var nx = new URLSearchParams(location.search).get('next');
       window.Auth.signInWithGoogle(
         (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//') === -1) ? nx : '');
@@ -421,14 +422,15 @@
     return (nx && /^[a-z0-9._/?=&%#-]+$/i.test(nx) && nx.indexOf('//') === -1) ? nx
       : (knownExam() ? 'index.html' : 'login.html?setup=1');
   }
-  function sendOtp(email) {
+  var otpSending=false;
+  function sendOtp(email) { if(otpSending)return; otpSending=true; var _rb=$('otp-resend-btn'); if(_rb)_rb.disabled=true;
     if (Date.now() < otpCooldownUntil) {
       msg('auth-msg', 'code भेजा जा चुका है — ' + Math.ceil((otpCooldownUntil - Date.now()) / 1000) + ' सेकंड बाद नया code माँग सकते हो। email देखो, स्पैम वाला खाना भी।', false);
-      return;
+      otpSending=false; var _rb0=$('otp-resend-btn'); if(_rb0)_rb0.disabled=false; return;
     }
     var btn = $('submit-btn'); btn.disabled = true; btn.textContent = 'code भेजा जा रहा है…';
     var w = window.Auth.sendEmailOtp(email, captchaToken); captchaReset();
-    w.then(function () {
+    w.then(function () { otpSending=false; var _rb2=$('otp-resend-btn'); if(_rb2)_rb2.disabled=false;
       otpEmail = email;
       otpCooldownUntil = Date.now() + 60000;
       btn.disabled = false; setMode(mode);
@@ -437,7 +439,7 @@
       updateOtpCount();
       $('otp-code').value = ''; $('otp-code').focus();
       msg('auth-msg', 'OTP code आपके email पर भेज दिया ✓ email खोलकर 8 अंकों का पूरा code नीचे लिखो। code किसी को मत बताओ।', true);
-    }).catch(function (err) {
+    }).catch(function (err) { otpSending=false; var _rb3=$('otp-resend-btn'); if(_rb3)_rb3.disabled=false;
       btn.disabled = false; setMode(mode);
       msg('auth-msg', err.message, false);
     });
@@ -506,7 +508,7 @@
     if (!captchaReady()) { msg('auth-msg', 'पहले सुरक्षा जाँच पूरी करो।', false); return; }
     var b = $('resend-btn'); b.disabled = true;
     var w = window.Auth.resendConfirmation(email, captchaToken); captchaReset();
-    w.then(function () {
+    w.then(function () { otpSending=false; var _rb2=$('otp-resend-btn'); if(_rb2)_rb2.disabled=false;
       msg('auth-msg', 'पुष्टि वाला email भेज दिया ✓ अपना email देखो (स्पैम वाला खाना भी), लिंक दबाकर फिर login करो।', true);
       setTimeout(function () { b.disabled = false; }, 60000);
     }).catch(function (err) { b.disabled = false; msg('auth-msg', err.message, false); });
