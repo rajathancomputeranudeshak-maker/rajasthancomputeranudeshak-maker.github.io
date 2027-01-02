@@ -11,7 +11,7 @@
   var CACHE_VER = window.SITE_VER || 'v162'; /* purana v82 tha — offline pack galat version ki files lata tha */
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
+  function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function todayKey() { return window.Coach ? window.Coach.dateKey() : new Date().toISOString().slice(0, 10); }
   function addDays(key, n) {
     if (window.Coach && window.Coach.addDays) return window.Coach.addDays(key, n);
@@ -201,6 +201,7 @@
         ? (t.exam === 'both' || t.exam === 'suchna' || t.exam === 'anudeshak')
         : (window.vacancyAllowsTest ? window.vacancyAllowsTest(exam, t) : t.exam === exam);
       if (!ok) return;
+      if (window.Focus && window.Focus.canStart && !window.Focus.canStart(t.id)) return; /* guest ko sirf bina-login pack */
       tcount++;
       qcount += window.testQCount ? window.testQCount(t) : (t.qids || []).length;
       packs.push('data/testpack/' + t.id + '.js?' + (window.DATA_VER || 'd224'));

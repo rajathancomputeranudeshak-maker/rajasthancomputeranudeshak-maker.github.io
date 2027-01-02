@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var LETTERS = ['A', 'B', 'C', 'D'];
-  function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
+  function esc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function fmtDur(sec) {

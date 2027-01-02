@@ -46,7 +46,7 @@ function gotoSection(sub,secIdx){
  return out;}
 function pages(d){var out=[];cleanPoints(d).forEach(function(sec,si){var n=sec.points.length,parts=partCount(n),base=Math.floor(n/parts),rem=n%parts,start=0;
  for(var pi=0;pi<parts;pi++){var size=base+(pi<rem?1:0);out.push({h:sec.h+(parts>1?' (भाग '+(pi+1)+'/'+parts+')':''),secH:sec.h,secIdx:si,points:sec.points.slice(start,start+size)});start+=size;}});return out;}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function render(){
  var chips=ORDER.filter(function(o){return data(o[0]);}).map(function(o){
   return '<button class="chip'+(o[0]===cur?' active':'')+'" data-sub="'+o[0]+'" style="margin:3px">'+o[2]+' '+o[1]+'</button>';}).join('');

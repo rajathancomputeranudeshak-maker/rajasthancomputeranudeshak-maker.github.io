@@ -7,5 +7,6 @@ Disallow: /profile.html
 Disallow: /test.html
 Disallow: /diagnostic/
 Disallow: /tools/
+Disallow: /data/
 
 Sitemap: https://pyqghar.com/sitemap.xml

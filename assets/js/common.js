@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v397';
+  window.SITE_VER = 'v398';
   window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
@@ -1018,7 +1018,7 @@
           var bar=document.createElement('div');
           bar.className='desktop-notice'; bar.setAttribute('role','note');
           bar.style.cssText='background:#fff3bf;color:#5f3dc4;font-weight:700;text-align:center;padding:10px 14px';
-          if(v.link&&/^https:\/\//.test(v.link)){
+          if(v.link&&/^https:\/\/(pyqghar\.com|t\.me|www\.youtube\.com|youtube\.com|www\.instagram\.com|instagram\.com)(\/|$)/.test(v.link)){
             var a=document.createElement('a'); a.href=v.link; a.target='_blank';
             a.rel='noopener noreferrer'; a.textContent='📢 '+v.text; bar.appendChild(a);
           } else { bar.textContent='📢 '+v.text; }

@@ -9,6 +9,7 @@
   var root = document.getElementById('battle-app');
   if (!root) return;
   var esc = window.esc || function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function intIn(v,min,max){v=Math.floor(+v);return isFinite(v)?Math.max(min,Math.min(max,v)):min;}
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function loggedIn() { var s = read('ssca_auth_session_v1', null); return !!(s && (s.access_token || s.user)); }
@@ -134,7 +135,7 @@
   }
   function code6() {
     var c = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', s = '';
-    for (var i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)];
+    var buf=new Uint32Array(6); (window.crypto||{}).getRandomValues?crypto.getRandomValues(buf):buf.forEach(function(_,i){buf[i]=Math.random()*4294967296;}); for (var i = 0; i < 6; i++) s += c[buf[i] % c.length];
     return s;
   }
   function params() {
@@ -409,7 +410,7 @@
     S = null; saveSession();
   }
   function ensurePlayer(id, name, role) {
-    S.players = S.players || {};
+    S.n=intIn((S.ids||[]).length||S.n||0,0,20); S.mode=S.mode==='live'?'live':'suspense'; S.players = S.players || {}; Object.keys(S.players).forEach(function(k){var q=S.players[k]||{}; q.name=String(q.name||'दोस्त').slice(0,40); q.correct=intIn(q.correct,0,S.n||20); q.wrong=intIn(q.wrong,0,(S.n||20)-q.correct); q.answered=intIn(q.answered,0,S.n||20); q.score=Math.round((q.correct-q.wrong/3)*100)/100; if(q.submit){q.submit={correct:q.correct,wrong:q.wrong,score:q.score,used:intIn(q.submit.used,0,86400)};} S.players[k]=q;});
     /* Roster lock (v315 bug fix): Battle shuru hone ke baad sirf wahi
        khiladi andar rahenge jo start ke samay lobby me the. Teesra
        baad me judkar result nahi rokega, use saaf sandesh jayega. */
@@ -428,8 +429,8 @@
       S.players[id] = { name: name || 'दोस्त', role: role || 'guest', ready: false, answered: 0, present: true, submit: null, score: 0, correct: 0, wrong: 0 };
     }
     var p = S.players[id];
-    if (name) p.name = name;
-    if (role) p.role = role;
+    if (name) p.name = String(name).slice(0,40);
+    if (role==='host'||role==='guest') p.role = role;
     return p;
   }
   function onPresence(d) {
@@ -451,8 +452,8 @@
       if (!p) return;
       p.present = true;
       if (typeof meta.ready === 'boolean' && !S.started) p.ready = meta.ready;
-      if (typeof meta.answered === 'number') p.answered = Math.max(p.answered || 0, meta.answered);
-      if (S.mode === 'live' && typeof meta.score === 'number') { p.score = meta.score; p.correct = meta.correct || 0; p.wrong = meta.wrong || 0; }
+      p.answered = Math.max(p.answered || 0, intIn(meta.answered,0,S.n||20));
+      if (S.mode === 'live') { p.correct=intIn(meta.correct,0,S.n||20); p.wrong=intIn(meta.wrong,0,(S.n||20)-p.correct); p.score=Math.round((p.correct-p.wrong/3)*100)/100; }
     });
     saveSession(); refreshLiveUI();
   }
@@ -463,18 +464,18 @@
     pl.present = true;
     var sy = p.sync || p;
     if (typeof sy.ready === 'boolean' && !S.started) pl.ready = sy.ready;
-    if (typeof sy.answered === 'number') pl.answered = Math.max(pl.answered || 0, sy.answered);
-    if (S.mode === 'live' && typeof sy.score === 'number') { pl.score = sy.score; pl.correct = sy.correct || 0; pl.wrong = sy.wrong || 0; }
-    if (sy.submit && isFinite(sy.submit.score) && Math.abs(sy.submit.score) <= (S.n||20) && sy.submit.correct>=0 && sy.submit.wrong>=0 && sy.submit.correct+sy.submit.wrong <= (S.n||20)) { pl.submit = sy.submit; pl.answered = Math.max(pl.answered || 0, (sy.submit.correct || 0) + (sy.submit.wrong || 0)); }
+    pl.answered = Math.max(pl.answered || 0, intIn(sy.answered,0,S.n||20));
+    if (S.mode === 'live') { pl.correct=intIn(sy.correct,0,S.n||20); pl.wrong=intIn(sy.wrong,0,(S.n||20)-pl.correct); pl.score=Math.round((pl.correct-pl.wrong/3)*100)/100; }
+    if (sy.submit) { var sc=intIn(sy.submit.correct,0,S.n||20), sw=intIn(sy.submit.wrong,0,(S.n||20)-sc); pl.submit={correct:sc,wrong:sw,score:Math.round((sc-sw/3)*100)/100,used:intIn(sy.submit.used,0,86400)}; pl.correct=sc; pl.wrong=sw; pl.score=pl.submit.score; pl.answered=Math.max(pl.answered||0,sc+sw); }
     return pl;
   }
   function adoptConfig(sy, fromName) {
     if (!sy || !Array.isArray(sy.ids) || !sy.ids.length || sy.ids.length>20 || new Set(sy.ids).size!==sy.ids.length) return false;
     var fresh = !S.ids.length;
     if (fresh) {
-      S.ids = sy.ids; S.n = sy.n || sy.ids.length; S.area = sy.area || S.area;
-      S.topic = sy.topicName || ''; S.mode = sy.mode || 'suspense';
-      S.maxPlayers = Math.min(10, Math.max(2, sy.maxPlayers || 10));
+      S.ids = sy.ids.map(String); S.n = S.ids.length; S.area = AREAS[sy.area] ? sy.area : S.area;
+      S.topic = String(sy.topicName || '').slice(0,80); S.mode = sy.mode==='live' ? 'live' : 'suspense';
+      S.maxPlayers = intIn(sy.maxPlayers||10,2,10);
       S.hostName = sy.hostName || fromName || '';
       S.answers = S.ids.map(function () { return -1; });
       if (joinWaitTimer) { clearTimeout(joinWaitTimer); joinWaitTimer = null; }
@@ -534,7 +535,7 @@
       mergePlayer(p);
       adoptConfig(p, p.name);
       if (p.playerIds && p.playerIds.length) S.playerIds = p.playerIds;
-      if (p.mode) S.mode = p.mode;
+      if (p.mode==='live'||p.mode==='suspense') S.mode = p.mode;
       beginPlay(p.startAt || Date.now());
       return;
     }

@@ -5,7 +5,7 @@ var EXAMS={suchna:['सूचना सहायक',100],anudeshak:['कंप�
 (window.VACANCY_ORDER||[]).forEach(function(k){if(!EXAMS[k]){var pat=(window.TESTS||[]).filter(function(x){return x.type==='mock'&&x.exam===k;})[0]||(window.TESTS||[]).filter(function(x){return x.type==='pyq'&&x.exam===k;})[0];EXAMS[k]=[window.VACANCIES[k].label,pat?pat.marks:100];}});
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-function esc(s){return window.esc?window.esc(s):String(s==null?'':s);}
+function esc(s){return window.esc?window.esc(s):String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function dayKey(t){var d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 var exam=read('ssca_my_exam_v1',null); if(!EXAMS[exam])exam=null;
 var attempts=window.Store?window.Store.attempts():[];
