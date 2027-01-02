@@ -79,12 +79,20 @@
   }
   /* Master Pack bharti-lock (v182): har bharti ka apna pack, sirf usi ke
      asal PYQ se. 'both' track = Suchna + Anudeshak ke set ek ke baad ek. */
+  function cleanMaster(one) { /* v380/v381: hate prashn Master Pack se bahar, har track par */
+    if (!one || !window.isRemovedShaq) return one;
+    var sc = {}; Object.keys(one.scores).forEach(function (id) { if (!window.isRemovedShaq(id)) sc[id] = one.scores[id]; });
+    var sets = (one.sets || []).map(function (st) { return st.filter(function (id) { return !window.isRemovedShaq(id); }); });
+    return { pool: one.pool, total: Object.keys(sc).length, scores: sc, sets: sets };
+  }
   function masterFor(track) {
     var mp = window.MASTER_PACK;
     if (!mp) return null;
     if (!mp.byExam) return mp; /* purana data roop, suraksha ke liye */
     if (track === 'both') {
-      var a = mp.byExam.suchna, b = mp.byExam.anudeshak;
+      /* v381: pehle dono hisse alag-alag saaf, phir jod — pehle 'both'
+         filter se pehle return hota tha, 2 hate prashn bach jaate the. */
+      var a = cleanMaster(mp.byExam.suchna), b = cleanMaster(mp.byExam.anudeshak);
       if (!a || !b) return a || b || null;
       var scores = {};
       [a, b].forEach(function (x) {
@@ -92,15 +100,9 @@
           if (!scores[id] || x.scores[id][0] > scores[id][0]) scores[id] = x.scores[id];
         });
       });
-      return { pool: a.pool + b.pool, total: a.total + b.total, scores: scores, sets: a.sets.concat(b.sets) };
+      return { pool: a.pool + b.pool, total: Object.keys(scores).length, scores: scores, sets: a.sets.concat(b.sets) };
     }
-    var one = mp.byExam[track] || null;
-    if (one && window.isRemovedShaq) { /* v380: hate prashn Master Pack se bahar */
-      var sc = {}; Object.keys(one.scores).forEach(function (id) { if (!window.isRemovedShaq(id)) sc[id] = one.scores[id]; });
-      var sets = (one.sets || []).map(function (st) { return st.filter(function (id) { return !window.isRemovedShaq(id); }); });
-      return { pool: one.pool, total: Object.keys(sc).length, scores: sc, sets: sets };
-    }
-    return one;
+    return cleanMaster(mp.byExam[track] || null);
   }
   function masterChip(q) {
     var mp = window.MASTER_PACK;
