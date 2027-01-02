@@ -124,7 +124,7 @@
     else queue.length = 0;
   }
 
-  function showBanner() {
+  function showBanner() { if(/test\.html|battle\.html/.test(location.pathname)) return;
     if (!enabled || consent || !document.body) return;
     removeBanner();
     var box = document.createElement('section');

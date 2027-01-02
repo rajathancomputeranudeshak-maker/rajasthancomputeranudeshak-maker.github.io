@@ -1563,3 +1563,31 @@ img,svg,video,table,pre{max-width:100%}
 .samjho-table th,.samjho-table td{border:1px solid var(--border,#d8e2ec);padding:8px;text-align:left;vertical-align:top}
 .samjho-q{margin:12px 0;padding:12px;border:1px solid var(--border,#d8e2ec);border-radius:10px}
 @media(max-width:720px){.samjho-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.samjho-big{font-size:17.5px}}
+/* v391 UI/UX audit fixes */
+.btn.small{min-height:48px}
+.report-btn{opacity:1}
+[data-theme="sepia"] .opt.sel{background:#F3E8CF;border-color:var(--blue)}
+[data-theme="dark"] .opt.sel .letter{color:#0d1622}
+.opt.sel{border-width:2px}
+.pal.answered{background:#047857;color:#fff}
+.pal.marked,.pal.seen.marked{background:#F59E0B;color:#451A03}
+[data-theme="dark"] .pal.seen.marked{background:#8a5a00;color:#fff}
+[data-theme="dark"] .pal.answered.marked,[data-theme="dark"] .pal.seen.answered.marked{background:linear-gradient(135deg,#146c3c 50%,#8a5a00 50%);color:#fff}
+.palette{padding:6px;gap:8px;max-height:46vh;max-height:46dvh}
+.modal-bg{z-index:100}.install-help{z-index:100}
+.modal{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto}
+.install-help-card{max-height:92vh;max-height:92dvh}
+.pref-bar{max-height:80vh;max-height:80dvh}
+.filters{max-height:45vh;max-height:45dvh}
+.hero h1,.hero h2,.first-screen h1{line-height:1.45;letter-spacing:0}
+.bottom-nav .bn-lbl{line-height:1.35}
+.opt .letter{width:1.65em;height:1.65em;font-size:.85em;flex:0 0 auto}
+.qtext,.opt>span{overflow-wrap:break-word;word-break:normal}
+.sol .opt{cursor:default}
+.score-hero .big{font-size:clamp(34px,10vw,52px)}
+.verdict{display:inline-flex;white-space:nowrap;vertical-align:middle}
+.btn:disabled,.chip:disabled,.pal:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.chip:active,.opt:active,.pal:active{transform:scale(.985)}
+.samjho-table{min-width:480px}
+@media(max-width:720px){.opt{padding:14px 12px}input,select,textarea{font-size:max(16px,1em)}table.analysis .bar{min-width:64px}}
+@media(prefers-reduced-motion:reduce){.bt-pill.danger,.bt-pop{animation:none!important}}

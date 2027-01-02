@@ -63,10 +63,10 @@
     '.bt-pal.done{background:#2563eb;color:#fff;border-color:#2563eb}' +
     '.bt-pal.right{background:#12b76a;color:#fff;border-color:#12b76a}.bt-pal.wrong{background:#e11d48;color:#fff;border-color:#e11d48}' +
     '.bt-pal.cur{outline:3px solid #f5b301}' +
-    '.bt-prow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:13px;margin:7px 0;background:#f6f9fb;border:2px solid #e2eaf0}' +
-    '.bt-prow.me{border-color:#f107a3;background:#fff0f8}.bt-prow.first{border-color:#f5b301;background:#fff8e1}' +
+    '.bt-prow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:13px;margin:7px 0;background:var(--card,#f6f9fb);color:var(--ink,#111);border:2px solid var(--line,#e2eaf0)}' +
+    '.bt-prow.me{border-color:#f107a3;background:rgba(241,7,163,.12);color:var(--ink,#111)}.bt-prow.first{border-color:#f5b301;background:rgba(245,179,1,.15);color:var(--ink,#111)}' +
     '.bt-ava{width:38px;height:38px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}' +
-    '.bt-bar{height:9px;background:#e2eaf0;border-radius:99px;overflow:hidden;margin-top:4px}' +
+    '.bt-bar{display:block;width:100%;height:9px;background:#e2eaf0;border-radius:99px;overflow:hidden;margin-top:4px}' +
     '.bt-bar i{display:block;height:100%;background:linear-gradient(90deg,#00b4db,#38ef7d);border-radius:99px;transition:width .4s}' +
     '.bt-chip{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}' +
     '.bt-chip.play{background:#dcfae9;color:#067647}.bt-chip.sub{background:#e0eaff;color:#1849a9}' +
@@ -85,7 +85,7 @@
     '.bt-feed{padding:10px;margin:8px 0;font-size:16px}.bt-theory{padding:10px;margin:8px 0}' +
     '.bt-prow{padding:6px 8px;margin:5px 0;border-radius:11px;gap:8px}.bt-ava{width:32px;height:32px;font-size:16px}' +
     '.bt-code{font-size:28px;letter-spacing:5px}.bt-exp{padding:9px 11px;margin:7px 0}' +
-    '.bt-hist{padding:8px 10px;margin:6px 0;border-radius:12px;border:2px solid #e2eaf0;background:#f6f9fb}' +
+    '.bt-hist{color:var(--ink,#111);padding:8px 10px;margin:6px 0;border-radius:12px;border:2px solid #e2eaf0;background:#f6f9fb}' +
     '.bt-hist.win{border-color:#12b76a;background:#f2fdf7}.bt-hist.loss{border-color:#e11d48;background:#fff5f7}' +
     '.bt-hist.draw{border-color:#f5b301;background:#fffdf2}';
   document.head.appendChild(style);
