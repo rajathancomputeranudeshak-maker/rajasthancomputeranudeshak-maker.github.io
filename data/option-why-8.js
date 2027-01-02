@@ -6,3 +6,6 @@ Object.assign(window.OPTION_WHY = window.OPTION_WHY || {}, {"pol2022-13s2-133":[
 
 /* v382 hatao32: in prashnon ki option-why entry runtime par hati (bank se bhi hate). */
 (function () { var hate = ["cet2022sr-134e-q008","cet2022sr-134f-q098","pol2018-14jul-s2-067","pol2020-7s1-094","pol2020-7s2-067","pol2020-7s2-087","pol2020-7s2-099","pol2020-7s2-102","pol2020-7s2-110","pol2020-7s2-111","pol2020-7s2-114","pol2020-8s1-030","pol2020-8s1-116","pol2020-8s1-117","pol2020-8s2-005","pol2020-8s2-011","pol2020-8s2-078","pol2020s1-072","pol2022-13s2-045","pol2022-14s1-048","pol2022-14s1-049","pol2022-15s2-125","pol2022s1-101","pol2025-13s2-047","pol2025-13s2-054","pol2025-14s2-072","pol2025-14s2-102","reet2025-l1zz8-q046","reet2025-l2pqr-q147","reet2025-l2sst-q040","rpsc-sl18b-047","supervisor2026-4hj3-q146"]; hate.forEach(function (id) { delete window.OPTION_WHY[id]; }); })();
+
+/* v383 hatao15 runtime delete. */
+(function () { var hate = ["cet2022sr-134b-q030","cet2022sr-134c-q126","cet2022sr-134c-q130","cet2022sr-134c-q143","deputy-jailor-2024-p2-q005","pyq-lib-si-2025-p1-hindi-q031","ra2016-q036","ras2026-q082","reet2022-l2english-q134","reet2025-l12pp12-q137","sci2026p1-q086","si2021re-h-q063","st2025d-q063","supw2019-51-q103","supw2024b62-q063"]; hate.forEach(function (id) { delete window.OPTION_WHY[id]; }); })();
