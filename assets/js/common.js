@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v393';
+  window.SITE_VER = 'v394';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd359';
@@ -499,12 +499,12 @@
   var enPromise = null;
   window.englishLoaded = function () { return !!window.QUESTIONS_EN; };
   window.loadEnglish = function () {
-    if (window.QUESTIONS_EN) return Promise.resolve(window.QUESTIONS_EN);
+    if (window.QUESTIONS_EN && window.__enComplete) return Promise.resolve(window.QUESTIONS_EN);
     if (enPromise) return enPromise;
     enPromise = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
       s.src = ROOT + 'data/questions-en.js?' + window.DATA_VER;
-      s.onload = function () { resolve(window.QUESTIONS_EN || {}); };
+      s.onload = function () { window.__enComplete = true; resolve(window.QUESTIONS_EN || {}); };
       s.onerror = function () { enPromise = null; reject(new Error('English data load failed')); };
       document.head.appendChild(s);
     });
@@ -582,7 +582,7 @@
 
   window.Store = {
     attempts: function () { return read(KEY, []); },
-    addAttempt: function (a) { var all = read(KEY, []); all.push(a); write(KEY, all); },
+    addAttempt: function (a) { var all = read(KEY, []); if (a.attemptId && all.some(function(x){return x.attemptId===a.attemptId;})) return false; all.push(a); if (all.length>500) all=all.slice(-500); write(KEY, all); return true; },
     bestFor: function (testId) {
       var best = null;
       read(KEY, []).forEach(function (a) {

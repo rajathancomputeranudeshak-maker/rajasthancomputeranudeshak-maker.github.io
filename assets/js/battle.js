@@ -224,7 +224,7 @@
       else if (S.answers[i] >= 0) { wrong++; run = 0; }
     });
     else if (S && S.liveCache) return S.liveCache;
-    var out = { correct: correct, wrong: wrong, score: correct - wrong / 3, run: run };
+    var out = { correct: correct, wrong: wrong, score: Math.round((correct - wrong / 3) * 100) / 100, run: run };
     if (S) S.liveCache = out;
     return out;
   }
@@ -253,7 +253,7 @@
       });
     });
     list.sort(function (a, b) {
-      if (S.mode === 'live' || S.phase === 'result') return (b.score - a.score) || (b.answered - a.answered);
+      if (S.mode === 'live' || S.phase === 'result') return (Math.round(b.score*100)-Math.round(a.score*100)) || (b.correct-a.correct) || (a.wrong-b.wrong) || String(a.id).localeCompare(String(b.id));
       return b.answered - a.answered;
     });
     return list;

@@ -1128,7 +1128,7 @@
     if (!lazyResultDone && (!window.Coach || !window.Guide8 || !window.F389)) {
       /* Result script abhi raaste me hain — record surakshit rakhne ke
          liye unke aate hi finish dobara; timer-auto par bhi yahi. */
-      loadResultScripts().then(function () { finish(auto); });
+      loadResultScripts().then(function () { submitting = false; finish(auto); });
       return;
     }
     try { if (window.RPYQAnalytics) window.RPYQAnalytics.track('test_pura', { question_count: questions.length, source_page: 'test' }); } catch (e) {}
@@ -1163,7 +1163,7 @@
     /* OMR Option-E scoring: E par koi katauti nahi; bilkul blank (na answer na E)
        par perQ/3 katauti — ye test.negative (galat answer) se alag hai. */
     var eCount = omrMode ? eMarked.filter(Boolean).length : 0;
-    var blank = skipped - eCount;
+    var blank = Math.max(0, skipped - eCount);
     var omrPenaltyPerQ = omrMode ? perQ / 3 : 0;
     var omrPenaltyTotal = r2(blank * omrPenaltyPerQ);
     var score = r2(correct * perQ - wrong * test.negative - blank * omrPenaltyPerQ);
@@ -1182,7 +1182,10 @@
       eMarked: omrMode ? eCount : 0, blank: blank, omrPenalty: omrPenaltyTotal,
       accuracy: accuracy, timeTaken: timeTaken, bySubject: bySubject, roundMode: roundMode,
       timeBySubject: timeA ? timeA.subjects : null,
-      strictMode: strictMode, iaMode: isIA2023 ? iaMode : null
+      strictMode: strictMode, iaMode: isIA2023 ? iaMode : null,
+      attemptId: (window.crypto&&crypto.randomUUID?crypto.randomUUID():'a'+Date.now()+'-'+Math.random().toString(36).slice(2)),
+      qids: questions.map(function(q){return q.id;}), answers: answers.slice(),
+      perQ: perQ, negative: test.negative, exam: test.exam||null, type: test.type||null, auto: !!auto
     });
     if (timeA && window.F389) { window.F389.saveTimeAnalysis(timeA); window.F389.markDone(questions, answers); }
     if (window.AppF) window.AppF.recordFinish(test, percent);
