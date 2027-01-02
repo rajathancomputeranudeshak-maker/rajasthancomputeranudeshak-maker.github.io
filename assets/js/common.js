@@ -17,7 +17,7 @@
     return { isWebView: wv, app: app, isIOS: ios,
       saveData: conn.saveData === true || /^(slow-)?2g$/.test(conn.effectiveType || '') };
   })();
-  window.SITE_VER = 'v411';
+  window.SITE_VER = 'v412';
 
   /* v411 native dialog hatao: alert/confirm/prompt WebView/phone par
      sabse kharab dikhte the. Site ka apna Hindi dialog — ek samay ek,
@@ -1288,7 +1288,7 @@
           var bar=document.createElement('div');
           bar.className='desktop-notice'; bar.setAttribute('role','note');
           bar.style.cssText='background:#fff3bf;color:#5f3dc4;font-weight:700;text-align:center;padding:10px 14px';
-          if(v.link&&/^https:\/\/(pyqghar\.com|t\.me|www\.youtube\.com|youtube\.com|www\.instagram\.com|instagram\.com)(\/|$)/.test(v.link)){
+          if(v.link&&/^https:\/\/(pyqghar\.com|www\.pyqghar\.com|t\.me|www\.youtube\.com|youtube\.com|www\.instagram\.com|instagram\.com)(\/|$)/.test(v.link)){
             var a=document.createElement('a'); a.href=v.link; a.target='_blank';
             a.rel='noopener noreferrer'; a.textContent='📢 '+v.text; bar.appendChild(a);
           } else { bar.textContent='📢 '+v.text; }
