@@ -688,7 +688,7 @@
       document.getElementById('bt-join-go').addEventListener('click', function () { var _b=document.getElementById('bt-join-go'); if(_b.disabled)return; _b.disabled=true; setTimeout(function(){_b.disabled=false;},3000);
         var guest = myName(); if (!guest) return;
         var c = document.getElementById('bt-code').value.trim().toUpperCase();
-        if (!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(c)) { alert('Battle code 6 अंक/अक्षर का होना चाहिए।'); return; }
+        if (!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(c)) { alert('Battle code 6 अंक/अक्षर का होना चाहिए। 0, 1, I, L, O code में नहीं होते।'); return; }
         if (c.length !== 6) { alert('Code 6 अंक/अक्षर का होता है, दोस्त से फिर पूछो।'); return; }
         joinSession(c, guest);
       });
@@ -697,7 +697,8 @@
     var resume = document.getElementById('bt-resume'), discard = document.getElementById('bt-discard');
     if (resume) resume.addEventListener('click', function () {
       var s = read('ssca_battle_live_v1', null);
-      if (s) startSession(s, true);
+      if (s && s.role === 'guest' && !(s.ids && s.ids.length) && !s.started) joinSession(s.code, s.myName);
+      else if (s) startSession(s, true);
     });
     if (discard) discard.addEventListener('click', function () {
       try { localStorage.removeItem('ssca_battle_live_v1'); } catch (e) {}
@@ -715,13 +716,15 @@
     });
     joinWaitTimer = setTimeout(function () {
       if (S && S.role === 'guest' && !S.ids.length && !S.finished) {
+        var code = S.code, guest = S.myName;
+        disconnect(); S = null; saveSession();
         root.innerHTML = '<div class="card"><h2>Host lobby में नहीं मिला</h2>' +
-          '<p>Code <b>' + esc(S.code) + '</b> सही है तो Host से कहो lobby खुला रखे, फिर दोबारा Join करो। ' +
+          '<p>Code <b>' + esc(code) + '</b> सही है तो Host से कहो lobby खुला रखे, फिर दोबारा Join करो। ' +
           'गलत code पर भी यही दिखेगा।</p>' +
           '<p><button class="btn saffron" type="button" id="bt-retry">फिर कोशिश करो</button> ' +
-          '<a class="btn ghost" href="battle.html">Battle home</a></p></div>';
-        var r = document.getElementById('bt-retry');
-        if (r) r.addEventListener('click', function () { saveSession(); showLobby(); connect(); });
+          '<button class="btn ghost" type="button" id="bt-recode">Code दोबारा डालो</button></p></div>';
+        document.getElementById('bt-retry').addEventListener('click', function () { joinSession(code, guest); });
+        document.getElementById('bt-recode').addEventListener('click', function () { showHome(code); });
       }
     }, 15000);
   }
@@ -1109,6 +1112,6 @@
   var p = params();
   if (p.result) showOldResult(p);
   else if (p.join && p.q && p.hs) showHome('');
-  else showHome(p.join ? String(p.join).toUpperCase().slice(0, 6) : '');
+  else showHome(p.join ? String(p.join).trim().toUpperCase() : '');
   window.addEventListener('hashchange',function(){ if(!S||S.finished) location.reload(); });
 })();

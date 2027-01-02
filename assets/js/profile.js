@@ -114,11 +114,6 @@
             '<button type="button" class="set-btn" data-prof-theme="dark">गहरी</button>' +
             '<button type="button" class="set-btn" data-prof-theme="sepia">पढ़ने वाली</button>' +
           '</span></div>' +
-        '<div class="set-row"><span class="set-label">स्क्रीन की भाषा</span>' +
-          '<span class="set-ctrl" role="group" aria-label="स्क्रीन की भाषा चुनो">' +
-            '<button type="button" class="set-btn" data-prof-lang="hi">हिंदी</button>' +
-            '<button type="button" class="set-btn" data-prof-lang="en">English</button>' +
-          '</span></div>' +
         '<div class="set-row"><span class="set-label">सरल मोड <small>कम भीड़, सिर्फ़ ज़रूरी चीज़ें</small></span>' +
           '<span class="set-ctrl" role="group" aria-label="सरल मोड">' +
             '<button type="button" class="set-btn" data-prof-simple="off">बंद</button>' +
@@ -181,7 +176,6 @@
       }
     }
     mark('data-prof-theme', p.theme || 'light');
-    mark('data-prof-lang', p.lang === 'en' ? 'en' : 'hi');
     mark('data-prof-simple', p.simple ? 'on' : 'off');
   }
   paintSettings();
@@ -199,13 +193,6 @@
     btn.addEventListener('click', function () {
       if (window.Prefs) window.Prefs.set({ theme: btn.getAttribute('data-prof-theme') });
       paintSettings();
-    });
-  });
-  app.querySelectorAll('[data-prof-lang]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (prefs().lang === btn.getAttribute('data-prof-lang')) return;
-      if (window.Prefs) window.Prefs.set({ lang: btn.getAttribute('data-prof-lang') });
-      location.reload();
     });
   });
   app.querySelectorAll('[data-prof-simple]').forEach(function (btn) {

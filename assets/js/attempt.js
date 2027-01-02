@@ -196,12 +196,13 @@
   }
   function saveAttempt() {
     if (!attemptLive || finished) return;
+    if (otherTabLive()) return; /* dusra tab malik hai — uske jawab na kuchlo */
     flushQTime(); startQTime();
     try {
       var map = readSaveMap();
       map[test.id] = {
         answers: answers.slice(), marked: marked.slice(), cur: cur,
-        elapsedSec: Math.floor(elapsedSecNow()), seen: seen.slice(),
+        elapsedSec: Math.ceil(elapsedSecNow()), ownerTab: tabId, seen: seen.slice(),
         optionE: { mode: omrMode, marks: eMarked.slice() }, roundMode: roundMode, curRound: curRound,
         optionPerms: optionPerms.map(function (x) { return x.slice(); }),
         strictMode: strictMode, iaMode: iaMode,
@@ -262,6 +263,20 @@
       qTimes: baseQuestions.map(function (_, i) { return Math.max(0, Number(Array.isArray(sv.qTimes) ? sv.qTimes[i] : 0) || 0); })
     };
   }
+  var tabId = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  function otherTabLive() {
+    var e = readSaveMap()[test.id];
+    return !!(e && e.ownerTab && e.ownerTab !== tabId && e.savedAt && (Date.now() - Number(e.savedAt)) < 15000);
+  }
+  window.addEventListener('pagehide', function () { if (attemptLive && !finished) saveAttempt(); });
+  window.addEventListener('storage', function (e) {
+    if (e.key !== SAVE_KEY || !attemptLive || finished) return;
+    var en = readSaveMap()[test.id];
+    if (!en || (en.ownerTab && en.ownerTab !== tabId)) {
+      attemptLive = false; clearInterval(timerInt); clearInterval(autosaveInt);
+      app.innerHTML = '<div class="empty"><h2>यह test दूसरे tab में चल रहा है</h2><p>एक ही test दो tab में एक साथ नहीं चलेगा — दूसरे tab से जारी रखो, तुम्हारे जवाब सुरक्षित हैं।</p><p><a class="btn" href="tests.html">test series देखें</a></p></div>';
+    }
+  });
   window.addEventListener('beforeunload', function (e) {
     if (attemptLive && !finished && !leavingTest) {
       saveAttempt();
@@ -792,7 +807,7 @@
     var startBtn = document.getElementById('start-btn');
     if (startBtn) startBtn.addEventListener('click', function(){ if(startBtn.disabled)return; startBtn.disabled=true; startFresh(); });
     var resumeBtn = document.getElementById('resume-btn');
-    if (resumeBtn) resumeBtn.addEventListener('click', function () { if(resumeBtn.disabled)return; resumeBtn.disabled=true; resumeSaved(saved); });
+    if (resumeBtn) resumeBtn.addEventListener('click', function () { if(resumeBtn.disabled)return; resumeBtn.disabled=true; resumeSaved(loadSaved() || saved); });
     var freshBtn = document.getElementById('fresh-btn');
     if (freshBtn) freshBtn.addEventListener('click', function () { if(freshBtn.disabled)return; freshBtn.disabled=true; clearSaved(); startFresh(); });
     bindLangBtn(showIntro);
@@ -847,6 +862,10 @@
     if (nb) nb.focus({ preventScroll: true });
   }
   function beginAttempt() {
+    if (otherTabLive()) {
+      app.innerHTML = '<div class="empty"><h2>यह test दूसरे tab में चल रहा है</h2><p>एक ही test दो tab में एक साथ नहीं चलेगा — दूसरे tab से जारी रखो, या वह tab बंद करके 15 सेकंड बाद यहाँ खोलो।</p><p><a class="btn" href="tests.html">test series देखें</a></p></div>';
+      return;
+    }
     attemptLive = true; finished = false; submitting = false;
     armBackGuard();
     startedAt = startedWall;
@@ -884,7 +903,7 @@
     renderQ(); renderPalette(); tick(); startQTime();
     clearInterval(timerInt); clearInterval(autosaveInt);
     timerInt = setInterval(tick, 1000);
-    autosaveInt = setInterval(saveAttempt, 10000);
+    autosaveInt = setInterval(saveAttempt, 2000);
     updatePauseUi();
     saveAttempt();
     window.scrollTo(0, 0);
@@ -1187,9 +1206,10 @@
       timeBySubject: timeA ? timeA.subjects : null,
       strictMode: strictMode, iaMode: isIA2023 ? iaMode : null,
       attemptId: attemptId || (window.crypto&&crypto.randomUUID?crypto.randomUUID():'a'+Date.now()),
-      qids: questions.map(function(q){return q.id;}), answers: answers.slice(),
+      qids: questions.map(function(q){return q.id;}), answers: answers.slice(), eMarkedArr: eMarked.slice(), optionPerms: optionPerms.map(function(x){return x.slice();}),
       perQ: perQ, negative: test.negative, exam: test.exam||null, type: test.type||null, auto: !!auto
     });
+    try { history.replaceState(null, '', 'test.html?id=' + encodeURIComponent(test.id) + '&result=' + encodeURIComponent(attemptId || '')); } catch (e) {}
     if (addedAttempt !== false && timeA && window.F389) { window.F389.saveTimeAnalysis(timeA); window.F389.markDone(questions, answers); }
     if (addedAttempt !== false && window.AppF) window.AppF.recordFinish(test, percent);
     if (addedAttempt !== false && window.Coach) {
@@ -1449,7 +1469,25 @@
     window.scrollTo(0, 0);
   }
 
-  showIntro();
+
+  function showSavedResult(rec) {
+    var byId = {}; baseQuestions.forEach(function (q) { byId[q.id] = q; });
+    var qs = (rec.qids || []).map(function (qid) { return byId[qid]; }).filter(Boolean);
+    document.getElementById('attempt-head').hidden = true;
+    app.innerHTML = '<div class="panel"><h2>परिणाम — ' + window.esc(test.title) + '</h2>' +
+      '<p>अंक <b>' + rec.score + ' / ' + rec.maxScore + '</b> • सही <b>' + rec.correct + '</b> • गलत <b>' + rec.wrong + '</b> • छोड़े <b>' + rec.skipped + '</b></p>' +
+      '<p><a class="btn" href="test.html?id=' + encodeURIComponent(test.id) + '">फिर से test दो</a> <a class="btn ghost" href="tests.html">test series</a></p></div>' +
+      qs.map(function (q, i) {
+        var a = (rec.answers || [])[i];
+        return '<div class="card"><p><b>Q' + (i + 1) + '.</b> ' + window.esc(q.q || q.question || '') + '</p>' +
+          '<p>तुम्हारा उत्तर: <b>' + (a >= 0 ? window.esc((q.options || [])[a] || '') : 'छोड़ा') + '</b> • सही उत्तर: <b>' + window.esc((q.options || [])[q.answer] || '') + '</b></p>' +
+          (q.explanation ? '<div class="expl"><b>व्याख्या:</b> ' + window.esc(window.cleanExplanation ? window.cleanExplanation(q.explanation) : q.explanation) + '</div>' : '') + '</div>';
+      }).join('');
+    window.scrollTo(0, 0);
+  }
+  var resultId = new URLSearchParams(location.search).get('result');
+  var savedRec = resultId && window.Store && window.Store.attemptsFor ? window.Store.attemptsFor(test.id).filter(function (a) { return a.attemptId === resultId; })[0] : null;
+  if (savedRec) showSavedResult(savedRec); else showIntro();
   /* v163 speed: data/notes.js (739 KB) aur data/master-pack.js (130 KB)
      test khulne ke liye nahi chahiye — notes sirf topic-test micro-sheet/
      Basic box me, master-pack sirf solution ke Master chip me (dono
