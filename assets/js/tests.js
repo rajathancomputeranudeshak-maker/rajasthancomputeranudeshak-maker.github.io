@@ -145,12 +145,19 @@
   function chips(elId, options, key) {
     var el = document.getElementById(elId);
     el.innerHTML = options.map(function (o) {
-      return '<button type="button" class="chip' + (state[key] === o[0] ? ' on' : '') + '" data-k="' + key + '" data-v="' + o[0] + '">' + o[1] + '</button>';
+      return '<button type="button" class="chip' + (state[key] === o[0] ? ' on' : '') + '" aria-pressed="' + (state[key] === o[0]) + '" data-k="' + key + '" data-v="' + o[0] + '">' + o[1] + '</button>';
     }).join(' ');
     el.addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
+      if (b.disabled) return;
       state[key] = b.getAttribute('data-v'); state.page = 1;
-      Array.prototype.forEach.call(el.children, function (c) { c.classList.toggle('on', c === b); });
+      if (state.exam === 'library' && (state.type === 'topic' || state.type === 'mock')) state.type = 'all';
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-k]'), function (c) {
+        var on = state[c.getAttribute('data-k')] === c.getAttribute('data-v');
+        c.classList.toggle('on', on); c.setAttribute('aria-pressed', on);
+        if (c.getAttribute('data-k') === 'type' && (c.getAttribute('data-v') === 'topic' || c.getAttribute('data-v') === 'mock'))
+          c.disabled = state.exam === 'library';
+      });
       syncUrl(true);
       render();
     });
@@ -321,4 +328,17 @@
   var resizeT = null;
   window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(render, 150); });
   render();
+
+  var resetBtn = document.getElementById('f-reset');
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    state.exam = 'all'; state.type = 'all'; state.subject = 'all'; state.status = 'all';
+    state.sort = 'default'; state.qRaw = ''; state.q = ''; state.page = 1;
+    var se2 = document.getElementById('f-search'); if (se2) se2.value = '';
+    var ss2 = document.getElementById('f-sort'); if (ss2) ss2.value = 'default';
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-k]'), function (c) {
+      var on = state[c.getAttribute('data-k')] === c.getAttribute('data-v');
+      c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); c.disabled = false;
+    });
+    syncUrl(true); render();
+  });
 })();

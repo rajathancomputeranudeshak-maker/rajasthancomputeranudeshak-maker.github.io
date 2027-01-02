@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v391';
+  window.SITE_VER = 'v392';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
   window.DATA_VER = 'd359';
@@ -1013,6 +1013,7 @@
         .then(function(rows){
           var v=rows&&rows[0]&&rows[0].value;
           if(!v||!v.enabled||!v.text)return;
+          try{ if(sessionStorage.getItem('pyq_announce_off')===v.text) return; }catch(e){}
           var bar=document.createElement('div');
           bar.className='desktop-notice'; bar.setAttribute('role','note');
           bar.style.cssText='background:#fff3bf;color:#5f3dc4;font-weight:700;text-align:center;padding:10px 14px';
@@ -1020,6 +1021,11 @@
             var a=document.createElement('a'); a.href=v.link; a.target='_blank';
             a.rel='noopener noreferrer'; a.textContent='📢 '+v.text; bar.appendChild(a);
           } else { bar.textContent='📢 '+v.text; }
+          var x=document.createElement('button'); x.type='button'; x.textContent='✕';
+          x.setAttribute('aria-label','घोषणा बंद करें');
+          x.style.cssText='margin-left:10px;background:none;border:0;font:inherit;font-weight:800;cursor:pointer;min-width:44px;min-height:44px';
+          x.addEventListener('click',function(){ try{sessionStorage.setItem('pyq_announce_off',v.text);}catch(e){} bar.remove(); });
+          bar.appendChild(x);
           header.insertAdjacentElement('afterend', bar);
         }).catch(function(){});
     } catch (e) {}

@@ -1049,7 +1049,9 @@
       '<div class="card">' + historyHtml(5) + '</div>' + explanations();
     var rm = document.getElementById('bt-rematch');
     if (rm) rm.addEventListener('click', function () {
+      if (rm.disabled) return;
       if (guestGate()) return;
+      rm.disabled = true; rm.textContent = 'Rematch बन रहा है…';
       var picked = pick(S.area, S.topic, S.n);
       if (picked.ids.length < S.n) { alert('इस topic में नए प्रश्न नहीं बचे, नया Battle बनाओ।'); return; }
       var newCode = code6();
@@ -1069,7 +1071,9 @@
     });
     var rj = document.getElementById('bt-rematch-join');
     if (rj) rj.addEventListener('click', function () {
+      if (rj.disabled) return;
       if (guestGate()) return;
+      rj.disabled = true;
       var c = S.rematchCode, guest = S.myName;
       disconnect();
       joinSession(c, guest);

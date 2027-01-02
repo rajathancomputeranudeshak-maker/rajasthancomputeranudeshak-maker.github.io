@@ -92,7 +92,7 @@
       if (attemptLive && !finished) saveAttempt();
     } else { startQTime(); if (attemptLive && !finished) tick(); }
   });
-  var totalSec = test.minutes * 60, remain = totalSec, finished = false;
+  var totalSec = test.minutes * 60, remain = totalSec, finished = false, submitting = false;
   var LETTERS = ['A', 'B', 'C', 'D'];
   /* OMR Option-E default sirf asal OMR bharti ke PYQ paper / full mock par
      (v168 P1): topic practice, CA Mixed, GK Special, coach aur wrong-retry
@@ -390,9 +390,20 @@
     return '';
   }
   function langBtnHtml() {
-    /* Sirf chhota bhasha button — ginati wali line student ko confuse karti thi */
-    return '<button type="button" class="btn ghost small" id="qlang-btn">' +
+    var btn = '<button type="button" class="btn ghost small" id="qlang-btn">' +
       (qlang === 'en' ? 'हिंदी में देखें' : 'English में देखें') + '</button>';
+    /* v392: coverage imaandari — click se pehle pata ho kitne prashn
+       dusri bhasha me milenge (English coverage bank me ~1/3 hai). */
+    try {
+      var tot = questions.length, have = 0;
+      questions.forEach(function (q) {
+        if (qlang === 'en') { if ((window.hiFor && window.hiFor(q)) || !(window.storedEnglish && window.storedEnglish(q))) have++; }
+        else if ((window.enFor && window.enFor(q)) || !/[\u0900-\u097F]/.test(q.q || '')) have++;
+      });
+      if (tot && have < tot) btn += '<span class="lang-cover">इस test में ' + have + '/' + tot +
+        ' प्रश्न ' + (qlang === 'en' ? 'हिंदी' : 'English') + ' में हैं, बाकी मूल भाषा में दिखेंगे।</span>';
+    } catch (e) {}
+    return btn;
   }
   function bindLangBtn(rerender) {
     var b = document.getElementById('qlang-btn');
@@ -404,11 +415,13 @@
         if (window.Prefs && !isCaTest) window.Prefs.set({ qlang: qlang });
         rerender();
       };
+      var fail = function () { b.disabled = false; };
+      b.disabled = true;
       /* Pack se khula test: dono bhasha ke anuvaad pack me hi hain,
          poori Hindi (2.56 MB) / English file toggle par nahi aayegi */
       if (window.packCovers && window.packCovers(test.qids)) apply();
-      else if (next === 'en' && window.loadEnglish) window.loadEnglish().then(apply).catch(apply);
-      else if (next === 'hi' && window.loadHindi) window.loadHindi().then(apply).catch(apply);
+      else if (next === 'en' && window.loadEnglish) window.loadEnglish().then(apply).catch(fail);
+      else if (next === 'hi' && window.loadHindi) window.loadHindi().then(apply).catch(fail);
       else apply();
     });
   }
@@ -582,13 +595,18 @@
   }
 
   function start2() {
+    var qa = document.getElementById('q-area');
+    var topBefore = qa ? qa.getBoundingClientRect().top : null;
     var row = app.querySelector('.btn-row');
     if (row) row.innerHTML = langBtnHtml();
     bindLangBtn(function () { start2(); });
     renderQ(); renderPalette();
+    if (qa && topBefore !== null) window.scrollBy(0, qa.getBoundingClientRect().top - topBefore);
+    var nb = document.getElementById('qlang-btn');
+    if (nb) nb.focus({ preventScroll: true });
   }
   function beginAttempt() {
-    attemptLive = true; finished = false;
+    attemptLive = true; finished = false; submitting = false;
     armBackGuard();
     startedAt = startedWall;
     segmentStart = (paused && !strictMode) ? null : Date.now();
@@ -601,9 +619,11 @@
       '<div class="attempt-grid"><div id="q-area"></div>' +
       '<aside class="palette-card"><b>प्रश्न पैलेट</b><div class="palette" id="palette"></div>' +
       '<div class="legend">' +
-      '<span><i style="background:#178a4c"></i>उत्तर दिया</span>' +
+      '<span><i style="background:#047857"></i>उत्तर दिया</span>' +
       (omrMode ? '<span><i style="background:#7c5cbf"></i>E चिह्नित (प्रयास नहीं किया)</span>' : '') +
-      '<span><i style="background:#b7791f"></i>Review के लिए चिह्नित</span>' +
+      '<span><i style="background:#F59E0B"></i>Review के लिए चिह्नित</span>' +
+      '<span><i style="background:linear-gradient(135deg,#047857 50%,#F59E0B 50%)"></i>उत्तर दिया + Review चिह्नित</span>' +
+      '<span><i class="lg-cur"></i>अभी का प्रश्न</span>' +
       '<span><i style="background:#a9cdec"></i>देखा, उत्तर नहीं दिया</span>' +
       '<span><i></i>अभी देखा नहीं</span></div>' +
       '<p id="pal-summary" style="font-size:14px;color:var(--muted)"></p>' +
@@ -677,6 +697,7 @@
   }
 
   function goTo(i) {
+    if (paused || submitting) return;
     if (i < 0 || i >= questions.length) return;
     flushQTime();
     cur = i; renderQ(); renderPalette(); startQTime(); saveAttempt();
@@ -782,17 +803,23 @@
   function renderPalette() {
     var pal = document.getElementById('palette');
     if (!pal) return;
+    var hadFocus = pal.contains(document.activeElement);
     pal.innerHTML = questions.map(function (_, i) {
       var cls = 'pal' +
         (answers[i] >= 0 ? ' answered' : (eMarked[i] ? ' e-marked' : (seen[i] ? ' seen' : ''))) +
         (marked[i] ? ' marked' : '') + (i === cur ? ' current' : '');
-      return '<button type="button" class="' + cls + '" data-i="' + i + '">' + (i + 1) + '</button>';
+      var st = (answers[i] >= 0 ? 'उत्तर दिया' : (eMarked[i] ? 'E चिह्नित' : (seen[i] ? 'देखा, उत्तर नहीं दिया' : 'अभी देखा नहीं'))) +
+        (marked[i] ? ', Review चिह्नित' : '') + (i === cur ? ', अभी का प्रश्न' : '');
+      return '<button type="button" class="' + cls + '" data-i="' + i + '" aria-label="प्रश्न ' + (i + 1) + ', ' + st + '"' +
+        (i === cur ? ' aria-current="true"' : '') + '>' + (i + 1) + '</button>';
     }).join('');
+    if (hadFocus && pal.children[cur]) pal.children[cur].focus({ preventScroll: true });
     Array.prototype.forEach.call(pal.children, function (b) {
       b.addEventListener('click', function () { goTo(parseInt(b.getAttribute('data-i'), 10)); });
     });
     var curBtn = pal.children[cur];
-    if (curBtn && pal.scrollHeight > pal.clientHeight) {
+    if (curBtn && pal.scrollHeight > pal.clientHeight &&
+        (curBtn.offsetTop < pal.scrollTop || curBtn.offsetTop + curBtn.offsetHeight > pal.scrollTop + pal.clientHeight)) {
       pal.scrollTop = Math.max(0, curBtn.offsetTop - pal.clientHeight / 2);
     }
     var done = answers.filter(function (a) { return a >= 0; }).length;
@@ -800,6 +827,7 @@
     renderRoundBar();
     document.getElementById('pal-summary').textContent =
       'उत्तर दिए: ' + done + (omrMode ? ' • E चिह्नित: ' + eCount : '') +
+      ' • Review चिह्नित: ' + marked.filter(Boolean).length +
       ' • बाकी: ' + (questions.length - done - (omrMode ? eCount : 0));
   }
 
@@ -836,7 +864,7 @@
   document.getElementById('submit-top').addEventListener('click', askSubmit);
 
   document.addEventListener('keydown', function (e) {
-    if (!attemptLive || finished || paused) return;
+    if (!attemptLive || finished || paused || submitting) return;
     var tag = e.target && e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
     var confirmBg = document.getElementById('confirm-bg');
@@ -854,7 +882,10 @@
   });
 
   function finish(auto) {
-    if (finished) return;
+    if (finished || submitting) return;
+    submitting = true;
+    var sb = document.getElementById('submit-top');
+    if (sb) { sb.disabled = true; sb.textContent = 'जमा हो रहा है…'; sb.setAttribute('aria-busy','true'); }
     if (!lazyResultDone && (!window.Coach || !window.Guide8 || !window.F389)) {
       /* Result script abhi raaste me hain — record surakshit rakhne ke
          liye unke aate hi finish dobara; timer-auto par bhi yahi. */
@@ -1114,10 +1145,10 @@
           b.disabled = true; b.textContent = 'load हो रहा है…';
           window.loadBank().then(function () {
             var qs = window.Coach.bridgeQuestions(window.BANK, pyq, 5);
-            if (!qs.length) { b.disabled = false; return; }
+            if (!qs.length) { b.disabled = false; b.textContent = 'इस concept के और PYQ करो'; return; }
             window.launchCoachTest('bridge', 'PYQ Concept Drill — ' + window.subjectLabel(pyq.subject),
               qs, 5, 0.3333, 'PYQ के concept पर 5 और असली PYQ। नेगेटिव मार्किंग −1/3।');
-          }).catch(function () { b.disabled = false; });
+          }).catch(function () { b.disabled = false; b.textContent = 'फिर कोशिश करो'; });
         });
       });
     }
@@ -1149,6 +1180,8 @@
     }
     if (window.AppF) window.AppF.bindReports(app);
     function solLangToggle() {
+      var wrap0 = document.getElementById('solutions-wrap');
+      var topB = wrap0 ? wrap0.getBoundingClientRect().top : null;
       var wrap = document.getElementById('solutions-wrap');
       var row = wrap ? wrap.previousElementSibling : null;
       if (row) {
@@ -1162,6 +1195,10 @@
     if (window.Guide8) window.Guide8.bindGalti(app);
       if (window.AppF) window.AppF.bindReports(app);
       bindLangBtn(solLangToggle);
+      var wrap2 = document.getElementById('solutions-wrap');
+      if (wrap2 && topB !== null) window.scrollBy(0, wrap2.getBoundingClientRect().top - topB);
+      var nb2 = document.getElementById('qlang-btn');
+      if (nb2) nb2.focus({ preventScroll: true });
     }
     bindLangBtn(solLangToggle);
     window.scrollTo(0, 0);

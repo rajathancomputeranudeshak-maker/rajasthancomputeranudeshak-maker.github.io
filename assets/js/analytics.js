@@ -130,7 +130,7 @@
     var box = document.createElement('section');
     box.id = 'analytics-consent';
     box.setAttribute('aria-label', 'Analytics अनुमति');
-    box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:76px;z-index:9999;' +
+    box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:76px;z-index:90;' +
       'max-width:560px;margin:auto;padding:14px 16px;border:1px solid var(--border,#cbd5e1);' +
       'border-radius:14px;background:var(--surface,#fff);color:var(--text,#0f172a);' +
       'box-shadow:0 10px 30px rgba(15,23,42,.18);font-size:15px;line-height:1.45';
