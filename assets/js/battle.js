@@ -652,7 +652,7 @@
     var panel = document.getElementById('bt-panel');
     function myName() {
       var v = document.getElementById('bt-name').value.trim();
-      if (!v) { alert('पहले अपना नाम लिखो, दोस्तों को वही दिखेगा।'); return ''; }
+      if (!v) { window.PYQDialog.alert('पहले अपना नाम लिखो, दोस्तों को वही दिखेगा।'); return ''; }
       write('ssca_battle_name_v1', v); return v;
     }
     document.getElementById('bt-host-btn').addEventListener('click', function () {
@@ -690,10 +690,10 @@
       }
       areaEl.addEventListener('change', fillTopics); fillTopics();
       document.getElementById('bt-create').addEventListener('click', function () { var _b=document.getElementById('bt-create'); if(_b.disabled)return; _b.disabled=true;
-        var host = myName(); if (!host) return;
+        var host = myName(); if (!host) { _b.disabled = false; return; }
         var n = +document.getElementById('bt-n').value;
         var picked = pick(areaEl.value, topicEl.value, n);
-        if (picked.ids.length < n) { alert('इस topic में इतने प्रश्न नहीं हैं, दूसरा topic चुनो।'); return; }
+        if (picked.ids.length < n) { window.PYQDialog.alert('इस topic में इतने प्रश्न नहीं हैं, दूसरा topic चुनो।'); _b.disabled = false; return; }
         startSession({
           code: code6(), role: 'host', myName: host, hostName: host, n: n,
           mode: modeVal(), maxPlayers: 10,
@@ -716,8 +716,8 @@
       document.getElementById('bt-join-go').addEventListener('click', function () { var _b=document.getElementById('bt-join-go'); if(_b.disabled)return; _b.disabled=true; setTimeout(function(){_b.disabled=false;},3000);
         var guest = myName(); if (!guest) return;
         var c = document.getElementById('bt-code').value.trim().toUpperCase();
-        if (!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(c)) { alert('Battle code 6 अंक/अक्षर का होना चाहिए। 0, 1, I, L, O code में नहीं होते।'); return; }
-        if (c.length !== 6) { alert('Code 6 अंक/अक्षर का होता है, दोस्त से फिर पूछो।'); return; }
+        if (!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(c)) { window.PYQDialog.alert('Battle code 6 अंक/अक्षर का होना चाहिए। 0, 1, I, L, O code में नहीं होते।'); return; }
+        if (c.length !== 6) { window.PYQDialog.alert('Code 6 अंक/अक्षर का होता है, दोस्त से फिर पूछो।'); return; }
         joinSession(c, guest);
       });
     }
@@ -988,8 +988,12 @@
     if (next) next.addEventListener('click', function () { S.idx = idx + 1; saveSession(); renderQuestion(); });
     if (sub) sub.addEventListener('click', function () { if(sub.disabled||S.mySubmit)return; sub.disabled=true;
       var leftQ = S.n - answeredCount();
-      if (leftQ > 0 && !confirm(leftQ + ' प्रश्न बचे हैं। सच में submit करोगे?')) return;
-      finish(false);
+      if (leftQ <= 0) { finish(false); return; }
+      window.PYQDialog.confirm(leftQ + ' प्रश्न बचे हैं। सच में submit करोगे?', { yesLabel: 'हाँ, submit करो', noLabel: 'नहीं, और हल करूँगा' })
+        .then(function (ok) {
+          if (!ok) { sub.disabled = false; return; }
+          if (!S.mySubmit) finish(false);
+        });
     });
   }
   function finish(auto) {
@@ -1112,7 +1116,7 @@
       if (guestGate()) return;
       rm.disabled = true; rm.textContent = 'Rematch बन रहा है…';
       var picked = pick(S.area, S.topic, S.n);
-      if (picked.ids.length < S.n) { alert('इस topic में नए प्रश्न नहीं बचे, नया Battle बनाओ।'); return; }
+      if (picked.ids.length < S.n) { window.PYQDialog.alert('इस topic में नए प्रश्न नहीं बचे, नया Battle बनाओ।'); rm.disabled = false; rm.textContent = '🔁 Rematch — वही दोस्त, नया paper'; return; }
       var newCode = code6();
       broadcast('rematch', { newCode: newCode });
       var keep = { myName: S.myName, n: S.n, mode: S.mode, maxPlayers: S.maxPlayers, area: S.area, topic: S.topic };

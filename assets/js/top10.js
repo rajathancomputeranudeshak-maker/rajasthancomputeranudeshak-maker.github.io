@@ -102,7 +102,7 @@ if(part1){
   '<section class="panel mission-extra">'+race+'</section></div>';
  var dc=document.getElementById('top10-exam-date');
  if(dc)dc.onchange=function(){if(!exam)return;
-  if(dc.value&&dc.value<dayKey()){alert('बीती हुई तारीख़ नहीं चलेगी — आज या आगे की परीक्षा तारीख़ चुनो।');dc.value=examDate;return;}
+  if(dc.value&&dc.value<dayKey()){window.PYQDialog.alert('बीती हुई तारीख़ नहीं चलेगी — आज या आगे की परीक्षा तारीख़ चुनो।');dc.value=examDate;return;}
   dates[exam]=dc.value;write('ssca_exam_date_v1',dates);location.reload();};
  var clr=document.getElementById('top10-date-clear');
  if(clr)clr.onclick=function(){delete dates[exam];write('ssca_exam_date_v1',dates);location.reload();};

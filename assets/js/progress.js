@@ -153,8 +153,8 @@
     if (cc) cc.addEventListener('click', function () {
       var code = window.Backup.exportCode();
       var done = function () { document.getElementById('backup-msg').textContent = 'Backup code copy हो गया — इसे सुरक्षित जगह (WhatsApp/Notes) रख लें।'; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () { window.prompt('Backup code copy करें:', code); });
-      else window.prompt('Backup code copy करें:', code);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () { window.PYQDialog.copyBox('Backup code copy करें:', code); });
+      else window.PYQDialog.copyBox('Backup code copy करें:', code);
     });
     var ci = document.getElementById('backup-code-import');
     if (ci) ci.addEventListener('click', function () {
@@ -242,7 +242,8 @@
   bindBackup(); bindNotebook();
   var clearBtn = document.getElementById('clear-wrong');
   if (clearBtn) clearBtn.addEventListener('click', function () {
-    if (confirm('गलत प्रश्नों की नोटबुक साफ़ कर दें?')) { window.Store.clearWrong(); location.reload(); }
+    window.PYQDialog.confirm('गलत प्रश्नों की नोटबुक साफ़ कर दें?', { yesLabel: 'हाँ, साफ़ करो' })
+      .then(function (ok) { if (ok) { window.Store.clearWrong(); location.reload(); } });
   });
   }
   /* E-only / kism-khata prashn bhi load hon — warna notebook se gayab rahte the */

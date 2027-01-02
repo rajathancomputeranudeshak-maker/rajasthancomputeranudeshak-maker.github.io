@@ -1060,9 +1060,13 @@
         var r = parseInt(b.getAttribute('data-round'), 10);
         if (r === 3) {
           var left = answers.filter(function (a, i) { return a === -1 && !eMarked[i]; }).length;
-          if (left && !window.confirm('Round 3: बचे हुए ' + left + ' प्रश्नों पर E भर दें? (कटौती नहीं लगेगी)')) return;
-          answers.forEach(function (a, i) { if (a === -1 && !eMarked[i]) eMarked[i] = true; });
-          curRound = 3; renderQ(); renderPalette(); saveAttempt();
+          var doRound3 = function () {
+            answers.forEach(function (a, i) { if (a === -1 && !eMarked[i]) eMarked[i] = true; });
+            curRound = 3; renderQ(); renderPalette(); saveAttempt();
+          };
+          if (!left) doRound3();
+          else window.PYQDialog.confirm('Round 3: बचे हुए ' + left + ' प्रश्नों पर E भर दें? (कटौती नहीं लगेगी)', { yesLabel: 'हाँ, E भरो' })
+            .then(function (ok) { if (ok) doRound3(); });
         } else if (r === 2) {
           curRound = 2;
           var first = -1;

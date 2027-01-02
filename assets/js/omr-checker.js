@@ -219,13 +219,16 @@
     msg.textContent = '✓ 150 उत्तर भर गए और इसी browser में save हो गए। ' + (keyIds.length ? 'अब नीचे "मेरा परिणाम देखो" दबाओ।' : 'Answer key आते ही यहीं अंक गिन जाएँगे।');
   });
   $('omr-clear').addEventListener('click', function () {
-    if (!confirm('सारे भरे उत्तर मिटा दें? Save हुए उत्तर भी मिट जाएँगे।')) return;
-    answers.fill('');
-    paintAll();
-    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
-    $('omr-report').hidden = true;
-    $('omr-copy-msg').textContent = '';
-    counters();
+    window.PYQDialog.confirm('सारे भरे उत्तर मिटा दें? Save हुए उत्तर भी मिट जाएँगे।', { yesLabel: 'हाँ, मिटा दो' })
+      .then(function (ok) {
+        if (!ok) return;
+        answers.fill('');
+        paintAll();
+        try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+        $('omr-report').hidden = true;
+        $('omr-copy-msg').textContent = '';
+        counters();
+      });
   });
 
   function findKey(date, shift, code, symbol) {

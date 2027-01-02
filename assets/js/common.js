@@ -17,7 +17,95 @@
     return { isWebView: wv, app: app, isIOS: ios,
       saveData: conn.saveData === true || /^(slow-)?2g$/.test(conn.effectiveType || '') };
   })();
-  window.SITE_VER = 'v410';
+  window.SITE_VER = 'v411';
+
+  /* v411 native dialog hatao: alert/confirm/prompt WebView/phone par
+     sabse kharab dikhte the. Site ka apna Hindi dialog — ek samay ek,
+     baaki kataar me. confirm/prompt Promise dete hain; bahar dabana ya
+     Esc = mana (confirm false, prompt null), bilkul native jaisa. */
+  window.PYQDialog = (function () {
+    var queue = [], open = false;
+    function show(opts) {
+      return new Promise(function (resolve) { queue.push({ opts: opts, resolve: resolve }); pump(); });
+    }
+    function pump() {
+      if (open || !queue.length) return;
+      open = true;
+      var job = queue.shift(), o = job.opts;
+      var ov = document.createElement('div');
+      ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(10,20,40,.55);' +
+        'display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box';
+      var card = document.createElement('div');
+      card.style.cssText = 'background:var(--card,#fff);color:var(--ink,#17233b);border-radius:16px;' +
+        'max-width:440px;width:100%;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.35);' +
+        'font-size:16px;line-height:1.55;max-height:88vh;overflow:auto;box-sizing:border-box';
+      var msg = document.createElement('div');
+      msg.style.cssText = 'white-space:pre-line;margin-bottom:14px';
+      msg.textContent = o.msg;
+      card.appendChild(msg);
+      var input = null;
+      if (o.kind === 'prompt' || o.kind === 'copy') {
+        input = document.createElement('textarea');
+        input.value = o.value || '';
+        input.rows = o.kind === 'copy' ? 4 : 3;
+        if (o.kind === 'copy') input.setAttribute('readonly', '');
+        input.style.cssText = 'width:100%;box-sizing:border-box;font-size:16px;padding:10px;' +
+          'border:1.5px solid var(--line,#dbe4ef);border-radius:10px;margin-bottom:14px;' +
+          'background:var(--bg,#f4f7fb);color:var(--ink,#17233b);font-family:inherit';
+        card.appendChild(input);
+      }
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap';
+      var done = false;
+      function finish(val) {
+        if (done) return; done = true;
+        document.removeEventListener('keydown', onKey, true);
+        if (ov.parentNode) ov.parentNode.removeChild(ov);
+        open = false; job.resolve(val); pump();
+      }
+      function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); finish(o.cancelVal); } }
+      function btn(label, primary, val) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = label;
+        b.style.cssText = 'font-size:16px;font-weight:700;padding:11px 20px;border-radius:11px;cursor:pointer;' +
+          (primary
+            ? 'background:var(--saffron,#e8760a);color:#fff;border:2px solid var(--saffron,#e8760a)'
+            : 'background:transparent;color:var(--ink,#17233b);border:2px solid var(--line,#dbe4ef)');
+        b.addEventListener('click', function () { finish(typeof val === 'function' ? val() : val); });
+        row.appendChild(b); return b;
+      }
+      var focusEl;
+      if (o.kind === 'alert') { focusEl = btn('ठीक है', true, true); }
+      else if (o.kind === 'confirm') {
+        btn(o.noLabel || 'नहीं', false, false);
+        focusEl = btn(o.yesLabel || 'हाँ, करो', true, true);
+      } else if (o.kind === 'prompt') {
+        btn('रद्द करो', false, null);
+        focusEl = btn(o.yesLabel || 'भेजो', true, function () { return input.value; });
+      } else { /* copy */
+        focusEl = btn('बंद करो', true, true);
+      }
+      card.appendChild(row);
+      ov.appendChild(card);
+      ov.addEventListener('click', function (e) { if (e.target === ov) finish(o.cancelVal); });
+      document.addEventListener('keydown', onKey, true);
+      document.body.appendChild(ov);
+      if (input) { input.focus(); input.select(); } else if (focusEl) focusEl.focus();
+    }
+    return {
+      alert: function (msg) { return show({ kind: 'alert', msg: String(msg), cancelVal: true }); },
+      confirm: function (msg, opts) {
+        opts = opts || {};
+        return show({ kind: 'confirm', msg: String(msg), cancelVal: false, yesLabel: opts.yesLabel, noLabel: opts.noLabel });
+      },
+      prompt: function (msg, value, opts) {
+        opts = opts || {};
+        return show({ kind: 'prompt', msg: String(msg), value: value || '', cancelVal: null, yesLabel: opts.yesLabel });
+      },
+      copyBox: function (msg, text) { return show({ kind: 'copy', msg: String(msg), value: String(text == null ? '' : text), cancelVal: true }); }
+    };
+  })();
 
   /* v409 WebView print/download fallback: Telegram/WhatsApp/Instagram
      in-app browser (PYQEnv.isWebView) me blob download aur window.print
@@ -40,7 +128,7 @@
           document.body.removeChild(ta);
           if (ok) { if (done) done(true); return; }
         } catch (e) {}
-        try { window.prompt('नीचे का text copy कर लो:', text); if (done) done(true); }
+        try { window.PYQDialog.copyBox('नीचे का text copy कर लो:', text); if (done) done(true); }
         catch (e2) { if (done) done(false); }
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {

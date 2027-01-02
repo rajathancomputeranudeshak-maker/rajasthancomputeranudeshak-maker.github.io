@@ -147,10 +147,11 @@
       b.addEventListener('click', function () {
         var qid = b.getAttribute('data-report');
         var q = window.BANK_BY_ID && window.BANK_BY_ID[qid];
-        var reason = window.prompt('इस प्रश्न में क्या ग़लती है? (उत्तर गलत / विकल्प गलत / व्याख्या गलत / अन्य)\n' +
+        window.PYQDialog.prompt('इस प्रश्न में क्या ग़लती है? (उत्तर गलत / विकल्प गलत / व्याख्या गलत / अन्य)\n' +
           'प्रश्न: ' + (q ? String(q.q).slice(0, 120) : qid) + '\n\n' +
-          'OK दबाने पर report आपके phone में सेव होगा और WhatsApp खुलेगा — वहाँ “भेजें” दबाने पर ही report हम तक पहुँचेगी। ' +
-          'आपका नाम या score नहीं जाएगा; WhatsApp पर आपका नंबर दिखेगा, जैसे किसी भी WhatsApp संदेश में।', '');
+          '“भेजो” दबाने पर report आपके phone में सेव होगा और WhatsApp खुलेगा — वहाँ “भेजें” दबाने पर ही report हम तक पहुँचेगी। ' +
+          'आपका नाम या score नहीं जाएगा; WhatsApp पर आपका नंबर दिखेगा, जैसे किसी भी WhatsApp संदेश में।', '')
+        .then(function (reason) {
         if (reason === null) return;
         var all = reports();
         all.push({ qid: qid, reason: String(reason || 'बिना कारण'), at: Date.now(),
@@ -164,6 +165,7 @@
         lines.push('ग़लती: ' + String(reason || 'बिना कारण'));
         window.open(reportWaUrl(lines), '_blank', 'noopener');
         b.textContent = '✓ Report सेव — WhatsApp में भेजना न भूलें';
+        });
       });
     });
   }
@@ -229,7 +231,7 @@
       '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
     if (window.PYQSave) { window.PYQSave.openHtml(html, 'omr-sheet-' + count + '.html'); return; }
     var w = window.open('', '_blank');
-    if (!w) { window.alert('Popup block हो गया — browser में popup allow करके फिर कोशिश करें।'); return; }
+    if (!w) { window.PYQDialog.alert('Popup block हो गया — browser में popup allow करके फिर कोशिश करें।'); return; }
     w.document.open(); w.document.write(html); w.document.close();
   }
 

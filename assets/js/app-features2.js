@@ -385,7 +385,7 @@
     drawSprint();
     document.getElementById('exam-date-save').addEventListener('click', function () {
       var v = document.getElementById('exam-date').value;
-      if (!v) { window.alert('पहले exam तारीख़ चुनें।'); return; }
+      if (!v) { window.PYQDialog.alert('पहले exam तारीख़ चुनें।'); return; }
       examDate = v;
       examDates[track] = v;
       write(KEYS.examDate, examDates);

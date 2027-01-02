@@ -461,7 +461,7 @@
       fn();
     }).catch(function () {
       if (btn) { btn.disabled = false; btn.textContent = old; }
-      alert('प्रश्न लोड नहीं हुए — इंटरनेट जाँचकर फिर कोशिश करें।');
+      window.PYQDialog.alert('प्रश्न लोड नहीं हुए — इंटरनेट जाँचकर फिर कोशिश करें।');
     });
   }
   function startAdaptive(n, btn) {
