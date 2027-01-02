@@ -177,6 +177,10 @@
      rahe segment ki shuruaat. Pause par base freeze ho jata hai, isliye paused
      duration elapsed me judta hi nahi (resume par wahi se continue). */
   var attemptId = null; var attemptLive = false, paused = false, elapsedBase = 0, segmentStart = null, startedWall = null;
+  /* Answer-Key server pilot (v413): token + server score. Flag band ya
+     RPC fail ho to ye khaali rehte hain aur sab purane raaste se chalta
+     hai — student kabhi atakta nahi. */
+  var akToken = null, akDone = false, akServerScore = null;
   function elapsedSecNow() {
     var e = elapsedBase;
     /* Strict Mock: pause par bhi timer chalta rehta hai (asal exam jaisa) */
@@ -207,7 +211,7 @@
         optionPerms: optionPerms.map(function (x) { return x.slice(); }),
         strictMode: strictMode, iaMode: iaMode,
         startedWall: startedWall, paused: paused,
-        qids: questions.map(function (q) { return q.id; }), savedAt: Date.now(), attemptId: attemptId,
+        qids: questions.map(function (q) { return q.id; }), savedAt: Date.now(), attemptId: attemptId, akToken: akToken,
         qTimes: qTimes.map(function (x) { return Math.round(x * 10) / 10; })
       };
       var cutoff = Date.now() - 7 * 24 * 3600 * 1000;
@@ -268,7 +272,7 @@
       marked: boolArr(sv.marked), seen: boolArr(sv.seen), eMarked: marks, omrMode: mode,
       cur: Math.min(Math.max(0, Math.floor(Number(sv.cur) || 0)), Math.max(0, baseQuestions.length - 1)),
       elapsedSec: elapsed, paused: !!sv.paused, roundMode: !!sv.roundMode, curRound: sv.curRound || 1,
-      startedWall: Number(sv.startedWall) || null, attemptId: sv.attemptId || null,
+      startedWall: Number(sv.startedWall) || null, attemptId: sv.attemptId || null, akToken: sv.akToken || null,
       orderQids: sv.qids.slice(), optionPerms: permArr(sv.optionPerms),
       strictMode: !!sv.strictMode, iaMode: sv.iaMode === 'plain' ? 'plain' : 'asal',
       qTimes: baseQuestions.map(function (_, i) { return Math.max(0, Number(Array.isArray(sv.qTimes) ? sv.qTimes[i] : 0) || 0); })
@@ -838,6 +842,7 @@
     if (isIA2023) omrMode = iaMode === 'asal';
     roundMode = !!introRound; if (roundMode && !(isIA2023 && iaMode === 'plain')) omrMode = true; curRound = 1;
     startedWall = Date.now(); attemptId = (window.crypto&&crypto.randomUUID?crypto.randomUUID():'a'+Date.now()+'-'+Math.random().toString(36).slice(2));
+    akToken = null; akDone = false; akServerScore = null;
     beginAttempt();
   }
   function resumeSaved(saved) {
@@ -852,6 +857,7 @@
     seen = saved.seen.slice(); eMarked = saved.eMarked.slice();
     cur = saved.cur; elapsedBase = saved.elapsedSec; paused = saved.paused;
     attemptId = saved.attemptId || (window.crypto&&crypto.randomUUID?crypto.randomUUID():'a'+Date.now()); qTimes = (saved.qTimes || questions.map(function () { return 0; })).slice(); qTimeStart = null; qTimeIdx = -1;
+    akToken = saved.akToken || null; akDone = false; akServerScore = null;
     omrMode = introOmr === null ? saved.omrMode : introOmr;
     if (isIA2023) omrMode = iaMode === 'asal';
     roundMode = introRound === null ? saved.roundMode : !!introRound; curRound = saved.curRound || 1;
@@ -878,6 +884,14 @@
       return;
     }
     attemptLive = true; finished = false; submitting = false;
+    /* Answer-Key pilot: server token peeche se lo, test rukega nahi.
+       Token na mile to submit par helper ek baar phir koshish karega,
+       phir bhi na mile to local score hi chalega (dual-path). */
+    if (!akToken && window.AnswerKey && AnswerKey.enabledFor(test)) {
+      AnswerKey.start(test, omrMode, attemptId).then(function (r) {
+        if (r && r.token && attemptLive && !finished) { akToken = r.token; saveAttempt(); }
+      });
+    }
     armBackGuard();
     startedAt = startedWall;
     segmentStart = (paused && !strictMode) ? null : Date.now();
@@ -1171,6 +1185,18 @@
       loadResultScripts().then(function () { submitting = false; finish(auto); });
       return;
     }
+    /* Answer-Key pilot: pehle server score + kunji, phir wahi purana
+       finish. Server na mile to bhi finish local kunji se chalega —
+       result kabhi nahi rukta. Ek hi baar koshish (akDone). */
+    if (!akDone && window.AnswerKey && AnswerKey.enabledFor(test)) {
+      akDone = true;
+      AnswerKey.submit(test, akToken, questions, answers, eMarked, omrMode)
+        .then(function (r) {
+          if (r) { AnswerKey.mergeResult(questions, r); akServerScore = r.score; }
+          submitting = false; finish(auto);
+        });
+      return;
+    }
     try { if (window.RPYQAnalytics) window.RPYQAnalytics.track('mock_test_submitted', { question_count: questions.length, source_page: 'test' }); } catch (e) {}
     flushQTime();
     var finalElapsed = elapsedSecNow();
@@ -1208,6 +1234,11 @@
     var omrPenaltyTotal = r2(blank * omrPenaltyPerQ);
     var negExact = test.negative; [3,4].forEach(function(d){ if (Math.abs(test.negative - perQ/d) < 0.02) negExact = perQ/d; }); var score = r2(correct * perQ - wrong * negExact - blank * omrPenaltyPerQ);
     var percent = Math.round((score / test.marks) * 1000) / 10;
+    /* Pilot jaanch: server score local se milna chahiye. Mel na khaaye
+       to student ko local hi dikhta hai, farq sirf console/record me. */
+    if (akServerScore != null && Math.abs(akServerScore - score) > 0.005 && window.console) {
+      console.warn('AnswerKey score mel nahi:', test.id, 'server', akServerScore, 'local', score);
+    }
     var attempted = correct + wrong;
     /* Sateekta = kul prashnon me sahi (1/25 par 100% wala bhram nahi);
        prayas-ki-sateekta alag se Negative Analyzer me dikhti hai. */
@@ -1225,7 +1256,7 @@
       strictMode: strictMode, iaMode: isIA2023 ? iaMode : null,
       attemptId: attemptId || (window.crypto&&crypto.randomUUID?crypto.randomUUID():'a'+Date.now()),
       qids: questions.map(function(q){return q.id;}), answers: answers.slice(), eMarkedArr: eMarked.slice(), optionPerms: optionPerms.map(function(x){return x.slice();}),
-      perQ: perQ, negative: test.negative, exam: test.exam||null, type: test.type||null, auto: !!auto
+      perQ: perQ, negative: test.negative, exam: test.exam||null, type: test.type||null, auto: !!auto, akServerScore: akServerScore
     });
     if (addedAttempt !== null) clearSaved(); /* save pusht tabhi in-progress hatao */
     try { history.replaceState(null, '', 'test.html?id=' + encodeURIComponent(test.id) + '&result=' + encodeURIComponent(attemptId || '')); } catch (e) {}
@@ -1610,6 +1641,13 @@
      aur pack fail ho jaye to fallback — test kabhi atakta nahi */
   function bootOldWay() {
     var qids = neededQids();
+    /* v413 homepage halka: sprint/drill ke prashn carry pack me aaye
+       hon to chunk + poori Hindi file download nahi hogi. Pack mel
+       na khaye to neeche purana raasta waisa hi hai. */
+    if (qids && window.loadDynamicPack && window.loadDynamicPack(qids)) {
+      init();
+      return;
+    }
     var missing = qids && qids.some(function (qid) { return !window.BANK_BY_ID[qid]; });
     if (qids && ((missing && window.loadForQids) || window.loadHindi)) {
       app.innerHTML = skeletonHtml('');

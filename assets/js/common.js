@@ -17,7 +17,7 @@
     return { isWebView: wv, app: app, isIOS: ios,
       saveData: conn.saveData === true || /^(slow-)?2g$/.test(conn.effectiveType || '') };
   })();
-  window.SITE_VER = 'v412';
+  window.SITE_VER = 'v413';
 
   /* v411 native dialog hatao: alert/confirm/prompt WebView/phone par
      sabse kharab dikhte the. Site ka apna Hindi dialog — ek samay ek,
@@ -241,7 +241,7 @@
   window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
-  window.DATA_VER = 'd359';
+  window.DATA_VER = 'd360';
   /* v380 shaq-safai (Vishal aadesh 2027-01-02): saari verification ke baad
      bhi shaq wale 199 prashn bank/test se hate; pakke 16 ke
      option-why/vyakhya sudhre. Suchi data/removed-shaq.js me bhi hai.
@@ -1113,7 +1113,7 @@
   });
 
   /* Shared dynamic-test launcher (coach / sprint / bridge) */
-  window.launchCoachTest = function (kind, title, questions, minutes, negative, note) {
+  window.launchCoachTest = function (kind, title, questions, minutes, negative, note, carry) {
     var test = {
       id: 'coach-' + kind, title: title, type: 'coach', exam: 'both', subject: null,
       paper: 'चयन कोच', qids: questions.map(function (q) { return q.id; }),
@@ -1121,7 +1121,63 @@
       coachKind: kind, note: note || ''
     };
     try { sessionStorage.setItem('ssca_dynamic_test', JSON.stringify(test)); } catch (e) {}
+    /* v413 homepage halka: carry pack (prashn + Hindi/English/why) saath
+       bhejo to test page chunk/Hindi/why file download nahi karta.
+       Carry na ho to purana pack hatao — galat test par na lage.
+       SessionStorage fail ho jaye to test page purane raaste se khulega. */
+    try {
+      if (carry && Array.isArray(carry.questions) && carry.questions.length) {
+        sessionStorage.setItem('ssca_dynamic_pack', JSON.stringify({
+          qids: test.qids, questions: carry.questions,
+          hi: carry.hi || {}, en: carry.en || {}, why: carry.why || {}
+        }));
+      } else {
+        sessionStorage.removeItem('ssca_dynamic_pack');
+      }
+    } catch (e) {
+      try { sessionStorage.removeItem('ssca_dynamic_pack'); } catch (e2) {}
+    }
     location.href = 'test.html?id=coach-' + kind;
+  };
+
+  /* Carry pack test page par lagao (attempt.js bootOldWay se).
+     Qids bilkul mel khayein tabhi true; warna false aur purana
+     chunk + Hindi raasta — test kabhi atakta nahi. Merge testpack
+     jaisa hi hai: BANK/BANK_BY_ID, anuvaad, why, packCovered. */
+  window.loadDynamicPack = function (qids) {
+    try {
+      if (!qids || !qids.length) return false;
+      var pack = JSON.parse(sessionStorage.getItem('ssca_dynamic_pack') || 'null');
+      if (!pack || !Array.isArray(pack.questions) || !Array.isArray(pack.qids) ||
+          pack.qids.length !== qids.length || pack.questions.length !== qids.length) {
+        return false;
+      }
+      var want = {}, byId = {};
+      qids.forEach(function (id) { want[id] = 1; });
+      for (var i = 0; i < pack.questions.length; i++) {
+        var q = pack.questions[i];
+        if (!q || !want[q.id] || byId[q.id] || REMOVED_SET[q.id] ||
+            !Array.isArray(q.options) || typeof q.answer !== 'number' ||
+            q.answer < 0 || q.answer >= q.options.length) return false;
+        byId[q.id] = q;
+      }
+      window.BANK = window.BANK || [];
+      window.BANK_BY_ID = window.BANK_BY_ID || {};
+      pack.questions.forEach(function (q) {
+        if (window.EXPL_FIX[q.id]) q.explanation = window.EXPL_FIX[q.id];
+        if (!window.BANK_BY_ID[q.id]) {
+          window.BANK_BY_ID[q.id] = q;
+          window.BANK.push(q);
+        }
+        packCovered[q.id] = 1;
+      });
+      window.QUESTIONS_HI = Object.assign(window.QUESTIONS_HI || {}, pack.hi || {});
+      window.QUESTIONS_EN = Object.assign(window.QUESTIONS_EN || {}, pack.en || {});
+      window.OPTION_WHY = Object.assign(window.OPTION_WHY || {}, pack.why || {},
+        window.WHY_FIX || {});
+      window.__PACK_WHY_READY__ = true; /* solution ki why pack me hai */
+      return true;
+    } catch (e) { return false; }
   };
 
 

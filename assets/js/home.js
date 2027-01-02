@@ -143,6 +143,28 @@
   document.addEventListener('pyq-coach-ready', renderTodayPath);
 })();
 
+/* v413 homepage halka: home-light.js idle chain me aata hai; click
+   usse pehle ho jaye to yahin load kar lo. Fail ho to reject —
+   sprint/drill purane loadBank raaste par gir jayenge. */
+window.ensureHomeLight = function () {
+  if (window.HomeLight) return Promise.resolve(window.HomeLight);
+  if (window.__homeLightPromise) return window.__homeLightPromise;
+  window.__homeLightPromise = new Promise(function (resolve, reject) {
+    var sc = document.createElement('script');
+    sc.src = 'assets/js/home-light.js?v=413';
+    sc.onload = function () {
+      if (window.HomeLight) resolve(window.HomeLight);
+      else { window.__homeLightPromise = null; reject(new Error('home-light nahi aaya')); }
+    };
+    sc.onerror = function () {
+      window.__homeLightPromise = null;
+      reject(new Error('home-light load fail'));
+    };
+    document.body.appendChild(sc);
+  });
+  return window.__homeLightPromise;
+};
+
 /* Daily Sprint CTA (homepage) */
 (function () {
   'use strict';
@@ -159,22 +181,47 @@
     '<p>20 कठिन सवाल — बाकी दोहराव और आपके कमज़ोर विषय।' +
     (done ? ' आज का अभ्यास पूरा हो चुका है।' : ' रोज़ का सबसे तेज़ अभ्यास।') + '</p></div>' +
     '<button class="btn" id="home-sprint-btn" type="button">अभ्यास शुरू करें</button></div>';
-  document.getElementById('home-sprint-btn').addEventListener('click', function () {
+  var sprintBtn = document.getElementById('home-sprint-btn');
+  /* Iraada dikhe to halka pool shard pehle se (data-saver par nahi) */
+  ['pointerover', 'touchstart'].forEach(function (ev) {
+    sprintBtn.addEventListener(ev, function () {
+      if (window.HomeLight) {
+        var prof = window.Coach.profile();
+        window.HomeLight.prefetch(prof ? prof.track : 'both');
+      }
+    }, { once: true, passive: true });
+  });
+  sprintBtn.addEventListener('click', function () {
     var btn = this; btn.disabled = true; btn.textContent = 'प्रश्न लोड हो रहे हैं…';
-    var prep = window.loadBank();
-    if (window.loadTestsFull && !window.TESTS_FULL) {
-      prep = prep.then(function () { return window.loadTestsFull().catch(function () {}); });
+    function negativeFor(track) {
+      return track === 'suchna' ? 0 : track === 'police' ? 0.25 :
+        track === 'patwar' ? 0.6667 : track === 'vdo' ? 0.4167 : 0.3333;
     }
-    prep.then(function () {
-      var prof = window.Coach.profile();
-      var track = prof ? prof.track : 'both';
-      var qs = window.Coach.sprintQuestions(window.BANK, track, window.Store.attempts(),
-        window.Coach.revisionQueue(), today, 20, window.Coach.seen());
-      window.launchCoachTest('sprint', 'रोज़ का तेज़ दोहराव — ' + today, qs, 15,
-        track === 'suchna' ? 0 : track === 'police' ? 0.25 : track === 'patwar' ? 0.6667 : track === 'vdo' ? 0.4167 : 0.3333,
-        '20 कठिन सवाल, 15 मिनट। बाकी दोहराव और कमज़ोर विषय।');
-    }).catch(function () { btn.disabled = false; btn.textContent = 'net नहीं आया — दोबारा दबाओ'; });
-
+    /* Purana raasta (fallback): poora bank + tests-full, jaisa pehle tha */
+    function oldWay() {
+      var prep = window.loadBank();
+      if (window.loadTestsFull && !window.TESTS_FULL) {
+        prep = prep.then(function () { return window.loadTestsFull().catch(function () {}); });
+      }
+      return prep.then(function () {
+        var prof = window.Coach.profile();
+        var track = prof ? prof.track : 'both';
+        var qs = window.Coach.sprintQuestions(window.BANK, track, window.Store.attempts(),
+          window.Coach.revisionQueue(), today, 20, window.Coach.seen());
+        window.launchCoachTest('sprint', 'रोज़ का तेज़ दोहराव — ' + today, qs, 15,
+          negativeFor(track), '20 कठिन सवाल, 15 मिनट। बाकी दोहराव और कमज़ोर विषय।');
+      });
+    }
+    /* v413 halka raasta: sirf apni bharti ka pool shard; kuch fail ho
+       to purana raasta — student kabhi atakta nahi */
+    ensureHomeLight().then(function () { return window.HomeLight.sprint(); })
+      .then(function (res) {
+        window.launchCoachTest('sprint', 'रोज़ का तेज़ दोहराव — ' + today,
+          res.questions, 15, negativeFor(res.track),
+          '20 कठिन सवाल, 15 मिनट। बाकी दोहराव और कमज़ोर विषय।', res.carry);
+      })
+      .catch(function () { return oldWay(); })
+      .catch(function () { btn.disabled = false; btn.textContent = 'net नहीं आया — दोबारा दबाओ'; });
   });
   }
   initSprint();
@@ -198,14 +245,30 @@
       return '<button class="btn small" type="button" data-drill="' + k + '">' + window.Coach.DRILLS[k].label + '</button>';
     }).join('') + '</div></div>';
   Array.prototype.forEach.call(el.querySelectorAll('[data-drill]'), function (b) {
+    ['pointerover', 'touchstart'].forEach(function (ev) {
+      b.addEventListener(ev, function () {
+        if (window.HomeLight) window.HomeLight.prefetch('anudeshak');
+      }, { once: true, passive: true });
+    });
     b.addEventListener('click', function () {
       var type = b.getAttribute('data-drill');
+      var label = b.textContent;
       b.disabled = true; b.textContent = 'load हो रहा है…';
-      window.loadBank().then(function () {
-        var qs = window.Coach.drillQuestions(window.BANK, type, 20, 'drill:' + type + ':' + today);
-        window.launchCoachTest('drill-' + type, window.Coach.DRILLS[type].label + ' — ' + today, qs, 15, 0.3333,
-          'कठिन अभ्यास: 20 कठिन सवाल, 15 मिनट, नेगेटिव मार्किंग −1/3।');
-      }).catch(function () { b.disabled = false; b.textContent = 'net नहीं आया — दोबारा दबाओ'; });
+      function launch(qs, carry) {
+        window.launchCoachTest('drill-' + type, window.Coach.DRILLS[type].label + ' — ' + today,
+          qs, 15, 0.3333, 'कठिन अभ्यास: 20 कठिन सवाल, 15 मिनट, नेगेटिव मार्किंग −1/3।', carry);
+      }
+      /* v413 halka raasta; fail ho to purana loadBank raasta */
+      window.ensureHomeLight()
+        .then(function () { return window.HomeLight.drill(type); })
+        .then(function (res) { launch(res.questions, res.carry); })
+        .catch(function () {
+          return window.loadBank().then(function () {
+            launch(window.Coach.drillQuestions(window.BANK, type, 20,
+              'drill:' + type + ':' + today), null);
+          });
+        })
+        .catch(function () { b.disabled = false; b.textContent = label; });
     });
   });
   }
@@ -300,6 +363,9 @@
     if (started) return; started = true;
     loadScript('assets/js/coach-core.js?v=395').then(function () {
       document.dispatchEvent(new Event('pyq-coach-ready'));
+      /* v413: sprint/drill halka chunav (chhoti file, pool shard click par) */
+      return loadScript('assets/js/home-light.js?v=413');
+    }).then(function () {
       return loadScript('assets/js/ux-upgrade.js?v=410');
     }).then(function () { return loadScript('assets/js/top10.js?v=410'); });
   }

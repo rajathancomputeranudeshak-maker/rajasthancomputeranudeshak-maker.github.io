@@ -3,7 +3,15 @@
    baad aakhir me result) ya LIVE baad me (jawab dete hi green/red +
    number saath-saath judta hai). 2 se 10 khiladi, neeche player suchi sabko, rematch
    wahi doston ke saath. Bina login 10 game free, phir free login.
-   Raasta: Supabase Realtime broadcast+presence, bina SQL/paisa. */
+   Raasta: Supabase Realtime broadcast+presence, bina SQL/paisa.
+   v413 backend phase (hissa A): server-authority dual-path. SQL
+   (supabase-battle-server.sql) + answer-key seed dashboard me Run ho
+   jaye to room/start/deadline/jawab/score server tay karta hai
+   (RPC battle_*), realtime sirf turant ishare (ready/hello) ke liye
+   rehta hai aur broadcast score server-mode me padha hi nahi jata.
+   SQL Run na hua ho to purana realtime raasta bina tode chalta hai —
+   student ko koi error nahi dikhta. SERVER_REQUIRED true karne par
+   purana raasta band ho jayega (SQL+seed pakka live hone ke baad). */
 (function () {
   'use strict';
   var root = document.getElementById('battle-app');
@@ -230,6 +238,34 @@
     return out;
   }
   function playerList() {
+    /* Server-mode: suchi server ki hai — naam/ready/jawab-ginati/
+       submit/score sab server se, broadcast se kuch nahi. Apna live
+       ank turant dikhane ke liye local hai, final server ka hi. */
+    if (S.server && S.serverPlayers && S.serverPlayers.length) {
+      var slist = S.serverPlayers.filter(function (p) {
+        return S.serverStatus === 'lobby' || p.in_roster || p.id === S.playerId;
+      }).map(function (p) {
+        var me = p.id === S.playerId;
+        var lv = me && S.mode === 'live' && !S.mySubmit ? myLive() : null;
+        return {
+          id: me ? ME : p.id, serverId: p.id, name: p.name || 'दोस्त',
+          role: p.role || 'guest', ready: !!p.ready,
+          answered: p.answered || 0,
+          present: me || (p.last_seen_ago_sec != null && p.last_seen_ago_sec <= 30),
+          submitted: !!p.submitted,
+          submit: p.submitted ? { correct: p.correct || 0, wrong: p.wrong || 0,
+            score: p.score || 0, used: p.used_sec } : null,
+          score: lv ? lv.score : (p.score || 0),
+          correct: lv ? lv.correct : (p.correct || 0),
+          wrong: lv ? lv.wrong : (p.wrong || 0), me: me
+        };
+      });
+      slist.sort(function (a, b) {
+        if (S.mode === 'live' || S.phase === 'result') return (Math.round(b.score*100)-Math.round(a.score*100)) || (a.wrong-b.wrong) || (((a.submit&&a.submit.used)!=null?a.submit.used:1e9)-((b.submit&&b.submit.used)!=null?b.submit.used:1e9)) || String(a.id).localeCompare(String(b.id));
+        return (b.answered - a.answered) || String(a.id).localeCompare(String(b.id));
+      });
+      return slist;
+    }
     /* Me + baaki khiladi, ek suchi. Live mode: ank se rank,
        suspense: kitne sawal kiye usse (ank aakhir me khulega). */
     var list = [{
@@ -291,6 +327,199 @@
     var c = window.AUTH_CONFIG || {};
     return { url: String(c.url || '').replace(/\/+$/, ''), key: String(c.anonKey || '') };
   }
+  /* ================= Server-authority layer (v413) =================
+     RPC = Supabase PostgREST /rest/v1/rpc/battle_* (publishable key,
+     wahi jo auth.js istemal karta hai; asal pehchan player_token hai
+     jo server deta hai). Har RPC {ok:true,...} ya {ok:false,error}
+     deta hai. RPC mile hi na (SQL Run nahi) to caller purane raaste
+     par girta hai. */
+  var SERVER_REQUIRED = false; /* SQL+seed pakka live ho jaye tab true */
+  var serverPollTimer = null, serverPollBusy = false, serverSubmitBusy = false;
+  function rpc(name, body, timeoutMs) {
+    var cfg = rtConfig();
+    if (!cfg.url || !cfg.key || !window.fetch) return Promise.reject(new Error('no-config'));
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 6000) : null;
+    return fetch(cfg.url + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: { 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key,
+                 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {}),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      return r.json().catch(function () { return null; }).then(function (d) {
+        if (!r.ok) { var e = new Error('rpc-' + r.status); e.status = r.status; throw e; }
+        return d;
+      });
+    }).catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+  /* Feature detection: health ok + keys bhare hon tabhi server-mode.
+     keys=0 = seed Run nahi hua. Dono haal me purana raasta. */
+  function serverHealth() {
+    return rpc('battle_health', {}, 2500).then(function (d) {
+      return !!(d && d.ok && d.keys > 0);
+    }).catch(function () { return false; });
+  }
+  function serverCreate(name, mode, area, topicName, ids) {
+    return serverHealth().then(function (up) {
+      if (!up) return null;
+      return rpc('battle_create', { p_name: name, p_mode: mode, p_area: area,
+        p_topic: topicName || '', p_qids: ids }, 8000)
+        .then(function (d) { return d && d.ok ? d : null; })
+        .catch(function () { return null; });
+    });
+  }
+  function serverJoin(code, name) {
+    return rpc('battle_join', { p_code: code, p_name: name,
+      p_player_id: null, p_player_token: null }, 6000)
+      .then(function (d) { return d || { ok: false, error: 'BATTLE_UNAVAILABLE' }; })
+      .catch(function () { return { ok: false, error: 'BATTLE_UNAVAILABLE' }; });
+  }
+  function serverCall(name, extra) {
+    var body = { p_code: S.code, p_player_id: S.playerId,
+                 p_player_token: S.playerToken };
+    Object.keys(extra || {}).forEach(function (k) { body[k] = extra[k]; });
+    return rpc(name, body, 8000);
+  }
+  function applyServerState(st) {
+    if (!S || !S.server || !st || st.code !== S.code) return;
+    S.serverOffsetMs = (st.server_now_ms || Date.now()) - Date.now();
+    S.serverStatus = st.status;
+    S.serverFinal = !!st.final;
+    S.serverPlayers = st.players || [];
+    S.serverLastOkAt = Date.now();
+    if (st.mode) S.mode = st.mode;
+    if (st.n) S.n = st.n;
+    if (st.area) S.area = st.area;
+    if (typeof st.topic === 'string') S.topic = st.topic;
+    if (st.host_name) S.hostName = st.host_name;
+    if (Array.isArray(st.qids) && st.qids.length &&
+        JSON.stringify(st.qids) !== JSON.stringify(S.ids)) {
+      S.ids = st.qids.slice();
+      if (!S.answers || S.answers.length !== S.ids.length)
+        S.answers = S.ids.map(function () { return -1; });
+      preloadPaper();
+    }
+    if (st.me && !(S._readyPendingUntil && Date.now() < S._readyPendingUntil))
+      S.readyMe = !!st.me.ready;
+    /* Server par lock/save jawab wapas lo (resume/reconnect): live me
+       server ka jawab pakka, suspense me local naya jawab jeetega
+       kyunki wo abhi sync ho raha hoga. */
+    if (Array.isArray(st.my_answers)) {
+      S.ackedAnswers = S.ackedAnswers || {};
+      st.my_answers.forEach(function (choice, i) {
+        if (choice >= 0) {
+          S.ackedAnswers[i] = choice;
+          if (S.mode === 'live' || !(S.answers[i] >= 0)) S.answers[i] = choice;
+        }
+      });
+    }
+    var meRow = S.serverPlayers.filter(function (p) {
+      return p.id === S.playerId; })[0];
+    if (meRow && meRow.submitted && st.final) {
+      S.mySubmit = { correct: meRow.correct || 0, wrong: meRow.wrong || 0,
+        score: meRow.score || 0, used: meRow.used_sec, auto: false };
+      S.submitPending = false;
+    } else if (st.me && st.me.submitted && !S.mySubmit) {
+      var _lv = S.qs ? myLive() : { correct: 0, wrong: 0, score: 0 };
+      S.mySubmit = { correct: _lv.correct, wrong: _lv.wrong, score: _lv.score,
+        used: st.me.used_sec, auto: false };
+      S.phase = 'waiting';
+    }
+    saveSession();
+    if (st.status === 'playing' || st.status === 'finished') {
+      if (st.me && !st.me.in_roster && S.role === 'guest' && !S.started) {
+        showLate(); return;
+      }
+      S.playerIds = S.serverPlayers.filter(function (p) {
+        return p.in_roster; }).map(function (p) { return p.id; });
+      if (!S.started && st.started_at_ms) {
+        beginPlay(st.started_at_ms - S.serverOffsetMs, true);
+        return;
+      }
+    }
+    if (st.final && S.phase !== 'result') {
+      if (!S.mySubmit && meRow) {
+        S.mySubmit = { correct: meRow.correct || 0, wrong: meRow.wrong || 0,
+          score: meRow.score || 0, used: meRow.used_sec, auto: true };
+        markSeen(S.ids);
+      }
+      if (S.mySubmit) {
+        if (S.paperReady) showResult(false);
+        else preloadPaper().then(function () { showResult(false); });
+        return;
+      }
+    }
+    refreshLiveUI();
+  }
+  function serverPollNow() {
+    if (!S || !S.server || serverPollBusy || S.finished) return;
+    serverPollBusy = true;
+    var code = S.code;
+    var work = (S.submitPending && !serverSubmitBusy)
+      ? serverSubmitNow() : serverCall('battle_state', {});
+    work.then(function (d) {
+      serverPollBusy = false;
+      if (!S || S.code !== code) return;
+      if (d && d.ok && d.state) applyServerState(d.state);
+      else if (d && d.error === 'BATTLE_AUTH') {
+        /* Room expire/token gaya: server-mode chhodkar local sthiti
+           se aage badho, student ka khel beech me na ruke. */
+        S.server = false; saveSession(); refreshLiveUI();
+      }
+    }).catch(function () { serverPollBusy = false; });
+    /* Atke jawab bhi saath-saath server bhejte raho */
+    if (S.started && !S.mySubmit) serverSyncAnswers();
+  }
+  function startServerPoll() {
+    if (serverPollTimer) clearInterval(serverPollTimer);
+    if (!S || !S.server) return;
+    serverPollTimer = setInterval(serverPollNow, 3000);
+    serverPollNow();
+  }
+  var syncBusy = false;
+  function serverSyncAnswers() {
+    if (!S || !S.server || syncBusy || S.mySubmit || !S.started) return;
+    S.ackedAnswers = S.ackedAnswers || {};
+    var todo = [];
+    (S.answers || []).forEach(function (choice, i) {
+      if (choice >= 0 && S.ackedAnswers[i] !== choice) todo.push(i);
+    });
+    if (!todo.length) return;
+    syncBusy = true;
+    var code = S.code;
+    var chain = Promise.resolve();
+    todo.forEach(function (i) {
+      chain = chain.then(function () {
+        if (!S || S.code !== code || S.mySubmit) return null;
+        return serverCall('battle_answer',
+          { p_q_index: i, p_choice: S.answers[i] }).then(function (d) {
+          if (!S || S.code !== code) return;
+          if (d && d.ok) {
+            S.ackedAnswers[i] = d.choice;
+            if (S.mode === 'live' && d.choice !== S.answers[i]) {
+              S.answers[i] = d.choice; saveSession(); renderQuestion();
+            }
+          } else if (d && (d.error === 'BATTLE_DEADLINE' ||
+                           d.error === 'BATTLE_ALREADY_SUBMITTED')) {
+            S.ackedAnswers[i] = S.answers[i]; /* dobara try bekaar */
+          }
+        }).catch(function () { /* network: agle poll par phir try */ });
+      });
+    });
+    chain.then(function () { syncBusy = false; });
+  }
+  function serverSubmitNow() {
+    if (serverSubmitBusy) return Promise.resolve(null);
+    serverSubmitBusy = true;
+    return serverCall('battle_submit', { p_answers: S.answers.slice() })
+      .then(function (d) {
+        serverSubmitBusy = false;
+        if (d && d.ok) S.submitPending = false;
+        return d;
+      }).catch(function (e) { serverSubmitBusy = false; throw e; });
+  }
   function topic() { return 'realtime:battle-' + S.code; }
   function wsSend(t, event, payload) {
     if (!ws || ws.readyState !== 1) return false;
@@ -312,9 +541,10 @@
     wsSend(topic(), 'presence', { event: 'track', payload: {
       name: S.myName, role: S.role, ready: !!S.readyMe,
       answered: answeredCount(), total: S.n, submitted: !!S.mySubmit,
-      score: S.mode === 'live' ? lv.score : 0,
-      correct: S.mode === 'live' ? lv.correct : 0,
-      wrong: S.mode === 'live' ? lv.wrong : 0
+      score: (!S.server && S.mode === 'live') ? lv.score : 0,
+      correct: (!S.server && S.mode === 'live') ? lv.correct : 0,
+      wrong: (!S.server && S.mode === 'live') ? lv.wrong : 0,
+      server: !!S.server
     } });
   }
   function mySync() {
@@ -322,10 +552,11 @@
     return {
       name: S.myName, role: S.role, ready: !!S.readyMe,
       answered: answeredCount(), total: S.n,
-      score: S.mode === 'live' ? lv.score : 0,
-      correct: S.mode === 'live' ? lv.correct : 0,
-      wrong: S.mode === 'live' ? lv.wrong : 0,
-      submit: S.mySubmit || null, started: !!S.started, startAt: S.startAt || 0,
+      score: (!S.server && S.mode === 'live') ? lv.score : 0,
+      correct: (!S.server && S.mode === 'live') ? lv.correct : 0,
+      wrong: (!S.server && S.mode === 'live') ? lv.wrong : 0,
+      submit: S.server ? null : (S.mySubmit || null),
+      server: !!S.server, started: !!S.started, startAt: S.startAt || 0,
       n: S.n, area: S.area, topicName: S.topic || '', ids: S.ids || [],
       mode: S.mode, maxPlayers: S.maxPlayers, playerIds: S.playerIds || [],
       hostName: S.role === 'host' ? S.myName : (S.hostName || '')
@@ -402,6 +633,7 @@
     if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
     if (reTimer) { clearTimeout(reTimer); reTimer = null; }
     if (joinWaitTimer) { clearTimeout(joinWaitTimer); joinWaitTimer = null; }
+    if (serverPollTimer) { clearInterval(serverPollTimer); serverPollTimer = null; }
     if (ws) { try { ws.close(); } catch (e) {} ws = null; }
   }
   function inRoster(id) {
@@ -419,7 +651,7 @@
     S = null; saveSession();
   }
   function ensurePlayer(id, name, role) {
-    S.n=intIn((S.ids||[]).length||S.n||0,0,20); S.mode=S.mode==='live'?'live':'suspense'; S.players = S.players || {}; Object.keys(S.players).forEach(function(k){var q=S.players[k]||{}; q.name=String(q.name||'दोस्त').slice(0,40); q.correct=intIn(q.correct,0,S.n||20); q.wrong=intIn(q.wrong,0,(S.n||20)-q.correct); q.answered=intIn(q.answered,0,S.n||20); q.score=Math.round((q.correct-q.wrong/3)*100)/100; if(q.submit){q.submit={correct:q.correct,wrong:q.wrong,score:q.score,used:intIn(q.submit.used,0,86400)};} S.players[k]=q;});
+    S.n=intIn((S.ids||[]).length||S.n||0,0,30); S.mode=S.mode==='live'?'live':'suspense'; S.players = S.players || {}; Object.keys(S.players).forEach(function(k){var q=S.players[k]||{}; q.name=String(q.name||'दोस्त').slice(0,40); q.correct=intIn(q.correct,0,S.n||20); q.wrong=intIn(q.wrong,0,(S.n||20)-q.correct); q.answered=intIn(q.answered,0,S.n||20); q.score=Math.round((q.correct-q.wrong/3)*100)/100; if(q.submit){q.submit={correct:q.correct,wrong:q.wrong,score:q.score,used:intIn(q.submit.used,0,86400)};} S.players[k]=q;});
     /* Roster lock (v315 bug fix): Battle shuru hone ke baad sirf wahi
        khiladi andar rahenge jo start ke samay lobby me the. Teesra
        baad me judkar result nahi rokega, use saaf sandesh jayega. */
@@ -461,6 +693,7 @@
       if (!p) return;
       p.present = true;
       if (typeof meta.ready === 'boolean' && !S.started) p.ready = meta.ready;
+      if (S.server) return; /* score/answered server se aayega */
       if (S.started) p.answered = Math.max(p.answered || 0, intIn(meta.answered,0,S.n||20));
       if (S.started && S.mode === 'live') { p.correct=intIn(meta.correct,0,S.n||20); p.wrong=intIn(meta.wrong,0,(S.n||20)-p.correct); p.score=Math.round((p.correct-p.wrong/3)*100)/100; }
     });
@@ -473,13 +706,14 @@
     pl.present = true;
     var sy = p.sync || p;
     if (typeof sy.ready === 'boolean' && !S.started) pl.ready = sy.ready;
+    if (S.server) return pl; /* peer ka score/submit server-mode me nahi padhte */
     if (S.started) pl.answered = Math.max(pl.answered || 0, intIn(sy.answered,0,S.n||20));
     if (S.started && S.mode === 'live') { pl.correct=intIn(sy.correct,0,S.n||20); pl.wrong=intIn(sy.wrong,0,(S.n||20)-pl.correct); pl.score=Math.round((pl.correct-pl.wrong/3)*100)/100; }
     if (S.started && sy.submit) { var sc=intIn(sy.submit.correct,0,S.n||20), sw=intIn(sy.submit.wrong,0,(S.n||20)-sc); pl.submit={correct:sc,wrong:sw,score:Math.round((sc-sw/3)*100)/100,used:intIn(sy.submit.used,0,86400)}; pl.correct=sc; pl.wrong=sw; pl.score=pl.submit.score; pl.answered=Math.max(pl.answered||0,sc+sw); }
     return pl;
   }
   function adoptConfig(sy, fromName) {
-    if (!sy || !Array.isArray(sy.ids) || !sy.ids.length || sy.ids.length>20 || new Set(sy.ids).size!==sy.ids.length) return false;
+    if (!sy || !Array.isArray(sy.ids) || !sy.ids.length || sy.ids.length>30 || new Set(sy.ids).size!==sy.ids.length) return false;
     var poolIds={}; (pool.rows||[]).forEach(function(r){poolIds[r[0]]=1;});
     if (sy.ids.some(function(id){return typeof id!=='string'||id.length>60||!poolIds[id];})) return false;
     var fresh = !S.ids.length;
@@ -525,6 +759,7 @@
         broadcast('late', { to: p.from }); return;
       }
       mergePlayer(p);
+      if (S.server) serverPollNow();
       if (S.role === 'host') {
         broadcast('config', { sync: mySync() });
         if (S.started) broadcast('start', startPayload());
@@ -536,6 +771,26 @@
     if (event === 'config' || event === 'sync') {
       var sy = p.sync || {};
       mergePlayer(p);
+      if (S.role === 'guest' && !S.server && sy.server && !S.started &&
+          !S._serverJoinTried) {
+        /* Host server-mode me hai par hum purane raaste se aaye (join
+           timeout/ purana cache): lobby me hi server seat le lo, warna
+           result me hum honge hi nahi. */
+        S._serverJoinTried = true;
+        var _code = S.code, _name = S.myName;
+        serverJoin(_code, _name).then(function (d) {
+          if (!S || S.code !== _code || S.started) return;
+          if (d && d.ok) {
+            S.server = true; S.playerId = d.player_id;
+            S.playerToken = d.player_token; S.ackedAnswers = {};
+            if (joinWaitTimer) { clearTimeout(joinWaitTimer); joinWaitTimer = null; }
+            applyServerState(d.state);
+            startServerPoll();
+            if (S.phase === 'lobby') showLobby();
+          }
+        });
+      }
+      if (S.server && sy.started && !S.started) serverPollNow();
       if (S.role === 'guest') {
         var wasEmpty = !S.ids.length;
         adoptConfig(sy, p.name);
@@ -546,10 +801,11 @@
       if (S.role === 'host' && event === 'sync' && S.started && !sy.started) broadcast('start', startPayload());
       saveSession(); if (S.mySubmit && allSubmitted()) showResult(false); else refreshLiveUI(); return;
     }
-    if (event === 'host-left') { if (S.role==='guest' && !S.started) { disconnect(); root.innerHTML='<div class="card"><h2>Host lobby छोड़ गया</h2><p>नया Battle बनाओ या दोस्त से नया code माँगो।</p><p><a class="btn saffron" href="battle.html">Battle home</a></p></div>'; S=null; saveSession(); } return; }
-    if (event === 'ready') { var pl = mergePlayer(p); if (pl && !S.started) pl.ready = !!p.ready; saveSession(); refreshLiveUI(); return; }
+    if (event === 'host-left') { if (S.server) { serverPollNow(); return; } if (S.role==='guest' && !S.started) { disconnect(); root.innerHTML='<div class="card"><h2>Host lobby छोड़ गया</h2><p>नया Battle बनाओ या दोस्त से नया code माँगो।</p><p><a class="btn saffron" href="battle.html">Battle home</a></p></div>'; S=null; saveSession(); } return; }
+    if (event === 'ready') { var pl = mergePlayer(p); if (pl && !S.started) pl.ready = !!p.ready; saveSession(); if (S.server) serverPollNow(); refreshLiveUI(); return; }
     if (event === 'start') {
       if (S.role !== 'guest') return;
+      if (S.server) { serverPollNow(); return; } /* samay server ka */
       if (p.playerIds && p.playerIds.length && p.playerIds.indexOf(ME) === -1) { showLate(); return; }
       mergePlayer(p);
       adoptConfig(p, p.name);
@@ -562,6 +818,7 @@
     if (event === 'progress') { mergePlayer(p); saveSession(); refreshLiveUI(); return; }
     if (event === 'submit') {
       mergePlayer(p); saveSession();
+      if (S.server) { serverPollNow(); refreshLiveUI(); return; }
       if (S.mySubmit && allSubmitted()) showResult(false); else refreshLiveUI();
       return;
     }
@@ -579,10 +836,11 @@
   function progressPayload() {
     var lv = myLive();
     var out = { answered: answeredCount(), total: S.n };
-    if (S.mode === 'live') { out.score = lv.score; out.correct = lv.correct; out.wrong = lv.wrong; }
+    if (!S.server && S.mode === 'live') { out.score = lv.score; out.correct = lv.correct; out.wrong = lv.wrong; }
     return out;
   }
   function allSubmitted() {
+    if (S && S.server) return !!S.serverFinal;
     var list = playerList();
     return list.length >= 2 && list.every(function (p) { return p.submitted; });
   }
@@ -592,7 +850,9 @@
     if (S.phase === 'lobby') {
       /* v400 SRE: har sync par poora lobby dobara mat banao — sirf
          roster/ready/connected badle tabhi (tap/focus bachega) */
-      var sig = [S.connected?1:0, S.role, Object.keys(S.players||{}).sort().map(function(k){var q=S.players[k]||{};return k+':'+(q.ready?1:0)+':'+(q.present===false?0:1)+':'+(q.name||'');}).join(',')].join('|');
+      var sig = [S.connected?1:0, S.role, S.server?1:0, S.readyMe?1:0, S.paperReady?1:0,
+        (S.serverPlayers||[]).map(function(q){return q.id+':'+(q.ready?1:0)+':'+(q.last_seen_ago_sec<=30?1:0)+':'+(q.name||'');}).join(','),
+        Object.keys(S.players||{}).sort().map(function(k){var q=S.players[k]||{};return k+':'+(q.ready?1:0)+':'+(q.present===false?0:1)+':'+(q.name||'');}).join(',')].join('|');
       if (sig === _lobbySig && document.getElementById('bt-ready')) return;
       _lobbySig = sig; showLobby(true);
     }
@@ -694,14 +954,28 @@
         var n = +document.getElementById('bt-n').value;
         var picked = pick(areaEl.value, topicEl.value, n);
         if (picked.ids.length < n) { window.PYQDialog.alert('इस topic में इतने प्रश्न नहीं हैं, दूसरा topic चुनो।'); _b.disabled = false; return; }
-        startSession({
-          code: code6(), role: 'host', myName: host, hostName: host, n: n,
-          mode: modeVal(), maxPlayers: 10,
-          area: areaEl.value, topic: topicEl.value, ids: picked.ids,
-          answers: picked.ids.map(function () { return -1; }), idx: 0,
-          readyMe: false, started: false, startAt: 0, players: {}, playerIds: [],
-          mySubmit: null, phase: 'lobby', createdAt: Date.now(),
-          guestCounted: false, finished: false, rematchCode: ''
+        var _mode = modeVal(), _area = areaEl.value, _topic = topicEl.value;
+        _b.textContent = '🎮 Lobby बन रही है…';
+        serverCreate(host, _mode, _area, _topic, picked.ids).then(function (srv) {
+          if (!srv && SERVER_REQUIRED) {
+            _b.disabled = false; _b.textContent = '🎮 Lobby बनाओ →';
+            window.PYQDialog.alert('Battle server se jud nahi paya. Network jaanchkar phir try karo.');
+            return;
+          }
+          startSession({
+            code: srv ? srv.code : code6(), role: 'host', myName: host,
+            hostName: host, n: n,
+            mode: _mode, maxPlayers: 10,
+            area: _area, topic: _topic, ids: picked.ids,
+            answers: picked.ids.map(function () { return -1; }), idx: 0,
+            readyMe: false, started: false, startAt: 0, players: {}, playerIds: [],
+            mySubmit: null, phase: 'lobby', createdAt: Date.now(),
+            guestCounted: false, finished: false, rematchCode: '',
+            server: !!srv, playerId: srv ? srv.player_id : null,
+            playerToken: srv ? srv.player_token : null,
+            serverPlayers: srv && srv.state ? srv.state.players : [],
+            serverStatus: srv ? 'lobby' : null, ackedAnswers: {}
+          });
         });
       });
     });
@@ -713,11 +987,12 @@
         '<p><label>Battle code (6 अंक/अक्षर)<br><input id="bt-code" maxlength="6" value="' + esc(code) + '" placeholder="जैसे: AM3BQX" style="width:100%;text-transform:uppercase;font-size:24px;letter-spacing:4px;padding:10px"></label></p>' +
         '<p>Host को lobby खुला रखना होगा। Join करते ही सब एक-दूसरे को lobby में दिखेंगे, सब ready करेंगे, Host start करेगा।</p>' +
         '<p><button class="bt-bigbtn bt-join" type="button" id="bt-join-go">🎮 Lobby में जाओ →</button></p>';
-      document.getElementById('bt-join-go').addEventListener('click', function () { var _b=document.getElementById('bt-join-go'); if(_b.disabled)return; _b.disabled=true; setTimeout(function(){_b.disabled=false;},3000);
+      document.getElementById('bt-join-go').addEventListener('click', function () { var _b=document.getElementById('bt-join-go'); if(_b.disabled)return;
         var guest = myName(); if (!guest) return;
         var c = document.getElementById('bt-code').value.trim().toUpperCase();
         if (!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(c)) { window.PYQDialog.alert('Battle code 6 अंक/अक्षर का होना चाहिए। 0, 1, I, L, O code में नहीं होते।'); return; }
         if (c.length !== 6) { window.PYQDialog.alert('Code 6 अंक/अक्षर का होता है, दोस्त से फिर पूछो।'); return; }
+        _b.disabled = true; _b.textContent = '🎮 Lobby में जा रहे हैं…';
         joinSession(c, guest);
       });
     }
@@ -735,6 +1010,51 @@
     window.scrollTo(0, 0);
   }
   function joinSession(c, guest) {
+    serverJoin(c, guest).then(function (d) {
+      if (d && d.ok && d.state) {
+        var st = d.state;
+        startSession({
+          code: c, role: 'guest', myName: guest,
+          hostName: st.host_name || '', n: st.n || 20,
+          mode: st.mode || 'suspense', maxPlayers: 10,
+          area: st.area || 'both', topic: st.topic || '',
+          ids: st.qids || [],
+          answers: (st.qids || []).map(function () { return -1; }), idx: 0,
+          readyMe: false, started: false, startAt: 0, players: {}, playerIds: [],
+          mySubmit: null, phase: 'lobby', createdAt: Date.now(),
+          guestCounted: false, finished: false, rematchCode: '',
+          server: true, playerId: d.player_id, playerToken: d.player_token,
+          serverPlayers: st.players || [], serverStatus: st.status,
+          ackedAnswers: {}
+        });
+        return;
+      }
+      if (d && d.error === 'BATTLE_FULL') {
+        root.innerHTML = '<div class="bt-hero"><div style="font-size:40px">👥🔥</div><h2>Battle full हो गया!</h2>' +
+          '<p>इस मुक़ाबले में 10 खिलाड़ी पूरे हो गए हैं।</p></div>' +
+          '<div class="card"><p>Host से कहो अगला Battle बनाए, या खुद Host बनकर दोस्तों को चुनौती दो — बिल्कुल FREE!</p>' +
+          '<p><a class="bt-bigbtn bt-start" style="display:block;text-align:center;text-decoration:none" href="battle.html">🎮 नया Battle बनाओ</a></p></div>';
+        return;
+      }
+      if (d && d.error === 'BATTLE_LATE') { showLate(); return; }
+      if (d && d.error === 'BATTLE_RATE_LIMITED') {
+        root.innerHTML = '<div class="card"><h2>Thodi der ruko ⏳</h2>' +
+          '<p>Galat code kai baar try hua hai. 10 minute baad sahi code se phir Join karo.</p>' +
+          '<p><a class="btn saffron" href="battle.html">Battle home</a></p></div>';
+        return;
+      }
+      if (SERVER_REQUIRED && d && d.error === 'BATTLE_NOT_FOUND') {
+        root.innerHTML = '<div class="card"><h2>Host lobby में नहीं मिला</h2>' +
+          '<p>Code <b>' + esc(c) + '</b> sahi hai to Host se kaho lobby khula rakhe, phir dobara Join karo.</p>' +
+          '<p><a class="btn saffron" href="battle.html">Battle home</a></p></div>';
+        return;
+      }
+      /* BATTLE_NOT_FOUND / server unavailable: host purane raaste par
+         ho sakta hai (SQL Run se pehle ka client) — wahi purana join. */
+      joinSessionLegacy(c, guest);
+    });
+  }
+  function joinSessionLegacy(c, guest) {
     startSession({
       code: c, role: 'guest', myName: guest, hostName: '', n: 20,
       mode: 'suspense', maxPlayers: 10, area: 'both', topic: '', ids: [], answers: [], idx: 0,
@@ -763,12 +1083,13 @@
     S.players = S.players || {}; S.playerIds = S.playerIds || []; S.idx=Math.max(0,Math.floor(+S.idx||0)); if(Array.isArray(S.answers)) S.answers=S.answers.map(function(a){return a>=0&&a<=3?Math.floor(a):-1;});
     if (!S.answers) S.answers = (S.ids || []).map(function () { return -1; });
     saveSession();
-    if (S.mySubmit && allSubmitted()) { preloadPaper().then(function () { showResult(false); }); connect(); return; }
-    if (S.started && S.mySubmit) { S.phase = 'waiting'; showWaiting(); connect(); preloadPaper(); startTick(); return; }
-    if (S.started) { connect(); preloadPaper().then(function () { beginPlay(S.startAt, true); }); showCountdown(); return; }
+    if (S.mySubmit && allSubmitted()) { preloadPaper().then(function () { showResult(false); }); connect(); if (S.server) startServerPoll(); return; }
+    if (S.started && S.mySubmit) { S.phase = 'waiting'; showWaiting(); connect(); preloadPaper(); startTick(); if (S.server) startServerPoll(); return; }
+    if (S.started) { connect(); preloadPaper().then(function () { beginPlay(S.startAt, true); }); showCountdown(); if (S.server) startServerPoll(); return; }
     S.phase = 'lobby';
     showLobby();
     connect();
+    if (S.server) startServerPoll();
     if (S.ids && S.ids.length) preloadPaper();
   }
   function showNetError(msg) {
@@ -786,7 +1107,7 @@
       '🎮 Battle code: ' + S.code + '\n👉 नीचे link खोलो, नाम लिखो, Ready करो — देखते हैं कौन जीतेगा! 😎';
     var present = presentPlayers();
     var allReady = present.length >= 2 && present.every(function (p) { return p.ready; });
-    var canStart = S.role === 'host' && allReady && S.paperReady;
+    var canStart = S.role === 'host' && allReady && S.paperReady && (S.connected || S.server);
     var paperLine = !S.ids.length ? 'Paper Host से आ रहा है…'
       : S.paperReady ? 'Paper तैयार है ✓ (' + S.n + ' प्रश्न, सबका एक ही)'
       : 'Paper तैयार हो रहा है…';
@@ -795,7 +1116,7 @@
       esc((AREAS[S.area] || {}).label || 'GK') + (S.topic ? ' · ' + esc(S.topic) : '') +
       ' · ' + S.n + ' प्रश्न · ' + (S.n / 2) + ' minute<br>सही <b>+1</b> · गलत <b>−1/3</b> · ' +
       present.length + ' खिलाड़ी जुड़े हैं (2 से 10)</p></div>' +
-      '<div class="card" style="text-align:center"><p>' + (S.connected ? '🟢 Live जुड़ा है' : '🟡 जुड़ रहे हैं… network जाँचो') + '</p>' +
+      '<div class="card" style="text-align:center"><p>' + ((S.connected || (S.server && Date.now() - (S.serverLastOkAt || 0) < 15000)) ? '🟢 Live जुड़ा है' : '🟡 जुड़ रहे हैं… network जाँचो') + '</p>' +
       '<p>Battle code<br><span class="bt-code">' + esc(S.code) + '</span></p><p>' + paperLine + '</p>' +
       (S.role === 'host'
         ? '<p><a class="bt-bigbtn bt-wa" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + encodeURIComponent(waText + '\n' + link + '\n📲 रोज़ की तैयारी: Telegram t.me/Pyqghar') + '">💬 WhatsApp पर दोस्तों को चुनौती भेजो</a></p>' +
@@ -827,11 +1148,37 @@
     document.getElementById('bt-ready').addEventListener('click', function () {
       S.readyMe = !S.readyMe; saveSession(); presenceTrack(true);
       broadcast('ready', { ready: S.readyMe });
+      if (S.server) {
+        S._readyPendingUntil = Date.now() + 5000;
+        serverCall('battle_ready', { p_ready: S.readyMe })
+          .then(function (d) { if (d && d.ok && d.state) applyServerState(d.state); })
+          .catch(function () { serverPollNow(); });
+      }
       showLobby();
     });
     var start = document.getElementById('bt-start');
     if (start) start.addEventListener('click', function () {
-      var _p=presentPlayers(); if (start.disabled || S.started || !S.connected || !S.paperReady || _p.length<2 || !_p.every(function(x){return x.ready;})) { showLobby(true); return; } start.disabled=true;
+      var _p=presentPlayers(); if (start.disabled || S.started || (!S.connected && !S.server) || !S.paperReady || _p.length<2 || !_p.every(function(x){return x.ready;})) { showLobby(true); return; } start.disabled=true;
+      if (S.server) {
+        /* Start server karega: roster lock + server samay. Server mana
+           kare (koi ready server tak nahi pahuncha) to lobby taaza
+           karke phir mauka — purane raaste par chupchaap start nahi,
+           warna dost do hisso me bant jayenge. */
+        serverCall('battle_start', {}).then(function (d) {
+          if (d && d.ok && d.state) {
+            applyServerState(d.state);
+            broadcast('start', startPayload());
+          } else {
+            if (d && d.state) applyServerState(d.state);
+            serverPollNow();
+            setTimeout(function () { if (S && !S.started) showLobby(true); }, 600);
+          }
+        }).catch(function () {
+          serverPollNow();
+          setTimeout(function () { if (S && !S.started) showLobby(true); }, 600);
+        });
+        return;
+      }
       S.playerIds = presentPlayers().map(function (p) { return p.id; });
       S.startAt = Date.now() + 4000;
       saveSession();
@@ -839,6 +1186,7 @@
       beginPlay(S.startAt);
     });
     document.getElementById('bt-leave').addEventListener('click', function () {
+      if (S.server) serverCall('battle_leave', {}).catch(function () {});
       if (S.role==='host' && !S.started) broadcast('host-left',{});
       disconnect(); S = null; saveSession(); location.hash = ''; showHome('');
     });
@@ -900,7 +1248,9 @@
       } else if (S.phase === 'waiting') {
         if (allSubmitted()) { showResult(false); return; }
         var deadline = S.startAt + totalSec() * 1000 + 120000;
-        if (Date.now() > deadline) showResult(true);
+        if (Date.now() > deadline &&
+            (!S.server || Date.now() - (S.serverLastOkAt || 0) > 180000))
+          showResult(true);
         else {
           var w = document.getElementById('bt-wait-list');
           if (w) w.innerHTML = playersHtml('👥 खिलाड़ी सूची — कौन submit, कौन बाकी');
@@ -973,6 +1323,7 @@
         if (live && S.answers[idx] >= 0) return; /* live me jawab pakka, badal nahi sakte */
         S.answers[idx] = +btn.getAttribute('data-opt');
         myLive();
+        if (S.server) serverSyncAnswers();
         if (!live && idx < S.qs.length - 1) S.idx = idx + 1;
         saveSession();
         broadcast('progress', progressPayload());
@@ -1000,12 +1351,23 @@
     if (!S || S.mySubmit || !S.qs) return;
     var used = Math.min(totalSec(), Math.max(0, Math.round((Date.now() - S.startAt) / 1000)));
     var lv = myLive();
+    /* Server-mode me ye sirf asthayi (provisional) hai taaki screen
+       waiting dikhaye; asal correct/wrong/score/used server dega aur
+       final par yahi badal jayega. Suspense me score dikhta bhi nahi. */
     S.mySubmit = { correct: lv.correct, wrong: lv.wrong, score: lv.score, used: used, auto: !!auto };
     markSeen(S.ids);
     S.phase = 'waiting';
+    if (S.server) S.submitPending = true;
     saveSession();
-    broadcast('submit', { submit: S.mySubmit });
+    broadcast('submit', { submit: S.server ? null : S.mySubmit });
     presenceTrack(true);
+    if (S.server) {
+      showWaiting(); startTick();
+      serverSubmitNow().then(function (d) {
+        if (d && d.ok && d.state) applyServerState(d.state);
+      }).catch(function () { /* poll dobara try karega */ });
+      return;
+    }
     if (allSubmitted()) showResult(false);
     else { showWaiting(); startTick(); }
   }
@@ -1041,6 +1403,10 @@
   }
   function showResult(walkover, keepScroll) {
     if (!S || !S.mySubmit) return;
+    if (S.server && !S.serverFinal &&
+        Date.now() - (S.serverLastOkAt || 0) <= 180000) {
+      serverPollNow(); return; /* final server se aayega */
+    }
     if (S.finished && S.phase==='result' && !keepScroll) return;
     S.finished = true; S.phase = 'result';
     if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
@@ -1117,21 +1483,36 @@
       rm.disabled = true; rm.textContent = 'Rematch बन रहा है…';
       var picked = pick(S.area, S.topic, S.n);
       if (picked.ids.length < S.n) { window.PYQDialog.alert('इस topic में नए प्रश्न नहीं बचे, नया Battle बनाओ।'); rm.disabled = false; rm.textContent = '🔁 Rematch — वही दोस्त, नया paper'; return; }
-      var newCode = code6();
-      broadcast('rematch', { newCode: newCode });
       var keep = { myName: S.myName, n: S.n, mode: S.mode, maxPlayers: S.maxPlayers, area: S.area, topic: S.topic };
-      var _oldCode=S.code; setTimeout(function () {
-        if(!S||S.code!==_oldCode||S.phase!=='result')return;
-        disconnect();
-        startSession({
-          code: newCode, role: 'host', myName: keep.myName, hostName: keep.myName, n: keep.n,
-          mode: keep.mode, maxPlayers: keep.maxPlayers, area: keep.area, topic: keep.topic,
-          ids: picked.ids, answers: picked.ids.map(function () { return -1; }), idx: 0,
-          readyMe: false, started: false, startAt: 0, players: {}, playerIds: [],
-          mySubmit: null, phase: 'lobby', createdAt: Date.now(),
-          guestCounted: false, finished: false, rematchCode: ''
+      var _oldCode = S.code;
+      serverCreate(keep.myName, keep.mode, keep.area, keep.topic, picked.ids)
+        .then(function (srv) {
+          if (!S || S.code !== _oldCode || S.phase !== 'result') return;
+          if (!srv && SERVER_REQUIRED) {
+            rm.disabled = false;
+            rm.textContent = '🔁 Rematch — वही दोस्त, नया paper';
+            window.PYQDialog.alert('Battle server se jud nahi paya. Phir try karo.');
+            return;
+          }
+          var newCode = srv ? srv.code : code6();
+          broadcast('rematch', { newCode: newCode });
+          setTimeout(function () {
+            if (!S || S.code !== _oldCode || S.phase !== 'result') return;
+            disconnect();
+            startSession({
+              code: newCode, role: 'host', myName: keep.myName, hostName: keep.myName, n: keep.n,
+              mode: keep.mode, maxPlayers: keep.maxPlayers, area: keep.area, topic: keep.topic,
+              ids: picked.ids, answers: picked.ids.map(function () { return -1; }), idx: 0,
+              readyMe: false, started: false, startAt: 0, players: {}, playerIds: [],
+              mySubmit: null, phase: 'lobby', createdAt: Date.now(),
+              guestCounted: false, finished: false, rematchCode: '',
+              server: !!srv, playerId: srv ? srv.player_id : null,
+              playerToken: srv ? srv.player_token : null,
+              serverPlayers: srv && srv.state ? srv.state.players : [],
+              serverStatus: srv ? 'lobby' : null, ackedAnswers: {}
+            });
+          }, 600);
         });
-      }, 600);
     });
     var rj = document.getElementById('bt-rematch-join');
     if (rj) rj.addEventListener('click', function () {
