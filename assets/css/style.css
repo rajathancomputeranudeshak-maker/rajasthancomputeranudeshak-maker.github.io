@@ -1653,3 +1653,12 @@ body.attempt-live{overscroll-behavior-y:none}
 nav.main,.code-block,.qtext table{overscroll-behavior-x:contain}
 @media(max-width:380px){.header-in .font-pair{display:none}.logo{flex:none}}
 @media(hover:none){.opt:hover{border-color:var(--line)}.opt.sel:hover{border-color:var(--blue)}}
+
+/* v408 mobile M-fix: palette rang ke saath nishan (color-blind), iOS font phulna band, notch safe-area */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.pal{position:relative}
+.pal.answered::after{content:'✓';position:absolute;top:-4px;right:-2px;font-size:10px;font-weight:800;line-height:1}
+.pal.marked::after{content:'⚑';position:absolute;top:-4px;right:-2px;font-size:10px;line-height:1}
+.pal.answered.marked::after{content:'✓⚑';font-size:8px}
+header.site{padding-top:env(safe-area-inset-top)}
+.sticky-bar{padding-left:calc(12px + env(safe-area-inset-left));padding-right:calc(12px + env(safe-area-inset-right))}

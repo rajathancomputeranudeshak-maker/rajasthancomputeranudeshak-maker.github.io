@@ -108,7 +108,7 @@ if(part1){
  if(clr)clr.onclick=function(){delete dates[exam];write('ssca_exam_date_v1',dates);location.reload();};
  function launchWrong(){
   var btn=document.getElementById('galti-btn'); if(btn){btn.disabled=true;btn.textContent='load हो रहा है…';}
-  window.loadBank().then(function(){
+  (window.loadForQids?window.loadForQids(wrong.slice(0,30)):window.loadBank()).then(function(){
    var qs=wrong.map(function(id){return window.BANK_BY_ID[id];}).filter(Boolean).slice(0,30);
    if(!qs.length){location.href='progress.html#notebook';return;}
    window.launchCoachTest('galti-wapsi','गलती वापसी — '+qs.length+' प्रश्न',qs,Math.max(10,qs.length),0.3333,'कल की गलतियाँ आज पहले। Galti loop: कल, फिर 3रे और 7वें दिन।');

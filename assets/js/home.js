@@ -150,7 +150,8 @@
       window.launchCoachTest('sprint', 'रोज़ का तेज़ दोहराव — ' + today, qs, 15,
         track === 'suchna' ? 0 : track === 'police' ? 0.25 : track === 'patwar' ? 0.6667 : track === 'vdo' ? 0.4167 : 0.3333,
         '20 कठिन सवाल, 15 मिनट। बाकी दोहराव और कमज़ोर विषय।');
-    });
+    }).catch(function () { btn.disabled = false; btn.textContent = 'net नहीं आया — दोबारा दबाओ'; });
+
   });
 })();
 
@@ -176,7 +177,7 @@
         var qs = window.Coach.drillQuestions(window.BANK, type, 20, 'drill:' + type + ':' + today);
         window.launchCoachTest('drill-' + type, window.Coach.DRILLS[type].label + ' — ' + today, qs, 15, 0.3333,
           'कठिन अभ्यास: 20 कठिन सवाल, 15 मिनट, नेगेटिव मार्किंग −1/3।');
-      });
+      }).catch(function () { b.disabled = false; b.textContent = 'net नहीं आया — दोबारा दबाओ'; });
     });
   });
 })();

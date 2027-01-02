@@ -5,7 +5,7 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  /* v407 mobile audit: WebView pehchan (Telegram/WhatsApp/Instagram/iOS in-app)
+  /* v408 mobile audit: WebView pehchan (Telegram/WhatsApp/Instagram/iOS in-app)
      + Save-Data/2G par bhaari idle download rokne ka ek sanket */
   window.PYQEnv = (function () {
     var ua = navigator.userAgent || '';
@@ -17,7 +17,7 @@
     return { isWebView: wv, app: app, isIOS: ios,
       saveData: conn.saveData === true || /^(slow-)?2g$/.test(conn.effectiveType || '') };
   })();
-  window.SITE_VER = 'v407';
+  window.SITE_VER = 'v408';
   window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
@@ -770,7 +770,7 @@
      copy rehti hai. Server/login ab bhi nahi hai — ye usi device ki suraksha hai. */
   window.ProgressVault = (function () {
     var DB = 'ssca-progress-vault', STORE = 'kv', KEY = 'backup-v1';
-    var status = { supported: !!window.indexedDB, mirroredAt: 0, restored: false, persisted: null };
+    var _idb=false; try{_idb=!!window.indexedDB;}catch(e){} var status = { supported: _idb, mirroredAt: 0, restored: false, persisted: null };
     function open() {
       return new Promise(function (resolve, reject) {
         if (!window.indexedDB) return reject(new Error('no idb'));
@@ -818,11 +818,13 @@
       navigator.storage.persist().then(function (p) { status.persisted = p; }).catch(function () {});
     }
     restoreIfEmpty().then(function (restored) {
-      if (restored && !sessionStorage.getItem('ssca_vault_restored')) {
-        sessionStorage.setItem('ssca_vault_restored', '1'); location.reload(); return;
-      }
+      try {
+        if (restored && !sessionStorage.getItem('ssca_vault_restored')) {
+          sessionStorage.setItem('ssca_vault_restored', '1'); location.reload(); return;
+        }
+      } catch (e) {}
       mirror();
-    });
+    }).catch(function () { mirror(); });
     var mirrorTimer = null;
     function scheduleMirror() { clearTimeout(mirrorTimer); mirrorTimer = setTimeout(mirror, 1500); }
     document.addEventListener('visibilitychange', function () { if (document.hidden) mirror(); });

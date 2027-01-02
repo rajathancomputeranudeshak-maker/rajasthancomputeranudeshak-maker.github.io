@@ -245,7 +245,7 @@
     btn.disabled = true;
     var done = 0, bytes = 0, failed = 0;
     statusEl.textContent = 'Download शुरू… 0/' + urls.length + ' files';
-    caches.open('ssca-offline-pack') /* v407: version-independent, update par pack na mite */.then(function (cache) {
+    caches.open('ssca-offline-pack') /* v408: version-independent, update par pack na mite */.then(function (cache) {
       var chain = Promise.resolve();
       urls.forEach(function (u) {
         chain = chain.then(function () {

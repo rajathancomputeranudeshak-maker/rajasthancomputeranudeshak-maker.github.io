@@ -1180,7 +1180,7 @@
     }
     document.body.classList.remove('attempt-live', 'strict-paused');
     clearInterval(timerInt); clearInterval(autosaveInt);
-    /* v407 P0: clearSaved addAttempt ki pushti ke BAAD — pehle hatane se quota/crash par attempt kho jaata tha */
+    /* v408 P0: clearSaved addAttempt ki pushti ke BAAD — pehle hatane se quota/crash par attempt kho jaata tha */
     var confirmBg2 = document.getElementById('confirm-bg');
     if (confirmBg2) confirmBg2.classList.remove('show'); /* timer-auto-submit par modal result ke upar na ruke */
     updatePauseUi();
@@ -1514,7 +1514,7 @@
      micro-sheet slot bhar jaata hai. data/pyq-repeat.js test page par
      koi istemaal hi nahi karta tha (sirf coach/analysis) — poori tarah
      hataya. Student data isse chhua nahi jaata. */
-  if (window.loadDataLazy && !(window.PYQEnv && PYQEnv.saveData)) { /* v407: data-saver/2G par 1MB idle download nahi */
+  if (window.loadDataLazy && !(window.PYQEnv && PYQEnv.saveData)) { /* v408: data-saver/2G par 1MB idle download nahi */
     if (test.type === 'topic' && !window.NOTES) window.loadDataLazy('data/notes.js').then(function () {
       var slot = document.getElementById('micro-sheet-slot');
       if (slot && !slot.innerHTML) slot.innerHTML = microSheetHtml();
