@@ -22,9 +22,11 @@ const CHUNKS = ['data/questions-current.js', 'data/pyq.js', 'data/questions-poli
  'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js',
  'data/questions-library-pyq-9.js'];
 CHUNKS.forEach(load); load('data/tests.js'); load('data/gk-hub-data.js'); load('data/vacancy.js');
-const bank = [].concat(window.QUESTIONS_CURRENT||[], window.QUESTIONS_POLICE_PYQ||[],
+const REMOVED_SHAQ = new Set(require('../data/removed-shaq.js'));
+const bankAll = [].concat(window.QUESTIONS_CURRENT||[], window.QUESTIONS_POLICE_PYQ||[],
   window.QUESTIONS_PATWAR_PYQ||[], window.QUESTIONS_VDO_PYQ||[],
   window.QUESTIONS_LIBRARY_PYQ||[], window.QUESTIONS_PYQ||[]);
+const bank = bankAll.filter(q => !REMOVED_SHAQ.has(q.id));
 const byId = {}; bank.forEach(q => { byId[q.id] = q; });
 const ca = bank.filter(q => String(q.id).indexOf('ca-') === 0).length;
 const tests = (window.TESTS||[]).concat(window.GK_HUB_TESTS||[]);

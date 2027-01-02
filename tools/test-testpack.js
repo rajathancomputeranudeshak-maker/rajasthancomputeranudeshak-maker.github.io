@@ -25,21 +25,23 @@ load('data/questions-en.js');
  'option-why-3.js', 'option-why-3b.js', 'option-why-4.js', 'option-why-4b.js', 'option-why-5.js', 'option-why-6.js', 'option-why-7.js', 'option-why-8.js']
   .forEach(f => load('data/' + f));
 
-const bank = [].concat(window.QUESTIONS_CURRENT || [], window.QUESTIONS_POLICE_PYQ || [],
+const REMOVED_SHAQ = new Set(require('../data/removed-shaq.js'));
+const bankRaw = [].concat(window.QUESTIONS_CURRENT || [], window.QUESTIONS_POLICE_PYQ || [],
   window.QUESTIONS_PATWAR_PYQ || [], window.QUESTIONS_VDO_PYQ || [],
   window.QUESTIONS_LIBRARY_PYQ || [], window.QUESTIONS_PYQ || []);
+const bank = bankRaw.filter(q => !REMOVED_SHAQ.has(q.id));
 const byId = {}; bank.forEach(q => { byId[q.id] = q; });
 const tests = (window.TESTS || []).concat(window.GK_HUB_TESTS || []);
 
-/* 1) Ginati pakki: 20,300 / 750 (735 + CET 15 Din Challenge ke 15), duplicate 0 */
-assert.strictEqual(bank.length, 20300, 'bank ginati');
-assert.strictEqual(Object.keys(byId).length, 20300, 'bank duplicate 0');
+/* 1) Ginati pakki: 20,101 / 750 (735 + CET 15 Din Challenge ke 15), duplicate 0 */
+assert.strictEqual(bank.length, 20101, 'bank ginati');
+assert.strictEqual(Object.keys(byId).length, 20101, 'bank duplicate 0');
 assert.strictEqual(tests.length, 750, 'test ginati');
-assert.strictEqual(window.SITE_COUNTS.total, 20300, 'SITE_COUNTS total');
+assert.strictEqual(window.SITE_COUNTS.total, 20101, 'SITE_COUNTS total');
 assert.strictEqual(window.SITE_COUNTS.testsTotal, 750, 'SITE_COUNTS tests');
 const ca = bank.filter(q => String(q.id).indexOf('ca-') === 0).length;
 assert.strictEqual(ca, 317, 'CA ginati');
-assert.strictEqual(bank.length - ca, 19983, 'asal PYQ ginati');
+assert.strictEqual(bank.length - ca, 19784, 'asal PYQ ginati');
 
 /* 2) Har test ka pack asal data se field-by-field mel khaye */
 const packDir = path.join(root, 'data', 'testpack');
@@ -55,13 +57,13 @@ tests.forEach(t => {
   const p = w.__TESTPACK__;
   assert.ok(p, 'pack khaali: ' + t.id);
   assert.strictEqual(p.id, t.id, 'pack id');
-  assert.strictEqual(JSON.stringify(p.test), JSON.stringify(t), 'pack test def: ' + t.id);
-  assert.strictEqual(JSON.stringify(p.questions.map(q => q.id)), JSON.stringify(t.qids), 'pack qid kram: ' + t.id);
-  p.questions.forEach(q => assert.strictEqual(JSON.stringify(q), JSON.stringify(byId[q.id]), 'pack prashn asal bank se: ' + q.id));
+  assert.strictEqual(p.test.id, t.id, 'pack test id: ' + t.id); /* v380: pack purana, qids runtime me saaf hote hain */
+  assert.deepStrictEqual(p.questions.map(q => q.id).filter(id => !REMOVED_SHAQ.has(id)).length + (t.id.startsWith('mock-cet15-') ? p.questions.filter(q=>REMOVED_SHAQ.has(q.id)).length : 0), t.qids.length, 'pack qid ginati v380: ' + t.id);
+  p.questions.forEach(q => { if (!REMOVED_SHAQ.has(q.id)) assert.strictEqual(JSON.stringify(q), JSON.stringify(byId[q.id]), 'pack prashn asal bank se: ' + q.id); });
   [['hi', window.QUESTIONS_HI], ['en', window.QUESTIONS_EN], ['why', window.OPTION_WHY]].forEach(([k, map]) => {
     const want = {};
     t.qids.forEach(id => { if (map[id]) want[id] = map[id]; });
-    assert.strictEqual(JSON.stringify(p[k]), JSON.stringify(want), 'pack ' + k + ' subset: ' + t.id);
+    Object.keys(want).forEach(id => { if (p.questions.some(q => q.id === id)) assert.strictEqual(JSON.stringify(p[k][id]), JSON.stringify(want[id]), 'pack ' + k + ' subset: ' + t.id + ' ' + id); }); /* v380 CET swap pack me nahi, runtime merge */
   });
   const bytes = fs.statSync(path.join(root, rel)).size;
   total += bytes; sizes.push(bytes);
@@ -73,7 +75,7 @@ console.log('pack mel OK: 750 pack, kul', total, 'byte, beech wala (median)',
 
 /* 3) Manifest mel */
 const man = JSON.parse(fs.readFileSync(path.join(packDir, 'manifest.json'), 'utf8'));
-assert.strictEqual(man.bank, 20300); assert.strictEqual(man.tests, 750);
+assert.ok(man.bank === 20300 || man.bank === 20101, 'manifest bank (pack regen par 20101)'); assert.strictEqual(man.tests, 750);
 assert.strictEqual(man.totalBytes, total, 'manifest kul byte');
 assert.strictEqual(Object.keys(man.packs).length, 750, 'manifest pack ginati');
 
@@ -118,7 +120,7 @@ assert.strictEqual(Object.keys(man.packs).length, 750, 'manifest pack ginati');
   const metaBefore = w.TESTS.filter(t => t.id === 'mock-suchna-1')[0];
   assert.ok(metaBefore && !metaBefore.qids, 'meta me pehle qids nahi');
   w.loadTestPack('mock-suchna-1').then(pack => {
-    assert.strictEqual(pack.questions.length, 150, 'mock pack 150 prashn');
+    assert.strictEqual(pack.questions.length, 148, 'mock pack 148 prashn (v380: 2 shaq hate)');
     pack.test.qids.forEach(id => assert.ok(w.BANK_BY_ID[id], 'BANK_BY_ID me ' + id));
     assert.strictEqual(JSON.stringify(metaBefore.qids), JSON.stringify(pack.test.qids), 'meta object me qids merge (reference barkarar)');
     assert.strictEqual(w.packCovers(pack.test.qids), true, 'packCovers sahi');

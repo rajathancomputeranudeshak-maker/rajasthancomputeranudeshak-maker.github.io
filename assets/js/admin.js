@@ -88,7 +88,7 @@ Promise.all([
   +'<div><div class="ad-num">'+esc(st.views_total==null?'—':st.views_total)+'</div>👀 Kul views</div>'
   +'<div><div class="ad-num">'+esc(st.students==null?'—':st.students)+'</div>🎓 Login student (progress wale)</div>'
   +'<div><div class="ad-num">'+esc(counts.testsTotal||750)+'</div>📝 Test ('+esc(counts.freeTests||376)+' bina login + '+esc(counts.loginTests||374)+' login)</div>'
-  +'<div><div class="ad-num">'+esc(counts.total||20300)+'</div>❓ Kul prashn</div>'
+  +'<div><div class="ad-num">'+esc(counts.total||20101)+'</div>❓ Kul prashn</div>'
   +'</div></div>'
   +(rows?'<div class="ad-card"><h2>📄 Sabse zyada khule page (7 din)</h2><table><tr><th>Page</th><th>Views</th></tr>'+rows+'</table></div>':'')
   +'<div class="ad-card"><h2>🌐 Poori Website View (malik ke liye sab khula)</h2>'

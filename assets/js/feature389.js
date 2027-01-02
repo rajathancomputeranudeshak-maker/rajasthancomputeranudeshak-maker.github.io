@@ -79,6 +79,7 @@
         .then(function () { return one('data/option-why-8.js'); }); /* v379 patch sabse aakhir me */
     }).then(function () {
       window.OPTION_WHY = window.OPTION_WHY || {};
+      Object.assign(window.OPTION_WHY, window.WHY_FIX || {}); /* v380 pakke sudhaar sabse upar */
       window.OPTION_WHY.__complete = true;
       return window.OPTION_WHY;
     }).catch(function (e) { whyPromise = null; throw e; });

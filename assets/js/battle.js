@@ -99,7 +99,7 @@
   var pool = window.BATTLE_POOL || { subjects: [], topics: [], rows: [] };
   function areaRows(area, topic) {
     var subs = (AREAS[area] || AREAS.both).subjects;
-    return pool.rows.filter(function (r) {
+    return pool.rows.filter(function (r) { if (window.isRemovedShaq && window.isRemovedShaq(r[0])) return false; /* v380 shaq hate */
       if (subs.indexOf(pool.subjects[r[1]]) === -1) return false;
       if (topic && pool.topics[r[2]] !== topic) return false;
       return true;

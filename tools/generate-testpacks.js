@@ -30,9 +30,11 @@ load('data/questions-en.js');
  'option-why-3.js', 'option-why-3b.js', 'option-why-4.js', 'option-why-4b.js', 'option-why-5.js', 'option-why-6.js', 'option-why-7.js', 'option-why-8.js']
   .forEach(f => load('data/' + f));
 
-const bank = [].concat(window.QUESTIONS_CURRENT || [], window.QUESTIONS_POLICE_PYQ || [],
+const REMOVED_SHAQ = new Set(require('../data/removed-shaq.js'));
+const bankAll = [].concat(window.QUESTIONS_CURRENT || [], window.QUESTIONS_POLICE_PYQ || [],
   window.QUESTIONS_PATWAR_PYQ || [], window.QUESTIONS_VDO_PYQ || [],
   window.QUESTIONS_LIBRARY_PYQ || [], window.QUESTIONS_PYQ || []);
+const bank = bankAll.filter(q => !REMOVED_SHAQ.has(q.id));
 const byId = {};
 bank.forEach(q => {
   if (byId[q.id]) throw new Error('duplicate bank id: ' + q.id);

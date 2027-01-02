@@ -17,9 +17,10 @@ function load(rel) { vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8
  'data/questions-library-pyq-9.js', 'data/vacancy.js', 'data/tests.js',
  'data/pyq-repeat.js', 'data/master-pack.js', 'data/bank-index.js', 'data/site-counts.js',
  'assets/js/coach-core.js', 'assets/js/app-features.js'].forEach(load);
+const REMOVED_SHAQ = new Set(require('../data/removed-shaq.js'));
 const bank = [].concat(window.QUESTIONS_CURRENT||[], window.QUESTIONS_POLICE_PYQ||[],
   window.QUESTIONS_PATWAR_PYQ||[], window.QUESTIONS_VDO_PYQ||[],
-  window.QUESTIONS_LIBRARY_PYQ||[], window.QUESTIONS_PYQ||[]);
+  window.QUESTIONS_LIBRARY_PYQ||[], window.QUESTIONS_PYQ||[]).filter(q => !REMOVED_SHAQ.has(q.id));
 const byId = {}; bank.forEach(q => { byId[q.id] = q; });
 const EXAMS = window.VACANCY_ORDER || [];
 const tests = window.TESTS || [];

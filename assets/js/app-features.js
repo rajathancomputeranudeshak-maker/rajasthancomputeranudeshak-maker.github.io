@@ -94,7 +94,13 @@
       });
       return { pool: a.pool + b.pool, total: a.total + b.total, scores: scores, sets: a.sets.concat(b.sets) };
     }
-    return mp.byExam[track] || null;
+    var one = mp.byExam[track] || null;
+    if (one && window.isRemovedShaq) { /* v380: hate prashn Master Pack se bahar */
+      var sc = {}; Object.keys(one.scores).forEach(function (id) { if (!window.isRemovedShaq(id)) sc[id] = one.scores[id]; });
+      var sets = (one.sets || []).map(function (st) { return st.filter(function (id) { return !window.isRemovedShaq(id); }); });
+      return { pool: one.pool, total: Object.keys(sc).length, scores: sc, sets: sets };
+    }
+    return one;
   }
   function masterChip(q) {
     var mp = window.MASTER_PACK;

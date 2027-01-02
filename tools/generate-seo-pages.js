@@ -40,9 +40,10 @@ require(path.join(ROOT, 'data/vacancy.js'));
 
 const TESTS = window.TESTS, COUNTS = window.SITE_COUNTS, INDEX = window.BANK_INDEX;
 const VAC = window.VACANCIES, ORDER = window.VACANCY_ORDER || Object.keys(VAC);
+const REMOVED_SHAQ = new Set(require(path.join(ROOT,'data/removed-shaq.js')));
 const BANK = [].concat(window.QUESTIONS_CURRENT || [], window.QUESTIONS_PYQ || [],
   window.QUESTIONS_POLICE_PYQ || [], window.QUESTIONS_PATWAR_PYQ || [],
-  window.QUESTIONS_VDO_PYQ || [], window.QUESTIONS_LIBRARY_PYQ || []);
+  window.QUESTIONS_VDO_PYQ || [], window.QUESTIONS_LIBRARY_PYQ || []).filter(q => !REMOVED_SHAQ.has(q.id));
 const BY_ID = {}; BANK.forEach(q => { BY_ID[q.id] = q; });
 
 /* Bharti ke Roman + chhota Hindi naam (student jo search karta hai) */

@@ -25,9 +25,9 @@ const fsAt = index.indexOf('first-screen'), resumeAt = index.indexOf('id="resume
 ok(fsAt > 0 && fsAt < resumeAt && fsAt < boxAt, '10: H1 strip resume/4-box se pehle');
 ok(index.includes('<b>23</b><span>भर्तियाँ</span>') &&
    index.includes('data-count="testsTotal">750<') &&
-   index.includes('data-count="total">20,300<'), '10: 23 bharti / 750 test / 20,300 prashn pehli screen par');
+   index.includes('data-count="total">20,101<'), '10: 23 bharti / 750 test / 20,101 prashn pehli screen par');
 const counts = JSON.parse(read('data/site-counts.js').match(/= (\{.*\});/)[1]);
-ok(counts.testsTotal === 750 && counts.total === 20300, '10: ginati site-counts se mel (750/20300)');
+ok(counts.testsTotal === 750 && counts.total === 20101, '10: ginati site-counts se mel (750/20101)');
 
 /* 11) Guest bharti selector + choice save */
 ok(index.includes('id="guest-bharti"'), '11: guest bharti selector pehli screen par');
