@@ -61,14 +61,14 @@ const ctx = vm.createContext(Object.assign({ console, setTimeout, clearInterval,
   vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), ctx, { filename: rel }));
 assert.strictEqual(w.TESTS_FULL, false, 'meta page par TESTS_FULL false');
 const mock = w.TESTS.find(t => t.id === 'mock-police-1');
-assert.strictEqual(w.testQCount(mock), 149); /* v380: 1 shaq prashn hata */
+assert.strictEqual(w.testQCount(mock), 148); /* v380+v382: 2 shaq prashn hate */
 let uu = w.testUniqueUnseen(mock);
-assert.deepStrictEqual([uu.total, uu.unique, uu.unseen, uu.seen], [149, 149, 149, 0],
+assert.deepStrictEqual([uu.total, uu.unique, uu.unseen, uu.seen], [148, 148, 148, 0],
   'seen khaali = unseen pakka');
 w.Store = { bestFor: () => null, attemptsFor: () => [] };
 let card = w.testCard(mock);
-assert.ok(card.includes('<b>149</b> प्रश्न') && card.includes('Unique प्रश्न <b>149</b>') &&
-  card.includes('नए <b>149</b>'), 'meta card ginati');
+assert.ok(card.includes('<b>148</b> प्रश्न') && card.includes('Unique प्रश्न <b>148</b>') &&
+  card.includes('नए <b>148</b>'), 'meta card ginati');
 const ca = w.caCounts();
 assert.strictEqual(ca.total, 317, 'caCounts total meta par');
 assert.strictEqual(ca.caTests, 13, 'caCounts tests meta par');
@@ -99,11 +99,11 @@ appended.onload();
 p.then(() => {
   assert.strictEqual(w.TESTS_FULL, true);
   assert.strictEqual(w.TESTS.find(t => t.id === 'mock-police-1'), heldRef, 'object reference wahi');
-  assert.strictEqual(heldRef.qids.length, 149, 'merge qids');
+  assert.strictEqual(heldRef.qids.length, 148, 'merge qids');
   assert.ok(typeof heldRef.note === 'string' && heldRef.note.length > 0, 'merge note');
   assert.strictEqual(w.TESTS.length, wFull.TESTS.length, 'merge ke baad ginati');
   uu = w.testUniqueUnseen(heldRef);
-  assert.strictEqual(uu.unseen, 149, 'full ke baad unseen asal');
+  assert.strictEqual(uu.unseen, 148, 'full ke baad unseen asal');
   console.log('loadTestsFull merge OK');
   console.log('ALL PASS');
 }).catch(e => { console.error(e); process.exit(1); });

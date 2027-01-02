@@ -8,10 +8,10 @@
   "caPages": 8,
   "hubs": 3,
   "newPagesTotal": 214,
-  "bankLoaded": 20101,
+  "bankLoaded": 20069,
   "siteCounts": {
-   "total": 20101,
-   "pyqTotal": 19784,
+   "total": 20069,
+   "pyqTotal": 19752,
    "caTotal": 317,
    "testsTotal": 750
   },
@@ -49,7 +49,7 @@
    "qcount": 93,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:anu2022p1",
-   "bytes": 16776
+   "bytes": 17210
   },
   {
    "testId": "pyq-anu2022p2",
@@ -79,10 +79,10 @@
    "year": "2025",
    "path": "paper/police-2025-13s2.html",
    "title": "Rajasthan Police Constable 2025 Paper — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 144,
+   "qcount": 142,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2025-13s2",
-   "bytes": 19061
+   "bytes": 18997
   },
   {
    "testId": "pyq-police-2025-14s1",
@@ -93,7 +93,7 @@
    "qcount": 146,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2025-14s1",
-   "bytes": 18734
+   "bytes": 19059
   },
   {
    "testId": "pyq-police-2025-14s2",
@@ -101,10 +101,10 @@
    "year": "2025",
    "path": "paper/police-2025-14s2.html",
    "title": "Rajasthan Police Constable 2025 Paper 14 Sep 2025 Shift-2 — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 141,
+   "qcount": 139,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2025-14s2",
-   "bytes": 18222
+   "bytes": 19053
   },
   {
    "testId": "pyq-police-2022-13may-s1",
@@ -112,10 +112,10 @@
    "year": "2022",
    "path": "paper/police-2022-13may-s1.html",
    "title": "Rajasthan Police Constable 2022 Paper — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 139,
+   "qcount": 138,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2022s1",
-   "bytes": 20253
+   "bytes": 20733
   },
   {
    "testId": "pyq-police-2022-reexam",
@@ -134,10 +134,10 @@
    "year": "2020",
    "path": "paper/police-2020-6nov-s1.html",
    "title": "Rajasthan Police Constable 2020 Paper — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 141,
+   "qcount": 140,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2020s1",
-   "bytes": 18550
+   "bytes": 19343
   },
   {
    "testId": "pyq-police-2020-7nov-s1",
@@ -145,10 +145,10 @@
    "year": "2020",
    "path": "paper/police-2020-7nov-s1.html",
    "title": "Rajasthan Police Constable 2020 Paper 7 Nov 2020 Shift-1 — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 142,
+   "qcount": 141,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2020-7s1",
-   "bytes": 19820
+   "bytes": 19748
   },
   {
    "testId": "pyq-patwar-2025s1",
@@ -159,7 +159,7 @@
    "qcount": 137,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pat2025s1",
-   "bytes": 20280
+   "bytes": 20644
   },
   {
    "testId": "pyq-patwar-2025s2",
@@ -170,7 +170,7 @@
    "qcount": 140,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pat2025s2",
-   "bytes": 18007
+   "bytes": 18652
   },
   {
    "testId": "pyq-patwar-2021a",
@@ -181,7 +181,7 @@
    "qcount": 139,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pat2021a",
-   "bytes": 17159
+   "bytes": 17907
   },
   {
    "testId": "pyq-vdo2025",
@@ -192,7 +192,7 @@
    "qcount": 159,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:vdo2025",
-   "bytes": 17924
+   "bytes": 18301
   },
   {
    "testId": "pyq-vdom2021",
@@ -214,7 +214,7 @@
    "qcount": 92,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:vdop2021s1",
-   "bytes": 17285
+   "bytes": 17565
   },
   {
    "testId": "pyq-vdop2021s3",
@@ -236,7 +236,7 @@
    "qcount": 96,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:vdop2021s2",
-   "bytes": 17389
+   "bytes": 18474
   },
   {
    "testId": "pyq-vdop2021s4",
@@ -247,7 +247,7 @@
    "qcount": 91,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:vdop2021s4",
-   "bytes": 17991
+   "bytes": 18292
   },
   {
    "testId": "pyq-police2018-14jul-s1",
@@ -258,7 +258,7 @@
    "qcount": 93,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:police2018-14jul-s1",
-   "bytes": 19523
+   "bytes": 20020
   },
   {
    "testId": "pyq-police2018-14jul-s2",
@@ -266,10 +266,10 @@
    "year": "2018",
    "path": "paper/police2018-14jul-s2.html",
    "title": "Rajasthan Police Constable 2018 Paper 14 July 2018 Shift-2 — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 92,
+   "qcount": 91,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:police2018-14jul-s2",
-   "bytes": 19130
+   "bytes": 19883
   },
   {
    "testId": "pyq-police2018-15jul-s1",
@@ -280,7 +280,7 @@
    "qcount": 89,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:police2018-15jul-s1",
-   "bytes": 19350
+   "bytes": 19687
   },
   {
    "testId": "pyq-police2018-15jul-s2",
@@ -291,7 +291,7 @@
    "qcount": 87,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:police2018-15jul-s2",
-   "bytes": 19576
+   "bytes": 19820
   },
   {
    "testId": "pyq-pol2020-6s2",
@@ -310,10 +310,10 @@
    "year": "2020",
    "path": "paper/pol2020-7s2.html",
    "title": "Rajasthan Police Constable 2020 Paper 7 Nov 2020 Shift-2 — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 125,
+   "qcount": 118,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2020-7s2",
-   "bytes": 19455
+   "bytes": 20124
   },
   {
    "testId": "pyq-pol2020-8s1",
@@ -321,10 +321,10 @@
    "year": "2020",
    "path": "paper/pol2020-8s1.html",
    "title": "Rajasthan Police Constable 2020 Paper 8 Nov 2020 Shift-1 — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 136,
+   "qcount": 133,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2020-8s1",
-   "bytes": 18661
+   "bytes": 19207
   },
   {
    "testId": "pyq-pol2020-8s2",
@@ -332,10 +332,10 @@
    "year": "2020",
    "path": "paper/pol2020-8s2.html",
    "title": "Rajasthan Police Constable 2020 Paper 8 Nov 2020 Shift-2 — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 121,
+   "qcount": 118,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2020-8s2",
-   "bytes": 19337
+   "bytes": 19997
   },
   {
    "testId": "pyq-pol2022-13s2",
@@ -343,10 +343,10 @@
    "year": "2022",
    "path": "paper/pol2022-13s2.html",
    "title": "Rajasthan Police Constable 2022 Paper 13 May 2022 Shift-1 — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 123,
+   "qcount": 122,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2022-13s2",
-   "bytes": 19554
+   "bytes": 19180
   },
   {
    "testId": "pyq-pol2022-14s1",
@@ -354,10 +354,10 @@
    "year": "2022",
    "path": "paper/pol2022-14s1.html",
    "title": "Rajasthan Police Constable 2022 Paper 14 May 2022 Shift-1 — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 127,
+   "qcount": 125,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2022-14s1",
-   "bytes": 18785
+   "bytes": 19126
   },
   {
    "testId": "pyq-pol2022-15s1",
@@ -368,7 +368,7 @@
    "qcount": 133,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2022-15s1",
-   "bytes": 18817
+   "bytes": 19101
   },
   {
    "testId": "pyq-pol2022-15s2",
@@ -376,10 +376,10 @@
    "year": "2022",
    "path": "paper/pol2022-15s2.html",
    "title": "Rajasthan Police Constable 2022 Paper 15 May 2022 Shift-2 — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 137,
+   "qcount": 136,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2022-15s2",
-   "bytes": 19124
+   "bytes": 19345
   },
   {
    "testId": "pyq-lib-cet-grad-2024",
@@ -390,7 +390,7 @@
    "qcount": 130,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB CET Graduation Level 2024 (A15, 27-09-2024 Shift-1)",
-   "bytes": 17545
+   "bytes": 17904
   },
   {
    "testId": "pyq-lib-cet-sr-2024",
@@ -434,7 +434,7 @@
    "qcount": 123,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB LDC/Junior Assistant 2026 Paper-I (DG28) 05-07-2026",
-   "bytes": 17767
+   "bytes": 19186
   },
   {
    "testId": "pyq-lib-ldc2026-p2",
@@ -456,7 +456,7 @@
    "qcount": 75,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Jail Prahari 2024 Shift-1 (DG-06) 12-04-2025",
-   "bytes": 16876
+   "bytes": 17719
   },
   {
    "testId": "pyq-lib-ras-pre-2023",
@@ -467,7 +467,7 @@
    "qcount": 104,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC RAS Pre 2023",
-   "bytes": 19735
+   "bytes": 20583
   },
   {
    "testId": "pyq-lib-ras-pre-2024",
@@ -478,7 +478,7 @@
    "qcount": 103,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC RAS Pre 2024",
-   "bytes": 20350
+   "bytes": 21171
   },
   {
    "testId": "pyq-lib-si-2021-paper-ii-gk-gs-13-09-2021",
@@ -500,7 +500,7 @@
    "qcount": 95,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC SI 2021 Paper-I (General Hindi) 13-09-2021",
-   "bytes": 18386
+   "bytes": 18719
   },
   {
    "testId": "pyq-lib-si-2016-paper-ii-gk-gs-07-10-2018",
@@ -533,7 +533,7 @@
    "qcount": 61,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer Paper-I GA & GS Group-A 2022 (11-10-2022)",
-   "bytes": 18279
+   "bytes": 19139
   },
   {
    "testId": "pyq-lib-school-lecturer-paper-i-ga-gs-group-a-2024-23-06-2025",
@@ -544,7 +544,7 @@
    "qcount": 63,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer Paper-I GA & GS Group-A 2024 (23-06-2025)",
-   "bytes": 18650
+   "bytes": 19428
   },
   {
    "testId": "pyq-lib-school-lecturer-paper-i-ga-gs-group-a-2025-31-05-2026",
@@ -555,7 +555,7 @@
    "qcount": 63,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer Paper-I GA & GS Group-A 2025 (31-05-2026)",
-   "bytes": 19218
+   "bytes": 19533
   },
   {
    "testId": "pyq-lib-ras-pre-2021",
@@ -566,7 +566,7 @@
    "qcount": 94,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC RAS Pre 2021",
-   "bytes": 17899
+   "bytes": 18785
   },
   {
    "testId": "pyq-lib-ras-pre-2018",
@@ -588,7 +588,7 @@
    "qcount": 89,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC SI 2021 Paper-I (General Hindi) 14-09-2021",
-   "bytes": 18941
+   "bytes": 19613
   },
   {
    "testId": "pyq-lib-si-2021-paper-ii-gk-gs-14-09-2021",
@@ -632,7 +632,7 @@
    "qcount": 108,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB REET Mains 2025 Level-2 Science-Maths (3N4Y, 18-01-2026)",
-   "bytes": 19779
+   "bytes": 20485
   },
   {
    "testId": "pyq-lib-agri-supervisor-2026",
@@ -643,7 +643,7 @@
    "qcount": 94,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Agriculture Supervisor 2026 (BXAY, 18-04-2026)",
-   "bytes": 17653
+   "bytes": 19097
   },
   {
    "testId": "pyq-lib-lab-assistant-2026-p1",
@@ -676,7 +676,7 @@
    "qcount": 78,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Vanpal (Forester) 2026 (G12P, 28-06-2026)",
-   "bytes": 18382
+   "bytes": 19041
   },
   {
    "testId": "pyq-lib-reet-mains-2025-l1zz8",
@@ -684,10 +684,10 @@
    "year": "2025",
    "path": "paper/lib-reet-mains-2025-l1zz8.html",
    "title": "Rajasthan REET 2025 Paper 1 General (ZZ8) — REET तृतीय श्रेणी PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 100,
+   "qcount": 99,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB REET Mains 2025 Level-1 General (ZZ8, 17-01-2026)",
-   "bytes": 20172
+   "bytes": 19928
   },
   {
    "testId": "pyq-lib-reet-mains-2025-l2sst",
@@ -695,10 +695,10 @@
    "year": "2025",
    "path": "paper/lib-reet-mains-2025-l2sst.html",
    "title": "Rajasthan REET 2025 Paper 2 Social Science (67VX) — REET तृतीय श्रेणी PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 127,
+   "qcount": 126,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB REET Mains 2025 Level-2 Social Science (67VX, 18-01-2026)",
-   "bytes": 18909
+   "bytes": 19207
   },
   {
    "testId": "pyq-lib-van-rakshak-130c",
@@ -709,7 +709,7 @@
    "qcount": 80,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Van Rakshak (Forest Guard) 2020 (130C, 13-11-2022 Shift-1)",
-   "bytes": 17893
+   "bytes": 18139
   },
   {
    "testId": "pyq-lib-van-rakshak-130d",
@@ -731,7 +731,7 @@
    "qcount": 79,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB REET Mains 2025 Level-2 Hindi (DHD68, 19-01-2026)",
-   "bytes": 18224
+   "bytes": 18856
   },
   {
    "testId": "pyq-lib-reet2025-l2-english-pqr",
@@ -739,10 +739,10 @@
    "year": "2025",
    "path": "paper/lib-reet2025-l2-english-pqr.html",
    "title": "Rajasthan REET 2025 Paper 2 English (PQR, 19-01-2026) — REET तृतीय श्रेणी PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 125,
+   "qcount": 124,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB REET Mains 2025 Level-2 English (PQR, 19-01-2026)",
-   "bytes": 18316
+   "bytes": 19246
   },
   {
    "testId": "pyq-lib-reet2025-l1-sanskrit-2pp12",
@@ -764,7 +764,7 @@
    "qcount": 96,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB REET Mains 2025 Level-2 Sanskrit (XQ190, 20-01-2026)",
-   "bytes": 19254
+   "bytes": 19569
   },
   {
    "testId": "pyq-lib-cet-grad-2022-131a",
@@ -797,7 +797,7 @@
    "qcount": 130,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB CET Senior Secondary Level 2024 (S17, 22-10-2024 Shift-1)",
-   "bytes": 19586
+   "bytes": 19798
   },
   {
    "testId": "pyq-lib-cet-grad-2022-131c",
@@ -808,7 +808,7 @@
    "qcount": 127,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:CET Graduation Level 2022 Phase-3 (131C, 08-01-2023 Morning) — PYQ",
-   "bytes": 18430
+   "bytes": 18831
   },
   {
    "testId": "pyq-lib-cet-grad-2022-131d",
@@ -830,7 +830,7 @@
    "qcount": 83,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Jail Prahari 2024 Shift-2 (AX11, 12-04-2025) — PYQ",
-   "bytes": 16499
+   "bytes": 17465
   },
   {
    "testId": "pyq-lib-junior-accountant-2023-paper-i",
@@ -841,7 +841,7 @@
    "qcount": 107,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSMSSB Junior Accountant & Tehsil Revenue Accountant 2023 Paper-I (Hindi/English/GK/Science/Maths/Computer)",
-   "bytes": 20005
+   "bytes": 20315
   },
   {
    "testId": "pyq-lib-junior-accountant-2023-paper-ii",
@@ -852,7 +852,7 @@
    "qcount": 135,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Junior Accountant & Tehsil Revenue Accountant 2023 Paper-II (लेखा-पेपर)",
-   "bytes": 19211
+   "bytes": 19862
   },
   {
    "testId": "pyq-lib-eo-ro-re-exam-2025",
@@ -885,7 +885,7 @@
    "qcount": 98,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC RAS Pre 2013 (held 31-10-2015)",
-   "bytes": 19071
+   "bytes": 19725
   },
   {
    "testId": "pyq-lib-cet-senior-secondary-2022-134b",
@@ -896,7 +896,7 @@
    "qcount": 125,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB CET Senior Secondary Level 2022 — Paper 134B (04-02-2023, Shift-2 Evening)",
-   "bytes": 18072
+   "bytes": 19143
   },
   {
    "testId": "pyq-lib-cet-graduation-2024-a11",
@@ -929,7 +929,7 @@
    "qcount": 106,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:REET Mains 2022 Level-1 (136)",
-   "bytes": 19710
+   "bytes": 20263
   },
   {
    "testId": "pyq-lib-reet-mains-2022-level-2-social-science",
@@ -940,7 +940,7 @@
    "qcount": 117,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:REET Mains 2022 Level-2 Social Science (138)",
-   "bytes": 19897
+   "bytes": 20418
   },
   {
    "testId": "pyq-lib-cet-senior-secondary-2022-134a",
@@ -951,7 +951,7 @@
    "qcount": 106,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB CET Senior Secondary Level 2022 — Paper 134A (04-02-2023, Shift-1 Morning, Phase-1)",
-   "bytes": 18053
+   "bytes": 18429
   },
   {
    "testId": "pyq-lib-cet-senior-secondary-2022-134c",
@@ -962,7 +962,7 @@
    "qcount": 120,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB CET Senior Secondary Level 2022 — Paper 134C (05-02-2023, Shift-1 Morning, Phase-3)",
-   "bytes": 18477
+   "bytes": 19367
   },
   {
    "testId": "pyq-lib-cet-senior-secondary-2022-134d",
@@ -984,7 +984,7 @@
    "qcount": 87,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:REET Mains 2022 Level-2 Science-Maths (137, 25-02-2023)",
-   "bytes": 18830
+   "bytes": 19067
   },
   {
    "testId": "pyq-lib-reet2022-l2-139-hindi",
@@ -1017,7 +1017,7 @@
    "qcount": 67,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:REET Mains 2022 Level-2 English (141, 27-02-2023)",
-   "bytes": 17975
+   "bytes": 18244
   },
   {
    "testId": "pyq-lib-ras2013-orig",
@@ -1028,7 +1028,7 @@
    "qcount": 106,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC RAS Pre 2013 — Original Paper (26-10-2013, baad me nirast/cancelled)",
-   "bytes": 19586
+   "bytes": 19842
   },
   {
    "testId": "pyq-lib-ras2013-dausa",
@@ -1039,7 +1039,7 @@
    "qcount": 90,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC RAS Pre 2013 — Dausa Centre Paper (19-11-2013, baad me nirast/cancelled)",
-   "bytes": 20085
+   "bytes": 20410
   },
   {
    "testId": "pyq-lib-cet-senior-secondary-2022-134e",
@@ -1047,10 +1047,10 @@
    "year": "2022",
    "path": "paper/lib-cet-senior-secondary-2022-134e.html",
    "title": "Rajasthan CET 12th 2022 Paper Paper 134E (11-02-2023, Shift-1 Morning, Phase-5) — CET 12वीं PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 115,
+   "qcount": 114,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:CET Senior Secondary 2022 134E",
-   "bytes": 18220
+   "bytes": 18654
   },
   {
    "testId": "pyq-lib-cet-senior-secondary-2022-134f",
@@ -1058,10 +1058,10 @@
    "year": "2022",
    "path": "paper/lib-cet-senior-secondary-2022-134f.html",
    "title": "Rajasthan CET 12th 2022 Paper Paper 134F (11-02-2023, Shift-2 Evening, Phase-6) — CET 12वीं PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 116,
+   "qcount": 115,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:CET Senior Secondary 2022 134F",
-   "bytes": 18623
+   "bytes": 18884
   },
   {
    "testId": "pyq-lib-reet2022-l2-142-urdu",
@@ -1072,7 +1072,7 @@
    "qcount": 51,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:REET Mains 2022 Level-2 Urdu (142, 28-02-2023 Shift-1)",
-   "bytes": 18503
+   "bytes": 19035
   },
   {
    "testId": "pyq-lib-reet2022-l2-143-punjabi",
@@ -1094,7 +1094,7 @@
    "qcount": 59,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:REET Mains 2022 Level-2 Sindhi (144, 01-03-2023 Shift-1)",
-   "bytes": 18584
+   "bytes": 18889
   },
   {
    "testId": "pyq-lib-cet-graduation-2024-b23",
@@ -1105,7 +1105,7 @@
    "qcount": 131,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB CET Graduation Level 2024 — Paper B23 (28-09-2024, Shift-4 Evening)",
-   "bytes": 18159
+   "bytes": 18650
   },
   {
    "testId": "pyq-lib-cet-senior-secondary-2024-r15",
@@ -1127,7 +1127,7 @@
    "qcount": 126,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB CET Senior Secondary Level 2024 — Paper T19 (23-10-2024, Shift-4 Evening)",
-   "bytes": 19199
+   "bytes": 19532
   },
   {
    "testId": "pyq-lib-cet-senior-secondary-2024-p12",
@@ -1138,7 +1138,7 @@
    "qcount": 126,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB CET Senior Secondary Level 2024 — Paper P12 (24-10-2024, Shift-5 Morning)",
-   "bytes": 19114
+   "bytes": 19574
   },
   {
    "testId": "pyq-lib-cet-senior-secondary-2024-v23",
@@ -1149,7 +1149,7 @@
    "qcount": 134,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB CET Senior Secondary Level 2024 — Paper V23 (24-10-2024, Shift-6 Evening)",
-   "bytes": 17752
+   "bytes": 18538
   },
   {
    "testId": "pyq-lib-sr-teacher-2024-gk-group-a",
@@ -1160,7 +1160,7 @@
    "qcount": 83,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC Sr. Teacher (Sec. Edu.) Comp. Exam-2024 Paper-I GK (Group-A) (07-09-2025)",
-   "bytes": 19963
+   "bytes": 20452
   },
   {
    "testId": "pyq-lib-supervisor-woman-2026-4hj3",
@@ -1168,10 +1168,10 @@
    "year": "2026",
    "path": "paper/lib-supervisor-woman-2026-4hj3.html",
    "title": "Rajasthan Mahila Supervisor 2026 Paper — महिला पर्यवेक्षक PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 89,
+   "qcount": 88,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Supervisor (Woman) 2026 (4HJ3, 24-07-2026)",
-   "bytes": 19181
+   "bytes": 19598
   },
   {
    "testId": "pyq-lib-rssb-agri-supervisor-2024",
@@ -1182,7 +1182,7 @@
    "qcount": 93,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Agriculture Supervisor 2023 (77, 04-02-2024)",
-   "bytes": 16837
+   "bytes": 18287
   },
   {
    "testId": "pyq-lib-sr-teacher-2024-gkc",
@@ -1193,7 +1193,7 @@
    "qcount": 74,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC Sr. Teacher (Sec. Edu.) Comp. Exam-2024 Paper-I GK (Group-C) (09-09-2025)",
-   "bytes": 20484
+   "bytes": 21446
   },
   {
    "testId": "pyq-lib-sr-teacher-2024-gkd",
@@ -1204,7 +1204,7 @@
    "qcount": 70,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC Sr. Teacher (Sec. Edu.) Comp. Exam-2024 Paper-I GK (Group-D) (11-09-2025)",
-   "bytes": 19709
+   "bytes": 20450
   },
   {
    "testId": "pyq-lib-rssb-fourth-class-2025-56hh",
@@ -1226,7 +1226,7 @@
    "qcount": 108,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB चतुर्थ श्रेणी कर्मचारी 2024 (2025-09-19 Evening, A23Z)",
-   "bytes": 17707
+   "bytes": 18368
   },
   {
    "testId": "pyq-lib-rssb-fourth-class-2025-db29",
@@ -1237,7 +1237,7 @@
    "qcount": 108,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB चतुर्थ श्रेणी कर्मचारी 2024 (2025-09-20 Evening, DB29)",
-   "bytes": 17676
+   "bytes": 17981
   },
   {
    "testId": "pyq-lib-rssb-fourth-class-2025-jk1",
@@ -1248,7 +1248,7 @@
    "qcount": 103,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB चतुर्थ श्रेणी कर्मचारी 2024 (21-09-2025 Evening, JK1)",
-   "bytes": 16745
+   "bytes": 17330
   },
   {
    "testId": "pyq-lib-agri-supervisor-2021-partial",
@@ -1281,7 +1281,7 @@
    "qcount": 144,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Supervisor (Woman)(Anganwadi Worker Quota) 2024 (B62)",
-   "bytes": 18273
+   "bytes": 18741
   },
   {
    "testId": "lib-sr-teacher-2022-gk-group-c",
@@ -1314,7 +1314,7 @@
    "qcount": 61,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer (School Edu.) 2018 Paper-I GA & GS Group-A — 03-01-2020",
-   "bytes": 19601
+   "bytes": 20448
   },
   {
    "testId": "lib-school-lecturer-2018-gk-group-c",
@@ -1366,10 +1366,10 @@
    "year": "2018",
    "path": "paper/lib-school-lecturer-2018-gk-group-b.html",
    "title": "Rajasthan School Lecturer 2018 Paper I GA & GS Group-B (06-01-2020) — स्कूल व्याख्याता PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 61,
+   "qcount": 60,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer Paper-I GA & GS Group-B 2018 (06-01-2020)",
-   "bytes": 20168
+   "bytes": 20529
   },
   {
    "testId": "lib-vanpal-2020-s1-partial",
@@ -1380,7 +1380,7 @@
    "qcount": 78,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Vanpal (Forester) 2020 Shift-1 (06-11-2022)",
-   "bytes": 15889
+   "bytes": 16100
   },
   {
    "testId": "lib-vanpal-2020-s2-129b",
@@ -1413,7 +1413,7 @@
    "qcount": 107,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSMSSB LDC 2018 Paper-I (12-08-2018 First Shift)",
-   "bytes": 16868
+   "bytes": 17711
   },
   {
    "testId": "lib-lab-assistant-science-2022-p2-partial",
@@ -1424,7 +1424,7 @@
    "qcount": 84,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSMSSB Lab Assistant (Science) 2022 Paper-II (28-06-2022 Evening)",
-   "bytes": 17826
+   "bytes": 18724
   },
   {
    "testId": "lib-sr-teacher-2018-gk-group-b",
@@ -1435,7 +1435,7 @@
    "qcount": 82,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC वरिष्ठ अध्यापक (माध्यमिक शिक्षा) प्रतियोगी परीक्षा 2018 — प्रथम प्रश्न-पत्र (सामान्य ज्ञान) Group-B",
-   "bytes": 19354
+   "bytes": 20017
   },
   {
    "testId": "lib-sr-teacher-2022-gk-group-b-reexam",
@@ -1468,7 +1468,7 @@
    "qcount": 59,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer 2024 Paper-I GA & GS Group-B",
-   "bytes": 19817
+   "bytes": 20460
   },
   {
    "testId": "lib-agriculture-supervisor-2018",
@@ -1479,7 +1479,7 @@
    "qcount": 59,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Agriculture Supervisor 2018 (03-03-2019)",
-   "bytes": 17274
+   "bytes": 18109
   },
   {
    "testId": "pyq-lib-animal-attendant-2024-a13",
@@ -1490,7 +1490,7 @@
    "qcount": 127,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Animal Attendant 2024 Phase-1 (A13, 01-12-2024 Morning) — final key",
-   "bytes": 19520
+   "bytes": 20262
   },
   {
    "testId": "pyq-lib-supervisor-woman-2019-51",
@@ -1512,7 +1512,7 @@
    "qcount": 61,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC RAS/RTS Preliminary Exam 2012 — General Knowledge & General Science (14-06-2012)",
-   "bytes": 18302
+   "bytes": 18890
   },
   {
    "testId": "pyq-lib-ras-pre-2010-gk",
@@ -1523,7 +1523,7 @@
    "qcount": 72,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC RAS/RTS Preliminary Exam 2010 — General Knowledge & General Science (29-09-2010)",
-   "bytes": 17885
+   "bytes": 18283
   },
   {
    "testId": "pyq-lib-ras-pre-2008-gk",
@@ -1545,7 +1545,7 @@
    "qcount": 63,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC Sub Inspector/Platoon Commander 2025 Paper-II (GK & GS) 05-04-2026",
-   "bytes": 18360
+   "bytes": 19102
   },
   {
    "testId": "pyq-lib-animal-attendant-2024-x12",
@@ -1556,7 +1556,7 @@
    "qcount": 136,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB पशु परिचर (Animal Attendant) 2024 Phase-2 (X12, 01-12-2024 Evening)",
-   "bytes": 20001
+   "bytes": 20248
   },
   {
    "testId": "pyq-lib-animal-attendant-2024-c09",
@@ -1567,7 +1567,7 @@
    "qcount": 125,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB पशु परिचर (Animal Attendant) 2024 Phase-3 (C09, 02-12-2024 Morning)",
-   "bytes": 18047
+   "bytes": 18268
   },
   {
    "testId": "pyq-lib-school-lecturer-paper-i-gs-group-c-2025-10-06-2026",
@@ -1578,7 +1578,7 @@
    "qcount": 60,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer Paper-I General Studies Group-C 2025 (10-06-2026)",
-   "bytes": 19087
+   "bytes": 19790
   },
   {
    "testId": "pyq-lib-van-rakshak-132a",
@@ -1600,7 +1600,7 @@
    "qcount": 87,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Lab Assistant (Science) Paper-II 2026 (10-05-2026 Evening)",
-   "bytes": 17754
+   "bytes": 19034
   },
   {
    "testId": "pyq-lib-animal-attendant-2024-y11",
@@ -1622,7 +1622,7 @@
    "qcount": 128,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB पशु परिचर (Animal Attendant) 2024 Phase-5 (B14, 03-12-2024 Morning)",
-   "bytes": 19614
+   "bytes": 20276
   },
   {
    "testId": "pyq-lib-animal-attendant-2024-z10",
@@ -1644,7 +1644,7 @@
    "qcount": 131,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSMSSB LDC 2018 Paper-II (12-08-2018)",
-   "bytes": 16441
+   "bytes": 16656
   },
   {
    "testId": "lib-supervisor-woman-empowerment-2024-x31-partial",
@@ -1721,7 +1721,7 @@
    "qcount": 81,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:REET 2024 Eligibility Level-1 Shift-1 (PL-1, 27-02-2025)",
-   "bytes": 19111
+   "bytes": 19464
   },
   {
    "testId": "pyq-lib-reet2024-elig-l2-s2-partial",
@@ -1743,7 +1743,7 @@
    "qcount": 126,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC RAS Pre 2026 (06-12-2026)",
-   "bytes": 19114
+   "bytes": 19882
   },
   {
    "testId": "pyq-lib-school-lecturer-paper-i-ga-gs-group-b-2025-03-06-2026",
@@ -1754,7 +1754,7 @@
    "qcount": 61,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer Paper-I GA & GS Group-B 2025 (03-06-2026)",
-   "bytes": 19121
+   "bytes": 19417
   },
   {
    "testId": "pyq-lib-school-lecturer-paper-i-gk-group-d-2025-11-06-2026",
@@ -1765,7 +1765,7 @@
    "qcount": 87,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer Paper-I G.K. Group-D 2025 (11-06-2026)",
-   "bytes": 19369
+   "bytes": 19837
   },
   {
    "testId": "pyq-lib-si-2021-reexam-paper-i-general-hindi-20-09-2026",
@@ -1787,7 +1787,7 @@
    "qcount": 89,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC Senior Teacher Paper-I G.K. Group-D 2025 (16-07-2026)",
-   "bytes": 19489
+   "bytes": 19948
   },
   {
    "testId": "pyq-lib-senior-teacher-paper-i-gk-group-b-2025-13-07-2026",
@@ -1798,7 +1798,7 @@
    "qcount": 72,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC Senior Teacher Paper-I G.K. Group-B 2025 (13-07-2026)",
-   "bytes": 21470
+   "bytes": 21923
   },
   {
    "testId": "pyq-lib-senior-teacher-paper-i-gk-group-c-2025-14-07-2026",
@@ -1820,7 +1820,7 @@
    "qcount": 80,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC Senior Teacher Paper-I G.K. Group-A 2025 (12-07-2026)",
-   "bytes": 19803
+   "bytes": 20050
   },
   {
    "testId": "lib-school-lecturer-2022-gk-group-c",
@@ -1831,7 +1831,7 @@
    "qcount": 58,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer 2022 Paper-I GK Group-C",
-   "bytes": 19140
+   "bytes": 19857
   },
   {
    "testId": "lib-school-lecturer-2022-gk-group-d",
@@ -1842,7 +1842,7 @@
    "qcount": 62,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer 2022 Paper-I GK Group-D",
-   "bytes": 18102
+   "bytes": 18903
   },
   {
    "testId": "lib-school-lecturer-2022-gk-group-e",
@@ -1853,7 +1853,7 @@
    "qcount": 86,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer 2022 Paper-I GK Group-E",
-   "bytes": 19936
+   "bytes": 20246
   },
   {
    "testId": "lib-school-lecturer-2024-gk-group-c",
@@ -1864,7 +1864,7 @@
    "qcount": 84,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer 2024 Paper-I GK Group-C",
-   "bytes": 19993
+   "bytes": 20534
   },
   {
    "testId": "lib-school-lecturer-2024-gk-group-d",
@@ -1886,7 +1886,7 @@
    "qcount": 56,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer 2024 Paper-I GK Group-E",
-   "bytes": 20498
+   "bytes": 20897
   },
   {
    "testId": "pyq-lib-reet2017-elig-l1-hindi",
@@ -1897,7 +1897,7 @@
    "qcount": 127,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:REET 2017 Eligibility Level-1 (Hindi-I/Hindi-II, 11-02-2018)",
-   "bytes": 19104
+   "bytes": 19579
   },
   {
    "testId": "pyq-lib-reet2017-elig-l2-hindi-sst",
@@ -1908,7 +1908,7 @@
    "qcount": 133,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:REET 2017 Eligibility Level-2 (Hindi-I/Hindi-II + Samajik Adhyayan, 11-02-2018)",
-   "bytes": 19029
+   "bytes": 19488
   }
  ],
  "libraryPapers": [
@@ -2109,242 +2109,242 @@
   {
    "subject": "culture",
    "path": "subject/culture.html",
-   "title": "Rajasthan Kala Sanskriti PYQ Test — कला एवं संस्कृति topic test FREE | PYQ Ghar",
+   "title": "Rajasthan Kala Sanskriti PYQ Test — 44 topic test, 1,832 प्रश्न FREE | PYQ Ghar",
    "topicTests": 44,
-   "bankQuestions": 1836,
-   "bytes": 21316
+   "bankQuestions": 1832,
+   "bytes": 22632
   },
   {
    "subject": "current",
    "path": "subject/current.html",
-   "title": "Current Affairs PYQ Test — Current Affairs (ताज़ा महीने) topic test FREE | PYQ Ghar",
+   "title": "Current Affairs PYQ Test — 10 topic test, 432 प्रश्न FREE | PYQ Ghar",
    "topicTests": 10,
    "bankQuestions": 432,
-   "bytes": 16214
+   "bytes": 17717
   },
   {
    "subject": "dbms",
    "path": "subject/dbms.html",
-   "title": "DBMS PYQ Test — DBMS topic test FREE | PYQ Ghar",
+   "title": "DBMS PYQ Test — 1 topic test, 32 प्रश्न FREE | PYQ Ghar",
    "topicTests": 1,
    "bankQuestions": 32,
-   "bytes": 13050
+   "bytes": 14537
   },
   {
    "subject": "district",
    "path": "subject/district.html",
-   "title": "Jila Vishesh PYQ Test — जिला विशेष topic test FREE | PYQ Ghar",
+   "title": "Jila Vishesh PYQ Test — 2 topic test, 113 प्रश्न FREE | PYQ Ghar",
    "topicTests": 2,
    "bankQuestions": 113,
-   "bytes": 15612
+   "bytes": 17107
   },
   {
    "subject": "dsa",
    "path": "subject/dsa.html",
-   "title": "Data Structures PYQ Test — Data Structures & Algorithms PYQ प्रश्न FREE | PYQ Ghar",
+   "title": "Data Structures PYQ Test — 31 PYQ प्रश्न FREE | PYQ Ghar",
    "topicTests": 0,
    "bankQuestions": 31,
-   "bytes": 12854
+   "bytes": 14221
   },
   {
    "subject": "economy",
    "path": "subject/economy.html",
-   "title": "Rajasthan Arthvyavastha PYQ Test — अर्थव्यवस्था एवं योजनाएँ topic test FREE | PYQ Ghar",
+   "title": "Rajasthan Arthvyavastha PYQ Test — 18 topic test, 985 प्रश्न FREE | PYQ Ghar",
    "topicTests": 18,
    "bankQuestions": 985,
-   "bytes": 17896
+   "bytes": 19399
   },
   {
    "subject": "english",
    "path": "subject/english.html",
-   "title": "General English PYQ Test — General English topic test FREE | PYQ Ghar",
+   "title": "General English PYQ Test — 26 topic test, 873 प्रश्न FREE | PYQ Ghar",
    "topicTests": 26,
-   "bankQuestions": 874,
-   "bytes": 18945
+   "bankQuestions": 873,
+   "bytes": 20448
   },
   {
    "subject": "fundamentals",
    "path": "subject/fundamentals.html",
-   "title": "Computer Fundamentals PYQ Test — Computer Fundamentals topic test FREE | PYQ Ghar",
+   "title": "Computer Fundamentals PYQ Test — 12 topic test, 880 प्रश्न FREE | PYQ Ghar",
    "topicTests": 12,
-   "bankQuestions": 884,
-   "bytes": 16157
+   "bankQuestions": 880,
+   "bytes": 17658
   },
   {
    "subject": "geography",
    "path": "subject/geography.html",
-   "title": "Rajasthan Geography PYQ Test — राजस्थान भूगोल topic test FREE | PYQ Ghar",
+   "title": "Rajasthan Geography PYQ Test — 65 topic test, 2,805 प्रश्न FREE | PYQ Ghar",
    "topicTests": 65,
-   "bankQuestions": 2811,
-   "bytes": 25035
+   "bankQuestions": 2805,
+   "bytes": 26554
   },
   {
    "subject": "hindi",
    "path": "subject/hindi.html",
-   "title": "Hindi Vyakaran PYQ Test — सामान्य हिंदी topic test FREE | PYQ Ghar",
+   "title": "Hindi Vyakaran PYQ Test — 55 topic test, 2,022 प्रश्न FREE | PYQ Ghar",
    "topicTests": 55,
    "bankQuestions": 2022,
-   "bytes": 23799
+   "bytes": 25318
   },
   {
    "subject": "history",
    "path": "subject/history.html",
-   "title": "Rajasthan History PYQ Test — राजस्थान इतिहास topic test FREE | PYQ Ghar",
+   "title": "Rajasthan History PYQ Test — 36 topic test, 1,898 प्रश्न FREE | PYQ Ghar",
    "topicTests": 36,
-   "bankQuestions": 1903,
-   "bytes": 20871
+   "bankQuestions": 1898,
+   "bytes": 22386
   },
   {
    "subject": "india-gk",
    "path": "subject/india-gk.html",
-   "title": "India GK PYQ Test — भारत GK (India GK) topic test FREE | PYQ Ghar",
+   "title": "India GK PYQ Test — 3 topic test, 159 प्रश्न FREE | PYQ Ghar",
    "topicTests": 3,
    "bankQuestions": 159,
-   "bytes": 15372
+   "bytes": 16867
   },
   {
    "subject": "law",
    "path": "subject/law.html",
-   "title": "Mahila Bal Kanoon PYQ Test — महिला/बाल अधिकार एवं कानून topic test FREE | PYQ Ghar",
+   "title": "Mahila Bal Kanoon PYQ Test — 2 topic test, 154 प्रश्न FREE | PYQ Ghar",
    "topicTests": 2,
-   "bankQuestions": 156,
-   "bytes": 15455
+   "bankQuestions": 154,
+   "bytes": 16949
   },
   {
    "subject": "maths",
    "path": "subject/maths.html",
-   "title": "Maths PYQ Test — गणित एवं DI topic test FREE | PYQ Ghar",
+   "title": "Maths PYQ Test — 1 topic test, 7 प्रश्न FREE | PYQ Ghar",
    "topicTests": 1,
    "bankQuestions": 7,
-   "bytes": 12414
+   "bytes": 13787
   },
   {
    "subject": "networks",
    "path": "subject/networks.html",
-   "title": "Computer Networks PYQ Test — Computer Networks topic test FREE | PYQ Ghar",
+   "title": "Computer Networks PYQ Test — 1 topic test, 63 प्रश्न FREE | PYQ Ghar",
    "topicTests": 1,
    "bankQuestions": 63,
-   "bytes": 14084
+   "bytes": 15571
   },
   {
    "subject": "numeracy",
    "path": "subject/numeracy.html",
-   "title": "Maths DI PYQ Test — गणित एवं DI topic test FREE | PYQ Ghar",
+   "title": "Maths DI PYQ Test — 40 topic test, 1,442 प्रश्न FREE | PYQ Ghar",
    "topicTests": 40,
    "bankQuestions": 1442,
-   "bytes": 19434
+   "bytes": 20949
   },
   {
    "subject": "office",
    "path": "subject/office.html",
-   "title": "MS Office PYQ Test — MS Office / Data Processing topic test FREE | PYQ Ghar",
+   "title": "MS Office PYQ Test — 2 topic test, 110 प्रश्न FREE | PYQ Ghar",
    "topicTests": 2,
    "bankQuestions": 110,
-   "bytes": 14899
+   "bytes": 16394
   },
   {
    "subject": "os",
    "path": "subject/os.html",
-   "title": "Operating System PYQ Test — OS & Computer Organization topic test FREE | PYQ Ghar",
+   "title": "Operating System PYQ Test — 1 topic test, 40 प्रश्न FREE | PYQ Ghar",
    "topicTests": 1,
    "bankQuestions": 40,
-   "bytes": 14166
+   "bytes": 15649
   },
   {
    "subject": "panchayat",
    "path": "subject/panchayat.html",
-   "title": "Panchayati Raj PYQ Test — पंचायती राज एवं ग्रामीण विकास topic test FREE | PYQ Ghar",
+   "title": "Panchayati Raj PYQ Test — 1 topic test, 32 प्रश्न FREE | PYQ Ghar",
    "topicTests": 1,
    "bankQuestions": 32,
-   "bytes": 15584
+   "bytes": 17073
   },
   {
    "subject": "pedagogy",
    "path": "subject/pedagogy.html",
-   "title": "Shikshashastra Pedagogy PYQ Test — शिक्षाशास्त्र (Pedagogy) topic test FREE | PYQ Ghar",
+   "title": "Shikshashastra Pedagogy PYQ Test — 25 topic test, 905 प्रश्न FREE | PYQ Ghar",
    "topicTests": 25,
    "bankQuestions": 905,
-   "bytes": 19920
+   "bytes": 21423
   },
   {
    "subject": "polity",
    "path": "subject/polity.html",
-   "title": "Rajasthan Rajniti PYQ Test — राजनीति एवं प्रशासन topic test FREE | PYQ Ghar",
+   "title": "Rajasthan Rajniti PYQ Test — 31 topic test, 1,527 प्रश्न FREE | PYQ Ghar",
    "topicTests": 31,
-   "bankQuestions": 1530,
-   "bytes": 18983
+   "bankQuestions": 1527,
+   "bytes": 20498
   },
   {
    "subject": "programming",
    "path": "subject/programming.html",
-   "title": "Programming PYQ Test — Programming (C/C++/Java/Python) topic test FREE | PYQ Ghar",
+   "title": "Programming PYQ Test — 1 topic test, 50 प्रश्न FREE | PYQ Ghar",
    "topicTests": 1,
    "bankQuestions": 50,
-   "bytes": 13866
+   "bytes": 15353
   },
   {
    "subject": "rajasthan-gk",
    "path": "subject/rajasthan-gk.html",
-   "title": "Rajasthan GK PYQ Test — राजस्थान GK (Rajasthan GK) PYQ प्रश्न FREE | PYQ Ghar",
+   "title": "Rajasthan GK PYQ Test — 64 PYQ प्रश्न FREE | PYQ Ghar",
    "topicTests": 0,
    "bankQuestions": 64,
-   "bytes": 11817
+   "bytes": 13188
   },
   {
    "subject": "reasoning",
    "path": "subject/reasoning.html",
-   "title": "Reasoning PYQ Test — तर्कशक्ति (Reasoning) topic test FREE | PYQ Ghar",
+   "title": "Reasoning PYQ Test — 14 topic test, 1,043 प्रश्न FREE | PYQ Ghar",
    "topicTests": 14,
    "bankQuestions": 1043,
-   "bytes": 16732
+   "bytes": 18247
   },
   {
    "subject": "revenue",
    "path": "subject/revenue.html",
-   "title": "Bhu Abhilekh Rajsav PYQ Test — भूमि अभिलेख एवं राजस्व topic test FREE | PYQ Ghar",
+   "title": "Bhu Abhilekh Rajsav PYQ Test — 1 topic test, 8 प्रश्न FREE | PYQ Ghar",
    "topicTests": 1,
    "bankQuestions": 8,
-   "bytes": 13874
+   "bytes": 15355
   },
   {
    "subject": "sad",
    "path": "subject/sad.html",
-   "title": "System Analysis Design PYQ Test — System Analysis & Design PYQ प्रश्न FREE | PYQ Ghar",
+   "title": "System Analysis Design PYQ Test — 23 PYQ प्रश्न FREE | PYQ Ghar",
    "topicTests": 0,
    "bankQuestions": 23,
-   "bytes": 12508
+   "bytes": 13875
   },
   {
    "subject": "sanskrit",
    "path": "subject/sanskrit.html",
-   "title": "Sanskrit PYQ Test — संस्कृत topic test FREE | PYQ Ghar",
+   "title": "Sanskrit PYQ Test — 2 topic test, 31 प्रश्न FREE | PYQ Ghar",
    "topicTests": 2,
    "bankQuestions": 31,
-   "bytes": 12529
+   "bytes": 13910
   },
   {
    "subject": "science",
    "path": "subject/science.html",
-   "title": "Samanya Vigyan PYQ Test — सामान्य विज्ञान topic test FREE | PYQ Ghar",
+   "title": "Samanya Vigyan PYQ Test — 73 topic test, 2,457 प्रश्न FREE | PYQ Ghar",
    "topicTests": 73,
-   "bankQuestions": 2464,
-   "bytes": 26010
+   "bankQuestions": 2457,
+   "bytes": 27392
   },
   {
    "subject": "security",
    "path": "subject/security.html",
-   "title": "Network Security PYQ Test — Network Security topic test FREE | PYQ Ghar",
+   "title": "Network Security PYQ Test — 1 topic test, 23 प्रश्न FREE | PYQ Ghar",
    "topicTests": 1,
    "bankQuestions": 23,
-   "bytes": 13730
+   "bytes": 15217
   },
   {
    "subject": "web",
    "path": "subject/web.html",
-   "title": "Internet Web PYQ Test — Internet, Web & IoT topic test FREE | PYQ Ghar",
+   "title": "Internet Web PYQ Test — 1 topic test, 23 प्रश्न FREE | PYQ Ghar",
    "topicTests": 1,
    "bankQuestions": 23,
-   "bytes": 13395
+   "bytes": 14878
   }
  ],
  "caPages": [
@@ -2376,7 +2376,7 @@
    "rajasthan": 21,
    "india": 13,
    "ageMonths": 2,
-   "bytes": 17073
+   "bytes": 17575
   },
   {
    "month": "2026-10",
@@ -2396,7 +2396,7 @@
    "rajasthan": 23,
    "india": 15,
    "ageMonths": 4,
-   "bytes": 17101
+   "bytes": 17424
   },
   {
    "month": "2026-08",
@@ -2416,7 +2416,7 @@
    "rajasthan": 25,
    "india": 15,
    "ageMonths": 6,
-   "bytes": 17200
+   "bytes": 18096
   },
   {
    "month": "2026-06",
@@ -2426,13 +2426,13 @@
    "rajasthan": 25,
    "india": 15,
    "ageMonths": 7,
-   "bytes": 16292
+   "bytes": 16682
   }
  ],
  "hubs": [
   {
    "path": "paper/index.html",
-   "bytes": 43509
+   "bytes": 43508
   },
   {
    "path": "subject/index.html",
