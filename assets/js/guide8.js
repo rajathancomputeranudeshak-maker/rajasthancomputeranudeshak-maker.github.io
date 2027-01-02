@@ -410,9 +410,7 @@
           return '<span class="b">' + L + '</span>';
         }).join('') + '</div>';
     }
-    var w = root.open('', '_blank');
-    if (!w) return false;
-    w.document.write('<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>OMR — ' +
+    var html = '<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>OMR — ' +
       esc(title) + '</title><style>body{font-family:sans-serif;margin:16px}h2{font-size:17px}' +
       '.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 18px}' +
       '.r{display:flex;align-items:center;gap:5px}.no{width:30px;font-weight:700;text-align:right}' +
@@ -422,8 +420,16 @@
       '<p style="font-size:12px;font-weight:700">© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</p><h2>OMR शीट — ' + esc(title) + ' (' + n + ' प्रश्न)</h2>' +
       '<p><b>© Vishal Vaishnav • PYQ Ghar • pyqghar.com • Telegram: t.me/Pyqghar</b></p><p>नाम: __________________ &nbsp; तारीख़: __________ &nbsp; जो प्रश्न न आए उस पर E भरो, खाली मत छोड़ो।</p>' +
       '<div class="grid">' + rows + '</div>' +
-      '<script>window.onload=function(){window.print()}<\/script></body></html>');
-    w.document.close();
+      '<button type="button" onclick="window.print()">Print / PDF सेव करें</button>' +
+      '<style>@media print{button{display:none}}</style>' +
+      '<script>window.onload=function(){window.print()}<\/script></body></html>';
+    /* v414 WebView fallback: Telegram/WhatsApp in-app browser me nayi
+       khidki chup-chaap band ho jaati thi. PYQSave wahan sheet file
+       download + banner deta hai; asal browser me purana raasta hi. */
+    if (root.PYQSave) { root.PYQSave.openHtml(html, 'omr-sheet-' + n + '.html'); return true; }
+    var w = root.open('', '_blank');
+    if (!w) return false;
+    w.document.open(); w.document.write(html); w.document.close();
     return true;
   }
 

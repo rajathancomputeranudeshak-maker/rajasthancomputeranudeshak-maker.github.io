@@ -17,7 +17,7 @@
     return { isWebView: wv, app: app, isIOS: ios,
       saveData: conn.saveData === true || /^(slow-)?2g$/.test(conn.effectiveType || '') };
   })();
-  window.SITE_VER = 'v413';
+  window.SITE_VER = 'v414';
 
   /* v411 native dialog hatao: alert/confirm/prompt WebView/phone par
      sabse kharab dikhte the. Site ka apna Hindi dialog — ek samay ek,
@@ -140,7 +140,7 @@
         var old = document.getElementById('pyq-save-banner');
         if (old && old.parentNode) old.parentNode.removeChild(old);
         var box = document.createElement('div');
-        box.id = 'pyq-save-banner'; box.setAttribute('role', 'alert');
+        box.id = 'pyq-save-banner'; box.className = 'no-print'; box.setAttribute('role', 'alert');
         box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:76px;z-index:99999;' +
           'background:#fff8e6;color:#4a3200;border:2px solid #e8760a;border-radius:12px;' +
           'padding:12px 14px;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.25)';
@@ -241,7 +241,7 @@
   window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
-  window.DATA_VER = 'd360';
+  window.DATA_VER = 'd361';
   /* v380 shaq-safai (Vishal aadesh 2027-01-02): saari verification ke baad
      bhi shaq wale 199 prashn bank/test se hate; pakke 16 ke
      option-why/vyakhya sudhre. Suchi data/removed-shaq.js me bhi hai.

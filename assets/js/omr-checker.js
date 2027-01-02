@@ -391,7 +391,10 @@
       '-' + out.meta.date + '-' + out.meta.shift;
     document.body.classList.add('omr-printing');
     setTimeout(function () {
-      window.print();
+      /* v414: WebView me print chup-chaap fail — PYQSave banner se
+         Chrome me kholne ki salah deta hai, print koshish bhi karta hai */
+      if (window.PYQSave) window.PYQSave.printPage();
+      else window.print();
       document.body.classList.remove('omr-printing');
       document.title = old;
     }, 60);
