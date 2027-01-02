@@ -165,6 +165,12 @@ function pageShell(o) {
           item: c[1] ? SITE + '/' + c[1] : url })) }
     ]
   };
+  /* v382: FAQ schema sirf tab, jab wahi prashn-uttar page par dikhai bhi dein */
+  if (o.faq && o.faq.length) {
+    jsonLd['@graph'].push({ '@type': 'FAQPage', mainEntity: o.faq.map(f => ({
+      '@type': 'Question', name: f[0],
+      acceptedAnswer: { '@type': 'Answer', text: f[1] } })) });
+  }
   return '<!DOCTYPE html>\n<html lang="hi">\n<head>\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src \'self\'; script-src \'self\' \'unsafe-inline\' https://www.googletagmanager.com https://challenges.cloudflare.com https://checkout.razorpay.com; style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src \'self\' https://fonts.gstatic.com data:; img-src \'self\' data: blob: https:; connect-src \'self\' https://yenqyilddlxlohgyqqky.supabase.co wss://yenqyilddlxlohgyqqky.supabase.co https://*.google-analytics.com https://www.googletagmanager.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://checkout.razorpay.com; object-src \'none\'; base-uri \'self\'; form-action \'self\'; manifest-src \'self\'; worker-src \'self\' blob:; media-src \'self\' blob: data:\">\n<meta name=\"referrer\" content=\"strict-origin-when-cross-origin\">\n\n<meta charset="UTF-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     '<title>' + esc(o.title) + '</title>\n' +
@@ -354,9 +360,28 @@ subjectList.forEach(subj => {
     .sort((a, b) => paperDistMap[b.id][subj] - paperDistMap[a.id][subj]).slice(0, 10);
   const exams = [...new Set([...tests.map(t => t.exam), ...relPapers.map(t => t.exam)]
     .filter(e => ORDER.includes(e)))];
-  const title = roman + ' PYQ Test — ' + hindi + (tests.length ? ' topic test' : ' PYQ प्रश्न') + ' FREE | PYQ Ghar';
+  /* v382: title/meta me asal ginati (subject + kul bank), FAQ niche dikhai ke saath */
+  const uniqueTopicQ = new Set();
+  tests.forEach(x => (x.qids || []).forEach(id => uniqueTopicQ.add(id)));
+  const title = roman + ' PYQ Test — ' + (tests.length
+    ? tests.length + ' topic test, ' + fmt(qTotal) + ' प्रश्न'
+    : fmt(qTotal) + ' PYQ प्रश्न') + ' FREE | PYQ Ghar';
   const desc = desc155(roman + ' PYQ test — ' + hindi + (tests.length ? ' ke ' + tests.length + ' topic test, ' : ' ke ') +
-    fmt(qTotal) + ' purane paper ke prashn jawab sahit, FREE mock test.');
+    fmt(qTotal) + ' purane paper ke prashn vyakhya sahit. Kul bank ' + fmt(COUNTS.total) + ' prashn, sab FREE.');
+  const faq = [
+    [hindi + ' ke kitne test aur prashn hain?',
+     tests.length
+       ? hindi + ' ke ' + tests.length + ' topic test hain, jinme ' + fmt(uniqueTopicQ.size) +
+         ' alag prashn hain. Poore prashn bank me is vishay ke kul ' + fmt(qTotal) + ' prashn hain' +
+         (qTotal > uniqueTopicQ.size ? ' — baaki prashn PYQ paper aur mock test me aate hain.' : '.')
+       : 'Poore prashn bank me ' + hindi + ' ke kul ' + fmt(qTotal) +
+         ' asal PYQ prashn hain. Is vishay ka alag topic test abhi nahi hai; prashn PYQ paper aur mock test me aate hain.'],
+    ['Kya ye test FREE hain?',
+     'Haan, sab kuch FREE hai — aadhe test bina login, baaki free login se. Koi paisa nahi liya jata.'],
+    ['PYQ Ghar par kul kitne prashn hain?',
+     'PYQ Ghar ke prashn bank me kul ' + fmt(COUNTS.total) + ' prashn hain — ' + fmt(COUNTS.pyqTotal) +
+     ' asal PYQ aur ' + fmt(COUNTS.caTotal) + ' Current Affairs, kul ' + fmt(COUNTS.testsTotal) + ' test ke saath.']
+  ];
   const body =
     '<h1 class="sec" style="margin-top:0">' + esc(hindi) + (tests.length ? ' — topic test' : ' — PYQ प्रश्न') + '</h1>\n' +
     '<p>' + (tests.length
@@ -376,12 +401,14 @@ subjectList.forEach(subj => {
     (exams.length ? '<h2 class="sec">यह विषय किन भर्तियों में आता है</h2>\n<p>' +
       exams.map(e => '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="../bharti/' +
         e + '.html">' + esc(VAC[e].label) + '</a>').join(' ') + '</p>\n' : '') +
+    '<h2 class="sec">आम सवाल (FAQ)</h2>\n<section class="panel">' +
+    faq.map(f => '<h3>' + esc(f[0]) + '</h3><p>' + esc(f[1]) + '</p>').join('') + '</section>\n' +
     '<h2 class="sec">बाकी विषय</h2>\n<p>' +
     subjectList.filter(s => s !== subj).map(s =>
       '<a class="chip" style="display:inline-block;margin:2px;text-decoration:none" href="' + s + '.html">' +
       esc((SUBJECTS[s] || [s, s])[1]) + '</a>').join(' ') + '</p>';
   const relPath = 'subject/' + subj + '.html';
-  const bytes = writePage(relPath, pageShell({ path: relPath, rel: '../', title, desc, body,
+  const bytes = writePage(relPath, pageShell({ path: relPath, rel: '../', title, desc, body, faq,
     crumbs: [['Home', ''], ['विषय-वार test', 'subject/index.html'], [hindi, '']] }));
   sitemapNew.push(relPath);
   manifest.subjectPages.push({ subject: subj, path: relPath, title, topicTests: tests.length, bankQuestions: qTotal, bytes });

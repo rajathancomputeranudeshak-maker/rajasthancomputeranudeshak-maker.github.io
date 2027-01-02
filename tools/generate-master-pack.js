@@ -14,13 +14,14 @@ function load(rel) { vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8
 ['data/questions-current.js', 'data/pyq.js', 'data/questions-police-pyq.js',
  'data/questions-police-pyq-b.js', 'data/questions-patwar-pyq.js', 'data/questions-vdo-pyq.js',
  'data/questions-library-pyq.js', 'data/questions-library-pyq-b.js', 'data/questions-library-pyq-2.js',
- 'data/questions-library-pyq-2b.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-4.js',
+ 'data/questions-library-pyq-2b.js', 'data/questions-library-pyq-3.js', 'data/questions-library-pyq-3b.js', 'data/questions-library-pyq-4.js',
  'data/questions-library-pyq-4b.js', 'data/questions-library-pyq-5.js', 'data/questions-library-pyq-5b.js',
  'data/questions-library-pyq-6.js', 'data/questions-library-pyq-7.js', 'data/questions-library-pyq-8.js',
  'data/questions-library-pyq-9.js', 'data/vacancy.js', 'data/tests.js'].forEach(load);
+const REMOVED_SHAQ = new Set(require('../data/removed-shaq.js'));
 const bank = [].concat(window.QUESTIONS_CURRENT||[], window.QUESTIONS_POLICE_PYQ||[],
   window.QUESTIONS_PATWAR_PYQ||[], window.QUESTIONS_VDO_PYQ||[],
-  window.QUESTIONS_LIBRARY_PYQ||[], window.QUESTIONS_PYQ||[]);
+  window.QUESTIONS_LIBRARY_PYQ||[], window.QUESTIONS_PYQ||[]).filter(q => !REMOVED_SHAQ.has(q.id));
 const byId = {}; bank.forEach(q => { byId[q.id] = q; });
 const EXAMS = (window.VACANCY_ORDER || []).slice();
 if (EXAMS.length !== 23) { console.error('VACANCY_ORDER 23 nahi:', EXAMS.length); process.exit(1); }
