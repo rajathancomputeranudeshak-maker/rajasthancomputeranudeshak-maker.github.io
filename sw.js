@@ -1,14 +1,14 @@
 /* Test Series service worker — offline cache, relative paths (subpath-safe) */
 'use strict';
-var CACHE = 'ssca-test-series-v407';
+var CACHE = 'ssca-test-series-v408';
 var DATA_CACHE = 'pyqghar-data-v1'; /* data chunk + test pack cache update par nahi mit-ta */
 var PRECACHE = [
   'index.html', 'tests.html', 'test.html', 'battle.html', 'login.html', '404.html', 'rajasthan-map.html',
-  'assets/css/style.css?v=398',
-  'assets/js/common.js?v=400', 'assets/js/attempt.js?v=400', 'assets/js/battle.js?v=400',
+  'assets/css/style.css?v=407',
+  'assets/js/common.js?v=407', 'assets/js/attempt.js?v=407', 'assets/js/battle.js?v=407',
   'assets/js/focus.js?v=398', 'assets/js/cards.js?v=400', 'assets/js/app-features.js?v=220',
   'assets/js/figure.js?v=220', 'assets/js/share.js?v=398', 'assets/js/tests.js?v=395',
-  'assets/js/organise.js?v=393', 'assets/js/auth.js?v=400', 'assets/js/login-page.js?v=400',
+  'assets/js/organise.js?v=393', 'assets/js/auth.js?v=407', 'assets/js/login-page.js?v=407',
   'data/tests-meta.js?v=185', 'data/bank-index.js?v=185', 'data/gk-hub-data.js?v=185',
   'data/site-counts.js?v=307', 'data/auth-config.js?v=250',
   'favicon.svg', 'manifest.webmanifest'
@@ -26,7 +26,7 @@ self.addEventListener('install', function (event) {
 });
 self.addEventListener('activate', function (event) {
   event.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== DATA_CACHE && k !== 'ssca-offline-' + CACHE.replace('ssca-test-series-', ''); }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== DATA_CACHE && k.indexOf('ssca-offline-') !== 0; }).map(function (k) { return caches.delete(k); }));
   }).then(function () {
     /* v400 SRE: DATA_CACHE bina seema badhta tha — purane pack saaf,
        aakhri 250 entry rakho taaki quota par poora cache na ude */
