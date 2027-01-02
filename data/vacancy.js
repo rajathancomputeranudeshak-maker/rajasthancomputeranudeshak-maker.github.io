@@ -16,7 +16,7 @@ window.VACANCIES = {
       { title: 'Programming Basics', subjects: ['programming'], topics: ['Algorithms व problem-solving','C language परिचय, programming techniques','OOP concepts, IDE व उसके लाभ'] },
       { title: 'टाइपिंग (Qualifying)', subjects: [], topics: ['हिंदी + English, 15-15 मिनट, न्यूनतम 20 WPM — Coach के typing अभ्यास से'] }
     ],
-    important: 'PYQ 131: Computer + Reasoning 108/133 (81%) — Fundamentals, Programming, Networks सबसे भारी; Rajasthan GK कम लेकिन syllabus में है। Web cross-check भी यही कहता है: number system, networking, security, basic C.',
+    important: 'PYQ 131: Computer + Reasoning 107/131 (82%) — Fundamentals, Programming, Networks सबसे भारी; Rajasthan GK कम लेकिन syllabus में है। Web cross-check भी यही कहता है: number system, networking, security, basic C.',
     sources: [['Prepnity — IA syllabus', 'https://prepnity.com/exam/informatics-assistant'], ['Adda247 — IA syllabus', 'https://www.adda247.com/engineering-jobs/rsmssb-informatics-assistant-syllabus-and-exam-pattern/']]
   },
   anudeshak: {
@@ -41,7 +41,7 @@ window.VACANCIES = {
       { title: 'Part B — 45 प्रश्न', subjects: ['science','current','law','polity','economy'], topics: ['सामान्य विज्ञान (भौतिकी, रसायन, जीव विज्ञान — विद्यालय स्तर)','सामान्य ज्ञान व सामाजिक अध्ययन: संविधान, भारत GK','करेंट अफेयर्स: राजस्थान + भारत, योजनाएँ — विश्व बिल्कुल नहीं','महिला/बाल अधिकार व कानून: POCSO, घरेलू हिंसा 2005, दहेज 1961, POSH 2013, बाल विवाह, JJ Act','राजस्थान सरकार की योजनाएँ व संस्थाएँ'] },
       { title: 'Part C — 45 प्रश्न (राजस्थान GK)', subjects: ['history','geography','culture','polity','economy','district'], topics: ['इतिहास: प्राचीन स्थल, राजवंश, 1857, किसान/जनजाति आंदोलन, प्रजामंडल, एकीकरण','भूगोल: अरावली, मरुस्थल, नदियाँ, झीलें, जलवायु, खनिज','कला-संस्कृति: लोक देवता/संत, मेले-त्योहार, लोक नृत्य-संगीत, चित्रकला, बोलियाँ','राजनीति-प्रशासन व अर्थव्यवस्था, जिला विशेष'] }
     ],
-    important: 'PYQ विश्लेषण (19 पेपर, 2,378 PYQ): Computer (basic) 17.8%, Reasoning 15.7%, Geography 15.2%, History 12.9%, Culture 11.1%, Polity 8.3%। YouTube/web analysis (Utkarsh आदि channel-आधारित गाइड) भी Part A reasoning+basic computer और Part C Rajasthan GK पर ज़ोर देता है — हमारे PYQ से मेल खाता है। Constable का computer स्तर basic है, Anudeshak वाला advanced नहीं।',
+    important: 'PYQ विश्लेषण (19 पेपर, 2,351 PYQ): Computer (basic) 17.9%, Reasoning 15.9%, Geography 15.3%, History 12.7%, Culture 11.1%, Polity 8.3%। YouTube/web analysis (Utkarsh आदि channel-आधारित गाइड) भी Part A reasoning+basic computer और Part C Rajasthan GK पर ज़ोर देता है — हमारे PYQ से मेल खाता है। Constable का computer स्तर basic है, Anudeshak वाला advanced नहीं।',
     sources: [['आधिकारिक अधिसूचना 1360 (9 अप्रैल 2025) — राजस्थान पुलिस', 'https://police.rajasthan.gov.in'], ['Jagran Josh — Police Constable syllabus', 'https://www.jagranjosh.com/exams/rajasthan-police-constable/syllabus']]
   },
   patwar: {
@@ -55,7 +55,7 @@ window.VACANCIES = {
       { title: 'खंड 4 — 45 प्रश्न (90 अंक): Reasoning व गणित', subjects: ['reasoning','numeracy'], topics: ['Reasoning: series, analogy, figure matrix, classification, alphabet test, passage-conclusion, blood relation, coding, direction, seating, input-output, ranking/time sequence, logical order, missing characters','गणित: ऐकिक नियम, औसत, अनुपात, प्रतिशत, साधारण/चक्रवृद्धि ब्याज, लाभ-हानि, क्षेत्रफल-आयतन'] },
       { title: 'खंड 5 — 15 प्रश्न (30 अंक): बेसिक कंप्यूटर', subjects: ['fundamentals','office'], topics: ['Computer features, RAM/ROM, input devices, file system','Operating System, MS Word/Excel/PowerPoint (मूलभूत स्तर)'] }
     ],
-    important: 'PYQ 416: Reasoning 16.8% + Maths 11.1% सबसे बड़ा खंड; Hindi 12 + English 10 exact; Computer बिल्कुल basic। Web analysis भी Reasoning+Maths 30% को पहला block कहता है। भूमि अभिलेख/राजस्व आधिकारिक खंड नहीं है — mock/coach से हटाकर अलग पूरक अभ्यास में रखा है।',
+    important: 'PYQ 416: Reasoning 16.3% + Maths 11.3% सबसे बड़ा खंड; Hindi 12 + English 10 exact; Computer बिल्कुल basic। Web analysis भी Reasoning+Maths 30% को पहला block कहता है। भूमि अभिलेख/राजस्व आधिकारिक खंड नहीं है — mock/coach से हटाकर अलग पूरक अभ्यास में रखा है।',
     sources: [['Testkart — Patwari syllabus', 'https://testkart.in/exams/rajasthan-patwari/syllabus'], ['ExamSyllabusHub — Patwari', 'https://examsyllabushub.com/rajasthan-patwari-syllabus/']]
   },
   vdo: {
@@ -72,7 +72,7 @@ window.VACANCIES = {
       { title: 'इतिहास व संस्कृति (राजस्थान) — 30 अंक / 24 प्रश्न', subjects: ['history','culture'], topics: ['राजस्थान इतिहास: राजवंश, आंदोलन, एकीकरण','कला-संस्कृति: लोक देवता/संत, मेले-त्योहार, लोक नृत्य-संगीत, चित्रकला, बोलियाँ, साहित्य'] },
       { title: 'बेसिक कंप्यूटर — 10 अंक / 8 प्रश्न', subjects: ['fundamentals'], topics: ['Computer परिचय, memory (RAM/ROM), file storage','Input-output devices, hardware-software','Operating System, MS Word/Excel/PowerPoint (मूलभूत)'] }
     ],
-    important: 'असली PYQ 664 (6 पेपर) पर विश्लेषण: Geography 14.1%, Maths 13.7%, Hindi 11.9%, Culture 11.1%, English 10.4%। 90/200 अंक राजस्थान भूगोल-अर्थ-इतिहास-संस्कृति से। Web cross-check: VDO में Reasoning खंड नहीं, Panchayati Raj कृषि/अर्थ खंड के अंदर आता है — दोनों बातें lock में लागू हैं।',
+    important: 'असली PYQ 663 (6 पेपर) पर विश्लेषण: Geography 14.2%, Maths 13.7%, Hindi 11.9%, Culture 11.2%, English 10.1%। 90/200 अंक राजस्थान भूगोल-अर्थ-इतिहास-संस्कृति से। Web cross-check: VDO में Reasoning खंड नहीं, Panchayati Raj कृषि/अर्थ खंड के अंदर आता है — दोनों बातें lock में लागू हैं।',
     sources: [['Testkart — VDO syllabus', 'https://testkart.in/exams/rajasthan-gram-vikas-adhikari/syllabus'], ['ExamSyllabusHub — VDO', 'https://examsyllabushub.com/rajasthan-vdo-syllabus/']]
   }  ,
   cetgrad: {
@@ -89,7 +89,7 @@ window.VACANCIES = {
       { title: 'सामान्य हिंदी व English', subjects: ['hindi','english'], topics: ['हिंदी व्याकरण: संधि, समास, उपसर्ग-प्रत्यय, शब्द-शुद्धि','English grammar, vocabulary, translation, comprehension'] },
       { title: 'कंप्यूटर ज्ञान व करेंट अफेयर्स', subjects: ['fundamentals','office','current'], topics: ['Computer basics, hardware-software, OS, MS Office','करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं'] }
     ],
-    important: 'असली PYQ 1,040 (8 पेपर): भूगोल 17.4%, अर्थव्यवस्था 11.2%, इतिहास 10.8%, संस्कृति 10.4%, हिंदी 9.3% — राजस्थान GK ही सबसे बड़ा खंड है। RSSB खंड-वार प्रश्न-संख्या नहीं देता; भार हमारे पेपरों से गिना है।',
+    important: 'असली PYQ 1,040 (8 पेपर): भूगोल 17.5%, अर्थव्यवस्था 11.1%, इतिहास 10.8%, संस्कृति 10.5%, हिंदी 9.4% — राजस्थान GK ही सबसे बड़ा खंड है। RSSB खंड-वार प्रश्न-संख्या नहीं देता; भार हमारे पेपरों से गिना है।',
     sources: [['Testkart — CET Graduation syllabus', 'https://testkart.in/exams/rajasthan-cet-graduates/syllabus'], ['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   },
   cetsr: {
@@ -104,7 +104,7 @@ window.VACANCIES = {
       { title: 'सामान्य हिंदी व English', subjects: ['hindi','english'], topics: ['हिंदी व्याकरण व शब्द-ज्ञान','English: tenses, voice, narration, articles, translation'] },
       { title: 'कंप्यूटर ज्ञान', subjects: ['fundamentals','office'], topics: ['Computer संगठन, RAM/ROM, input-output, file system','OS, MS Word/Excel/PowerPoint मूलभूत'] }
     ],
-    important: 'असली PYQ 1,473 (12 पेपर): विज्ञान 18.4% सबसे बड़ा, गणित 11.9%, हिंदी 11.6%, भूगोल 10.7%, English 9.3% — 10वीं स्तर की विज्ञान + गणित ही खेल है। RSSB खंड-वार संख्या नहीं देता; भार हमारे पेपरों से गिना है।',
+    important: 'असली PYQ 1,467 (12 पेपर): विज्ञान 18.5% सबसे बड़ा, गणित 12.0%, हिंदी 11.7%, भूगोल 10.6%, English 9.2% — 10वीं स्तर की विज्ञान + गणित ही खेल है। RSSB खंड-वार संख्या नहीं देता; भार हमारे पेपरों से गिना है।',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   }
   ,
@@ -120,7 +120,7 @@ window.VACANCIES = {
       { title: 'Paper II — General English (75 प्रश्न)', subjects: ['english'], topics: ['Tenses, voice, narration, articles, prepositions','Synonym-antonym, idioms, one-word substitution','Translation व comprehension'] },
       { title: 'Phase II — टाइपिंग (कंप्यूटर पर)', subjects: [], topics: ['हिंदी गति + दक्षता, English गति + दक्षता — हर भाग 25 अंक / 10 मिनट','हर पेपर में न्यूनतम 40% (Phase I) ज़रूरी है'] }
     ],
-    important: 'असली PYQ 752 (6 पेपर): हिंदी 24.6% + English 23.0% — Paper II ही आधी लड़ाई है; विज्ञान 12.9%, गणित 11.9%, भूगोल 8.1%। विकल्प E = प्रश्न नहीं किया, खाली छोड़ने पर भी −1/3 लगता है।',
+    important: 'असली PYQ 752 (6 पेपर): हिंदी 24.7% + English 23.0% — Paper II ही आधी लड़ाई है; विज्ञान 12.8%, गणित 12.0%, भूगोल 7.8%। विकल्प E = प्रश्न नहीं किया, खाली छोड़ने पर भी −1/3 लगता है।',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   },
   si: {
@@ -135,7 +135,7 @@ window.VACANCIES = {
       { title: 'Paper II — विज्ञान, तर्क व गणित', subjects: ['science','reasoning','numeracy'], topics: ['सामान्य विज्ञान व तकनीक','तर्कशक्ति व मानसिक योग्यता, मूल गणित'] },
       { title: 'PET व साक्षात्कार', subjects: [], topics: ['शारीरिक दक्षता परीक्षा (qualifying/अंक-आधारित, अधिसूचना अनुसार)','हर पेपर में न्यूनतम 36% और कुल 40% ज़रूरी है'] }
     ],
-    important: 'असली PYQ 1,054 (13 पेपर) पर विश्लेषण: हिंदी अकेले 60.2% — Paper I ही आधा खेल है; राजनीति 8.0%, भूगोल 7.9%, विज्ञान 5.4%। हर प्रश्न 2 अंक का है, गलत पर −2/3 — तुक्का महँगा पड़ता है।',
+    important: 'असली PYQ 1,052 (13 पेपर) पर विश्लेषण: हिंदी अकेले 60.4% — Paper I ही आधा खेल है; राजनीति 8.1%, भूगोल 8.0%, विज्ञान 5.3%। हर प्रश्न 2 अंक का है, गलत पर −2/3 — तुक्का महँगा पड़ता है।',
     sources: [['RPSC आधिकारिक वेबसाइट', 'https://rpsc.rajasthan.gov.in']]
   },
   pashu: {
@@ -149,7 +149,7 @@ window.VACANCIES = {
       { title: 'गणित (माध्यमिक स्तर)', subjects: ['numeracy'], topics: ['LCM-HCF, औसत, लाभ-हानि, प्रतिशत','साधारण व चक्रवृद्धि ब्याज, अनुपात-समानुपात'] },
       { title: 'करेंट अफेयर्स', subjects: ['current','polity','economy','india-gk'], topics: ['प्रमुख समसामयिक घटनाएँ: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं','योजनाएँ व संस्थाएँ'] }
     ],
-    important: 'असली PYQ 780 (6 पेपर): विज्ञान+पशुपालन 32.7% सबसे बड़ा, भूगोल 22.0%, गणित 18.8%, संस्कृति 17.7%। RSSB खंड-वार प्रश्न-संख्या नहीं देता; भार हमारे पेपरों से गिना है। विकल्प E = प्रश्न नहीं किया।',
+    important: 'असली PYQ 780 (6 पेपर): विज्ञान+पशुपालन 32.3%, भूगोल 22.3%, गणित 19.0%, संस्कृति 17.7%। RSSB खंड-वार प्रश्न-संख्या नहीं देता; भार हमारे पेपरों से गिना है। विकल्प E = प्रश्न नहीं किया।',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   }
 
@@ -166,7 +166,7 @@ window.VACANCIES = {
       { title: 'Level-2 विषय ज्ञान (कक्षा 6–8, चुना विषय)', subjects: ['science','numeracy','hindi','english','sanskrit'], topics: ['विज्ञान-गणित / सामाजिक विज्ञान / हिंदी / English / संस्कृत / उर्दू / पंजाबी / सिंधी — अपने विषय का पेपर ही करो, विषय आपस में नहीं मिलाए गए हैं','हर विषय के असली पेपर नीचे PYQ सूची में अलग-अलग हैं'] },
       { title: 'REET पात्रता परीक्षा (eligibility)', subjects: ['pedagogy','hindi','english','numeracy','science'], topics: ['Level-1: बाल विकास 30 + भाषा-I 30 + भाषा-II 30 + गणित 30 + पर्यावरण 30','Level-2: बाल विकास 30 + भाषा-I 30 + भाषा-II 30 + विषय 60','पात्रता पास करना Mains (भर्ती) के लिए ज़रूरी है'] }
     ],
-    important: 'असली PYQ 1,822 (20 पेपर: Mains 16 + पात्रता 4): शिक्षाशास्त्र 21.0% सबसे बड़ा, हिंदी 13.7%, संस्कृति 13.5%, भूगोल 12.9%, इतिहास 9.6%। Mains में हर प्रश्न 2 अंक का है और गलत पर −1/3 कटता है — तुक्का महँगा है। Level-1, Level-2 और हर विषय के पेपर अलग-अलग रखे हैं, level mix नहीं है।',
+    important: 'असली PYQ 1,817 (20 पेपर: Mains 16 + पात्रता 4): शिक्षाशास्त्र 20.9% सबसे बड़ा, हिंदी 13.8%, संस्कृति 13.6%, भूगोल 12.8%, इतिहास 9.7%। Mains में हर प्रश्न 2 अंक का है और गलत पर −1/3 कटता है — तुक्का महँगा है। Level-1, Level-2 और हर विषय के पेपर अलग-अलग रखे हैं, level mix नहीं है।',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in'], ['माध्यमिक शिक्षा बोर्ड, राजस्थान (पात्रता)', 'https://rajeduboard.rajasthan.gov.in']]
   },
   ras: {
@@ -181,7 +181,7 @@ window.VACANCIES = {
       { title: 'सामान्य विज्ञान व तकनीक', subjects: ['science','fundamentals'], topics: ['भौतिकी, रसायन, जीव विज्ञान (स्नातक स्तर की सामान्य समझ)','अंतरिक्ष, रक्षा, ICT व नई तकनीक'] },
       { title: 'तर्कशक्ति, गणित व आँकड़े', subjects: ['reasoning','numeracy'], topics: ['तार्किक तर्क, विश्लेषणात्मक क्षमता','मूल गणित व Data Interpretation'] }
     ],
-    important: 'असली PYQ 1,120 (12 पेपर) पर विश्लेषण: भूगोल 19.2% सबसे बड़ा, इतिहास 17.5%, राजनीति 16.1%, विज्ञान 15.5%, अर्थव्यवस्था 8.0%। प्रारम्भिक सिर्फ़ screening है — अंक merit में नहीं जुड़ते, पर कट-ऑफ यही तय करता है। खाली छोड़ने पर भी −1/3 लगता है, इसलिए पाँचवाँ विकल्प भरना ज़रूरी है।',
+    important: 'असली PYQ 1,119 (12 पेपर) पर विश्लेषण: भूगोल 19.1% सबसे बड़ा, इतिहास 17.6%, राजनीति 16.2%, विज्ञान 15.4%, अर्थव्यवस्था 7.9%। प्रारम्भिक सिर्फ़ screening है — अंक merit में नहीं जुड़ते, पर कट-ऑफ यही तय करता है। खाली छोड़ने पर भी −1/3 लगता है, इसलिए पाँचवाँ विकल्प भरना ज़रूरी है।',
     sources: [['RPSC आधिकारिक वेबसाइट', 'https://rpsc.rajasthan.gov.in']]
   }
 
@@ -200,7 +200,7 @@ window.VACANCIES = {
       { title: 'करेंट अफेयर्स — 10 प्रश्न', subjects: ['current'], topics: ['करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं','योजनाएँ व संस्थाएँ'] },
       { title: 'गणित — 15 प्रश्न (माध्यमिक स्तर)', subjects: ['numeracy'], topics: ['प्रतिशत, अनुपात, औसत, लाभ-हानि, ब्याज','LCM-HCF, क्षेत्रफल-आयतन, समय-दूरी'] }
     ],
-    important: 'असली PYQ 634 (6 पेपर, सितंबर 2025): हिंदी 18.4% सबसे बड़ा, भूगोल 17.1%, संस्कृति 14.1%, गणित 13.2%, English 13.2%। यह राजस्थान की सबसे बड़ी भर्ती है — पिछले चक्र में 24.71 लाख आवेदन आए थे। 10% से ज़्यादा प्रश्न खाली छोड़ने पर अयोग्य हो जाते हैं, इसलिए विकल्प E भरना ज़रूरी है। हिंदी/English के अलग टॉपिक टेस्ट नहीं हैं — वे मॉक/PYQ में मिलेंगे, दूसरी भर्ती का level mix नहीं किया गया है।',
+    important: 'असली PYQ 634 (6 पेपर, सितंबर 2025): हिंदी 18.5% सबसे बड़ा, भूगोल 17.0%, संस्कृति 14.2%, गणित 13.2%, English 13.1%। यह राजस्थान की सबसे बड़ी भर्ती है — पिछले चक्र में 24.71 लाख आवेदन आए थे। 10% से ज़्यादा प्रश्न खाली छोड़ने पर अयोग्य हो जाते हैं, इसलिए विकल्प E भरना ज़रूरी है। हिंदी/English के अलग टॉपिक टेस्ट नहीं हैं — वे मॉक/PYQ में मिलेंगे, दूसरी भर्ती का level mix नहीं किया गया है।',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   }
   ,
@@ -215,7 +215,7 @@ window.VACANCIES = {
       { title: 'Paper-I — शैक्षिक मनोविज्ञान (20 प्रश्न)', subjects: ['pedagogy'], topics: ['बाल विकास व अधिगम सिद्धांत, शिक्षण विधियाँ','मूल्यांकन, समावेशी शिक्षा, कक्षा प्रबंधन'] },
       { title: 'Paper-II — विषय-पेपर (यहाँ नहीं है)', subjects: [], topics: ['Paper-II आपके चुने विषय का होता है (150 प्रश्न / 300 अंक) — उसके असली पेपर इस वेबसाइट पर अभी नहीं हैं, इसलिए यहाँ सिर्फ़ Paper-I GK की तैयारी है। विषय-पेपर का झूठा दावा नहीं किया गया है।','हर पेपर में न्यूनतम 40% ज़रूरी है'] }
     ],
-    important: 'असली Paper-I PYQ 1,098 (14 पेपर) पर विश्लेषण: राजनीति 23.2% सबसे बड़ा, शिक्षाशास्त्र 22.8%, भूगोल 18.7%, इतिहास 18.2%, संस्कृति 8.2%। 10% से ज़्यादा खाली छोड़ने पर अयोग्य, विकल्प E भरना ज़रूरी है।',
+    important: 'असली Paper-I PYQ 1,097 (14 पेपर) पर विश्लेषण: राजनीति 23.3% सबसे बड़ा, शिक्षाशास्त्र 21.9%, भूगोल 19.1%, इतिहास 18.5%, संस्कृति 8.3%। 10% से ज़्यादा खाली छोड़ने पर अयोग्य, विकल्प E भरना ज़रूरी है।',
     sources: [['RPSC आधिकारिक वेबसाइट', 'https://rpsc.rajasthan.gov.in']]
   },
   lab: {
@@ -227,7 +227,7 @@ window.VACANCIES = {
       { title: 'Science Paper-II — विज्ञान (100 प्रश्न)', subjects: ['science'], topics: ['भौतिकी, रसायन, जीव विज्ञान — माध्यमिक व वरिष्ठ माध्यमिक स्तर','प्रयोगशाला से जुड़े मूल सिद्धांत व उपकरण'] },
       { title: 'Geography — एक पेपर (300 प्रश्न)', subjects: ['geography','history','culture'], topics: ['भाग-A: राजस्थान इतिहास, कला-संस्कृति, भूगोल (100 अंक)','भाग-B: भूगोल विषय-ज्ञान — भौतिक, मानव, आर्थिक भूगोल, पर्यावरण, मानचित्र (200 अंक)'] }
     ],
-    important: 'असली PYQ 367 (5 पेपर: Science Paper-I 1, Science Paper-II 2, Geography 2): विज्ञान 47.3% सबसे बड़ा, भूगोल 33.7%, इतिहास 8.7%। Science और Geography के पेपर अलग-अलग रखे हैं, आपस में मिलाए नहीं गए हैं।',
+    important: 'असली PYQ 367 (5 पेपर: Science Paper-I 1, Science Paper-II 2, Geography 2): विज्ञान 47.4% सबसे बड़ा, भूगोल 33.5%, इतिहास 8.7%। Science और Geography के पेपर अलग-अलग रखे हैं, आपस में मिलाए नहीं गए हैं।',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   },
   jail: {
@@ -240,7 +240,7 @@ window.VACANCIES = {
       { title: 'भाग-C — राजस्थान GK (30 प्रश्न / 120 अंक)', subjects: ['history','culture','geography','district','economy','panchayat'], topics: ['राजस्थान इतिहास, कला-संस्कृति, भूगोल','जिला विशेष, अर्थव्यवस्था व योजनाएँ'] },
       { title: 'PET / PST', subjects: [], topics: ['लिखित के बाद शारीरिक दक्षता व मानक परीक्षा','न्यूनतम 36% अंक ज़रूरी हैं'] }
     ],
-    important: 'असली PYQ 158 (2 पेपर, अप्रैल 2025 दोनों shift): तर्कशक्ति 40.6% सबसे बड़ा खंड है — वही सबसे ज़्यादा अंक देता है; राजनीति 15.0%, विज्ञान व भूगोल 11.3-11.3%। हर प्रश्न 4 अंक का है, गलत पर −1 — तुक्का महँगा पड़ता है।',
+    important: 'असली PYQ 158 (2 पेपर, अप्रैल 2025 दोनों shift): तर्कशक्ति 39.9% सबसे बड़ा खंड है — वही सबसे ज़्यादा अंक देता है; राजनीति 15.2%, विज्ञान व भूगोल 11.4-11.4%। हर प्रश्न 4 अंक का है, गलत पर −1 — तुक्का महँगा पड़ता है।',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   },
   lecturer: {
@@ -255,7 +255,7 @@ window.VACANCIES = {
       { title: 'Paper-I — करेंट अफेयर्स (10 प्रश्न)', subjects: ['current','economy','india-gk','fundamentals'], topics: ['करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं'] },
       { title: 'Paper-II — विषय-पेपर (यहाँ नहीं है)', subjects: [], topics: ['Paper-II आपके विषय का होता है (150 प्रश्न / 300 अंक) — उसके असली पेपर इस वेबसाइट पर अभी नहीं हैं, इसलिए यहाँ सिर्फ़ Paper-I की तैयारी है।','हर पेपर में न्यूनतम 40% ज़रूरी है'] }
     ],
-    important: 'असली Paper-I PYQ 692 (11 पेपर) पर विश्लेषण: इतिहास 20.9% सबसे बड़ा, राजनीति 13.9%, भूगोल 13.0%, शिक्षाशास्त्र 12.2%, गणित 9.0%। Paper-I हर विषय के लिए एक जैसा होता है — कट-ऑफ का फ़र्क़ अक्सर यहीं पड़ता है।',
+    important: 'असली Paper-I PYQ 1,101 (17 पेपर) पर विश्लेषण: इतिहास 19.5% सबसे बड़ा, भूगोल 15.1%, राजनीति 14.5%, शिक्षाशास्त्र 12.6%, गणित 8.4%। Paper-I हर विषय के लिए एक जैसा होता है — कट-ऑफ का फ़र्क़ अक्सर यहीं पड़ता है।',
     sources: [['RPSC आधिकारिक वेबसाइट', 'https://rpsc.rajasthan.gov.in']]
   },
   vanrakshak: {
@@ -268,7 +268,7 @@ window.VACANCIES = {
       { title: 'गणित (15 प्रश्न)', subjects: ['numeracy'], topics: ['प्रतिशत, अनुपात, औसत, लाभ-हानि, ब्याज','क्षेत्रफल-आयतन, समय-दूरी'] },
       { title: 'करेंट अफेयर्स (15 प्रश्न)', subjects: ['current','fundamentals'], topics: ['करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं'] }
     ],
-    important: 'असली PYQ 313 (4 पेपर): संस्कृति 27.8% सबसे बड़ा, विज्ञान 17.9%, भूगोल 16.3%, इतिहास 15.3%, गणित 13.7%। लिखित के बाद PET/PST होता है।',
+    important: 'असली PYQ 313 (4 पेपर): संस्कृति 27.8%, विज्ञान 17.9%, भूगोल 16.3%, इतिहास 15.3%, गणित 13.7%। लिखित के बाद PET/PST होता है।',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   },
   vanpal: {
@@ -281,7 +281,7 @@ window.VACANCIES = {
       { title: 'गणित (15 प्रश्न)', subjects: ['numeracy'], topics: ['प्रतिशत, अनुपात, औसत, लाभ-हानि, ब्याज','क्षेत्रफल-आयतन, समय-दूरी'] },
       { title: 'करेंट अफेयर्स (15 प्रश्न)', subjects: ['current','india-gk'], topics: ['करेंट अफेयर्स: राजस्थान सबसे ज़्यादा, फिर भारत — विश्व बिल्कुल नहीं'] }
     ],
-    important: 'असली PYQ 228 (3 पेपर): भूगोल 21.4% सबसे बड़ा, विज्ञान 20.5%, संस्कृति 17.0%, इतिहास 15.7%, गणित 14.8%। वन रक्षक से स्तर ऊँचा (12वीं) है, इसलिए दोनों के पेपर अलग रखे हैं। ',
+    important: 'असली PYQ 228 (3 पेपर): भूगोल 21.5%, विज्ञान 20.2%, संस्कृति 17.1%, इतिहास 15.8%, गणित 14.9%। वन रक्षक से स्तर ऊँचा (12वीं) है, इसलिए दोनों के पेपर अलग रखे हैं। ',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   },
   agri: {
@@ -295,7 +295,7 @@ window.VACANCIES = {
       { title: 'उद्यानिकी (20 प्रश्न / 60 अंक)', subjects: ['science'], topics: ['फल-सब्ज़ी उत्पादन, बागवानी तकनीक','पौध प्रवर्धन व नर्सरी प्रबंधन'] },
       { title: 'पशुपालन (20 प्रश्न / 60 अंक)', subjects: ['science','numeracy'], topics: ['पशु प्रजनन, पोषण, प्रमुख रोग','दुग्ध उत्पादन व पशु उत्पाद'] }
     ],
-    important: 'असली PYQ 315 (4 पेपर): विज्ञान (शस्य+उद्यानिकी+पशुपालन) 61.2% — आधी से ज़्यादा लड़ाई यही है; हिंदी 15.8%, भूगोल 11.4%। हर प्रश्न 3 अंक का है, गलत पर −1।',
+    important: 'असली PYQ 313 (4 पेपर): विज्ञान (शस्य+उद्यानिकी+पशुपालन) 61.3% — आधी से ज़्यादा लड़ाई यही है; हिंदी 15.7%, भूगोल 11.2%। हर प्रश्न 3 अंक का है, गलत पर −1।',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   },
   mahila: {
@@ -309,7 +309,7 @@ window.VACANCIES = {
       { title: 'खंड-II — पोषण, स्वास्थ्य व योजनाएँ (65 अंक)', subjects: ['science','economy','law'], topics: ['पोषण व स्वास्थ्य, जीवन की अवस्थाओं में पोषण','महिला-बाल विकास योजनाएँ, आंगनबाड़ी व्यवस्था'] },
       { title: 'खंड-II — शिशु देखभाल व शिक्षा (20 अंक)', subjects: ['pedagogy','fundamentals','office'], topics: ['बाल विकास, प्रारंभिक शिक्षा (ECCE)','शिक्षण विधियाँ व मूल्यांकन'] }
     ],
-    important: 'असली PYQ 490 (4 पेपर: सामान्य, आंगनबाड़ी कोटा व महिला अधिकारिता — पेपर अलग-अलग रखे हैं): विज्ञान (पोषण-स्वास्थ्य) 24.0% सबसे बड़ा, हिंदी 16.6%, English 13.8%, शिक्षाशास्त्र 8.6%। ',
+    important: 'असली PYQ 487 (4 पेपर: सामान्य, आंगनबाड़ी कोटा व महिला अधिकारिता — पेपर अलग-अलग रखे हैं): विज्ञान (पोषण-स्वास्थ्य) 23.2%, हिंदी 17.0%, English 14.0%, शिक्षाशास्त्र 8.2%। ',
     sources: [['RSSB आधिकारिक वेबसाइट', 'https://rssb.rajasthan.gov.in']]
   },
   jracct: {
