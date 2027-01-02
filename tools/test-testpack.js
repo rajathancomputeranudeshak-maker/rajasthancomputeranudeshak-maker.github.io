@@ -33,15 +33,15 @@ const bank = bankRaw.filter(q => !REMOVED_SHAQ.has(q.id));
 const byId = {}; bank.forEach(q => { byId[q.id] = q; });
 const tests = (window.TESTS || []).concat(window.GK_HUB_TESTS || []);
 
-/* 1) Ginati pakki: 20,069 / 750 (735 + CET 15 Din Challenge ke 15), duplicate 0 */
-assert.strictEqual(bank.length, 20069, 'bank ginati');
-assert.strictEqual(Object.keys(byId).length, 20069, 'bank duplicate 0');
+/* 1) Ginati pakki: 20,054 / 750 (735 + CET 15 Din Challenge ke 15), duplicate 0 */
+assert.strictEqual(bank.length, 20054, 'bank ginati');
+assert.strictEqual(Object.keys(byId).length, 20054, 'bank duplicate 0');
 assert.strictEqual(tests.length, 750, 'test ginati');
-assert.strictEqual(window.SITE_COUNTS.total, 20069, 'SITE_COUNTS total');
+assert.strictEqual(window.SITE_COUNTS.total, 20054, 'SITE_COUNTS total');
 assert.strictEqual(window.SITE_COUNTS.testsTotal, 750, 'SITE_COUNTS tests');
 const ca = bank.filter(q => String(q.id).indexOf('ca-') === 0).length;
 assert.strictEqual(ca, 317, 'CA ginati');
-assert.strictEqual(bank.length - ca, 19752, 'asal PYQ ginati');
+assert.strictEqual(bank.length - ca, 19737, 'asal PYQ ginati');
 
 /* 2) Har test ka pack asal data se field-by-field mel khaye */
 const packDir = path.join(root, 'data', 'testpack');
@@ -75,7 +75,7 @@ console.log('pack mel OK: 750 pack, kul', total, 'byte, beech wala (median)',
 
 /* 3) Manifest mel */
 const man = JSON.parse(fs.readFileSync(path.join(packDir, 'manifest.json'), 'utf8'));
-assert.ok(man.bank === 20069, 'manifest bank (pack regen par 20069)'); assert.strictEqual(man.tests, 750);
+assert.ok(man.bank === 20054, 'manifest bank (pack regen par 20054)'); assert.strictEqual(man.tests, 750);
 assert.strictEqual(man.totalBytes, total, 'manifest kul byte');
 assert.strictEqual(Object.keys(man.packs).length, 750, 'manifest pack ginati');
 
