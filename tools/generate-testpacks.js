@@ -27,7 +27,7 @@ load('data/tests.js'); load('data/gk-hub-data.js');
 [1, 2, 3, 4].forEach(n => load('data/questions-hi-' + n + '.js'));
 load('data/questions-en.js');
 ['option-why.js', 'option-why-b.js', 'option-why-2.js', 'option-why-2b.js',
- 'option-why-3.js', 'option-why-3b.js', 'option-why-4.js', 'option-why-4b.js', 'option-why-5.js', 'option-why-6.js']
+ 'option-why-3.js', 'option-why-3b.js', 'option-why-4.js', 'option-why-4b.js', 'option-why-5.js', 'option-why-6.js', 'option-why-7.js']
   .forEach(f => load('data/' + f));
 
 const bank = [].concat(window.QUESTIONS_CURRENT || [], window.QUESTIONS_POLICE_PYQ || [],

@@ -19,7 +19,7 @@ function load(rel) { vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8
  'data/questions-library-pyq-8.js', 'data/questions-library-pyq-8.js', 'data/questions-library-pyq-9.js',
  'data/tests.js', 'data/gk-hub-data.js',
  'data/option-why.js', 'data/option-why-b.js', 'data/option-why-2.js', 'data/option-why-2b.js',
- 'data/option-why-3.js', 'data/option-why-3b.js', 'data/option-why-4.js', 'data/option-why-4b.js', 'data/option-why-5.js', 'data/option-why-6.js'
+ 'data/option-why-3.js', 'data/option-why-3b.js', 'data/option-why-4.js', 'data/option-why-4b.js', 'data/option-why-5.js', 'data/option-why-6.js', 'data/option-why-7.js'
 ].forEach(load);
 const bank = [].concat(window.QUESTIONS_CURRENT || [], window.QUESTIONS_POLICE_PYQ || [],
   window.QUESTIONS_PATWAR_PYQ || [], window.QUESTIONS_VDO_PYQ || [],
