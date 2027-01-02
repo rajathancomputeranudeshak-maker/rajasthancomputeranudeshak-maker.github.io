@@ -355,8 +355,8 @@
   },
   "pyq-lib-cet-grad-2022-131a": {
    "q": 133,
-   "bytes": 363160,
-   "sha256": "314c824aed24a132"
+   "bytes": 363145,
+   "sha256": "b8da243d28edac64"
   },
   "pyq-lib-cet-grad-2022-131b": {
    "q": 127,
@@ -385,8 +385,8 @@
   },
   "pyq-lib-junior-accountant-2023-paper-i": {
    "q": 107,
-   "bytes": 301162,
-   "sha256": "b3418f7f3633d0a1"
+   "bytes": 300841,
+   "sha256": "1b81f8f8ad5de7c1"
   },
   "pyq-lib-junior-accountant-2023-paper-ii": {
    "q": 135,
@@ -415,8 +415,8 @@
   },
   "pyq-lib-cet-graduation-2024-a11": {
    "q": 132,
-   "bytes": 370079,
-   "sha256": "314ed6e99f99a9b0"
+   "bytes": 369940,
+   "sha256": "00516baa37be718b"
   },
   "pyq-lib-cet-graduation-2024-a17": {
    "q": 133,
@@ -2295,8 +2295,8 @@
   },
   "topic-pyq-numeracy-29": {
    "q": 24,
-   "bytes": 53242,
-   "sha256": "37ee613167292a17"
+   "bytes": 52921,
+   "sha256": "725dd91274ff7051"
   },
   "topic-pyq-numeracy-30": {
    "q": 25,
@@ -2330,8 +2330,8 @@
   },
   "topic-pyq-numeracy-36": {
    "q": 25,
-   "bytes": 51572,
-   "sha256": "4002e1dfe69e6f9e"
+   "bytes": 51433,
+   "sha256": "53994e8fe04aa3e2"
   },
   "topic-pyq-numeracy-37": {
    "q": 25,
@@ -3040,8 +3040,8 @@
   },
   "topic-pyq-reasoning-2": {
    "q": 24,
-   "bytes": 52042,
-   "sha256": "eefcdc04ce7363b9"
+   "bytes": 52027,
+   "sha256": "b608b3d4bd73a71c"
   },
   "topic-pyq-reasoning-3": {
    "q": 25,
@@ -3595,8 +3595,8 @@
   },
   "mock-cet15-02": {
    "q": 150,
-   "bytes": 398114,
-   "sha256": "e00f323daf5eb263"
+   "bytes": 398099,
+   "sha256": "5eb5dad834816541"
   },
   "mock-cet15-03": {
    "q": 150,
@@ -3620,8 +3620,8 @@
   },
   "mock-cet15-07": {
    "q": 150,
-   "bytes": 392882,
-   "sha256": "0b2acea4e549228c"
+   "bytes": 392743,
+   "sha256": "15e573c690902a17"
   },
   "mock-cet15-08": {
    "q": 150,
@@ -3754,5 +3754,5 @@
    "sha256": "bf196883b970d232"
   }
  },
- "totalBytes": 94088997
+ "totalBytes": 94087893
 }

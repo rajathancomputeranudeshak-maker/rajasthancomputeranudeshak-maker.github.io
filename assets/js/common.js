@@ -5,10 +5,10 @@
   var ROOT = './';
   try { if (document.currentScript && document.currentScript.src) ROOT = new URL('../../', document.currentScript.src).pathname; } catch (e) {}
   window.SITE_ROOT = ROOT;
-  window.SITE_VER = 'v389';
+  window.SITE_VER = 'v390';
   /* Data file cache version: sirf data badle tab badlo, har update par
      student ka cache dobara download na ho (smooth, 2026-12-26). */
-  window.DATA_VER = 'd358';
+  window.DATA_VER = 'd359';
   /* v380 shaq-safai (Vishal aadesh 2027-01-02): saari verification ke baad
      bhi shaq wale 199 prashn bank/test se hate; pakke 16 ke
      option-why/vyakhya sudhre. Suchi data/removed-shaq.js me bhi hai.
