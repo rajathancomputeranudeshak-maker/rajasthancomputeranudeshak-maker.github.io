@@ -70,7 +70,7 @@ console.log('galti ginati OK: homepage == Error Notebook (uni.open)');
 
 /* 6) Police 2025 telecom label + Hindi vyakhya position-free */
 const pol = tests.find(t => t.id === 'pyq-police-2025-13s2');
-ok(pol.title.includes('दूरसंचार') && pol.note.includes('49/144'), 'Police telecom label gayab');
+ok(pol.title.includes('दूरसंचार') && pol.note.includes('48/141'), 'Police telecom label gayab');
 const lib5 = fs.readFileSync(path.join(root, 'data/questions-library-pyq-5.js'), 'utf8');
 ok(!lib5.includes('चौथे वाक्य में विराम-चिह्न सही है'), 'Hindi vyakhya position-wali bachi hai');
 ok(lib5.includes('मानव-शरीर दुर्लभ है'), 'Hindi sahi vakya gayab');

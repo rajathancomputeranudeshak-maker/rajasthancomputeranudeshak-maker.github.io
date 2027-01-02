@@ -8,10 +8,10 @@
   "caPages": 8,
   "hubs": 3,
   "newPagesTotal": 214,
-  "bankLoaded": 20054,
+  "bankLoaded": 20049,
   "siteCounts": {
-   "total": 20054,
-   "pyqTotal": 19737,
+   "total": 20049,
+   "pyqTotal": 19732,
    "caTotal": 317,
    "testsTotal": 750
   },
@@ -79,10 +79,10 @@
    "year": "2025",
    "path": "paper/police-2025-13s2.html",
    "title": "Rajasthan Police Constable 2025 Paper — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 142,
+   "qcount": 141,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2025-13s2",
-   "bytes": 20162
+   "bytes": 20012
   },
   {
    "testId": "pyq-police-2025-14s1",
@@ -222,10 +222,10 @@
    "year": "2021",
    "path": "paper/vdop2021s3.html",
    "title": "Rajasthan VDO 2021 Paper 28 Dec Shift-1 — — VDO ग्राम विकास अधिकारी PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 89,
+   "qcount": 88,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:vdop2021s3",
-   "bytes": 18303
+   "bytes": 18178
   },
   {
    "testId": "pyq-vdop2021s2",
@@ -310,10 +310,10 @@
    "year": "2020",
    "path": "paper/pol2020-7s2.html",
    "title": "Rajasthan Police Constable 2020 Paper 7 Nov 2020 Shift-2 — पुलिस कांस्टेबल PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 118,
+   "qcount": 117,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:pol2020-7s2",
-   "bytes": 20727
+   "bytes": 21048
   },
   {
    "testId": "pyq-pol2020-8s1",
@@ -533,7 +533,7 @@
    "qcount": 61,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC School Lecturer Paper-I GA & GS Group-A 2022 (11-10-2022)",
-   "bytes": 20203
+   "bytes": 20247
   },
   {
    "testId": "pyq-lib-school-lecturer-paper-i-ga-gs-group-a-2024-23-06-2025",
@@ -654,7 +654,7 @@
    "qcount": 83,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Lab Assistant (Science) Paper-I 2026 (PA22, 10-05-2026 Morning)",
-   "bytes": 19545
+   "bytes": 19924
   },
   {
    "testId": "pyq-lib-van-rakshak-130a",
@@ -1179,10 +1179,10 @@
    "year": "2023",
    "path": "paper/lib-rssb-agri-supervisor-2024.html",
    "title": "Rajasthan Agri Supervisor 2023 Paper — कृषि पर्यवेक्षक PYQ उत्तर सहित FREE | PYQ Ghar",
-   "qcount": 93,
+   "qcount": 91,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB Agriculture Supervisor 2023 (77, 04-02-2024)",
-   "bytes": 18287
+   "bytes": 18124
   },
   {
    "testId": "pyq-lib-sr-teacher-2024-gkc",
@@ -1226,7 +1226,7 @@
    "qcount": 108,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RSSB चतुर्थ श्रेणी कर्मचारी 2024 (2025-09-19 Evening, A23Z)",
-   "bytes": 18368
+   "bytes": 18367
   },
   {
    "testId": "pyq-lib-rssb-fourth-class-2025-db29",
@@ -1545,7 +1545,7 @@
    "qcount": 63,
    "samples": 5,
    "distSource": "bank-index pyqByPaper:RPSC Sub Inspector/Platoon Commander 2025 Paper-II (GK & GS) 05-04-2026",
-   "bytes": 19392
+   "bytes": 19704
   },
   {
    "testId": "pyq-lib-animal-attendant-2024-x12",
@@ -2120,7 +2120,7 @@
    "title": "Current Affairs PYQ Test — 10 topic test, 432 प्रश्न FREE | PYQ Ghar",
    "topicTests": 10,
    "bankQuestions": 432,
-   "bytes": 17717
+   "bytes": 17782
   },
   {
    "subject": "dbms",
@@ -2157,17 +2157,17 @@
   {
    "subject": "english",
    "path": "subject/english.html",
-   "title": "General English PYQ Test — 26 topic test, 873 प्रश्न FREE | PYQ Ghar",
+   "title": "General English PYQ Test — 26 topic test, 872 प्रश्न FREE | PYQ Ghar",
    "topicTests": 26,
-   "bankQuestions": 873,
+   "bankQuestions": 872,
    "bytes": 20448
   },
   {
    "subject": "fundamentals",
    "path": "subject/fundamentals.html",
-   "title": "Computer Fundamentals PYQ Test — 12 topic test, 880 प्रश्न FREE | PYQ Ghar",
+   "title": "Computer Fundamentals PYQ Test — 12 topic test, 879 प्रश्न FREE | PYQ Ghar",
    "topicTests": 12,
-   "bankQuestions": 880,
+   "bankQuestions": 879,
    "bytes": 17658
   },
   {
@@ -2181,9 +2181,9 @@
   {
    "subject": "hindi",
    "path": "subject/hindi.html",
-   "title": "Hindi Vyakaran PYQ Test — 55 topic test, 2,020 प्रश्न FREE | PYQ Ghar",
+   "title": "Hindi Vyakaran PYQ Test — 55 topic test, 2,019 प्रश्न FREE | PYQ Ghar",
    "topicTests": 55,
-   "bankQuestions": 2020,
+   "bankQuestions": 2019,
    "bytes": 25318
   },
   {
@@ -2293,9 +2293,9 @@
   {
    "subject": "reasoning",
    "path": "subject/reasoning.html",
-   "title": "Reasoning PYQ Test — 14 topic test, 1,042 प्रश्न FREE | PYQ Ghar",
+   "title": "Reasoning PYQ Test — 14 topic test, 1,041 प्रश्न FREE | PYQ Ghar",
    "topicTests": 14,
-   "bankQuestions": 1042,
+   "bankQuestions": 1041,
    "bytes": 18247
   },
   {
@@ -2325,9 +2325,9 @@
   {
    "subject": "science",
    "path": "subject/science.html",
-   "title": "Samanya Vigyan PYQ Test — 73 topic test, 2,457 प्रश्न FREE | PYQ Ghar",
+   "title": "Samanya Vigyan PYQ Test — 73 topic test, 2,456 प्रश्न FREE | PYQ Ghar",
    "topicTests": 73,
-   "bankQuestions": 2457,
+   "bankQuestions": 2456,
    "bytes": 27392
   },
   {
