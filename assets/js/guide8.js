@@ -188,17 +188,13 @@
   function subjectAgg(attempts) {
     var agg = {};
     (attempts || []).forEach(function (a) {
-      Object.keys(a.bySubject || {}).forEach(function (s) {
+      Object.keys(a.bySubject || {}).forEach(function (s0) { var s = s0==='maths'?'numeracy':s0;
         var d = a.bySubject[s], g = agg[s] || (agg[s] = { total: 0, correct: 0, wrong: 0, skipped: 0, timeSec: 0, timeQ: 0 });
         g.total += d.total || 0; g.correct += d.correct || 0; g.wrong += d.wrong || 0; g.skipped += d.skipped || 0;
       });
       var tbs = a.timeBySubject;
-      if (tbs) Object.keys(tbs).forEach(function (s) {
-        var g = agg[s]; if (!g) return;
-        var t = tbs[s];
-        if (typeof t === 'number') { g.timeSec += t; }
-        else if (t && typeof t === 'object') { g.timeSec += t.sec || t.time || t.totalSec || 0; g.timeQ += t.count || t.q || 0; }
-      });
+      if (Array.isArray(tbs)) tbs.forEach(function (t) { if(!t) return; var s=t.subject==='maths'?'numeracy':t.subject; var g=agg[s]||(agg[s]={total:0,correct:0,wrong:0,skipped:0,timeSec:0,timeQ:0}); g.timeSec+=t.sec||0; g.timeQ+=t.total||t.count||0; });
+      else if (tbs) Object.keys(tbs).forEach(function (s0) { var s=s0==='maths'?'numeracy':s0; var g=agg[s]; if(!g) return; var t=tbs[s0]; if(typeof t==='number') g.timeSec+=t; else if(t) { g.timeSec+=t.sec||t.time||t.totalSec||0; g.timeQ+=t.count||t.q||t.total||0; } });
     });
     return agg;
   }

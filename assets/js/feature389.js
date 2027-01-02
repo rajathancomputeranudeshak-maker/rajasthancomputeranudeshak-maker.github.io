@@ -96,7 +96,7 @@
   function timeAnalysis(test, questions, answers, qTimes, timeTaken, totalSec) {
     var bySubject = {}, list = [], qSum = 0;
     questions.forEach(function (q, i) {
-      var sec = Math.max(0, Math.round((qTimes && qTimes[i]) || 0));
+      var sec = Math.max(0, (qTimes && qTimes[i]) || 0);
       qSum += sec;
       var d = bySubject[q.subject] || (bySubject[q.subject] = { sec: 0, total: 0, wrong: 0 });
       d.sec += sec; d.total++;
@@ -106,7 +106,7 @@
     });
     var taken = Math.max(0, Math.round(timeTaken || 0));
     /* Rounding se qSum kul se 1-2 sec upar ja sakta hai — tab bahar=0 */
-    var otherSec = Math.max(0, taken - qSum);
+    if (qSum > taken && qSum > 0) { var scale = taken / qSum; Object.keys(bySubject).forEach(function(s){ bySubject[s].sec *= scale; }); list.forEach(function(x){ x.sec *= scale; }); qSum = taken; } qSum = Math.round(qSum); Object.keys(bySubject).forEach(function(s){ bySubject[s].sec = Math.round(bySubject[s].sec); }); list.forEach(function(x){ x.sec = Math.round(x.sec); }); var otherSec = Math.max(0, taken - qSum);
     var subjects = Object.keys(bySubject).map(function (s) {
       return { subject: s, sec: bySubject[s].sec, total: bySubject[s].total, wrong: bySubject[s].wrong };
     }).sort(function (a, b) { return b.sec - a.sec; });

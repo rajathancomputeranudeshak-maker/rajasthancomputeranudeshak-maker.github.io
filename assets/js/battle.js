@@ -253,8 +253,8 @@
       });
     });
     list.sort(function (a, b) {
-      if (S.mode === 'live' || S.phase === 'result') return (Math.round(b.score*100)-Math.round(a.score*100)) || (b.correct-a.correct) || (a.wrong-b.wrong) || String(a.id).localeCompare(String(b.id));
-      return b.answered - a.answered;
+      if (S.mode === 'live' || S.phase === 'result') return (Math.round(b.score*100)-Math.round(a.score*100)) || (a.wrong-b.wrong) || (((a.submit&&a.submit.used)!=null?a.submit.used:1e9)-((b.submit&&b.submit.used)!=null?b.submit.used:1e9)) || String(a.id).localeCompare(String(b.id));
+      return (b.answered - a.answered) || String(a.id).localeCompare(String(b.id));
     });
     return list;
   }

@@ -8,7 +8,7 @@
     var y = yearOf(t); if (y && years.indexOf(y) === -1) years.push(y);
   });
   years.sort().reverse();
-  var PER = 12, pageNo = 1;
+  var PER = 12, pageNo = Math.max(1,parseInt(new URLSearchParams(location.search).get('page'),10)||1);
   var browser = document.getElementById('pyq-browser');
   if (browser) {
     browser.innerHTML =
@@ -49,13 +49,15 @@
         '<button class="btn ghost small" type="button" id="pyq-prev"' + (pageNo <= 1 ? ' disabled' : '') + '>← पिछला</button>' +
         '<button class="btn ghost small" type="button" id="pyq-next"' + (pageNo >= pages ? ' disabled' : '') + '>अगला →</button>';
       var pv = document.getElementById('pyq-prev'), nx = document.getElementById('pyq-next');
-      if (pv) pv.onclick = function () { pageNo--; render(); };
-      if (nx) nx.onclick = function () { pageNo++; render(); };
+      if (pv) pv.onclick = function () { pageNo--; render(); sync(true); };
+      if (nx) nx.onclick = function () { pageNo++; render(); sync(true); };
     }
     [qEl, eEl, yEl].forEach(function (el) {
-      el.addEventListener('input', function () { pageNo = 1; render(); });
-      el.addEventListener('change', function () { pageNo = 1; render(); });
+      el.addEventListener('input', function () { pageNo = 1; render(); sync(false); });
     });
+    var ip=new URLSearchParams(location.search); qEl.value=ip.get('q')||''; eEl.value=ip.get('exam')||''; yEl.value=ip.get('year')||'';
+    function sync(push){ var u=new URLSearchParams(); if(qEl.value.trim())u.set('q',qEl.value.trim()); if(eEl.value)u.set('exam',eEl.value); if(yEl.value)u.set('year',yEl.value); if(pageNo>1)u.set('page',pageNo); try{history[push?'pushState':'replaceState']({},'',location.pathname+(u.toString()?'?'+u:''));}catch(e){} }
+    window.addEventListener('popstate',function(){var p=new URLSearchParams(location.search);qEl.value=p.get('q')||'';eEl.value=p.get('exam')||'';yEl.value=p.get('year')||'';pageNo=Math.max(1,parseInt(p.get('page'),10)||1);render();});
     render();
   }
 })();

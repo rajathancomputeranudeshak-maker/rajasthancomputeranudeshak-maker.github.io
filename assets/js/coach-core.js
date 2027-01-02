@@ -1091,7 +1091,7 @@
     function pushOpen(id) { if (!openSet[id]) { openSet[id] = 1; openIds.push(id); } }
     dueIds.forEach(pushOpen);                       // due pehle — retry ka kram
     wrong.forEach(pushOpen);
-    Object.keys(queue).forEach(pushOpen);
+    Object.keys(queueSet).forEach(pushOpen);
     Object.keys(kindOpenSet).forEach(pushOpen);
     var eIds = openIds.filter(function (id) {
       return !wrongSet[id] && (queueSet[id] || kindOpenSet[id]);

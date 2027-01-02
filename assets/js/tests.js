@@ -13,7 +13,7 @@
     status: pickParam('status', ['all', 'attempted', 'pending'], 'all'),
     sort: pickParam('sort', ['default', 'pending-first', 'attempted-first', 'name', 'unseen-first'], 'default'),
     q: (params.get('q') || '').trim().toLowerCase(),
-    page: 1
+    page: Math.max(1, parseInt(params.get('page'),10)||1)
   };
   if (state.subject !== 'all' && !(window.SUBJECTS && window.SUBJECTS[state.subject])) state.subject = 'all';
   state.qRaw = (params.get('q') || '').trim();
@@ -105,7 +105,7 @@
     if (state.subject !== 'all') u.set('subject', state.subject);
     if (state.status !== 'all') u.set('status', state.status);
     if (state.sort !== 'default') u.set('sort', state.sort);
-    if (state.qRaw) u.set('q', state.qRaw);
+    if (state.qRaw) u.set('q', state.qRaw); if (state.page>1) u.set('page', state.page);
     var qs = u.toString();
     return location.pathname + (qs ? '?' + qs : '');
   }
@@ -127,7 +127,7 @@
     state.sort = ['default', 'pending-first', 'attempted-first', 'name', 'unseen-first'].indexOf(p.get('sort')) !== -1 ? p.get('sort') : 'default';
     state.qRaw = (p.get('q') || '').trim();
     state.q = state.qRaw.toLowerCase();
-    state.page = 1;
+    state.page = Math.max(1, parseInt(p.get('page'),10)||1);
     lastPushedQ = state.qRaw;
     Array.prototype.forEach.call(document.querySelectorAll('.chip[data-k]'), function (c) {
       c.classList.toggle('on', state[c.getAttribute('data-k')] === c.getAttribute('data-v'));
@@ -316,7 +316,7 @@
         Array.prototype.forEach.call(pager.querySelectorAll('[data-page]'), function (b) {
           b.addEventListener('click', function () {
             state.page += b.getAttribute('data-page') === 'next' ? 1 : -1;
-            render();
+            syncUrl(true); render();
             var listEl = document.getElementById('test-list');
             if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
           });

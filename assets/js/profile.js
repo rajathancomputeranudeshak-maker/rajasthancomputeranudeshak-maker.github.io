@@ -12,7 +12,7 @@
   var attempts = read('ssca_attempts_v1', []);
   if (!Array.isArray(attempts)) attempts = [];
   var wrong = read('ssca_wrong_v1', []);
-  var wrongCount = Array.isArray(wrong) ? wrong.length : Object.keys(wrong || {}).length;
+  var wrongCount = (window.Coach && window.Coach.galtiState) ? window.Coach.galtiState().open : (Array.isArray(wrong) ? wrong.length : Object.keys(wrong || {}).length);
   var bookmarks = read('ssca_notes_bookmarks_v1', []);
   var bmCount = Array.isArray(bookmarks) ? bookmarks.length : Object.keys(bookmarks || {}).length;
   var avg = attempts.length ? Math.round(attempts.reduce(function (a, x) { return a + (x.percent || 0); }, 0) / attempts.length * 10) / 10 : 0;
@@ -62,7 +62,7 @@
     '<section class="panel"><h2 class="sec" style="margin-top:0">मेरा बायोडाटा</h2>' +
       '<p class="sub" id="prof-biodata-state"></p>' +
       '<label for="prof-name">आपका नाम</label>' +
-      '<input id="prof-name" type="text" autocomplete="name" maxlength="60" value="' + esc(name) + '" placeholder="जैसे: जयेश सुथार" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' +
+      '<input id="prof-name" type="text" autocomplete="name" maxlength="60" value="' + esc(name) + '" placeholder="जैसे: राहुल शर्मा" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' +
       '<label for="prof-exam">मेरी भर्ती (बदलने पर पूरी पढ़ाई उसी भर्ती का होगा)</label>' +
       '<select id="prof-exam" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--text);margin:6px 0 12px">' + examOptions + '</select>' +
       '<label for="prof-district">जिला</label>' +

@@ -75,7 +75,7 @@
         if (galti[id] && !galti[id].closed) openIds[id] = 1;
       });
     }
-    var wrongIds = read('ssca_wrong_v1', []);
+    var queueIds = read('ssca_revision_v1', {}); if (queueIds && typeof queueIds==='object') Object.keys(queueIds).forEach(function(id){ if(queueIds[id]) openIds[id]=1; }); var wrongIds = read('ssca_wrong_v1', []);
     if (Array.isArray(wrongIds)) wrongIds.forEach(function (id) { openIds[id] = 1; });
     var backlog = Object.keys(openIds).length;
 

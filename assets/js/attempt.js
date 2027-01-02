@@ -175,7 +175,7 @@
   /* Timer model: elapsedBase = pichhle segments ka jama samay; segmentStart = chal
      rahe segment ki shuruaat. Pause par base freeze ho jata hai, isliye paused
      duration elapsed me judta hi nahi (resume par wahi se continue). */
-  var attemptLive = false, paused = false, elapsedBase = 0, segmentStart = null, startedWall = null;
+  var attemptId = null; var attemptLive = false, paused = false, elapsedBase = 0, segmentStart = null, startedWall = null;
   function elapsedSecNow() {
     var e = elapsedBase;
     /* Strict Mock: pause par bhi timer chalta rehta hai (asal exam jaisa) */
@@ -205,7 +205,7 @@
         optionPerms: optionPerms.map(function (x) { return x.slice(); }),
         strictMode: strictMode, iaMode: iaMode,
         startedWall: startedWall, paused: paused,
-        qids: questions.map(function (q) { return q.id; }), savedAt: Date.now(),
+        qids: questions.map(function (q) { return q.id; }), savedAt: Date.now(), attemptId: attemptId,
         qTimes: qTimes.map(function (x) { return Math.round(x * 10) / 10; })
       };
       localStorage.setItem(SAVE_KEY, JSON.stringify(map));
@@ -255,7 +255,7 @@
       marked: boolArr(sv.marked), seen: boolArr(sv.seen), eMarked: marks, omrMode: mode,
       cur: Math.min(Math.max(0, Math.floor(Number(sv.cur) || 0)), Math.max(0, baseQuestions.length - 1)),
       elapsedSec: elapsed, paused: !!sv.paused, roundMode: !!sv.roundMode, curRound: sv.curRound || 1,
-      startedWall: Number(sv.startedWall) || null,
+      startedWall: Number(sv.startedWall) || null, attemptId: sv.attemptId || null,
       orderQids: sv.qids.slice(), optionPerms: permArr(sv.optionPerms),
       strictMode: !!sv.strictMode, iaMode: sv.iaMode === 'plain' ? 'plain' : 'asal',
       qTimes: baseQuestions.map(function (_, i) { return Math.max(0, Number(Array.isArray(sv.qTimes) ? sv.qTimes[i] : 0) || 0); })
@@ -637,10 +637,10 @@
       var tot = questions.length, have = 0;
       questions.forEach(function (q) {
         if (qlang === 'en') { if ((window.hiFor && window.hiFor(q)) || !(window.storedEnglish && window.storedEnglish(q))) have++; }
-        else if ((window.enFor && window.enFor(q)) || !/[\u0900-\u097F]/.test(q.q || '')) have++;
+        else if (window.enFor && window.enFor(q)) have++;
       });
       if (tot && have < tot) btn += '<span class="lang-cover">इस test में ' + have + '/' + tot +
-        ' प्रश्न ' + (qlang === 'en' ? 'हिंदी' : 'English') + ' में हैं, बाकी मूल भाषा में दिखेंगे।</span>';
+        ' प्रश्न ' + (qlang === 'en' ? 'हिंदी' : 'English') + ' में हैं (व्याख्या हिंदी में), बाकी मूल भाषा में दिखेंगे।</span>';
     } catch (e) {}
     return btn;
   }
@@ -809,7 +809,7 @@
     omrMode = introOmr === null ? omrDefault() : introOmr;
     if (isIA2023) omrMode = iaMode === 'asal';
     roundMode = !!introRound; if (roundMode && !(isIA2023 && iaMode === 'plain')) omrMode = true; curRound = 1;
-    startedWall = Date.now();
+    startedWall = Date.now(); attemptId = (window.crypto&&crypto.randomUUID?crypto.randomUUID():'a'+Date.now()+'-'+Math.random().toString(36).slice(2));
     beginAttempt();
   }
   function resumeSaved(saved) {
@@ -823,7 +823,7 @@
     answers = saved.answers.slice(); marked = saved.marked.slice();
     seen = saved.seen.slice(); eMarked = saved.eMarked.slice();
     cur = saved.cur; elapsedBase = saved.elapsedSec; paused = saved.paused;
-    qTimes = (saved.qTimes || questions.map(function () { return 0; })).slice(); qTimeStart = null; qTimeIdx = -1;
+    attemptId = saved.attemptId || (window.crypto&&crypto.randomUUID?crypto.randomUUID():'a'+Date.now()); qTimes = (saved.qTimes || questions.map(function () { return 0; })).slice(); qTimeStart = null; qTimeIdx = -1;
     omrMode = introOmr === null ? saved.omrMode : introOmr;
     if (isIA2023) omrMode = iaMode === 'asal';
     roundMode = introRound === null ? saved.roundMode : !!introRound; curRound = saved.curRound || 1;
@@ -1153,7 +1153,7 @@
     var correct = 0, wrong = 0, skipped = 0, wrongIds = [], rightIds = [], skippedIds = [];
     var bySubject = {};
     questions.forEach(function (q, i) {
-      var s = bySubject[q.subject] || (bySubject[q.subject] = { total: 0, correct: 0, wrong: 0, skipped: 0, e: 0 });
+      var subjKey = q.subject === 'maths' ? 'numeracy' : q.subject; var s = bySubject[subjKey] || (bySubject[subjKey] = { total: 0, correct: 0, wrong: 0, skipped: 0, e: 0 });
       s.total++;
       if (answers[i] === -1) { skipped++; s.skipped++; if (omrMode && eMarked[i]) s.e++; skippedIds.push(q.id); }
       else if (answers[i] === q.answer) { correct++; s.correct++; rightIds.push(q.id); }
@@ -1166,33 +1166,33 @@
     var blank = Math.max(0, skipped - eCount);
     var omrPenaltyPerQ = omrMode ? perQ / 3 : 0;
     var omrPenaltyTotal = r2(blank * omrPenaltyPerQ);
-    var score = r2(correct * perQ - wrong * test.negative - blank * omrPenaltyPerQ);
+    var negExact = test.negative; [3,4].forEach(function(d){ if (Math.abs(test.negative - perQ/d) < 0.02) negExact = perQ/d; }); var score = r2(correct * perQ - wrong * negExact - blank * omrPenaltyPerQ);
     var percent = Math.round((score / test.marks) * 1000) / 10;
     var attempted = correct + wrong;
     /* Sateekta = kul prashnon me sahi (1/25 par 100% wala bhram nahi);
        prayas-ki-sateekta alag se Negative Analyzer me dikhti hai. */
-    var accuracy = questions.length ? Math.round((correct / questions.length) * 1000) / 10 : 0;
+    var accuracy = attempted ? Math.round((correct / attempted) * 1000) / 10 : 0; var accuracyTotal = questions.length ? Math.round((correct / questions.length) * 1000) / 10 : 0;
 
     var timeA = window.F389 ? window.F389.timeAnalysis(test, questions, answers, qTimes, timeTaken, totalSec) : null;
     /* wrong-retry bhi asal kaam hai (v168 P1): attempt save hoga tabhi
        mission ka revision kadam aur streak use gin payenge. */
-    window.Store.addAttempt({
+    var addedAttempt = window.Store.addAttempt({
       testId: test.id, title: test.title, at: Date.now(), score: score, maxScore: test.marks,
       percent: percent, correct: correct, wrong: wrong, skipped: skipped,
       eMarked: omrMode ? eCount : 0, blank: blank, omrPenalty: omrPenaltyTotal,
-      accuracy: accuracy, timeTaken: timeTaken, bySubject: bySubject, roundMode: roundMode,
+      accuracy: accuracy, accuracyTotal: accuracyTotal, timeTaken: timeTaken, bySubject: bySubject, roundMode: roundMode,
       timeBySubject: timeA ? timeA.subjects : null,
       strictMode: strictMode, iaMode: isIA2023 ? iaMode : null,
-      attemptId: (window.crypto&&crypto.randomUUID?crypto.randomUUID():'a'+Date.now()+'-'+Math.random().toString(36).slice(2)),
+      attemptId: attemptId || (window.crypto&&crypto.randomUUID?crypto.randomUUID():'a'+Date.now()),
       qids: questions.map(function(q){return q.id;}), answers: answers.slice(),
       perQ: perQ, negative: test.negative, exam: test.exam||null, type: test.type||null, auto: !!auto
     });
-    if (timeA && window.F389) { window.F389.saveTimeAnalysis(timeA); window.F389.markDone(questions, answers); }
-    if (window.AppF) window.AppF.recordFinish(test, percent);
-    if (window.Coach) {
+    if (addedAttempt !== false && timeA && window.F389) { window.F389.saveTimeAnalysis(timeA); window.F389.markDone(questions, answers); }
+    if (addedAttempt !== false && window.AppF) window.AppF.recordFinish(test, percent);
+    if (addedAttempt !== false && window.Coach) {
       window.Coach.recordResult(test, questions, answers, eMarked);
     }
-    if (window.Guide8) window.Guide8.recordResult(questions, answers, eMarked);
+    if (addedAttempt !== false && window.Guide8) window.Guide8.recordResult(questions, answers, eMarked);
     if (!window.Coach) {
       window.Store.addWrong(wrongIds);
       window.Store.removeWrong(rightIds);
@@ -1339,7 +1339,7 @@
         ? '<div class="stat"><b>' + eCount + '</b><span>E चिह्नित (कटौती नहीं)</span></div>' +
           '<div class="stat"><b>' + blank + '</b><span>बिल्कुल खाली (−' + omrPenaltyTotal + ' अंक)</span></div>'
         : '') +
-      '<div class="stat"><b>' + accuracy + '%</b><span>सटीकता — कुल ' + questions.length + ' प्रश्नों में ' + correct + ' सही</span></div>' +
+      '<div class="stat"><b>' + accuracy + '%</b><span>प्रयास-सटीकता — प्रयास किए ' + attempted + ' में ' + correct + ' सही</span></div>' +
       '<div class="stat"><b>' + window.fmtTime(timeTaken) + '</b><span>लिया गया समय</span></div>' +
       '</div>' +
       '<div class="btn-row" style="margin-bottom:20px">' +
